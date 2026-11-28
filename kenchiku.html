@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>建築学部の総合型選抜対策｜建築は「デザインの勉強」じゃない。｜年内入試攻略まるごとゼミ</title>
+<meta name="description" content="総合型選抜で建築学部・建築学科を志望する受験生のための入門冊子。建築学の考え方、分野マップ、読んでおきたい12冊、本を志望理由書に変える方法まで。">
+<link rel="canonical" href="https://nennai-zemi.pages.dev/kenchiku">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#3d4850;
+  --blue-d:#262e34;
+  --ink:#121212;
+  --cream:#eeeae3;
+  --paper:#fffdf7;
+  --yellow:#f2a65e;
+  --red:#ff5436;
+  --w:520px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:#1b2024;
+  color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+  font-weight:500;
+  line-height:1.9;
+  letter-spacing:.06em;
+  font-feature-settings:"palt";
+}
+.page{max-width:var(--w);margin:0 auto;background:var(--paper);overflow:hidden;position:relative}
+svg{display:block}
+.num{font-family:"Abril Fatface",Georgia,serif;letter-spacing:.02em;font-weight:400}
+.hand{font-family:"Yusei Magic","Zen Kaku Gothic New",sans-serif;letter-spacing:.04em}
+mark{background:linear-gradient(transparent 55%,var(--yellow) 55%);color:inherit;padding:0 .1em}
+.blue mark,.ink mark,.end mark,.chap mark{background:none;color:var(--yellow)}
+.ink .who svg{background:var(--cream);border-radius:14px;padding:4px 4px 0}
+
+/* progress */
+.home{display:block;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:8px 16px;text-decoration:none;letter-spacing:.1em}
+.home:hover{color:var(--yellow)}
+.bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--yellow);z-index:50}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.pop{transform:scale(.86)}
+.js .rv.pop.in{transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* cover */
+.cover{background:var(--blue);color:#fff;padding:64px 28px 120px;clip-path:polygon(0 0,100% 0,100% 100%,0 91%);text-align:center;position:relative}
+.cover .series{display:inline-block;border:1.5px solid #fff;border-radius:99px;padding:2px 16px;font-size:12px;font-weight:700;letter-spacing:.14em}
+.faces{display:flex;justify-content:center;gap:10px;margin:44px 0 28px}
+.faces svg{width:23%;max-width:104px;height:auto}
+.cover h1{font-size:clamp(30px,8.4vw,42px);font-weight:900;line-height:1.45;letter-spacing:.08em}
+.cover h1 span{color:var(--yellow)}
+.cover .sub{margin-top:22px;font-size:14px;font-weight:700;letter-spacing:.12em}
+.cover .vol{margin-top:30px;font-size:22px}
+.cover .vol small{display:block;font-size:13px;margin-top:2px;opacity:.9}
+.kanshu{display:inline-block;margin-top:22px;background:var(--yellow);color:var(--ink);font-size:13px;font-weight:900;padding:2px 18px;letter-spacing:.12em}
+.scroll{margin:34px auto 0;width:22px;height:36px;border:2px solid #fff;border-radius:12px;position:relative}
+.scroll:after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;background:var(--yellow);border-radius:2px;animation:sc 1.6s infinite}
+@keyframes sc{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.scroll:after{animation:none}}
+
+/* sections */
+.sec{padding:64px 28px}
+.blue{background:var(--blue);color:#fff}
+.ink{background:var(--ink);color:#fff}
+.cream{background:var(--cream)}
+.slant-t{clip-path:polygon(0 0,100% 44px,100% 100%,0 100%);padding-top:108px;margin-top:-44px}
+.center{text-align:center}
+p+p{margin-top:1.3em}
+.lead{font-size:17px;font-weight:700;line-height:2.1}
+.big{font-size:clamp(25px,7vw,34px);font-weight:900;line-height:1.6;letter-spacing:.08em}
+.mid{font-size:20px;font-weight:900;line-height:1.75}
+.note{font-size:12px;opacity:.8;line-height:1.7}
+.sp{height:44px}.sp-s{height:24px}
+
+/* index */
+.index{padding:56px 28px 64px}
+.index h2{font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.index a{display:flex;align-items:baseline;gap:14px;padding:15px 4px;border-bottom:1px solid var(--ink);color:inherit;text-decoration:none;font-weight:700;font-size:17px}
+.index a .num{font-size:15px;color:var(--blue);min-width:86px}
+.index a:after{content:"↓";margin-left:auto;color:var(--blue)}
+.index a:hover,.index a:focus-visible{background:var(--yellow);outline:none}
+
+/* chapter head */
+.chap{background:var(--blue);color:#fff;padding:120px 28px 64px;margin-top:-1px;clip-path:polygon(0 44px,100% 0,100% 100%,0 100%);text-align:center}
+.chap.ink{background:var(--ink)}
+.chap .lbl{font-size:22px}
+.chap .ttl{background:var(--cream);color:var(--ink);margin:16px auto 0;padding:34px 16px;font-size:clamp(24px,6.6vw,32px);font-weight:900;letter-spacing:.1em;line-height:1.5;border-top:6px solid var(--yellow)}
+.chap .desc{margin-top:22px;font-size:14px;font-weight:700}
+
+/* talk */
+.talk{display:flex;align-items:flex-end;gap:12px;margin:26px 0}
+.talk.r{flex-direction:row-reverse}
+.talk .who{flex:0 0 84px;text-align:center;font-size:11px;font-weight:700;line-height:1.4}
+.talk .who svg{width:84px;height:auto;margin-bottom:2px}
+.bub{position:relative;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px;font-size:16px;line-height:1.7;margin-bottom:26px;flex:1}
+.bub:after{content:"";position:absolute;bottom:14px;left:-11px;width:18px;height:18px;background:#fff;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg)}
+.talk.r .bub:after{left:auto;right:-11px;border:0;border-right:2.5px solid var(--ink);border-top:2.5px solid var(--ink)}
+.bub.y{background:var(--yellow)}.bub.y:after{background:var(--yellow)}
+
+/* cards */
+.card{background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:6px;padding:22px 20px;box-shadow:6px 6px 0 var(--ink)}
+.blue .card,.ink .card{box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.card h3{font-size:19px;font-weight:900;line-height:1.5}
+.card+.card{margin-top:22px}
+.tag{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:1px 10px;letter-spacing:.1em;margin-bottom:8px}
+.tag.y{background:var(--yellow);color:var(--ink)}
+.tag.b{background:var(--blue)}
+
+/* definition */
+.def{border:3px solid #fff;padding:30px 18px;text-align:center;position:relative;margin-top:36px}
+.def .cap{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--yellow);color:var(--ink);font-size:13px;font-weight:900;padding:1px 16px;white-space:nowrap}
+
+/* vs */
+.vs .row{display:grid;grid-template-columns:84px 1fr;border-top:2px solid var(--ink)}
+.vs .row:last-child{border-bottom:2px solid var(--ink)}
+.vs .k{font-weight:900;font-size:17px;padding:16px 0;display:flex;align-items:center}
+.vs .v{padding:16px 0 16px 14px;font-size:14px;line-height:1.75;border-left:1px dashed var(--ink)}
+.vs .v b{display:block;font-size:15px}
+.vs .row.me{background:var(--yellow);margin:0 -12px;padding:0 12px}
+
+/* tools */
+.tool{position:relative;padding:26px 0 26px 66px;border-bottom:1px dashed rgba(255,255,255,.6)}
+.tool:last-of-type{border-bottom:0}
+.tool .n{position:absolute;left:0;top:24px;width:50px;height:50px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-size:26px;font-weight:900;letter-spacing:0}
+.tool h3{font-size:22px;font-weight:900;line-height:1.4}
+.tool .one{font-size:14px;font-weight:700;color:var(--yellow);margin:2px 0 8px}
+.tool p{font-size:15px;line-height:1.85}
+.tool .ex{margin-top:12px;background:rgba(255,255,255,.12);border-left:4px solid var(--yellow);padding:10px 14px;font-size:14px;line-height:1.75}
+
+/* timeline */
+.tl{position:relative;margin-left:8px;padding-left:28px;border-left:5px dotted var(--blue)}
+.tl .it{position:relative;padding-bottom:46px}
+.tl .it:last-child{padding-bottom:6px}
+.tl .it:before{content:"";position:absolute;left:-41px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--cream)}
+.tl .yr{font-size:30px;line-height:1.2;color:var(--ink)}
+.tl .yr small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;font-weight:700;margin-left:2px}
+.tl h3{font-size:19px;font-weight:900;color:var(--blue);line-height:1.5;margin:6px 0 4px}
+.tl p{font-size:15px;line-height:1.85}
+.tl .q{clear:both;display:inline-block;margin-top:10px;background:#fff;border:2px solid var(--ink);padding:4px 12px;font-size:14px;font-weight:700;line-height:1.6}
+.fig{float:right;width:112px;height:auto;margin:-6px 0 6px 10px}
+.bust{float:right;width:64px;margin:-4px 0 4px 10px}
+
+/* map */
+.base{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.base div{background:var(--yellow);color:var(--ink);text-align:center;padding:14px 4px;font-weight:900;font-size:16px;line-height:1.4;border:2.5px solid var(--ink)}
+.base small{display:block;font-size:11px;font-weight:700;margin-top:4px;line-height:1.5}
+.map{margin-top:10px}
+.map .m{display:grid;grid-template-columns:1fr 20px 128px;align-items:center;gap:6px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.5);font-size:14.5px;line-height:1.65}
+.map .m i{font-style:normal;color:var(--yellow);font-weight:900;text-align:center}
+.map .m b{background:#fff;color:var(--blue);text-align:center;padding:5px 2px;font-size:13.5px;font-weight:900;line-height:1.4}
+
+/* books */
+.theme{display:flex;align-items:center;gap:10px;margin:44px 0 18px;font-weight:900;font-size:18px}
+.theme:first-of-type{margin-top:8px}
+.theme:before,.theme:after{content:"";flex:1;height:2px;background:var(--ink)}
+.book{display:grid;grid-template-columns:64px 1fr;gap:16px;background:#fff;border:2.5px solid var(--ink);padding:18px 16px;box-shadow:5px 5px 0 var(--blue)}
+.book{color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+a.book:hover,a.book:focus-visible{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--blue);outline:none}
+.js a.book.rv.in:hover{transform:translate(-2px,-2px)}
+.amz{display:inline-block;margin-top:10px;background:var(--ink);color:#fff;font-size:12px;font-weight:900;padding:3px 14px;border-radius:99px;letter-spacing:.08em}
+.book+.book{margin-top:20px}
+.spine{background:var(--blue);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:900;letter-spacing:0;min-height:96px;border:2.5px solid var(--ink);border-left-width:7px}
+.spine.y{background:var(--yellow);color:var(--ink)}
+.spine.r{background:var(--red)}
+.spine.k{background:var(--ink)}
+.book h3{font-size:16.5px;font-weight:900;line-height:1.5}
+.book .au{font-size:12px;font-weight:700;opacity:.75;line-height:1.5;margin-top:2px}
+.book .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:11px;font-weight:700}
+.book .meta span{border:1.5px solid var(--ink);padding:0 8px;border-radius:99px;line-height:1.8}
+.book .meta .st{background:var(--ink);color:var(--yellow);letter-spacing:.1em}
+.book p{font-size:13.5px;line-height:1.75}
+.book .ask{margin-top:8px;background:var(--cream);padding:8px 10px;font-size:13px;font-weight:700;line-height:1.65}
+.book .ask:before{content:"立てられる問い";display:block;font-size:10px;color:var(--blue);letter-spacing:.14em}
+
+/* steps */
+.step{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;padding:22px 0;border-bottom:2px solid var(--ink)}
+.step .n{font-size:44px;line-height:1;color:var(--blue)}
+.step h3{font-size:18px;font-weight:900;line-height:1.5}
+.step p{font-size:14.5px;line-height:1.8;margin-top:4px}
+.ba{margin-top:30px}
+.ba .x,.ba .o{padding:18px 16px 18px;border:2.5px solid var(--ink);font-size:14.5px;line-height:1.85;position:relative;background:#fff}
+.ba .x{color:#555}
+.ba .o{background:var(--yellow);margin-top:34px}
+.ba .x:before,.ba .o:before{position:absolute;top:-14px;left:12px;font-size:12px;font-weight:900;padding:0 12px;color:#fff;letter-spacing:.1em}
+.ba .x:before{content:"✕ 感想文で終わる例";background:#777}
+.ba .o:before{content:"◎ 問いに変換した例";background:var(--blue)}
+.ba .arrow{text-align:center;font-size:26px;font-weight:900;line-height:1;margin-top:12px;color:var(--blue)}
+
+/* list */
+.todo li{list-style:none;position:relative;padding:12px 0 12px 34px;border-bottom:1px dashed rgba(255,255,255,.55);font-size:15px;line-height:1.75}
+.todo li:before{content:"";position:absolute;left:2px;top:17px;width:18px;height:18px;border:2.5px solid var(--yellow);border-radius:3px}
+.todo li b{color:var(--yellow)}
+.cream .todo li,.paper .todo li{border-color:var(--ink)}
+.cream .todo li:before{border-color:var(--blue)}
+
+/* interview */
+.iq{background:#fff;color:var(--ink);border:2.5px solid var(--ink);padding:18px 16px 16px 60px;position:relative}
+.iq+.iq{margin-top:16px}
+.iq .n{position:absolute;left:14px;top:14px;font-size:30px;font-weight:900;color:var(--blue);line-height:1.2;letter-spacing:0}
+.iq h3{font-size:16.5px;font-weight:900;line-height:1.55}
+.iq p{font-size:13.5px;line-height:1.75;margin-top:6px;color:#333}
+.iq p:before{content:"考えるヒント｜";font-weight:900;color:var(--blue)}
+
+/* vertical statement */
+.vert{writing-mode:vertical-rl;margin:0 auto;font-size:21px;font-weight:900;line-height:2.1;letter-spacing:.16em;height:15em;text-align:left}
+.vert .hl{color:var(--yellow)}
+
+/* ending */
+.end{background:var(--blue);color:#fff;padding:120px 28px 72px;clip-path:polygon(0 44px,100% 0,100% 100%,0 100%);margin-top:-1px;text-align:center}
+footer{background:var(--ink);color:#fff;text-align:center;padding:28px 20px;font-size:11px;letter-spacing:.12em;line-height:1.9}
+footer a{color:var(--yellow)}
+.top{display:inline-block;margin-top:40px;color:#fff;border:2px solid #fff;padding:6px 26px;border-radius:99px;font-weight:700;font-size:13px;text-decoration:none}
+.top:hover,.top:focus-visible{background:#fff;color:var(--blue);outline:none}
+/* 建築学部編：方眼紙と図版 */
+.cover,.chap:not(.ink),.end{background-image:linear-gradient(rgba(255,255,255,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.075) 1px,transparent 1px);background-size:22px 22px}
+.zu{margin:18px 0 0}
+.zu svg{display:block;width:100%;height:auto;border:2.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.zu figcaption{font-size:12.5px;line-height:1.7;margin-top:16px;color:#444}
+.zu figcaption span{display:block;font-size:11px;color:#777;margin-top:2px}
+.skyline{display:block;width:78%;max-width:300px;margin:18px auto 26px}
+.srcs{background:var(--paper);padding:36px 24px 30px;font-size:12.5px;line-height:1.75;border-top:6px solid var(--ink)}
+.srcs h2{font-size:17px;font-weight:900;letter-spacing:.12em;margin-bottom:10px}
+.srcs ul{padding-left:1.2em}
+.srcs li{margin-bottom:6px;overflow-wrap:anywhere}
+.srcs a{color:var(--blue);margin-left:.4em}
+.srcs p{margin-top:10px;color:#555;font-size:11.5px}
+.cover h1 span{font-size:.86em;white-space:nowrap;letter-spacing:.02em}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="建築は「デザインの勉強」じゃない。｜総合型選抜・建築学部志望者のための入門冊子">
+<meta property="og:description" content="総合型選抜で建築学部・建築学科を志望する受験生のための入門冊子。建築学の考え方、分野マップ、読んでおきたい12冊、本を志望理由書に変える方法まで。">
+<meta property="og:site_name" content="年内入試攻略まるごとゼミ">
+<meta property="og:url" content="https://nennai-zemi.pages.dev/kenchiku">
+<meta property="og:image" content="https://nennai-zemi.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="年内入試攻略まるごとゼミ　年内入試のアレやコレ、ここに全部あります。">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nennai-zemi.pages.dev/og.jpg">
+<link rel="stylesheet" href="/sheet.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "建築学部の総合型選抜対策｜建築は「デザインの勉強」じゃない。", "description": "総合型選抜で建築学部・建築学科を志望する受験生のための入門冊子。建築学の考え方、分野マップ、読んでおきたい12冊、本を志望理由書に変える方法まで。", "image": "https://nennai-zemi.pages.dev/og.jpg", "datePublished": "2026-11-28T23:30:00+09:00", "dateModified": "2026-11-28T23:30:00+09:00", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://nennai-zemi.pages.dev/about#person", "name": "総合型選抜9年選手", "url": "https://nennai-zemi.pages.dev/about", "description": "総合型選抜専門塾のトップ講師として8年勤務。1,000人以上の授業を行い、合格をサポート。", "sameAs": ["https://note.com/sougougataao", "https://x.com/ningentoha0724", "https://www.threads.com/@sougougatao"]}, "publisher": {"@type": "Organization", "@id": "https://nennai-zemi.pages.dev/#org", "name": "年内入試攻略まるごとゼミ", "url": "https://nennai-zemi.pages.dev/", "logo": "https://nennai-zemi.pages.dev/favicon.png", "founder": {"@id": "https://nennai-zemi.pages.dev/about#person"}}, "mainEntityOfPage": "https://nennai-zemi.pages.dev/kenchiku"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://nennai-zemi.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "学部別の攻略法", "item": "https://nennai-zemi.pages.dev/#gakubu"}, {"@type": "ListItem", "position": 3, "name": "建築学部の総合型選抜対策｜建築は「デザインの勉強」じゃない。"}]}]}</script>
+<style>.sitelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.4em;margin:1.2em auto 0;padding:0;font-size:.8rem;letter-spacing:.08em;line-height:1.8}.sitelinks a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>
+</head>
+<body>
+<canvas id="sumi" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+<div class="bar" id="bar"></div>
+
+<!-- character symbols (all original, fictional) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 受験生 ケイ -->
+    <symbol id="c-kei" viewBox="0 0 120 132">
+      <path d="M22 132c2-20 16-28 38-28s36 8 38 28z" fill="#fff" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 108l10 10 10-10" fill="none" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 90v16q10 8 20 0V90" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="29" cy="64" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="91" cy="64" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M30 58c0-26 12-40 30-40s30 14 30 40c0 22-12 40-30 40S30 80 30 58z" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M27 56C22 26 40 8 62 10c22 2 36 18 31 46-3-10-8-17-15-22-4 6-10 9-16 10 2-3 3-6 3-9-8 8-22 12-32 12-3 3-5 6-6 9z" fill="#121212"/>
+      <path d="M42 56q6-4 12-1M66 55q6-3 12 1" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="48" cy="65" r="3.2" fill="#121212"/><circle cx="72" cy="65" r="3.2" fill="#121212"/>
+      <path d="M59 68q-3 7 1 9" fill="none" stroke="#121212" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M51 84q9 6 18 0" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <!-- 受験生 ミオ -->
+    <symbol id="c-mio" viewBox="0 0 120 132">
+      <path d="M22 132c2-20 16-28 38-28s36 8 38 28z" fill="#fff" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M24 50C22 22 40 8 60 8s38 14 36 42c-1 18 2 34 4 44H20c2-10 5-26 4-44z" fill="#121212"/>
+      <path d="M50 90v16q10 8 20 0V90" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M31 58c0-24 12-36 29-36s29 12 29 36c0 22-12 40-29 40S31 80 31 58z" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M30 56c2-22 12-34 30-36 18 2 28 14 30 36-10-4-18-12-22-22-8 12-24 20-38 22z" fill="#121212"/>
+      <path d="M42 62q6-5 12 0M66 62q6-5 12 0" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="48" cy="68" r="3" fill="#121212"/><circle cx="72" cy="68" r="3" fill="#121212"/>
+      <path d="M53 84q7 5 14 0" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="40" cy="78" r="4" fill="none" stroke="#121212" stroke-width="1.5" stroke-dasharray="2 2"/>
+      <circle cx="80" cy="78" r="4" fill="none" stroke="#121212" stroke-width="1.5" stroke-dasharray="2 2"/>
+    </symbol>
+    <!-- 先生 -->
+    <symbol id="c-sensei" viewBox="0 0 120 132">
+      <path d="M20 132c2-20 16-28 40-28s38 8 40 28z" fill="#121212" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M48 104l12 16 12-16z" fill="#fff" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 90v14q10 8 20 0V90" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="29" cy="64" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="91" cy="64" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M30 58c0-26 12-40 30-40s30 14 30 40c0 24-12 40-30 40S30 82 30 58z" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M28 50C24 24 42 10 60 10c20 0 36 12 32 40-4-12-12-20-26-22-14-2-28 2-38 22z" fill="#121212"/>
+      <rect x="36" y="56" width="20" height="16" rx="5" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <rect x="64" y="56" width="20" height="16" rx="5" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M56 62h8M36 62l-6-2M84 62l6-2" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="46" cy="64" r="2.6" fill="#121212"/><circle cx="74" cy="64" r="2.6" fill="#121212"/>
+      <path d="M48 82q12 9 24 0" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 76q-2 6 2 10M80 76q2 6-2 10" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <!-- 面接官 -->
+    <symbol id="c-mensetsu" viewBox="0 0 120 132">
+      <path d="M20 132c2-20 16-28 40-28s38 8 40 28z" fill="#fff" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M56 106h8l3 22h-14z" fill="#121212"/>
+      <path d="M50 90v14q10 8 20 0V90" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="29" cy="66" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="91" cy="66" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M30 56c0-26 12-40 30-40s30 14 30 40c0 26-12 42-30 42S30 82 30 56z" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M29 58c-4-14 0-28 8-34-2 10-3 22-2 30zM91 58c4-14 0-28-8-34 2 10 3 22 2 30z" fill="#121212"/>
+      <path d="M44 22q16-8 32 0" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round"/>
+      <path d="M38 52l16 3M82 52l-16 3" fill="none" stroke="#121212" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="47" cy="64" r="8" fill="#fff" stroke="#121212" stroke-width="2.5"/>
+      <circle cx="73" cy="64" r="8" fill="#fff" stroke="#121212" stroke-width="2.5"/>
+      <path d="M55 64h10" stroke="#121212" stroke-width="2.5"/>
+      <circle cx="47" cy="65" r="2.4" fill="#121212"/><circle cx="73" cy="65" r="2.4" fill="#121212"/>
+      <path d="M50 86h20" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 78q4 4 2 10M80 78q-4 4-2 10" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+<symbol id="f-col" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#f2a65e" stroke="#121212" stroke-width="2.5"/><g fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 18h28M20 22h24" /><path d="M24 22v24M30 22v24M34 22v24M40 22v24"/><path d="M20 46h24M16 50h32"/><path d="M18 18q-4-4 0-6h28q4 2 0 6" fill="#fff"/></g></symbol>
+<symbol id="f-pagoda" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#f2a65e" stroke="#121212" stroke-width="2.5"/><g fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M32 10v6"/><path d="M20 22h24l-4-6H24z" fill="#fff"/><path d="M18 32h28l-5-6H23z" fill="#fff"/><path d="M16 42h32l-6-6H22z" fill="#fff"/><path d="M24 42v8h16v-8M14 50h36"/></g></symbol>
+<symbol id="f-glass" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#f2a65e" stroke="#121212" stroke-width="2.5"/><g fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 48V32a20 16 0 0 1 40 0v16z" fill="#fff"/><path d="M22 48V22M32 48V16M42 48V22M12 38h40"/><path d="M10 48h44"/></g></symbol>
+<symbol id="f-cube" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#f2a65e" stroke="#121212" stroke-width="2.5"/><g fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M32 14l16 9v18l-16 9-16-9V23z" fill="#fff"/><path d="M16 23l16 9 16-9M32 32v18"/></g></symbol>
+<symbol id="f-quake" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#f2a65e" stroke="#121212" stroke-width="2.5"/><g fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 46V30l12-10 12 10v16z" fill="#fff"/><path d="M27 46v-8h10v8"/><path d="M8 52l6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4"/><path d="M12 28l-3-3M52 28l3-3M12 36H8M52 36h4"/></g></symbol>
+<symbol id="f-slab" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#f2a65e" stroke="#121212" stroke-width="2.5"/><g fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 50V20h14v30M36 50V14h14v36" fill="#fff"/><path d="M18 26h6M18 32h6M18 38h6M40 20h6M40 26h6M40 32h6M10 50h44"/><path d="M43 36l-3 5 4 3-3 6"/></g></symbol>
+<symbol id="f-brace" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#f2a65e" stroke="#121212" stroke-width="2.5"/><g fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="32" height="32" fill="#fff"/><path d="M16 16l32 32M48 16L16 48"/><path d="M12 48h40"/></g></symbol>
+<symbol id="f-leaf" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#f2a65e" stroke="#121212" stroke-width="2.5"/><g fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 48V32l14-12 14 12v16z" fill="#fff"/><path d="M32 44c-6-2-8-8-4-14 6 0 10 4 8 10-1 2-2 3-4 4zM32 44l2-8"/><path d="M44 14v6M50 20h-4M48 16l-3 3"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="page" id="top">
+<a class="home" href="/">← 年内入試攻略まるごとゼミ トップ</a>
+<header class="cover"><span class="series">総合型選抜｜学部別・学問入門</span>
+<div class="faces" aria-hidden="true"><svg viewBox="0 0 120 132"><use href="#c-mio"/></svg><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg><svg viewBox="0 0 120 132"><use href="#c-kei"/></svg><svg viewBox="0 0 120 132"><use href="#c-mensetsu"/></svg></div>
+<h1>建築は<br><span>「デザインの勉強」</span><br>じゃない。</h1>
+<p class="sub">建築学部を志望する君が<br>出願前に知っておきたいこと</p>
+<p class="vol num">Architecture<small>建築学部編</small></p>
+<p class="kanshu">監修｜総合型選抜9年選手</p>
+<div class="scroll" aria-hidden="true"></div></header>
+<nav class="index" aria-label="目次"><h2 class="num">Index</h2>
+<a href="#c1"><span class="num">Chapter 1</span>その志望理由、「建物が好き」だけ？</a>
+<a href="#c2"><span class="num">Chapter 2</span>空間を読む「5つの道具」</a>
+<a href="#c3"><span class="num">Chapter 3</span>2000年を3分で</a>
+<a href="#c4"><span class="num">Chapter 4</span>君の関心はどの分野？</a>
+<a href="#c5"><span class="num">Chapter 5</span>読んでおきたい12冊</a>
+<a href="#c6"><span class="num">Chapter 6</span>読んだ本を志望理由書に変える</a>
+<a href="#c7"><span class="num">Chapter 7</span>数学と製図と資格の話</a>
+<a href="#c8"><span class="num">Chapter 8</span>面接で聞かれる7つの問い</a></nav>
+<section class="chap" id="c1"><div class="lbl num">Chapter 1</div><h2 class="ttl rv">その志望理由、<br>「建物が好き」<br>だけ？</h2><p class="desc">まず、いちばん多い失敗から。</p></section>
+<section class="sec cream"><div class="talk rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-mio"/></svg>受験生 ミオ</div><div class="bub hand">小さいころから建物を見るのが好きで、おしゃれな家を設計する建築家になりたいので、建築学部を志望します！</div></div><div class="talk r rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-mensetsu"/></svg>面接官</div><div class="bub hand">その家には、どんな人が住むのですか？ その人の暮らしの、何を良くしたいのですか？</div></div><div class="talk rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-mio"/></svg>受験生 ミオ</div><div class="bub hand">……えっと……</div></div><div class="sp-s"></div><p class="big center rv">建築は、<br><mark>「形」ではなく<br>「暮らし」から始まる。</mark></p><div class="sp-s"></div>
+<p class="rv">建築学部の志望理由書でよく見るのが、「建物が好き」「おしゃれな空間をつくりたい」「有名な建築家にあこがれた」という言葉だけで組み立てられた文章だ。</p>
+<p class="rv">きっかけとしては十分。でもそれだけでは、見た目の話で止まっている。大学の先生が知りたいのは、<b>君が「誰のために、どんな場所を、なぜつくりたいのか」</b>だ。</p></section>
+<section class="sec blue"><p class="center lead rv">では、建築学とは何か。</p>
+<div class="def rv pop"><span class="cap">ひとことで言うと</span><p class="big">人が過ごす場所を<br>安全で、使いやすく、<br>美しいかたちに<br><mark>まとめる学び</mark></p></div><div class="sp"></div>
+<p class="rv">家、学校、病院、駅、公園。人は一日のほとんどを、誰かがつくった場所で過ごしている。その場所が使いにくければ、暮らしは毎日少しずつ苦しくなる。</p>
+<p class="rv">建築は、絵を描くだけの仕事ではない。地震に耐える<mark>構造</mark>、暑さや寒さを防ぐ<mark>環境</mark>、法律やお金、そこに住む人の気持ち。全部をひとつの形にまとめるのが建築だ。</p>
+<p class="rv">だから建築学部には、美術に近い授業と、物理や数学に近い授業が、同じ時間割の中に並んでいる。</p></section>
+<section class="sec"><p class="mid center rv">同じ「小学校」を見ても、<br>問いがこれだけ違う。</p><div class="sp-s"></div>
+<div class="vs rv">
+<div class="row me"><div class="k">建築学</div><div class="v"><b>空間と人を見る</b>子どもが自然に集まるのはどこか。光、動線、構造、法律をまとめて、校舎のかたちを決める。</div></div>
+<div class="row"><div class="k">土木工学</div><div class="v"><b>まちの土台を見る</b>通学路、橋、上下水道、堤防。地域全体を支えるインフラを、どう整え、どう守るか。</div></div>
+<div class="row"><div class="k">教育学</div><div class="v"><b>学びを見る</b>どんな授業や関係が子どもを育てるか。校舎は、その条件のひとつにすぎない。</div></div></div>
+<p class="note rv" style="margin-top:14px">※建築を学べる場所は大きく3つのタイプがある。構造や環境まで幅広く学ぶ工学系（工学部・理工学部の建築学科、建築学部）、デザインと表現を重んじる芸術系（美術大学の建築学科など）、住まいと暮らしから考える生活科学系（住居学）。入試の形も授業の中身も大きく違うので、志望校の科目表は必ず自分で確認しよう。</p><div class="talk r rv" style="margin-top:36px"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">「かっこいい建物をつくりたい」を「この人たちの、この困りごとを、空間で解きたい」に言い換えられたら、もう入り口に立っているよ。</div></div></section>
+<section class="chap" id="c2"><div class="lbl num">Chapter 2</div><h2 class="ttl rv">空間を読む<br>「5つの道具」</h2><p class="desc">この5つで建物を見ると、<br>志望理由書の語彙が変わる。</p></section>
+<section class="sec cream" style="padding-top:28px"><p class="lead center rv">1枚の断面図に、5つの道具が入っている。</p>
+<figure class="zu rv"><svg viewBox="0 0 340 250" role="img" aria-label="家の断面図。太陽の光、風の通り道、屋根から地面へ流れる力、人の体の大きさ、となりの木と敷地が描かれている">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#121212"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d9480f"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v8" stroke="#121212" stroke-width="1.4"/></pattern></defs>
+<rect x="0" y="0" width="340" height="250" fill="#fffdf7"/>
+<g stroke="#121212" stroke-opacity=".08"><path d="M0 25h340M0 50h340M0 75h340M0 100h340M0 125h340M0 150h340M0 175h340M0 200h340M0 225h340M25 0v250M50 0v250M75 0v250M100 0v250M125 0v250M150 0v250M175 0v250M200 0v250M225 0v250M250 0v250M275 0v250M300 0v250M325 0v250"/></g>
+<circle cx="40" cy="38" r="15" fill="var(--yellow)" stroke="#121212" stroke-width="2.2"/><path d="M40 14v-6M40 68v-6M16 38h-6M70 38h-6M23 21l-4-4M61 59l-4-4M57 21l4-4" stroke="#121212" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M58 54L132 128" stroke="#121212" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<path d="M14 150q18-8 36 0t36 0" fill="none" stroke="#121212" stroke-width="2"/><path d="M90 150h20" stroke="#121212" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M140 156h90" stroke="#121212" stroke-width="1.6" stroke-dasharray="3 4" marker-end="url(#ah)"/>
+<path d="M234 156h18" stroke="#121212" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="110" y="208" width="166" height="14" fill="url(#hatch)" stroke="#121212" stroke-width="2"/>
+<path d="M0 208h340" stroke="#121212" stroke-width="2.5"/>
+<path d="M0 214h108M278 214h62" stroke="#121212" stroke-width="1" stroke-opacity=".5"/>
+<path d="M118 208V110l75-52 75 52v98" fill="none" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+<path d="M106 118l87-62 87 62" fill="none" stroke="#121212" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M118 140h150" stroke="#121212" stroke-width="2.5"/>
+<rect x="128" y="146" width="12" height="30" fill="#cfe3ec" stroke="#121212" stroke-width="2"/>
+<rect x="246" y="146" width="12" height="30" fill="#cfe3ec" stroke="#121212" stroke-width="2"/>
+<rect x="128" y="116" width="10" height="18" fill="#cfe3ec" stroke="#121212" stroke-width="2"/>
+<g stroke="#121212" stroke-width="2.2" fill="#fff"><circle cx="196" cy="167" r="5.5"/><path d="M196 173v20M196 193l-6 14M196 193l6 14M196 179l-8 8M196 179l8 8" fill="none" stroke-linecap="round"/></g>
+<path d="M214 166v41" stroke="#121212" stroke-width="1.2"/><path d="M210 166h8M210 207h8" stroke="#121212" stroke-width="1.2"/>
+<path d="M163 66v36M163 102v100" stroke="#d9480f" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ahr)"/>
+<path d="M223 66v136" stroke="#d9480f" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ahr)"/>
+<g stroke="#121212" stroke-width="2.2"><path d="M306 208v-34" /><circle cx="306" cy="160" r="18" fill="#bcd6a4"/><circle cx="294" cy="172" r="11" fill="#bcd6a4"/><circle cx="318" cy="172" r="11" fill="#bcd6a4"/></g>
+<g font-family="Zen Kaku Gothic New,sans-serif" font-weight="900" font-size="12" fill="#121212">
+<circle cx="193" cy="30" r="10" fill="var(--yellow)" stroke="#121212" stroke-width="2"/><text x="193" y="34.5" text-anchor="middle">1</text><text x="207" y="34">用・強・美</text>
+<circle cx="182" cy="186" r="9" fill="var(--yellow)" stroke="#121212" stroke-width="2"/><text x="182" y="190.5" text-anchor="middle" font-size="11">2</text>
+<circle cx="328" cy="134" r="9" fill="var(--yellow)" stroke="#121212" stroke-width="2"/><text x="328" y="138.5" text-anchor="middle" font-size="11">3</text>
+<circle cx="146" cy="84" r="9" fill="var(--yellow)" stroke="#121212" stroke-width="2"/><text x="146" y="88.5" text-anchor="middle" font-size="11">4</text>
+<circle cx="88" cy="96" r="9" fill="var(--yellow)" stroke="#121212" stroke-width="2"/><text x="88" y="100.5" text-anchor="middle" font-size="11">5</text>
+</g>
+<g font-family="Zen Kaku Gothic New,sans-serif" font-weight="700" font-size="10" fill="#121212"><text x="160" y="240">②人の大きさ</text><text x="244" y="242">③敷地とまわり</text><text x="12" y="240">⑤光・風・熱</text><text x="16" y="124" font-size="9.5">夏の高い日差し</text><text x="14" y="166" font-size="9.5">風</text><text x="168" y="132" fill="#d9480f" font-size="9.5">④力の流れ</text></g>
+</svg><figcaption>建物の中を縦に切った図を「断面図」という。建築学科では、平面図・立面図と並んで最初に描き方を習う図面のひとつ。<span>図：オリジナル</span></figcaption></figure></section>
+<section class="sec blue" style="padding-top:20px"><div class="tool rv"><span class="n">①</span><h3>用・強・美</h3><p class="one">よい建築の、3つの条件</p><p>使いやすいか（用）、壊れないか（強）、美しいか（美）。約2000年前、古代ローマのウィトルウィウスが『建築十書』で挙げた条件だ。どれか1つだけでは、建築にならない。</p><p class="ex">見た目は美しいけれど、冬に寒すぎる家は、よい建築と言えるのか。</p></div><div class="tool rv"><span class="n">②</span><h3>スケール</h3><p class="one">人の体が、ものさしになる</p><p>階段の段の高さ、廊下の幅、天井の高さ。建築の寸法は、人の体と動きから決まる。同じ広さの部屋でも、天井の高さや窓の位置で、感じ方はまったく変わる。</p><p class="ex">教室の天井が今の半分の高さだったら、授業の空気はどう変わるか。</p></div><div class="tool rv"><span class="n">③</span><h3>敷地</h3><p class="one">建物は、場所から考える</p><p>日当たり、風、地盤、まわりの建物、町の歴史。同じ設計図でも、どこに建てるかで答えは変わる。建築家は描く前に、まず歩いて場所を読む。</p><p class="ex">君の家の窓は、なぜその向きについているのか。</p></div><div class="tool rv"><span class="n">④</span><h3>力の流れ</h3><p class="one">重さは、屋根から地面へ流れる</p><p>建物は、自分の重さ、人や家具、雪、風、地震の力を受けとめ、柱や梁（はり）や壁を通して地面に逃がす。その流れを計算で確かめるのが構造力学だ。</p><p class="ex">体育館の大きな屋根は、なぜ真ん中に柱がなくても落ちてこないのか。</p></div><div class="tool rv"><span class="n">⑤</span><h3>光・風・熱</h3><p class="one">目に見えないものも、設計する</p><p>日差しをどう入れ、どう遮るか。風をどう通すか。暑さと寒さをどう防ぐか。エネルギーを使いすぎない建物は、いま建築でいちばん大きなテーマのひとつだ。</p><p class="ex">エアコンのない時代の日本の家は、夏をどうしのいでいたのか。</p></div></section>
+<section class="sec ink center"><div class="vert rv"><span class="hl">「そこは誰が、<br>　どう使う場所？」</span><br>と問えた瞬間、<br>君の関心は<br>建築の学びになる。</div></section>
+<section class="chap" id="c3"><div class="lbl num">Chapter 3</div><h2 class="ttl rv">2000年を3分で</h2><p class="desc">建築は「神と王のための記念碑」から<br>「みんなの暮らしと地球」へと広がってきた。</p></section>
+<section class="sec cream"><div class="tl"><div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#f-col"/></svg><div class="yr num">BC 1<small>世紀ごろ</small></div><h3>ウィトルウィウス『建築十書』</h3><p>古代ローマの建築家が書いた、まとまった形で残る最古の建築書とされる。建物は「強さ・用・美」をそなえるべきだと説いた。</p><span class="q">問い｜よい建築の条件は、時代で変わるのか？</span></div><div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#f-pagoda"/></svg><div class="yr num">7<small>世紀ごろ</small></div><h3>法隆寺</h3><p>奈良にある、現存する世界最古の木造建築群。いまの金堂や五重塔は、7世紀後半から8世紀初めごろに建てられたと考えられている。</p><span class="q">問い｜木の建物は、なぜ1300年ももつのか？</span></div><div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#f-glass"/></svg><div class="yr num">1851<small>年</small></div><h3>水晶宮（クリスタル・パレス）</h3><p>ロンドン万国博覧会の会場。鉄とガラスの部品を工場でそろえ、現場で組み立てて、巨大な建物を短い期間で完成させた。</p><span class="q">問い｜工場でつくる建築は、何を変えたのか？</span></div><div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#f-cube"/></svg><div class="yr num">1919<small>年</small></div><h3>バウハウス開校</h3><p>ドイツに、建築と工芸と美術をまとめて教える学校ができた。初代校長は建築家のヴァルター・グロピウス。飾りを減らし、工業でつくれる形を探った。</p><span class="q">問い｜デザインは、誰のためのものか？</span></div><div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#f-quake"/></svg><div class="yr num">1923<small>年</small></div><h3>関東大震災</h3><p>東京と横浜を中心に、多くの建物が倒れ、燃えた。翌1924年、当時の市街地建築物法が改められ、地震の力を計算に入れる規定が加わった。</p><span class="q">問い｜地震の国で、どこまで強くつくるべきか？</span></div><div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#f-slab"/></svg><div class="yr num">1972<small>年</small></div><h3>巨大団地の爆破解体</h3><p>アメリカ・セントルイスの公営団地プルーイット・アイゴーが、完成から20年もたたずに取り壊され始めた。合理的な計画のはずの団地は、荒れ果てていた。のちに「近代建築が死んだ日」と呼ばれる。</p><span class="q">問い｜設計は、人の暮らしをどこまで決めてしまうのか？</span></div><div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#f-brace"/></svg><div class="yr num">1981<small>年</small></div><h3>新しい耐震基準</h3><p>建築基準法の施行令が改められ、いまの耐震基準ができた。1995年の阪神・淡路大震災では、1981年より前に建てられた建物に被害が大きく、新しい基準の建物の被害は少なかった。</p><span class="q">問い｜古い建物の安全を、誰が、どう守るのか？</span></div><div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#f-leaf"/></svg><div class="yr num">2025<small>年</small></div><h3>新築に省エネ義務</h3><p>4月から、原則すべての新しい建物（住宅もそれ以外も）に、国の省エネ基準を満たすことが義務づけられた。満たさない計画には、建てる許可が出ない。</p><span class="q">問い｜建物は、地球に対して何ができるのか？</span></div></div><div class="sp"></div><p class="mid center rv">流れをひとことで言えば、<br><mark>「記念碑をつくる技術」から<br>「暮らしと地球を<br>守る技術」へ。</mark></p><div class="talk r rv" style="margin-top:30px"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">地震や災害のニュースを見たら、この年表のどの問いの続きなのかを考えてみよう。</div></div></section>
+<section class="chap" id="c4"><div class="lbl num">Chapter 4</div><h2 class="ttl rv">君の関心は<br>どの分野？</h2><p class="desc">「建築」はひとつじゃない。<br>自分の居場所を見つけよう。</p></section>
+<section class="sec blue" style="padding-top:24px"><p class="lead center rv">まず、全員が学ぶ3つの土台。</p><div class="sp-s"></div>
+<div class="base rv"><div>設計製図<small>手と模型と<br>CADで描く</small></div><div>構造力学<small>数学と物理で<br>確かめる</small></div><div>建築史<small>名作と町を<br>知る</small></div></div>
+<div class="sp"></div><p class="lead center rv">その上に、テーマ別の分野が広がる。</p><div class="map"><div class="m rv"><span>人が集まりたくなる場所は、どう生まれるのか</span><i>→</i><b>建築設計<br>（意匠）</b></div><div class="m rv"><span>学校や病院の使いやすさは、何で決まるのか</span><i>→</i><b>建築計画</b></div><div class="m rv"><span>地震で倒れない建物を、どうつくるか</span><i>→</i><b>構造・耐震</b></div><div class="m rv"><span>夏は涼しく、冬は暖かい家にするには</span><i>→</i><b>建築環境</b></div><div class="m rv"><span>空気、水、電気を、建物にどう組み込むか</span><i>→</i><b>建築設備</b></div><div class="m rv"><span>木やコンクリートを、どう長持ちさせるか</span><i>→</i><b>材料・施工</b></div><div class="m rv"><span>古い建物や空き家を、どう生かすか</span><i>→</i><b>保存・再生<br>リノベーション</b></div><div class="m rv"><span>人口が減る町に、どう住みつづけるか</span><i>→</i><b>都市計画<br>まちづくり</b></div><div class="m rv"><span>災害のあと、暮らしの場をどう立て直すか</span><i>→</i><b>防災・復興</b></div><div class="m rv"><span>家族の形が変わると、住まいはどう変わるか</span><i>→</i><b>住居学</b></div></div><div class="sp"></div><div class="card rv"><span class="tag b">やってみよう</span><h3>志望校の研究室一覧を開き、<br>「計画・構造・環境」で分けて数える。</h3><p style="font-size:14.5px;margin-top:8px">建築学科の研究室は、だいたいこの3つの系統に分かれる。どこに先生が多いかで、その大学の色が見える。学生の卒業設計（4年間の集大成の作品）を公開している大学も多いので、あわせて見ておこう。</p></div></section>
+<section class="chap" id="c5"><div class="lbl num">Chapter 5</div><h2 class="ttl rv">読んでおきたい<br>12冊</h2><p class="desc">全部読まなくていい。<br>関心に近い2冊を、深く。</p></section>
+<section class="sec cream" style="padding-top:28px"><p class="note center rv">カードをタップするとAmazonの検索結果が開きます。難易度は★が多いほど歯ごたえあり。読了時間は高校生が読む場合のおおよその目安。</p>
+<div class="theme rv">最初の一冊</div><a class="book rv" href="https://www.amazon.co.jp/s?k=%E5%BB%BA%E7%AF%89%E5%AE%B6%E3%81%AB%E3%81%AA%E3%82%8A%E3%81%9F%E3%81%84%E5%90%9B%E3%81%B8%20%E9%9A%88%E7%A0%94%E5%90%BE" target="_blank" rel="noopener"><div class="spine ">①</div><div><h3>建築家になりたい君へ</h3><p class="au">隈研吾（河出書房新社）</p><div class="meta"><span class="st">★☆☆</span><span>約2時間</span></div><p>中高生に向けて、建築家が自分の子ども時代から仕事の考え方までを語る。迷ったらここから。</p><p class="ask">建築家は、何を考えて形を決めているのか？</p><span class="amz">Amazonで見る →</span></div></a><a class="book rv" href="https://www.amazon.co.jp/s?k=%E5%BB%BA%E7%AF%89%E5%AE%B6%20%E5%AE%89%E8%97%A4%E5%BF%A0%E9%9B%84%20%E6%96%B0%E6%BD%AE%E7%A4%BE" target="_blank" rel="noopener"><div class="spine ">②</div><div><h3>建築家 安藤忠雄</h3><p class="au">安藤忠雄（新潮社）</p><div class="meta"><span class="st">★☆☆</span><span>約5時間</span></div><p>独学で建築家になった著者の自伝。住宅から美術館まで、ひとつずつの仕事で何と戦ってきたかがわかる。</p><p class="ask">建築家に、学歴や才能より必要なものは何か？</p><span class="amz">Amazonで見る →</span></div></a><div class="theme rv">住まいと感覚</div><a class="book rv" href="https://www.amazon.co.jp/s?k=%E5%BB%BA%E7%AF%89%E5%AE%B6%E3%81%AF%E4%BD%8F%E5%AE%85%E3%81%A7%E4%BD%95%E3%82%92%E8%80%83%E3%81%88%E3%81%A6%E3%81%84%E3%82%8B%E3%81%AE%E3%81%8B%20PHP%E6%96%B0%E6%9B%B8" target="_blank" rel="noopener"><div class="spine y">③</div><div><h3>建築家は住宅で何を考えているのか</h3><p class="au">東京大学建築デザイン研究室 編（PHP新書）</p><div class="meta"><span class="st">★★☆</span><span>約4時間</span></div><p>実際に建てられた住宅を例に、建築家が家族や敷地とどう向き合ったかを解説する。</p><p class="ask">「よい家」の条件は、住む人によってどこまで変わるのか？</p><span class="amz">Amazonで見る →</span></div></a><a class="book rv" href="https://www.amazon.co.jp/s?k=%E9%99%B0%E7%BF%B3%E7%A4%BC%E8%AE%83%20%E8%B0%B7%E5%B4%8E%E6%BD%A4%E4%B8%80%E9%83%8E" target="_blank" rel="noopener"><div class="spine y">④</div><div><h3>陰翳礼讃</h3><p class="au">谷崎潤一郎（中公文庫ほか）</p><div class="meta"><span class="st">★★☆</span><span>約2時間</span></div><p>日本の家の薄暗さにこそ美しさがある、と説いた随筆。建築学科の授業でもよく名前が挙がる。</p><p class="ask">明るく快適な家は、何かを失っていないか？</p><span class="amz">Amazonで見る →</span></div></a><a class="book rv" href="https://www.amazon.co.jp/s?k=%E5%BB%BA%E7%AF%89%E3%82%92%E6%B0%97%E6%8C%81%E3%81%A1%E3%81%A7%E8%80%83%E3%81%88%E3%82%8B%20%E5%A0%80%E9%83%A8%E5%AE%89%E5%97%A3" target="_blank" rel="noopener"><div class="spine y">⑤</div><div><h3>建築を気持ちで考える</h3><p class="au">堀部安嗣（TOTO出版）</p><div class="meta"><span class="st">★☆☆</span><span>約3時間</span></div><p>住宅を多く手がける建築家が、旅で出会った建物を写真と文章でたどり、心地よさの正体を探る。</p><p class="ask">「なんとなく落ち着く」を、言葉にできるか？</p><span class="amz">Amazonで見る →</span></div></a><div class="theme rv">まちと都市</div><a class="book rv" href="https://www.amazon.co.jp/s?k=%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E5%A4%A7%E9%83%BD%E5%B8%82%E3%81%AE%E6%AD%BB%E3%81%A8%E7%94%9F%20%E3%82%B8%E3%82%A7%E3%82%A4%E3%82%B3%E3%83%96%E3%82%BA" target="_blank" rel="noopener"><div class="spine r">⑥</div><div><h3>アメリカ大都市の死と生</h3><p class="au">ジェイン・ジェイコブズ（鹿島出版会）</p><div class="meta"><span class="st">★★★</span><span>約10時間</span></div><p>専門家の都市計画が町を壊していると批判した古典。分厚いが、最初の数章だけでも見方が変わる。</p><p class="ask">にぎわいのある町は、計画でつくれるのか？</p><span class="amz">Amazonで見る →</span></div></a><a class="book rv" href="https://www.amazon.co.jp/s?k=%E8%A1%97%E4%B8%A6%E3%81%BF%E3%81%AE%E7%BE%8E%E5%AD%A6%20%E8%8A%A6%E5%8E%9F%E7%BE%A9%E4%BF%A1" target="_blank" rel="noopener"><div class="spine r">⑦</div><div><h3>街並みの美学</h3><p class="au">芦原義信（岩波現代文庫）</p><div class="meta"><span class="st">★★☆</span><span>約5時間</span></div><p>日本とヨーロッパの街並みを比べ、建物の高さや道の幅が、町の印象をどう決めるかを考える。</p><p class="ask">日本の町並みは、なぜ「雑然として見える」のか？</p><span class="amz">Amazonで見る →</span></div></a><div class="theme rv">構造と災害</div><a class="book rv" href="https://www.amazon.co.jp/s?k=%E6%9C%A8%E9%80%A0%E5%BB%BA%E7%AF%89%E3%82%92%E8%A6%8B%E7%9B%B4%E3%81%99%20%E5%9D%82%E6%9C%AC%E5%8A%9F" target="_blank" rel="noopener"><div class="spine k">⑧</div><div><h3>木造建築を見直す</h3><p class="au">坂本功（岩波新書）</p><div class="meta"><span class="st">★★☆</span><span>約4時間</span></div><p>構造の専門家が、木の家は地震に弱いという思い込みを、実験とデータで検証する。</p><p class="ask">木の建物は、なぜ地震で倒れるものと倒れないものがあるのか？</p><span class="amz">Amazonで見る →</span></div></a><a class="book rv" href="https://www.amazon.co.jp/s?k=%E7%B4%99%E3%81%AE%E5%BB%BA%E7%AF%89%20%E8%A1%8C%E5%8B%95%E3%81%99%E3%82%8B%20%E5%9D%82%E8%8C%82" target="_blank" rel="noopener"><div class="spine k">⑨</div><div><h3>紙の建築 行動する</h3><p class="au">坂茂（岩波現代文庫）</p><div class="meta"><span class="st">★☆☆</span><span>約3時間</span></div><p>紙の筒で仮設住宅や避難所の仕切りをつくってきた建築家の記録。建築家が社会に何をできるかを問う。</p><p class="ask">建築家は、災害の現場で何ができるのか？</p><span class="amz">Amazonで見る →</span></div></a><a class="book rv" href="https://www.amazon.co.jp/s?k=%E3%81%82%E3%81%AE%E6%97%A5%E3%81%8B%E3%82%89%E3%81%AE%E5%BB%BA%E7%AF%89%20%E4%BC%8A%E6%9D%B1%E8%B1%8A%E9%9B%84" target="_blank" rel="noopener"><div class="spine k">⑩</div><div><h3>あの日からの建築</h3><p class="au">伊東豊雄（集英社新書）</p><div class="meta"><span class="st">★☆☆</span><span>約3時間</span></div><p>東日本大震災のあと、被災地に集会所「みんなの家」をつくった建築家が、建築のあり方を問い直す。</p><p class="ask">有名な建築家の作品と、みんなの居場所。何が違うのか？</p><span class="amz">Amazonで見る →</span></div></a><div class="theme rv">建築の思想と歴史</div><a class="book rv" href="https://www.amazon.co.jp/s?k=%E5%BB%BA%E7%AF%89%E3%82%92%E3%82%81%E3%81%96%E3%81%97%E3%81%A6%20%E3%83%AB%E3%83%BB%E3%82%B3%E3%83%AB%E3%83%93%E3%83%A5%E3%82%B8%E3%82%A8" target="_blank" rel="noopener"><div class="spine ">⑪</div><div><h3>建築をめざして</h3><p class="au">ル・コルビュジエ（鹿島出版会）</p><div class="meta"><span class="st">★★★</span><span>約5時間</span></div><p>「住宅は住むための機械である」で知られる、20世紀の建築を変えた宣言の書。</p><p class="ask">機能を突きつめた建物は、美しくなるのか？</p><span class="amz">Amazonで見る →</span></div></a><a class="book rv" href="https://www.amazon.co.jp/s?k=%E5%BB%BA%E7%AF%89%E5%8F%B2%E7%9A%84%E3%83%A2%E3%83%B3%E3%83%80%E3%82%A4%20%E8%97%A4%E6%A3%AE%E7%85%A7%E4%BF%A1" target="_blank" rel="noopener"><div class="spine ">⑫</div><div><h3>建築史的モンダイ</h3><p class="au">藤森照信（ちくま新書）</p><div class="meta"><span class="st">★★☆</span><span>約4時間</span></div><p>建築史家が、柱や屋根や床の間の起源など、素朴な疑問から建築の歴史を掘り起こす。</p><p class="ask">私たちの家の「当たり前」は、いつ、どこから来たのか？</p><span class="amz">Amazonで見る →</span></div></a>
+<div class="talk r rv" style="margin-top:44px"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">本を読んだら、次は本に出てきた建物や町を、実際に見に行こう。写真と本物は、まったく違うから。</div></div></section>
+<section class="chap" id="c6"><div class="lbl num">Chapter 6</div><h2 class="ttl rv">読んだ本を<br>志望理由書に変える</h2><p class="desc">「感動した」で終わらせない、<br>3つのステップ。</p></section>
+<section class="sec" style="padding-top:20px">
+<div class="step rv"><div class="n num">1</div><div><h3>著者の主張を、一文で言う</h3><p>「この本は〇〇だと主張している」。建築家の経歴をなぞるのではなく、主張を取り出す。一文にできなければ、まだ読めていない。</p></div></div>
+<div class="step rv"><div class="n num">2</div><div><h3>自分の経験とぶつける</h3><p>その主張は、君が過ごしてきた家や学校や町に当てはまるか。当てはまらない場面こそが宝物になる。</p></div></div>
+<div class="step rv"><div class="n num">3</div><div><h3>大学で確かめたい問いにする</h3><p>「では〇〇の場合はどうなのか」。答えがまだ出ていない問いを立て、Chapter 4の分野と志望校の研究室につなげる。</p></div></div>
+<p class="note rv" style="margin-top:22px">※下の文章は型を示すための創作例。そのまま使わず、必ず自分の経験で書こう。</p>
+<div class="ba"><div class="x rv">安藤忠雄さんの本を読み、建築家の生き方に感動しました。私も人の心を動かす建築をつくりたいと思い、建築学部を志望しました。</div>
+<div class="arrow rv" aria-hidden="true">↓</div>
+<div class="o rv">坂茂『紙の建築 行動する』は、建築家の仕事は記念碑をつくることだけでなく、災害で住む場所を失った人の暮らしを支えることでもあると説く。私は地域の防災訓練で体育館に一晩泊まったが、仕切りのない床では周りの視線が気になって眠れなかった。一方で、仕切りで囲いすぎると、声をかけ合う助け合いが生まれにくくなるのではないか。貴学の建築計画の研究室で、避難所の仕切りの高さや配置によって、プライバシーと助け合いがどう両立できるのかを確かめたいと考える。</div></div>
+<div class="sp"></div><p class="mid center rv">型はこれだけ。<br><mark>主張 → 衝突 → 問い</mark></p></section>
+<section class="chap ink" id="c7"><div class="lbl num">Chapter 7</div><h2 class="ttl rv">数学と製図と<br>資格の話</h2><p class="desc">入学前に知っておきたい、<br>ちょっと耳の痛い現実。</p></section>
+<section class="sec ink" style="padding-top:20px"><div class="talk rv"><div class="who" style="color:#fff"><svg viewBox="0 0 120 132"><use href="#c-kei"/></svg>受験生 ケイ</div><div class="bub hand">絵を描くのが得意だから、建築に向いてますよね！</div></div><div class="talk r rv"><div class="who" style="color:#fff"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">絵は大きな武器になる。でも、その絵の建物が地震で倒れないことも、自分で説明できなきゃいけないんだ。</div></div><div class="sp-s"></div>
+<p class="rv"><b>数学と物理からは逃げられない。</b>工学系の建築学科では、構造力学で力のつりあいや微分・積分を使う。環境の授業では、熱や光の計算をする。高校で物理を選んでいなくても入れる大学はあるが、その場合は入学後に追いつく努力がいる。</p>
+<p class="rv"><b>設計の授業は、時間を食う。</b>課題が出るたびに図面と模型をつくり、講評会で先生や仲間の前で説明し、厳しい意見を受ける。正解のない課題に、締め切りまで向き合い続けることになる。</p>
+<p class="rv"><b>資格はゴールではなく、スタートライン。</b>一級建築士は国家資格だ。2020年3月の建築士法の改正で、実務経験は「受験の条件」から「免許登録の条件」に変わった。大学で国の定める指定科目をおさめて卒業すれば、実務経験を積む前に受験できる。ただし試験は難しく、2025年の一級建築士試験の総合合格率は<mark>11.4%</mark>だった。</p>
+<div class="sp-s"></div><p class="lead rv">いまからできること</p><ul class="todo"><li class="rv">志望校の<b>出願書類と実技</b>を確認する。デッサン、作品集（ポートフォリオ）、模型やスケッチの課題を課す大学もある。</li><li class="rv">自分の部屋を<b>メジャーで測って</b>、方眼紙に平面図を描いてみる。机やベッドの寸法も入れる。</li><li class="rv">近くの<b>名建築をひとつ見に行く</b>。写真を撮る前に、どこが心地よいか、なぜかをメモする。</li><li class="rv">物理の<b>力のつりあい</b>と、数学の三角比を復習しておく。</li><li class="rv">自分の町の<b>困りごと</b>をひとつ探す。空き家、危ない通学路、使われていない公園。足もとから問いを立てる。</li></ul><p class="note rv" style="margin-top:18px">※試験制度、指定科目の扱い、出願書類や実技の内容は大学・学部によって異なり、年度によって変わる。必ず最新の募集要項と公式情報で確認しよう。合格率は国土交通省の発表（2025年12月24日）による。</p></section>
+<section class="chap" id="c8"><div class="lbl num">Chapter 8</div><h2 class="ttl rv">面接で聞かれる<br>7つの問い</h2><p class="desc">答えを暗記するのではなく、<br>考えた跡を持っていこう。</p></section>
+<section class="sec blue" style="padding-top:24px"><div class="iq rv"><span class="n">①</span><h3>なぜデザイン系や土木ではなく、建築なのですか？</h3><p>Chapter 1の表に戻る。建物というひとつの形に、構造も環境も暮らしもまとめたい理由を、自分の問いから語る。</p></div><div class="iq rv"><span class="n">②</span><h3>好きな建築をひとつ挙げて、理由を教えてください。</h3><p>建築系でいちばん聞かれやすい。写真の印象ではなく、実際に行ったときの光、素材、歩いた順番、人の過ごし方で語る。</p></div><div class="iq rv"><span class="n">③</span><h3>住んでいる町で、変えたい場所はありますか？</h3><p>「おしゃれにしたい」で終わらせない。誰が、いつ、何に困っているのかを観察した結果を話す。</p></div><div class="iq rv"><span class="n">④</span><h3>建築家に必要な力は、何だと思いますか？</h3><p>センスだけを挙げない。Chapter 2の道具を使い、使う人の声を聞く力や、条件をまとめる力にふれる。</p></div><div class="iq rv"><span class="n">⑤</span><h3>数学や物理の勉強は、どうしていますか？</h3><p>苦手なら正直に。そのうえで、構造力学で何に使うのかを知っていること、いま何をしているかを伝える。</p></div><div class="iq rv"><span class="n">⑥</span><h3>空き家が増えています。建築に何ができると思いますか？</h3><p>2023年の住宅・土地統計調査で、空き家は約900万戸と過去最多になった。壊す、直す、使い方を変える。足もとの数字を知っているかが問われる。</p></div><div class="iq rv"><span class="n">⑦</span><h3>AIが図面を描ける時代に、建築家は何をすると思いますか？</h3><p>正解はない。だからこそ、Chapter 6で立てた自分の問いにつなげて答えると、考えた跡が伝わる。</p></div><p class="note rv" style="margin-top:18px">※面接のほかに、作品の説明（プレゼンテーション）や、その場でスケッチを描く試験を行う大学もある。募集要項で形式を確認しよう。</p></section>
+<section class="sec cream"><p class="mid center rv">出願前の<br>最終チェックリスト</p><div class="sp-s"></div><ul class="todo"><li class="rv">「誰のために、どんな場所をつくりたいか」を30秒で説明できる</li><li class="rv">5つの道具のうち、ひとつで身近な建物を説明できる</li><li class="rv">自分の関心が、計画・構造・環境のどれに近いかを言える</li><li class="rv">本を1冊、「主張 → 衝突 → 問い」で語れる</li><li class="rv">実際に見に行った建築を、ひとつ自分の言葉で語れる</li><li class="rv">志望校が工学系・芸術系・生活科学系のどれで、どんな実技があるかを確認した</li></ul></section>
+<section class="end"><div class="faces" aria-hidden="true" style="margin-top:0"><svg viewBox="0 0 120 132"><use href="#c-mio"/></svg><svg viewBox="0 0 120 132"><use href="#c-kei"/></svg></div>
+<svg class="skyline" viewBox="0 0 320 70" aria-hidden="true"><path d="M0 66h320" stroke="#fff" stroke-width="2.5"/><path d="M8 66V40l18-14 18 14v26M58 66V18h26v48M66 26h10M66 34h10M66 42h10M66 50h10M96 66V44a18 18 0 0 1 36 0v22M144 66V30l14-12 14 12v36M154 66V54h8v12M186 66V8h18v58M190 16h10M190 26h10M190 36h10M190 46h10M214 66V36h40v30M222 44h8M238 44h8M222 54h8M238 54h8M266 66V48l24-18 24 18v18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="292" cy="16" r="8" fill="var(--yellow)"/></svg>
+<p class="big rv">建築は、<br>遠くの名作<br>だけじゃない。</p><div class="sp-s"></div>
+<p class="lead rv">いま君がいる教室も、<br>通学路も、家の台所も、<br>誰かが考えてつくった場所だ。<br>「なぜ、こうなっているんだろう」<br>と思えたら、君はもう、<br><mark>建築の学びの入り口に立っている。</mark></p>
+<a class="top" href="#top">↑ 最初に戻る</a></section>
+<section class="srcs"><h2>出典・参考</h2><ul>
+<li>国土交通省「建築士法の一部を改正する法律（平成30年法律第93号）について」<a href="https://www.mlit.go.jp/jutakukentiku/build/jutakukentiku_house_fr_000092.html" target="_blank" rel="noopener">mlit.go.jp</a></li>
+<li>山梨県「令和2年から建築士試験の受験要件が変わり、新しい建築士制度が始まります」<a href="https://www.pref.yamanashi.jp/kenchikujutaku/bousai/kenntikusisikenn.html" target="_blank" rel="noopener">pref.yamanashi.jp</a></li>
+<li>国土交通省「令和7年一級建築士試験『設計製図の試験』の合格者を決定」2025年12月24日 <a href="https://www.mlit.go.jp/report/press/house05_hh_001108.html" target="_blank" rel="noopener">mlit.go.jp</a></li>
+<li>福岡市「令和7年(2025年)4月からの省エネ基準適合義務」<a href="https://www.city.fukuoka.lg.jp/jutaku-toshi/shinsa/life/syouene.html" target="_blank" rel="noopener">city.fukuoka.lg.jp</a></li>
+<li>内閣府 防災情報「阪神・淡路大震災教訓情報資料集 建築物の被害」<a href="https://www.bousai.go.jp/kyoiku/kyokun/hanshin_awaji/data/detail/1-1-3.html" target="_blank" rel="noopener">bousai.go.jp</a></li>
+<li>総務省「令和5年住宅・土地統計調査」の結果（空き家約900万戸、空き家率13.8%）福島県による解説 <a href="https://www.pref.fukushima.lg.jp/sec/11045b/zyutaku-r5.html" target="_blank" rel="noopener">pref.fukushima.lg.jp</a></li>
+<li>文化庁「法隆寺地域の仏教建造物」世界遺産推薦書 <a href="https://online.bunka.go.jp/suisensyo/horyuji/MAINTEXT/5a-j.html" target="_blank" rel="noopener">online.bunka.go.jp</a></li>
+</ul><p>2026年11月28日時点の情報です。制度や数字は変わることがあるため、最新の公式情報をご確認ください。</p></section>
+<style>
+.ofac{background:var(--cream,#f6f1e4);color:var(--ink,#121212);padding:40px 20px 44px;border-top:6px solid var(--ink,#121212)}
+.ofac .oh{margin:0 0 4px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.3em}
+.ofac h2{margin:0 0 20px;text-align:center;font-size:22px;font-weight:900;letter-spacing:.12em}
+.ofac ul{list-style:none;margin:0 auto;padding:0;max-width:520px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ofac li a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:52px;box-sizing:border-box;padding:10px 14px;background:#fff;border:2px solid var(--ink,#121212);color:inherit;text-decoration:none;font-weight:700;font-size:14px;line-height:1.4;letter-spacing:.04em;word-break:keep-all;transition:background .15s,color .15s}
+.ofac li a span{flex:none}
+@media (max-width:420px){.ofac li a{font-size:13px;padding:10px 10px;letter-spacing:0}}
+.ofac li a:hover,.ofac li a:active{background:var(--ink,#121212);color:#fff}
+.ofac .all{display:block;width:max-content;max-width:100%;margin:22px auto 0;font-size:13px;font-weight:700;color:inherit;letter-spacing:.08em}
+</style>
+<nav class="ofac" aria-label="ほかの学部"><p class="oh">OTHER FACULTIES</p><h2>ほかの学部も読む</h2><ul><li><a href="/keizai">経済学部<span aria-hidden="true">→</span></a></li><li><a href="/keiei">経営学部<span aria-hidden="true">→</span></a></li><li><a href="/hou">法学部 法学科<span aria-hidden="true">→</span></a></li><li><a href="/shakai">社会学部<span aria-hidden="true">→</span></a></li><li><a href="/shinri">心理学部<span aria-hidden="true">→</span></a></li><li><a href="/kyoiku">教育学部<span aria-hidden="true">→</span></a></li><li><a href="/kokusai">国際系学部<span aria-hidden="true">→</span></a></li><li><a href="/fukushi">社会福祉学部<span aria-hidden="true">→</span></a></li><li><a href="/ds">データサイエンス<wbr>学部<span aria-hidden="true">→</span></a></li></ul><a class="all" href="/#gakubu">学部別の攻略法の一覧へ →</a></nav>
+
+<footer>総合型選抜｜学部別・学問入門　建築学部編<br>監修｜総合型選抜9年選手<br>掲載書籍の版・価格は書店等で最新の情報をご確認ください。<br>登場する人物イラストはすべて架空のキャラクターです。<nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/#gakubu">学部別の攻略法</a><a href="/#jiji">思考の武器庫</a><a href="/tebiki">攻略の手引き</a><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a></nav></footer>
+</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(el){io.observe(el);});
+  }else{
+    els.forEach(function(el){el.classList.add('in');});
+  }
+  var bar=document.getElementById('bar');
+  function prog(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  }
+  window.addEventListener('scroll',prog,{passive:true});
+  prog();
+})();
+</script>
+<script src="/script.js?v=2"></script>
+<script src="/t.js" defer></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 // アクセス計測の受け口。Cookie なし・IP や端末情報は保存しない。
-// 保存するのは「ページ（URLと見出し）」「来た元のサイト名」「スマホかPCか」「表示していた秒数」と、
+// 保存するのは「ページ（URLと見出し）」「来た元のサイト名」「スマホかPCか」「表示していた秒数」「案内リンクやLINEボタンを押したこと」と、
 // タブを閉じると消えるランダムな番号だけ。
 const ID = /^[a-z0-9]{8,40}$/;
 const MAX_SEC = 3600;
@@ -32,6 +32,14 @@ export async function onRequestPost({ request, env }) {
       await env.DB.prepare(
         'INSERT OR IGNORE INTO views (id, ts, last, day, path, sid, ref, dev, sec, title) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?)'
       ).bind(b.id, now, now, jstDay(now), cleanPath(b.p), b.sid, ref, dev, title).run();
+    } else if (b.t === 'c') {
+      if (!ID.test(String(b.sid))) return ok;
+      const kind = ['line', 'zoom', 'next', 'pop', 'guide'].includes(b.k) ? b.k : '';
+      if (!kind) return ok;
+      const target = String(b.g || '').slice(0, 200);
+      await env.DB.prepare(
+        'INSERT INTO clicks (ts, day, sid, path, kind, target) VALUES (?, ?, ?, ?, ?, ?)'
+      ).bind(now, jstDay(now), b.sid, cleanPath(b.p), kind, target.startsWith('/') ? cleanPath(target.split('#')[0]) + (target.includes('#') ? '#' + target.split('#')[1].slice(0, 40) : '') : target).run();
     } else if (b.t === 's') {
       const sec = Math.max(0, Math.min(MAX_SEC, Math.round(Number(b.s) || 0)));
       await env.DB.prepare(

@@ -61,6 +61,12 @@ h1{font-size:26px;font-weight:500;letter-spacing:.08em;margin:4px 0 2px}
 .rows .num b{color:var(--ink);font-weight:600;font-size:14px}
 .rows .meter{grid-column:1/-1;height:4px;border-radius:4px;background:var(--bar-soft);overflow:hidden}
 .rows .meter i{display:block;height:100%;background:var(--bar);border-radius:4px}
+.tiles.in{margin:4px 0 10px}
+.tiles.in .tile{background:transparent}
+@media (min-width:640px){.tiles.in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card h3{font-size:14px;font-weight:600;letter-spacing:.04em;margin:16px 0 2px;color:var(--ink-2)}
+.rate{font-size:13px;color:var(--ink-2);margin:0}
+.rows .name small{color:var(--ink-3);font-size:12px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 @media (min-width:640px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2 .card{margin-bottom:0}}
 .empty{color:var(--ink-3);font-size:13px;padding:6px 0}
@@ -104,6 +110,33 @@ h1{font-size:26px;font-weight:500;letter-spacing:.08em;margin:4px 0 2px}
       <div class="tile"><div class="k">見られたページ数</div><div class="v" id="tPv">–</div><div class="n">ページビュー</div></div>
       <div class="tile"><div class="k">1回の訪問の滞在</div><div class="v" id="tStay">–</div><div class="n">平均</div></div>
       <div class="tile live"><div class="k">いま見ている人</div><div class="v" id="tLive">–</div><div class="n">5分以内に動きがあった訪問</div></div>
+    </div>
+
+    <div class="card">
+      <h2>LINE・相談につながった数</h2>
+      <p class="note">ボタンが押された回数。（ ）内は押した人の数。押したあとLINEで友だち追加まで進んだかは、LINE公式アカウントの管理画面で確かめられます。</p>
+      <div class="tiles in">
+        <div class="tile"><div class="k">特典をLINEで受け取る</div><div class="v" id="gLine">–</div><div class="n" id="gLineN"></div></div>
+        <div class="tile"><div class="k">無料Zoom相談に申し込む</div><div class="v" id="gZoom">–</div><div class="n" id="gZoomN"></div></div>
+      </div>
+      <p class="rate" id="gRate"></p>
+      <h3>どのページから押されたか</h3>
+      <ul class="rows" id="goalPages"></ul>
+    </div>
+
+    <div class="card">
+      <h2>サイト内の周遊</h2>
+      <p class="note">1回の訪問で、いくつのページを見たか。</p>
+      <div class="tiles in">
+        <div class="tile"><div class="k">1回の訪問で見たページ</div><div class="v" id="dAvg">–</div><div class="n">平均</div></div>
+        <div class="tile"><div class="k">2ページ以上見た人</div><div class="v" id="dMulti">–</div><div class="n" id="dMultiN"></div></div>
+      </div>
+      <h3>「次に読むなら」から読まれた記事</h3>
+      <ul class="rows" id="navNext"></ul>
+      <h3>トップの「よく読まれている記事」</h3>
+      <ul class="rows" id="navPop"></ul>
+      <h3>トップの「あなたは、いまどれ？」</h3>
+      <ul class="rows" id="navGuide"></ul>
     </div>
 
     <div class="card">
@@ -165,10 +198,13 @@ h1{font-size:26px;font-weight:500;letter-spacing:.08em;margin:4px 0 2px}
     '/kokusai':'国際系学部', '/kenchiku':'建築学部', '/giho/kincho':'緊張のほぐし方', '/giho/dokusho':'読書の仕方', '/giho/presentation':'プレゼンの技法',
     '/giho/interview':'インタビューの技法', '(broken)':'崩れたURLからの訪問'
   };
+  var TITLES = {};
+  var GUIDE = {'#gokui':'何から始めればいいか分からない','#tokuten':'志望校はもう決まっている','#gakubu':'学部で迷っている','#soudan':'プロに直接相談したい'};
   function pageName(p){
-    if (NAMES[p.path]) return NAMES[p.path];
-    var t = String(p.title || '').split(/[｜|]/)[0].replace(/^【[^】]*】/, '').trim();
-    return t || p.path;
+    var path = typeof p === 'string' ? p : p.path;
+    if (NAMES[path]) return NAMES[path];
+    var t = String((typeof p === 'string' ? '' : p.title) || TITLES[path] || '').split(/[｜|]/)[0].replace(/^【[^】]*】/, '').trim();
+    return t || path;
   }
   var $ = function(id){return document.getElementById(id)};
   var esc = function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -227,6 +263,33 @@ h1{font-size:26px;font-weight:500;letter-spacing:.08em;margin:4px 0 2px}
     $('tPv').innerHTML = fmtN(t.pv);
     $('tStay').innerHTML = t.visits ? fmtT(t.tsec / t.visits) : '–';
     $('tLive').innerHTML = fmtN(d.live) + '<small>人</small>';
+
+    TITLES = d.titles || {};
+    var G = {}; (d.goals || []).forEach(function(g){ G[g.kind] = g; });
+    function goal(k, el, eln){
+      var g = G[k] || {n:0, visits:0};
+      $(el).innerHTML = fmtN(g.n) + '<small>回</small>';
+      $(eln).textContent = '（' + fmtN(g.visits) + '人）';
+    }
+    goal('line','gLine','gLineN'); goal('zoom','gZoom','gZoomN');
+    var conv = (G.line ? G.line.visits : 0) + (G.zoom ? G.zoom.visits : 0);
+    $('gRate').textContent = t.visits ? '訪問した人のうち、どちらかのボタンを押した人：約' + (Math.round(conv / t.visits * 1000) / 10) + '%' : '';
+    var gp = (d.goalPages || []).map(function(r){ return {name: pageName(r.path), v: r.line + r.zoom, l: r.line, z: r.zoom}; });
+    rows($('goalPages'), gp, gp.length ? Math.max.apply(null, gp.map(function(r){return r.v})) : 0, function(r){
+      return [r.l ? 'LINE <b>' + fmtN(r.l) + '</b>' : '', r.z ? '相談 <b>' + fmtN(r.z) + '</b>' : ''].filter(Boolean).join(' ・ ');
+    });
+
+    var dp = d.depth || {};
+    $('dAvg').innerHTML = dp.visits ? (Math.round(dp.avgpages * 10) / 10) + '<small>ページ</small>' : '–';
+    $('dMulti').innerHTML = dp.visits ? Math.round(dp.multi / dp.visits * 100) + '<small>%</small>' : '–';
+    $('dMultiN').textContent = dp.visits ? '（' + fmtN(dp.multi) + '人 / ' + fmtN(dp.visits) + '人）' : '';
+    function navList(kind, el, fmtName){
+      var list = (d.navs || []).filter(function(r){ return r.kind === kind; }).map(function(r){ return {name: fmtName(r), v: r.n}; });
+      rows($(el), list, list.length ? list[0].v : 0, function(r){ return '<b>' + fmtN(r.v) + '</b> 回'; });
+    }
+    navList('next', 'navNext', function(r){ return pageName(r.path) + ' → ' + pageName(r.target); });
+    navList('pop', 'navPop', function(r){ return pageName(r.target); });
+    navList('guide', 'navGuide', function(r){ var h = (r.target.match(/#.*/) || [''])[0]; return GUIDE[h] || pageName(r.target); });
 
     chart(d.daily, d.today);
 

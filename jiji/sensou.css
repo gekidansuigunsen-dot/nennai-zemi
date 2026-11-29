@@ -233,3 +233,16 @@ footer .totop{display:inline-block;margin-top:8px;font-weight:700}
   .index .min{display:none}
   .plate-head .pn{font-size:68px}
 }
+
+/* イメージ画像（グリッチは画像だけ。文字にはかけない） */
+.photo{margin:22px -22px 0;background:#111}
+.photo img{width:100%;height:auto;display:block}
+.photo figcaption{font-size:11px;color:var(--ink2);background:var(--paper);padding:6px 22px 0;line-height:1.6}
+@media (max-width:370px){.photo{margin-left:-16px;margin-right:-16px}.photo figcaption{padding-left:16px;padding-right:16px}}
+/* 国旗 */
+.flags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0}
+.fl-h{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink2);width:100%}
+.fc{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--ink);padding:5px 10px 5px 6px;font-size:13.5px;font-weight:900;line-height:1.2}
+.fc small{font-size:11px;font-weight:700;color:var(--ink2);margin-left:2px}
+.flg{width:30px;height:20px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.flg.sm{width:21px;height:14px;display:inline-block;vertical-align:-2px;margin-right:6px}

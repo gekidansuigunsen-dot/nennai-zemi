@@ -1,5 +1,6 @@
 /* アクセス計測（Cookieなし・個人を特定する情報なし）
-   記録するもの：見たページ（URLと見出し）、来た元のサイト名、スマホかPCか、画面に表示していた秒数。
+   記録するもの：見たページ（URLと見出し）、来た元のサイト名、スマホかPCか、画面に表示していた秒数、
+   LINE・相談ボタンや「次に読むなら」などサイト内の案内リンクを押したこと。
    タブごとのランダムな番号はタブを閉じると消える。 */
 (function () {
   try { if (localStorage.getItem('nz_notrack') === '1') return; } catch (e) {}
@@ -27,6 +28,23 @@
     try { fetch(URL_, { method: 'POST', body: body, keepalive: true }).catch(function () {}); } catch (e) {}
   }
   send({ t: 'v', id: id, sid: sid, p: location.pathname, r: ref, d: dev, ti: document.title });
+
+  // LINE・Zoom相談ボタン、「次に読むなら」「よく読まれている記事」などの案内リンクのクリック
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '', kind = '', target = '';
+    if (/(^|\/\/)(lin\.ee|line\.me)\//.test(href)) {
+      kind = (a.closest('#soudan') || /申し込|相談/.test(a.textContent)) ? 'zoom' : 'line';
+    } else if (a.closest('.nz-next')) { kind = 'next'; }
+    else if (a.closest('.hub .pop')) { kind = 'pop'; }
+    else if (a.closest('.hub')) { kind = 'guide'; }
+    if (!kind) return;
+    if (kind !== 'line' && kind !== 'zoom') {
+      try { var u = new URL(href, location.href); target = u.host === location.host ? (u.pathname + u.hash) : u.hostname; } catch (er) { target = href; }
+    }
+    send({ t: 'c', id: id, sid: sid, p: location.pathname, k: kind, g: target.slice(0, 200) }, true);
+  }, true);
 
   var acc = 0, start = document.visibilityState === 'hidden' ? 0 : Date.now(), lastSent = -1;
   function stop() { if (start) { acc += Date.now() - start; start = 0; } }

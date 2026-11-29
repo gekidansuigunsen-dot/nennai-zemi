@@ -50,9 +50,6 @@
 /* 結果 */
 .friend{margin:0 0 22px;padding:10px 14px;border-left:3px solid var(--accent);background:rgba(255,255,255,.6);font-size:.86rem;line-height:1.85}
 .res-k{font-size:.86rem;letter-spacing:.2em;margin:16px 0 0}
-.res-f{font-family:var(--f-min);font-size:clamp(2.2rem,10.5vw,3.6rem);line-height:1.35;letter-spacing:.1em;font-weight:600;margin:6px 0 4px;overflow-wrap:anywhere}
-.res-f.long{font-size:clamp(1.55rem,7vw,2.5rem);line-height:1.5}
-.res-t{font-family:var(--f-min);font-size:clamp(1.05rem,4.4vw,1.3rem);letter-spacing:.08em;color:var(--accent);margin:0 0 22px!important;line-height:1.8;transition:color 1.2s}
 .akapen{position:relative;margin:34px 4px 36px;padding:22px 18px 18px;background:#fff;border:1.5px solid #23252b;box-shadow:5px 6px 0 rgba(35,37,43,.1);transform:rotate(-.6deg)}
 .akapen .who{position:absolute;left:14px;top:-15px;background:#fff;padding:0 8px;font-family:"Klee One",cursive;font-weight:600;font-size:.86rem;color:#d9382b;border:2px solid #d9382b;border-radius:48% 52% 50% 50%/55% 48% 52% 45%;transform:rotate(-3deg);letter-spacing:.06em}
 .akapen p{margin:0;font-family:"Klee One",cursive;font-weight:600;font-size:1.12rem;line-height:1.9;color:#23252b;letter-spacing:.04em}
@@ -62,30 +59,29 @@
 .seeds{list-style:none;margin:0 0 14px;padding:0}
 .seeds li{padding:12px 0 12px 2.6em;border-bottom:1px solid var(--hair);position:relative;line-height:1.85}
 .seeds li span{position:absolute;left:0;top:13px;font-family:var(--f-lat);font-size:.9rem;letter-spacing:.08em;color:var(--accent);transition:color 1.2s}
-.nzr a.main{display:block;margin:18px 0 0;padding:18px 18px 16px;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;transition:background .3s}
-.nzr a.main:hover{background:var(--accent)}
-.nzr a.main.line{background:#06c755}
-.nzr a.main.line:hover{background:#05a948}
-.runner a i{white-space:nowrap}
-.nzr a.main small{display:block;font-size:.74rem;letter-spacing:.14em;opacity:.8}
-.nzr a.main b{display:block;font-family:var(--f-min);font-weight:600;font-size:1.15rem;letter-spacing:.08em;line-height:1.6;margin:2px 0}
-.nzr a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
-.runner{list-style:none;margin:0;padding:0}
-.runner a{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;align-items:center;gap:8px;padding:14px 2px;border-bottom:1px solid var(--hair);text-decoration:none}
-.runner a .r{font-family:var(--f-lat);font-size:1.2rem;color:var(--accent);transition:color 1.2s}
-.runner a b{font-family:var(--f-min);font-weight:600;font-size:1.02rem;letter-spacing:.08em;line-height:1.6;display:block}
-.runner a small{display:block;font-size:.76rem;color:var(--ink-2);line-height:1.7}
-.runner a i{font-style:normal;font-size:.9rem}
-.cta{margin:46px 0 0;padding:22px 18px;border:1px solid var(--hair);border-radius:10px;background:rgba(255,255,255,.66)}
-.cta p{font-size:.92rem;line-height:1.95}
-.cta .line{display:block;text-align:center;padding:15px 12px;border-radius:999px;background:#06c755;color:#fff;font-weight:600;letter-spacing:.12em;text-decoration:none;line-height:1.6}
-.cta .line small{display:block;font-size:.72rem;font-weight:400;letter-spacing:.06em;opacity:.95}
-.cta .zoom{display:block;text-align:center;margin-top:12px;font-size:.84rem;letter-spacing:.1em;text-decoration:underline;text-underline-offset:4px}
-.share{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0}
-.share a,.share button{display:flex;justify-content:center;align-items:center;padding:12px 6px;border:1px solid var(--ink);border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink);font:inherit;font-size:.8rem;letter-spacing:.1em;text-decoration:none;cursor:pointer;white-space:nowrap}
-.share a:hover,.share button:hover{background:var(--ink);color:#fff}
 .again{display:block;margin:26px auto 0;background:none;border:0;font:inherit;font-size:.86rem;letter-spacing:.16em;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:var(--ink)}
 .note{font-size:.74rem;color:var(--ink-2);line-height:1.9;margin-top:30px!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.card{margin:8px 0 12px}
+.card img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 14px 34px -14px rgba(20,50,110,.45)}
+.share{display:flex;align-items:center;gap:8px;margin:0 0 26px}
+.share span{font-size:.74rem;letter-spacing:.12em;color:var(--ink-2);margin-right:auto;white-space:nowrap}
+.share a,.share button{display:inline-flex;justify-content:center;align-items:center;min-width:64px;padding:8px 12px;border:1px solid var(--ink);border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink);font:inherit;font-size:.78rem;letter-spacing:.08em;text-decoration:none;cursor:pointer;white-space:nowrap}
+.share a:hover,.share button:hover{background:var(--ink);color:#fff}
+.lead-cta{margin-top:8px!important}
+a.main{display:block;margin:14px 0 0;padding:18px 18px 16px;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;transition:background .3s}
+a.main:hover{background:var(--accent)}
+a.main.line{background:#06c755}a.main.line:hover{background:#05a948}
+a.main small{display:block;font-size:.74rem;letter-spacing:.14em;opacity:.85}
+a.main b{display:block;font-family:var(--f-min);font-weight:600;font-size:1.12rem;letter-spacing:.06em;line-height:1.6;margin:2px 0}
+a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
+.more{margin:44px 0 0;padding-top:16px;border-top:1px solid var(--hair);font-size:.86rem}
+.more .mh{font-size:.76rem;letter-spacing:.14em;color:var(--ink-2);margin:0 0 4px!important}
+.more ul{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.more li a,.more .ml a{text-decoration:underline;text-underline-offset:4px}
+.more li span{color:var(--ink-2)}
+.more .ml{margin:0 0 6px!important;line-height:1.8}
+.sd h2{display:block!important}
 /* 背景の色を変えるための目印（見えない） */
 .pal{position:fixed;left:0;width:1px;top:-300vh;height:10px;visibility:hidden;pointer-events:none}
 .pal.on{top:0;height:100vh}
@@ -212,46 +208,48 @@
 
   function show(k,order,mine){
     var f=F[k];pal(f.p);
+    var url=location.origin+'/kekka/'+k,txt='あなたにぴったり学部診断、わたしは「'+f.n+'」タイプでした。'+f.t+'。あなたは？';
     var h='<div class="fade">';
     if(!mine)h+='<p class="friend">これは、シェアされた診断結果です。あなたの結果は、下の「自分も診断する」から出せます。</p>';
-    h+='<p class="lab">Result</p><p class="res-k">'+(mine?'あなたにいちばん近いのは':'この人にいちばん近いのは')+'</p>';
-    h+='<p class="res-f'+(f.n.length>8?' long':'')+'">'+esc(f.n)+'</p><p class="res-t">'+esc(f.t)+'</p><p>'+esc(f.d)+'</p>';
+    h+='<p class="res-k">'+(mine?'あなたにいちばん近いのは':'この人にいちばん近いのは')+'</p>';
+    h+='<figure class="card"><img src="/og/shindan/'+k+'.jpg?v=1" width="1200" height="630" alt="'+esc(f.n+'　'+f.t)+'"></figure>';
+    h+='<h1 class="sr">'+esc(f.n)+'：'+esc(f.t)+'</h1>';
+    h+='<div class="share"><span>結果をシェア</span><a href="https://x.com/intent/post?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(url)+'" target="_blank" rel="noopener">X</a><a href="https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url)+'" target="_blank" rel="noopener">LINE</a><button type="button" id="copy">コピー</button></div>';
+    h+='<p>'+esc(f.d)+'</p>';
     h+='<div class="akapen"><span class="who">9年選手の赤ペン</span><p>'+f.a+'</p></div>';
+    /* 結果のあとに押してほしいボタンは、ひとつだけ */
+    if(f.u){
+      h+='<p class="lead-cta">ただし、'+esc(f.y)+'出願の前に知っておいてほしいことを、1本にまとめました。</p>';
+      h+='<div class="nzr nz-next"><a class="main" href="'+f.u+'"><small>学部別の攻略法・約'+f.m+'分</small><b>'+esc(f.n)+'の総合型選抜対策を読む</b><span>攻略ページへ →</span></a></div>';
+    }else{
+      h+='<p class="lead-cta">この学部の攻略ページは、いま準備中です。でも、志望校が決まっているなら、<b>この学部専用の「攻略の手引き」</b>は今すぐ作れます。</p>';
+      h+='<a class="main line" href="'+LINE+'" target="_blank" rel="noopener"><small>無料・志望校、学部、方式を送るだけ</small><b>'+esc(f.n)+'の攻略の手引きを受け取る</b><span>LINEで受け取る →</span></a>';
+    }
     if(mine){
       var seeds=[];ans.forEach(function(a,qi){var o=Q[qi][1][a];if(o[1][k])seeds.push({q:qi,o:o[0],w:o[1][k]});});
       seeds.sort(function(a,b){return b.w-a.w||a.q-b.q;});seeds=seeds.slice(0,3).sort(function(a,b){return a.q-b.q;});
       if(seeds.length){
-        h+='<h2><span class="n">01</span>志望理由書の種</h2><p>この学部につながったのは、あなたのこの答えです。</p><ul class="seeds">';
+        h+='<h2>志望理由書の種</h2><p>この学部につながったのは、あなたのこの答えです。</p><ul class="seeds">';
         seeds.forEach(function(x){h+='<li><span>Q'+(x.q+1)+'</span>'+esc(x.o)+'</li>';});
         h+='</ul><p>なぜ、それを選んだのでしょう。思い当たる出来事をひとつ、具体的に書き出してください。それが、型に流し込んだ志望理由書ではない、<b>あなたにしか書けない「きっかけ」</b>になります。</p>';
       }
     }
-    var n2=mine?'02':'01';
-    if(f.u){
-      h+='<h2><span class="n">'+n2+'</span>次に読むなら</h2><p>ただし、'+esc(f.y)+'出願の前に、知っておいてほしいことをまとめました。</p>';
-      h+='<div class="nzr nz-next"><a class="main" href="'+f.u+'"><small>学部別の攻略法・約'+f.m+'分</small><b>'+esc(f.n)+'の総合型選抜対策</b><span>攻略ページを読む →</span></a>';
-    }else{
-      h+='<h2><span class="n">'+n2+'</span>次にやること</h2><p>この学部の攻略ページは、いま準備中です。でも、志望校が決まっているなら、<b>この学部専用の「攻略の手引き」</b>は今すぐ作れます。</p>';
-      h+='<div class="nzr nz-next"><a class="main line" href="'+LINE+'" target="_blank" rel="noopener"><small>無料・志望校、学部、方式を送るだけ</small><b>'+esc(f.n)+'の攻略の手引きを受け取る</b><span>LINEで受け取る →</span></a>';
-      if(order){var nb=order.filter(function(o){return o.k!==k&&F[o.k].u;})[0];if(nb&&order.slice(1,3).every(function(o){return o.k!==nb.k;})){var g0=F[nb.k];
-        h+='<p style="margin:22px 0 4px;font-size:.86rem;letter-spacing:.1em">いま読める中で、いちばん近い学部</p><ul class="runner"><li><a href="'+g0.u+'"><span class="r">→</span><span><b>'+esc(g0.n)+'</b><small>攻略ページ・約'+g0.m+'分</small></span><i aria-hidden="true">→</i></a></li></ul>';}}
-    }
+    /* ここから下は控えめな案内 */
+    h+='<div class="more nz-next">';
     if(order){
-      h+='<p style="margin:26px 0 4px;font-size:.86rem;letter-spacing:.1em">こちらも近い学部です</p><ul class="runner">';
-      order.slice(1,3).forEach(function(o,i){var g=F[o.k];var inner='<span class="r">'+(i+2)+'</span><span><b>'+esc(g.n)+'</b><small>'+esc(g.t)+(g.u?'':'（攻略ページ準備中）')+'</small></span>';
-        h+=g.u?'<li><a href="'+g.u+'">'+inner+'<i aria-hidden="true">→</i></a></li>':'<li><a href="'+LINE+'" target="_blank" rel="noopener">'+inner+'<i aria-hidden="true">LINE</i></a></li>';});
+      var near=order.slice(1,3);
+      if(!f.u){var nb=order.filter(function(o){return o.k!==k&&F[o.k].u;})[0];if(nb&&near.every(function(o){return o.k!==nb.k;}))near=near.concat([nb]);}
+      h+='<p class="mh">ほかに近い学部</p><ul>';
+      near.forEach(function(o){var g=F[o.k];h+='<li>'+(g.u?'<a href="'+g.u+'">'+esc(g.n)+' →</a>':'<span>'+esc(g.n)+'（攻略ページ準備中）</span>')+'</li>';});
       h+='</ul>';
     }
-    h+='</div>';
-    if(f.u)h+='<div class="cta"><p>志望校と受験方式が決まったら、<b>あなた専用の「攻略の手引き」</b>を無料でお渡しします。志望校・学部・方式の3つをLINEで送るだけです。</p><a class="line" href="'+LINE+'" target="_blank" rel="noopener">LINEで手引きを受け取る<small>無料・志望校、学部、方式を送るだけ</small></a><a class="zoom" href="'+LINE+'" target="_blank" rel="noopener">まだ学部を決めきれないなら、40分無料Zoom相談へ</a></div>';
-    else h+='<div class="cta"><a class="zoom" style="margin:0" href="'+LINE+'" target="_blank" rel="noopener">学部をまだ決めきれないなら、40分無料Zoom相談へ</a></div>';
-    var url=location.origin+'/shindan?r='+k,txt='あなたにぴったり学部診断の結果は「'+f.n+'」でした。'+f.t+'。';
-    h+='<h2><span class="n">'+(mine?'03':'02')+'</span>結果をシェア</h2><div class="share"><a href="https://x.com/intent/post?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(url)+'" target="_blank" rel="noopener">Xで</a><a href="https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url)+'" target="_blank" rel="noopener">LINEで</a><button type="button" id="copy">コピー</button></div>';
+    if(f.u)h+='<p class="ml"><a href="'+LINE+'" target="_blank" rel="noopener">志望校が決まったら、攻略の手引きをLINEで無料で受け取る</a></p>';
+    h+='<p class="ml"><a href="'+LINE+'" target="_blank" rel="noopener">学部を決めきれないなら、40分無料Zoom相談へ</a></p></div>';
     h+='<button class="again" type="button" id="again">'+(mine?'もう一度診断する':'自分も診断する')+' →</button>';
     h+='<p class="note">この診断は、学部選びの入口です。向き不向きや合否を決めるものではありません。気になった学部は、攻略ページを読んでから決めてください。</p></div>';
     app.innerHTML=h;
     document.getElementById('again').addEventListener('click',function(){ans=[];cur=0;if(location.search){try{history.replaceState(null,'','/shindan');}catch(e){}}ask();toTop();});
-    document.getElementById('copy').addEventListener('click',function(){var b=this;function ok(){b.textContent='コピーしました';}
+    document.getElementById('copy').addEventListener('click',function(){var b=this;function ok(){b.textContent='コピー済み';}
       if(navigator.clipboard)navigator.clipboard.writeText(url).then(ok,function(){prompt('このリンクをコピーしてください',url);});else prompt('このリンクをコピーしてください',url);});
   }
 

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>この端末を数えない</title>
+<link rel="icon" href="/favicon.png">
+<style>
+:root{--bg:#f3f1ec;--card:#fff;--ink:#11141b;--ink-2:#4a5160;--hair:rgba(20,23,31,.10);--ok:#1d7fbf}
+@media (prefers-color-scheme: dark){:root{--bg:#121419;--card:#1b1e25;--ink:#eceef2;--ink-2:#b4bac6;--hair:rgba(255,255,255,.10);--ok:#5aa9de}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.8;padding:12vh 16px 40px}
+.card{max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:24px 20px;text-align:center}
+.mark{font-size:40px;color:var(--ok);line-height:1}
+h1{font-size:20px;font-weight:500;margin:10px 0 6px}
+p{font-size:14px;color:var(--ink-2);margin:6px 0}
+button{font:inherit;font-size:13px;margin-top:14px;padding:8px 16px;border:1px solid var(--hair);border-radius:999px;background:transparent;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="mark" id="mark">✓</div>
+  <h1 id="h">このブラウザは数えません</h1>
+  <p id="p">このブラウザでサイトを見ても、アクセス数や「いま見ている人」には入りません。</p>
+  <p>ほかのブラウザやアプリで見るときは、そこでもこのページを一度開いてください。</p>
+  <button id="undo" type="button">やっぱり数える</button>
+</div>
+<script>
+(function(){
+  var ok = true;
+  try { localStorage.setItem('nz_notrack','1'); ok = localStorage.getItem('nz_notrack') === '1'; } catch (e) { ok = false; }
+  if (!ok) {
+    document.getElementById('mark').textContent = '!';
+    document.getElementById('h').textContent = 'このブラウザでは設定できませんでした';
+    document.getElementById('p').textContent = 'プライベートブラウズなど、記録が残らない設定になっているようです。';
+  }
+  document.getElementById('undo').addEventListener('click', function(){
+    try { localStorage.removeItem('nz_notrack'); } catch (e) {}
+    document.getElementById('mark').textContent = '–';
+    document.getElementById('h').textContent = 'このブラウザも数えるように戻しました';
+    document.getElementById('p').textContent = 'もう一度数えないようにするときは、このページを開き直してください。';
+    this.hidden = true;
+  });
+})();
+</script>
+</body>
+</html>

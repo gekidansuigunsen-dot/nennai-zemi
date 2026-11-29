@@ -377,3 +377,16 @@ nav.menu a{-webkit-tap-highlight-color:transparent}
 /* 特典の例：小論文 要約の極意 */
 .gift .samples img.yo{transform:rotate(-1deg)}
 .gift .samples img.yo+img.yo{margin-top:18px;transform:rotate(1.2deg)}
+
+/* 学部別：学部診断への入口（一覧の上に、目立つ帯で） */
+.sdc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;margin:0 0 14px;padding:20px 22px;border-radius:6px;background:var(--glass-strong);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:2px solid var(--accent);color:var(--ink);text-decoration:none;box-shadow:0 10px 28px -12px rgba(20,50,110,.35);transition:border-color 1.2s,transform .2s}
+.sdc:hover{transform:translateY(-2px)}
+.sdc-l{grid-column:1;font-family:var(--f-lat);font-size:.74rem;letter-spacing:.3em;color:var(--accent);transition:color 1.2s}
+.sdc-h{grid-column:1;font-family:var(--f-min);font-size:clamp(1.3rem,5.4vw,1.7rem);letter-spacing:.1em;line-height:1.5}
+.sdc-h em{font-style:normal;color:var(--accent);transition:color 1.2s}
+.sdc-p{grid-column:1;font-size:.8rem;line-height:1.8;color:var(--ink-2);letter-spacing:.04em}
+.sdc-b{grid-column:2;grid-row:1/4;display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;background:var(--accent);color:#fff;font-size:.86rem;letter-spacing:.16em;white-space:nowrap;transition:background 1.2s}
+.sdc-b i{font-style:normal;display:inline-block;animation:sdcgo 1.6s ease-in-out infinite}
+@keyframes sdcgo{50%{transform:translateX(4px)}}
+@media (max-width:640px){.sdc{grid-template-columns:minmax(0,1fr);padding:18px 16px}.sdc-b{grid-column:1;grid-row:auto;justify-content:center;margin-top:10px}}
+@media (prefers-reduced-motion:reduce){.sdc-b i{animation:none}}

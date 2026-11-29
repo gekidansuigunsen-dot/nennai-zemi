@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>あなたにぴったり学部診断｜年内入試攻略まるごとゼミ</title>
+<meta name="description" content="12の質問に直感で答えるだけ。興味や考え方のクセから、あなたに近い学部を出します。結果から、その学部の総合型選抜の攻略ページへ。約2分。">
+<link rel="canonical" href="https://nennai-zemi.pages.dev/shindan">
+<meta name="theme-color" content="#cfe8f2">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Klee+One:wght@600&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+.sd-top .wrap{padding-block:20px}
+.sd{padding-block:8px 72px}
+.sd .wrap{max-width:720px}
+.sd .sheet{background:var(--glass-strong);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--edge);border-radius:4px;padding:clamp(22px,5.4vw,52px);min-height:70vh}
+.crumb{font-size:.74rem;letter-spacing:.14em;color:var(--ink-2);margin:0 0 18px}
+.crumb a{text-decoration:underline;text-underline-offset:3px}
+.lab{font-family:var(--f-lat);font-size:.82rem;letter-spacing:.32em;color:var(--accent);text-transform:uppercase;transition:color 1.2s;margin:0}
+.sd h1{font-size:clamp(1.75rem,7.4vw,2.8rem);line-height:1.5;letter-spacing:.1em;margin:10px 0 20px;font-weight:600}
+.sd h1 em{font-style:normal;color:var(--accent);transition:color 1.2s}
+.sd p{margin:0 0 1em;line-height:2.05}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 30px;padding:12px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);font-size:.82rem;letter-spacing:.12em}
+.meta b{font-family:var(--f-lat);font-weight:400;font-size:1.25rem;color:var(--accent);margin-right:4px;transition:color 1.2s}
+.go{display:flex;width:100%;justify-content:center;align-items:center;gap:14px;padding:17px 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-size:.95rem;letter-spacing:.24em;cursor:pointer;transition:background .3s,border-color .3s}
+.go:hover{background:var(--accent);border-color:var(--accent)}
+.small{font-size:.76rem;color:var(--ink-2);line-height:1.9;margin-top:16px!important}
+
+/* 質問 */
+.bar{display:flex;align-items:center;gap:14px;margin:0 0 26px}
+.bar .n{font-family:var(--f-lat);font-size:1.05rem;letter-spacing:.14em;white-space:nowrap}
+.bar .n b{font-weight:400;font-size:1.9rem;color:var(--accent);transition:color 1.2s}
+.bar .t{flex:1;height:2px;background:var(--hair);position:relative;overflow:hidden}
+.bar .t i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);transition:width .5s cubic-bezier(.2,.7,.2,1),background 1.2s}
+.qq{font-size:clamp(1.3rem,5.6vw,1.85rem);line-height:1.7;letter-spacing:.08em;margin:0 0 26px;font-weight:600;min-height:3.4em}
+.opts{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.opt{display:grid;grid-template-columns:2.1em minmax(0,1fr);align-items:center;gap:10px;width:100%;text-align:left;padding:15px 16px;border:1px solid var(--hair);border-radius:10px;background:rgba(255,255,255,.72);color:var(--ink);font:inherit;font-size:.98rem;line-height:1.75;letter-spacing:.06em;cursor:pointer;transition:border-color .2s,background .2s,transform .2s;-webkit-tap-highlight-color:transparent}
+.opt .k{font-family:var(--f-lat);font-style:italic;font-size:1.35rem;color:var(--accent);line-height:1;transition:color 1.2s}
+.opt:hover{border-color:var(--accent)}
+.opt.on{background:var(--ink);color:#fff;border-color:var(--ink);transform:scale(.985)}
+.opt.on .k{color:#fff}
+.back{margin-top:22px;background:none;border:0;padding:6px 0;font:inherit;font-size:.82rem;letter-spacing:.14em;color:var(--ink-2);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.back[hidden]{display:none}
+.fade{animation:fd .45s ease both}
+@keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* 結果 */
+.friend{margin:0 0 22px;padding:10px 14px;border-left:3px solid var(--accent);background:rgba(255,255,255,.6);font-size:.86rem;line-height:1.85}
+.res-k{font-size:.86rem;letter-spacing:.2em;margin:16px 0 0}
+.res-f{font-family:var(--f-min);font-size:clamp(2.2rem,10.5vw,3.6rem);line-height:1.35;letter-spacing:.1em;font-weight:600;margin:6px 0 4px;overflow-wrap:anywhere}
+.res-t{font-family:var(--f-min);font-size:clamp(1.05rem,4.4vw,1.3rem);letter-spacing:.08em;color:var(--accent);margin:0 0 22px!important;line-height:1.8;transition:color 1.2s}
+.akapen{position:relative;margin:34px 4px 36px;padding:22px 18px 18px;background:#fff;border:1.5px solid #23252b;box-shadow:5px 6px 0 rgba(35,37,43,.1);transform:rotate(-.6deg)}
+.akapen .who{position:absolute;left:14px;top:-15px;background:#fff;padding:0 8px;font-family:"Klee One",cursive;font-weight:600;font-size:.86rem;color:#d9382b;border:2px solid #d9382b;border-radius:48% 52% 50% 50%/55% 48% 52% 45%;transform:rotate(-3deg);letter-spacing:.06em}
+.akapen p{margin:0;font-family:"Klee One",cursive;font-weight:600;font-size:1.12rem;line-height:1.9;color:#23252b;letter-spacing:.04em}
+.akapen p em{font-style:normal;color:#d9382b;text-decoration:underline wavy #d9382b 1.5px;text-underline-offset:6px}
+.sd h2{font-size:clamp(1.1rem,4.4vw,1.4rem);letter-spacing:.1em;margin:46px 0 14px;padding-top:16px;border-top:1px solid var(--ink);font-weight:600;display:flex;gap:12px;align-items:baseline}
+.sd h2 .n{font-family:var(--f-lat);font-weight:300;font-size:1.4rem;color:var(--accent);line-height:1;transition:color 1.2s}
+.seeds{list-style:none;margin:0 0 14px;padding:0}
+.seeds li{padding:12px 0 12px 2.6em;border-bottom:1px solid var(--hair);position:relative;line-height:1.85}
+.seeds li span{position:absolute;left:0;top:13px;font-family:var(--f-lat);font-size:.9rem;letter-spacing:.08em;color:var(--accent);transition:color 1.2s}
+.nzr a.main{display:block;margin:18px 0 0;padding:18px 18px 16px;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;transition:background .3s}
+.nzr a.main:hover{background:var(--accent)}
+.nzr a.main small{display:block;font-size:.74rem;letter-spacing:.14em;opacity:.8}
+.nzr a.main b{display:block;font-family:var(--f-min);font-weight:600;font-size:1.15rem;letter-spacing:.08em;line-height:1.6;margin:2px 0}
+.nzr a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
+.runner{list-style:none;margin:0;padding:0}
+.runner a{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;align-items:center;gap:8px;padding:14px 2px;border-bottom:1px solid var(--hair);text-decoration:none}
+.runner a .r{font-family:var(--f-lat);font-size:1.2rem;color:var(--accent);transition:color 1.2s}
+.runner a b{font-family:var(--f-min);font-weight:600;font-size:1.02rem;letter-spacing:.08em;line-height:1.6;display:block}
+.runner a small{display:block;font-size:.76rem;color:var(--ink-2);line-height:1.7}
+.runner a i{font-style:normal;font-size:.9rem}
+.cta{margin:46px 0 0;padding:22px 18px;border:1px solid var(--hair);border-radius:10px;background:rgba(255,255,255,.66)}
+.cta p{font-size:.92rem;line-height:1.95}
+.cta .line{display:block;text-align:center;padding:15px 12px;border-radius:999px;background:#06c755;color:#fff;font-weight:600;letter-spacing:.12em;text-decoration:none;line-height:1.6}
+.cta .line small{display:block;font-size:.72rem;font-weight:400;letter-spacing:.06em;opacity:.95}
+.cta .zoom{display:block;text-align:center;margin-top:12px;font-size:.84rem;letter-spacing:.1em;text-decoration:underline;text-underline-offset:4px}
+.share{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.share a,.share button{display:flex;justify-content:center;align-items:center;padding:12px 6px;border:1px solid var(--ink);border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink);font:inherit;font-size:.8rem;letter-spacing:.1em;text-decoration:none;cursor:pointer;white-space:nowrap}
+.share a:hover,.share button:hover{background:var(--ink);color:#fff}
+.again{display:block;margin:26px auto 0;background:none;border:0;font:inherit;font-size:.86rem;letter-spacing:.16em;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:var(--ink)}
+.note{font-size:.74rem;color:var(--ink-2);line-height:1.9;margin-top:30px!important}
+/* 背景の色を変えるための目印（見えない） */
+.pal{position:fixed;left:0;width:1px;top:-300vh;height:10px;visibility:hidden;pointer-events:none}
+.pal.on{top:0;height:100vh}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="あなたにぴったり学部診断｜年内入試攻略まるごとゼミ">
+<meta property="og:description" content="12の質問に直感で答えるだけ。興味や考え方のクセから、あなたに近い学部を出します。結果から、その学部の総合型選抜の攻略ページへ。約2分。">
+<meta property="og:site_name" content="年内入試攻略まるごとゼミ">
+<meta property="og:url" content="https://nennai-zemi.pages.dev/shindan">
+<meta property="og:image" content="https://nennai-zemi.pages.dev/og/shindan.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="あなたにぴったり学部診断｜年内入試攻略まるごとゼミ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nennai-zemi.pages.dev/og/shindan.jpg?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"あなたにぴったり学部診断","url":"https://nennai-zemi.pages.dev/shindan","description":"12の質問に直感で答えるだけ。興味や考え方のクセから、あなたに近い学部を出します。","isPartOf":{"@type":"WebSite","name":"年内入試攻略まるごとゼミ","url":"https://nennai-zemi.pages.dev/"},"publisher":{"@type":"Organization","@id":"https://nennai-zemi.pages.dev/#org","name":"年内入試攻略まるごとゼミ","url":"https://nennai-zemi.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://nennai-zemi.pages.dev/"},{"@type":"ListItem","position":2,"name":"あなたにぴったり学部診断"}]}]}</script>
+<style>.sitelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.4em;margin:1.2em auto 0;padding:0;font-size:.8rem;letter-spacing:.08em;line-height:1.8}.sitelinks a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>
+</head>
+<body>
+<canvas id="sumi" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="pal on" id="gakubu" aria-hidden="true"></div><div class="pal" id="top" aria-hidden="true"></div><div class="pal" id="gokui" aria-hidden="true"></div><div class="pal" id="tokuten" aria-hidden="true"></div><div class="pal" id="jiji" aria-hidden="true"></div><div class="pal" id="profile" aria-hidden="true"></div><div class="pal" id="soudan" aria-hidden="true"></div>
+<header class="top sd-top"><div class="wrap"><a class="logo" href="/">年内入試攻略まるごとゼミ<small>総合型選抜9年選手運営</small></a></div></header>
+<main>
+<section class="sec sd">
+  <div class="wrap">
+  <article class="sheet" id="app" aria-live="polite">
+    <div class="fade" id="intro">
+      <p class="crumb"><a href="/">トップ</a> ／ <a href="/#gakubu">学部別の攻略法</a> ／ 学部診断</p>
+      <p class="lab">Faculty Check</p>
+      <h1>あなたにぴったり<br><em>学部診断</em></h1>
+      <p>12の質問に、直感で答えてください。好きなこと、腹が立つこと、つい手が伸びるもの。その「考え方のクセ」から、あなたに近い学部を出します。</p>
+      <p>結果には、あなたが選んだ答えのうち、その学部につながったものも並びます。それは、志望理由書の「きっかけ」の種です。</p>
+      <div class="meta"><span><b>12</b>問</span><span>約<b>2</b>分</span><span><b>10</b>学部から</span></div>
+      <button class="go" type="button" id="start">はじめる <span aria-hidden="true">→</span></button>
+      <p class="small">名前や連絡先は聞きません。答えはこの画面の中だけで計算し、どこにも送りません。</p>
+    </div>
+  </article>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><a class="logo" href="/">年内入試攻略まるごとゼミ<small>総合型選抜9年選手運営</small></a><div class="legal"><small>© 年内入試攻略まるごとゼミ</small></div></div><nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/#gakubu">学部別の攻略法</a><a href="/#jiji">思考の武器庫</a><a href="/tebiki">攻略の手引き</a><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a></nav></footer>
+<script>
+(function(){
+  var LINE='https://lin.ee/QtevyPN';
+  /* 学部：名前、ページ、読む時間、タイプ、説明、赤ペン（ひとこと）、思い込み、背景の色 */
+  var F={
+    keizai:{n:'経済学部',u:'/keizai',m:10,t:'世の中の「なぜ」を、仕組みで解きたい人',d:'値段、景気、お金の流れ。あなたは、ばらばらに見える出来事の裏にある「仕組み」を見たがる人です。経済学は、人がどう選び、その選択が積み重なると社会がどう動くかを考える学問です。',a:'「お金が好き」だけで来ると、1年生の数学で心が折れます。経済学は、お金ではなく<em>「人の選択」</em>の学問です。',y:'経済学は「お金の学問」じゃない。',p:'tokuten'},
+    keiei:{n:'経営学部',u:'/keiei',m:11,t:'人を動かして、形にしたい人',d:'企画を回す、売れる理由を考える、チームを前に進める。あなたは、アイデアを「実際に動くもの」にすることに燃える人です。経営学は、組織がどう決め、どう動き、どう続くかを考える学問です。',a:'「社長になりたい」は志望理由になりません。社長になって、<em>誰の何を変えるのか。</em>そこまで言えて、やっとスタートです。',y:'経営学は「社長になる勉強」じゃない。',p:'tokuten'},
+    hou:{n:'法学部 法学科',u:'/hou',m:10,t:'筋が通っていないと、気がすまない人',d:'ルール、公平、反対意見。あなたは「それって本当に正しい？」を手放さない人です。法学は、条文を覚える学問ではなく、ぶつかり合う利益をどう調整するかを、言葉と理屈で考える学問です。',a:'「正義感が強いです」は、面接官が聞き飽きた自己PRです。法学で問われるのは、<em>正義と正義がぶつかったとき</em>にどうするかです。',y:'法学は「暗記の学問」じゃない。',p:'jiji'},
+    shakai:{n:'社会学部',u:'/shakai',m:11,t:'「当たり前」を、疑ってしまう人',d:'人に聞いてまわる、格差に腹が立つ、ルポを読む。あなたは、みんなが普通だと思っていることに「なんで？」を向ける人です。社会学は、その「普通」がどうやってできたのかを、調べて確かめる学問です。',a:'「社会問題に興味があります」は、全員書いています。<em>どの問題の、どこが、なぜ</em>気になるのか。そこまで絞ってから来てください。',y:'社会学は「何でもあり」じゃない。',p:'top'},
+    shinri:{n:'心理学部',u:'/shinri',m:11,t:'人の心の「クセ」が、気になる人',d:'もめごとの仲裁、登場人物の気持ち、人間関係の本。あなたは、人がなぜそう感じ、なぜそう動くのかを知りたい人です。心理学は、その「なぜ」を、実験とデータで確かめる学問です。',a:'「人の心が読めるようになりたい」で来ると、統計の授業で驚きます。心理学は、<em>思ったよりずっと理系</em>です。',y:'心理学は「心を読む学問」じゃない。',p:'gokui'},
+    kyoiku:{n:'教育学部',u:'/kyoiku',m:11,t:'人が変わる瞬間が、好きな人',d:'教える役、初心者の友だち、学校への関心。あなたは、誰かが「わかった」に変わる瞬間にいちばん喜ぶ人です。教育学は、人がどう育ち、学びの場をどうつくるかを考える学問です。',a:'「恩師に憧れて」は、教育学部の志望理由でいちばん多い型です。その先生の<em>何を受け継ぎ、何を変えたいのか。</em>そこからが本番です。',y:'教育学は「教え方の勉強」じゃない。',p:'soudan'},
+    kokusai:{n:'国際系学部',u:'/kokusai',m:11,t:'外と比べて、自分の国を考える人',d:'海外のニュース、現地の暮らし、世界を相手にする仕事。あなたは、日本の「当たり前」を外から眺めたくなる人です。国際系の学部は、国と国、文化と文化のあいだで起きることを考える学問です。',a:'「英語が得意です」は武器ではなく、入場券です。<em>英語で、何について話したいのか。</em>それが無いと、ただの英語好きで終わります。',y:'国際系は「英語の勉強」じゃない。',p:'jiji'},
+    fukushi:{n:'社会福祉学部',u:'/fukushi',m:11,t:'取りこぼされる人に、気づいてしまう人',d:'置いていかれた人に声をかける。「助けて」と言えない人がいることに腹が立つ。あなたは、困っている人に真っ先に気づく人です。社会福祉学は、その人を支える仕組み（制度・お金・人のつながり）をつくる学問です。',a:'やさしいだけでは、人は救えません。<em>「やさしい私」の話で終わる</em>志望理由書は、残念ながら落ちます。',y:'福祉は「やさしさの勉強」じゃない。',p:'gokui'},
+    ds:{n:'データサイエンス学部',u:'/ds',m:11,t:'「なんとなく」が、許せない人',d:'数字を探す、最短ルートを計算する、アンケートを読む。あなたは、感覚ではなく根拠で決めたい人です。データサイエンスは、データから問いを立て、確かめ、決めることにつなげる学問です。',a:'「プログラミングがしたい」だけなら、専門学校のほうが早いかもしれません。<em>データで、何を確かめたいのか。</em>大学が見ているのはそこです。',y:'データサイエンスは「プログラミングの勉強」じゃない。',p:'top'},
+    kenchiku:{n:'建築学部',u:'/kenchiku',m:12,t:'空間と、人の動きが気になる人',d:'教室のレイアウト、街並み、つくり込み。あなたは、場所が人の気持ちや動きを変えることに気づいている人です。建築学は、人が過ごす空間を、構造・環境・社会と一緒に考える学問です。',a:'「おしゃれな家を建てたい」は、建築学部の入口の、さらに手前です。<em>誰が、どう過ごす場所なのか</em>を語ってください。',y:'建築は「デザインの勉強」じゃない。',p:'profile'}
+  };
+  /* 質問：[問い, [選択肢, {学部:点}]...] */
+  var Q=[
+    ['ニュースで、つい手が止まるのは？',[['物価が上がった、円安が進んだ',{keizai:2,ds:1}],['新しいお店やサービスが、急に流行っている',{keiei:2,keizai:1}],['事件の裁判。「なぜやったのか」も気になる',{hou:2,shinri:1}],['海外の選挙や戦争',{kokusai:2,hou:1}]]],
+    ['文化祭のクラス企画。気づくとあなたがやっているのは？',[['予算と売上の計算、値段決め',{keiei:2,keizai:1}],['教室のレイアウトと、お客さんの動き方を考える',{kenchiku:2,shinri:1}],['もめている二人の話を聞いて、なだめる',{shinri:2,fukushi:1}],['去年のアンケートを見て、何がウケるか調べる',{ds:2,shakai:1}]]],
+    ['「なんで？」と思ったら、まずどうする？',[['数字やデータを探す',{ds:2,keizai:1}],['いろんな人に聞いてまわる',{shakai:2,kyoiku:1}],['決まりや前例を調べる',{hou:2}],['とりあえず手を動かして、作ってみる',{kenchiku:2}]]],
+    ['いちばん長く話を聞いていられる大人は？',[['ゼロから会社を大きくした人',{keiei:2}],['海外で働いている人',{kokusai:2}],['子どもに教えている先生',{kyoiku:2,fukushi:1}],['困っている人を支える仕事をしている人',{fukushi:2,shakai:1}]]],
+    ['ゲームで好きな遊び方は？',[['効率を計算して、最短ルートを探す',{ds:2,keizai:1}],['街や拠点を、細部までつくり込む',{kenchiku:2}],['初心者の友だちに教えながら、一緒に進める',{kyoiku:2,shinri:1}],['ストーリーと、登場人物の気持ちにハマる',{shinri:2}]]],
+    ['「それはおかしい」と腹が立つのは？',[['ルールを破った人が、得をしている',{hou:2,keizai:1}],['生まれた家や地域で、チャンスが違う',{shakai:2,kyoiku:1}],['困っている人が「助けて」と言えない',{fukushi:2,shinri:1}],['大事なことが「なんとなく」で決まっている',{ds:2}]]],
+    ['海外旅行で、いちばんしたいことは？',[['現地の人の暮らしに、まざってみる',{kokusai:2,shakai:1}],['街並みや建物を見て歩く',{kenchiku:2}],['スーパーで、日本との値段を比べる',{keizai:2,ds:1}],['現地の学校をのぞいてみる',{kyoiku:2,kokusai:1}]]],
+    ['グループワークで、自然とつく役は？',[['進行役。時間内に結論を出させる',{keiei:2}],['説明役。わかっていない人に教える',{kyoiku:2}],['つっこみ役。あえて反対意見を言う',{hou:2}],['置いていかれた人に、声をかける役',{fukushi:2,shinri:1}]]],
+    ['本屋で、つい手に取る棚は？',[['ビジネス書',{keiei:2}],['心理学・人間関係の本',{shinri:2}],['社会問題のルポ',{shakai:2,fukushi:1}],['写真集・デザインの本',{kenchiku:2}]]],
+    ['10年後、どう言われたい？',[['「あの人の話は、筋が通っている」',{hou:2,ds:1}],['「あの人のおかげで、変われた」',{kyoiku:2,shinri:1}],['「あの人は、世界を相手にしている」',{kokusai:2}],['「あの人がつくったものは、残る」',{kenchiku:2}]]],
+    ['いちばん苦にならない授業は？',[['数学・情報',{ds:2,keizai:1}],['英語・世界史',{kokusai:2}],['公民・現代社会',{shakai:2,hou:1,keizai:1}],['倫理・保健',{shinri:2,fukushi:1}]]],
+    ['もし1億円もらったら？',[['投資して、増やす方法を考える',{keizai:2,keiei:1}],['自分の店や会社をつくる',{keiei:2}],['困っている人の居場所をつくる',{fukushi:2,shakai:1}],['世界中を見て回る',{kokusai:2}]]]
+  ];
+  var QPAL=['top','gakubu','jiji','tokuten','gokui','profile','soudan'];
+  var app=document.getElementById('app'),ans=[],cur=0,busy=false;
+  /* 各学部の満点（質問ごとの最大点の合計）で割って、出やすさの差をならす */
+  var MAX={};Q.forEach(function(q){var b={};q[1].forEach(function(o){for(var k in o[1])b[k]=Math.max(b[k]||0,o[1][k]);});for(var k in b)MAX[k]=(MAX[k]||0)+b[k];});
+
+  function pal(id){[].forEach.call(document.querySelectorAll('.pal'),function(e){e.classList.toggle('on',e.id===id);});}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function toTop(){var r=app.getBoundingClientRect();if(r.top<0)window.scrollTo({top:window.scrollY+r.top-12,behavior:'smooth'});}
+
+  function ask(){
+    var q=Q[cur];pal(QPAL[cur%QPAL.length]);
+    var h='<div class="fade"><div class="bar"><span class="n">Q<b>'+(cur+1)+'</b> / '+Q.length+'</span><span class="t"><i style="width:'+(cur/Q.length*100)+'%"></i></span></div>';
+    h+='<p class="qq">'+esc(q[0])+'</p><ul class="opts">';
+    q[1].forEach(function(o,i){h+='<li><button class="opt'+(ans[cur]===i?' on':'')+'" type="button" data-i="'+i+'"><span class="k">'+'abcd'[i]+'</span><span>'+esc(o[0])+'</span></button></li>';});
+    h+='</ul><button class="back" type="button" id="back"'+(cur?'':' hidden')+'>← ひとつ前の質問へ</button></div>';
+    app.innerHTML=h;busy=false;
+    [].forEach.call(app.querySelectorAll('.opt'),function(b){b.addEventListener('click',function(){
+      if(busy)return;busy=true;var i=+b.getAttribute('data-i');ans[cur]=i;
+      [].forEach.call(app.querySelectorAll('.opt'),function(x){x.classList.toggle('on',x===b);});
+      setTimeout(function(){cur++;if(cur<Q.length){ask();toTop();}else{done();}},260);
+    });});
+    document.getElementById('back').addEventListener('click',function(){if(cur>0){cur--;ask();}});
+  }
+
+  function rank(){
+    var s={};for(var k in F)s[k]=0;
+    ans.forEach(function(a,qi){var w=Q[qi][1][a][1];for(var k in w)s[k]+=w[k];});
+    var order=Object.keys(F).map(function(k){return{k:k,v:s[k]/MAX[k],raw:s[k]};});
+    order.sort(function(a,b){return b.v-a.v||b.raw-a.raw;});
+    return order;
+  }
+
+  function show(k,order,mine){
+    var f=F[k];pal(f.p);
+    var h='<div class="fade">';
+    if(!mine)h+='<p class="friend">これは、シェアされた診断結果です。あなたの結果は、下の「自分も診断する」から出せます。</p>';
+    h+='<p class="lab">Result</p><p class="res-k">'+(mine?'あなたにいちばん近いのは':'この人にいちばん近いのは')+'</p>';
+    h+='<p class="res-f">'+esc(f.n)+'</p><p class="res-t">'+esc(f.t)+'</p><p>'+esc(f.d)+'</p>';
+    h+='<div class="akapen"><span class="who">9年選手の赤ペン</span><p>'+f.a+'</p></div>';
+    if(mine){
+      var seeds=[];ans.forEach(function(a,qi){var o=Q[qi][1][a];if(o[1][k])seeds.push({q:qi,o:o[0],w:o[1][k]});});
+      seeds.sort(function(a,b){return b.w-a.w||a.q-b.q;});seeds=seeds.slice(0,3).sort(function(a,b){return a.q-b.q;});
+      if(seeds.length){
+        h+='<h2><span class="n">01</span>志望理由書の種</h2><p>この学部につながったのは、あなたのこの答えです。</p><ul class="seeds">';
+        seeds.forEach(function(x){h+='<li><span>Q'+(x.q+1)+'</span>'+esc(x.o)+'</li>';});
+        h+='</ul><p>なぜ、それを選んだのでしょう。思い当たる出来事をひとつ、具体的に書き出してください。それが、型に流し込んだ志望理由書ではない、<b>あなたにしか書けない「きっかけ」</b>になります。</p>';
+      }
+    }
+    h+='<h2><span class="n">'+(mine?'02':'01')+'</span>次に読むなら</h2><p>ただし、'+esc(f.y)+'出願の前に、知っておいてほしいことをまとめました。</p>';
+    h+='<div class="nzr nz-next"><a class="main" href="'+f.u+'"><small>学部別の攻略法・約'+f.m+'分</small><b>'+esc(f.n)+'の総合型選抜対策</b><span>攻略ページを読む →</span></a>';
+    if(order){
+      h+='<p style="margin:26px 0 4px;font-size:.86rem;letter-spacing:.1em">こちらも近い学部です</p><ul class="runner">';
+      order.slice(1,3).forEach(function(o,i){var g=F[o.k];h+='<li><a href="'+g.u+'"><span class="r">'+(i+2)+'</span><span><b>'+esc(g.n)+'</b><small>'+esc(g.t)+'</small></span><i aria-hidden="true">→</i></a></li>';});
+      h+='</ul>';
+    }
+    h+='</div>';
+    h+='<div class="cta"><p>志望校と受験方式が決まったら、<b>あなた専用の「攻略の手引き」</b>を無料でお渡しします。志望校・学部・方式の3つをLINEで送るだけです。</p><a class="line" href="'+LINE+'" target="_blank" rel="noopener">LINEで手引きを受け取る<small>無料・志望校、学部、方式を送るだけ</small></a><a class="zoom" href="'+LINE+'" target="_blank" rel="noopener">まだ学部を決めきれないなら、40分無料Zoom相談へ</a></div>';
+    var url=location.origin+'/shindan?r='+k,txt='あなたにぴったり学部診断の結果は「'+f.n+'」でした。'+f.t+'。';
+    h+='<h2><span class="n">'+(mine?'03':'02')+'</span>結果をシェア</h2><div class="share"><a href="https://x.com/intent/post?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(url)+'" target="_blank" rel="noopener">Xで</a><a href="https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url)+'" target="_blank" rel="noopener">LINEで</a><button type="button" id="copy">コピー</button></div>';
+    h+='<button class="again" type="button" id="again">'+(mine?'もう一度診断する':'自分も診断する')+' →</button>';
+    h+='<p class="note">この診断は、学部選びの入口です。向き不向きや合否を決めるものではありません。気になった学部は、攻略ページを読んでから決めてください。</p></div>';
+    app.innerHTML=h;
+    document.getElementById('again').addEventListener('click',function(){ans=[];cur=0;if(location.search){try{history.replaceState(null,'','/shindan');}catch(e){}}ask();toTop();});
+    document.getElementById('copy').addEventListener('click',function(){var b=this;function ok(){b.textContent='コピーしました';}
+      if(navigator.clipboard)navigator.clipboard.writeText(url).then(ok,function(){prompt('このリンクをコピーしてください',url);});else prompt('このリンクをコピーしてください',url);});
+  }
+
+  function done(){
+    var order=rank(),k=order[0].k;
+    show(k,order,true);toTop();
+  }
+
+  document.getElementById('start').addEventListener('click',function(){ask();toTop();});
+  var r=(location.search.match(/[?&]r=([a-z]+)/)||[])[1];
+  if(r&&F[r])show(r,null,false);
+})();
+</script>
+<script src="/script.js"></script>
+<script src="/t.js" defer></script>
+</body>
+</html>

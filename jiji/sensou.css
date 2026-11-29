@@ -235,7 +235,7 @@ footer .totop{display:inline-block;margin-top:8px;font-weight:700}
 }
 
 /* イメージ画像（グリッチは画像だけ。文字にはかけない） */
-.photo{margin:22px -22px 0;background:#111}
+.photo{margin:22px -22px 0;background:#111;position:relative}
 .photo img{width:100%;height:auto;display:block}
 .photo figcaption{font-size:11px;color:var(--ink2);background:var(--paper);padding:6px 22px 0;line-height:1.6}
 @media (max-width:370px){.photo{margin-left:-16px;margin-right:-16px}.photo figcaption{padding-left:16px;padding-right:16px}}
@@ -246,3 +246,6 @@ footer .totop{display:inline-block;margin-top:8px;font-weight:700}
 .fc small{font-size:11px;font-weight:700;color:var(--ink2);margin-left:2px}
 .flg{width:30px;height:20px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .flg.sm{width:21px;height:14px;display:inline-block;vertical-align:-2px;margin-right:6px}
+.photo.gl canvas{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:960/544;display:block;opacity:0;transition:opacity .3s}
+.photo.gl.on canvas{opacity:1}
+.photo.gl::after{content:"";position:absolute;left:0;top:0;width:100%;aspect-ratio:960/544;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}

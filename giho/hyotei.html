@@ -104,8 +104,8 @@ h2 em{font-style:normal;color:var(--tomato)}
 .todo{margin:26px 0 6px;padding:16px 0 4px;border-top:4px solid var(--ink)}
 .todo h3{font-size:13px;letter-spacing:.16em;margin-bottom:4px}
 .todo ol{list-style:none;counter-reset:t}
-.todo li{counter-increment:t;display:grid;grid-template-columns:1.8em 1fr;padding:8px 0;font-size:15px;line-height:1.75;border-bottom:1px solid var(--line)}
-.todo li:before{content:counter(t);font-family:"Fraunces",serif;font-weight:600;color:var(--tomato)}
+.todo li{counter-increment:t;position:relative;padding:8px 0 8px 1.8em;font-size:15px;line-height:1.75;border-bottom:1px solid var(--line)}
+.todo li:before{content:counter(t);position:absolute;left:0;top:8px;font-family:"Fraunces",serif;font-weight:600;color:var(--tomato)}
 .todo li:last-child{border-bottom:0}
 
 /* 表 */

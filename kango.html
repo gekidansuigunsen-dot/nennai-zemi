@@ -220,6 +220,18 @@ footer{background:var(--ink);color:#fff;text-align:center;padding:28px 20px;font
 footer a{color:var(--yellow)}
 .top{display:inline-block;margin-top:40px;color:#fff;border:2px solid #fff;padding:6px 26px;border-radius:99px;font-weight:700;font-size:13px;text-decoration:none}
 .top:hover,.top:focus-visible{background:#fff;color:var(--blue);outline:none}
+.case{background:#fff;border:2.5px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--blue);overflow:hidden}
+.case-h{background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:8px 16px;letter-spacing:.1em}
+.case-h span{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:900;padding:0 10px;margin-right:10px;border-radius:99px;letter-spacing:.14em}
+.case dl{display:grid;grid-template-columns:52px 1fr;gap:8px 10px;padding:16px 16px 4px;font-size:14.5px;line-height:1.7}
+.case dt{font-weight:900;color:var(--blue);font-size:13px;padding-top:1px}
+.case-q{margin:12px 16px 18px;padding-top:14px;border-top:2px dashed var(--ink);text-align:center;font-size:21px;font-weight:900;line-height:1.6;letter-spacing:.06em}
+.reads{margin:28px 0;background:#fff;border-left:8px solid var(--yellow);border-radius:0 14px 14px 0;padding:18px 16px}
+.reads .rh{font-size:13px;font-weight:900;color:var(--blue);letter-spacing:.08em}
+.reads ul{list-style:none;margin-top:8px}
+.reads li{position:relative;padding:8px 0 8px 22px;border-bottom:1px dashed rgba(0,0,0,.25);font-size:14.5px;line-height:1.75}
+.reads li:before{content:"";position:absolute;left:2px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.reads .rf{margin-top:12px;font-size:14.5px;line-height:1.85}
 /* 看護学部編：体温表の方眼、心電図の線、章ごとの挿絵 */
 .cover,.chap:not(.ink),.end{background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:50px 50px,50px 50px,10px 10px,10px 10px}
 .ecg{display:block;width:100%;height:auto;margin:6px 0}
@@ -361,7 +373,7 @@ footer a{color:var(--yellow)}
 <p class="kanshu">監修｜総合型選抜9年選手</p>
 <div class="scroll" aria-hidden="true"></div></header>
 <nav class="index" aria-label="目次"><h2 class="num">Index</h2>
-<a href="#c1"><span class="num">Chapter 1</span>その志望理由、「人の役に立ちたい」だけ？</a>
+<a href="#c1"><span class="num">Chapter 1</span>深夜2時、君ならどうする？</a>
 <a href="#c2"><span class="num">Chapter 2</span>ひとを看る「5つの道具」</a>
 <a href="#c3"><span class="num">Chapter 3</span>170年を3分で</a>
 <a href="#c4"><span class="num">Chapter 4</span>君の関心はどの分野？</a>
@@ -372,21 +384,25 @@ footer a{color:var(--yellow)}
 
 <section class="chap" id="c1">
 <svg class="ci rv pop" viewBox="0 0 200 120" aria-hidden="true"><path d="M8 108h46l6-12 8 20 7-16h117" fill="none" stroke="#a8324f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 80c-11-8-19-14-19-25 0-6 5-11 11-11 4 0 7 2 8 6 1-4 4-6 8-6 6 0 11 5 11 11 0 11-8 17-19 25z" fill="#9be3cf" stroke="#121212" stroke-width="3" stroke-linejoin="round"/><g fill="none" stroke="#121212" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M78 14q-8 0-8 9v20q0 26 26 26"/><path d="M114 14q8 0 8 9v20q0 26-26 26"/><path d="M96 69v6q0 24 26 24h14q24 0 24-22V70"/></g><circle cx="78" cy="13" r="5" fill="#9be3cf" stroke="#121212" stroke-width="2.5"/><circle cx="114" cy="13" r="5" fill="#9be3cf" stroke="#121212" stroke-width="2.5"/><circle cx="160" cy="58" r="14" fill="#fff" stroke="#121212" stroke-width="3.2"/><circle cx="160" cy="58" r="6" fill="#9be3cf" stroke="#121212" stroke-width="2"/></svg>
-<div class="lbl num">Chapter 1</div><h2 class="ttl rv">その志望理由、<br>「人の役に<br>立ちたい」だけ？</h2><p class="desc">まず、いちばん多い失敗から。</p></section>
-<section class="sec cream"><div class="talk rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-mio"/></svg>受験生 ミオ</div><div class="bub hand">小さいころ入院したとき、看護師さんがやさしくしてくれたので、私も人の役に立つ看護師になりたいです！</div></div><div class="talk r rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-mensetsu"/></svg>面接官</div><div class="bub hand">その看護師さんは、あなたの何を見て、何をしてくれたのでしょう？</div></div><div class="talk rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-mio"/></svg>受験生 ミオ</div><div class="bub hand">えっと……やさしく話しかけてくれて……。</div></div>
-<p class="rv">看護学部の志望理由書でいちばん多いのが、「入院したときの看護師さんにあこがれた」「人の役に立ちたい」という言葉だけで組み立てられた文章だ。</p>
-<p class="rv">きっかけとしては十分。でもそれだけでは、看護師の「やさしさ」しか見えていない。大学の先生が知りたいのは、<b>あの看護師さんが、君の何を観察して、どう判断して、何をしたのか</b>に、君が気づいているかどうかだ。</p></section>
+<div class="lbl num">Chapter 1</div><h2 class="ttl rv">深夜2時、<br>君ならどうする？</h2><p class="desc">まず、この問いに<br>答えてみてほしい。</p></section>
+<section class="sec cream">
+<div class="case rv"><div class="case-h"><span>CASE</span>夜勤の病棟から</div><dl><dt>時刻</dt><dd>深夜2時</dd><dt>患者</dt><dd>78歳の男性。きのう大腸の手術を受けた</dd><dt>体温</dt><dd>37.8度</dd><dt>様子</dt><dd>「家に帰る」と言ってベッドから起き上がり、腕の点滴を抜こうとしている。昼間はおだやかに話していた。家族はもう帰宅している</dd></dl><p class="case-q">君が夜勤の看護師なら、<br>まず何をする？</p></div>
+<div class="sp-s"></div>
+<div class="talk rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-mio"/></svg>受験生 ミオ</div><div class="bub hand">やさしく声をかけて、落ち着いてもらいます！</div></div><div class="talk r rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-mensetsu"/></svg>面接官</div><div class="bub hand">声をかけても、まだ抜こうとしたら？ この人の体の中で、いま何が起きていると考えますか？</div></div><div class="talk rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-mio"/></svg>受験生 ミオ</div><div class="bub hand">え、体の中……ですか？</div></div>
+<p class="rv">看護学部の志望理由書でいちばん多いのが、「入院したときの看護師さんにあこがれた」「やさしく寄りそいたい」という言葉だけで組み立てられた文章だ。でも看護師は、寄りそう前に、まず<b>体を読む</b>。</p>
+<div class="reads rv"><p class="rh">看護師の頭の中では、たとえばこう考えている</p><ul><li><b>手術のあとの「せん妄」</b>かもしれない。高齢者は手術や入院をきっかけに、一時的に頭が混乱することがある。</li><li><b>痛み</b>を言葉にできず、体を動かしているのかもしれない。</li><li><b>トイレに行きたい</b>のかもしれない。</li><li>37.8度の熱は、<b>傷の感染</b>や<b>脱水</b>のサインかもしれない。</li></ul><p class="rf">体を調べて原因をしぼり、医師に何を伝えるかを決める。同時に、点滴を守り、転ばないようにし、それでも手足を縛らずにすむ方法を探す。<mark>安全と、その人の尊厳</mark>。この2つを、朝まで両立させ続ける。</p></div>
+<p class="rv">大学の先生が知りたいのは、君がこの<b>「体に何が起きているかを読み、そばで支え続ける」</b>という看護の仕事に、気づいているかどうかだ。</p></section>
 <section class="sec blue"><p class="center lead rv">では、看護学とは何か。</p>
-<div class="def rv pop"><span class="cap">ひとことで言うと</span><p class="big">病気ではなく<br>病気をかかえた<br>人の「暮らし」を見て<br><mark>生きる力を支える学び</mark></p></div><div class="sp"></div>
-<p class="rv">法律は、看護師の仕事を2つと定めている。ひとつは<mark>療養上の世話</mark>。体をふく、食べる、出す、眠る。病気の人の毎日の暮らしを整える仕事だ。もうひとつは<mark>診療の補助</mark>。点滴や採血など、医師の指示のもとで行う医療の仕事だ。</p>
-<p class="rv">「医師の手伝い」に見えるのは、2つめの仕事だけ。1つめの仕事では、看護師は自分で観察し、自分で判断して動く。だから看護には、医学とは別の、看護独自の学問がある。</p>
-<p class="rv">看護学部の時間割には、人体のしくみや病気の授業と、心理学や社会学に近い授業、そして長い病院での実習が並んでいる。</p></section>
-<section class="sec"><p class="mid center rv">同じ「糖尿病で入院した<br>おじいさん」を見ても、<br>問いがこれだけ違う。</p><div class="sp-s"></div>
+<div class="def rv pop"><span class="cap">ひとことで言うと</span><p class="big">24時間そばで<br>体と心の<br>変化を読み<br>回復する力を<br><mark>支える学び</mark></p></div><div class="sp"></div>
+<p class="rv">法律は、看護師の仕事を2つと定めている。ひとつは<mark>療養上の世話</mark>。体をふく、食べる、出す、眠る。病気の人の体と毎日を整える仕事だ。もうひとつは<mark>診療の補助</mark>。点滴や採血など、医師の指示のもとで行う医療の仕事だ。</p>
+<p class="rv">「医師の手伝い」に見えるのは、2つめの仕事だけ。1つめの仕事では、看護師は自分で観察し、自分で判断して動く。医師が病室にいない夜も、患者さんの体のいちばん近くにいるのは看護師だ。</p>
+<p class="rv">だから看護学部では、人体のしくみや病気の授業と、看護の技術、そして長い病院での実習が、1年生から並んでいる。</p></section>
+<section class="sec"><p class="mid center rv">同じ「深夜2時の<br>患者さん」を見ても、<br>問いがこれだけ違う。</p><div class="sp-s"></div>
 <div class="vs rv">
-<div class="row me"><div class="k">看護学</div><div class="v"><b>暮らしを見る</b>退院したあと、ひとりでインスリンを打てるか。食事は誰がつくるのか。本人に「できること」を増やして、家に帰す。</div></div>
-<div class="row"><div class="k">医学</div><div class="v"><b>病気を見る</b>血糖値はなぜ上がったのか。どの検査で確かめ、どの薬で、どう治療するか。</div></div>
-<div class="row"><div class="k">社会<br>福祉学</div><div class="v"><b>制度とつながりを見る</b>介護保険や訪問サービスを使って、ひとり暮らしをどう支えるか。</div></div></div>
-<p class="note rv" style="margin-top:14px">※看護師になる道は、4年制大学（看護学部・看護学科）のほかに、3年制の短期大学や専門学校もある。どこを出ても看護師国家試験は受けられるが、大学では研究の方法を学び、大学によっては在学中に保健師や助産師の課程も選べる。志望校のカリキュラムは必ず自分で確認しよう。</p><div class="talk r rv" style="margin-top:36px"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">「人の役に立ちたい」を「この人の、この暮らしを、こう支えたい」に言い換えられたら、もう入り口に立っているよ。</div></div></section>
+<div class="row me"><div class="k">看護学</div><div class="v"><b>体と行動の変化を読む</b>せん妄か、痛みか、尿意か。原因をしぼりながら、点滴と体を守り、朝まで安全に眠れるように支える。</div></div>
+<div class="row"><div class="k">医学</div><div class="v"><b>病気を診断し、治す</b>熱の原因は感染か。どの検査で確かめ、どの薬で治療するか。</div></div>
+<div class="row"><div class="k">薬学</div><div class="v"><b>薬のはたらきを見る</b>飲んでいる薬の中に、混乱を起こしやすくしているものはないか。</div></div></div>
+<p class="note rv" style="margin-top:14px">※看護師になる道は、4年制大学（看護学部・看護学科）のほかに、3年制の短期大学や専門学校もある。どこを出ても看護師国家試験は受けられるが、大学では研究の方法を学び、大学によっては在学中に保健師や助産師の課程も選べる。志望校のカリキュラムは必ず自分で確認しよう。</p><div class="talk r rv" style="margin-top:36px"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">「やさしい看護師になりたい」を「この人の体に起きていることを読んで、こう支えたい」に言い換えられたら、もう入り口に立っているよ。</div></div></section>
 
 <section class="chap" id="c2">
 <svg class="ci rv pop" viewBox="0 0 200 120" aria-hidden="true"><rect x="64" y="12" width="72" height="100" rx="7" fill="#fff" stroke="#121212" stroke-width="3"/><rect x="84" y="5" width="32" height="15" rx="4" fill="#9be3cf" stroke="#121212" stroke-width="3"/><g stroke="#121212" stroke-opacity=".18" stroke-width="1"><path d="M74 34h52M74 44h52M74 54h52M74 64h52M74 74h52M84 30v48M94 30v48M104 30v48M114 30v48"/></g><path d="M74 62l10-8 10 12 10-22 10 14 12-6" fill="none" stroke="#a8324f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M76 88l4 4 7-8M92 88h30M76 102l4 4 7-8M92 102h22"/></g><path d="M148 96l22-56 8 3-22 56-9 6z" fill="#9be3cf" stroke="#121212" stroke-width="3" stroke-linejoin="round"/><path d="M166 50l8 3" stroke="#121212" stroke-width="3"/><circle cx="36" cy="40" r="14" fill="#fff" stroke="#121212" stroke-width="3"/><path d="M36 32v8l6 4" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/><path d="M26 86c0-10 8-16 12-26 4 10 12 16 12 26a12 12 0 0 1-24 0z" fill="#9be3cf" stroke="#121212" stroke-width="3" stroke-linejoin="round"/></svg>
@@ -425,7 +441,7 @@ footer a{color:var(--yellow)}
 <div class="tool rv"><span class="n">③</span><h3>セルフケア</h3><p class="one">できることを、奪わない</p><p>全部やってあげることが、よい看護とは限らない。看護理論家のドロセア・オレムは、人が自分で自分の世話をする力（セルフケア）に注目し、足りない部分だけを看護が補うと考えた。</p><p class="ex">時間がかかっても自分で歯をみがきたい患者さんを、どこまで待つか。</p></div>
 <div class="tool rv"><span class="n">④</span><h3>全人的苦痛</h3><p class="one">痛みは、体だけじゃない</p><p>近代ホスピスを開いたシシリー・ソンダースは、末期がんの人の苦しみを「トータルペイン」と呼び、4つに分けて考えた。</p><div class="tp"><div><b>身体的</b>痛み、息苦しさ、だるさ</div><div><b>精神的</b>不安、いらだち、落ち込み</div><div><b>社会的</b>仕事、お金、家族のこと</div><div><b>スピリチュアル</b>生きる意味、死への恐れ</div></div><p class="ex">「仕事に戻れるだろうか」という不安は、体の痛みの感じ方をどう変えるか。</p></div>
 <div class="tool rv"><span class="n">⑤</span><h3>環境を整える</h3><p class="one">治すのは、その人の自然の力</p><p>ナイチンゲールは『看護覚え書』で、新鮮な空気、光、暖かさ、清潔さ、静けさを整えることを看護の基本とした。看護は、患者さんの回復する力がいちばんはたらきやすい状態をつくる仕事だ、という考え方だ。</p><p class="ex">病室の「音」は、患者さんの眠りをどれくらい変えるのか。</p></div></section>
-<section class="sec ink center pulse"><svg class="ecg rv" viewBox="0 0 320 40" aria-hidden="true"><path d="M0 22h110l8-10 8 10h10l6 8 10-28 10 36 8-16h20l10-8 10 8h110"/></svg><p class="big rv">「この人は、<br>明日、<br><mark>どう暮らす？</mark>」</p><p class="after rv">と問えた瞬間、<br>君の関心は<br>看護の学びになる。</p></section>
+<section class="sec ink center pulse"><svg class="ecg rv" viewBox="0 0 320 40" aria-hidden="true"><path d="M0 22h110l8-10 8 10h10l6 8 10-28 10 36 8-16h20l10-8 10 8h110"/></svg><p class="big rv">「この人の体に、<br>いま、<br><mark>何が起きている？</mark>」</p><p class="after rv">と問えた瞬間、<br>君の関心は<br>看護の学びになる。</p></section>
 
 <section class="chap" id="c3">
 <svg class="ci rv pop" viewBox="0 0 200 120" aria-hidden="true"><circle cx="100" cy="64" r="48" fill="#9be3cf" opacity=".45"/><g fill="none" stroke="#a8324f" stroke-width="3" stroke-linecap="round"><path d="M40 64h-14M174 64h-14M56 22l-9-9M144 22l9-9M56 106l-9 9M144 106l9 9"/></g><g stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M86 22q14-18 28 0" fill="none"/><path d="M82 30h36l-5-8H87z" fill="#121212"/><path d="M80 30q-9 30 0 62h40q9-32 0-62z" fill="#fff"/><path d="M90 30q-4 31 0 62M100 30v62M110 30q4 31 0 62" fill="none" stroke-width="2.2"/><path d="M82 92h36l-5 8H87z" fill="#121212"/></g><path d="M100 72c-7-6-5-15 0-20 5 5 7 14 0 20z" fill="#f2b84b" stroke="#121212" stroke-width="2"/></svg>
@@ -439,7 +455,7 @@ footer a{color:var(--yellow)}
 <div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#t-tag"/></svg><div class="yr num">2002<small>年</small></div><h3>「看護婦」から「看護師」へ</h3><p>法律が改められ、女性は「看護婦」、男性は「看護士」と分かれていた名前が「看護師」にそろった。保健師、助産師の名前もこのとき変わった。</p><span class="q">問い｜仕事の名前は、働く人をどう変えるのか？</span></div>
 <div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#t-hand"/></svg><div class="yr num">2015<small>年</small></div><h3>特定行為研修が始まる</h3><p>研修を受けた看護師が、医師があらかじめ作った手順書にもとづき、一部の医療行為（特定行為）を自分の判断のタイミングで行える制度ができた。</p><span class="q">問い｜看護師は、どこまで医療行為を担うべきか？</span></div>
 <div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#t-globe"/></svg><div class="yr num">2020<small>年</small></div><h3>看護師と助産師の年、そしてコロナ</h3><p>WHOは、ナイチンゲールの生誕200年にあたるこの年を「看護師と助産師の年」と定めた。同じ年、新型コロナウイルスが世界に広がり、看護職は最前線に立ち続けた。</p><span class="q">問い｜社会は、看護職をどう守るべきか？</span></div>
-</div><div class="sp"></div><p class="mid center rv">流れをひとことで言えば、<br><mark>「病院のお世話係」から<br>「自分で考えて動く<br>専門職」へ。</mark></p><div class="talk r rv" style="margin-top:30px"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">医療や介護のニュースを見たら、この年表のどの問いの続きなのかを考えてみよう。</div></div></section>
+</div><div class="sp"></div><p class="mid center rv">流れをひとことで言えば、<br><mark>「病院のお世話係」から<br>「体を読んで、自分で<br>判断する専門職」へ。</mark></p><div class="talk r rv" style="margin-top:30px"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">医療や介護のニュースを見たら、この年表のどの問いの続きなのかを考えてみよう。</div></div></section>
 
 <section class="chap" id="c4">
 <svg class="ci rv pop" viewBox="0 0 200 120" aria-hidden="true"><path d="M6 100h188" stroke="#121212" stroke-width="3"/><g stroke="#121212" stroke-width="3" stroke-linejoin="round"><path d="M14 100V66l22-18 22 18v34z" fill="#fff"/><rect x="28" y="78" width="14" height="22" fill="#9be3cf"/><rect x="72" y="34" width="58" height="66" fill="#fff"/><rect x="90" y="78" width="22" height="22" fill="#9be3cf"/><path d="M80 48h10M112 48h10M80 62h10M112 62h10" stroke-width="2.6"/><path d="M144 100V60h44v40z" fill="#fff"/><path d="M140 60l26-16 26 16" fill="#9be3cf"/><path d="M156 74h8M172 74h8M156 86h8M172 86h8" stroke-width="2.6"/></g><path d="M101 54c-5-4-8-6-8-10 0-3 2-5 5-5 1.5 0 2.5 1 3 2 .5-1 1.5-2 3-2 3 0 5 2 5 5 0 4-3 6-8 10z" fill="#a8324f"/><path d="M36 112q30 8 64 0t66 0" fill="none" stroke="#a8324f" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/></svg>
@@ -518,6 +534,7 @@ footer a{color:var(--yellow)}
 <div class="iq rv"><span class="n">⑦</span><h3>なぜ本学なのですか？</h3><p>実習先の病院、保健師・助産師課程、地域とのつながり。パンフレットの言葉ではなく、自分の問いと結びつけて。</p></div></section>
 <section class="sec cream"><p class="mid center rv">出願前の<br>最終チェックリスト</p><div class="sp-s"></div><ul class="todo">
 <li class="rv">「なぜ医師でも介護でもなく看護なのか」を30秒で説明できる</li>
+<li class="rv">深夜2時のケースで、看護師が考えることを3つ挙げられる</li>
 <li class="rv">療養上の世話と診療の補助のちがいを説明できる</li>
 <li class="rv">5つの道具のうち、ひとつで身近な場面を説明できる</li>
 <li class="rv">自分の関心が、Chapter 4のどの分野に近いかを言える</li>
@@ -527,7 +544,7 @@ footer a{color:var(--yellow)}
 <section class="end"><div class="faces" aria-hidden="true" style="margin-top:0"><svg viewBox="0 0 120 132"><use href="#c-mio"/></svg><svg viewBox="0 0 120 132"><use href="#c-kei"/></svg></div>
 <svg class="skyline" viewBox="0 0 320 70" aria-hidden="true"><path d="M0 50h40l6-8 6 8h8l5 6 8-26 8 32 6-12h14" fill="none" stroke="var(--yellow)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 66h320" stroke="#fff" stroke-width="2.5"/><path d="M104 66V44l16-12 16 12v22M148 66V20h44v46M160 30h8M176 30h8M160 42h8M176 42h8M164 66V54h12v12M206 66V40h30v26M214 48h6M226 48h6M248 66V48l18-14 18 14v18M292 66V52h20v14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M170 14c-3-2-5-4-5-6 0-2 1.5-3 3-3 1 0 1.6.6 2 1.4.4-.8 1-1.4 2-1.4 1.5 0 3 1 3 3 0 2-2 4-5 6z" fill="var(--yellow)"/></svg>
 <p class="big rv">看護は、<br>病院の中<br>だけじゃない。</p><div class="sp-s"></div>
-<p class="lead rv">家で介護をする家族のとなりにも、<br>町の保健センターにも、<br>災害の避難所にも、看護はある。<br>「この人の明日の暮らしは、<br>どうなるだろう」と思えたら、<br>君はもう、<br><mark>看護の学びの入り口に立っている。</mark></p>
+<p class="lead rv">家をまわる訪問看護師も、<br>町の保健センターの保健師も、<br>避難所で体調を見守る看護師もいる。<br>「この人の体に、<br>いま何が起きているんだろう」<br>と思えたら、君はもう、<br><mark>看護の学びの入り口に立っている。</mark></p>
 <a class="top" href="#top">↑ 最初に戻る</a></section>
 <section class="srcs"><h2>出典・参考</h2><ul>
 <li>e-Gov法令検索「保健師助産師看護師法（昭和23年法律第203号）」<a href="https://laws.e-gov.go.jp/law/323AC0000000203" target="_blank" rel="noopener">laws.e-gov.go.jp</a></li>

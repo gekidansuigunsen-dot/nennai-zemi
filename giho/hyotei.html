@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>評定平均をザクザク稼ぐ方法｜思考の武器庫｜年内入試攻略まるごとゼミ</title>
-<meta name="description" content="評定は「テストの点」だけで決まらない。3つの観点、全科目が同じ1票という平均の算数、提出物、定期テストの逆算、授業中の稼ぎ方、AIを出題者と採点官に使う方法まで。年内入試の出願条件になる評定平均を、毎日の積み上げで増やす。">
+<meta name="description" content="評定は「テストの点」だけで決まらない。3つの観点、全科目が同じ1票という平均の算数、提出物、定期テストの逆算、授業中の稼ぎ方、AIを出題者と採点官に使う方法まで。年内入試の出願条件になる評定平均を、毎日の積み上げで上げる。">
 <link rel="canonical" href="https://nennai-zemi.pages.dev/giho/hyotei">
-<meta name="theme-color" content="#2a1166">
+<meta name="theme-color" content="#e8603f">
 <link rel="icon" type="image/png" href="/favicon.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="評定平均をザクザク稼ぐ方法｜思考の武器庫｜年内入試攻略まるごとゼミ">
@@ -22,186 +22,147 @@
 <meta name="twitter:image" content="https://nennai-zemi.pages.dev/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Zen+Old+Mincho:wght@700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
+/* 粒子入りメッシュは「色の面」として、表紙・章扉・まとめだけに使う。本文は紙の上で、装飾を足さない */
 :root{
-  --ink:#16122b;--sub:#5d5878;
-  --vi:#6b3cff;--mg:#ff3d8b;--or:#ff7a3d;--cy:#2fc4ff;--li:#d4f56b;
-  --glass:rgba(255,255,255,.58);--glass2:rgba(255,255,255,.82);--edge:rgba(255,255,255,.9);
-  --sh:0 18px 40px -22px rgba(60,20,120,.55),0 2px 6px rgba(60,20,120,.06);
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .05 0 0 0 0 .16 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --grainL:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .38 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ink:#1e1c18;--sub:#5f594e;--paper:#f7f2e9;--line:#d9cfbd;
+  --tomato:#d9482a;--apricot:#f2a556;--butter:#f4dc95;--sage:#9bbd98;--blush:#f1b9a3;--olive:#3e5a45;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --w:560px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:500;line-height:1.95;letter-spacing:.04em;font-feature-settings:"palt"}
-.page{max-width:var(--w);margin:0 auto;background:#f4eefb;position:relative}
+body{color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:500;line-height:1.95;letter-spacing:.03em;font-feature-settings:"palt"}
+.page{max-width:var(--w);margin:0 auto;background:var(--paper);position:relative}
 svg{display:block;max-width:100%;height:auto}
-a{color:var(--vi)}
-.dot,.num{font-family:"Unbounded","Zen Kaku Gothic New",sans-serif;font-weight:700;letter-spacing:-.01em}
-mark{background:linear-gradient(transparent 60%,rgba(212,245,107,.9) 60%);color:inherit;padding:0 .08em}
+a{color:var(--tomato);text-underline-offset:3px}
 b,strong{font-weight:900}
-.bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--or),var(--mg),var(--vi));z-index:50}
-.home{display:block;position:relative;z-index:2;color:#fff;font-size:12px;font-weight:700;padding:12px 18px 0;text-decoration:none;letter-spacing:.12em}
-.home b{color:var(--li)}
+mark{background:linear-gradient(transparent 62%,var(--butter) 62%);color:inherit;padding:0 .06em}
+.mincho{font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif}
+.bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--tomato);z-index:50}
 
-/* reveal */
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-.js .stamp{opacity:0;transform:scale(1.6) rotate(-14deg)}
-.js .stamp.in{opacity:1;transform:scale(1) rotate(-9deg);transition:transform .4s cubic-bezier(.3,1.6,.5,1),opacity .2s}
-
-/* ===== メッシュ：各ブロックの背景。スクロールで色の塊がゆっくり流れる ===== */
+/* メッシュの面 */
 .mesh{position:relative;isolation:isolate;overflow:hidden}
-.mesh:before{content:"";position:absolute;inset:-30%;z-index:-2;background:var(--m);transform:translate3d(calc(var(--p,0) * 5%),calc(var(--p,0) * -6%),0) scale(calc(1 + var(--p,0) * var(--p,0) * .06));will-change:transform}
-.mesh:after{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--grain);mix-blend-mode:multiply;opacity:.55;pointer-events:none}
-.mesh.dark:after{background-image:var(--grainL);mix-blend-mode:overlay;opacity:.9}
-.m-cover{--m:radial-gradient(at 18% 22%,#ff7a3d 0,transparent 42%),radial-gradient(at 82% 14%,#ff3d8b 0,transparent 45%),radial-gradient(at 70% 70%,#6b3cff 0,transparent 50%),radial-gradient(at 20% 85%,#2fc4ff 0,transparent 45%),radial-gradient(at 50% 50%,#b13cff 0,transparent 60%),#2a1166}
-.m-peach{--m:radial-gradient(at 12% 10%,#ffc2a3 0,transparent 50%),radial-gradient(at 88% 22%,#d9c6ff 0,transparent 50%),radial-gradient(at 70% 92%,#ffd0e6 0,transparent 50%),radial-gradient(at 10% 80%,#fff1b8 0,transparent 45%),#f8eef0}
-.m-lilac{--m:radial-gradient(at 85% 8%,#d6c2ff 0,transparent 50%),radial-gradient(at 10% 50%,#ffc9e0 0,transparent 50%),radial-gradient(at 75% 95%,#bfe8ff 0,transparent 50%),#f3eefb}
-.m-sky{--m:radial-gradient(at 90% 12%,#b8e2ff 0,transparent 50%),radial-gradient(at 8% 30%,#ffd3c2 0,transparent 48%),radial-gradient(at 60% 95%,#e2d1ff 0,transparent 50%),#f1f2fa}
-.m-lime{--m:radial-gradient(at 12% 12%,#e8fbb0 0,transparent 48%),radial-gradient(at 88% 40%,#ffc4dd 0,transparent 50%),radial-gradient(at 30% 95%,#cfd2ff 0,transparent 50%),#f5f5ee}
-.m-sun{--m:radial-gradient(at 10% 10%,#ffe1a8 0,transparent 48%),radial-gradient(at 90% 30%,#ffb8c9 0,transparent 50%),radial-gradient(at 40% 100%,#c9d9ff 0,transparent 50%),#f8f0ea}
-.m-deep{--m:radial-gradient(at 15% 10%,#6b3cff 0,transparent 48%),radial-gradient(at 90% 25%,#ff3d8b 0,transparent 42%),radial-gradient(at 25% 95%,#ff7a3d 0,transparent 45%),radial-gradient(at 95% 90%,#2fc4ff 0,transparent 45%),#1d1240}
+.mesh:before{content:"";position:absolute;inset:-25%;z-index:-2;background:var(--m);transform:translate3d(calc(var(--p,0) * 4%),calc(var(--p,0) * -5%),0);will-change:transform}
+.mesh:after{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--grain);mix-blend-mode:soft-light;opacity:.7;pointer-events:none}
+.m-cover{--m:radial-gradient(60% 50% at 18% 18%,#f6c071 0,transparent 70%),radial-gradient(55% 45% at 88% 30%,#e8603f 0,transparent 70%),radial-gradient(60% 50% at 30% 88%,#a9c7a0 0,transparent 70%),radial-gradient(50% 40% at 85% 85%,#f1b9a3 0,transparent 70%),#efc79a}
+.m-a{--m:radial-gradient(55% 60% at 10% 20%,#f6cf86 0,transparent 70%),radial-gradient(55% 60% at 95% 70%,#b7cfa9 0,transparent 70%),#f3e3c2}
+.m-b{--m:radial-gradient(55% 60% at 90% 15%,#f2a07a 0,transparent 70%),radial-gradient(55% 60% at 10% 90%,#f6dca0 0,transparent 70%),#f4d6bf}
+.m-c{--m:radial-gradient(55% 60% at 15% 85%,#a9c7a0 0,transparent 70%),radial-gradient(50% 55% at 90% 20%,#f4dc95 0,transparent 70%),#e3e6cf}
+.m-d{--m:radial-gradient(55% 60% at 85% 85%,#f1b9a3 0,transparent 70%),radial-gradient(50% 55% at 10% 15%,#c3d6b4 0,transparent 70%),#efdccf}
+.m-dark{--m:radial-gradient(60% 55% at 85% 10%,#d9482a 0,transparent 70%),radial-gradient(60% 55% at 10% 95%,#b7762e 0,transparent 70%),#2a2119}
 
-/* ===== 表紙 ===== */
-.cover{color:#fff;padding:0 0 40px;min-height:640px}
-.cover .in{padding:24px 22px 0;position:relative}
-.cover .kicker{display:inline-flex;gap:8px;align-items:center;font-size:11px;letter-spacing:.2em;font-weight:700;border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:3px 12px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.orbs{position:relative;height:210px;margin:18px -6px 0}
-.orbs svg{width:100%;height:100%}
-.js .orbs .fall{animation:fall 1.2s cubic-bezier(.4,0,.6,1) both}
-.orbs .fall:nth-of-type(2){animation-delay:.15s}.orbs .fall:nth-of-type(3){animation-delay:.3s}.orbs .fall:nth-of-type(4){animation-delay:.45s}.orbs .fall:nth-of-type(5){animation-delay:.6s}.orbs .fall:nth-of-type(6){animation-delay:.75s}
-@keyframes fall{0%{transform:translateY(-230px)}70%{transform:translateY(8px)}86%{transform:translateY(-4px)}100%{transform:none}}
-.js .orbs .bob{animation:bob 5s ease-in-out 1.6s infinite alternate}
-@keyframes bob{to{transform:translateY(-7px)}}
-.cover h1{font-weight:900;font-size:clamp(36px,10.4vw,52px);line-height:1.22;letter-spacing:.01em;margin-top:4px;text-shadow:0 2px 30px rgba(40,10,90,.25)}
-.cover h1 small{display:block;font-size:.36em;font-weight:700;letter-spacing:.18em;margin-bottom:10px;opacity:.9}
-.cover h1 .z{display:inline-block;font-size:1.16em;background:linear-gradient(100deg,#d4f56b 10%,#fff 50%,#ffd36b 90%);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.02em}
-.cover .copy{margin-top:22px;display:inline-block;font-size:16px;font-weight:900;letter-spacing:.08em;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);border-radius:14px;padding:10px 16px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.cover .copy span{color:var(--li)}
-.cover .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:20px;font-size:11px;letter-spacing:.08em;opacity:.92;font-family:"Unbounded","Zen Kaku Gothic New",sans-serif;font-weight:500}
-.cover .meta em{font-style:normal}
+/* 表紙 */
+.cover{min-height:600px;padding:18px 22px 34px;display:flex;flex-direction:column}
+.home{color:var(--ink);font-size:12px;font-weight:700;text-decoration:none;letter-spacing:.1em}
+.cover .shelf{margin-top:auto;font-size:12px;font-weight:700;letter-spacing:.2em}
+.cover h1{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:clamp(44px,13vw,64px);line-height:1.12;letter-spacing:-.01em;margin:14px 0 0}
+.cover h1 .s{display:block;font-size:.5em;letter-spacing:.02em;margin-bottom:.15em}
+.cover .copy{margin-top:22px;font-size:17px;font-weight:900;letter-spacing:.06em;border-top:1.5px solid var(--ink);padding-top:14px}
+.cover .meta{margin-top:8px;font-size:12px;color:#3d372e;letter-spacing:.06em}
 
-/* ===== 本文 ===== */
-.sec{padding:46px 20px 40px}
-.lbl{display:inline-block;font-family:"Unbounded",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--vi);background:var(--glass2);border:1px solid var(--edge);border-radius:99px;padding:3px 12px}
-h2{font-weight:900;font-size:clamp(24px,6.6vw,32px);line-height:1.42;letter-spacing:.02em;margin:12px 0 20px}
-h2 em{font-style:normal;background:linear-gradient(90deg,var(--mg),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 本文 */
+.sec{padding:36px 22px 30px}
+.kick{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--tomato)}
+h2,.final .big{text-wrap:balance}
+h2{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:clamp(25px,7vw,32px);line-height:1.42;letter-spacing:.01em;margin:8px 0 20px}
+h2 em{font-style:normal;color:var(--tomato)}
 .sec p{margin:0 0 1.15em;font-size:15.5px}
 .sec p.lead{font-size:17px;font-weight:700;line-height:1.85}
 .note{font-size:12.5px!important;color:var(--sub);line-height:1.8}
-.card{background:var(--glass);border:1px solid var(--edge);border-radius:20px;box-shadow:var(--sh);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 
-/* 明細（プロローグ） */
-.slip{margin:22px 0 22px;font-size:13.5px;position:relative;overflow:hidden;padding:6px 0 4px}
-.slip .hd,.slip .r{display:grid;grid-template-columns:3.4em 1fr 3.6em;padding:7px 16px;align-items:baseline}
-.slip .hd{font-family:"Unbounded",sans-serif;font-size:9.5px;letter-spacing:.16em;color:var(--sub);font-weight:700}
-.slip .r{border-top:1px solid rgba(22,18,43,.08)}
-.slip .r span:last-child,.slip .hd span:last-child{text-align:right;font-family:"Unbounded",sans-serif;font-weight:700}
-.slip .r span:first-child{font-weight:700;color:var(--sub)}
-.slip .r.tot{border-top:1.5px solid var(--ink);font-weight:900}
-.slip .r.need{color:var(--mg);font-weight:900}
-.slip .r.need span:first-child{color:var(--mg)}
-.js .slip.print .r{opacity:0;transform:translateX(-12px)}
-.js .slip.print.in .r{opacity:1;transform:none;transition:opacity .5s,transform .5s}
-.slip.print.in .r:nth-child(3){transition-delay:.2s}.slip.print.in .r:nth-child(4){transition-delay:.4s}.slip.print.in .r:nth-child(5){transition-delay:.6s}.slip.print.in .r:nth-child(6){transition-delay:.8s}.slip.print.in .r:nth-child(7){transition-delay:1s}.slip.print.in .r:nth-child(8){transition-delay:1.2s}
-.stamp{position:absolute;right:62px;bottom:4px;width:70px;height:70px;border-radius:50%;color:#fff;display:grid;place-items:center;text-align:center;font-weight:900;font-size:13px;line-height:1.2;background:radial-gradient(at 30% 25%,#ff8fc0,#ff3d8b 55%,#c2185b);box-shadow:0 10px 24px -8px rgba(255,61,139,.7)}
+/* 章扉：メッシュの面に番号・見出し・挿絵 */
+.op{padding:26px 22px 8px}
+.op .n{font-family:"Fraunces",serif;font-weight:600;font-size:96px;line-height:.8;letter-spacing:-.04em;display:block}
+.op .k{display:block;margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.18em}
+.op h2{margin:6px 0 10px}
+.op svg{margin:0 -6px -2px;width:calc(100% + 12px)}
 
-/* 章の頭 */
-.tx{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;align-items:end}
-.tx .no{font-family:"Unbounded",sans-serif;font-weight:800;font-size:58px;line-height:.9;background:linear-gradient(160deg,var(--or),var(--mg) 45%,var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
-.tx .memo{font-size:11px;letter-spacing:.14em;color:var(--sub);line-height:1.5}
-.tx .memo b{display:block;font-size:14px;color:var(--ink);letter-spacing:.06em}
-.tx .bal{text-align:right;font-size:10px;letter-spacing:.14em;color:var(--sub);line-height:1.3;background:var(--glass2);border:1px solid var(--edge);border-radius:14px;padding:6px 10px 5px}
-.tx .bal .dot{display:block;font-size:22px;color:var(--vi);letter-spacing:-.01em}
-.ill{margin:20px 0 20px;padding:12px;border-radius:22px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--sh);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.ill svg{width:100%}
-
-/* 今日からの入金 */
-.ticket{background:var(--ink);color:#fff;border-radius:20px;padding:18px 18px 14px;margin:24px 0 6px;position:relative;overflow:hidden;isolation:isolate}
-.ticket:before{content:"";position:absolute;inset:-40%;z-index:-2;background:radial-gradient(at 90% 10%,rgba(107,60,255,.85) 0,transparent 45%),radial-gradient(at 10% 100%,rgba(255,61,139,.6) 0,transparent 45%),var(--ink)}
-.ticket:after{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--grainL);mix-blend-mode:overlay;opacity:.8}
-.ticket h3{font-family:"Unbounded","Zen Kaku Gothic New",sans-serif;font-size:12px;letter-spacing:.16em;color:var(--li);margin-bottom:6px}
-.ticket ul{list-style:none}
-.ticket li{position:relative;padding-left:1.5em;margin:.4em 0;font-size:14.5px;line-height:1.75}
-.ticket li:before{content:"+";position:absolute;left:0;top:-.05em;color:var(--li);font-family:"Unbounded",sans-serif;font-weight:800}
-
-/* 観点の3本 */
-.three{display:grid;gap:10px;margin:18px 0}
-.three div{padding:12px 14px 12px 16px;font-size:14px;line-height:1.7;border-radius:16px;background:var(--glass);border:1px solid var(--edge);position:relative;overflow:hidden}
-.three div:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(var(--vi),var(--cy))}
-.three div:nth-child(2):before{background:linear-gradient(var(--or),#ffd36b)}
-.three div:nth-child(3):before{background:linear-gradient(var(--mg),var(--vi))}
-.three b{display:block;font-size:15.5px}
-
-/* シミュレーター */
-.sim{color:#fff;border-radius:24px;padding:20px 18px 18px;margin:24px 0;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 24px 50px -24px rgba(60,20,140,.8)}
-.sim:before{content:"";position:absolute;inset:-30%;z-index:-2;background:radial-gradient(at 20% 10%,#ff7a3d 0,transparent 40%),radial-gradient(at 90% 30%,#ff3d8b 0,transparent 45%),radial-gradient(at 40% 100%,#2fc4ff 0,transparent 45%),#5a2bd9}
-.sim:after{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--grainL);mix-blend-mode:overlay;opacity:.9}
-.sim h3{font-family:"Unbounded","Zen Kaku Gothic New",sans-serif;font-size:12px;letter-spacing:.16em;margin-bottom:8px}
-.sim label{display:block;font-size:13px;margin:12px 0 4px;letter-spacing:.04em;font-weight:700}
-.sim label .dot{float:right;font-size:16px}
-.sim input[type=range]{width:100%;accent-color:#d4f56b}
-.sim .out{margin-top:16px;background:rgba(255,255,255,.9);color:var(--ink);border-radius:16px;padding:14px;font-size:14px;line-height:1.7}
-.sim .out .big{font-family:"Unbounded",sans-serif;font-weight:800;font-size:34px;line-height:1.15;display:block;margin:2px 0 4px;background:linear-gradient(90deg,var(--mg),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sim .hint{font-size:11.5px;opacity:.92;margin-top:12px;line-height:1.7}
-
-/* 比較の表 */
-.vs{width:100%;border-collapse:separate;border-spacing:0;margin:16px 0 20px;font-size:13.5px;line-height:1.6;table-layout:fixed;background:var(--glass);border:1px solid var(--edge);border-radius:18px;overflow:hidden;box-shadow:var(--sh)}
-.vs th,.vs td{padding:10px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;border-top:1px solid rgba(22,18,43,.08)}
-.vs th{border-top:0;font-size:12px;letter-spacing:.06em;color:#fff;background:linear-gradient(90deg,var(--vi),var(--mg))}
-.vs td:first-child{color:var(--sub);width:44%}
-.vs td:last-child{font-weight:700}
-
-/* プロンプト */
-.prompt{background:rgba(22,18,43,.92);color:#f2eeff;border-radius:18px;margin:16px 0;overflow:hidden;box-shadow:var(--sh)}
-.prompt .ph{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.08em;padding:10px 14px 0;color:var(--li);font-weight:700}
-.prompt button{font:inherit;font-size:11px;background:var(--li);color:var(--ink);border:0;border-radius:99px;padding:3px 12px;cursor:pointer;font-weight:900}
-.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:"Zen Kaku Gothic New",sans-serif;font-size:13.5px;line-height:1.8;padding:8px 14px 16px;margin:0}
-.warn{border-radius:20px;padding:16px 16px 6px;margin:22px 0;background:rgba(255,255,255,.75);border:2px solid var(--mg)}
-.warn h3{color:var(--mg);font-size:15px;letter-spacing:.1em;margin-bottom:6px}
-.warn p{font-size:14px!important}
-
-/* カレンダー */
-.cal{list-style:none;margin:18px 0;padding:6px 14px;background:var(--glass);border:1px solid var(--edge);border-radius:20px;box-shadow:var(--sh);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.cal li{display:grid;grid-template-columns:5.2em 1fr;gap:10px;padding:11px 0;font-size:14px;line-height:1.7}
-.cal li+li{border-top:1px solid rgba(22,18,43,.08)}
-.cal li .when{font-weight:900;color:var(--vi);font-size:13px}
-.cal label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
-.cal input{margin-top:.45em;accent-color:var(--mg);flex:none;width:16px;height:16px}
+/* 推移の表（プロローグ） */
+.trend{width:100%;border-collapse:collapse;margin:22px 0 8px;font-size:14px}
+.trend th{font-size:11px;letter-spacing:.14em;color:var(--sub);text-align:left;font-weight:700;padding:0 0 6px;border-bottom:1.5px solid var(--ink)}
+.trend td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.trend td:last-child,.trend th:last-child{text-align:right;font-family:"Fraunces",serif;font-size:17px;font-weight:600}
+.trend th:last-child{font-family:inherit;font-size:11px}
+.trend tr.goal td{border-bottom:1.5px solid var(--ink);font-weight:900}
+.trend tr.gap td{color:var(--tomato);font-weight:900;border-bottom:0}
 
 /* 目次 */
-.toc{list-style:none;margin:16px 0 4px;padding:4px 14px;background:var(--glass);border:1px solid var(--edge);border-radius:20px}
-.toc li+li{border-top:1px solid rgba(22,18,43,.08)}
-.toc a{display:grid;grid-template-columns:2.2em 1fr;gap:4px;padding:9px 0;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.55;font-weight:700}
-.toc a span{font-family:"Unbounded",sans-serif;font-weight:800;color:var(--mg)}
+.toc{list-style:none;margin:20px 0 0;border-top:1.5px solid var(--ink)}
+.toc a{display:grid;grid-template-columns:2em 1fr;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:15px;line-height:1.55;font-weight:700}
+.toc a span{font-family:"Fraunces",serif;font-weight:600;color:var(--tomato)}
+
+/* 観点の3つ */
+.three{margin:20px 0;border-top:1.5px solid var(--ink)}
+.three div{display:grid;grid-template-columns:2em 1fr;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.7}
+.three div span{font-family:"Fraunces",serif;font-weight:600;font-size:20px;color:var(--tomato);line-height:1.3}
+.three b{display:block;font-size:16px}
+
+/* 今日からやること */
+.todo{margin:26px 0 6px;padding:16px 0 4px;border-top:4px solid var(--ink)}
+.todo h3{font-size:13px;letter-spacing:.16em;margin-bottom:4px}
+.todo ol{list-style:none;counter-reset:t}
+.todo li{counter-increment:t;display:grid;grid-template-columns:1.8em 1fr;padding:8px 0;font-size:15px;line-height:1.75;border-bottom:1px solid var(--line)}
+.todo li:before{content:counter(t);font-family:"Fraunces",serif;font-weight:600;color:var(--tomato)}
+.todo li:last-child{border-bottom:0}
+
+/* 表 */
+.vs{width:100%;border-collapse:collapse;margin:16px 0 22px;font-size:14px;line-height:1.6;table-layout:fixed}
+.vs th,.vs td{padding:10px 8px 10px 0;vertical-align:top;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.vs th{font-size:12px;letter-spacing:.1em;border-bottom:1.5px solid var(--ink)}
+.vs td:first-child{color:var(--sub);width:46%}
+.vs td:last-child{font-weight:700}
+
+/* シミュレーター：ページでいちばん強い面 */
+.sim{color:#fbf3e6;padding:22px 18px 18px;margin:24px -22px}
+.sim h3{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:20px;letter-spacing:.04em}
+.sim .d{font-size:13px;opacity:.9;margin-top:2px}
+.sim label{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;margin:14px 0 2px;font-weight:700}
+.sim label output{font-family:"Fraunces",serif;font-size:22px;font-weight:600}
+.sim input[type=range]{width:100%;accent-color:var(--apricot)}
+.sim .out{margin-top:16px;border-top:1px solid rgba(251,243,230,.45);padding-top:12px;font-size:14.5px;line-height:1.75}
+.sim .out .big{font-family:"Fraunces",serif;font-weight:600;font-size:54px;line-height:1;display:block;margin:4px 0 6px;color:#f6c071}
+.sim .hint{font-size:11.5px;opacity:.85;margin-top:12px;line-height:1.7}
+
+/* プロンプト */
+.prompt{margin:18px 0;border-left:3px solid var(--tomato);padding-left:14px}
+.prompt .ph{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:900;letter-spacing:.06em}
+.prompt button{font:inherit;font-size:12px;font-weight:700;background:none;color:var(--tomato);border:1px solid var(--tomato);border-radius:4px;padding:1px 10px;cursor:pointer}
+.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.8;margin:8px 0 0;background:#efe7d8;padding:12px 14px}
+.warn{margin:24px 0;padding:14px 0 2px;border-top:4px solid var(--tomato)}
+.warn h3{color:var(--tomato);font-size:14px;letter-spacing:.14em;margin-bottom:6px}
+.warn p{font-size:14.5px!important}
+
+/* チェックリスト */
+.cal{list-style:none;margin:18px 0;border-top:1.5px solid var(--ink)}
+.cal li{display:grid;grid-template-columns:5em 1fr;gap:10px;padding:11px 0;font-size:14.5px;line-height:1.7;border-bottom:1px solid var(--line)}
+.cal .when{font-weight:900;color:var(--tomato);font-size:13px}
+.cal label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.cal input{margin-top:.45em;accent-color:var(--tomato);flex:none;width:16px;height:16px}
 
 /* まとめ */
-.final{color:#fff;text-align:center;padding:56px 24px 50px}
-.final .k{display:inline-block;border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:3px 16px;font-size:12px;letter-spacing:.18em;font-weight:700;background:rgba(255,255,255,.12)}
-.final .big{font-weight:900;font-size:clamp(23px,6.6vw,30px);line-height:1.6;margin:22px 0}
-.final .big span{background:linear-gradient(90deg,#d4f56b,#fff 60%,#ffd36b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.final{color:#fbf3e6;padding:50px 22px 46px}
+.final .k{font-size:12px;font-weight:700;letter-spacing:.2em;color:#f6c071}
+.final .big{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:clamp(25px,7.2vw,32px);line-height:1.5;margin:14px 0 20px}
 .final p{font-size:15px;line-height:1.95;margin:0 0 1em}
-.final .q{font-size:18px;font-weight:900;margin-top:20px}
-.cta{padding:36px 22px;text-align:center}
-.cta p{font-size:15px;line-height:1.9;margin-bottom:12px}
-.btn{display:inline-block;text-decoration:none;font-weight:900;letter-spacing:.08em;border-radius:99px;padding:13px 28px;font-size:15px}
-.btn.line{background:#06c755;color:#fff;box-shadow:0 12px 24px -12px rgba(6,199,85,.8)}
-.btn.ghost{border:1.5px solid var(--ink);color:var(--ink);background:rgba(255,255,255,.7);margin-top:16px}
-.page .nz-next{width:auto;margin:8px 16px 28px}
-.sources{padding:30px 22px 26px}
-.sources h3{font-size:15px;letter-spacing:.14em;margin-bottom:10px}
+.final .q{font-size:18px;font-weight:900;margin-top:22px;padding-top:16px;border-top:1px solid rgba(251,243,230,.4)}
+.cta{padding:34px 22px}
+.cta p{font-size:15px;line-height:1.9;margin-bottom:16px}
+.btn{display:inline-block;text-decoration:none;font-weight:900;letter-spacing:.06em;border-radius:6px;padding:13px 24px;font-size:15px}
+.btn.line{background:#06c755;color:#fff}
+.btn.ghost{border:1.5px solid var(--ink);color:var(--ink);margin-top:16px}
+.page .nz-next{width:auto;margin:0 16px 28px}
+.sources{padding:28px 22px 26px;border-top:1.5px solid var(--ink)}
+.sources h3{font-size:15px;letter-spacing:.12em;margin-bottom:10px}
 .sources ul{padding-left:1.1em}
 .sources li{font-size:12.5px;line-height:1.7;margin:.45em 0;overflow-wrap:anywhere}
-.sources .center{text-align:center}
-footer.end{background:var(--ink);color:#d9d4ea;text-align:center;font-size:12px;line-height:1.9;padding:26px 16px 30px}
+footer.end{background:var(--ink);color:#d8d0c0;text-align:center;font-size:12px;line-height:1.9;padding:26px 16px 30px}
 footer.end b{display:block;color:#fff;font-size:14px}
-footer.end a{color:#d9d4ea}
+footer.end a{color:#d8d0c0}
 .sitelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.4em;margin:1.2em auto 0;font-size:.8rem;letter-spacing:.08em;line-height:1.8}
-@media (prefers-reduced-motion:reduce){.js .rv,.js .stamp,.js .slip.print .r{opacity:1!important;transform:none!important;transition:none!important}.js .orbs .fall,.js .orbs .bob{animation:none}.mesh:before{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.mesh:before{transform:none!important}}
 </style>
 <link rel="stylesheet" href="/sheet.css?v=2">
 <link rel="stylesheet" href="/next.css">
@@ -210,423 +171,330 @@ footer.end a{color:#d9d4ea}
 <canvas id="sumi" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
 <div class="bar" id="bar"></div>
 <div class="page" id="top">
-<!-- ===== 表紙 ===== -->
-<header class="cover mesh dark m-cover" data-mesh>
-  <a class="home" href="../">まるごと<b>ゼミ</b>　思考の武器庫 ／ 考具</a>
-  <div class="in">
-    <span class="kicker">考具 ／ GRADE POINT</span>
-    <div class="orbs" aria-hidden="true">
-      <svg viewBox="0 0 350 210">
-        <defs>
-          <radialGradient id="o1" cx=".32" cy=".28" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#ffe0f0"/><stop offset=".6" stop-color="#ff5fa2"/><stop offset="1" stop-color="#7a1fd1"/></radialGradient>
-          <radialGradient id="o2" cx=".32" cy=".28" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#fff3c4"/><stop offset=".6" stop-color="#ff9a3d"/><stop offset="1" stop-color="#e0306e"/></radialGradient>
-          <radialGradient id="o3" cx=".32" cy=".28" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#f2ffd0"/><stop offset=".6" stop-color="#b7ec4a"/><stop offset="1" stop-color="#1aa8c9"/></radialGradient>
-          <radialGradient id="o4" cx=".32" cy=".28" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#d9f3ff"/><stop offset=".6" stop-color="#5ab8ff"/><stop offset="1" stop-color="#5a2bd9"/></radialGradient>
-          <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
-        </defs>
-        <ellipse cx="175" cy="196" rx="140" ry="9" fill="#1b0b4a" opacity=".35" filter="url(#sh)"/>
-        <g class="fall"><g class="bob"><circle cx="175" cy="128" r="54" fill="url(#o1)"/><text x="175" y="146" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="50" fill="#fff" opacity=".95">5</text></g></g>
-        <g class="fall"><g class="bob"><circle cx="86" cy="150" r="36" fill="url(#o2)"/><text x="86" y="163" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="34" fill="#fff" opacity=".95">4</text></g></g>
-        <g class="fall"><g class="bob"><circle cx="268" cy="146" r="40" fill="url(#o3)"/><text x="268" y="160" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="37" fill="#fff" opacity=".95">5</text></g></g>
-        <g class="fall"><g class="bob"><circle cx="122" cy="62" r="22" fill="url(#o4)"/><text x="122" y="71" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="22" fill="#fff">4</text></g></g>
-        <g class="fall"><g class="bob"><circle cx="236" cy="52" r="18" fill="url(#o2)"/><text x="236" y="60" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="18" fill="#fff">5</text></g></g>
-        <g class="fall"><g class="bob"><circle cx="30" cy="96" r="12" fill="url(#o1)"/><circle cx="322" cy="84" r="10" fill="url(#o4)"/></g></g>
-      </svg>
-    </div>
-    <h1><small>評定平均を</small><span class="z">ザクザク</span><br>稼ぐ方法</h1>
-    <p class="copy">評定は『<span>テストの点</span>』じゃない。</p>
-    <div class="meta"><em>FOR 高1〜高3</em><em>約13分</em><em>2026.11.30</em></div>
-  </div>
+
+<header class="cover mesh m-cover" data-mesh>
+  <a class="home" href="../">まるごとゼミ ／ 思考の武器庫</a>
+  <p class="shelf">考具</p>
+  <h1><span class="s">評定平均を</span>ザクザク<br>稼ぐ方法</h1>
+  <p class="copy">評定は『テストの点』じゃない。</p>
+  <p class="meta">高1〜高3向け　約13分で読める　2026年11月30日時点</p>
 </header>
 
 <main>
-
-<!-- ===== プロローグ ===== -->
-<section class="sec mesh m-peach" id="k0" data-mesh>
-  <span class="lbl">PROLOGUE</span>
-  <h2>高3の6月、<br>通帳を開いたら<br><em>0.1</em>足りなかった。</h2>
+<section class="sec" id="k0">
+  <p class="kick">プロローグ</p>
+  <h2>高3の6月、<br>評定平均が<br><em>0.1</em>足りなかった。</h2>
   <p class="lead">行きたい大学の総合型選抜。募集要項の出願資格に、こう書いてあった。「全体の評定平均値が4.0以上の者」。</p>
   <p>担任に聞いた自分の数字は、3.9。面接にも小論文にも自信はあるのに、<b>出願の時点で門の外</b>です。しかもこの数字は、高1の1学期から少しずつ積み上がってきたもの。高3の夏に気づいても、もう大きくは動きません。</p>
-
-  <div class="slip card print rv" aria-label="評定の明細の例">
-    <div class="hd"><span>時期</span><span>摘要</span><span>平均</span></div>
-    <div class="r"><span>高1</span><span>入学。まだ本気じゃない</span><span>3.7</span></div>
-    <div class="r"><span>高1</span><span>提出物の出し忘れ 2回</span><span>3.7</span></div>
-    <div class="r"><span>高2</span><span>苦手な数学を捨てる</span><span>3.8</span></div>
-    <div class="r"><span>高2</span><span>保健・家庭科は「適当」</span><span>3.9</span></div>
-    <div class="r"><span>高3</span><span>1学期で締め</span><span>3.9</span></div>
-    <div class="r tot"><span>残高</span><span>出願条件 4.0</span><span>3.9</span></div>
-    <div class="r need"><span>不足</span><span>あと 0.1</span><span>-0.1</span></div>
-    <div class="stamp" aria-hidden="true">あと<br>0.1</div>
-  </div>
-  <p class="note">※この明細は説明のための創作例です。</p>
-
+  <table class="trend" aria-label="評定平均の推移の例">
+    <tr><th>時期</th><th>そのころの自分</th><th>平均</th></tr>
+    <tr><td>高1</td><td>入学。まだ本気じゃない</td><td>3.7</td></tr>
+    <tr><td>高1</td><td>提出物の出し忘れが2回</td><td>3.7</td></tr>
+    <tr><td>高2</td><td>苦手な数学をあきらめる</td><td>3.8</td></tr>
+    <tr><td>高2</td><td>保健と家庭科は「適当」</td><td>3.9</td></tr>
+    <tr class="goal"><td>高3</td><td>1学期で確定。出願条件は 4.0</td><td>3.9</td></tr>
+    <tr class="gap"><td></td><td>足りない分</td><td>−0.1</td></tr>
+  </table>
+  <p class="note">※この推移は説明のための創作例です。</p>
   <p>年内入試（総合型選抜・学校推薦型選抜）では、評定平均が<b>出願の条件</b>になることがあります。条件がなくても、調査書に載る数字として書類審査で見られます。</p>
-  <p>でも、評定平均は「頭のいい人が勝つ数字」ではありません。<mark>仕組みを知って、毎日少しずつ入金した人が勝つ数字</mark>です。この記事では、その入金の方法を7つ、順に開いていきます。</p>
-
+  <p>でも評定平均は、「頭のいい人が勝つ数字」ではありません。<mark>仕組みを知って、毎日少しずつ積み上げた人が勝つ数字</mark>です。この記事では、その積み上げ方を7つ紹介します。</p>
   <ol class="toc" aria-label="この記事の目次">
-    <li><a href="#k1"><span>①</span>評定の「明細」を、まず読む</a></li>
-    <li><a href="#k2"><span>②</span>得意科目だけで稼ぐのを、やめる</a></li>
-    <li><a href="#k3"><span>③</span>提出物は「満点の取れるテスト」</a></li>
-    <li><a href="#k4"><span>④</span>一夜漬けを、やめる。2週間前から逆算</a></li>
-    <li><a href="#k5"><span>⑤</span>授業は「聞くだけの時間」じゃない</a></li>
-    <li><a href="#k6"><span>⑥</span>AIを、答えを出す機械にしない</a></li>
-    <li><a href="#k7"><span>⑦</span>やる気より、スマホの置き場所</a></li>
+    <li><a href="#k1"><span>1</span>評定のつけ方を、まず知る</a></li>
+    <li><a href="#k2"><span>2</span>得意科目だけで稼ぐのを、やめる</a></li>
+    <li><a href="#k3"><span>3</span>提出物は「満点の取れるテスト」</a></li>
+    <li><a href="#k4"><span>4</span>一夜漬けを、やめる。2週間前から逆算</a></li>
+    <li><a href="#k5"><span>5</span>授業は「聞くだけの時間」じゃない</a></li>
+    <li><a href="#k6"><span>6</span>AIを、答えを出す機械にしない</a></li>
+    <li><a href="#k7"><span>7</span>やる気より、スマホの置き場所</a></li>
   </ol>
 </section>
 
-<!-- ===== ① ===== -->
-<section class="sec mesh m-lilac" id="k1" data-mesh>
-  <div class="tx rv"><span class="no">01</span><span class="memo">入金のしくみ<b>評定の明細を読む</b></span><span class="bal">残高<span class="dot" data-to="3.92">3.90</span></span></div>
-  <h2>テストで80点なのに、<br>なぜ「4」なのか。</h2>
-  <div class="ill rv" aria-hidden="true">
-    <svg viewBox="0 0 340 170">
-      <rect x="40" y="18" width="190" height="136" rx="4" fill="#ffffff" stroke="#16122b" stroke-width="2"/>
-      <rect x="40" y="18" width="190" height="24" fill="#e4d9ff" stroke="#16122b" stroke-width="2"/>
-      <text x="56" y="35" font-family="Zen Kaku Gothic New,sans-serif" font-weight="700" font-size="13" fill="#3b1f9e">明細　数学Ⅰ</text>
-      <g font-family="Zen Kaku Gothic New,sans-serif" font-size="11" fill="#16122b" font-weight="700">
+<div class="op mesh m-a" data-mesh id="k1"><span class="n">1</span><span class="k">評定のしくみ</span><h2>テストで80点なのに、<br>なぜ「4」なのか。</h2><svg viewBox="0 0 340 170">
+      <rect x="40" y="18" width="190" height="136" rx="4" fill="#fffaf1" stroke="#1e1c18" stroke-width="2"/>
+      <rect x="40" y="18" width="190" height="24" fill="#fbf3e6" stroke="#1e1c18" stroke-width="2"/>
+      <text x="56" y="35" font-family="Zen Kaku Gothic New,sans-serif" font-weight="700" font-size="13" fill="#2f4636">評価の内訳　数学Ⅰ</text>
+      <g font-family="Zen Kaku Gothic New,sans-serif" font-size="11" fill="#1e1c18" font-weight="700">
         <text x="52" y="68">知識・技能</text><text x="52" y="100">思考・判断・表現</text><text x="52" y="132">主体的な態度</text>
       </g>
-      <rect x="148" y="58" width="68" height="12" fill="#ece8f7"/><rect x="148" y="58" width="60" height="12" fill="#6b3cff"/>
-      <rect x="148" y="90" width="68" height="12" fill="#ece8f7"/><rect x="148" y="90" width="38" height="12" fill="#ff8a3d"/>
-      <rect x="148" y="122" width="68" height="12" fill="#ece8f7"/><rect x="148" y="122" width="30" height="12" fill="#ff3d8b"/>
+      <rect x="148" y="58" width="68" height="12" fill="#e7dcc7"/><rect x="148" y="58" width="60" height="12" fill="#3e5a45"/>
+      <rect x="148" y="90" width="68" height="12" fill="#e7dcc7"/><rect x="148" y="90" width="38" height="12" fill="#e98a3a"/>
+      <rect x="148" y="122" width="68" height="12" fill="#e7dcc7"/><rect x="148" y="122" width="30" height="12" fill="#d9482a"/>
       <!-- 虫めがね -->
-      <circle cx="244" cy="112" r="40" fill="rgba(228,217,255,.45)" stroke="#16122b" stroke-width="5"/>
-      <circle cx="244" cy="112" r="40" fill="none" stroke="#fff4f0" stroke-width="1.5" stroke-dasharray="40 300" transform="rotate(200 244 112)"/>
-      <path d="M273 141l38 26" stroke="#16122b" stroke-width="12" stroke-linecap="round"/>
-      <path d="M273 141l38 26" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/>
-      <text x="22" y="164" font-family="Unbounded,Zen Kaku Gothic New,sans-serif" font-weight="800" font-size="22" fill="#ff3d8b" transform="rotate(-8 22 164)">?</text>
-    </svg>
-  </div>
+      <circle cx="244" cy="112" r="40" fill="rgba(255,250,241,.45)" stroke="#1e1c18" stroke-width="5"/>
+      <circle cx="244" cy="112" r="40" fill="none" stroke="#fbf3e6" stroke-width="1.5" stroke-dasharray="40 300" transform="rotate(200 244 112)"/>
+      <path d="M273 141l38 26" stroke="#1e1c18" stroke-width="12" stroke-linecap="round"/>
+      <path d="M273 141l38 26" stroke="#e98a3a" stroke-width="5" stroke-linecap="round"/>
+      <text x="22" y="164" font-family="Fraunces,serif" font-weight="600" font-size="22" fill="#d9482a" transform="rotate(-8 22 164)">?</text>
+    </svg></div>
+<section class="sec">
   <p>同じクラスで、定期テスト80点の君が「4」、75点の友だちが「5」。不公平に見えますが、ちゃんと理由があります。</p>
   <p>いまの高校の評定は、テストの点を5段階に直しただけのものではありません。2022年度の入学生から、高校でも各教科を<b>3つの観点</b>で見て、それをもとに評定を出す形になっています（観点別学習状況の評価）。</p>
-  <div class="three rv">
-    <div><b>知識・技能</b>覚えているか、使えるか。定期テストや小テストが主な材料。</div>
-    <div><b>思考・判断・表現</b>考えて、説明できるか。記述問題、レポート、発表など。</div>
-    <div><b>主体的に学習に取り組む態度</b>粘り強く取り組み、自分の学び方を調整しているか。振り返りシート、提出物、授業での取り組み。</div>
+  <div class="three">
+    <div><span>1</span><p style="margin:0"><b>知識・技能</b>覚えているか、使えるか。定期テストや小テストが主な材料。</p></div>
+    <div><span>2</span><p style="margin:0"><b>思考・判断・表現</b>考えて、説明できるか。記述問題、レポート、発表など。</p></div>
+    <div><span>3</span><p style="margin:0"><b>主体的に学習に取り組む態度</b>粘り強く取り組み、自分の学び方を調整しているか。振り返りシート、提出物、授業での取り組み。</p></div>
   </div>
-  <p>つまりテストの点は、明細の<mark>1行目が太いだけ</mark>。友だちは、2行目と3行目でも入金していたわけです。</p>
+  <p>つまりテストの点は、3つのうちの<mark>1つ目が大きいだけ</mark>。友だちは、2つ目と3つ目でも点を重ねていたわけです。</p>
   <p>なお、「態度」は「授業中に手を挙げた回数」や「ノートがきれいか」といった、形だけで決めるものではない、とされています。見られるのは、<b>分からないところをどう乗り越えようとしたか</b>です。だから、ごまかしの演技はあまり効きません。</p>
-  <div class="ticket rv">
-    <h3>今日からの入金</h3>
-    <ul>
-      <li>年度の最初に配られる「シラバス」や「評価の方法」のプリントを探して、科目ごとに<b>何で評価するか</b>を1行ずつメモする。</li>
-      <li>書いていない科目は、先生に「この科目は何で評価されますか」と聞く。聞くこと自体が、取り組む姿勢として伝わります。</li>
-    </ul>
-  </div>
+  <div class="todo"><h3>今日からやること</h3><ol>
+    <li>年度の最初に配られる「シラバス」や「評価の方法」のプリントを探して、科目ごとに<b>何で評価するか</b>を1行ずつメモする。</li>
+    <li>書いていない科目は、先生に「この科目は何で評価されますか」と聞く。聞くこと自体が、取り組む姿勢として伝わります。</li>
+  </ol></div>
   <p class="note">※観点ごとの配分や評定への換算方法は、学校や教科、先生によって違います。最終的には、自分の学校の説明が正解です。</p>
 </section>
 
-<!-- ===== ② ===== -->
-<section class="sec mesh m-sun" id="k2" data-mesh>
-  <div class="tx rv"><span class="no">02</span><span class="memo">平均の算数<b>全科目が同じ1票</b></span><span class="bal">残高<span class="dot" data-to="3.95">3.92</span></span></div>
-  <h2>得意科目だけで<br>稼ぐのを、やめる。</h2>
-  <div class="ill rv" aria-hidden="true">
-    <svg viewBox="0 0 340 150">
-      <defs><radialGradient id="cg2" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ffe1cf"/><stop offset=".55" stop-color="#ff8a3d"/><stop offset="1" stop-color="#e2502a"/></radialGradient></defs>
-      <line x1="10" y1="122" x2="330" y2="122" stroke="#16122b" stroke-width="2"/>
-      <g font-family="Unbounded,Zen Kaku Gothic New,sans-serif" font-weight="800" font-size="14" fill="#16122b" text-anchor="middle">
-        <text x="35" y="142">数学</text><text x="88" y="142">英語</text><text x="141" y="142">国語</text><text x="194" y="142">保健</text><text x="247" y="142">家庭</text><text x="300" y="142">音楽</text>
-      </g>
-      <g stroke="#b8360f" stroke-width="1.2">
-        <g fill="#ff9a5c"><ellipse cx="35" cy="114" rx="20" ry="6"/><ellipse cx="35" cy="106" rx="20" ry="6"/><ellipse cx="35" cy="98" rx="20" ry="6" fill="url(#cg2)"/></g>
-        <g fill="#ff9a5c"><ellipse cx="88" cy="114" rx="20" ry="6"/><ellipse cx="88" cy="106" rx="20" ry="6"/><ellipse cx="88" cy="98" rx="20" ry="6"/><ellipse cx="88" cy="90" rx="20" ry="6" fill="url(#cg2)"/></g>
-        <g fill="#ff9a5c"><ellipse cx="141" cy="114" rx="20" ry="6"/><ellipse cx="141" cy="106" rx="20" ry="6"/><ellipse cx="141" cy="98" rx="20" ry="6"/><ellipse cx="141" cy="90" rx="20" ry="6"/><ellipse cx="141" cy="82" rx="20" ry="6" fill="url(#cg2)"/></g>
-        <g fill="#ff9a5c"><ellipse cx="194" cy="114" rx="20" ry="6"/><ellipse cx="194" cy="106" rx="20" ry="6"/><ellipse cx="194" cy="98" rx="20" ry="6" fill="url(#cg2)"/></g>
-        <g fill="#ff9a5c"><ellipse cx="247" cy="114" rx="20" ry="6"/><ellipse cx="247" cy="106" rx="20" ry="6"/><ellipse cx="247" cy="98" rx="20" ry="6" fill="url(#cg2)"/></g>
-        <g fill="#ff9a5c"><ellipse cx="300" cy="114" rx="20" ry="6"/><ellipse cx="300" cy="106" rx="20" ry="6"/><ellipse cx="300" cy="98" rx="20" ry="6"/><ellipse cx="300" cy="90" rx="20" ry="6" fill="url(#cg2)"/></g>
-      </g>
-      <!-- 足りないコイン（点線） -->
-      <g fill="none" stroke="#ff3d8b" stroke-width="1.8" stroke-dasharray="4 3"><ellipse cx="194" cy="90" rx="20" ry="6"/><ellipse cx="247" cy="90" rx="20" ry="6"/></g>
-      <g font-family="Unbounded,Zen Kaku Gothic New,sans-serif" font-weight="800" font-size="13" fill="#ff3d8b" text-anchor="middle"><text x="194" y="70">＋1</text><text x="247" y="70">＋1</text></g>
-      <path d="M194 58c10-26 43-26 53 0" fill="none" stroke="#ff3d8b" stroke-width="1.5" stroke-dasharray="3 3"/>
-      <text x="170" y="22" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-weight="900" font-size="13" fill="#3b1f9e">1段の重さは、どの科目も同じ</text>
-    </svg>
-  </div>
-  <p>調査書に書かれる評定平均（全体の学習成績の状況）は、<b>すべての教科・科目の評定を足して、評定の数で割った数字</b>です。小数点以下第2位を四捨五入して、3.9のように書かれます。高1の科目も、保健や家庭科も、全部入ります。ここに、いちばん見落とされている事実があります。<mark>数学の「3→4」も、家庭科の「3→4」も、平均への効き目はまったく同じ</mark>だということです。</p>
-  <p>苦手な数学を4に上げるのは大仕事です。一方で、実技や副教科の「4→5」は、提出物を丁寧に出す、実技の練習を一回多くする、といった<b>手を動かせば届く入金</b>であることが多い。ザクザク稼ぐ人は、ここを取りこぼしません。</p>
+<div class="op mesh m-b" data-mesh id="k2"><span class="n">2</span><span class="k">平均の算数</span><h2>得意科目だけで<br>稼ぐのを、やめる。</h2><svg viewBox="0 0 340 170" aria-hidden="true">
+  <line x1="10" y1="140" x2="330" y2="140" stroke="#1e1c18" stroke-width="2"/>
+  <g font-family="Zen Kaku Gothic New,sans-serif" font-weight="900" font-size="13" fill="#1e1c18" text-anchor="middle">
+    <text x="35" y="160">数学</text><text x="88" y="160">英語</text><text x="141" y="160">国語</text><text x="194" y="160">保健</text><text x="247" y="160">家庭</text><text x="300" y="160">音楽</text></g>
+  <g fill="#fffaf1" stroke="#1e1c18" stroke-width="2">
+    <rect x="17" y="116" width="36" height="22"/><rect x="17" y="92" width="36" height="22"/><rect x="17" y="68" width="36" height="22"/>
+    <rect x="70" y="116" width="36" height="22"/><rect x="70" y="92" width="36" height="22"/><rect x="70" y="68" width="36" height="22"/><rect x="70" y="44" width="36" height="22"/>
+    <rect x="123" y="116" width="36" height="22"/><rect x="123" y="92" width="36" height="22"/><rect x="123" y="68" width="36" height="22"/><rect x="123" y="44" width="36" height="22"/><rect x="123" y="20" width="36" height="22"/>
+    <rect x="176" y="116" width="36" height="22"/><rect x="176" y="92" width="36" height="22"/><rect x="176" y="68" width="36" height="22"/>
+    <rect x="229" y="116" width="36" height="22"/><rect x="229" y="92" width="36" height="22"/><rect x="229" y="68" width="36" height="22"/>
+    <rect x="282" y="116" width="36" height="22"/><rect x="282" y="92" width="36" height="22"/><rect x="282" y="68" width="36" height="22"/><rect x="282" y="44" width="36" height="22"/></g>
+  <g fill="#d9482a" stroke="#1e1c18" stroke-width="2"><rect x="176" y="44" width="36" height="22"/><rect x="229" y="44" width="36" height="22"/></g>
+  <g font-family="Fraunces,serif" font-weight="600" font-size="15" fill="#fffaf1" text-anchor="middle"><text x="194" y="60">+1</text><text x="247" y="60">+1</text></g>
+  <text x="194" y="24" font-family="Zen Kaku Gothic New,sans-serif" font-weight="900" font-size="12" fill="#1e1c18">← どちらも同じ1段</text>
+</svg></div>
+<section class="sec">
+  <p>調査書に書かれる評定平均（全体の学習成績の状況）は、<b>すべての教科・科目の評定を足して、評定の数で割った数字</b>です。小数点以下第2位を四捨五入して、3.9のように書かれます。高1の科目も、保健や家庭科も、全部入ります。</p>
+  <p>ここに、いちばん見落とされている事実があります。<mark>数学の「3→4」も、家庭科の「3→4」も、平均への効き目はまったく同じ</mark>だということです。</p>
+  <p>苦手な数学を4に上げるのは大仕事です。一方で、実技や副教科の「4→5」は、提出物を丁寧に出す、実技の練習を一回多くする、といった<b>手を動かせば届く1段</b>であることが多い。ザクザク稼ぐ人は、ここを取りこぼしません。</p>
 
-  <div class="sim rv" id="sim">
-    <h3>平均シミュレーター</h3>
-    <label for="sN">高3の1学期までに受ける科目の数<span class="dot" id="vN">28</span></label>
+  <div class="sim mesh m-dark" data-mesh id="sim">
+    <h3>あと何段、上げればいい？</h3>
+    <p class="d">3つのつまみを、自分の数字に合わせて動かしてください。</p>
+    <label for="sN">高3の1学期までに受ける科目の数<output id="vN">28</output></label>
     <input type="range" id="sN" min="15" max="40" value="28">
-    <label for="sA">いまの評定平均<span class="dot" id="vA">3.8</span></label>
+    <label for="sA">いまの評定平均<output id="vA">3.8</output></label>
     <input type="range" id="sA" min="2.5" max="4.8" step="0.1" value="3.8">
-    <label for="sT">目標の評定平均<span class="dot" id="vT">4.0</span></label>
+    <label for="sT">目標の評定平均<output id="vT">4.0</output></label>
     <input type="range" id="sT" min="3.0" max="5.0" step="0.1" value="4.0">
     <div class="out" id="out" aria-live="polite"></div>
     <p class="hint">※科目の数は学校とコースでかなり違います。自分の数は、担任か教務の先生に聞くのが確実です。調査書では小数点以下第2位を四捨五入するので、その分も入れて計算しています（たとえば3.95以上なら4.0）。大学が独自に計算し直す場合もあるので、目安として見てください。</p>
   </div>
 
-  <p>動かしてみると分かるはずです。高3になってから平均を0.2上げるのは、とても重い。でも高1の時点なら、<b>まだ何十回も入金のチャンスが残っています</b>。早く気づいた人ほど、少ない努力で済みます。</p>
-  <div class="ticket rv">
-    <h3>今日からの入金</h3>
-    <ul>
-      <li>全科目の今の評定を書き出し、「あと少しで1段上がる科目」に丸をつける。そこが一番安い入金口です。</li>
-      <li>「捨て科目」を作らない。1を2に、2を3に上げるのも、同じ1段です。</li>
-    </ul>
-  </div>
+  <p>動かしてみると分かるはずです。高3になってから平均を0.2上げるのは、とても重い。でも高1の時点なら、<b>まだ何十回もチャンスが残っています</b>。早く気づいた人ほど、少ない努力で済みます。</p>
+  <div class="todo"><h3>今日からやること</h3><ol>
+    <li>全科目の今の評定を書き出し、「あと少しで1段上がる科目」に丸をつける。そこがいちばん上げやすい科目です。</li>
+    <li>「捨て科目」を作らない。1を2に、2を3に上げるのも、同じ1段です。</li>
+  </ol></div>
 </section>
 
-<!-- ===== ③ ===== -->
-<section class="sec mesh m-sky" id="k3" data-mesh>
-  <div class="tx rv"><span class="no">03</span><span class="memo">確実な入金<b>提出物</b></span><span class="bal">残高<span class="dot" data-to="3.99">3.95</span></span></div>
-  <h2>提出物は<br>「満点の取れるテスト」。</h2>
-  <div class="ill rv" aria-hidden="true">
-    <svg viewBox="0 0 340 160">
+<div class="op mesh m-c" data-mesh id="k3"><span class="n">3</span><span class="k">提出物</span><h2>提出物は<br>「満点の取れる<br>テスト」。</h2><svg viewBox="0 0 340 160">
       <!-- ノートの山 -->
-      <g stroke="#16122b" stroke-width="2">
-        <rect x="40" y="112" width="140" height="18" rx="2" fill="#6b3cff"/>
-        <rect x="48" y="94" width="132" height="18" rx="2" fill="#ff8a3d" transform="rotate(-2 114 103)"/>
-        <rect x="36" y="76" width="140" height="18" rx="2" fill="#ffffff"/>
-        <rect x="52" y="58" width="128" height="18" rx="2" fill="#e4d9ff" transform="rotate(3 116 67)"/>
-        <rect x="44" y="40" width="136" height="18" rx="2" fill="#ffffff"/>
+      <g stroke="#1e1c18" stroke-width="2">
+        <rect x="40" y="112" width="140" height="18" rx="2" fill="#3e5a45"/>
+        <rect x="48" y="94" width="132" height="18" rx="2" fill="#e98a3a" transform="rotate(-2 114 103)"/>
+        <rect x="36" y="76" width="140" height="18" rx="2" fill="#fffaf1"/>
+        <rect x="52" y="58" width="128" height="18" rx="2" fill="#fbf3e6" transform="rotate(3 116 67)"/>
+        <rect x="44" y="40" width="136" height="18" rx="2" fill="#fffaf1"/>
       </g>
-      <g stroke="#16122b" stroke-width="1" opacity=".5"><path d="M56 85h100M70 49h96"/></g>
+      <g stroke="#1e1c18" stroke-width="1" opacity=".5"><path d="M56 85h100M70 49h96"/></g>
       <!-- 時計 -->
-      <circle cx="262" cy="66" r="40" fill="#ffffff" stroke="#16122b" stroke-width="3"/>
-      <g stroke="#16122b" stroke-width="2"><path d="M262 30v6M262 96v6M226 66h6M292 66h6"/></g>
-      <path d="M262 66V44M262 66l15 9" stroke="#16122b" stroke-width="4" stroke-linecap="round"/>
-      <path d="M262 26a40 40 0 0 1 34 19" fill="none" stroke="#ff3d8b" stroke-width="6"/>
-      <text x="262" y="128" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-weight="700" font-size="13" fill="#3b1f9e">しめきり 前日</text>
+      <circle cx="262" cy="66" r="40" fill="#fffaf1" stroke="#1e1c18" stroke-width="3"/>
+      <g stroke="#1e1c18" stroke-width="2"><path d="M262 30v6M262 96v6M226 66h6M292 66h6"/></g>
+      <path d="M262 66V44M262 66l15 9" stroke="#1e1c18" stroke-width="4" stroke-linecap="round"/>
+      <path d="M262 26a40 40 0 0 1 34 19" fill="none" stroke="#d9482a" stroke-width="6"/>
+      <text x="262" y="128" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-weight="700" font-size="13" fill="#2f4636">しめきり 前日</text>
       <!-- 受領印 -->
-      <g transform="rotate(-12 150 30)"><circle cx="160" cy="28" r="22" fill="rgba(255,255,255,.85)" stroke="#ff3d8b" stroke-width="3"/><text x="160" y="34" text-anchor="middle" font-family="Unbounded,Zen Kaku Gothic New,sans-serif" font-weight="800" font-size="15" fill="#ff3d8b">受領</text></g>
-    </svg>
-  </div>
-  <p>定期テストは、どれだけ準備しても当日まで点が分かりません。でも提出物は、<b>出すかどうか、どこまで丁寧にやるかを、全部自分で決められる</b>。こんなに確実な入金口は、ほかにありません。</p>
-  <p>提出物は、①で見た「思考・判断・表現」と「主体的に学習に取り組む態度」の、大事な材料になりやすいものです。出さなければ、その観点の材料がまるごと消えます。</p>
-  <table class="vs rv">
-    <tr><th>やりがち</th><th>稼ぐ人は</th></tr>
+      <g transform="rotate(-12 150 30)"><circle cx="160" cy="28" r="22" fill="rgba(255,250,241,.9)" stroke="#d9482a" stroke-width="3"/><text x="160" y="34" text-anchor="middle" font-family="Fraunces,serif" font-weight="600" font-size="15" fill="#d9482a">受領</text></g>
+    </svg></div>
+<section class="sec">
+  <p>定期テストは、どれだけ準備しても当日まで点が分かりません。でも提出物は、<b>出すかどうか、どこまで丁寧にやるかを、全部自分で決められる</b>。こんなに確実に点になる場所は、ほかにありません。</p>
+  <p>提出物は、1章で見た「思考・判断・表現」と「主体的に学習に取り組む態度」の、大事な材料になりやすいものです。出さなければ、その観点の材料がまるごと消えます。</p>
+  <table class="vs">
+    <tr><th>やりがち</th><th>上がる人は</th></tr>
     <tr><td>答えを写して丸をつける</td><td>間違えた問題に、なぜ間違えたかを一言書く</td></tr>
     <tr><td>ワークを前日にまとめて埋める</td><td>授業のあった日に、その日の範囲だけ進める</td></tr>
     <tr><td>感想欄に「難しかった」</td><td>「〇〇の部分が分からず、△△で確かめた」と書く</td></tr>
     <tr><td>期限ギリギリ、ときどき遅れる</td><td>期限の前日に出す。遅れそうなら先に言う</td></tr>
   </table>
   <p>特に感想欄や振り返りシートは、ほとんどの人が一行で終わらせる場所です。そこに<mark>「どこでつまずいて、どう乗り越えたか」</mark>を書くだけで、態度の観点で見られる中身がまったく変わります。</p>
-  <div class="ticket rv">
-    <h3>今日からの入金</h3>
-    <ul>
-      <li>スマホのカレンダーに、提出物の期限を「前日」で登録する。</li>
-      <li>振り返り欄の型を決めておく：「分からなかったこと → どうしたか → 次にどうするか」。</li>
-    </ul>
-  </div>
+  <div class="todo"><h3>今日からやること</h3><ol>
+    <li>スマホのカレンダーに、提出物の期限を「前日」で登録する。</li>
+    <li>振り返り欄の型を決めておく：「分からなかったこと → どうしたか → 次にどうするか」。</li>
+  </ol></div>
 </section>
 
-<!-- ===== ④ ===== -->
-<section class="sec mesh m-lime" id="k4" data-mesh>
-  <div class="tx rv"><span class="no">04</span><span class="memo">大口の入金<b>定期テスト</b></span><span class="bal">残高<span class="dot" data-to="4.03">3.99</span></span></div>
-  <h2>一夜漬けを、やめる。<br>2週間前から逆算する。</h2>
-  <div class="ill rv" aria-hidden="true">
-    <svg viewBox="0 0 340 150">
-      <g font-family="Zen Kaku Gothic New,sans-serif" font-weight="700" font-size="10" fill="#5d5878" text-anchor="middle">
+<div class="op mesh m-d" data-mesh id="k4"><span class="n">4</span><span class="k">定期テスト</span><h2>一夜漬けを、やめる。<br>2週間前から逆算する。</h2><svg viewBox="0 0 340 150">
+      <g font-family="Zen Kaku Gothic New,sans-serif" font-weight="700" font-size="10" fill="#5f594e" text-anchor="middle">
         <text x="28" y="26">14</text><text x="50" y="26">13</text><text x="72" y="26">12</text><text x="94" y="26">11</text><text x="116" y="26">10</text><text x="138" y="26">9</text><text x="160" y="26">8</text><text x="182" y="26">7</text><text x="204" y="26">6</text><text x="226" y="26">5</text><text x="248" y="26">4</text><text x="270" y="26">3</text><text x="292" y="26">2</text><text x="314" y="26">1</text>
       </g>
-      <g fill="#ffffff" stroke="#16122b" stroke-width="1.5">
+      <g fill="#fffaf1" stroke="#1e1c18" stroke-width="1.5">
         <rect x="18" y="32" width="20" height="40"/><rect x="40" y="32" width="20" height="40"/><rect x="62" y="32" width="20" height="40"/><rect x="84" y="32" width="20" height="40"/><rect x="106" y="32" width="20" height="40"/><rect x="128" y="32" width="20" height="40"/><rect x="150" y="32" width="20" height="40"/><rect x="172" y="32" width="20" height="40"/><rect x="194" y="32" width="20" height="40"/><rect x="216" y="32" width="20" height="40"/><rect x="238" y="32" width="20" height="40"/><rect x="260" y="32" width="20" height="40"/><rect x="282" y="32" width="20" height="40"/><rect x="304" y="32" width="20" height="40"/>
       </g>
       <!-- 数学・英語・国語を日をあけて -->
-      <g><circle cx="28" cy="44" r="5" fill="#6b3cff"/><circle cx="94" cy="44" r="5" fill="#6b3cff"/><circle cx="182" cy="44" r="5" fill="#6b3cff"/><circle cx="270" cy="44" r="5" fill="#6b3cff"/>
-         <circle cx="50" cy="56" r="5" fill="#ff8a3d"/><circle cx="138" cy="56" r="5" fill="#ff8a3d"/><circle cx="226" cy="56" r="5" fill="#ff8a3d"/><circle cx="292" cy="56" r="5" fill="#ff8a3d"/>
-         <circle cx="72" cy="66" r="4" fill="#ff3d8b"/><circle cx="160" cy="66" r="4" fill="#ff3d8b"/><circle cx="248" cy="66" r="4" fill="#ff3d8b"/><circle cx="314" cy="66" r="4" fill="#ff3d8b"/></g>
-      <path d="M318 96H40" stroke="#16122b" stroke-width="2.5" marker-end="url(#ar)"/>
-      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16122b"/></marker></defs>
-      <text x="179" y="116" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-weight="900" font-size="12" fill="#16122b">テストの日から、うしろ向きに予定を置く</text>
-      <g font-family="Zen Kaku Gothic New,sans-serif" font-size="11" fill="#16122b" font-weight="700"><circle cx="70" cy="136" r="5" fill="#6b3cff"/><text x="80" y="140">数学</text><circle cx="140" cy="136" r="5" fill="#ff8a3d"/><text x="150" y="140">英語</text><circle cx="210" cy="136" r="4" fill="#ff3d8b"/><text x="220" y="140">国語</text></g>
-    </svg>
-  </div>
-  <p>定期テストは、評定の中でいちばん大きな入金です。ここで大事なのは、勉強の量より<b>やり方</b>です。認知心理学の研究をまとめた有名な論文（Dunlosky ほか、2013年）は、よく使われる10の勉強法を比べて、効果が高い方法を2つ挙げています。</p>
-  <table class="vs rv">
+      <g><circle cx="28" cy="44" r="5" fill="#3e5a45"/><circle cx="94" cy="44" r="5" fill="#3e5a45"/><circle cx="182" cy="44" r="5" fill="#3e5a45"/><circle cx="270" cy="44" r="5" fill="#3e5a45"/>
+         <circle cx="50" cy="56" r="5" fill="#e98a3a"/><circle cx="138" cy="56" r="5" fill="#e98a3a"/><circle cx="226" cy="56" r="5" fill="#e98a3a"/><circle cx="292" cy="56" r="5" fill="#e98a3a"/>
+         <circle cx="72" cy="66" r="4" fill="#d9482a"/><circle cx="160" cy="66" r="4" fill="#d9482a"/><circle cx="248" cy="66" r="4" fill="#d9482a"/><circle cx="314" cy="66" r="4" fill="#d9482a"/></g>
+      <path d="M318 96H40" stroke="#1e1c18" stroke-width="2.5" marker-end="url(#ar)"/>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1e1c18"/></marker></defs>
+      <text x="179" y="116" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-weight="900" font-size="12" fill="#1e1c18">テストの日から、うしろ向きに予定を置く</text>
+      <g font-family="Zen Kaku Gothic New,sans-serif" font-size="11" fill="#1e1c18" font-weight="700"><circle cx="70" cy="136" r="5" fill="#3e5a45"/><text x="80" y="140">数学</text><circle cx="140" cy="136" r="5" fill="#e98a3a"/><text x="150" y="140">英語</text><circle cx="210" cy="136" r="4" fill="#d9482a"/><text x="220" y="140">国語</text></g>
+    </svg></div>
+<section class="sec">
+  <p>定期テストは、評定のいちばん大きな材料です。ここで大事なのは、勉強の量より<b>やり方</b>です。認知心理学の研究をまとめた有名な論文（Dunlosky ほか、2013年）は、よく使われる10の勉強法を比べて、効果が高い方法を2つ挙げています。</p>
+  <table class="vs">
     <tr><th>効果が高いとされた</th><th>効果が低いとされた</th></tr>
-    <tr><td>自分でテストする（問題を解く、思い出す）</td><td>教科書やノートを読み返す</td></tr>
-    <tr><td>日をあけて、何回かに分ける</td><td>マーカーで線を引く</td></tr>
+    <tr><td style="color:var(--ink);font-weight:700">自分でテストする（問題を解く、思い出す）</td><td style="font-weight:500;color:var(--sub)">教科書やノートを読み返す</td></tr>
+    <tr><td style="color:var(--ink);font-weight:700">日をあけて、何回かに分ける</td><td style="font-weight:500;color:var(--sub)">マーカーで線を引く</td></tr>
   </table>
-  <p>つまり、テスト前の夜にノートを眺め直すのは、気分は勉強していても、入金としては小さい。これを定期テスト用に組み直すと、こうなります。</p>
-  <p><b>1. 範囲が出たら、テストの日から逆向きに予定を置く。</b>1科目を一気にやるより、上の図のように科目を日をあけて何回も回します。</p>
-  <p><b>2. 「読む」より「解く」。</b>ワークや授業プリントの問題を、答えを隠して解く。解けなかった問題だけに印をつけて、次の回はそこだけ解き直します。</p>
-  <p><b>3. 数学は、単元をまぜて解く。</b>ある実験では、同じ種類の問題をまとめて解いた組より、種類をまぜて解いた組のほうが、1週間後のテストの成績が大きく上でした（Rohrer &amp; Taylor、2007年）。まとめて解くと「どの解き方を使うか」を考えずに済んでしまうからです。テスト直前の1週間は、範囲の問題をシャッフルして解きましょう。</p>
-  <p><b>4. 出題のもとは、教科書より「先生」。</b>定期テストを作るのは、授業をした先生です。授業で配られたプリント、板書、先生が「ここ大事」と言った所。これが一番の予想問題です。</p>
+  <p>つまり、テスト前の夜にノートを眺め直すのは、勉強した気分にはなっても、点にはつながりにくい。これを定期テスト用に組み直すと、こうなります。</p>
+  <p><b>範囲が出たら、テストの日から逆向きに予定を置く。</b>1科目を一気にやるより、上の図のように科目を日をあけて何回も回します。</p>
+  <p><b>「読む」より「解く」。</b>ワークや授業プリントの問題を、答えを隠して解く。解けなかった問題だけに印をつけて、次の回はそこだけ解き直します。</p>
+  <p><b>数学は、単元をまぜて解く。</b>ある実験では、同じ種類の問題をまとめて解いた組より、種類をまぜて解いた組のほうが、1週間後のテストの成績が大きく上でした（Rohrer &amp; Taylor、2007年）。まとめて解くと「どの解き方を使うか」を考えずに済んでしまうからです。テスト直前の1週間は、範囲の問題をシャッフルして解きましょう。</p>
+  <p><b>出題のもとは、教科書より「先生」。</b>定期テストを作るのは、授業をした先生です。授業で配られたプリント、板書、先生が「ここ大事」と言った所。これが一番の予想問題です。</p>
   <p class="note">「思い出す」「日をあける」の詳しいやり方は、<a href="/giho/dokusho">科学的な読書の仕方</a>でも扱っています。</p>
-  <div class="ticket rv">
-    <h3>今日からの入金</h3>
-    <ul>
-      <li>テスト範囲が出た日に、14日分のマスを書いて、科目を日をあけて置く。</li>
-      <li>ノートを「読み返す」時間を、「答えを隠して解く」時間に置きかえる。</li>
-      <li>テストが返ってきたら、間違えた問題を「知らなかった」「ミス」「時間切れ」に分けて、次の作戦に使う。</li>
-    </ul>
-  </div>
+  <div class="todo"><h3>今日からやること</h3><ol>
+    <li>テスト範囲が出た日に、14日分のマスを書いて、科目を日をあけて置く。</li>
+    <li>ノートを「読み返す」時間を、「答えを隠して解く」時間に置きかえる。</li>
+    <li>テストが返ってきたら、間違えた問題を「知らなかった」「ミス」「時間切れ」に分けて、次の作戦に使う。</li>
+  </ol></div>
 </section>
 
-<!-- ===== ⑤ ===== -->
-<section class="sec mesh m-peach" id="k5" data-mesh>
-  <div class="tx rv"><span class="no">05</span><span class="memo">毎日の入金<b>授業</b></span><span class="bal">残高<span class="dot" data-to="4.06">4.03</span></span></div>
-  <h2>授業は<br>「聞くだけの時間」じゃない。</h2>
-  <div class="ill rv" aria-hidden="true">
-    <svg viewBox="0 0 340 160">
+<div class="op mesh m-a" data-mesh id="k5"><span class="n">5</span><span class="k">授業</span><h2>授業は<br>「聞くだけの時間」<br>じゃない。</h2><svg viewBox="0 0 340 160">
       <!-- 黒板 -->
-      <rect x="150" y="14" width="176" height="92" rx="4" fill="#6b3cff" stroke="#16122b" stroke-width="3"/>
-      <g stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"><path d="M168 40h70M168 58h110M168 76h50"/><path d="M252 70l14 14 30-36"/></g>
-      <text x="290" y="40" font-family="Unbounded,Zen Kaku Gothic New,sans-serif" font-weight="800" font-size="18" fill="#d4f56b">!</text>
+      <rect x="150" y="14" width="176" height="92" rx="4" fill="#3e5a45" stroke="#1e1c18" stroke-width="3"/>
+      <g stroke="#fffaf1" stroke-width="2" fill="none" stroke-linecap="round"><path d="M168 40h70M168 58h110M168 76h50"/><path d="M252 70l14 14 30-36"/></g>
+      <text x="290" y="40" font-family="Fraunces,serif" font-weight="600" font-size="18" fill="#f4dc95">!</text>
       <!-- 生徒と手 -->
-      <circle cx="70" cy="80" r="22" fill="#fff4f0" stroke="#16122b" stroke-width="3"/>
-      <path d="M38 152c0-30 14-46 32-46s32 16 32 46" fill="#ff8a3d" stroke="#16122b" stroke-width="3"/>
-      <path d="M92 116c8-20 10-50 12-70" stroke="#16122b" stroke-width="11" stroke-linecap="round" fill="none"/>
-      <path d="M92 116c8-20 10-50 12-70" stroke="#fff4f0" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <circle cx="70" cy="80" r="22" fill="#fbf3e6" stroke="#1e1c18" stroke-width="3"/>
+      <path d="M38 152c0-30 14-46 32-46s32 16 32 46" fill="#e98a3a" stroke="#1e1c18" stroke-width="3"/>
+      <path d="M92 116c8-20 10-50 12-70" stroke="#1e1c18" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M92 116c8-20 10-50 12-70" stroke="#fbf3e6" stroke-width="5" stroke-linecap="round" fill="none"/>
       <!-- 吹き出し -->
-      <path d="M108 16h40a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-24l-10 10v-10h-6a8 8 0 0 1-8-8V24a8 8 0 0 1 8-8z" fill="#fff" stroke="#16122b" stroke-width="2"/>
-      <text x="128" y="41" text-anchor="middle" font-family="Unbounded,Zen Kaku Gothic New,sans-serif" font-weight="800" font-size="18" fill="#ff3d8b">?</text>
+      <path d="M108 16h40a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-24l-10 10v-10h-6a8 8 0 0 1-8-8V24a8 8 0 0 1 8-8z" fill="#fffaf1" stroke="#1e1c18" stroke-width="2"/>
+      <text x="128" y="41" text-anchor="middle" font-family="Fraunces,serif" font-weight="600" font-size="18" fill="#d9482a">?</text>
       <!-- ノート -->
-      <rect x="150" y="118" width="176" height="34" rx="3" fill="#ffffff" stroke="#16122b" stroke-width="2"/>
-      <g stroke="#6b3cff" stroke-width="1.5"><path d="M160 130h80M160 142h50"/></g><path d="M262 124v22" stroke="#ff3d8b" stroke-width="2"/><text x="272" y="140" font-family="Zen Kaku Gothic New,sans-serif" font-size="10" font-weight="900" fill="#ff3d8b">疑問メモ</text>
-    </svg>
-  </div>
-  <p>授業の50分は、週に何十回もある入金のチャンスです。先生は、授業中の様子からも「思考・判断・表現」と「態度」の材料を集めています。とはいえ、ただ目立てばいいわけではありません。</p>
+      <rect x="150" y="118" width="176" height="34" rx="3" fill="#fffaf1" stroke="#1e1c18" stroke-width="2"/>
+      <g stroke="#3e5a45" stroke-width="1.5"><path d="M160 130h80M160 142h50"/></g><path d="M262 124v22" stroke="#d9482a" stroke-width="2"/><text x="272" y="140" font-family="Zen Kaku Gothic New,sans-serif" font-size="10" font-weight="900" fill="#d9482a">疑問メモ</text>
+    </svg></div>
+<section class="sec">
+  <p>授業の50分は、週に何十回もあるチャンスです。先生は、授業中の様子からも「思考・判断・表現」と「態度」の材料を集めています。とはいえ、ただ目立てばいいわけではありません。</p>
   <p><b>ノートの右端に「疑問メモ」の列を作る。</b>授業中に「なぜ？」と思ったことを書いておき、その日のうちに教科書で調べるか、授業後に先生に聞きます。質問は、分からないところを乗り越えようとしている一番分かりやすい証拠です。</p>
   <p><b>グループ活動では「まとめ役」か「最初の一言」をとる。</b>話し合いの結果を発表する、最初に自分の考えを言う。どちらも、考えたことを表現する場面そのものです。</p>
-  <p><b>授業の最後の3分で、何を習ったかを自分に説明する。</b>教科書を閉じて、今日の要点を2行で書けるか試す。これは④の「自分でテストする」を、毎日の授業でやることでもあります。</p>
-  <div class="ticket rv">
-    <h3>今日からの入金</h3>
-    <ul>
-      <li>ノートの右端に縦線を1本引く。そこが疑問メモの列。</li>
-      <li>週に1回、どれか1科目で、授業のあとに先生に質問しに行く。</li>
-    </ul>
-  </div>
+  <p><b>授業の最後の3分で、何を習ったかを自分に説明する。</b>教科書を閉じて、今日の要点を2行で書けるか試す。これは4章の「自分でテストする」を、毎日の授業でやることでもあります。</p>
+  <div class="todo"><h3>今日からやること</h3><ol>
+    <li>ノートの右端に縦線を1本引く。そこが疑問メモの列。</li>
+    <li>週に1回、どれか1科目で、授業のあとに先生に質問しに行く。</li>
+  </ol></div>
 </section>
 
-<!-- ===== ⑥ ===== -->
-<section class="sec mesh m-lilac" id="k6" data-mesh>
-  <div class="tx rv"><span class="no">06</span><span class="memo">道具の使い方<b>生成AI</b></span><span class="bal">残高<span class="dot" data-to="4.10">4.06</span></span></div>
-  <h2>AIを、<br>答えを出す機械にしない。</h2>
-  <div class="ill rv" aria-hidden="true">
-    <svg viewBox="0 0 340 170">
+<div class="op mesh m-b" data-mesh id="k6"><span class="n">6</span><span class="k">生成AI</span><h2>AIを、<br>答えを出す<br>機械にしない。</h2><svg viewBox="0 0 340 170">
       <!-- 画面 -->
-      <rect x="18" y="14" width="190" height="142" rx="10" fill="#ffffff" stroke="#16122b" stroke-width="3"/>
-      <rect x="18" y="14" width="190" height="22" rx="10" fill="#6b3cff"/><rect x="18" y="26" width="190" height="10" fill="#6b3cff"/>
-      <g fill="#fff4f0"><circle cx="32" cy="25" r="3"/><circle cx="42" cy="25" r="3"/><circle cx="52" cy="25" r="3"/></g>
-      <rect x="92" y="46" width="104" height="26" rx="8" fill="#e4d9ff"/><text x="144" y="63" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-size="10" font-weight="700" fill="#3b1f9e">問題を5問出して</text>
-      <rect x="30" y="80" width="130" height="64" rx="8" fill="#fff" stroke="#16122b" stroke-width="1.5"/>
-      <g font-family="Zen Kaku Gothic New,sans-serif" font-weight="700" font-size="10" fill="#16122b"><text x="40" y="98">Q1. 〇〇とは？</text><text x="40" y="114">Q2. なぜ△△？</text><text x="40" y="130">Q3. …</text></g>
+      <rect x="18" y="14" width="190" height="142" rx="10" fill="#fffaf1" stroke="#1e1c18" stroke-width="3"/>
+      <rect x="18" y="14" width="190" height="22" rx="10" fill="#3e5a45"/><rect x="18" y="26" width="190" height="10" fill="#3e5a45"/>
+      <g fill="#fbf3e6"><circle cx="32" cy="25" r="3"/><circle cx="42" cy="25" r="3"/><circle cx="52" cy="25" r="3"/></g>
+      <rect x="92" y="46" width="104" height="26" rx="8" fill="#fbf3e6"/><text x="144" y="63" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-size="10" font-weight="700" fill="#2f4636">問題を5問出して</text>
+      <rect x="30" y="80" width="130" height="64" rx="8" fill="#fffaf1" stroke="#1e1c18" stroke-width="1.5"/>
+      <g font-family="Zen Kaku Gothic New,sans-serif" font-weight="700" font-size="10" fill="#1e1c18"><text x="40" y="98">Q1. 〇〇とは？</text><text x="40" y="114">Q2. なぜ△△？</text><text x="40" y="130">Q3. …</text></g>
       <!-- 赤ペンで採点されている答案 -->
       <g transform="rotate(5 270 92)">
-        <rect x="216" y="30" width="108" height="124" fill="#fff" stroke="#16122b" stroke-width="2"/>
-        <g stroke="#b3aecb" stroke-width="1.4"><path d="M228 54h80M228 70h70M228 86h84M228 102h60M228 118h76"/></g>
-        <path d="M236 48c4 10 8 14 14 0" fill="none" stroke="#ff3d8b" stroke-width="3"/>
-        <circle cx="300" cy="96" r="12" fill="none" stroke="#ff3d8b" stroke-width="3"/>
-        <path d="M288 128l14 14M302 128l-14 14" stroke="#ff3d8b" stroke-width="3"/>
+        <rect x="216" y="30" width="108" height="124" fill="#fffaf1" stroke="#1e1c18" stroke-width="2"/>
+        <g stroke="#b9b1a0" stroke-width="1.4"><path d="M228 54h80M228 70h70M228 86h84M228 102h60M228 118h76"/></g>
+        <path d="M236 48c4 10 8 14 14 0" fill="none" stroke="#d9482a" stroke-width="3"/>
+        <circle cx="300" cy="96" r="12" fill="none" stroke="#d9482a" stroke-width="3"/>
+        <path d="M288 128l14 14M302 128l-14 14" stroke="#d9482a" stroke-width="3"/>
       </g>
       <!-- 赤ペン -->
-      <path d="M198 150l44-50" stroke="#16122b" stroke-width="9" stroke-linecap="round"/><path d="M198 150l44-50" stroke="#ff3d8b" stroke-width="5" stroke-linecap="round"/>
-    </svg>
-  </div>
-  <p>AIに宿題の答えを出させれば、一晩は楽になります。でも、それは<b>入金ではなく借金</b>です。テストの日に、その借金はそのまま返ってきます。</p>
-  <p>AIが本当に役に立つのは、逆の使い方です。<mark>君が答える側に回り、AIには「出題者」と「採点官」をやってもらう</mark>。④で見た「自分でテストする」を、いくらでも作れる道具になります。</p>
-
-  <div class="prompt rv">
-    <div class="ph"><span>使い方1　出題者にする</span><button type="button" data-copy>コピー</button></div>
-    <pre>あなたは高校の〇〇（科目名）の先生です。
+      <path d="M198 150l44-50" stroke="#1e1c18" stroke-width="9" stroke-linecap="round"/><path d="M198 150l44-50" stroke="#d9482a" stroke-width="5" stroke-linecap="round"/>
+    </svg></div>
+<section class="sec">
+  <p>AIに宿題の答えを出させれば、一晩は楽になります。でも、それは<b>先送り</b>です。自分で解けないままの問題は、テストの日にそのまま返ってきます。</p>
+  <p>AIが本当に役に立つのは、逆の使い方です。<mark>君が答える側に回り、AIには「出題者」と「採点官」をやってもらう</mark>。4章で見た「自分でテストする」を、いくらでも作れる道具になります。</p>
+  <div class="prompt"><div class="ph"><span>使い方1　出題者にする</span><button type="button" data-copy>コピー</button></div>
+<pre>あなたは高校の〇〇（科目名）の先生です。
 次の範囲から、定期テストに出そうな問題を5問作ってください。
 ・一問一答を2問、記述問題を3問
 ・答えはまだ出さず、私が答えたあとで採点と解説をしてください
 
-範囲：（授業プリントや教科書の見出しを貼る）</pre>
-  </div>
-  <div class="prompt rv">
-    <div class="ph"><span>使い方2　採点官にする</span><button type="button" data-copy>コピー</button></div>
-    <pre>これから〇〇について、授業で習ったことを自分の言葉で説明します。
+範囲：（授業プリントや教科書の見出しを貼る）</pre></div>
+  <div class="prompt"><div class="ph"><span>使い方2　採点官にする</span><button type="button" data-copy>コピー</button></div>
+<pre>これから〇〇について、授業で習ったことを自分の言葉で説明します。
 高校の先生のつもりで、
 ・間違っているところ
 ・説明が足りないところ
 ・あいまいな言葉
 を指摘してください。正解の文章は書かずに、質問で返してください。
 
-私の説明：（ここに書く）</pre>
-  </div>
-  <div class="prompt rv">
-    <div class="ph"><span>使い方3　間違いの分析係にする</span><button type="button" data-copy>コピー</button></div>
-    <pre>定期テストで間違えた問題と、私の答えを貼ります。
+私の説明：（ここに書く）</pre></div>
+  <div class="prompt"><div class="ph"><span>使い方3　間違いの分析係にする</span><button type="button" data-copy>コピー</button></div>
+<pre>定期テストで間違えた問題と、私の答えを貼ります。
 なぜ間違えたのかを「知識がなかった」「読み間違い」「考え方の手順の誤り」のどれに近いか分けて、
-次のテストまでに何をすればいいか、3つに絞って教えてください。</pre>
-  </div>
-
-  <div class="warn rv">
+次のテストまでに何をすればいいか、3つに絞って教えてください。</pre></div>
+  <div class="warn">
     <h3>ここだけは守る</h3>
-    <p><b>提出物をAIに書かせて、自分のものとして出さない。</b>文部科学省のガイドライン（Ver.2.0、2024年12月）も、レポートや小論文などで、生成AIが作ったものを「ほぼそのまま自己の成果物として」提出することを、不適切な例に挙げています。ばれるかどうか以前に、③で稼げるはずの入金がゼロになります。</p>
+    <p><b>提出物をAIに書かせて、自分のものとして出さない。</b>文部科学省のガイドライン（Ver.2.0、2024年12月）も、レポートや小論文などで、生成AIが作ったものを「ほぼそのまま自己の成果物として」提出することを、不適切な例に挙げています。ばれるかどうか以前に、3章で取れるはずの点がゼロになります。</p>
     <p><b>AIはまちがえる。</b>もっともらしい嘘を言うことがあります。教科書と授業プリントで必ず確かめます。</p>
     <p><b>学校のルールを先に確かめる。</b>使ってよい場面は学校や先生で違います。名前や学校名など、個人情報は入れません。</p>
   </div>
   <p class="note">※AIのサービスには利用できる年齢や保護者の同意の条件があるものがあります。使う前に確かめてください。</p>
 </section>
 
-<!-- ===== ⑦ ===== -->
-<section class="sec mesh m-sky" id="k7" data-mesh>
-  <div class="tx rv"><span class="no">07</span><span class="memo">口座の土台<b>環境</b></span><span class="bal">残高<span class="dot" data-to="4.13">4.10</span></span></div>
-  <h2>やる気より、<br>スマホの置き場所。</h2>
-  <div class="ill rv" aria-hidden="true">
-    <svg viewBox="0 0 340 150">
+<div class="op mesh m-c" data-mesh id="k7"><span class="n">7</span><span class="k">環境</span><h2>やる気より、<br>スマホの置き場所。</h2><svg viewBox="0 0 340 150">
       <!-- 部屋の壁とドア -->
-      <rect x="10" y="10" width="320" height="130" fill="#ffffff" stroke="#16122b" stroke-width="2"/>
-      <line x1="200" y1="10" x2="200" y2="140" stroke="#16122b" stroke-width="5"/>
-      <rect x="208" y="36" width="56" height="104" fill="#e4d9ff" stroke="#16122b" stroke-width="2"/>
-      <circle cx="254" cy="90" r="3.5" fill="#16122b"/>
+      <rect x="10" y="10" width="320" height="130" fill="#fffaf1" stroke="#1e1c18" stroke-width="2"/>
+      <line x1="200" y1="10" x2="200" y2="140" stroke="#1e1c18" stroke-width="5"/>
+      <rect x="208" y="36" width="56" height="104" fill="#fbf3e6" stroke="#1e1c18" stroke-width="2"/>
+      <circle cx="254" cy="90" r="3.5" fill="#1e1c18"/>
       <!-- 机と勉強する人 -->
-      <rect x="40" y="98" width="130" height="8" fill="#16122b"/><path d="M50 106v34M160 106v34" stroke="#16122b" stroke-width="4"/>
-      <circle cx="92" cy="58" r="16" fill="#fff4f0" stroke="#16122b" stroke-width="3"/>
-      <path d="M66 98c2-18 12-26 26-26s24 8 26 26" fill="#6b3cff" stroke="#16122b" stroke-width="3"/>
-      <rect x="112" y="86" width="40" height="12" fill="#ff8a3d" stroke="#16122b" stroke-width="2"/>
-      <g stroke="#ff8a3d" stroke-width="2" stroke-linecap="round"><path d="M92 30v-10M74 36l-6-7M110 36l6-7"/></g>
+      <rect x="40" y="98" width="130" height="8" fill="#1e1c18"/><path d="M50 106v34M160 106v34" stroke="#1e1c18" stroke-width="4"/>
+      <circle cx="92" cy="58" r="16" fill="#fbf3e6" stroke="#1e1c18" stroke-width="3"/>
+      <path d="M66 98c2-18 12-26 26-26s24 8 26 26" fill="#3e5a45" stroke="#1e1c18" stroke-width="3"/>
+      <rect x="112" y="86" width="40" height="12" fill="#e98a3a" stroke="#1e1c18" stroke-width="2"/>
+      <g stroke="#e98a3a" stroke-width="2" stroke-linecap="round"><path d="M92 30v-10M74 36l-6-7M110 36l6-7"/></g>
       <!-- 隣の部屋のスマホ -->
-      <rect x="286" y="88" width="24" height="42" rx="5" fill="#16122b"/><rect x="289" y="93" width="18" height="30" rx="2" fill="#5d5878"/>
-      <text x="298" y="80" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-weight="700" font-size="10" fill="#5d5878">zzz</text>
-      <text x="265" y="28" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-size="11" font-weight="900" fill="#ff3d8b">別の部屋</text>
-    </svg>
-  </div>
-  <p>ここまでの方法も、続かなければ入金は増えません。そして続かない理由の多くは、意志の弱さではなく、<b>手の届く所にあるスマホ</b>です。</p>
+      <rect x="286" y="88" width="24" height="42" rx="5" fill="#1e1c18"/><rect x="289" y="93" width="18" height="30" rx="2" fill="#5f594e"/>
+      <text x="298" y="80" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-weight="700" font-size="10" fill="#5f594e">zzz</text>
+      <text x="265" y="28" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-size="11" font-weight="900" fill="#d9482a">別の部屋</text>
+    </svg></div>
+<section class="sec">
+  <p>ここまでの方法も、続かなければ評定は上がりません。そして続かない理由の多くは、意志の弱さではなく、<b>手の届く所にあるスマホ</b>です。</p>
   <p>アメリカの研究（Ward ほか、2017年）では、スマホを「机の上」「カバンの中」「別の部屋」に置いた人たちに、集中力が必要な課題をやってもらいました。電源を切ったり伏せたりしていても、<mark>スマホが近くにあるほど成績が下がり、別の部屋に置いた人がいちばん良かった</mark>のです。「見ないようにする」ことに、頭の力が使われてしまうからだと考えられています。</p>
-  <p>だから、勉強の時間はスマホを別の部屋へ。タイマーが必要なら、キッチンタイマーを使います。我慢する力を鍛えるより、<b>我慢しなくていい場所を作る</b>ほうが、ずっと安くつきます。</p>
-  <div class="ticket rv">
-    <h3>今日からの入金</h3>
-    <ul>
-      <li>勉強を始める前に、スマホを別の部屋に置く。最初は25分だけでいい。</li>
-      <li>寝る時間を削って勉強しない。眠い頭で読み返すより、早く寝て朝に解き直すほうがはかどります。</li>
-    </ul>
-  </div>
+  <p>だから、勉強の時間はスマホを別の部屋へ。タイマーが必要なら、キッチンタイマーを使います。我慢する力を鍛えるより、<b>我慢しなくていい場所を作る</b>ほうが、ずっと楽です。</p>
+  <div class="todo"><h3>今日からやること</h3><ol>
+    <li>勉強を始める前に、スマホを別の部屋に置く。最初は25分だけでいい。</li>
+    <li>寝る時間を削って勉強しない。眠い頭で読み返すより、早く寝て朝に解き直すほうがはかどります。</li>
+  </ol></div>
 </section>
 
-<!-- ===== 1学期の入金カレンダー ===== -->
-<section class="sec mesh m-sun" id="k8" data-mesh>
-  <span class="lbl">CHECKLIST</span>
-  <h2>定期テスト1回分の<br>入金カレンダー</h2>
+<section class="sec" id="k8" style="border-top:1.5px solid var(--ink)">
+  <p class="kick">チェックリスト</p>
+  <h2>定期テスト1回分の<br>チェックリスト</h2>
   <p>ここまでの7つを、テスト1回分の流れに並べました。チェックはこの端末に残るので、テストのたびに使えます。</p>
   <ul class="cal" id="cal">
-    <li><span class="when">学期の初め</span><label><input type="checkbox">科目ごとに「何で評価されるか」を1行メモ（①）</label></li>
-    <li><span class="when">毎回の授業</span><label><input type="checkbox">疑問メモを書き、最後の3分で今日の要点を2行（⑤）</label></li>
-    <li><span class="when">提出物</span><label><input type="checkbox">期限の前日に出す。振り返り欄は「つまずき→どうしたか→次」（③）</label></li>
-    <li><span class="when">14日前</span><label><input type="checkbox">範囲表から逆算して、科目を日をあけて配置（④）</label></li>
-    <li><span class="when">10日前</span><label><input type="checkbox">プリントとワークを、答えを隠して1周（④）</label></li>
-    <li><span class="when">7日前</span><label><input type="checkbox">AIに予想問題を作らせて、解いて採点してもらう（⑥）</label></li>
-    <li><span class="when">3日前</span><label><input type="checkbox">数学は単元をまぜて解く。×の問題だけ解き直す（④）</label></li>
-    <li><span class="when">前日</span><label><input type="checkbox">スマホは別の部屋。いつもの時間に寝る（⑦）</label></li>
-    <li><span class="when">返却後</span><label><input type="checkbox">間違いを「知らない・ミス・時間切れ」に分ける（④⑥）</label></li>
-    <li><span class="when">学期末</span><label><input type="checkbox">全科目の評定を書き出し、次に上げる科目を決める（②）</label></li>
+    <li><span class="when">学期の初め</span><label><input type="checkbox">科目ごとに「何で評価されるか」を1行メモ（1章）</label></li>
+    <li><span class="when">毎回の授業</span><label><input type="checkbox">疑問メモを書き、最後の3分で今日の要点を2行（5章）</label></li>
+    <li><span class="when">提出物</span><label><input type="checkbox">期限の前日に出す。振り返り欄は「つまずき→どうしたか→次」（3章）</label></li>
+    <li><span class="when">14日前</span><label><input type="checkbox">範囲表から逆算して、科目を日をあけて配置（4章）</label></li>
+    <li><span class="when">10日前</span><label><input type="checkbox">プリントとワークを、答えを隠して1周（4章）</label></li>
+    <li><span class="when">7日前</span><label><input type="checkbox">AIに予想問題を作らせて、解いて採点してもらう（6章）</label></li>
+    <li><span class="when">3日前</span><label><input type="checkbox">数学は単元をまぜて解く。×の問題だけ解き直す（4章）</label></li>
+    <li><span class="when">前日</span><label><input type="checkbox">スマホは別の部屋。いつもの時間に寝る（7章）</label></li>
+    <li><span class="when">返却後</span><label><input type="checkbox">間違いを「知らない・ミス・時間切れ」に分ける（4章・6章）</label></li>
+    <li><span class="when">学期末</span><label><input type="checkbox">全科目の評定を書き出し、次に上げる科目を決める（2章）</label></li>
   </ul>
 </section>
-
 </main>
 
-<section class="final mesh dark m-deep" data-mesh>
-  <span class="k">ひとことで言うと</span>
-  <p class="big rv">評定平均は、<br>一発勝負の点数ではなく<br><span>毎日の入金の残高</span>です。</p>
-  <p class="rv">テストの点だけでなく、提出物、授業、振り返り。全科目が同じ重さで、高1の1学期から積み上がっていきます。だから、気づいた日がいちばん早い入金日です。</p>
-  <p class="q rv">君の通帳でいちばん安い入金口は、<br>どの科目の、どの1段ですか？</p>
+<section class="final mesh m-dark" data-mesh>
+  <p class="k">ひとことで言うと</p>
+  <p class="big">評定平均は、<br>一発勝負の<br>点数ではなく、<br>毎日の積み重ねの<br>平均です。</p>
+  <p>テストの点だけでなく、提出物、授業、振り返り。全科目が同じ重さで、高1の1学期から積み上がっていきます。だから、気づいた日がいちばん早いスタートです。</p>
+  <p class="q">君がいちばん上げやすいのは、<br>どの科目の、どの1段ですか？</p>
 </section>
 
-<section class="cta mesh m-lime" data-mesh>
-  <p>志望校の出願条件に、<br>評定平均の基準はある？</p><p>志望校・志望学部・受験方式に合わせた「攻略の手引き」を、ひとりずつ無料でお作りしています。</p>
+<section class="cta">
+  <p>志望校の出願条件に、評定平均の基準はある？　志望校・志望学部・受験方式に合わせた「攻略の手引き」を、ひとりずつ無料でお作りしています。</p>
   <a class="btn line" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">LINEで受け取る →</a>
 </section>
 
 <nav class="nz-next" aria-label="次に読む記事"><p class="nz-h">NEXT</p><p class="nz-hh">次に読むなら</p><a class="nz-c" href="/giho/dokusho"><small>考具・約11分</small><b>科学的な読書の仕方</b><span>読み返すだけの読書をやめる。思い出す、日をあける、の詳しいやり方。</span><i aria-hidden="true">→</i></a><a class="nz-c" href="/giho/kincho"><small>面接・約8分</small><b>面接前の緊張をほぐす、科学的な方法</b><span>評定で出願できたら、次は面接。本番で力を出すための準備。</span><i aria-hidden="true">→</i></a><a class="nz-c" href="/gokui/shibou"><small>出願書類・約7分</small><b>志望理由書の極意</b><span>型に流し込んだ志望理由書をやめる。あなたという素材で勝負する書き方。</span><i aria-hidden="true">→</i></a><a class="nz-all" href="/#jiji">ほかの記事をすべて見る</a></nav>
 
-<section class="sources mesh m-lilac" data-mesh>
+<section class="sources">
   <h3>参考にした資料</h3>
   <ul>
     <li><a href="https://www.mext.go.jp/content/20261009-mxt_daigakuc02-000052404_3.pdf" target="_blank" rel="noopener">文部科学省「大学入学者選抜実施要項」（案）調査書の記入上の注意（全体の学習成績の状況、学習成績概評）</a></li>
@@ -637,7 +505,7 @@ footer.end a{color:#d9d4ea}
     <li><a href="https://digitalcommons.usf.edu/psy_facpub/1767/" target="_blank" rel="noopener">Rohrer, D., &amp; Taylor, K. (2007). The shuffling of mathematics problems improves learning. <i>Instructional Science</i>, 35, 481–498.</a></li>
     <li><a href="https://www.journals.uchicago.edu/doi/10.1086/691462" target="_blank" rel="noopener">Ward, A. F., Duke, K., Gneezy, A., &amp; Bos, M. W. (2017). Brain drain: The mere presence of one's own smartphone reduces available cognitive capacity. <i>Journal of the Association for Consumer Research</i>, 2(2), 140–154.</a></li>
   </ul>
-  <p class="note" style="margin-top:14px">※挿絵はすべて、このページのために描いたオリジナルです。プロローグの明細は説明のための創作例です。評定のつけ方は学校・教科・先生によって違い、出願条件は大学・学部・年度によって変わります。必ず自分の学校の説明と、志望校の最新の募集要項で確かめてください。2026年11月30日時点の情報です。</p>
+  <p class="note" style="margin-top:14px">※挿絵はすべて、このページのために描いたオリジナルです。プロローグの推移は説明のための創作例です。評定のつけ方は学校・教科・先生によって違い、出願条件は大学・学部・年度によって変わります。必ず自分の学校の説明と、志望校の最新の募集要項で確かめてください。2026年11月30日時点の情報です。</p>
   <div class="center"><a class="btn ghost" href="../#jiji">思考の武器庫へ戻る →</a></div>
 </section>
 
@@ -649,14 +517,7 @@ footer.end a{color:#d9d4ea}
   function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop||document.body.scrollTop)/max*100:0)+'%';}
   addEventListener('scroll',onScroll,{passive:true});onScroll();
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function count(el){var from=parseFloat(el.textContent),to=parseFloat(el.getAttribute('data-to'));if(reduce){el.textContent=to.toFixed(2);return;}var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/900);el.textContent=(from+(to-from)*(1-Math.pow(1-p,3))).toFixed(2);if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
-  var els=document.querySelectorAll('.rv,.stamp');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});document.querySelectorAll('[data-to]').forEach(function(e){e.textContent=e.getAttribute('data-to')});}
-  else{
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var st=e.target.querySelector&&e.target.querySelector('.stamp');if(st)setTimeout(function(){st.classList.add('in')},reduce?0:1800);var d=e.target.querySelector&&e.target.querySelector('[data-to]');if(d)count(d);io.unobserve(e.target);}})},{rootMargin:'0px 0px -10% 0px',threshold:.1});
-    els.forEach(function(e){if(!e.classList.contains('stamp'))io.observe(e)});
-  }
-  /* メッシュをスクロールに合わせて流す */
+  /* メッシュの面を、スクロールに合わせてゆっくり流す（動きはこれだけ） */
   if(!reduce){var ms=[].slice.call(document.querySelectorAll('[data-mesh]'));var tick=false;
     function flow(){tick=false;var vh=innerHeight;ms.forEach(function(m){var r=m.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;var p=((r.top+r.height/2)-vh/2)/(vh+r.height);m.style.setProperty('--p',(p*2).toFixed(3));});}
     addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(flow)}},{passive:true});flow();}
@@ -664,14 +525,11 @@ footer.end a{color:#d9d4ea}
   var N=document.getElementById('sN'),A=document.getElementById('sA'),T=document.getElementById('sT'),out=document.getElementById('out');
   function sim(){var n=+N.value,a=+A.value,t=+T.value;document.getElementById('vN').textContent=n;document.getElementById('vA').textContent=a.toFixed(1);document.getElementById('vT').textContent=t.toFixed(1);
     var need=Math.ceil(Math.round(((t-0.05)-a)*n*100)/100-1e-9);
-    if(need<=0){out.innerHTML='いまの平均で、目標には届いています。<span class="big">±0</span>この残高を高3の1学期まで守りきれば大丈夫です。';return;}
-    var max=n*(5-a);
-    if(need>max){out.innerHTML='この科目数では、全科目を5にしても届きません。<span class="big">—</span>目標か、いまの数字を見直してみてください。';return;}
-    out.innerHTML='目標まで、評定の合計であと<span class="big">＋'+need+'段</span>「どれかの科目を1段上げる」を、全部で '+need+' 回。'+(need<=3?'副教科や実技も入れれば、十分に届く距離です。':need<=8?'1学期に2〜3科目ずつなら、高1・高2のうちに届く距離です。':'高3の1学期だけで取り返すのは厳しい数字です。早いうちから、毎学期少しずつ。');}
+    if(need<=0){out.innerHTML='いまの平均で、目標には届いています。<span class="big">±0</span>この数字を高3の1学期まで守りきれば大丈夫です。';return;}
+    if(need>n*(5-a)){out.innerHTML='この科目数では、全科目を5にしても届きません。<span class="big">—</span>目標か、いまの数字を見直してみてください。';return;}
+    out.innerHTML='目標まで、評定の合計であと<span class="big">+'+need+'段</span>「どれかの科目を1段上げる」を、全部で '+need+' 回。'+(need<=3?'副教科や実技も入れれば、十分に届く距離です。':need<=8?'1学期に2〜3科目ずつなら、高1・高2のうちに届く距離です。':'高3の1学期だけで取り返すのは厳しい数字です。早いうちから、毎学期少しずつ。');}
   [N,A,T].forEach(function(i){i.addEventListener('input',sim)});sim();
-  /* コピー */
   document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.closest('.prompt').querySelector('pre').textContent;function ok(){b.textContent='コピーしました';setTimeout(function(){b.textContent='コピー'},1600)}if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){})}});});
-  /* チェックリストを端末に保存 */
   var boxes=document.querySelectorAll('#cal input');var key='nz-hyotei-cal';var saved=[];try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
   boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener('change',function(){var s=[];boxes.forEach(function(x){s.push(x.checked)});try{localStorage.setItem(key,JSON.stringify(s))}catch(e){}})});
 })();

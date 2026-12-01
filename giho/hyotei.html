@@ -81,6 +81,10 @@ h2 em{font-style:normal;color:var(--tomato)}
 .photo{margin:16px 0 18px}
 .photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:3px;background:#e2cfb2}
 .cover{min-height:0}
+.photo.gl{position:relative;overflow:hidden;border-radius:3px}
+.photo.gl canvas{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:3/2;display:block;opacity:0;transition:opacity .3s}
+.photo.gl.on canvas{opacity:1}
+.photo.gl::after{content:"";position:absolute;left:0;top:0;width:100%;aspect-ratio:3/2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
 .cover .photo{margin:22px 0 0}
 .op .dia{margin:6px 0 22px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 /* 推移の表（プロローグ） */
@@ -181,7 +185,7 @@ footer.end a{color:#d8d0c0}
   <h1><span class="s">評定平均を</span>ザクザク<br>稼ぐ方法</h1>
   <p class="copy">評定は『テストの点』じゃない。</p>
   <p class="meta">高1〜高3向け　約13分で読める　2026年11月30日時点</p>
-  <figure class="photo"><img src="img/hyotei/cover.jpg" width="1200" height="800" alt="木の机に開いたノートと鉛筆" loading="eager" decoding="async"></figure>
+  <figure class="photo gl"><img src="img/hyotei/cover.jpg" width="1200" height="800" alt="木の机に開いたノートと鉛筆" loading="eager" decoding="async"></figure>
 </header>
 
 <main>
@@ -272,7 +276,7 @@ footer.end a{color:#d8d0c0}
   </ol></div>
 </section>
 
-<div class="op mesh m-c" data-mesh id="k3"><span class="n">3</span><span class="k">提出物</span><h2>提出物は<br>「満点の取れる<br>テスト」。</h2><figure class="photo"><img src="img/hyotei/teishutsu.jpg" width="1200" height="800" alt="机に積んだ本とノート" loading="lazy" decoding="async"></figure></div>
+<div class="op mesh m-c" data-mesh id="k3"><span class="n">3</span><span class="k">提出物</span><h2>提出物は<br>「満点の取れる<br>テスト」。</h2><figure class="photo gl"><img src="img/hyotei/teishutsu.jpg" width="1200" height="800" alt="机に積んだ本とノート" loading="lazy" decoding="async"></figure></div>
 <section class="sec">
   <p>定期テストは、どれだけ準備しても当日まで点が分かりません。でも提出物は、<b>出すかどうか、どこまで丁寧にやるかを、全部自分で決められる</b>。こんなに確実に点になる場所は、ほかにありません。</p>
   <p>提出物は、1章で見た「思考・判断・表現」と「主体的に学習に取り組む態度」の、大事な材料になりやすいものです。出さなければ、その観点の材料がまるごと消えます。</p>
@@ -290,7 +294,7 @@ footer.end a{color:#d8d0c0}
   </ol></div>
 </section>
 
-<div class="op mesh m-d" data-mesh id="k4"><span class="n">4</span><span class="k">定期テスト</span><h2>一夜漬けを、やめる。<br>2週間前から逆算する。</h2><figure class="photo"><img src="img/hyotei/test.jpg" width="1200" height="800" alt="机の上に開いた月間の手帳" loading="lazy" decoding="async"></figure></div>
+<div class="op mesh m-d" data-mesh id="k4"><span class="n">4</span><span class="k">定期テスト</span><h2>一夜漬けを、やめる。<br>2週間前から逆算する。</h2><figure class="photo gl"><img src="img/hyotei/test.jpg" width="1200" height="800" alt="机の上に開いた月間の手帳" loading="lazy" decoding="async"></figure></div>
 <section class="sec">
   <p>定期テストは、評定のいちばん大きな材料です。ここで大事なのは、勉強の量より<b>やり方</b>です。認知心理学の研究をまとめた有名な論文（Dunlosky ほか、2013年）は、よく使われる10の勉強法を比べて、効果が高い方法を2つ挙げています。</p>
   <table class="vs">
@@ -327,7 +331,7 @@ footer.end a{color:#d8d0c0}
   </ol></div>
 </section>
 
-<div class="op mesh m-a" data-mesh id="k5"><span class="n">5</span><span class="k">授業</span><h2>授業は<br>「聞くだけの時間」<br>じゃない。</h2><figure class="photo"><img src="img/hyotei/jugyo.jpg" width="1200" height="800" alt="放課後の誰もいない教室と黒板" loading="lazy" decoding="async"></figure></div>
+<div class="op mesh m-a" data-mesh id="k5"><span class="n">5</span><span class="k">授業</span><h2>授業は<br>「聞くだけの時間」<br>じゃない。</h2><figure class="photo gl"><img src="img/hyotei/jugyo.jpg" width="1200" height="800" alt="放課後の誰もいない教室と黒板" loading="lazy" decoding="async"></figure></div>
 <section class="sec">
   <p>授業の50分は、週に何十回もあるチャンスです。先生は、授業中の様子からも「思考・判断・表現」と「態度」の材料を集めています。とはいえ、ただ目立てばいいわけではありません。</p>
   <p><b>ノートの右端に「疑問メモ」の列を作る。</b>授業中に「なぜ？」と思ったことを書いておき、その日のうちに教科書で調べるか、授業後に先生に聞きます。質問は、分からないところを乗り越えようとしている一番分かりやすい証拠です。</p>
@@ -372,7 +376,7 @@ footer.end a{color:#d8d0c0}
   <p class="note">※AIのサービスには利用できる年齢や保護者の同意の条件があるものがあります。使う前に確かめてください。</p>
 </section>
 
-<div class="op mesh m-c" data-mesh id="k7"><span class="n">7</span><span class="k">環境</span><h2>やる気より、<br>スマホの置き場所。</h2><figure class="photo"><img src="img/hyotei/sumaho.jpg" width="1200" height="800" alt="机の端に伏せて置いたスマホ" loading="lazy" decoding="async"></figure></div>
+<div class="op mesh m-c" data-mesh id="k7"><span class="n">7</span><span class="k">環境</span><h2>やる気より、<br>スマホの置き場所。</h2><figure class="photo gl"><img src="img/hyotei/sumaho.jpg" width="1200" height="800" alt="机の端に伏せて置いたスマホ" loading="lazy" decoding="async"></figure></div>
 <section class="sec">
   <p>ここまでの方法も、続かなければ評定は上がりません。そして続かない理由の多くは、意志の弱さではなく、<b>手の届く所にあるスマホ</b>です。</p>
   <p>アメリカの研究（Ward ほか、2017年）では、スマホを「机の上」「カバンの中」「別の部屋」に置いた人たちに、集中力が必要な課題をやってもらいました。電源を切ったり伏せたりしていても、<mark>スマホが近くにあるほど成績が下がり、別の部屋に置いた人がいちばん良かった</mark>のです。「見ないようにする」ことに、頭の力が使われてしまうからだと考えられています。</p>
@@ -458,5 +462,60 @@ footer.end a{color:#d8d0c0}
 </script>
 <script src="/script.js?v=2"></script>
 <script src="/t.js" defer></script>
+<script>
+/* スクロールと連動するグリッチ（画像だけ。文字や図解にはかけない） */
+(function(){
+  var figs=[].slice.call(document.querySelectorAll('.photo.gl'));
+  if(!figs.length)return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CW=720,CH=480,items=[];
+  function chan(src,ci){var c=document.createElement('canvas');c.width=CW;c.height=CH;var x=c.getContext('2d');x.drawImage(src,0,0,CW,CH);var d=x.getImageData(0,0,CW,CH),a=d.data;for(var i=0;i<a.length;i+=4){if(ci!==0)a[i]=0;if(ci!==1)a[i+1]=0;if(ci!==2)a[i+2]=0;}x.putImageData(d,0,0);return c;}
+  function setup(f){
+    var img=f.querySelector('img');
+    var cv=document.createElement('canvas');cv.width=CW;cv.height=CH;cv.setAttribute('aria-hidden','true');
+    f.insertBefore(cv,img.nextSibling);
+    var it={f:f,img:img,cv:cv,cx:cv.getContext('2d'),ch:null,vis:false,seed:Math.random()*1000};
+    function ready(){try{it.ch=[chan(img,0),chan(img,1),chan(img,2)];f.classList.add('on');draw(it,reduce?.35:.18,0);}catch(e){}}
+    if(img.complete&&img.naturalWidth)ready();else img.addEventListener('load',ready);
+    items.push(it);return it;
+  }
+  function rnd(it,k){var x=Math.sin(it.seed+k*12.9898)*43758.5453;return x-Math.floor(x);}
+  function draw(it,amt,t){
+    if(!it.ch)return;var c=it.cx;
+    c.globalCompositeOperation='source-over';c.fillStyle='#000';c.fillRect(0,0,CW,CH);
+    c.globalCompositeOperation='lighter';
+    var s=amt*26;
+    c.drawImage(it.ch[0],s,0);c.drawImage(it.ch[1],0,0);c.drawImage(it.ch[2],-s*.8,s*.15);
+    c.globalCompositeOperation='source-over';
+    var n=Math.round(2+amt*12);
+    for(var i=0;i<n;i++){
+      var k=i+Math.floor(t/90);
+      var y=rnd(it,k)*CH,h=2+rnd(it,k+7)*(6+amt*34),dx=(rnd(it,k+3)-.5)*(10+amt*160);
+      c.drawImage(it.cv,0,y,CW,h,dx,y,CW,h);
+    }
+    if(amt>.45){c.globalAlpha=.18*amt;c.fillStyle=rnd(it,t|0)>.5?'#ff2a6d':'#05d9e8';c.fillRect(0,rnd(it,(t|0)+1)*CH,CW,2+amt*6);c.globalAlpha=1;}
+  }
+  figs.forEach(setup);
+  if(reduce||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){items.forEach(function(it){if(it.f===e.target)it.vis=e.isIntersecting;});});},{rootMargin:'80px 0px'});
+  items.forEach(function(it){io.observe(it.f);});
+  var lastY=window.scrollY,vel=0,amt=.18,run=false;
+  function loop(t){
+    var y=window.scrollY,dy=Math.abs(y-lastY);lastY=y;
+    vel=vel*.82+dy*.18;
+    var target=Math.min(1,.16+vel/38);
+    amt+= (target-amt)*.25;
+    var any=false;
+    items.forEach(function(it){if(!it.vis)return;any=true;
+      var r=it.f.getBoundingClientRect(),mid=(r.top+r.height/2)/innerHeight;
+      var edge=Math.min(1,Math.abs(mid-.5)*1.6);
+      draw(it,Math.min(1,amt+edge*.35),t);});
+    if(any&&(vel>.3||Math.abs(target-amt)>.01)){requestAnimationFrame(loop);}else{run=false;}
+  }
+  function kick(){if(!run){run=true;requestAnimationFrame(loop);}}
+  addEventListener('scroll',kick,{passive:true});
+  kick();
+})();
+</script>
 </body>
 </html>

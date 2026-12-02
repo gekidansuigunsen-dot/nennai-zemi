@@ -7,6 +7,20 @@
     if (!end) return;
     var items = [].slice.call(end.querySelectorAll('a.nz-c'));
     if (!items.length) return;
+    // サムネイル（各ページのOGP画像を小さくしたもの）
+    var TH = { '/gokui/shibou': 'gokui-shibou', '/giho/kincho': 'giho-kincho', '/giho/dokusho': 'giho-dokusho',
+      '/giho/interview': 'giho-interview', '/giho/presentation': 'giho-presentation', '/hondana/': 'hondana',
+      '/shindan': 'shindan', '/hou': 'hou', '/jiji/': 'jiji', '/kokusai': 'kokusai', '/#gakubu': 'gakubu' };
+    function thumb(href) { var k = TH[href]; return k ? '/og/thumb/' + k + '.jpg' : ''; }
+    items.forEach(function (a) {
+      var src = thumb(a.getAttribute('href'));
+      if (!src || a.querySelector('img')) return;
+      var im = document.createElement('img');
+      im.src = src; im.alt = ''; im.loading = 'lazy'; im.width = 480; im.height = 252;
+      a.insertBefore(im, a.firstChild);
+      a.classList.add('has-th');
+    });
+
     var H = document.documentElement.scrollHeight;
     if (H < innerHeight * 6) return; // 短いページには入れない
 
@@ -42,7 +56,8 @@
       var box = document.createElement('aside');
       box.className = 'nz-mid';
       box.setAttribute('aria-label', 'あわせて読む');
-      box.innerHTML = '<a href="' + a.getAttribute('href') + '"><small>' + (t < 0.2 ? 'この記事とセットで読む' : 'あわせて読む') + '</small><b></b><span></span><i aria-hidden="true">→</i></a>';
+      var src = thumb(a.getAttribute('href'));
+      box.innerHTML = '<a href="' + a.getAttribute('href') + '">' + (src ? '<img src="' + src + '" alt="" loading="lazy" width="480" height="252">' : '') + '<small>' + (t < 0.2 ? 'この記事とセットで読む' : 'あわせて読む') + '</small><b></b><span></span><i aria-hidden="true">→</i></a>';
       box.querySelector('b').textContent = (a.querySelector('b') || a).textContent;
       var s = a.querySelector('span');
       if (s) box.querySelector('span').textContent = s.textContent;

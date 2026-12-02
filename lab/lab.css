@@ -299,3 +299,9 @@ img{max-width:100%}
 .tbk .lb{font-family:var(--f-lat);font-size:.72rem;letter-spacing:.3em;color:var(--accent);margin:0 0 6px}
 .tabbar button{white-space:nowrap;letter-spacing:0}
 #chips{gap:6px;padding-left:12px;padding-right:12px}#chips button{padding:9px 12px;font-size:.78rem}
+.fi.soon{cursor:default}
+.fi.soon .sc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:16/9;border-radius:10px;border:1px dashed rgba(20,23,31,.25);background:repeating-linear-gradient(135deg,rgba(255,255,255,.7) 0 10px,rgba(230,236,242,.7) 10px 20px);color:#6b7280;text-align:center}
+.fi.soon .sc i{font-family:var(--f-lat);font-style:normal;font-size:.8rem;letter-spacing:.3em}
+.fi.soon .sc b{font-family:var(--f-min);font-size:1.3rem;font-weight:600;color:var(--ink);letter-spacing:.1em}
+.fi.soon .hl{color:#6b7280}
+.fi .hl .nw.sn{background:#6b7280}

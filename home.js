@@ -36,11 +36,20 @@
     if(L&&by[L.p]&&L.d>=10&&L.d<90){var c=document.getElementById('cont');c.innerHTML='<h2>前回の続きから<small>'+L.d+'%まで読みました</small></h2>'+item(L.p,true,9);c.hidden=false;}}catch(e){}
 
   // 記事：1列の大きな表紙のフィード＋絞り込み
-  var C=[['all','すべて'],['gokui','極意'],['giho','考具'],['jiji','時事'],['column','コラム']],cur='all';
+  var C=[['all','すべて'],['gokui','極意'],['giho','考具'],['jiji','時事'],['column','コラム'],['note','note']],cur='all';
   var chips=document.getElementById('chips'),feed=document.getElementById('feed');
   chips.innerHTML=C.map(function(c){return '<button data-c="'+c[0]+'">'+c[1]+'</button>';}).join('');
   function render(){[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.getAttribute('data-c')===cur);});
+    if(cur==='note'){renderNote();return;}
     feed.innerHTML=Object.keys(F).filter(function(p){return cur==='all'||by[p].c===cur;}).map(function(p,i){return item(p,false,i);}).join('');}
+  // note：運営者のnoteの記事（/api/note がRSSから返す。押すとnoteが開く）
+  var NOTE=null,NOTE_URL='https://note.com/sougougataao';
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function renderNote(){
+    if(NOTE===null){feed.innerHTML='<p class="lead2p" style="padding:20px 0">noteの記事を読み込んでいます…</p>';
+      fetch('/api/note').then(function(r){return r.ok?r.json():{items:[]};}).catch(function(){return {items:[]};}).then(function(d){NOTE=d.items||[];if(cur==='note')renderNote();});return;}
+    var h=NOTE.map(function(n,i){return '<a class="fi" href="'+esc(n.l)+'" target="_blank" rel="noopener">'+(n.th?'<img src="'+esc(n.th)+'" alt="" width="1280" height="670" loading="'+(i<2?'eager':'lazy')+'" referrerpolicy="no-referrer">':'')+'<span class="hl">'+esc(n.t)+'</span><span class="mt">note'+(n.d?'・'+n.d.replace(/-/g,'.'):'')+'・noteで読む ↗</span></a>';}).join('');
+    feed.innerHTML=h+'<a class="bigbtn" href="'+NOTE_URL+'" target="_blank" rel="noopener" style="margin:16px 0">noteをすべて見る ↗</a>';}
   chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.getAttribute('data-c');render();scrollTo(0,0);});
   render();
 

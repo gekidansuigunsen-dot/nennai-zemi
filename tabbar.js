@@ -18,8 +18,7 @@
     + '.nz-tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:0;white-space:nowrap;line-height:1.3;color:#2a2f3a;text-decoration:none;-webkit-tap-highlight-color:transparent}'
     + '.nz-tabbar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
     + '.nz-tabbar a.on{background:rgba(20,23,31,.09)}.nz-tabbar a.on svg{fill:rgba(20,23,31,.9);stroke:rgba(20,23,31,.9)}'
-    + '.nz-tabbar.hide{transform:translate(-50%,140%);opacity:0}'
-    + 'body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}';
+        + 'body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var nav = document.createElement('nav');
   nav.className = 'nz-tabbar'; nav.setAttribute('aria-label', 'メインメニュー');
@@ -27,15 +26,4 @@
     return '<a href="/#' + t[0] + '"' + (t[0] === cur ? ' class="on" aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + t[2] + '</svg>' + t[1] + '</a>';
   }).join('');
   document.body.appendChild(nav);
-  // 読んでいる間は下にしまい、少し戻すと出てくる
-  var last = scrollY, ticking = false;
-  addEventListener('scroll', function () {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(function () {
-      var y = scrollY, end = y + innerHeight >= document.documentElement.scrollHeight - 40;
-      if (end || y < 80 || y < last - 6) nav.classList.remove('hide');
-      else if (y > last + 6) nav.classList.add('hide');
-      last = y; ticking = false;
-    });
-  }, { passive: true });
 })();

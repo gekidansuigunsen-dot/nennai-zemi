@@ -34,7 +34,7 @@ export async function onRequestPost({ request, env }) {
       ).bind(b.id, now, now, jstDay(now), cleanPath(b.p), b.sid, ref, dev, title).run();
     } else if (b.t === 'c') {
       if (!ID.test(String(b.sid))) return ok;
-      const kind = ['line', 'zoom', 'next', 'pop', 'guide'].includes(b.k) ? b.k : '';
+      const kind = ['line', 'zoom', 'next', 'mid', 'pop', 'guide'].includes(b.k) ? b.k : '';
       if (!kind) return ok;
       const target = String(b.g || '').slice(0, 200);
       await env.DB.prepare(
@@ -45,6 +45,13 @@ export async function onRequestPost({ request, env }) {
       await env.DB.prepare(
         'UPDATE views SET sec = MAX(sec, ?), last = ? WHERE id = ? AND ts > ?'
       ).bind(sec, now, b.id, now - 6 * 3600 * 1000).run();
+      const dp = Math.max(0, Math.min(100, Math.round(Number(b.dp) || 0)));
+      if (dp) {
+        try {
+          await env.DB.prepare('UPDATE views SET depth = MAX(depth, ?) WHERE id = ? AND ts > ?')
+            .bind(dp, b.id, now - 6 * 3600 * 1000).run();
+        } catch (e) { /* depth 列がまだないときも滞在時間の記録は止めない */ }
+      }
     }
   } catch (e) { /* 計測の失敗でサイトは止めない */ }
   return ok;

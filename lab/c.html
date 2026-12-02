@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ピン｜試作｜年内入試攻略まるごとゼミ</title>
+<meta name="theme-color" content="#cfe8f2">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
+<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/lab/lab.css">
+</head>
+<body>
+<canvas id="sumi" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="lab-top"><a class="logo" href="/lab/">年内入試攻略まるごとゼミ<small>総合型選抜9年選手運営</small></a><span class="old">試作 C</span></div>
+<p class="pin-intro">年内入試のアレやコレ。<br>気になるものから、どうぞ。<small>記事と学部ガイド21本・すべて無料</small></p>
+<div class="chips-bar" id="chips" role="tablist"></div>
+<main class="masonry" id="grid"></main>
+<div class="sheet-bg" id="sbg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="記事の中身"><div class="grab"></div><div id="sc"></div></div>
+<p class="lab-foot">試作C「ピン」：Pinterestの2列タイル（高さがそろわない並び）と、YouTubeの上部の絞り込みチップに学んだ形です。<br><a href="/lab/">一覧へ</a></p>
+<script src="/lab/catalog.js"></script>
+<script>
+(function(){
+  var by={};NZ.forEach(function(x){by[x.p]=x;});
+  var QC=[['#5f8ef0','#9a78e8'],['#e2553f','#f2a65a'],['#2c9a8a','#5fd6f0'],['#c8379b','#7a54e8'],['#1d2a5a','#5f8ef0']];
+  // 並び：人気の記事、言葉のタイル、行動のタイルを混ぜる（高さがばらけて、目が次へ流れる）
+  var seq=[
+    ['img','/gokui/shibou','tall'],['quote','/gokui/shibou'],['img','/giho/dokusho','wide'],['act','sd'],
+    ['img','/keizai','wide'],['quote','/giho/hyotei'],['img','/giho/hyotei','tall'],['img','/jiji/','wide'],
+    ['quote','/giho/kincho'],['img','/giho/kincho','wide'],['act','line'],['img','/jiji/sensou','tall'],
+    ['img','/giho/fukugan','wide'],['quote','/column/beikoku-ao'],['img','/column/beikoku-ao','wide'],['img','/giho/interview','wide'],
+    ['quote','/giho/interview'],['img','/giho/presentation','tall'],['img','/hondana/','wide'],['quote','/jiji/sensou']
+  ];
+  NZ.forEach(function(x){if(x.c==='gakubu'&&x.p!=='/shindan')seq.push(['img',x.p,'wide']);});
+  var seen=NZ_SEEN||[],qi=0;
+  function tile(s){
+    if(s[0]==='act'&&s[1]==='sd')return {c:'gakubu',h:'<a class="pin act sd" href="/shindan"><b>学部で迷ったら、<br>まず16問。</b><span>23の学部系統から、あなたに近い学部が分かる</span><i>学部診断をはじめる →</i></a>'};
+    if(s[0]==='act')return {c:'tebiki',h:'<a class="pin act" href="'+NZ_LINE+'" target="_blank" rel="noopener"><b>あなたの志望校だけの<br>攻略の手引きを、無料で。</b><span>志望校・学部・方式の3つをLINEで送るだけ</span><i>LINEで受け取る →</i></a>'};
+    var it=by[s[1]];
+    if(s[0]==='quote'){var q=QC[qi++%QC.length];return {c:it.c,h:'<a class="pin quote" style="--q1:'+q[0]+';--q2:'+q[1]+'" href="'+it.p+'" data-p="'+it.p+'"><p>'+it.q+'</p><small>'+it.t+'　→</small></a>'};}
+    return {c:it.c,h:'<a class="pin '+s[2]+'" href="'+it.p+'" data-p="'+it.p+'"><img src="/og/thumb/'+it.th+'.jpg" alt="" loading="lazy" width="480" height="252"><span class="px"><small>'+NZ_CAT[it.c]+'・'+it.m+(seen.indexOf(it.p)>=0?'・読んだ':'')+'</small><b>'+it.t+'</b></span></a>'};
+  }
+  var T=seq.map(tile),grid=document.getElementById('grid');
+  function render(cat){grid.innerHTML=T.filter(function(t){return cat==='all'||t.c===cat;}).map(function(t,i){return t.h.replace('class="pin','style="animation-delay:'+Math.min(i,12)*40+'ms" class="pin');}).join('');}
+  var C=[['all','すべて'],['gokui','極意'],['giho','考具'],['jiji','時事'],['gakubu','学部'],['tebiki','手引き'],['column','コラム']];
+  var chips=document.getElementById('chips');
+  chips.innerHTML=C.map(function(c,i){return '<button role="tab" class="'+(i?'':'on')+'" data-c="'+c[0]+'">'+c[1]+'</button>';}).join('');
+  chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(chips.children,function(x){x.classList.toggle('on',x===b);});render(b.getAttribute('data-c'));});
+  render('all');
+  // 長押しの代わりに：写真のタイルは1回目のタップで中身をのぞく（2回目で読む）
+  var sh=document.getElementById('sheet'),bg=document.getElementById('sbg'),sc=document.getElementById('sc');
+  grid.addEventListener('click',function(e){var a=e.target.closest('a.pin[data-p]');if(!a||a.classList.contains('quote'))return;e.preventDefault();var it=by[a.getAttribute('data-p')];
+    sc.innerHTML='<img class="cv" src="/og/thumb/'+it.th+'.jpg" alt=""><p class="mt">'+NZ_CAT[it.c]+'・'+it.m+'</p><h2>'+it.t+'</h2><p>'+it.h+'</p><a class="go" href="'+it.p+'">読む →</a>';
+    sh.classList.add('on');bg.classList.add('on');});
+  bg.addEventListener('click',function(){sh.classList.remove('on');bg.classList.remove('on');});
+})();
+</script>
+<script src="/script.js"></script>
+</body>
+</html>

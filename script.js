@@ -25,7 +25,7 @@
     if(k!==lastK){lastK=k;for(var i=0;i<floats.length;i++)floats[i].style.transform=k;}}
   /* パネルは、液体の中から浮かび上がるように現れる */
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
-    var rv=[].slice.call(document.querySelectorAll('.sh,.gk,.f,.nt,.prof > div,.gift > div,.after,.facs-note'));
+    var rv=[].slice.call(document.querySelectorAll('.sh,.gk,.f,.nt,.feat,.fc,.shelf-h,.sc,.soon-line,.prof > div,.gift > div,.after,.facs-note'));
     root.classList.add('fl');
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
     rv.forEach(function(el){var sib=el.parentNode?[].indexOf.call(el.parentNode.children,el):0;el.style.setProperty('--d',(Math.min(sib,5)*90)+'ms');el.classList.add('rv');io.observe(el);});

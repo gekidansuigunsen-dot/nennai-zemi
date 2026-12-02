@@ -10,7 +10,8 @@
     // サムネイル（各ページのOGP画像を小さくしたもの）
     var TH = { '/gokui/shibou': 'gokui-shibou', '/giho/kincho': 'giho-kincho', '/giho/dokusho': 'giho-dokusho',
       '/giho/interview': 'giho-interview', '/giho/presentation': 'giho-presentation', '/hondana/': 'hondana',
-      '/shindan': 'shindan', '/hou': 'hou', '/jiji/': 'jiji', '/kokusai': 'kokusai', '/#gakubu': 'gakubu' };
+      '/shindan': 'shindan', '/hou': 'hou', '/jiji/': 'jiji', '/kokusai': 'kokusai', '/#gakubu': 'gakubu',
+      '/giho/fukugan': 'giho-fukugan', '/giho/hyotei': 'giho-hyotei', '/jiji/sensou': 'jiji-sensou', '/column/beikoku-ao': 'column-beikoku-ao' };
     function thumb(href) { var k = TH[href]; return k ? '/og/thumb/' + k + '.jpg' : ''; }
     items.forEach(function (a) {
       var src = thumb(a.getAttribute('href'));
@@ -65,4 +66,21 @@
     });
   }
   if (document.readyState === 'complete') run(); else addEventListener('load', run);
+
+  // トップの「前回の続きから読む」用に、最後に読んでいた記事とどこまで読んだかをこの端末だけに覚える
+  var path = location.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
+  var depth = 0;
+  function save() {
+    try {
+      localStorage.setItem('nz_last', JSON.stringify({ p: path, d: depth, ts: Date.now() }));
+      var seen = JSON.parse(localStorage.getItem('nz_seen') || '[]');
+      if (seen.indexOf(path) < 0) { seen.push(path); localStorage.setItem('nz_seen', JSON.stringify(seen.slice(-60))); }
+    } catch (e) {}
+  }
+  addEventListener('scroll', function () {
+    var H = document.documentElement.scrollHeight || 1;
+    var d = Math.min(100, Math.round((scrollY + innerHeight) / H * 100));
+    if (d > depth + 4) { depth = d; save(); }
+  }, { passive: true });
+  addEventListener('pagehide', save);
 })();

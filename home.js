@@ -1,0 +1,74 @@
+/* トップページ：タブの切り替え・ランキング・記事のフィード */
+(function(){
+  var by={};NZ.forEach(function(x){by[x.p]=x;});
+  // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
+  var F={
+    '/gokui/shibou':['gokui-shibou','志望理由書の極意',0],
+    '/giho/hyotei':['giho-hyotei','評定平均をザクザク稼ぐ方法',1],
+    '/jiji/sensou':['jiji-sensou','時事解説「今世界で起きてる戦争を知ろう」',1],
+    '/giho/kincho':['giho-kincho','科学的な面接の緊張のほぐし方',0],
+    '/giho/dokusho':['giho-dokusho','科学的な読書の仕方教えます',0],
+    '/column/beikoku-ao':['column-beikoku-ao','コラム「日本の10年先を行くアメリカのAO指導」',1],
+    '/giho/fukugan':['giho-fukugan','『知的複眼思考法』の読み方',1],
+    '/jiji/':['jiji','時事解説「AIについて詳しくなろう」',0],
+    '/giho/interview':['giho-interview','インタビューの技法',0],
+    '/giho/presentation':['giho-presentation','プレゼンの技法',0]
+  };
+  var POP=['/gokui/shibou','/keizai','/giho/dokusho','/jiji/','/giho/hyotei'];
+  var FAC=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan';});
+  var seen=NZ_SEEN||[];
+  [].forEach.call(document.querySelectorAll('[data-line]'),function(a){a.href=NZ_LINE;a.target='_blank';a.rel='noopener';});
+  function cover(p){return F[p]?'/og/cover/'+F[p][0]+'.jpg':(by[p].c==='gakubu'?'/og/cover/'+by[p].th+'.jpg':'/og/thumb/'+by[p].th+'.jpg');}
+  function head(p){if(F[p])return F[p][1];var it=by[p];return it.c==='gakubu'?'<span class="wb">'+it.t.split(' ')[0]+'って</span><span class="wb">何するところ？</span>':it.t;}
+  function meta(p){var it=by[p],r=POP.indexOf(p);return '<span class="mt">'+(r>=0?'<b>いま'+(r+1)+'位</b>・':'')+NZ_CAT[it.c]+'・'+it.m+(seen.indexOf(p)>=0?'<span class="rd">読んだ</span>':'')+'</span>';}
+  function item(p,small,i){var nw=F[p]&&F[p][2]?'<span class="nw">NEW</span>':'';
+    var img='<img src="'+cover(p)+'" alt="" width="960" height="504" loading="'+(i<2?'eager':'lazy')+'">';
+    return small?'<a class="fi sm" href="'+p+'">'+img+'<span><span class="hl">'+nw+head(p)+'</span>'+meta(p)+'</span></a>'
+                :'<a class="fi" href="'+p+'">'+img+'<span class="hl">'+nw+head(p)+'</span>'+meta(p)+'</a>';}
+
+  // ホーム：人気1位を大きく、続いて新着、人気の残り
+  var NEWS=Object.keys(F).filter(function(p){return F[p][2];});
+  function rank(list){document.getElementById('rank').innerHTML=list.slice(0,3).map(function(p,i){return '<a href="'+p+'"><span class="n">'+(i+1)+'</span><img src="'+cover(p)+'" alt="" width="960" height="504" loading="'+(i<2?'eager':'lazy')+'"><span><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+by[p].m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}).join('');}
+  rank(POP);
+  // 直近7日の実数で並べ替え（取れなければ上の並びのまま）
+  if(window.fetch)fetch('/api/popular').then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.paths)return;var l=d.paths.filter(function(p){return by[p]&&p!=='/shindan'&&p!=='/hondana/';});if(l.length>=5){POP=l.slice(0,5);rank(POP);}}).catch(function(){});
+  try{var L=JSON.parse(localStorage.getItem('nz_last')||'null');
+    if(L&&by[L.p]&&L.d>=10&&L.d<90){var c=document.getElementById('cont');c.innerHTML='<h2>前回の続きから<small>'+L.d+'%まで読みました</small></h2>'+item(L.p,true,9);c.hidden=false;}}catch(e){}
+
+  // 記事：1列の大きな表紙のフィード＋絞り込み
+  // 近日公開の予告（押せないカード）
+  var SOON=[['gokui','小論文の極意','段落の組み立て方、時間内に書き切る練習、学部ごとの頻出テーマ'],['gokui','面接の極意','想定質問と答えの軸、深掘り質問への返し方、オンライン面接の注意点'],['jiji','時事解説「気候」','2026年最新'],['giho','ロジカルシンキング','準備中']];
+  var C=[['all','すべて'],['gokui','極意'],['giho','考具'],['jiji','時事'],['column','コラム'],['note','note']],cur='all';
+  var chips=document.getElementById('chips'),feed=document.getElementById('feed');
+  chips.innerHTML=C.map(function(c){return '<button data-c="'+c[0]+'">'+c[1]+'</button>';}).join('');
+  function render(){[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.getAttribute('data-c')===cur);});
+    if(cur==='note'){renderNote();return;}
+    feed.innerHTML=Object.keys(F).filter(function(p){return cur==='all'||by[p].c===cur;}).map(function(p,i){return item(p,false,i);}).join('')+SOON.filter(function(x){return cur==='all'||x[0]===cur;}).map(function(x){return '<div class="fi soon" aria-disabled="true"><span class="sc"><i>COMING SOON</i><b>'+x[1]+'</b></span><span class="hl"><span class="nw sn">近日公開</span>'+x[1]+'</span><span class="mt">'+NZ_CAT[x[0]]+'・'+x[2]+'</span></div>';}).join('');}
+  // note：運営者のnoteの記事（/api/note がRSSから返す。押すとnoteが開く）
+  var NOTE=null,NOTE_URL='https://note.com/sougougataao';
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function renderNote(){
+    if(NOTE===null){feed.innerHTML='<p class="lead2p" style="padding:20px 0">noteの記事を読み込んでいます…</p>';
+      fetch('/api/note').then(function(r){return r.ok?r.json():{items:[]};}).catch(function(){return {items:[]};}).then(function(d){NOTE=d.items||[];if(cur==='note')renderNote();});return;}
+    var h=NOTE.map(function(n,i){return '<a class="fi" href="'+esc(n.l)+'" target="_blank" rel="noopener">'+(n.th?'<img src="'+esc(n.th)+'" alt="" width="1280" height="670" loading="'+(i<2?'eager':'lazy')+'" referrerpolicy="no-referrer">':'')+'<span class="hl">'+esc(n.t)+'</span><span class="mt">note'+(n.d?'・'+n.d.replace(/-/g,'.'):'')+'・noteで読む ↗</span></a>';}).join('');
+    feed.innerHTML=(h||'<p class="lead2p" style="padding:16px 0 0">いまnoteの記事を読み込めませんでした。下のボタンから、noteで直接読めます。</p>')+'<a class="bigbtn" href="'+NOTE_URL+'" target="_blank" rel="noopener" style="margin:16px 0">noteをすべて見る ↗</a>';}
+  chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.getAttribute('data-c');render();scrollTo(0,0);});
+  render();
+
+  // 学部
+  var fh=FAC.map(function(f){return '<a href="'+f.p+'"><img src="/og/cover/'+f.th+'.jpg" alt="" width="960" height="504" loading="lazy"><b>'+f.t+'</b><small>'+f.m+(seen.indexOf(f.p)>=0?'・読んだ':'')+'</small></a>';}).join('');
+  document.getElementById('fac').innerHTML=fh;document.getElementById('fac2').innerHTML=fh;
+
+  // タブの切り替え（#で覚えるので、戻るボタンで前のタブへ）
+  var tabs=['home','read','gakubu','tokuten','shindan'];
+  var AL={top:'home',profile:'home',gokui:'read',jiji:'read',news:'read',soudan:'tokuten'};
+  function go(t,push){var chip={gokui:'gokui',jiji:'jiji'}[t];if(AL[t])t=AL[t];if(tabs.indexOf(t)<0)t='home';if(chip&&cur!==chip){cur=chip;render();}var title='';
+    [].forEach.call(document.querySelectorAll('.pane'),function(p){var on=p.getAttribute('data-tab')===t;p.classList.toggle('on',on);if(on)title=p.getAttribute('data-title');});
+    [].forEach.call(document.querySelectorAll('.tabbar button'),function(b){var on=b.getAttribute('data-tab')===t;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');});
+    document.getElementById('tbt').textContent=title;document.body.classList.toggle('on-home',t==='home');
+    if(push)history.pushState(null,'','#'+t);scrollTo(0,0);}
+  document.getElementById('tabbar').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.getAttribute('data-tab'),true);});
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-tab-link]');if(!a)return;e.preventDefault();go(a.getAttribute('data-tab-link'),true);});
+  addEventListener('popstate',function(){go(location.hash.slice(1),false);});
+  go(location.hash.slice(1),false);
+})();

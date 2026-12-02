@@ -165,3 +165,11 @@ img{max-width:100%}
 .fi.soon .sc b{font-family:var(--f-min);font-size:1.3rem;font-weight:600;color:var(--ink);letter-spacing:.1em}
 .fi.soon .hl{color:#6b7280}
 .fi .hl .nw.sn{background:#6b7280}
+.hm-me h2{text-align:center}
+.hm-me .q{margin:10px 0 0;font-family:var(--f-min);font-size:.86rem;line-height:1.9;color:var(--ink-2)}
+.hm-me .pf{margin:22px 0 0;text-align:left}
+.hm-me .pf div{display:grid;grid-template-columns:3em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid rgba(20,23,31,.08)}
+.hm-me .pf dt{font-size:.72rem;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+.hm-me .pf dd{margin:0;font-size:.84rem;line-height:1.7}
+.hm-me .sns{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.hm-me .sns a{padding:8px 16px;border-radius:999px;border:1px solid rgba(20,23,31,.18);font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--ink)}

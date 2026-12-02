@@ -62,11 +62,12 @@
   // タブの切り替え（#で覚えるので、戻るボタンで前のタブへ）
   var tabs=['home','read','gakubu','tokuten','shindan'];
   var AL={top:'home',profile:'home',gokui:'read',jiji:'read',news:'read',soudan:'tokuten'};
-  function go(t,push){var chip={gokui:'gokui',jiji:'jiji'}[t];if(AL[t])t=AL[t];if(tabs.indexOf(t)<0)t='home';if(chip&&cur!==chip){cur=chip;render();}var title='';
+  function go(t,push){var o=t,chip={gokui:'gokui',jiji:'jiji'}[t];if(AL[t])t=AL[t];if(tabs.indexOf(t)<0)t='home';if(chip&&cur!==chip){cur=chip;render();}var title='';
     [].forEach.call(document.querySelectorAll('.pane'),function(p){var on=p.getAttribute('data-tab')===t;p.classList.toggle('on',on);if(on)title=p.getAttribute('data-title');});
     [].forEach.call(document.querySelectorAll('.tabbar button'),function(b){var on=b.getAttribute('data-tab')===t;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');});
     document.getElementById('tbt').textContent=title;document.body.classList.toggle('on-home',t==='home');
-    if(push)history.pushState(null,'','#'+t);scrollTo(0,0);}
+    if(push)history.pushState(null,'','#'+(o==='profile'?o:t));scrollTo(0,0);
+    if(o==='profile'){var pf=document.getElementById('profile');if(pf)setTimeout(function(){pf.scrollIntoView({behavior:'smooth',block:'start'});},60);}}
   document.getElementById('tabbar').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.getAttribute('data-tab'),true);});
   document.addEventListener('click',function(e){var a=e.target.closest('[data-tab-link]');if(!a)return;e.preventDefault();go(a.getAttribute('data-tab-link'),true);});
   addEventListener('popstate',function(){go(location.hash.slice(1),false);});

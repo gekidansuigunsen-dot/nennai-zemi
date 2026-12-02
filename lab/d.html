@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>アプリ型｜試作｜年内入試攻略まるごとゼミ</title>
+<meta name="theme-color" content="#cfe8f2">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
+<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/lab/lab.css">
+</head>
+<body>
+<canvas id="sumi" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="lab-top"><a class="logo" href="/lab/">年内入試攻略まるごとゼミ<small>総合型選抜9年選手運営</small></a><span class="old">試作 D</span></div>
+<div class="app">
+  <!-- ホーム -->
+  <section class="pane" id="p-home" data-tab="home">
+    <div class="ph"><h1>年内入試のアレやコレ、<br>ここに全部あります。</h1><p>総合型選抜9年選手が書く、記事と学部ガイド21本。すべて無料。</p></div>
+    <div class="blk" id="cont" hidden></div>
+    <div class="blk"><h3>いま読まれている記事<button data-go="read">すべて見る</button></h3><div id="rank"></div></div>
+    <div class="blk"><h3>あなたは、いまどれ？</h3><div class="qk">
+      <button data-go="read" data-cat="gokui"><b>何から始めればいいか分からない</b><span>極意から読む</span></button>
+      <button data-go="gakubu"><b>学部で迷っている</b><span>16問の学部診断</span></button>
+      <button data-go="tebiki"><b>志望校はもう決まっている</b><span>無料の攻略の手引き</span></button>
+      <a href="#" data-line><b>プロに直接相談したい</b><span>40分の無料Zoom</span></a>
+    </div></div>
+  </section>
+  <!-- 記事 -->
+  <section class="pane" id="p-read" data-tab="read">
+    <div class="ph"><h2>記事</h2><p>極意・考具・時事・コラム。気になるものから。</p></div>
+    <div class="chips-bar" id="chips"></div>
+    <div class="masonry" id="grid"></div>
+  </section>
+  <!-- 学部 -->
+  <section class="pane" id="p-gakubu" data-tab="gakubu">
+    <div class="ph"><h2>学部</h2><p>学部が変われば、求められる人物像も、小論文で問われることも変わります。</p></div>
+    <a class="pin act sd" style="margin:10px 16px" href="/shindan"><b>迷ったら、まず16問。</b><span>23の学部系統から、あなたに近い学部が分かる</span><i>学部診断をはじめる →</i></a>
+    <div class="masonry" id="fac"></div>
+  </section>
+  <!-- 手引き -->
+  <section class="pane" id="p-tebiki" data-tab="tebiki">
+    <div class="ph"><h2>攻略の手引き</h2><p>志望校・志望学部・受験方式に合わせた、あなた専用の1冊を無料でお渡しします。</p></div>
+    <a class="pin wide" style="margin:10px 16px;display:block" href="/hondana/"><img src="/og/thumb/hondana.jpg" alt="" width="480" height="252"><span class="px"><small>無料・いま渡せる14冊</small><b>攻略の手引き 本棚</b><span class="hk">慶應・早稲田・ICU・立教・明治ほか。表紙と見どころを見る。</span></span></a>
+    <div class="blk"><h3>受け取り方</h3><p style="margin:0 0 12px;font-size:.84rem;line-height:1.8">LINEで「志望校・志望学部・受験方式」の3つを送るだけです。ここにない大学・学部・方式も作ります。</p><a class="btn-line" href="#" data-line>LINEで受け取る →</a></div>
+    <a class="pin wide" style="margin:10px 16px;display:block" href="/tebiki"><span class="px"><small>くわしく</small><b>攻略の手引きとは →</b></span></a>
+  </section>
+  <!-- マイページ -->
+  <section class="pane" id="p-my" data-tab="my">
+    <div class="ph"><h2>マイページ</h2><p>この端末で読んだ記事を覚えています（登録は不要です）。</p></div>
+    <div class="blk"><div class="mystat"><div><b id="mN">0</b><span>読んだ</span></div><div><b id="mL">0</b><span>まだ読んでいない</span></div><div><b id="mP">0%</b><span>制覇率</span></div></div></div>
+    <div class="blk" id="cont2" hidden></div>
+    <div class="blk"><h3>次に読むなら</h3><div id="unread"></div></div>
+    <div class="blk"><h3>読んだ記事</h3><div id="read"></div></div>
+    <div class="blk"><h3>40分無料Zoom相談</h3><p style="margin:0 0 12px;font-size:.84rem;line-height:1.8">総合型選抜9年選手が、1対1でなんでも聞きます。保護者の方も可、匿名・顔出しなしでもOK。</p><a class="btn-line" href="#" data-line>LINEで申し込む →</a></div>
+  </section>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="メインメニュー">
+  <button data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</button>
+  <button data-tab="read"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5V20"/></svg>記事</button>
+  <button data-tab="gakubu"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c2 2 10 2 12 0v-5M22 9v6"/></svg>学部</button>
+  <button data-tab="tebiki"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7C10 3 6 3 7 6c.5 1 5 1 5 1zm0 0c2-4 6-4 5-1-.5 1-5 1-5 1z"/></svg>手引き</button>
+  <button data-tab="my"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg>マイページ</button>
+</nav>
+<div class="sheet-bg" id="sbg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="記事の中身"><div class="grab"></div><div id="sc"></div></div>
+<p class="lab-foot" style="margin-bottom:120px">試作D「アプリ型」：NewsPicksやApple純正アプリの、画面の下に浮かぶタブバーに学んだ形です。<br><a href="/lab/">4案の一覧へ</a></p>
+
+<script src="/lab/catalog.js"></script>
+<script>
+(function(){
+  var by={};NZ.forEach(function(x){by[x.p]=x;});
+  var ART=NZ.filter(function(x){return x.c!=='gakubu'&&x.c!=='tebiki';}),FAC=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan';});
+  var POP=['/gokui/shibou','/keizai','/giho/dokusho','/jiji/','/giho/hyotei'];
+  var seen=NZ_SEEN||[];
+  [].forEach.call(document.querySelectorAll('[data-line]'),function(a){a.href=NZ_LINE;a.target='_blank';a.rel='noopener';});
+  function row(p,i,big){var it=by[p];return '<a class="row'+(big?' big':'')+'" href="'+p+'">'+(i?'<span class="n">'+i+'</span>':'<span></span>')+'<img src="/og/thumb/'+it.th+'.jpg" alt="" width="480" height="252" loading="lazy"><span><b>'+it.t+'</b><small>'+NZ_CAT[it.c]+'・'+it.m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}
+  document.getElementById('rank').innerHTML=POP.map(function(p,i){return row(p,i+1,i===0);}).join('');
+
+  // 続きから
+  try{var L=JSON.parse(localStorage.getItem('nz_last')||'null');
+    if(L&&by[L.p]&&L.d>=10&&L.d<90){var h='<h3>前回の続きから読む</h3>'+row(L.p,0)+'<div style="height:5px;border-radius:3px;background:var(--hair);overflow:hidden"><i style="display:block;height:100%;width:'+L.d+'%;background:var(--accent)"></i></div>';
+      ['cont','cont2'].forEach(function(id){var e=document.getElementById(id);e.innerHTML=h;e.hidden=false;});}}catch(e){}
+
+  // 記事タブ：チップで絞り込むタイル
+  var C=[['all','すべて'],['gokui','極意'],['giho','考具'],['jiji','時事'],['column','コラム']],cur='all';
+  var chips=document.getElementById('chips'),grid=document.getElementById('grid');
+  chips.innerHTML=C.map(function(c){return '<button data-c="'+c[0]+'">'+c[1]+'</button>';}).join('');
+  function pin(it,tall){return '<a class="pin wide" href="'+it.p+'"><img src="/og/thumb/'+it.th+'.jpg" alt="" width="480" height="252" loading="lazy"><span class="px"><small>'+NZ_CAT[it.c]+'・'+it.m+(seen.indexOf(it.p)>=0?'・読んだ':'')+'</small><b>'+it.t+'</b>'+(tall?'<span class="hk">'+it.h+'</span>':'')+'</span></a>';}
+  function quote(it,k){var Q=[['#5f8ef0','#9a78e8'],['#e2553f','#f2a65a'],['#2c9a8a','#5fd6f0'],['#c8379b','#7a54e8']][k%4];return '<a class="pin quote" style="--q1:'+Q[0]+';--q2:'+Q[1]+'" href="'+it.p+'"><p>'+it.q+'</p><small>'+it.t+'　→</small></a>';}
+  function renderGrid(){
+    [].forEach.call(chips.children,function(b){b.classList.toggle('on',b.getAttribute('data-c')===cur);});
+    var list=ART.filter(function(x){return cur==='all'||x.c===cur;}),h='';
+    list.forEach(function(it,i){h+=pin(it,i%3===0);if(i%2===0&&it.q)h+=quote(it,i);});
+    grid.innerHTML=h;
+  }
+  chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.getAttribute('data-c');renderGrid();});
+  renderGrid();
+  document.getElementById('fac').innerHTML=FAC.map(function(f,i){return pin(f,false);}).join('');
+
+  // マイページ
+  var total=ART.length+FAC.length,readL=ART.concat(FAC).filter(function(x){return seen.indexOf(x.p)>=0;}),un=ART.filter(function(x){return seen.indexOf(x.p)<0;});
+  document.getElementById('mN').textContent=readL.length;document.getElementById('mL').textContent=total-readL.length;document.getElementById('mP').textContent=Math.round(readL.length/total*100)+'%';
+  document.getElementById('unread').innerHTML=un.slice(0,4).map(function(x){return row(x.p,0);}).join('')||'<p class="empty">ぜんぶ読みました。すごい。</p>';
+  document.getElementById('read').innerHTML=readL.map(function(x){return row(x.p,0);}).join('')||'<p class="empty">まだありません。記事を読むと、ここに並びます。</p>';
+  if(un.length){var dot=document.createElement('span');dot.className='dot';document.querySelector('.tabbar [data-tab="my"]').appendChild(dot);}
+
+  // タブの切り替え（URLの#も変えるので、戻るボタンで前のタブに戻れる）
+  var tabs=['home','read','gakubu','tebiki','my'];
+  function go(t,push){if(tabs.indexOf(t)<0)t='home';
+    [].forEach.call(document.querySelectorAll('.pane'),function(p){p.classList.toggle('on',p.getAttribute('data-tab')===t);});
+    [].forEach.call(document.querySelectorAll('.tabbar button'),function(b){b.classList.toggle('on',b.getAttribute('data-tab')===t);b.setAttribute('aria-current',b.getAttribute('data-tab')===t?'page':'false');});
+    if(push)history.pushState(null,'','#'+t);scrollTo(0,0);}
+  document.getElementById('tabbar').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.getAttribute('data-tab'),true);});
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;if(b.getAttribute('data-cat')){cur=b.getAttribute('data-cat');renderGrid();}go(b.getAttribute('data-go'),true);});
+  addEventListener('popstate',function(){go(location.hash.slice(1),false);});
+  go(location.hash.slice(1),false);
+})();
+</script>
+<script src="/script.js"></script>
+</body>
+</html>

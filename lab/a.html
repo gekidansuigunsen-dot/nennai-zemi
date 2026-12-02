@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>合格までの道｜試作｜年内入試攻略まるごとゼミ</title>
+<meta name="theme-color" content="#cfe8f2">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
+<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/lab/lab.css">
+</head>
+<body>
+<canvas id="sumi" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="lab-top"><a class="logo" href="/lab/">年内入試攻略まるごとゼミ<small>総合型選抜9年選手運営</small></a><span class="old">試作 A</span></div>
+<header class="pa-head">
+  <h1>合格までの道のり</h1>
+  <p>上から順に進むと、出願から面接まで一通りそろいます。丸を押すと、中身をのぞけます。</p>
+  <div class="pa-prog"><span id="pn">0 / 0</span><span class="bar"><i id="pb"></i></span><span>読んだ</span></div>
+</header>
+<main class="path" id="path"><svg class="road" id="road" aria-hidden="true"></svg></main>
+<div class="sheet-bg" id="sbg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="記事の中身"><div class="grab"></div><div id="sc"></div></div>
+<p class="lab-foot">試作A「合格までの道」：Duolingoの学習パスと、Googleマップの下から出るシートに学んだ形です。<br><a href="/lab/">3案の一覧へ</a></p>
+<script src="/lab/catalog.js"></script>
+<script>
+(function(){
+  var by={};NZ.forEach(function(x){by[x.p]=x;});
+  var FAC=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan';});
+  var ST=[
+    {n:'STAGE 1',t:'学部を決める',s:'何を学びたいかが、すべての出発点',items:['/shindan','#fac']},
+    {n:'STAGE 2',t:'材料を集める',s:'評定・読書・探究・時事。書く前の仕込み',items:['/giho/hyotei','/giho/dokusho','/giho/interview','/giho/fukugan','/jiji/','/jiji/sensou']},
+    {n:'STAGE 3',t:'書く',s:'集めた材料を、あなたの言葉にする',items:['/gokui/shibou']},
+    {n:'STAGE 4',t:'話す',s:'プレゼンと面接で、本番の力を出す',items:['/giho/presentation','/giho/kincho']},
+    {n:'STAGE 5',t:'志望校を攻略する',s:'あなたの大学・学部・方式だけの1冊',items:['/hondana/']}
+  ];
+  var X=[0,62,88,62,0,-62,-88,-62],k=0,total=0,done=0,first=null;
+  var seen=NZ_SEEN||[];
+  var path=document.getElementById('path');
+  var html='';
+  ST.forEach(function(st){
+    html+='<div class="stage"><small>'+st.n+'</small><b>'+st.t+'</b><span>'+st.s+'</span></div>';
+    st.items.forEach(function(p){
+      var it=p==='#fac'?{p:'#fac',t:'学部ガイド 11学部',th:'kokusai'}:by[p];
+      var isDone=p==='#fac'?FAC.some(function(f){return seen.indexOf(f.p)>=0;}):seen.indexOf(p)>=0;
+      total++;if(isDone)done++;
+      var tip='';if(!isDone&&!first){first=p;tip='<span class="tip">'+(done?'つぎはここ':'ここから')+'</span>';}
+      html+='<button class="node'+(isDone?' done':'')+(p==='/gokui/shibou'?' big':'')+'" style="--x:'+X[k++%X.length]+'px" data-p="'+p+'">'+tip+'<span class="ring"><img src="/og/thumb/'+it.th+'.jpg" alt="" loading="lazy" width="480" height="252"></span><span class="lb">'+it.t+'</span></button>';
+    });
+    if(st.n==='STAGE 2')html+='<button class="node side" style="--x:70px" data-p="/column/beikoku-ao"><span class="lb">寄り道：米国AO指導に学ぶこと →</span></button>';
+  });
+  html+='<div class="goal"><b>GOAL　合格</b><p>迷ったら、プロに直接どうぞ。40分の無料Zoom相談（保護者も可）。</p><a class="btn-line" href="'+NZ_LINE+'" target="_blank" rel="noopener">LINEで相談を申し込む →</a></div>';
+  path.insertAdjacentHTML('beforeend',html);
+  document.getElementById('pn').textContent=done+' / '+total;
+  setTimeout(function(){document.getElementById('pb').style.width=(done/total*100)+'%';},300);
+
+  // ノードを結ぶ道（点線のくねくね）
+  function road(){
+    var svg=document.getElementById('road'),r=path.getBoundingClientRect(),pts=[];
+    [].forEach.call(path.querySelectorAll('.node:not(.side) .ring'),function(n){var b=n.getBoundingClientRect();pts.push([b.left+b.width/2-r.left,b.top+b.height/2-r.top]);});
+    svg.setAttribute('viewBox','0 0 '+r.width+' '+r.height);
+    var d='';pts.forEach(function(p,i){if(!i){d='M'+p[0]+' '+p[1];return;}var q=pts[i-1],my=(q[1]+p[1])/2;d+=' C'+q[0]+' '+my+' '+p[0]+' '+my+' '+p[0]+' '+p[1];});
+    svg.innerHTML='<path d="'+d+'" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="14" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="rgba(20,23,31,.28)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>';
+  }
+  addEventListener('load',road);addEventListener('resize',road);setTimeout(road,50);
+
+  // 下から出るシート
+  var sh=document.getElementById('sheet'),bg=document.getElementById('sbg'),sc=document.getElementById('sc');
+  function open(p){
+    if(p==='#fac'){
+      sc.innerHTML='<img class="cv" src="/og/thumb/gakubu.jpg" alt=""><p class="mt">学部ガイド・各10〜12分</p><h2>どの学部の話を読む？</h2><p>学ぶ中身、読んでおきたい本、面接で聞かれること。学部ごとの入門冊子です。</p><div class="chips">'+FAC.map(function(f){return '<a href="'+f.p+'">'+f.t+'</a>';}).join('')+'</div>';
+    }else{
+      var it=by[p];
+      sc.innerHTML='<img class="cv" src="/og/thumb/'+it.th+'.jpg" alt=""><p class="mt">'+NZ_CAT[it.c]+'・'+it.m+'</p><h2>'+it.t+'</h2><p>'+it.h+'</p><a class="go" href="'+it.p+'">読む →</a>';
+    }
+    sh.classList.add('on');bg.classList.add('on');
+  }
+  function close(){sh.classList.remove('on');bg.classList.remove('on');}
+  path.addEventListener('click',function(e){var n=e.target.closest('.node');if(n)open(n.getAttribute('data-p'));});
+  bg.addEventListener('click',close);
+  var y0=null;sh.addEventListener('touchstart',function(e){y0=e.touches[0].clientY;},{passive:true});
+  sh.addEventListener('touchend',function(e){if(y0!==null&&e.changedTouches[0].clientY-y0>60)close();y0=null;});
+})();
+</script>
+<script src="/script.js"></script>
+</body>
+</html>

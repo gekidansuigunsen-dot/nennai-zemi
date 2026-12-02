@@ -71,7 +71,11 @@
   var path = location.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
   var depth = 0;
   function save() {
-    try { localStorage.setItem('nz_last', JSON.stringify({ p: path, d: depth, ts: Date.now() })); } catch (e) {}
+    try {
+      localStorage.setItem('nz_last', JSON.stringify({ p: path, d: depth, ts: Date.now() }));
+      var seen = JSON.parse(localStorage.getItem('nz_seen') || '[]');
+      if (seen.indexOf(path) < 0) { seen.push(path); localStorage.setItem('nz_seen', JSON.stringify(seen.slice(-60))); }
+    } catch (e) {}
   }
   addEventListener('scroll', function () {
     var H = document.documentElement.scrollHeight || 1;

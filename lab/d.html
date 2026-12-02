@@ -47,17 +47,17 @@
   <!-- 無料特典 -->
   <section class="pane" data-tab="tokuten" data-title="無料特典">
     <div class="fd">
-      <a class="fi" href="/hondana/"><img src="/og/thumb/hondana.jpg" alt="" width="480" height="252" style="aspect-ratio:480/252"><span class="hl"><span class="nw">無料</span>【攻略の手引き】あなたの志望校だけの1冊を、無料で</span><span class="mt">慶應・早稲田・ICU・立教・明治ほか、いま渡せる14冊</span></a>
+      <a class="fi" href="/hondana/"><img src="/og/thumb/hondana.jpg" alt="" width="480" height="252" style="aspect-ratio:480/252"><span class="hl"><span class="nw">無料</span>攻略の手引き 本棚</span><span class="mt">慶應・早稲田・ICU・立教・明治ほか、いま渡せる14冊</span></a>
       <p class="lead2p">志望校・志望学部・受験方式の3つをLINEで送るだけ。出願資格や日程から、書類・小論文・面接の対策まで、その方式に必要なことを1冊にまとめてお渡しします。ここにない大学・学部・方式も作ります。</p>
       <a class="bigbtn ln" href="#" data-line>LINEで受け取る →</a>
-      <a class="fi sm" href="/tebiki"><img src="/og/thumb/hondana.jpg" alt="" style="aspect-ratio:16/9"><span><span class="hl">【くわしく】攻略の手引きとは</span><span class="mt">中身の見本と、届くまでの流れ</span></span></a>
-      <a class="fi sm" href="#" data-line><img src="/og/thumb/about.jpg" alt="" style="aspect-ratio:16/9"><span><span class="hl">【無料】40分のZoom相談</span><span class="mt">総合型選抜9年選手と1対1・保護者も可</span></span></a>
+      <a class="fi sm" href="/tebiki"><img src="/og/thumb/hondana.jpg" alt="" style="aspect-ratio:16/9"><span><span class="hl">攻略の手引きとは</span><span class="mt">中身の見本と、届くまでの流れ</span></span></a>
+      <a class="fi sm" href="#" data-line><img src="/og/thumb/about.jpg" alt="" style="aspect-ratio:16/9"><span><span class="hl">40分の無料Zoom相談</span><span class="mt">総合型選抜9年選手と1対1・保護者も可</span></span></a>
     </div>
   </section>
   <!-- 診断 -->
   <section class="pane" data-tab="shindan" data-title="診断">
     <div class="fd">
-      <a class="fi" href="/shindan"><img src="/og/thumb/shindan.jpg" alt="" style="aspect-ratio:480/252"><span class="hl"><span class="nw">3分</span>【学部診断】あなたにぴったりの学部は？</span><span class="mt">16問・約3分。23の学部系統から、あなたに近い学部が分かる</span></a>
+      <a class="fi" href="/shindan"><img src="/og/thumb/shindan.jpg" alt="" style="aspect-ratio:480/252"><span class="hl"><span class="nw">3分</span>あなたにぴったり学部診断</span><span class="mt">16問・約3分。23の学部系統から、あなたに近い学部が分かる</span></a>
       <p class="lead2p">直感で答えてください。好きなこと、腹が立つこと、つい手が伸びるもの。その「考え方のクセ」から、あなたに近い学部を出します。まだ攻略ページがない学部も出ます。</p>
       <a class="bigbtn" href="/shindan">診断をはじめる →</a>
       <p class="lead2p" style="margin:16px 0 4px;font-weight:800;color:var(--ink)">診断のあとに読む</p>
@@ -73,31 +73,31 @@
   <button data-tab="tokuten"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7C10 3 6 3 7 6c.5 1 5 1 5 1zm0 0c2-4 6-4 5-1-.5 1-5 1-5 1z"/></svg>無料特典</button>
   <button data-tab="shindan"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/></svg>診断</button>
 </nav>
-<p class="lab-foot" style="margin-bottom:120px">試作D「アプリ型」：NewsPicksの特集タブ（大きな表紙と【】の見出し）と、画面の下に浮かぶタブバーに学んだ形です。<br><a href="/lab/">一覧へ</a></p>
+<p class="lab-foot" style="margin-bottom:120px">試作D「アプリ型」：NewsPicksの特集タブ（大きな表紙）と、画面の下に浮かぶタブバーに学んだ形です。<br><a href="/lab/">一覧へ</a></p>
 
 <script src="/lab/catalog.js"></script>
 <script>
 (function(){
   var by={};NZ.forEach(function(x){by[x.p]=x;});
-  // 特集カード用：表紙（記事の冒頭の画面）・【】つき見出し・新着
+  // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
   var F={
-    '/gokui/shibou':['gokui-shibou','【書き方】機内食みたいな志望理由書を、やめる',0],
-    '/giho/hyotei':['giho-hyotei','【評定】評定平均をザクザク稼ぐ方法',1],
-    '/jiji/sensou':['jiji-sensou','【地図】戦争は「遠い国の話」じゃない',1],
-    '/giho/kincho':['giho-kincho','【超図解】面接前の緊張は、消さなくていい',0],
-    '/giho/dokusho':['giho-dokusho','【科学】読み返すだけの読書を、やめる',0],
-    '/column/beikoku-ao':['column-beikoku-ao','【コラム】日本の総合型選抜は10年遅れている',1],
-    '/giho/fukugan':['giho-fukugan','【思考法】「ひとつの正解」を探す頭を、やめる',1],
-    '/jiji/':['jiji','【図解】AIのニュースが止まらない。11月の6本',0],
-    '/giho/interview':['giho-interview','【探究】聞くだけのインタビューを、やめる',0],
-    '/giho/presentation':['giho-presentation','【面接】読み上げるだけのプレゼンを、やめる',0]
+    '/gokui/shibou':['gokui-shibou','志望理由書の極意',0],
+    '/giho/hyotei':['giho-hyotei','評定平均の上げ方',1],
+    '/jiji/sensou':['jiji-sensou','時事解説「戦争を地図で読もう」',1],
+    '/giho/kincho':['giho-kincho','面接の緊張のほぐし方',0],
+    '/giho/dokusho':['giho-dokusho','科学的な読書の仕方',0],
+    '/column/beikoku-ao':['column-beikoku-ao','コラム「アメリカのAO指導に学ぶ」',1],
+    '/giho/fukugan':['giho-fukugan','知的複眼思考法',1],
+    '/jiji/':['jiji','時事解説「AIについて詳しくなろう」',0],
+    '/giho/interview':['giho-interview','インタビューの技法',0],
+    '/giho/presentation':['giho-presentation','プレゼンの技法',0]
   };
   var POP=['/gokui/shibou','/keizai','/giho/dokusho','/jiji/','/giho/hyotei'];
   var FAC=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan';});
   var seen=NZ_SEEN||[];
   [].forEach.call(document.querySelectorAll('[data-line]'),function(a){a.href=NZ_LINE;a.target='_blank';a.rel='noopener';});
   function cover(p){return F[p]?'/og/cover/'+F[p][0]+'.jpg':(by[p].c==='gakubu'?'/og/cover/'+by[p].th+'.jpg':'/og/thumb/'+by[p].th+'.jpg');}
-  function head(p){if(F[p])return F[p][1];var it=by[p];return it.c==='gakubu'?'【学部】'+it.t+'の総合型選抜対策':it.t;}
+  function head(p){if(F[p])return F[p][1];var it=by[p];return it.c==='gakubu'?'<span class="ph">'+it.t.split(' ')[0]+'って</span><span class="ph">何するところ？</span>':it.t;}
   function meta(p){var it=by[p],r=POP.indexOf(p);return '<span class="mt">'+(r>=0?'<b>いま'+(r+1)+'位</b>・':'')+NZ_CAT[it.c]+'・'+it.m+(seen.indexOf(p)>=0?'<span class="rd">読んだ</span>':'')+'</span>';}
   function item(p,small,i){var nw=F[p]&&F[p][2]?'<span class="nw">NEW</span>':'';
     var img='<img src="'+cover(p)+'" alt="" width="960" height="540" loading="'+(i<2?'eager':'lazy')+'">';

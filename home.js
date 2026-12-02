@@ -22,13 +22,13 @@
   function head(p){if(F[p])return F[p][1];var it=by[p];return it.c==='gakubu'?'<span class="wb">'+it.t.split(' ')[0]+'って</span><span class="wb">何するところ？</span>':it.t;}
   function meta(p){var it=by[p],r=POP.indexOf(p);return '<span class="mt">'+(r>=0?'<b>いま'+(r+1)+'位</b>・':'')+NZ_CAT[it.c]+'・'+it.m+(seen.indexOf(p)>=0?'<span class="rd">読んだ</span>':'')+'</span>';}
   function item(p,small,i){var nw=F[p]&&F[p][2]?'<span class="nw">NEW</span>':'';
-    var img='<img src="'+cover(p)+'" alt="" width="960" height="540" loading="'+(i<2?'eager':'lazy')+'">';
+    var img='<img src="'+cover(p)+'" alt="" width="960" height="504" loading="'+(i<2?'eager':'lazy')+'">';
     return small?'<a class="fi sm" href="'+p+'">'+img+'<span><span class="hl">'+nw+head(p)+'</span>'+meta(p)+'</span></a>'
                 :'<a class="fi" href="'+p+'">'+img+'<span class="hl">'+nw+head(p)+'</span>'+meta(p)+'</a>';}
 
   // ホーム：人気1位を大きく、続いて新着、人気の残り
   var NEWS=Object.keys(F).filter(function(p){return F[p][2];});
-  function rank(list){document.getElementById('rank').innerHTML=list.slice(0,3).map(function(p,i){return '<a href="'+p+'"><span class="n">'+(i+1)+'</span><img src="'+cover(p)+'" alt="" width="960" height="540" loading="'+(i<2?'eager':'lazy')+'"><span><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+by[p].m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}).join('');}
+  function rank(list){document.getElementById('rank').innerHTML=list.slice(0,3).map(function(p,i){return '<a href="'+p+'"><span class="n">'+(i+1)+'</span><img src="'+cover(p)+'" alt="" width="960" height="504" loading="'+(i<2?'eager':'lazy')+'"><span><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+by[p].m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}).join('');}
   rank(POP);
   // 直近7日の実数で並べ替え（取れなければ上の並びのまま）
   if(window.fetch)fetch('/api/popular').then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.paths)return;var l=d.paths.filter(function(p){return by[p]&&p!=='/shindan'&&p!=='/hondana/';});if(l.length>=5){POP=l.slice(0,5);rank(POP);}}).catch(function(){});
@@ -56,7 +56,7 @@
   render();
 
   // 学部
-  var fh=FAC.map(function(f){return '<a href="'+f.p+'"><img src="/og/cover/'+f.th+'.jpg" alt="" width="960" height="540" loading="lazy"><b>'+f.t+'</b><small>'+f.m+(seen.indexOf(f.p)>=0?'・読んだ':'')+'</small></a>';}).join('');
+  var fh=FAC.map(function(f){return '<a href="'+f.p+'"><img src="/og/cover/'+f.th+'.jpg" alt="" width="960" height="504" loading="lazy"><b>'+f.t+'</b><small>'+f.m+(seen.indexOf(f.p)>=0?'・読んだ':'')+'</small></a>';}).join('');
   document.getElementById('fac').innerHTML=fh;document.getElementById('fac2').innerHTML=fh;
 
   // タブの切り替え（#で覚えるので、戻るボタンで前のタブへ）

@@ -1,58 +1,63 @@
-/* トップページ：いま読まれている記事（直近7日の実数で並べ替え）と、前回の続きから読む */
-(function () {
-  // 記事の一覧（パス → 表示名・ジャンルと分数・サムネイル）
-  var C = {
-    '/gokui/shibou': ['志望理由書の極意', '出願書類・約7分', 'gokui-shibou'],
-    '/giho/kincho': ['面接前の緊張をほぐす、科学的な方法', '面接・約8分', 'giho-kincho'],
-    '/giho/dokusho': ['科学的な読書の仕方', '考具・約11分', 'giho-dokusho'],
-    '/giho/interview': ['インタビューの技法', '探究・約7分', 'giho-interview'],
-    '/giho/presentation': ['プレゼンの技法', '面接・約6分', 'giho-presentation'],
-    '/giho/fukugan': ['知的複眼思考法', '考具・約17分', 'giho-fukugan'],
-    '/giho/hyotei': ['評定平均をザクザク稼ぐ方法', '評定・約13分', 'giho-hyotei'],
-    '/jiji/': ['AIのニュースが止まらない。2026年11月の6本', '時事・約11分', 'jiji'],
-    '/jiji/sensou': ['戦争は「遠い国の話」じゃない', '時事・約16分', 'jiji-sensou'],
-    '/column/beikoku-ao': ['米国AO指導に学ぶこと', 'コラム・約12分', 'column-beikoku-ao'],
-    '/shindan': ['あなたにぴったり学部診断', '学部選び・16問', 'shindan'],
-    '/tebiki': ['攻略の手引きとは', '無料特典', 'hondana'],
-    '/hondana/': ['攻略の手引き 本棚', '無料特典・14冊', 'hondana'],
-    '/keizai': ['経済学部の総合型選抜対策', '学部・約10分', 'keizai'],
-    '/keiei': ['経営学部の総合型選抜対策', '学部・約11分', 'keiei'],
-    '/hou': ['法学部 法学科の総合型選抜対策', '学部・約10分', 'hou'],
-    '/shakai': ['社会学部の総合型選抜対策', '学部・約11分', 'shakai'],
-    '/shinri': ['心理学部の総合型選抜対策', '学部・約11分', 'shinri'],
-    '/kyoiku': ['教育学部の総合型選抜対策', '学部・約11分', 'kyoiku'],
-    '/kokusai': ['国際系学部の総合型選抜対策', '学部・約11分', 'kokusai'],
-    '/fukushi': ['社会福祉学部の総合型選抜対策', '学部・約11分', 'fukushi'],
-    '/ds': ['データサイエンス学部の総合型選抜対策', '学部・約11分', 'ds'],
-    '/kenchiku': ['建築学部の総合型選抜対策', '学部・約12分', 'kenchiku'],
-    '/kango': ['看護学部の総合型選抜対策', '学部・約12分', 'kango']
+/* トップページ：タブの切り替え・ランキング・記事のフィード */
+(function(){
+  var by={};NZ.forEach(function(x){by[x.p]=x;});
+  // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
+  var F={
+    '/gokui/shibou':['gokui-shibou','志望理由書の極意',0],
+    '/giho/hyotei':['giho-hyotei','評定平均をザクザク稼ぐ方法',1],
+    '/jiji/sensou':['jiji-sensou','時事解説「今世界で起きてる戦争を知ろう」',1],
+    '/giho/kincho':['giho-kincho','科学的な面接の緊張のほぐし方',0],
+    '/giho/dokusho':['giho-dokusho','科学的な読書の仕方教えます',0],
+    '/column/beikoku-ao':['column-beikoku-ao','コラム「日本の10年先を行くアメリカのAO指導」',1],
+    '/giho/fukugan':['giho-fukugan','『知的複眼思考法』の読み方',1],
+    '/jiji/':['jiji','時事解説「AIについて詳しくなろう」',0],
+    '/giho/interview':['giho-interview','インタビューの技法',0],
+    '/giho/presentation':['giho-presentation','プレゼンの技法',0]
   };
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var POP=['/gokui/shibou','/keizai','/giho/dokusho','/jiji/','/giho/hyotei'];
+  var FAC=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan';});
+  var seen=NZ_SEEN||[];
+  [].forEach.call(document.querySelectorAll('[data-line]'),function(a){a.href=NZ_LINE;a.target='_blank';a.rel='noopener';});
+  function cover(p){return F[p]?'/og/cover/'+F[p][0]+'.jpg':(by[p].c==='gakubu'?'/og/cover/'+by[p].th+'.jpg':'/og/thumb/'+by[p].th+'.jpg');}
+  function head(p){if(F[p])return F[p][1];var it=by[p];return it.c==='gakubu'?'<span class="wb">'+it.t.split(' ')[0]+'って</span><span class="wb">何するところ？</span>':it.t;}
+  function meta(p){var it=by[p],r=POP.indexOf(p);return '<span class="mt">'+(r>=0?'<b>いま'+(r+1)+'位</b>・':'')+NZ_CAT[it.c]+'・'+it.m+(seen.indexOf(p)>=0?'<span class="rd">読んだ</span>':'')+'</span>';}
+  function item(p,small,i){var nw=F[p]&&F[p][2]?'<span class="nw">NEW</span>':'';
+    var img='<img src="'+cover(p)+'" alt="" width="960" height="540" loading="'+(i<2?'eager':'lazy')+'">';
+    return small?'<a class="fi sm" href="'+p+'">'+img+'<span><span class="hl">'+nw+head(p)+'</span>'+meta(p)+'</span></a>'
+                :'<a class="fi" href="'+p+'">'+img+'<span class="hl">'+nw+head(p)+'</span>'+meta(p)+'</a>';}
 
-  // いま読まれている記事：HTMLに書いた並びを、直近7日の実数で入れ替える（失敗したらそのまま）
-  var ol = document.getElementById('rank');
-  if (ol && window.fetch) {
-    fetch('/api/popular', { headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      if (!d || !d.paths) return;
-      var list = d.paths.filter(function (p) { return C[p]; }).slice(0, 5);
-      if (list.length < 3) return;
-      ol.innerHTML = list.map(function (p, i) {
-        var c = C[p];
-        return '<li><a href="' + esc(p) + '"><span class="no">' + (i + 1) + '</span><img src="/og/thumb/' + c[2] + '.jpg" alt="" width="480" height="252" loading="lazy"><span class="tx"><b>' + esc(c[0]) + '</b><span class="m">' + esc(c[1]) + '</span></span></a></li>';
-      }).join('');
-    }).catch(function () {});
-  }
+  // ホーム：人気1位を大きく、続いて新着、人気の残り
+  var NEWS=Object.keys(F).filter(function(p){return F[p][2];});
+  function rank(list){document.getElementById('rank').innerHTML=list.slice(0,3).map(function(p,i){return '<a href="'+p+'"><span class="n">'+(i+1)+'</span><img src="'+cover(p)+'" alt="" width="960" height="540" loading="'+(i<2?'eager':'lazy')+'"><span><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+by[p].m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}).join('');}
+  rank(POP);
+  // 直近7日の実数で並べ替え（取れなければ上の並びのまま）
+  if(window.fetch)fetch('/api/popular').then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.paths)return;var l=d.paths.filter(function(p){return by[p]&&p!=='/shindan'&&p!=='/hondana/';});if(l.length>=5){POP=l.slice(0,5);rank(POP);}}).catch(function(){});
+  try{var L=JSON.parse(localStorage.getItem('nz_last')||'null');
+    if(L&&by[L.p]&&L.d>=10&&L.d<90){var c=document.getElementById('cont');c.innerHTML='<h2>前回の続きから<small>'+L.d+'%まで読みました</small></h2>'+item(L.p,true,9);c.hidden=false;}}catch(e){}
 
-  // 前回の続きから読む（記事ページで next.js が覚えた、最後に読んでいた記事）
-  var box = document.getElementById('cont');
-  if (box) {
-    try {
-      var L = JSON.parse(localStorage.getItem('nz_last') || 'null');
-      if (L && L.p && C[L.p] && Date.now() - L.ts < 30 * 86400000 && L.d >= 10 && L.d < 90) {
-        var c = C[L.p];
-        box.innerHTML = '<p class="hh">前回の続きから読む</p><a href="' + esc(L.p) + '"><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '・' + L.d + '%まで読みました</span><span class="bar"><i style="width:' + L.d + '%"></i></span><i aria-hidden="true">→</i></a>';
-        box.classList.add('on');
-      }
-    } catch (e) {}
-  }
+  // 記事：1列の大きな表紙のフィード＋絞り込み
+  var C=[['all','すべて'],['gokui','極意'],['giho','考具'],['jiji','時事'],['column','コラム']],cur='all';
+  var chips=document.getElementById('chips'),feed=document.getElementById('feed');
+  chips.innerHTML=C.map(function(c){return '<button data-c="'+c[0]+'">'+c[1]+'</button>';}).join('');
+  function render(){[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.getAttribute('data-c')===cur);});
+    feed.innerHTML=Object.keys(F).filter(function(p){return cur==='all'||by[p].c===cur;}).map(function(p,i){return item(p,false,i);}).join('');}
+  chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.getAttribute('data-c');render();scrollTo(0,0);});
+  render();
+
+  // 学部
+  var fh=FAC.map(function(f){return '<a href="'+f.p+'"><img src="/og/cover/'+f.th+'.jpg" alt="" width="960" height="540" loading="lazy"><b>'+f.t+'</b><small>'+f.m+(seen.indexOf(f.p)>=0?'・読んだ':'')+'</small></a>';}).join('');
+  document.getElementById('fac').innerHTML=fh;document.getElementById('fac2').innerHTML=fh;
+
+  // タブの切り替え（#で覚えるので、戻るボタンで前のタブへ）
+  var tabs=['home','read','gakubu','tokuten','shindan'];
+  var AL={top:'home',profile:'home',gokui:'read',jiji:'read',news:'read',soudan:'tokuten'};
+  function go(t,push){var chip={gokui:'gokui',jiji:'jiji'}[t];if(AL[t])t=AL[t];if(tabs.indexOf(t)<0)t='home';if(chip&&cur!==chip){cur=chip;render();}var title='';
+    [].forEach.call(document.querySelectorAll('.pane'),function(p){var on=p.getAttribute('data-tab')===t;p.classList.toggle('on',on);if(on)title=p.getAttribute('data-title');});
+    [].forEach.call(document.querySelectorAll('.tabbar button'),function(b){var on=b.getAttribute('data-tab')===t;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');});
+    document.getElementById('tbt').textContent=title;document.body.classList.toggle('on-home',t==='home');
+    if(push)history.pushState(null,'','#'+t);scrollTo(0,0);}
+  document.getElementById('tabbar').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.getAttribute('data-tab'),true);});
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-tab-link]');if(!a)return;e.preventDefault();go(a.getAttribute('data-tab-link'),true);});
+  addEventListener('popstate',function(){go(location.hash.slice(1),false);});
+  go(location.hash.slice(1),false);
 })();

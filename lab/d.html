@@ -21,21 +21,19 @@
   <!-- ホーム -->
   <section class="pane" data-tab="home" data-title="ホーム">
     <div class="hm-title">
-      <div class="cp"><div><span class="lb">PORTAL FOR EARLY ADMISSIONS</span>
-        <p class="catch">年内入試（総合型選抜・公募推薦など）に関するアレやコレ、<em>ここに全部あります。</em></p></div>
-        <p class="ld">年内入試のポータルサイトです。<br><b>ここが攻略の近道です。</b></p></div>
       <h1 class="vt" aria-label="総合型選抜9年選手運営の 年内入試攻略まるごとゼミ"><span class="a" aria-hidden="true">年内入試攻略</span><span class="b" aria-hidden="true">まるごとゼミ</span><span class="s" aria-hidden="true">総合型選抜九年選手運営</span></h1>
+      <p class="catch"><span>年内入試に関する</span><span>アレやコレ、</span><br><em>ここに全部あります。</em></p>
+      <p class="ld"><span>総合型選抜・公募推薦など、</span><span>年内入試のポータルサイトです。</span></p>
     </div>
     <div class="hm-sec" id="cont" hidden></div>
-    <div class="hm-sec"><h2><span>いま読まれている記事<small>直近7日</small></span></h2><div class="rk2" id="rank"></div></div>
-    <div class="hm-sec"><h2><span>あなたは、いまどれ？</span></h2><div class="qk2">
+    <div class="hm-sec"><h2>いま読まれている記事</h2><div class="rk2" id="rank"></div><a class="more" href="#read" data-tab-link="read">記事をすべて見る　→</a></div>
+    <div class="hm-sec"><h2>あなたは、いまどれ？</h2><div class="qk2">
       <a href="#read" data-tab-link="read"><b>何から始めればいいか分からない</b><span>まず記事を読む</span></a>
       <a href="#shindan" data-tab-link="shindan"><b>学部で迷っている</b><span>16問の学部診断</span></a>
       <a href="#tokuten" data-tab-link="tokuten"><b>志望校はもう決まっている</b><span>無料の攻略の手引き</span></a>
       <a href="#" data-line><b>プロに直接相談したい</b><span>40分の無料Zoom</span></a>
     </div></div>
-    <div class="hm-sec"><h2><span>新着</span><a href="#read" data-tab-link="read">記事をすべて見る →</a></h2><div class="strip" id="news"></div></div>
-    <div class="hm-sec"><h2><span>運営者</span></h2><div class="me"><img src="/favicon.png" alt=""><div><b>総合型選抜9年選手</b><p>総合型選抜専門塾のトップ講師として8年。1,000人以上の授業を行い、合格をサポート。「総合型選抜がAO入試と呼ばれていた時代からの老害。」</p></div></div><a class="bigbtn ln" href="#" data-line style="margin-top:0">無料Zoom相談を申し込む →</a><div style="height:8px"></div></div>
+    <div class="hm-sec hm-me"><img src="/favicon.png" alt=""><b>総合型選抜9年選手</b><p>「総合型選抜がAO入試と<br>呼ばれていた時代からの老害。」</p><a class="more" href="#" data-line>無料Zoom相談を申し込む　→</a></div>
   </section>
   <!-- 記事 -->
   <section class="pane" data-tab="read" data-title="記事">
@@ -108,13 +106,12 @@
 
   // ホーム：人気1位を大きく、続いて新着、人気の残り
   var NEWS=Object.keys(F).filter(function(p){return F[p][2];});
-  function rank(list){document.getElementById('rank').innerHTML=list.slice(0,5).map(function(p,i){return '<a href="'+p+'"><span class="n">'+(i+1)+'</span><img src="'+cover(p)+'" alt="" width="960" height="540" loading="'+(i<2?'eager':'lazy')+'"><span><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+by[p].m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}).join('');}
+  function rank(list){document.getElementById('rank').innerHTML=list.slice(0,3).map(function(p,i){return '<a href="'+p+'"><span class="n">'+(i+1)+'</span><img src="'+cover(p)+'" alt="" width="960" height="540" loading="'+(i<2?'eager':'lazy')+'"><span><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+by[p].m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}).join('');}
   rank(POP);
   // 直近7日の実数で並べ替え（取れなければ上の並びのまま）
   if(window.fetch)fetch('/api/popular').then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.paths)return;var l=d.paths.filter(function(p){return by[p]&&p!=='/shindan'&&p!=='/hondana/';});if(l.length>=5){POP=l.slice(0,5);rank(POP);}}).catch(function(){});
-  document.getElementById('news').innerHTML=NEWS.map(function(p){return '<a href="'+p+'"><img src="'+cover(p)+'" alt="" width="960" height="540" loading="lazy"><b><span class="nw" style="display:inline-block;margin-right:4px;padding:0 5px;border-radius:3px;background:#d6403a;color:#fff;font-size:.6rem">NEW</span>'+head(p)+'</b></a>';}).join('');
   try{var L=JSON.parse(localStorage.getItem('nz_last')||'null');
-    if(L&&by[L.p]&&L.d>=10&&L.d<90){var c=document.getElementById('cont');c.innerHTML='<h2 style="margin:0"><span>前回の続きから</span></h2><p class="lead2p" style="margin:0">（'+L.d+'%まで読みました）</p>'+item(L.p,true,9);c.hidden=false;}}catch(e){}
+    if(L&&by[L.p]&&L.d>=10&&L.d<90){var c=document.getElementById('cont');c.innerHTML='<h2>前回の続きから<small>'+L.d+'%まで読みました</small></h2>'+item(L.p,true,9);c.hidden=false;}}catch(e){}
 
   // 記事：1列の大きな表紙のフィード＋絞り込み
   var C=[['all','すべて'],['gokui','極意'],['giho','考具'],['jiji','時事'],['column','コラム']],cur='all';
@@ -134,7 +131,7 @@
   function go(t,push){if(tabs.indexOf(t)<0)t='home';var title='';
     [].forEach.call(document.querySelectorAll('.pane'),function(p){var on=p.getAttribute('data-tab')===t;p.classList.toggle('on',on);if(on)title=p.getAttribute('data-title');});
     [].forEach.call(document.querySelectorAll('.tabbar button'),function(b){var on=b.getAttribute('data-tab')===t;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');});
-    document.getElementById('tbt').textContent=title;
+    document.getElementById('tbt').textContent=title;document.body.classList.toggle('on-home',t==='home');
     if(push)history.pushState(null,'','#'+t);scrollTo(0,0);}
   document.getElementById('tabbar').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.getAttribute('data-tab'),true);});
   document.addEventListener('click',function(e){var a=e.target.closest('[data-tab-link]');if(!a)return;e.preventDefault();go(a.getAttribute('data-tab-link'),true);});

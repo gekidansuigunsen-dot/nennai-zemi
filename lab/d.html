@@ -8,54 +8,49 @@
 <meta name="theme-color" content="#cfe8f2">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
 <link rel="stylesheet" href="/style.css?v=3">
 <link rel="stylesheet" href="/lab/lab.css">
 </head>
 <body>
 <canvas id="sumi" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
-<div class="lab-top"><a class="logo" href="/lab/">年内入試攻略まるごとゼミ<small>総合型選抜9年選手運営</small></a><span class="old">試作 D</span></div>
 <div class="app">
+  <header class="tb"><a class="rb" href="#home" data-tab-link="home" aria-label="ホーム"><img src="/favicon.png" alt=""></a><h1><span id="tbt">ホーム</span></h1><a class="rb" href="#read" data-tab-link="read" aria-label="記事を探す"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a></header>
+
   <!-- ホーム -->
-  <section class="pane" id="p-home" data-tab="home">
-    <div class="ph"><h1>年内入試のアレやコレ、<br>ここに全部あります。</h1><p>総合型選抜9年選手が書く、記事と学部ガイド21本。すべて無料。</p></div>
-    <div class="blk" id="cont" hidden></div>
-    <div class="blk"><h3>いま読まれている記事<button data-go="read">すべて見る</button></h3><div id="rank"></div></div>
-    <div class="blk"><h3>あなたは、いまどれ？</h3><div class="qk">
-      <button data-go="read" data-cat="gokui"><b>何から始めればいいか分からない</b><span>極意から読む</span></button>
-      <button data-go="gakubu"><b>学部で迷っている</b><span>16問の学部診断</span></button>
-      <button data-go="tebiki"><b>志望校はもう決まっている</b><span>無料の攻略の手引き</span></button>
-      <a href="#" data-line><b>プロに直接相談したい</b><span>40分の無料Zoom</span></a>
-    </div></div>
+  <section class="pane" data-tab="home" data-title="ホーム">
+    <div class="fd" id="cont" hidden></div>
+    <div class="fd"><div id="homefeed"></div></div>
   </section>
   <!-- 記事 -->
-  <section class="pane" id="p-read" data-tab="read">
-    <div class="ph"><h2>記事</h2><p>極意・考具・時事・コラム。気になるものから。</p></div>
+  <section class="pane" data-tab="read" data-title="記事">
     <div class="chips-bar" id="chips"></div>
-    <div class="masonry" id="grid"></div>
+    <div class="fd"><div id="feed"></div></div>
   </section>
   <!-- 学部 -->
-  <section class="pane" id="p-gakubu" data-tab="gakubu">
-    <div class="ph"><h2>学部</h2><p>学部が変われば、求められる人物像も、小論文で問われることも変わります。</p></div>
-    <a class="pin act sd" style="margin:10px 16px" href="/shindan"><b>迷ったら、まず16問。</b><span>23の学部系統から、あなたに近い学部が分かる</span><i>学部診断をはじめる →</i></a>
-    <div class="masonry" id="fac"></div>
+  <section class="pane" data-tab="gakubu" data-title="学部">
+    <div class="fd"><p class="lead2p" style="margin-top:14px">学部が変われば、求められる人物像も、小論文で問われることも変わります。学ぶ中身・読んでおきたい本・面接で聞かれることを、学部ごとにまとめました。</p><div class="fgrid2" id="fac"></div></div>
   </section>
-  <!-- 手引き -->
-  <section class="pane" id="p-tebiki" data-tab="tebiki">
-    <div class="ph"><h2>攻略の手引き</h2><p>志望校・志望学部・受験方式に合わせた、あなた専用の1冊を無料でお渡しします。</p></div>
-    <a class="pin wide" style="margin:10px 16px;display:block" href="/hondana/"><img src="/og/thumb/hondana.jpg" alt="" width="480" height="252"><span class="px"><small>無料・いま渡せる14冊</small><b>攻略の手引き 本棚</b><span class="hk">慶應・早稲田・ICU・立教・明治ほか。表紙と見どころを見る。</span></span></a>
-    <div class="blk"><h3>受け取り方</h3><p style="margin:0 0 12px;font-size:.84rem;line-height:1.8">LINEで「志望校・志望学部・受験方式」の3つを送るだけです。ここにない大学・学部・方式も作ります。</p><a class="btn-line" href="#" data-line>LINEで受け取る →</a></div>
-    <a class="pin wide" style="margin:10px 16px;display:block" href="/tebiki"><span class="px"><small>くわしく</small><b>攻略の手引きとは →</b></span></a>
+  <!-- 無料特典 -->
+  <section class="pane" data-tab="tokuten" data-title="無料特典">
+    <div class="fd">
+      <a class="fi" href="/hondana/"><img src="/og/thumb/hondana.jpg" alt="" width="480" height="252" style="aspect-ratio:480/252"><span class="hl"><span class="nw">無料</span>【攻略の手引き】あなたの志望校だけの1冊を、無料で</span><span class="mt">慶應・早稲田・ICU・立教・明治ほか、いま渡せる14冊</span></a>
+      <p class="lead2p">志望校・志望学部・受験方式の3つをLINEで送るだけ。出願資格や日程から、書類・小論文・面接の対策まで、その方式に必要なことを1冊にまとめてお渡しします。ここにない大学・学部・方式も作ります。</p>
+      <a class="bigbtn ln" href="#" data-line>LINEで受け取る →</a>
+      <a class="fi sm" href="/tebiki"><img src="/og/thumb/hondana.jpg" alt="" style="aspect-ratio:16/9"><span><span class="hl">【くわしく】攻略の手引きとは</span><span class="mt">中身の見本と、届くまでの流れ</span></span></a>
+      <a class="fi sm" href="#" data-line><img src="/og/thumb/about.jpg" alt="" style="aspect-ratio:16/9"><span><span class="hl">【無料】40分のZoom相談</span><span class="mt">総合型選抜9年選手と1対1・保護者も可</span></span></a>
+    </div>
   </section>
-  <!-- マイページ -->
-  <section class="pane" id="p-my" data-tab="my">
-    <div class="ph"><h2>マイページ</h2><p>この端末で読んだ記事を覚えています（登録は不要です）。</p></div>
-    <div class="blk"><div class="mystat"><div><b id="mN">0</b><span>読んだ</span></div><div><b id="mL">0</b><span>まだ読んでいない</span></div><div><b id="mP">0%</b><span>制覇率</span></div></div></div>
-    <div class="blk" id="cont2" hidden></div>
-    <div class="blk"><h3>次に読むなら</h3><div id="unread"></div></div>
-    <div class="blk"><h3>読んだ記事</h3><div id="read"></div></div>
-    <div class="blk"><h3>40分無料Zoom相談</h3><p style="margin:0 0 12px;font-size:.84rem;line-height:1.8">総合型選抜9年選手が、1対1でなんでも聞きます。保護者の方も可、匿名・顔出しなしでもOK。</p><a class="btn-line" href="#" data-line>LINEで申し込む →</a></div>
+  <!-- 診断 -->
+  <section class="pane" data-tab="shindan" data-title="診断">
+    <div class="fd">
+      <a class="fi" href="/shindan"><img src="/og/thumb/shindan.jpg" alt="" style="aspect-ratio:480/252"><span class="hl"><span class="nw">3分</span>【学部診断】あなたにぴったりの学部は？</span><span class="mt">16問・約3分。23の学部系統から、あなたに近い学部が分かる</span></a>
+      <p class="lead2p">直感で答えてください。好きなこと、腹が立つこと、つい手が伸びるもの。その「考え方のクセ」から、あなたに近い学部を出します。まだ攻略ページがない学部も出ます。</p>
+      <a class="bigbtn" href="/shindan">診断をはじめる →</a>
+      <p class="lead2p" style="margin:16px 0 4px;font-weight:800;color:var(--ink)">診断のあとに読む</p>
+      <div class="fgrid2" id="fac2"></div>
+    </div>
   </section>
 </div>
 
@@ -63,60 +58,69 @@
   <button data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</button>
   <button data-tab="read"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5V20"/></svg>記事</button>
   <button data-tab="gakubu"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c2 2 10 2 12 0v-5M22 9v6"/></svg>学部</button>
-  <button data-tab="tebiki"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7C10 3 6 3 7 6c.5 1 5 1 5 1zm0 0c2-4 6-4 5-1-.5 1-5 1-5 1z"/></svg>手引き</button>
-  <button data-tab="my"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg>マイページ</button>
+  <button data-tab="tokuten"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7C10 3 6 3 7 6c.5 1 5 1 5 1zm0 0c2-4 6-4 5-1-.5 1-5 1-5 1z"/></svg>無料特典</button>
+  <button data-tab="shindan"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/></svg>診断</button>
 </nav>
-<div class="sheet-bg" id="sbg"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="記事の中身"><div class="grab"></div><div id="sc"></div></div>
-<p class="lab-foot" style="margin-bottom:120px">試作D「アプリ型」：NewsPicksやApple純正アプリの、画面の下に浮かぶタブバーに学んだ形です。<br><a href="/lab/">4案の一覧へ</a></p>
+<p class="lab-foot" style="margin-bottom:120px">試作D「アプリ型」：NewsPicksの特集タブ（大きな表紙と【】の見出し）と、画面の下に浮かぶタブバーに学んだ形です。<br><a href="/lab/">一覧へ</a></p>
 
 <script src="/lab/catalog.js"></script>
 <script>
 (function(){
   var by={};NZ.forEach(function(x){by[x.p]=x;});
-  var ART=NZ.filter(function(x){return x.c!=='gakubu'&&x.c!=='tebiki';}),FAC=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan';});
+  // 特集カード用：表紙（記事の冒頭の画面）・【】つき見出し・新着
+  var F={
+    '/gokui/shibou':['gokui-shibou','【書き方】機内食みたいな志望理由書を、やめる',0],
+    '/giho/hyotei':['giho-hyotei','【評定】評定平均をザクザク稼ぐ方法',1],
+    '/jiji/sensou':['jiji-sensou','【地図】戦争は「遠い国の話」じゃない',1],
+    '/giho/kincho':['giho-kincho','【超図解】面接前の緊張は、消さなくていい',0],
+    '/giho/dokusho':['giho-dokusho','【科学】読み返すだけの読書を、やめる',0],
+    '/column/beikoku-ao':['column-beikoku-ao','【コラム】日本の総合型選抜は10年遅れている',1],
+    '/giho/fukugan':['giho-fukugan','【思考法】「ひとつの正解」を探す頭を、やめる',1],
+    '/jiji/':['jiji','【図解】AIのニュースが止まらない。11月の6本',0],
+    '/giho/interview':['giho-interview','【探究】聞くだけのインタビューを、やめる',0],
+    '/giho/presentation':['giho-presentation','【面接】読み上げるだけのプレゼンを、やめる',0]
+  };
   var POP=['/gokui/shibou','/keizai','/giho/dokusho','/jiji/','/giho/hyotei'];
+  var FAC=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan';});
   var seen=NZ_SEEN||[];
   [].forEach.call(document.querySelectorAll('[data-line]'),function(a){a.href=NZ_LINE;a.target='_blank';a.rel='noopener';});
-  function row(p,i,big){var it=by[p];return '<a class="row'+(big?' big':'')+'" href="'+p+'">'+(i?'<span class="n">'+i+'</span>':'<span></span>')+'<img src="/og/thumb/'+it.th+'.jpg" alt="" width="480" height="252" loading="lazy"><span><b>'+it.t+'</b><small>'+NZ_CAT[it.c]+'・'+it.m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}
-  document.getElementById('rank').innerHTML=POP.map(function(p,i){return row(p,i+1,i===0);}).join('');
+  function cover(p){return F[p]?'/og/cover/'+F[p][0]+'.jpg':(by[p].c==='gakubu'?'/og/cover/'+by[p].th+'.jpg':'/og/thumb/'+by[p].th+'.jpg');}
+  function head(p){if(F[p])return F[p][1];var it=by[p];return it.c==='gakubu'?'【学部】'+it.t+'の総合型選抜対策':it.t;}
+  function meta(p){var it=by[p],r=POP.indexOf(p);return '<span class="mt">'+(r>=0?'<b>いま'+(r+1)+'位</b>・':'')+NZ_CAT[it.c]+'・'+it.m+(seen.indexOf(p)>=0?'<span class="rd">読んだ</span>':'')+'</span>';}
+  function item(p,small,i){var nw=F[p]&&F[p][2]?'<span class="nw">NEW</span>':'';
+    var img='<img src="'+cover(p)+'" alt="" width="960" height="540" loading="'+(i<2?'eager':'lazy')+'">';
+    return small?'<a class="fi sm" href="'+p+'">'+img+'<span><span class="hl">'+nw+head(p)+'</span>'+meta(p)+'</span></a>'
+                :'<a class="fi" href="'+p+'">'+img+'<span class="hl">'+nw+head(p)+'</span>'+meta(p)+'</a>';}
 
-  // 続きから
+  // ホーム：人気1位を大きく、続いて新着、人気の残り
+  var NEWS=Object.keys(F).filter(function(p){return F[p][2];});
+  var home=[POP[0]].concat(NEWS,POP.slice(1)).filter(function(p,i,a){return a.indexOf(p)===i;});
+  document.getElementById('homefeed').innerHTML=home.map(function(p,i){return item(p,false,i);}).join('');
   try{var L=JSON.parse(localStorage.getItem('nz_last')||'null');
-    if(L&&by[L.p]&&L.d>=10&&L.d<90){var h='<h3>前回の続きから読む</h3>'+row(L.p,0)+'<div style="height:5px;border-radius:3px;background:var(--hair);overflow:hidden"><i style="display:block;height:100%;width:'+L.d+'%;background:var(--accent)"></i></div>';
-      ['cont','cont2'].forEach(function(id){var e=document.getElementById(id);e.innerHTML=h;e.hidden=false;});}}catch(e){}
+    if(L&&by[L.p]&&L.d>=10&&L.d<90){var c=document.getElementById('cont');c.innerHTML='<p class="lead2p" style="margin:12px 0 0;font-weight:800;color:var(--ink)">前回の続きから（'+L.d+'%まで読みました）</p>'+item(L.p,true,9);c.hidden=false;}}catch(e){}
 
-  // 記事タブ：チップで絞り込むタイル
+  // 記事：1列の大きな表紙のフィード＋絞り込み
   var C=[['all','すべて'],['gokui','極意'],['giho','考具'],['jiji','時事'],['column','コラム']],cur='all';
-  var chips=document.getElementById('chips'),grid=document.getElementById('grid');
+  var chips=document.getElementById('chips'),feed=document.getElementById('feed');
   chips.innerHTML=C.map(function(c){return '<button data-c="'+c[0]+'">'+c[1]+'</button>';}).join('');
-  function pin(it,tall){return '<a class="pin wide" href="'+it.p+'"><img src="/og/thumb/'+it.th+'.jpg" alt="" width="480" height="252" loading="lazy"><span class="px"><small>'+NZ_CAT[it.c]+'・'+it.m+(seen.indexOf(it.p)>=0?'・読んだ':'')+'</small><b>'+it.t+'</b>'+(tall?'<span class="hk">'+it.h+'</span>':'')+'</span></a>';}
-  function quote(it,k){var Q=[['#5f8ef0','#9a78e8'],['#e2553f','#f2a65a'],['#2c9a8a','#5fd6f0'],['#c8379b','#7a54e8']][k%4];return '<a class="pin quote" style="--q1:'+Q[0]+';--q2:'+Q[1]+'" href="'+it.p+'"><p>'+it.q+'</p><small>'+it.t+'　→</small></a>';}
-  function renderGrid(){
-    [].forEach.call(chips.children,function(b){b.classList.toggle('on',b.getAttribute('data-c')===cur);});
-    var list=ART.filter(function(x){return cur==='all'||x.c===cur;}),h='';
-    list.forEach(function(it,i){h+=pin(it,i%3===0);if(i%2===0&&it.q)h+=quote(it,i);});
-    grid.innerHTML=h;
-  }
-  chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.getAttribute('data-c');renderGrid();});
-  renderGrid();
-  document.getElementById('fac').innerHTML=FAC.map(function(f,i){return pin(f,false);}).join('');
+  function render(){[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.getAttribute('data-c')===cur);});
+    feed.innerHTML=Object.keys(F).filter(function(p){return cur==='all'||by[p].c===cur;}).map(function(p,i){return item(p,false,i);}).join('');}
+  chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.getAttribute('data-c');render();scrollTo(0,0);});
+  render();
 
-  // マイページ
-  var total=ART.length+FAC.length,readL=ART.concat(FAC).filter(function(x){return seen.indexOf(x.p)>=0;}),un=ART.filter(function(x){return seen.indexOf(x.p)<0;});
-  document.getElementById('mN').textContent=readL.length;document.getElementById('mL').textContent=total-readL.length;document.getElementById('mP').textContent=Math.round(readL.length/total*100)+'%';
-  document.getElementById('unread').innerHTML=un.slice(0,4).map(function(x){return row(x.p,0);}).join('')||'<p class="empty">ぜんぶ読みました。すごい。</p>';
-  document.getElementById('read').innerHTML=readL.map(function(x){return row(x.p,0);}).join('')||'<p class="empty">まだありません。記事を読むと、ここに並びます。</p>';
-  if(un.length){var dot=document.createElement('span');dot.className='dot';document.querySelector('.tabbar [data-tab="my"]').appendChild(dot);}
+  // 学部
+  var fh=FAC.map(function(f){return '<a href="'+f.p+'"><img src="/og/cover/'+f.th+'.jpg" alt="" width="960" height="540" loading="lazy"><b>'+f.t+'</b><small>'+f.m+(seen.indexOf(f.p)>=0?'・読んだ':'')+'</small></a>';}).join('');
+  document.getElementById('fac').innerHTML=fh;document.getElementById('fac2').innerHTML=fh;
 
-  // タブの切り替え（URLの#も変えるので、戻るボタンで前のタブに戻れる）
-  var tabs=['home','read','gakubu','tebiki','my'];
-  function go(t,push){if(tabs.indexOf(t)<0)t='home';
-    [].forEach.call(document.querySelectorAll('.pane'),function(p){p.classList.toggle('on',p.getAttribute('data-tab')===t);});
-    [].forEach.call(document.querySelectorAll('.tabbar button'),function(b){b.classList.toggle('on',b.getAttribute('data-tab')===t);b.setAttribute('aria-current',b.getAttribute('data-tab')===t?'page':'false');});
+  // タブの切り替え（#で覚えるので、戻るボタンで前のタブへ）
+  var tabs=['home','read','gakubu','tokuten','shindan'];
+  function go(t,push){if(tabs.indexOf(t)<0)t='home';var title='';
+    [].forEach.call(document.querySelectorAll('.pane'),function(p){var on=p.getAttribute('data-tab')===t;p.classList.toggle('on',on);if(on)title=p.getAttribute('data-title');});
+    [].forEach.call(document.querySelectorAll('.tabbar button'),function(b){var on=b.getAttribute('data-tab')===t;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');});
+    document.getElementById('tbt').textContent=title;
     if(push)history.pushState(null,'','#'+t);scrollTo(0,0);}
   document.getElementById('tabbar').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.getAttribute('data-tab'),true);});
-  document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;if(b.getAttribute('data-cat')){cur=b.getAttribute('data-cat');renderGrid();}go(b.getAttribute('data-go'),true);});
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-tab-link]');if(!a)return;e.preventDefault();go(a.getAttribute('data-tab-link'),true);});
   addEventListener('popstate',function(){go(location.hash.slice(1),false);});
   go(location.hash.slice(1),false);
 })();

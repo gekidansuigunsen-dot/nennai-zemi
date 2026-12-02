@@ -154,3 +154,31 @@ img{max-width:100%}
 .mystat b{display:block;font-family:var(--f-lat);font-size:1.8rem;line-height:1.1}
 .mystat span{font-size:.66rem;color:var(--ink-2)}
 .empty{font-size:.8rem;color:var(--ink-2);padding:6px 0}
+
+/* ---- D 改：NewsPicks型の特集フィード ---- */
+.tb{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;padding:12px 14px 6px;position:relative;z-index:3}
+.tb .rb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(20,23,31,.12)}
+.tb .rb img{width:26px;height:26px;border-radius:6px}
+.tb .rb svg{width:22px;height:22px;stroke:#11141b;fill:none;stroke-width:2;stroke-linecap:round}
+.tb h1{margin:0;text-align:center;font-size:1.05rem;font-weight:800;letter-spacing:.08em}
+.tb h1 span{display:inline-block;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.fd{margin:8px 12px 0;padding:4px 14px;border-radius:18px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px -16px rgba(20,40,80,.4)}
+.fi{display:block;padding:16px 0 16px;border-top:1px solid rgba(20,23,31,.1);color:var(--ink)}
+.fi:first-child{border-top:0}
+.fi img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;border:1px solid rgba(20,23,31,.08);background:#eef2f5}
+.fi .hl{display:block;margin-top:12px;font-size:1.06rem;font-weight:800;line-height:1.6;letter-spacing:.02em}
+.fi .hl .nw{display:inline-block;vertical-align:.15em;margin-right:6px;padding:1px 6px;border-radius:3px;background:#d6403a;color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.04em;line-height:1.5}
+.fi .mt{display:block;margin-top:4px;font-size:.74rem;color:#6b7280;letter-spacing:.02em}
+.fi .mt b{color:#11141b;font-weight:800}
+.fi .mt .rd{margin-left:6px;padding:1px 7px;border-radius:999px;background:rgba(20,23,31,.08);font-size:.66rem}
+.fi.sm{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:start}
+.fi.sm img{border-radius:8px}
+.fi.sm .hl{margin-top:0;font-size:.9rem;line-height:1.55}
+.fgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;padding:14px 0}
+.fgrid2 a{color:var(--ink)}
+.fgrid2 img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block}
+.fgrid2 b{display:block;margin-top:6px;font-size:.86rem;font-weight:800;line-height:1.45}
+.fgrid2 small{display:block;font-size:.68rem;color:#6b7280}
+.bigbtn{display:block;margin:14px 0 6px;text-align:center;padding:15px;border-radius:14px;background:#11141b;color:#fff;font-weight:800;letter-spacing:.1em}
+.bigbtn.ln{background:#06c755}
+.lead2p{margin:12px 0 0;font-size:.88rem;line-height:1.85;color:var(--ink-2)}

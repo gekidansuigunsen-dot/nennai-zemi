@@ -51,7 +51,7 @@
     if(NOTE===null){feed.innerHTML='<p class="lead2p" style="padding:20px 0">noteの記事を読み込んでいます…</p>';
       fetch('/api/note').then(function(r){return r.ok?r.json():{items:[]};}).catch(function(){return {items:[]};}).then(function(d){NOTE=d.items||[];if(cur==='note')renderNote();});return;}
     var h=NOTE.map(function(n,i){return '<a class="fi" href="'+esc(n.l)+'" target="_blank" rel="noopener">'+(n.th?'<img src="'+esc(n.th)+'" alt="" width="1280" height="670" loading="'+(i<2?'eager':'lazy')+'" referrerpolicy="no-referrer">':'')+'<span class="hl">'+esc(n.t)+'</span><span class="mt">note'+(n.d?'・'+n.d.replace(/-/g,'.'):'')+'・noteで読む ↗</span></a>';}).join('');
-    feed.innerHTML=h+'<a class="bigbtn" href="'+NOTE_URL+'" target="_blank" rel="noopener" style="margin:16px 0">noteをすべて見る ↗</a>';}
+    feed.innerHTML=(h||'<p class="lead2p" style="padding:16px 0 0">いまnoteの記事を読み込めませんでした。下のボタンから、noteで直接読めます。</p>')+'<a class="bigbtn" href="'+NOTE_URL+'" target="_blank" rel="noopener" style="margin:16px 0">noteをすべて見る ↗</a>';}
   chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.getAttribute('data-c');render();scrollTo(0,0);});
   render();
 

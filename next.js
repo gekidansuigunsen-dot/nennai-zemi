@@ -1,0 +1,53 @@
+/* 記事の途中に「あわせて読む」を置く。
+   中身は記事の最後の「次に読むなら」（.nz-next）の3本を使い、
+   ページの上のほう（約12%）、まんなか（約40%）、後半（約70%）の章の区切りに1本ずつ差し込む。 */
+(function () {
+  function run() {
+    var end = document.querySelector('.nz-next');
+    if (!end) return;
+    var items = [].slice.call(end.querySelectorAll('a.nz-c'));
+    if (!items.length) return;
+    var H = document.documentElement.scrollHeight;
+    if (H < innerHeight * 6) return; // 短いページには入れない
+
+    // 章の区切り＝見出し(h2)を含む「段落のかたまり」の手前
+    var seen = [], cands = [];
+    [].slice.call(document.querySelectorAll('h2')).forEach(function (h) {
+      if (h.closest('.nz-next,nav,footer,header,.index,.hub')) return;
+      var b = h.closest('section');
+      if (!b || b.getBoundingClientRect().height > H * 0.5) {
+        b = h;
+        while (b.parentElement && b.parentElement !== document.body && b.parentElement.children.length < 5) b = b.parentElement;
+      }
+      if (!b.parentElement || seen.indexOf(b) >= 0) return;
+      seen.push(b);
+      var y = b.getBoundingClientRect().top + scrollY;
+      if (y > H * 0.05 && y < end.getBoundingClientRect().top + scrollY - innerHeight) cands.push({ el: b, f: y / H });
+    });
+    if (!cands.length) return;
+
+    var targets = [0.12, 0.4, 0.7], used = [], k = 0;
+    targets.forEach(function (t) {
+      if (k >= items.length) return;
+      var best = null;
+      cands.forEach(function (c) {
+        if (used.indexOf(c) >= 0) return;
+        if (used.some(function (u) { return Math.abs(u.f - c.f) < 0.12; })) return;
+        if (Math.abs(c.f - t) > 0.15) return;
+        if (!best || Math.abs(c.f - t) < Math.abs(best.f - t)) best = c;
+      });
+      if (!best) return;
+      used.push(best);
+      var a = items[k++];
+      var box = document.createElement('aside');
+      box.className = 'nz-mid';
+      box.setAttribute('aria-label', 'あわせて読む');
+      box.innerHTML = '<a href="' + a.getAttribute('href') + '"><small>' + (t < 0.2 ? 'この記事とセットで読む' : 'あわせて読む') + '</small><b></b><span></span><i aria-hidden="true">→</i></a>';
+      box.querySelector('b').textContent = (a.querySelector('b') || a).textContent;
+      var s = a.querySelector('span');
+      if (s) box.querySelector('span').textContent = s.textContent;
+      best.el.parentElement.insertBefore(box, best.el);
+    });
+  }
+  if (document.readyState === 'complete') run(); else addEventListener('load', run);
+})();

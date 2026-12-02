@@ -37,6 +37,7 @@
     if (/(^|\/\/)(lin\.ee|line\.me)\//.test(href)) {
       kind = (a.closest('#soudan') || /申し込|相談/.test(a.textContent)) ? 'zoom' : 'line';
     } else if (a.closest('.nz-next')) { kind = 'next'; }
+    else if (a.closest('.nz-mid')) { kind = 'mid'; }
     else if (a.closest('.hub .pop')) { kind = 'pop'; }
     else if (a.closest('.hub')) { kind = 'guide'; }
     if (!kind) return;
@@ -46,13 +47,24 @@
     send({ t: 'c', id: id, sid: sid, p: location.pathname, k: kind, g: target.slice(0, 200) }, true);
   }, true);
 
+  // どこまで読んだか（ページの何%まで画面に入ったか）
+  var depth = 0;
+  function measure() {
+    var H = document.documentElement.scrollHeight || 1;
+    var d = Math.min(100, Math.round((scrollY + innerHeight) / H * 100));
+    if (d > depth) depth = d;
+  }
+  addEventListener('scroll', measure, { passive: true });
+  addEventListener('load', measure);
+
   var acc = 0, start = document.visibilityState === 'hidden' ? 0 : Date.now(), lastSent = -1;
   function stop() { if (start) { acc += Date.now() - start; start = 0; } }
   function flush(beacon) {
     var s = Math.round((acc + (start ? Date.now() - start : 0)) / 1000);
-    if (s === lastSent) return;
-    lastSent = s;
-    send({ t: 's', id: id, s: s }, beacon);
+    var key = s + ':' + depth;
+    if (key === lastSent) return;
+    lastSent = key;
+    send({ t: 's', id: id, s: s, dp: depth }, beacon);
   }
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') { stop(); flush(true); }

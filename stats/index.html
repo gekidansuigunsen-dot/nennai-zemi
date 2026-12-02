@@ -133,6 +133,8 @@ h1{font-size:26px;font-weight:500;letter-spacing:.08em;margin:4px 0 2px}
       </div>
       <h3>「次に読むなら」から読まれた記事</h3>
       <ul class="rows" id="navNext"></ul>
+      <h3>記事の途中の「あわせて読む」から読まれた記事</h3>
+      <ul class="rows" id="navMid"></ul>
       <h3>トップの「よく読まれている記事」</h3>
       <ul class="rows" id="navPop"></ul>
       <h3>トップの「あなたは、いまどれ？」</h3>
@@ -147,7 +149,7 @@ h1{font-size:26px;font-weight:500;letter-spacing:.08em;margin:4px 0 2px}
 
     <div class="card">
       <h2>ページごと</h2>
-      <p class="note">見られた回数と、1ページあたりの平均滞在時間。</p>
+      <p class="note">見られた回数と、1ページあたりの平均滞在時間。「読了」は、ページの最後（90%）まで読んだ人の割合です（12月から記録）。</p>
       <ul class="rows" id="pages"></ul>
     </div>
 
@@ -288,14 +290,15 @@ h1{font-size:26px;font-weight:500;letter-spacing:.08em;margin:4px 0 2px}
       rows($(el), list, list.length ? list[0].v : 0, function(r){ return '<b>' + fmtN(r.v) + '</b> 回'; });
     }
     navList('next', 'navNext', function(r){ return pageName(r.path) + ' → ' + pageName(r.target); });
+    navList('mid', 'navMid', function(r){ return pageName(r.path) + ' → ' + pageName(r.target); });
     navList('pop', 'navPop', function(r){ return pageName(r.target); });
     navList('guide', 'navGuide', function(r){ var h = (r.target.match(/#.*/) || [''])[0]; return GUIDE[h] || pageName(r.target); });
 
     chart(d.daily, d.today);
 
-    var pages = d.pages.map(function(p){ return {name: pageName(p), v: p.pv, a: p.avgsec}; });
+    var pages = d.pages.map(function(p){ return {name: pageName(p), v: p.pv, a: p.avgsec, r: p.dn ? Math.round(p.d90 / p.dn * 100) : null}; });
     var pmax = pages.length ? pages[0].v : 0;
-    rows($('pages'), pages, pmax, function(r){ return '<b>' + fmtN(r.v) + '</b> 回 ・ ' + (r.a ? plain(fmtT(r.a)) : '–'); });
+    rows($('pages'), pages, pmax, function(r){ return '<b>' + fmtN(r.v) + '</b> 回 ・ ' + (r.a ? plain(fmtT(r.a)) : '–') + (r.r === null ? '' : ' ・ 読了 ' + r.r + '%'); });
 
     var B = ['10秒未満','10秒〜1分','1〜3分','3〜10分','10分以上'], cnt = [0,0,0,0,0];
     d.stay.forEach(function(s){ cnt[s.b] = s.n; });

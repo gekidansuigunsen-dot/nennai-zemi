@@ -8,6 +8,7 @@
     '/jiji/sensou':['jiji-sensou','時事解説「今世界で起きてる戦争を知ろう」',1],
     '/giho/kincho':['giho-kincho','科学的な面接の緊張のほぐし方',0],
     '/giho/dokusho':['giho-dokusho','科学的な読書の仕方教えます',0],
+    '/column/oya':['column-oya','保護者向け「親の赤ペンを、やめる。」',1],
     '/column/gutai-chusho':['column-gutai-chusho','『具体⇄抽象トレーニング』の読み方',1],
     '/column/beikoku-ao':['column-beikoku-ao','コラム「日本の10年先を行くアメリカのAO指導」',1],
     '/giho/fukugan':['giho-fukugan','『知的複眼思考法』の読み方',1],

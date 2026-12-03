@@ -1,6 +1,6 @@
 /* アクセス計測（Cookieなし・個人を特定する情報なし）
    記録するもの：見たページ（URLと見出し）、来た元のサイト名、スマホかPCか、画面に表示していた秒数、
-   LINE・相談ボタンや「次に読むなら」などサイト内の案内リンクを押したこと。
+   LINE・相談ボタンや「次に読むなら」などサイト内の案内リンクを押したこと、トップで開いたタブ。
    タブごとのランダムな番号はタブを閉じると消える。 */
 (function () {
   try { if (localStorage.getItem('nz_notrack') === '1') return; } catch (e) {}
@@ -29,23 +29,49 @@
   }
   send({ t: 'v', id: id, sid: sid, p: location.pathname, r: ref, d: dev, ti: document.title });
 
-  // LINE・Zoom相談ボタン、「次に読むなら」「よく読まれている記事」などの案内リンクのクリック
+  // LINE・Zoom相談ボタンと、サイト内の案内リンクのクリック
+  var TOPTAB = function (el) { var pn = el.closest('.pane'); return pn ? pn.getAttribute('data-tab') : ''; };
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '', kind = '', target = '';
     if (/(^|\/\/)(lin\.ee|line\.me)\//.test(href)) {
-      kind = (a.closest('#soudan') || /申し込|相談/.test(a.textContent)) ? 'zoom' : 'line';
-    } else if (a.closest('.nz-next')) { kind = 'next'; }
-    else if (a.closest('.nz-mid')) { kind = 'mid'; }
-    else if (a.closest('.hub .pop')) { kind = 'pop'; }
-    else if (a.closest('.hub')) { kind = 'guide'; }
-    if (!kind) return;
-    if (kind !== 'line' && kind !== 'zoom') {
-      try { var u = new URL(href, location.href); target = u.host === location.host ? (u.pathname + u.hash) : u.hostname; } catch (er) { target = href; }
+      kind = (a.closest('#soudan,#tk3') || /申し込|相談/.test(a.textContent)) ? 'zoom' : 'line';
+      // トップはどこも「/」なので、押した場所（タブ・プロフィール）を残す
+      target = a.closest('#profile') ? 'profile' : TOPTAB(a);
+    } else {
+      if (a.closest('.nz-next')) kind = 'next';
+      else if (a.closest('.nz-mid')) kind = 'mid';
+      else if (a.closest('#rank')) kind = 'rank';
+      else if (a.closest('.qk2')) kind = 'guide';
+      else if (a.closest('#feed')) kind = 'feed';
+      else if (a.closest('#fac,#fac2')) kind = 'fac';
+      else if (a.closest('.nz-tabbar')) kind = 'tabbar';
+      else if (a.closest('.hub .pop')) kind = 'pop';
+      else if (a.closest('.hub')) kind = 'guide';
+      if (!kind) return;
+      var tl = a.getAttribute('data-tab-link');
+      if (tl) target = '/#' + tl;
+      else { try { var u = new URL(href, location.href); target = u.host === location.host ? (u.pathname + u.hash) : u.hostname; } catch (er) { target = href; } }
     }
     send({ t: 'c', id: id, sid: sid, p: location.pathname, k: kind, g: target.slice(0, 200) }, true);
   }, true);
+
+  // トップ（アプリ型）で開かれたタブ。タブを替えてもページは読み込み直さないので、ここで数える
+  var panes = document.querySelectorAll('.pane[data-tab]');
+  if (panes.length) {
+    var lastTab = '';
+    var seeTab = function () {
+      var on = document.querySelector('.pane.on[data-tab]');
+      var t = on ? on.getAttribute('data-tab') : '';
+      if (!t || t === lastTab) return;
+      lastTab = t;
+      send({ t: 'c', id: id, sid: sid, p: location.pathname, k: 'tab', g: t }, false);
+    };
+    var mo = new MutationObserver(seeTab);
+    for (var i = 0; i < panes.length; i++) mo.observe(panes[i], { attributes: true, attributeFilter: ['class'] });
+    seeTab();
+  }
 
   // どこまで読んだか（ページの何%まで画面に入ったか）
   var depth = 0;

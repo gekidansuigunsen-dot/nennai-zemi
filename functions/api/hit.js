@@ -34,7 +34,7 @@ export async function onRequestPost({ request, env }) {
       ).bind(b.id, now, now, jstDay(now), cleanPath(b.p), b.sid, ref, dev, title).run();
     } else if (b.t === 'c') {
       if (!ID.test(String(b.sid))) return ok;
-      const kind = ['line', 'zoom', 'next', 'mid', 'pop', 'guide'].includes(b.k) ? b.k : '';
+      const kind = ['line', 'zoom', 'next', 'mid', 'pop', 'guide', 'rank', 'feed', 'fac', 'tabbar', 'tab'].includes(b.k) ? b.k : '';
       if (!kind) return ok;
       const target = String(b.g || '').slice(0, 200);
       await env.DB.prepare(

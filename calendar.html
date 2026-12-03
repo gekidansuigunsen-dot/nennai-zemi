@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年内入試カレンダー｜年内入試攻略まるごとゼミ</title>
+<meta name="description" content="年内入試は「高3の夏から」じゃない。高2の冬から合格発表まで、16か月を月ごとに。いま何をやるかが分かる、総合型選抜・学校推薦型選抜のカレンダー。日程の決まりは文部科学省の実施要項から。">
+<link rel="canonical" href="https://nennai-zemi.pages.dev/calendar">
+<meta name="theme-color" content="#14171d">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="年内入試カレンダー｜年内入試攻略まるごとゼミ">
+<meta property="og:description" content="年内入試は「高3の夏から」じゃない。高2の冬から合格発表まで、16か月を月ごとに。いま何をやるかが分かるカレンダー。">
+<meta property="og:site_name" content="年内入試攻略まるごとゼミ">
+<meta property="og:url" content="https://nennai-zemi.pages.dev/calendar">
+<meta property="og:image" content="https://nennai-zemi.pages.dev/og/share/calendar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="年内入試カレンダー｜年内入試攻略まるごとゼミ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nennai-zemi.pages.dev/og/share/calendar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 年内入試カレンダー：紙の白に墨の文字。季節ごとに1色（灰青・若草・群青・銀杏・墨）。メッシュは表紙と最後の案内の「面」だけ */
+:root{
+  --ink:#16181d;--sub:#545a63;--paper:#f6f4ee;--paper2:#fdfcf8;--line:#dcd8cd;--line2:#c9c4b7;
+  --s1:#4f7189;--s2:#5f8a23;--s3:#1e4fb0;--s4:#b07b00;--s5:#2b313c;
+  --s1t:#e7eef3;--s2t:#ecf2e1;--s3t:#e5ecfa;--s4t:#f8efd9;--s5t:#e9eaed;
+  --jp:"Noto Sans JP",system-ui,sans-serif;--num:"Bodoni Moda",Georgia,serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .34 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* 一年のメッシュ：雪の灰青・若草・群青・銀杏 */
+  --m-year:radial-gradient(at 6% 4%,#6f97b4 0,transparent 52%),radial-gradient(at 96% 26%,#2b5cc8 0,transparent 56%),radial-gradient(at 90% 98%,#e6a618 0,transparent 50%),radial-gradient(at 0% 90%,#83ad3c 0,transparent 48%),radial-gradient(at 50% 55%,#1d2a44 0,transparent 70%),#151a24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--jp);color:var(--ink);line-height:1.9;font-size:16px;font-feature-settings:"palt" 0}
+.page{max-width:720px;background:var(--paper);position:relative;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;background:#e0a21a}
+
+/* 上の帯（固定しない） */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:#14171d;color:#fff}
+.brand{text-decoration:none;font-weight:900;font-size:15px;line-height:1.25;letter-spacing:.02em}
+.brand small{display:block;font-weight:400;font-size:10px;color:#9aa1ab;letter-spacing:.04em}
+.snav{display:flex;gap:2px}
+.snav a{display:grid;place-items:center;width:26px;height:26px;color:#d7dbe0;text-decoration:none;font-size:12px;font-weight:700;border-bottom:2px solid transparent}
+.snav a:nth-child(1){border-color:#8fb0c6}.snav a:nth-child(2){border-color:#9cc35a}.snav a:nth-child(3){border-color:#6f93e0}.snav a:nth-child(4){border-color:#e0a21a}.snav a:nth-child(5){border-color:#9aa1ab}
+.snav a.on{background:#fff;color:#14171d}
+
+/* 表紙：メッシュの面 */
+.cover{position:relative;background:var(--m-year);color:#fff;padding:40px 20px 30px;overflow:hidden;background-size:140% 140%;animation:drift 26s ease-in-out infinite alternate}
+.cover::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.55;mix-blend-mode:overlay;pointer-events:none}
+.cover>*{position:relative;z-index:1}
+@keyframes drift{from{background-position:0% 0%}to{background-position:100% 100%}}
+.kick{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;letter-spacing:.14em;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:8px}
+.kick b{font-weight:700}
+.kick span{font-family:var(--num);font-style:italic;letter-spacing:.04em;font-size:13px}
+.cover h1{margin:30px 0 0;font-weight:900;line-height:1.24;letter-spacing:-.01em}
+.cover h1 small{display:block;font-size:15px;font-weight:700;letter-spacing:.12em;margin-bottom:14px;opacity:.92}
+.cover h1 .l1{display:block;font-size:clamp(34px,10vw,52px)}
+.cover h1 .l2{display:block;font-size:clamp(34px,10vw,52px)}
+.cover h1 .l2 em{font-style:normal;color:#f4c552}
+.cover h1 .l3{display:block;font-size:clamp(34px,10vw,52px)}
+.bign{display:flex;align-items:flex-end;gap:12px;margin:26px 0 0}
+.bign b{font-family:var(--num);font-weight:400;font-size:112px;line-height:.78;letter-spacing:-.04em}
+.bign span{font-size:13.5px;line-height:1.6;padding-bottom:2px}
+.dek{margin-top:22px;font-size:15px;line-height:1.95}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:18px;font-size:12px;opacity:.9}
+.meta span::before{content:"— ";opacity:.6}
+
+/* いまの学年 */
+.now{background:var(--paper2);border-bottom:1px solid var(--line);padding:22px 20px 20px}
+.now h2{font-size:14px;font-weight:700;letter-spacing:.08em}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;border:1px solid var(--ink)}
+.seg button{font:inherit;font-weight:700;font-size:15px;padding:10px 0;background:transparent;border:0;border-left:1px solid var(--ink);color:var(--ink);cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--ink);color:#fff}
+.nowres{margin-top:14px;font-size:15px;line-height:1.8;min-height:1.8em}
+.nowres b{font-weight:900}
+.nowres a{display:inline-block;margin-top:8px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--ink)}
+.nowres .muted{color:var(--sub);font-size:13.5px}
+
+/* 本文の共通 */
+.sec{padding:40px 20px}
+.lbl{display:block;font-family:var(--num);font-style:italic;font-size:14px;color:var(--sub);letter-spacing:.02em}
+h2.hd{text-wrap:balance;font-size:25px;font-weight:900;line-height:1.42;margin:6px 0 18px;letter-spacing:.01em}
+.sec p+p{margin-top:1em}
+.sec strong{font-weight:700}
+.note{font-size:12.5px;color:var(--sub);line-height:1.75;margin-top:14px}
+
+/* 決まり と 目安 */
+.legend{display:grid;gap:10px;margin-top:24px;padding:14px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.legend div{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:start;font-size:13.5px;line-height:1.7}
+.tag{display:inline-block;align-self:start;font-size:11.5px;font-weight:700;letter-spacing:.08em;padding:1px 0;width:48px;text-align:center;line-height:1.7}
+.tag.k{background:var(--ink);color:#fff}
+.tag.m{border:1px solid var(--ink);color:var(--ink);line-height:calc(1.7em - 2px)}
+sup.r{font-family:var(--num);font-size:11px;font-weight:600;margin-left:2px}
+sup.r a{text-decoration:none}
+
+/* 全体図（ガント） */
+.gantt{margin-top:26px;border-top:2px solid var(--ink);padding-top:12px}
+.gantt .cap{font-size:12.5px;color:var(--sub);line-height:1.7;margin-top:12px}
+.g16{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));column-gap:2px;position:relative}
+.g16 .gr{font-size:10.5px;font-weight:700;border-top:1px solid var(--ink);padding-top:2px;margin-bottom:4px;letter-spacing:.06em}
+.g16 .mo{font-family:var(--num);font-size:14px;text-align:center;line-height:1.3;border-bottom:1px solid var(--line2);padding-bottom:3px}
+.g16 .mo.cur{background:var(--ink);color:#fff}
+.g16 .rl{grid-column:1/-1;font-size:12px;font-weight:700;line-height:1.5;margin-top:12px}
+.g16 .rl small{font-weight:400;color:var(--sub)}
+.g16 .bar{height:18px;margin-top:4px;position:relative}
+.g16 .bar.m{background:repeating-linear-gradient(-45deg,var(--c) 0 2px,transparent 2px 6px);border:1px solid var(--c)}
+.g16 .bar.k{background:var(--c)}
+.g16 .bar.pt{width:18px;justify-self:start}
+.g16 .tx{font-size:11px;line-height:1.4;color:var(--sub);margin-top:2px;white-space:nowrap}
+
+/* 季節の扉 */
+.season{border-top:1px solid var(--line)}
+.photo{position:relative;margin:0;background:#222;aspect-ratio:3/2;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
+.photo.on canvas{opacity:1}
+.credit{font-size:11px;color:var(--sub);padding:6px 20px 0;line-height:1.6}
+.shead{padding:26px 20px 6px;position:relative}
+.shead .no{display:flex;align-items:baseline;gap:10px;font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--c)}
+.shead .no b{font-family:var(--num);font-weight:400;font-size:46px;letter-spacing:-.02em;line-height:1}
+.shead h2{text-wrap:balance;font-size:30px;font-weight:900;line-height:1.35;margin-top:6px}
+.shead .span{font-size:13px;color:var(--sub);margin-top:4px}
+.shead .lead{margin-top:14px;font-size:15.5px}
+.shead .cnt{margin-top:14px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--sub)}
+.shead .cnt i{flex:1;height:3px;background:var(--line);position:relative;overflow:hidden}
+.shead .cnt i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:var(--c);transition:width .3s}
+
+/* 月 */
+.month{display:grid;grid-template-columns:70px minmax(0,1fr);gap:0 14px;padding:24px 20px 26px;border-top:1px solid var(--line);position:relative;scroll-margin-top:12px}
+.month .mn{border-top:4px solid var(--c);padding-top:6px}
+.month .mn b{display:block;font-family:var(--num);font-weight:400;font-size:54px;line-height:.95;letter-spacing:-.04em}
+.month .mn b small{font-family:var(--jp);font-size:14px;font-weight:700;letter-spacing:0;margin-left:1px}
+.month .mn span{display:block;font-size:12px;font-weight:700;margin-top:6px;color:var(--c)}
+.month h3{text-wrap:balance;font-size:19px;font-weight:900;line-height:1.5;padding-top:4px}
+.month .here{display:none;font-size:11px;font-weight:700;letter-spacing:.1em;background:#e0a21a;color:#14171d;padding:1px 8px;margin-bottom:6px;width:max-content}
+.month.cur{background:var(--t)}
+.month.cur .here{display:block}
+.todo{list-style:none;margin-top:10px}
+.todo li{border-top:1px dotted var(--line2)}
+.todo li:first-child{border-top:0}
+.todo label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;cursor:pointer;font-size:15px;line-height:1.75}
+.todo input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin-top:5px;border:1.5px solid var(--c);background:#fff;display:grid;place-items:center;cursor:pointer;border-radius:0}
+.todo input:checked{background:var(--c)}
+.todo input:checked::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-1px) rotate(-45deg)}
+.todo input:checked+span{color:var(--sub);text-decoration:line-through;text-decoration-color:var(--line2)}
+.fact{margin-top:12px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;font-size:13.5px;line-height:1.75}
+.fact .tag.k{background:var(--c)}
+.fact .tag.m{border-color:var(--c);color:var(--c)}
+.go{display:block;margin-top:12px;font-size:13.5px;font-weight:700;text-decoration:none;line-height:1.6}
+.go::before{content:"→ ";color:var(--c)}
+.go small{font-weight:400;color:var(--sub)}
+
+/* 分かれ道の図 */
+.fork{margin:6px 20px 0;padding:18px 0 4px;border-top:2px solid var(--ink)}
+.fork .t{font-size:13px;font-weight:700;letter-spacing:.06em}
+.fork svg{margin-top:10px;width:100%;height:auto}
+.fork .cap{font-size:12.5px;color:var(--sub);line-height:1.7;margin-top:8px}
+
+/* ひとことで */
+.sum{padding:44px 20px 40px;background:var(--paper2);border-top:1px solid var(--line)}
+.sum .big{font-size:24px;font-weight:900;line-height:1.55;margin-top:8px}
+.sum ol{list-style:none;margin-top:22px;counter-reset:s;border-top:1px solid var(--ink)}
+.sum li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.75}
+.sum li::before{content:counter(s);font-family:var(--num);font-size:30px;line-height:1}
+.sum .ask{margin-top:24px;font-size:16px;font-weight:700;line-height:1.8}
+
+/* 最後の案内：メッシュの面 */
+.cta{position:relative;background:var(--m-year);color:#fff;padding:36px 20px 30px;overflow:hidden}
+.cta::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.55;mix-blend-mode:overlay;pointer-events:none}
+.cta>*{position:relative;z-index:1}
+.cta h2{font-size:24px;font-weight:900;line-height:1.5;margin-top:6px}
+.cta .lbl{color:rgba(255,255,255,.8)}
+.cta p{font-size:14.5px;margin-top:12px;line-height:1.85}
+.cta .opt{margin-top:18px;border-top:1px solid rgba(255,255,255,.5)}
+.cta .opt div{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.3)}
+.cta .opt b{display:block;font-size:16px}
+.cta .opt span{display:block;font-size:13px;opacity:.9;line-height:1.7;margin-top:2px}
+.btn-line{display:block;margin-top:20px;background:#06c755;color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:15px 12px;font-size:16px;line-height:1.5}
+.btn-line small{display:block;font-size:12px;font-weight:500;opacity:.95}
+.cta .sm{font-size:12px;opacity:.85;margin-top:10px}
+
+/* 出典 */
+.sources{padding:30px 20px 34px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.75;color:var(--sub)}
+.sources h2{font-size:13px;letter-spacing:.12em;color:var(--ink);margin-bottom:10px}
+.sources ol{padding-left:1.4em}
+.sources li{margin-top:6px}
+.sources p{margin-top:12px}
+.backs{padding:0 20px 24px}
+.btn.ghost{display:block;text-align:center;border:1px solid var(--ink);padding:12px;text-decoration:none;font-weight:700;font-size:14px}
+footer.end{background:#14171d;color:#c9ced5;font-size:12px;line-height:1.8;padding:26px 20px 30px}
+footer.end b{display:block;color:#fff;font-size:14px}
+footer.end a{color:#fff}
+.totop{display:inline-block;margin-top:10px}
+.sitelinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:14px}
+
+@media (min-width:600px){
+  .cover{padding:56px 44px 40px}.sec,.month,.shead,.now,.sum,.cta,.sources,.backs{padding-left:44px;padding-right:44px}
+  .credit{padding-left:44px}.fork{margin-left:44px;margin-right:44px}
+  .month{grid-template-columns:96px minmax(0,1fr);gap:0 24px}.month .mn b{font-size:68px}
+}
+@media (prefers-reduced-motion:reduce){.cover{animation:none}}
+</style>
+<link rel="stylesheet" href="/sheet.css?v=2">
+<link rel="stylesheet" href="/next.css">
+</head>
+<body>
+<canvas id="sumi" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress"></div>
+<div class="page" id="top">
+<header class="topbar"><a class="brand" href="/">まるごとゼミ<small>総合型選抜9年選手運営</small></a><nav class="snav" aria-label="季節"><a href="#s1" data-nav="s1">冬</a><a href="#s2" data-nav="s2">春</a><a href="#s3" data-nav="s3">夏</a><a href="#s4" data-nav="s4">秋</a><a href="#s5" data-nav="s5">冬</a></nav></header>
+
+<section class="cover">
+  <p class="kick"><b>年内入試カレンダー</b><span>Dec. — Mar.</span></p>
+  <h1><small>総合型選抜・学校推薦型選抜</small><span class="l1">年内入試は</span><span class="l2"><em>「高3の夏から」</em></span><span class="l3">じゃない。</span></h1>
+  <div class="bign"><b>16</b><span>か月。高2の12月から、<br>合格発表と入学手続まで。</span></div>
+  <p class="dek">9月に出願するなら、書類を書く時間は夏しかありません。その夏に書く「材料」は、もっと前の季節にしか集められない。このページは、高2の冬から高3の3月までを月ごとに区切り、その月にやることだけを並べました。季節が変わったら、また開いてください。</p>
+  <div class="meta"><span>読む時間 約9分</span><span>高2・高3・保護者</span><span>2026.12.03 時点</span></div>
+</section>
+
+<section class="now" aria-labelledby="nowh">
+  <h2 id="nowh">あなたは、いま何年生？</h2>
+  <div class="seg" role="group" aria-label="学年"><button type="button" data-g="1">高1</button><button type="button" data-g="2">高2</button><button type="button" data-g="3">高3</button></div>
+  <p class="nowres" id="nowres" aria-live="polite"><span class="muted">選ぶと、今月の位置に印がつきます。選んだ学年とチェックは、この端末にだけ残ります。</span></p>
+</section>
+
+<section class="sec" id="k0">
+  <span class="lbl">Prologue</span>
+  <h2 class="hd">なぜ、高3の夏に始めると<br>間に合わないのか</h2>
+  <p>高3の7月。部活が終わって、さあ志望理由書を書こうとする。ところが、書くことがない。「なぜこの学部か」を聞かれても、調べたのは大学のサイトの1ページだけ。活動の記録も、読んだ本も、手元に残っていない。</p>
+  <p>総合型選抜の出願は、早い大学で<strong>9月1日</strong>から始まります。<sup class="r"><a href="#src1">1</a></sup> 7月に書き始めたら、残りは2か月。そのあいだに、材料を集め、書き、直し、面接の練習までしなければなりません。</p>
+  <p>書類は、夏に書けば間に合います。でも、<strong>書類に書く中身は、夏には作れません。</strong>気になった問い、読んだ本、話を聞いた人。そういう材料は、高2の冬から春にかけてしか貯まらないからです。</p>
+  <p class="note">※冒頭の場面は、よくある相談をもとにした創作例です。</p>
+
+  <div class="legend" aria-label="このページの印の読み方">
+    <div><span class="tag k">決まり</span><span>文部科学省の実施要項などで決まっていること。右肩の数字が、ページの最後の出典の番号です。</span></div>
+    <div><span class="tag m">目安</span><span>大学や高校によって違うこと、指導の経験からの目安。かならず志望校の募集要項と、高校の先生に確かめてください。</span></div>
+  </div>
+
+  <div class="gantt" role="img" aria-label="16か月の全体図。高2の12月から5月は材料集めと志望校選び、5月から8月は書類づくり、9月1日以降に総合型選抜の出願、11月1日以降に総合型選抜の合格発表と学校推薦型選抜の出願、12月1日以降に学校推薦型選抜の合格発表、1月に共通テスト、2月から3月に一般選抜。">
+    <div class="g16" id="g16">
+      <div class="gr" style="grid-column:1/5">高2</div><div class="gr" style="grid-column:5/17">高3</div>
+      <div class="mo">12</div><div class="mo">1</div><div class="mo">2</div><div class="mo">3</div><div class="mo">4</div><div class="mo">5</div><div class="mo">6</div><div class="mo">7</div><div class="mo">8</div><div class="mo">9</div><div class="mo">10</div><div class="mo">11</div><div class="mo">12</div><div class="mo">1</div><div class="mo">2</div><div class="mo">3</div>
+      <div class="rl">材料を集める・志望校を絞る <small>目安</small></div>
+      <div class="bar m" style="grid-column:1/7;--c:var(--s2)"></div>
+      <div class="rl">書類を書く・話す練習 <small>目安</small></div>
+      <div class="bar m" style="grid-column:6/10;--c:var(--s3)"></div>
+      <div class="rl">総合型選抜 <small>決まり</small></div>
+      <div class="bar k" style="grid-column:10/13;--c:var(--s4)"></div>
+      <div class="tx" style="grid-column:10/17">9/1〜出願　11/1〜発表</div>
+      <div class="rl">学校推薦型選抜 <small>決まり</small></div>
+      <div class="bar k" style="grid-column:12/14;--c:var(--s4)"></div>
+      <div class="tx" style="grid-column:8/17;text-align:right">11/1〜出願　12/1〜発表</div>
+      <div class="rl">一般選抜（参考） <small>決まり</small></div>
+      <div class="bar k" style="grid-column:14/15;--c:var(--s5)"></div><div class="bar k" style="grid-column:15/17;--c:#80868f"></div>
+      <div class="tx" style="grid-column:7/17;text-align:right">1月 共通テスト　2/1〜3/25 試験</div>
+    </div>
+    <p class="cap">図1　16か月の全体図。塗りつぶしは文部科学省の実施要項で決まっている期間、斜線は目安。<sup class="r"><a href="#src1">1</a></sup> 期間は「この日より前にはやらない」という決まりで、実際の日程は大学ごとに違います。</p>
+  </div>
+</section>
+
+<!-- SEASON 1 -->
+<section class="season" id="s1" data-ch="s1" style="--c:var(--s1);--t:var(--s1t)">
+  <figure class="photo gl"><img src="/img/calendar/w1.jpg" width="1200" height="800" alt="雪の積もった住宅街の通りと、空を横切る電線" loading="eager" decoding="async"></figure>
+  <p class="credit">Photo: Natalie Su / Unsplash</p>
+  <div class="shead">
+    <p class="no"><b>01</b>WINTER</p>
+    <h2>材料を集める冬</h2>
+    <p class="span">高2の12月 → 2月</p>
+    <p class="lead">まだ何も書かなくていい季節です。そのかわり、書くための材料を全部ノートに出しておきます。</p>
+    <p class="cnt"><span data-cnt="s1">0 / 0</span><i></i></p>
+  </div>
+
+  <article class="month" id="m0" data-i="0" style="--t:var(--s1t)">
+    <div class="mn"><b>12<small>月</small></b><span>高2</span></div>
+    <div><p class="here">いまここ</p><h3>自分の「材料」を、1枚に書き出す</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-k="0a"><span>部活、委員会、探究の授業、校外の活動。やったことを、うまくいかなかったことも含めてノート1枚に全部書く。</span></label></li>
+        <li><label><input type="checkbox" data-k="0b"><span>2学期の成績表から、自分の評定平均を計算しておく。</span></label></li>
+        <li><label><input type="checkbox" data-k="0c"><span>冬休みに、本を1冊だけ最後まで読む。読み終えたら、閉じて中身を思い出して書く。</span></label></li>
+      </ul>
+      <div class="fact"><span class="tag k">決まり</span><span>調査書の評定平均（学習成績の状況）は、評定の合計を評定の数で割り、小数第2位を四捨五入した数字です。<sup class="r"><a href="#src1">1</a></sup></span></div>
+      <a class="go" href="/giho/hyotei">評定平均をザクザク稼ぐ方法 <small>考具・約13分</small></a>
+      <a class="go" href="/giho/dokusho">科学的な読書の仕方 <small>考具・約11分</small></a>
+    </div>
+  </article>
+
+  <article class="month" id="m1" data-i="1" style="--t:var(--s1t)">
+    <div class="mn"><b>1<small>月</small></b><span>高2</span></div>
+    <div><p class="here">いまここ</p><h3>学部を「名前」で選ばない</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-k="1a"><span>気になる学部を3つ挙げて、それぞれ「何を学ぶところか」を自分の言葉で一文にする。</span></label></li>
+        <li><label><input type="checkbox" data-k="1b"><span>ニュースを1日1本、見出しと「なぜ気になったか」だけメモする習慣をつける。</span></label></li>
+        <li><label><input type="checkbox" data-k="1c"><span>1学年上の先輩の受験を、近くで見ておく。いつ何に追われていたかを聞いてみる。</span></label></li>
+      </ul>
+      <div class="fact"><span class="tag m">目安</span><span>経営学部と商学部、社会学部と社会福祉学部。名前が似ていても、学ぶ中身と求める人物像はかなり違います。</span></div>
+      <a class="go" href="/shindan">あなたにぴったり学部診断 <small>16問・約3分</small></a>
+      <a class="go" href="/jiji/">時事解説 ゼロから時事 <small>時事</small></a>
+    </div>
+  </article>
+
+  <article class="month" id="m2" data-i="2" style="--t:var(--s1t)">
+    <div class="mn"><b>2<small>月</small></b><span>高2</span></div>
+    <div><p class="here">いまここ</p><h3>「問い」の種を、一つ決める</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-k="2a"><span>12月に書き出した材料と、1月のニュースのメモを見比べる。何度も出てくるテーマに丸をつける。</span></label></li>
+        <li><label><input type="checkbox" data-k="2b"><span>丸をつけたテーマを「なぜ〜なのか？」という問いの形で一文にする。これが志望理由の芯になる。</span></label></li>
+        <li><label><input type="checkbox" data-k="2c"><span>英語の資格を出願に使うかもしれないなら、受ける回を決めて申し込む。</span></label></li>
+        <li><label><input type="checkbox" data-k="2d"><span>学年末テスト。高2の成績は、調査書にそのまま載る。</span></label></li>
+      </ul>
+      <div class="fact"><span class="tag m">目安</span><span>英語の資格の結果は、出願のときに証明書が必要になる大学が多くあります。結果が出るまでの期間を逆算して、高3の夏までに受け終えるつもりで。</span></div>
+      <a class="go" href="/giho/fukugan">知的複眼思考法 <small>問いの立て方・約17分</small></a>
+    </div>
+  </article>
+</section>
+
+<!-- SEASON 2 -->
+<section class="season" id="s2" data-ch="s2" style="--c:var(--s2);--t:var(--s2t)">
+  <figure class="photo gl"><img src="/img/calendar/sp.jpg" width="960" height="640" alt="満開の桜の下、寺の山門へ続く参道を歩く人" loading="lazy" decoding="async"></figure>
+  <p class="credit">Photo: HANVIN CHEONG / Unsplash</p>
+  <div class="shead">
+    <p class="no"><b>02</b>SPRING</p>
+    <h2>志望校を絞る春</h2>
+    <p class="span">高2の3月 → 高3の5月</p>
+    <p class="lead">大学を「入れそうか」ではなく「自分の問いを持ち込めるか」で選ぶ季節です。先生に相談を始めるのも、この季節。</p>
+    <p class="cnt"><span data-cnt="s2">0 / 0</span><i></i></p>
+  </div>
+
+  <article class="month" id="m3" data-i="3" style="--t:var(--s2t)">
+    <div class="mn"><b>3<small>月</small></b><span>高2</span></div>
+    <div><p class="here">いまここ</p><h3>去年の募集要項を、先に読む</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-k="3a"><span>気になる大学の、前の年度の募集要項を読む。出願資格（評定、英語の資格、活動）と、選考の中身（書類、小論文、面接、プレゼン）を表にする。</span></label></li>
+        <li><label><input type="checkbox" data-k="3b"><span>春休みのオープンキャンパスか模擬授業に、1つ行く。</span></label></li>
+        <li><label><input type="checkbox" data-k="3c"><span>2月に決めた問いについて、本か論文を1本読む。</span></label></li>
+      </ul>
+      <div class="fact"><span class="tag m">目安</span><span>新しい年度の募集要項が出るのは、多くの大学で高3の初夏から夏にかけて。それまでは前の年度の要項で、入試の形をつかみます。</span></div>
+      <a class="go" href="/hondana/">攻略の手引き 本棚 <small>大学・方式ごとの対策資料・無料</small></a>
+    </div>
+  </article>
+
+  <article class="month" id="m4" data-i="4" style="--t:var(--s2t)">
+    <div class="mn"><b>4<small>月</small></b><span>高3</span></div>
+    <div><p class="here">いまここ</p><h3>先生に「年内で受けたい」と言う</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-k="4a"><span>担任か進路の先生に、総合型選抜や学校推薦型選抜を考えていると伝える。</span></label></li>
+        <li><label><input type="checkbox" data-k="4b"><span>候補を5〜8校に絞り、方式・出願期間・試験日・併願できるかを1枚の表にまとめる。</span></label></li>
+        <li><label><input type="checkbox" data-k="4c"><span>保護者に、受け方と費用（受験料、入学金の納め時）を話しておく。</span></label></li>
+      </ul>
+      <div class="fact"><span class="tag k">決まり</span><span>学校推薦型選抜は、出身高校の校長の推薦をもとに選ぶ方式です。<sup class="r"><a href="#src1">1</a></sup> 推薦をもらうには、高校の中の選考（校内選考）を通ることが多いので、早めに伝えるほど有利です。</span></div>
+    </div>
+  </article>
+
+  <article class="month" id="m5" data-i="5" style="--t:var(--s2t)">
+    <div class="mn"><b>5<small>月</small></b><span>高3</span></div>
+    <div><p class="here">いまここ</p><h3>志望理由の骨組みを、400字で</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-k="5a"><span>「なぜその問いか → 大学で何を学ぶか → その先どうしたいか」を、400字で一度書いてみる。下手でいい。</span></label></li>
+        <li><label><input type="checkbox" data-k="5b"><span>いまやっている活動を、日付・やったこと・気づいたことの3行で記録しはじめる。</span></label></li>
+        <li><label><input type="checkbox" data-k="5c"><span>中間テスト。1学期の成績まで気を抜かない。</span></label></li>
+      </ul>
+      <div class="fact"><span class="tag m">目安</span><span>年内入試の調査書には、高3の1学期（前期）までの成績が載ることが多くあります。評定平均を上げられる機会は、ここが最後です。</span></div>
+      <a class="go" href="/gokui/shibou">志望理由書の極意 <small>極意・約7分</small></a>
+    </div>
+  </article>
+</section>
+
+<!-- SEASON 3 -->
+<section class="season" id="s3" data-ch="s3" style="--c:var(--s3);--t:var(--s3t)">
+  <figure class="photo gl"><img src="/img/calendar/su.jpg" width="1200" height="800" alt="夏の青い空を背に、何本もの電線が張られた電柱" loading="lazy" decoding="async"></figure>
+  <p class="credit">Photo: Red Shuheart / Unsplash</p>
+  <div class="shead">
+    <p class="no"><b>03</b>SUMMER</p>
+    <h2>書類を書き切る夏</h2>
+    <p class="span">高3の6月 → 8月</p>
+    <p class="lead">冬と春に集めた材料を、文章にする季節です。書類は一度では仕上がりません。直す回数を前提に、逆算します。</p>
+    <p class="cnt"><span data-cnt="s3">0 / 0</span><i></i></p>
+  </div>
+
+  <article class="month" id="m6" data-i="6" style="--t:var(--s3t)">
+    <div class="mn"><b>6<small>月</small></b><span>高3</span></div>
+    <div><p class="here">いまここ</p><h3>第1稿を、人に読ませる</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-k="6a"><span>志望理由書の第1稿を、字数どおりに書き上げる。</span></label></li>
+        <li><label><input type="checkbox" data-k="6b"><span>先生か、志望分野に近い大人に読んでもらい、「で、何がしたいの？」と聞かれたところに印をつける。</span></label></li>
+        <li><label><input type="checkbox" data-k="6c"><span>夏のオープンキャンパスを予約する。人気の回は早く埋まる。</span></label></li>
+      </ul>
+      <div class="fact"><span class="tag k">決まり</span><span>総合型選抜の出願は9月1日以降です。<sup class="r"><a href="#src1">1</a></sup> 6月のはじめから数えて、出願まで約3か月です。</span></div>
+    </div>
+  </article>
+
+  <article class="month" id="m7" data-i="7" style="--t:var(--s3t)">
+    <div class="mn"><b>7<small>月</small></b><span>高3</span></div>
+    <div><p class="here">いまここ</p><h3>今年の募集要項を、すぐ読む</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-k="7a"><span>今年度の募集要項が出たら、その日のうちに読む。去年からの変更点に印をつける。</span></label></li>
+        <li><label><input type="checkbox" data-k="7b"><span>オープンキャンパスで、先生か学生に1つ質問する。調べれば分かることは聞かない。</span></label></li>
+        <li><label><input type="checkbox" data-k="7c"><span>学校推薦型を受けるなら、校内選考の申し込み時期と必要なものを先生に確かめる。</span></label></li>
+        <li><label><input type="checkbox" data-k="7d"><span>期末テスト。</span></label></li>
+      </ul>
+      <div class="fact"><span class="tag m">目安</span><span>校内選考の時期と方法は、高校によってまったく違います。夏休み前に申し込みを締め切る高校もあります。</span></div>
+      <a class="go" href="/giho/interview">インタビューの技法 <small>聞き方・約7分</small></a>
+    </div>
+  </article>
+
+  <article class="month" id="m8" data-i="8" style="--t:var(--s3t)">
+    <div class="mn"><b>8<small>月</small></b><span>高3</span></div>
+    <div><p class="here">いまここ</p><h3>第3稿まで直して、声に出す</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-k="8a"><span>志望理由書を第3稿まで直す。最後は声に出して読み、つかえる文を短くする。</span></label></li>
+        <li><label><input type="checkbox" data-k="8b"><span>面接とプレゼンの練習を始める。書いた内容を、紙を見ずに2分で話せるか。</span></label></li>
+        <li><label><input type="checkbox" data-k="8c"><span>小論文を課す大学なら、過去の問題で週2本書く。</span></label></li>
+        <li><label><input type="checkbox" data-k="8d"><span>調査書・推薦書を先生にお願いする日を決める。発行には日数がかかる。</span></label></li>
+      </ul>
+      <div class="fact"><span class="tag k">決まり</span><span>総合型選抜と学校推薦型選抜では、志望理由書や活動報告書など、受験生本人が書く資料を必ず選考に使うことになっています。<sup class="r"><a href="#src1">1</a></sup> 書類は「出せばいい」ものではありません。</span></div>
+      <a class="go" href="/giho/presentation">プレゼンの技法 <small>考具・約6分</small></a>
+    </div>
+  </article>
+</section>
+
+<!-- SEASON 4 -->
+<section class="season" id="s4" data-ch="s4" style="--c:var(--s4);--t:var(--s4t)">
+  <figure class="photo gl"><img src="/img/calendar/au.jpg" width="1080" height="720" alt="黄色く色づいた銀杏並木が続く大通り" loading="lazy" decoding="async"></figure>
+  <p class="credit">Photo: Alex Mesmer / Unsplash</p>
+  <div class="shead">
+    <p class="no"><b>04</b>AUTUMN</p>
+    <h2>出願して、本番の秋</h2>
+    <p class="span">高3の9月 → 11月</p>
+    <p class="lead">出して、受けて、結果を待つ。待つあいだに、次の一手を用意しておく季節です。</p>
+    <p class="cnt"><span data-cnt="s4">0 / 0</span><i></i></p>
+  </div>
+
+  <article class="month" id="m9" data-i="9" style="--t:var(--s4t)">
+    <div class="mn"><b>9<small>月</small></b><span>高3</span></div>
+    <div><p class="here">いまここ</p><h3>締切の3日前に、出す</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-k="9a"><span>出願期間、ネット出願の登録期限、「必着」か「消印有効」かを、志望校ごとに確かめる。</span></label></li>
+        <li><label><input type="checkbox" data-k="9b"><span>締切の3日前には出し終える。最後の日は、思わぬ不備が見つかる日。</span></label></li>
+        <li><label><input type="checkbox" data-k="9c"><span>出した書類のコピーを手元に残す。面接は、その書類から聞かれる。</span></label></li>
+      </ul>
+      <div class="fact"><span class="tag k">決まり</span><span>総合型選抜の願書の受付は、9月1日より前にはできません。<sup class="r"><a href="#src1">1</a></sup> 実際の出願期間は大学ごとに違い、9月から11月まで散らばっています。</span></div>
+    </div>
+  </article>
+
+  <article class="month" id="m10" data-i="10" style="--t:var(--s4t)">
+    <div class="mn"><b>10<small>月</small></b><span>高3</span></div>
+    <div><p class="here">いまここ</p><h3>2次選考の、本番</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-k="10a"><span>面接、小論文、プレゼン、口頭試問。自分の書類を読み返し、どこを深く聞かれても答えられるようにする。</span></label></li>
+        <li><label><input type="checkbox" data-k="10b"><span>前日に、会場までの道と持ち物を確かめる。オンラインなら、カメラと通信も。</span></label></li>
+        <li><label><input type="checkbox" data-k="10c"><span>学校推薦型を受けるなら、推薦書の内容を先生とすり合わせる。</span></label></li>
+      </ul>
+      <a class="go" href="/giho/kincho">面接前の緊張をほぐす、科学的な方法 <small>考具・約8分</small></a>
+    </div>
+  </article>
+
+  <article class="month" id="m11" data-i="11" style="--t:var(--s4t)">
+    <div class="mn"><b>11<small>月</small></b><span>高3</span></div>
+    <div><p class="here">いまここ</p><h3>発表を待ちながら、次の出願</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-k="11a"><span>総合型選抜の結果を確かめる。合格なら、入学手続の締切を書き出す。</span></label></li>
+        <li><label><input type="checkbox" data-k="11b"><span>学校推薦型選抜を受けるなら、出願と試験。</span></label></li>
+        <li><label><input type="checkbox" data-k="11c"><span>どちらの結果でも、一般選抜の勉強は止めない。</span></label></li>
+      </ul>
+      <div class="fact"><span class="tag k">決まり</span><span>総合型選抜の合格発表は11月1日以降。学校推薦型選抜の願書の受付も、11月1日以降です。<sup class="r"><a href="#src1">1</a></sup></span></div>
+    </div>
+  </article>
+</section>
+
+<!-- SEASON 5 -->
+<section class="season" id="s5" data-ch="s5" style="--c:var(--s5);--t:var(--s5t)">
+  <figure class="photo gl"><img src="/img/calendar/w2.jpg" width="1200" height="800" alt="雪の降る夜、駅のホームに入ってくる電車" loading="lazy" decoding="async"></figure>
+  <p class="credit">Photo: Julien / Unsplash</p>
+  <div class="shead">
+    <p class="no"><b>05</b>WINTER</p>
+    <h2>結果と、その先の冬</h2>
+    <p class="span">高3の12月 → 3月</p>
+    <p class="lead">受かっても、落ちても、やることがあります。夏に書いた書類は、ここで終わりではありません。</p>
+    <p class="cnt"><span data-cnt="s5">0 / 0</span><i></i></p>
+  </div>
+
+  <article class="month" id="m12" data-i="12" style="--t:var(--s5t)">
+    <div class="mn"><b>12<small>月</small></b><span>高3</span></div>
+    <div><p class="here">いまここ</p><h3>合否で、道を分ける</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-k="12a"><span>学校推薦型選抜の結果を確かめる。</span></label></li>
+        <li><label><input type="checkbox" data-k="12b"><span>合格したら、入学手続と入学前の課題を確かめる。課題の本は、年内に手に入れる。</span></label></li>
+        <li><label><input type="checkbox" data-k="12c"><span>まだ決まっていなければ、共通テストと一般選抜に切り替える。志望理由書で考えたことは、一般選抜の面接や小論文でも使える。</span></label></li>
+      </ul>
+      <div class="fact"><span class="tag k">決まり</span><span>学校推薦型選抜の合格発表は12月1日以降で、一般選抜の試験の10日前までに行います。<sup class="r"><a href="#src1">1</a></sup></span></div>
+    </div>
+  </article>
+
+  <div class="fork">
+    <p class="t">図2　年内入試の結果が出たら</p>
+    <svg viewBox="0 0 360 236" role="img" aria-label="結果が出たら、合格なら入学手続と入学前の課題、そして入学準備へ。不合格なら、次の年内入試の出願か、共通テストと一般選抜へ。どちらの道でも、志望理由書で考えたことは面接と小論文で使える。">
+      <g font-family="Noto Sans JP, sans-serif">
+        <rect x="0" y="94" width="72" height="48" fill="#16181d"/>
+        <text x="36" y="114" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">結果が</text>
+        <text x="36" y="132" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">出た</text>
+        <path d="M72 118 H92 V46 H146 M92 118 V190 H146" fill="none" stroke="#16181d" stroke-width="2"/>
+        <text x="100" y="40" font-size="11" font-weight="700" fill="#16181d">合格</text>
+        <text x="100" y="184" font-size="11" font-weight="700" fill="#16181d">不合格</text>
+        <rect x="146" y="22" width="214" height="48" fill="#fdfcf8" stroke="#16181d" stroke-width="1.5"/>
+        <text x="156" y="43" font-size="13" font-weight="700" fill="#16181d">入学手続・入学前の課題</text>
+        <text x="156" y="61" font-size="10.5" fill="#545a63">締切は大学ごと。保護者と一緒に確認</text>
+        <rect x="146" y="166" width="214" height="48" fill="#fdfcf8" stroke="#16181d" stroke-width="1.5"/>
+        <text x="156" y="187" font-size="13" font-weight="700" fill="#16181d">次の年内入試か、一般選抜へ</text>
+        <text x="156" y="205" font-size="10.5" fill="#545a63">書いた書類は、面接と小論文で再利用</text>
+        <rect x="104" y="98" width="256" height="40" fill="#e9eaed"/>
+        <text x="232" y="123" font-size="12" font-weight="700" fill="#16181d" text-anchor="middle">どちらの道でも、夏の書類が生きる</text>
+      </g>
+    </svg>
+    <p class="cap">専願（合格したら必ず入学する約束）で受けた方式は、合格したらほかを受けないのが原則です。出願する前に、募集要項で確かめておきます。</p>
+  </div>
+
+  <article class="month" id="m13" data-i="13" style="--t:var(--s5t)">
+    <div class="mn"><b>1<small>月</small></b><span>高3</span></div>
+    <div><p class="here">いまここ</p><h3>共通テスト</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-k="13a"><span>共通テストを使う方式を受けるなら、当日の受験票と会場を確かめる。</span></label></li>
+        <li><label><input type="checkbox" data-k="13b"><span>年内で合格した人は、入学前の課題を進める。大学の勉強は、もう始まっている。</span></label></li>
+      </ul>
+      <div class="fact"><span class="tag k">決まり</span><span>共通テストは1月中旬の土日。2027年1月の試験（令和9年度）は1月16日・17日です。<sup class="r"><a href="#src2">2</a></sup> 出願は前の年の9月中旬から10月はじめなので、受けるかもしれない人は秋のうちに出しておきます。</span></div>
+    </div>
+  </article>
+
+  <article class="month" id="m14" data-i="14" style="--t:var(--s5t)">
+    <div class="mn"><b>2<small>月</small></b><span>高3</span></div>
+    <div><p class="here">いまここ</p><h3>一般選抜の山場</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-k="14a"><span>一般選抜を受けるなら、試験日と合格発表日、入学金の締切を1枚の表に並べる。</span></label></li>
+        <li><label><input type="checkbox" data-k="14b"><span>年内で合格した人は、一人暮らしや通学の準備を家族と相談する。</span></label></li>
+      </ul>
+      <div class="fact"><span class="tag k">決まり</span><span>大学の個別の試験は、2月1日から3月25日までの間に行います。<sup class="r"><a href="#src1">1</a></sup></span></div>
+    </div>
+  </article>
+
+  <article class="month" id="m15" data-i="15" style="--t:var(--s5t)">
+    <div class="mn"><b>3<small>月</small></b><span>高3</span></div>
+    <div><p class="here">いまここ</p><h3>3月31日を、覚えておく</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox" data-k="15a"><span>入学する大学を決め、ほかの大学に納めたお金の返還の手続きを確かめる。</span></label></li>
+        <li><label><input type="checkbox" data-k="15b"><span>この16か月で書いた材料ノートは捨てない。大学の最初のレポートで、きっと使う。</span></label></li>
+      </ul>
+      <div class="fact"><span class="tag k">決まり</span><span>3月31日までに入学を辞退すると伝えた人には、原則として、納めた授業料などを返すことになっています（入学料は別）。ただし、専願の総合型選抜や学校推薦型選抜で入学の契約をした人は対象外です。<sup class="r"><a href="#src1">1</a></sup></span></div>
+    </div>
+  </article>
+</section>
+
+<section class="sum">
+  <span class="lbl">In short</span>
+  <h2 class="hd" style="margin-bottom:0">ひとことで言うと</h2>
+  <p class="big">書類は夏に書く。<br>中身は、冬と春に集める。</p>
+  <ol>
+    <li><span>高2の冬は、書かずに集める。活動、本、ニュース、問い。</span></li>
+    <li><span>春は、去年の募集要項で入試の形をつかみ、先生に早めに伝える。</span></li>
+    <li><span>夏は、9月1日から逆算して、第3稿まで直す。</span></li>
+    <li><span>秋は、締切の3日前に出す。待つあいだに次の手を用意する。</span></li>
+    <li><span>冬は、受かっても落ちても、書いたものを次に使う。</span></li>
+  </ol>
+  <p class="ask">あなたのカレンダーで、いま空白になっている月はどこですか。</p>
+</section>
+
+<section class="cta">
+  <span class="lbl">Next step</span>
+  <h2>あなたの志望校の<br>カレンダーにする</h2>
+  <p>このページの日程は、全国の大学に共通する「決まり」と目安です。あなたの志望校の出願期間、試験日、出願資格は、大学と方式ごとに違います。</p>
+  <div class="opt">
+    <div><b>攻略の手引き（無料）</b><span>志望校・学部・受験方式の3つをLINEで送ると、その方式だけの対策資料をお渡しします。日程と出願の手順も、大学の公式資料から1冊に。</span></div>
+    <div><b>40分無料Zoom相談</b><span>いつ何をやるか、一緒に組み立てます。保護者の方も一緒にどうぞ。匿名・顔出しなしでも大丈夫です。</span></div>
+  </div>
+  <a class="btn-line" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">LINEで受け取る・相談する<small>どちらもLINEから。無料です</small></a>
+  <p class="sm">申し込みは公式LINEから。手引きと相談、どちらか一つでも受け付けています。</p>
+</section>
+
+<nav class="nz-next" aria-label="次に読む記事"><p class="nz-h">NEXT</p><p class="nz-hh">次に読むなら</p><a class="nz-c" href="/gokui/shibou"><small>出願書類・約7分</small><b>志望理由書の極意</b><span>型に流し込んだ志望理由書をやめる。夏に書く前に読んでおきたい1本。</span><i aria-hidden="true">→</i></a><a class="nz-c" href="/giho/hyotei"><small>評定・約13分</small><b>評定平均をザクザク稼ぐ方法</b><span>評定はテストの点だけで決まらない。高3の1学期まで、3つの観点で積み上げる。</span><i aria-hidden="true">→</i></a><a class="nz-c" href="/hondana/"><small>無料・14冊</small><b>攻略の手引き 本棚</b><span>大学・学部・方式ごとの対策資料。日程と出願の手順も、公式資料から。</span><i aria-hidden="true">→</i></a><a class="nz-all" href="/#read">ほかの記事をすべて見る</a></nav>
+
+<section class="sources">
+  <h2>SOURCES ／ 参考にした資料</h2>
+  <ol>
+    <li id="src1"><a href="https://www.mext.go.jp/content/20261009-mxt_daigakuc02-000052404_2.pdf" target="_blank" rel="noopener">文部科学省「令和9年度大学入学者選抜実施要項（案）」</a>：試験期日（2月1日〜3月25日）、総合型選抜（9月1日以降に出願、11月1日以降に発表）、学校推薦型選抜（11月1日以降に出願、12月1日以降で一般選抜の試験期日の10日前までに発表）、本人が記載する資料の活用、調査書の学習成績の状況の計算方法、3月31日までの入学辞退者への授業料等の返還</li>
+    <li id="src2"><a href="https://www.mext.go.jp/content/20260928-mxt_daigakuc02-000052178_5-8.pdf" target="_blank" rel="noopener">大学入試センター「令和9年度大学入学者選抜に係る大学入学共通テスト実施要項」（2026年6月2日）</a>：本試験は2027年1月16日・17日、出願は2026年9月15日〜10月2日</li>
+    <li><a href="https://www.mext.go.jp/content/20261009-mxt_daigakuc02-000052404_1.pdf" target="_blank" rel="noopener">文部科学省「令和9年度大学入学者選抜実施要項の主な変更点（案）」</a></li>
+    <li>写真：<a href="https://unsplash.com/photos/a-snow-covered-street-with-power-lines-above-it-nDBbMBUQ99o" target="_blank" rel="noopener">Natalie Su</a>、<a href="https://unsplash.com/photos/a-group-of-people-walking-across-a-bridge-under-cherry-blossom-trees-6s3zeHkiHHc" target="_blank" rel="noopener">HANVIN CHEONG</a>、<a href="https://unsplash.com/photos/power-lines-and-utility-poles-under-a-clear-blue-sky-8Ex0Xheryh0" target="_blank" rel="noopener">Red Shuheart</a>、<a href="https://unsplash.com/photos/a-street-lined-with-vibrant-yellow-trees-in-autumn-jwoEwq8jIWM" target="_blank" rel="noopener">Alex Mesmer</a>、<a href="https://unsplash.com/photos/a-train-arrives-at-the-snowy-station-in-the-night-TS3LoYlX798" target="_blank" rel="noopener">Julien</a>（いずれも Unsplash）</li>
+  </ol>
+  <p>※2026年12月3日時点の情報です。「決まり」は、いま高3の人が受けている令和9年度入試（2026年秋〜2027年春）の実施要項によります。いま高2の人が受ける令和10年度入試の実施要項は2027年に出ます。この形は毎年続いていますが、年度ごとの日付は変わるので、かならず新しい実施要項と志望校の募集要項で確かめてください。「目安」は、大学や高校によって違うことと、指導の経験から書いたものです。</p>
+</section>
+<div class="backs"><a class="btn ghost" href="/#read">記事の一覧へ戻る →</a></div>
+
+<footer class="end"><b>年内入試攻略まるごとゼミ</b>総合型選抜9年選手運営<br>© 年内入試攻略まるごとゼミ<br><a class="totop" href="#top">↑ 最初にもどる</a><nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/#gakubu">学部別の攻略法</a><a href="/#read">記事</a><a href="/tebiki">攻略の手引き</a><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a></nav></footer>
+</div>
+<script>
+(function(){
+  /* 読んだ量のバー */
+  var bar=document.getElementById('progress'),tick=false;
+  function frame(){tick=false;var h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%';}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(frame);}},{passive:true});frame();
+  /* いま読んでいる季節 */
+  if('IntersectionObserver' in window){
+    var navs=document.querySelectorAll('[data-nav]');
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.getAttribute('data-ch');navs.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-nav')===id)});}})},{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('[data-ch]').forEach(function(s){so.observe(s)});
+  }
+  function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  /* チェック（この端末にだけ残す） */
+  var done=load('nz_cal_done',{});
+  var boxes=[].slice.call(document.querySelectorAll('.todo input'));
+  function count(){['s1','s2','s3','s4','s5'].forEach(function(s){var sec=document.getElementById(s),b=sec.querySelectorAll('.todo input'),n=0;b.forEach(function(x){if(x.checked)n++;});var c=sec.querySelector('[data-cnt]');c.textContent='この季節のチェック　'+n+' / '+b.length;c.parentNode.style.setProperty('--p',(b.length?n/b.length*100:0)+'%');});}
+  boxes.forEach(function(b){var k=b.getAttribute('data-k');b.checked=!!done[k];b.addEventListener('change',function(){if(b.checked)done[k]=1;else delete done[k];save('nz_cal_done',done);count();});});
+  count();
+  /* いまの学年 → 今月の位置 */
+  var res=document.getElementById('nowres'),btns=[].slice.call(document.querySelectorAll('.seg button'));
+  var mos=[].slice.call(document.querySelectorAll('#g16 .mo'));
+  var NAMES=['高2の12月','高2の1月','高2の2月','高2の3月','高3の4月','高3の5月','高3の6月','高3の7月','高3の8月','高3の9月','高3の10月','高3の11月','高3の12月','高3の1月','高3の2月','高3の3月'];
+  function idx(g,m){
+    if(g===2){if(m===12)return 0;if(m<=3)return m;return -1;}
+    if(g===3){if(m>=4)return m;return 12+m;}
+    return -1;
+  }
+  function mark(i){
+    document.querySelectorAll('.month.cur').forEach(function(x){x.classList.remove('cur');});
+    mos.forEach(function(x,j){x.classList.toggle('cur',j===i);});
+    if(i>=0){var el=document.getElementById('m'+i);el.classList.add('cur');}
+  }
+  function pick(g){
+    btns.forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-g')===g);});
+    var m=new Date().getMonth()+1,i=idx(g,m);
+    if(i>=0){mark(i);var left=15-i;
+      res.innerHTML='いまは<b>'+NAMES[i]+'</b>。'+(left>0?'3月の入学手続まで、あと'+left+'か月。':'最後の月です。')+'<br><a href="#m'+i+'">今月のページへ ↓</a>';}
+    else{mark(-1);
+      res.innerHTML=(g===1?'高1なら、まだ始まっていません。このカレンダーは<b>高2の12月</b>から。いまは、気になったことをメモしておくだけで十分です。':'高2の'+m+'月なら、スタートは<b>今年の12月</b>。それまでは、気になったことをメモしておくだけで十分です。')+'<br><a href="#m0">最初の月を見ておく ↓</a>';}
+    save('nz_cal_grade',g);
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){pick(+b.getAttribute('data-g'));});});
+  var g0=load('nz_cal_grade',0);if(g0)pick(g0);
+})();
+</script>
+<script src="/script.js?v=2"></script>
+<script src="/t.js" defer></script>
+<script>
+/* スクロールと連動するグリッチ（写真だけ。文字や図解にはかけない） */
+(function(){
+  var figs=[].slice.call(document.querySelectorAll('.photo.gl'));
+  if(!figs.length)return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CW=720,CH=480,items=[];
+  function chan(src,ci){var c=document.createElement('canvas');c.width=CW;c.height=CH;var x=c.getContext('2d');x.drawImage(src,0,0,CW,CH);var d=x.getImageData(0,0,CW,CH),a=d.data;for(var i=0;i<a.length;i+=4){if(ci!==0)a[i]=0;if(ci!==1)a[i+1]=0;if(ci!==2)a[i+2]=0;}x.putImageData(d,0,0);return c;}
+  function setup(f){
+    var img=f.querySelector('img');
+    var cv=document.createElement('canvas');cv.width=CW;cv.height=CH;cv.setAttribute('aria-hidden','true');
+    f.insertBefore(cv,img.nextSibling);
+    var it={f:f,img:img,cv:cv,cx:cv.getContext('2d'),ch:null,vis:false,seed:Math.random()*1000};
+    function ready(){try{it.ch=[chan(img,0),chan(img,1),chan(img,2)];f.classList.add('on');draw(it,reduce?.3:.16,0);}catch(e){}}
+    if(img.complete&&img.naturalWidth)ready();else img.addEventListener('load',ready);
+    items.push(it);return it;
+  }
+  function rnd(it,k){var x=Math.sin(it.seed+k*12.9898)*43758.5453;return x-Math.floor(x);}
+  function draw(it,amt,t){
+    if(!it.ch)return;var c=it.cx;
+    c.globalCompositeOperation='source-over';c.fillStyle='#000';c.fillRect(0,0,CW,CH);
+    c.globalCompositeOperation='lighter';
+    var s=amt*26;
+    c.drawImage(it.ch[0],s,0);c.drawImage(it.ch[1],0,0);c.drawImage(it.ch[2],-s*.8,s*.15);
+    c.globalCompositeOperation='source-over';
+    var n=Math.round(2+amt*12);
+    for(var i=0;i<n;i++){
+      var k=i+Math.floor(t/90);
+      var y=rnd(it,k)*CH,h=2+rnd(it,k+7)*(6+amt*34),dx=(rnd(it,k+3)-.5)*(10+amt*160);
+      c.drawImage(it.cv,0,y,CW,h,dx,y,CW,h);
+    }
+    if(amt>.45){c.globalAlpha=.18*amt;c.fillStyle=rnd(it,t|0)>.5?'#e0a21a':'#9fc0d6';c.fillRect(0,rnd(it,(t|0)+1)*CH,CW,2+amt*6);c.globalAlpha=1;}
+  }
+  figs.forEach(setup);
+  if(reduce||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){items.forEach(function(it){if(it.f===e.target)it.vis=e.isIntersecting;});});},{rootMargin:'80px 0px'});
+  items.forEach(function(it){io.observe(it.f);});
+  var lastY=window.scrollY,vel=0,amt=.16,run=false;
+  function loop(t){
+    var y=window.scrollY,dy=Math.abs(y-lastY);lastY=y;
+    vel=vel*.82+dy*.18;
+    var target=Math.min(1,.14+vel/38);
+    amt+=(target-amt)*.25;
+    var any=false;
+    items.forEach(function(it){if(!it.vis)return;any=true;
+      var r=it.f.getBoundingClientRect(),mid=(r.top+r.height/2)/innerHeight;
+      var edge=Math.min(1,Math.abs(mid-.5)*1.6);
+      draw(it,Math.min(1,amt+edge*.35),t);});
+    if(any&&(vel>.3||Math.abs(target-amt)>.01)){requestAnimationFrame(loop);}else{run=false;}
+  }
+  function kick(){if(!run){run=true;requestAnimationFrame(loop);}}
+  addEventListener('scroll',kick,{passive:true});
+  kick();
+})();
+</script>
+<script src="/next.js" defer></script>
+<script src="/tabbar.js" defer></script>
+</body>
+</html>

@@ -3,6 +3,7 @@
   var by={};NZ.forEach(function(x){by[x.p]=x;});
   // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
   var F={
+    '/jiji/jinko':['jiji-jinko','時事解説「人口減少・少子化編」',1],
     '/calendar':['calendar','年内入試カレンダー',1],
     '/gokui/shibou':['gokui-shibou','志望理由書の極意',0],
     '/giho/logic':['giho-logic','ロジカルシンキング',1],

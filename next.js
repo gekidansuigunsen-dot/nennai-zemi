@@ -11,7 +11,7 @@
     var TH = { '/gokui/shibou': 'gokui-shibou', '/giho/kincho': 'giho-kincho', '/giho/dokusho': 'giho-dokusho',
       '/giho/interview': 'giho-interview', '/giho/presentation': 'giho-presentation', '/hondana/': 'hondana',
       '/shindan': 'shindan', '/hou': 'hou', '/jiji/': 'jiji', '/kokusai': 'kokusai', '/#gakubu': 'gakubu',
-      '/calendar': 'calendar', '/giho/fukugan': 'giho-fukugan', '/giho/hyotei': 'giho-hyotei', '/giho/logic': 'giho-logic', '/jiji/sensou': 'jiji-sensou', '/column/beikoku-ao': 'column-beikoku-ao', '/column/gutai-chusho': 'column-gutai-chusho', '/column/oya': 'column-oya', '/column/kaibou': 'column-kaibou' };
+      '/calendar': 'calendar', '/giho/fukugan': 'giho-fukugan', '/giho/hyotei': 'giho-hyotei', '/giho/logic': 'giho-logic', '/jiji/sensou': 'jiji-sensou', '/jiji/gender': 'jiji-gender', '/column/beikoku-ao': 'column-beikoku-ao', '/column/gutai-chusho': 'column-gutai-chusho', '/column/oya': 'column-oya', '/column/kaibou': 'column-kaibou' };
     function thumb(href) { var k = TH[href]; return k ? '/og/thumb/' + k + '.jpg' : ''; }
     items.forEach(function (a) {
       var src = thumb(a.getAttribute('href'));

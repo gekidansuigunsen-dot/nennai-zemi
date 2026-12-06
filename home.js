@@ -4,6 +4,7 @@
   // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
   var F={
     '/calendar':['calendar','年内入試カレンダー',1],
+    '/jiji/gender':['jiji-gender','時事解説「ジェンダー・多様性」',1],
     '/gokui/shibou':['gokui-shibou','志望理由書の極意',0],
     '/giho/logic':['giho-logic','ロジカルシンキング',1],
     '/giho/hyotei':['giho-hyotei','評定平均をザクザク稼ぐ方法',1],

@@ -10,13 +10,27 @@ const json = (o, status = 200) => new Response(JSON.stringify(o), {
   status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }
 });
 
-export async function onRequestGet({ request, env }) {
+export async function onRequestGet(ctx) {
+  try { return await handle(ctx); }
+  catch (e) {
+    const msg = String(e && e.message || e);
+    return json({ error: /limit/i.test(msg) ? 'limit' : 'db' }, 503);
+  }
+}
+
+async function handle({ request, env, waitUntil }) {
   const key = request.headers.get('X-Key') || '';
   const row = await env.DB.prepare("SELECT v FROM config WHERE k = 'keyhash'").first();
   if (!key || !row || (await sha256(key)) !== row.v) return json({ error: 'forbidden' }, 403);
 
   const url = new URL(request.url);
   const days = Math.max(0, Math.min(365, parseInt(url.searchParams.get('days') || '7', 10) || 0));
+  // 同じ期間の集計は2分間使い回す（データベースの読み取り回数を抑えるため）
+  const cache = caches.default;
+  const ck = new Request('https://stats-cache.internal/v1?days=' + days);
+  const hit = await cache.match(ck);
+  if (hit) return json(await hit.json());
+
   const now = Date.now();
   const since = days === 0 ? '0000-00-00' : jstDay(now - (days - 1) * 86400000);
   const chartSince = jstDay(now - 29 * 86400000);
@@ -41,7 +55,7 @@ export async function onRequestGet({ request, env }) {
   titles.results.forEach(r => { titleOf[r.path] = r.title; });
   pages.results.forEach(p => { p.title = titleOf[p.path] || ''; });
 
-  return json({
+  const out = {
     days, since, today: jstDay(now),
     totals: tot.results[0],
     daily: daily.results,
@@ -56,5 +70,7 @@ export async function onRequestGet({ request, env }) {
     navs: navs.results,
     depth: depth.results[0],
     tabs: tabs.results,
-  });
+  };
+  waitUntil(cache.put(ck, new Response(JSON.stringify(out), { headers: { 'Cache-Control': 'max-age=120' } })));
+  return json(out);
 }

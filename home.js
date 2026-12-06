@@ -6,6 +6,7 @@
     '/jiji/jinko':['jiji-jinko','時事解説「人口減少・少子化編」',1],
     '/jiji/kiko':['jiji-kiko','時事解説「気候の今をデータで知ろう」',1],
     '/calendar':['calendar','年内入試カレンダー',1],
+    '/jiji/gender':['jiji-gender','時事解説「ジェンダー・多様性」',1],
     '/gokui/shibou':['gokui-shibou','志望理由書の極意',0],
     '/column/ai':['column-ai','AIの線は、大学が引いている。',1],
     '/giho/logic':['giho-logic','ロジカルシンキング',1],

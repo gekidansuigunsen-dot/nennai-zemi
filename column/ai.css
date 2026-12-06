@@ -48,7 +48,7 @@ h2,h3,.big,.final .qa p,.three b,.steps b,.cover .q{text-wrap:balance}
 .cover .q{font-family:var(--hd);font-weight:700;font-size:clamp(17px,4.9vw,24px);line-height:1.6;margin:46px 0 18px;color:#f4f4f2}
 .cover .line{position:relative;height:0;border-top:3px solid var(--y);margin:0 -22px}
 .cover .line span{position:absolute;right:22px;top:-26px;font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.2em;color:var(--y)}
-.cover h1{font-family:var(--hd);font-weight:900;font-size:clamp(40px,12.4vw,80px);line-height:1.12;letter-spacing:-.02em;margin:22px 0 0}
+.cover h1{font-family:var(--hd);font-weight:900;font-size:clamp(36px,10.6vw,72px);line-height:1.12;letter-spacing:-.02em;margin:22px 0 0}
 .cover h1 span{display:block}
 .cover .sub{margin:26px 0 0;font-size:13.5px;line-height:1.8;color:#e1e1de;max-width:30em}
 .dekwrap{padding:26px 22px 6px}

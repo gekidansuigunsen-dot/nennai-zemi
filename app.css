@@ -226,3 +226,4 @@ img{max-width:100%}
 .tk-zm{display:flex;align-items:center;gap:14px;padding:6px 0 2px}
 .tk-zm img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .tk-zm p{margin:0;font-family:var(--f-min);font-size:1rem;line-height:1.7}
+.fi.jhub{margin:10px 0 4px;padding:16px 16px;border:0;border-radius:14px;background:#14121c;color:#fff}.fi.jhub .hl{margin:0;color:#fff}.fi.jhub .mt{color:rgba(255,255,255,.78)}

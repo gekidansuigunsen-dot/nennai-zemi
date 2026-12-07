@@ -52,6 +52,10 @@
   var JJ=[['/jiji/kodomo','2026/12/07'],['/jiji/gender','2026/12/06'],['/jiji/jinko','2026/12/06'],['/jiji/kiko','2026/12/03'],['/jiji/sensou','2026/11/29'],['/jiji/ai','2026/11/26']];
   var jrow=document.getElementById('jrow');
   if(jrow)jrow.innerHTML=JJ.filter(function(j){return by[j[0]];}).map(function(j){var p=j[0];return '<a class="js-c" href="'+p+'"><img src="'+cover(p)+'" alt="" width="960" height="504" loading="lazy"><b>'+head(p).replace(/^時事解説「(.*)」$/,'$1')+'</b><small>'+by[p].m+'・'+j[1]+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></a>';}).join('')+'<a class="js-c js-more" href="/jiji/"><span>時事解説を<br>すべて見る</span></a>';
+  // 記事：「新着記事」の棚（トップのカタログ catalog.js に載った日＝公開日。新しい記事はここの先頭に足す）
+  var NW=[['/design','2026/12/08'],['/hoiku','2026/12/07'],['/yakugaku','2026/12/07'],['/jiji/kodomo','2026/12/07'],['/jiji/gender','2026/12/06'],['/jiji/jinko','2026/12/06'],['/column/ai','2026/12/06'],['/giho/logic','2026/12/05']];
+  var nrow=document.getElementById('nrow');
+  if(nrow)nrow.innerHTML=NW.filter(function(j){return by[j[0]];}).map(function(j){var p=j[0];return '<a class="js-c" href="'+p+'"><img src="'+cover(p)+'" alt="" width="960" height="504" loading="lazy"><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+j[1]+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></a>';}).join('');
   // 記事：1列の大きな表紙のフィード＋絞り込み
   // 近日公開の予告（押せないカード）
   var SOON=[['gokui','小論文の極意','段落の組み立て方、時間内に書き切る練習、学部ごとの頻出テーマ'],['gokui','面接の極意','想定質問と答えの軸、深掘り質問への返し方、オンライン面接の注意点']];
@@ -60,10 +64,13 @@
   chips.innerHTML=C.map(function(c){return '<button data-c="'+c[0]+'">'+c[1]+'</button>';}).join('');
   function render(){[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.getAttribute('data-c')===cur);});
     var jb=document.getElementById('jb');if(jb){jb.hidden=true;if(jb.parentNode)jb.parentNode.removeChild(jb);}window.NZ_JB=window.NZ_JB||jb;
+    var nb=document.getElementById('nb');if(nb){nb.hidden=true;if(nb.parentNode)nb.parentNode.removeChild(nb);}window.NZ_NB=window.NZ_NB||nb;
     if(cur==='note'){renderNote();return;}
     var LIST=cur==='all'?['/gokui/shibou'].concat(Object.keys(F).filter(function(p){return p!=='/gokui/shibou'&&by[p].c!=='jiji';})):Object.keys(F).filter(function(p){return by[p].c===cur;});
     feed.innerHTML=(cur==='jiji'?'<a class="js-top" href="/jiji/">時事解説のまとめページへ<span>なんのための時事か・語り方の3つの作法 →</span></a>':'')+LIST.map(function(p,i){return item(p,false,i);}).join('')+SOON.filter(function(x){return cur==='all'||x[0]===cur;}).map(function(x){return '<div class="fi soon" aria-disabled="true"><span class="sc"><i>COMING SOON</i><b>'+x[1]+'</b></span><span class="hl"><span class="nw sn">近日公開</span>'+x[1]+'</span><span class="mt">'+NZ_CAT[x[0]]+'・'+x[2]+'</span></div>';}).join('');
-    var J=window.NZ_JB;if(J&&cur==='all'){var cs=feed.querySelectorAll('.fi');var at=cs[3]||null;feed.insertBefore(J,at);J.hidden=false;}}
+    var J=window.NZ_JB;if(J&&cur==='all'){var cs=feed.querySelectorAll('.fi');var at=cs[3]||null;feed.insertBefore(J,at);J.hidden=false;}
+    // 新着記事の棚は、時事の棚からさらに記事3本あと（7本目の前）。最初の画面と時事の棚の位置は変えない
+    var N=window.NZ_NB;if(N&&cur==='all'){var cs2=feed.querySelectorAll('.fi');var at2=cs2[6]||null;feed.insertBefore(N,at2);N.hidden=false;}}
   // note：運営者のnoteの記事（/api/note がRSSから返す。押すとnoteが開く）
   var NOTE=null,NOTE_URL='https://note.com/sougougataao';
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}

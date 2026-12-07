@@ -3,6 +3,7 @@
   var by={};NZ.forEach(function(x){by[x.p]=x;});
   // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
   var F={
+    '/jiji/kodomo':['jiji-kodomo','時事解説「子どもの貧困編」',1],
     '/jiji/jinko':['jiji-jinko','時事解説「人口減少・少子化編」',1],
     '/jiji/kiko':['jiji-kiko','時事解説「気候の今をデータで知ろう」',1],
     '/calendar':['calendar','年内入試カレンダー',1],

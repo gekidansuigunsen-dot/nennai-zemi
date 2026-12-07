@@ -226,28 +226,19 @@ img{max-width:100%}
 .tk-zm{display:flex;align-items:center;gap:14px;padding:6px 0 2px}
 .tk-zm img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .tk-zm p{margin:0;font-family:var(--f-min);font-size:1rem;line-height:1.7}
-/* 記事タブの上の「ゼロから時事」バナー（無料特典の舞台と同じ、粒子の入ったグラデーションに白文字。表紙5枚を重ねて見せる） */
-.jb{position:relative;display:block;overflow:hidden;isolation:isolate;margin:8px 12px 14px;padding:20px 20px 18px;border-radius:22px;color:#fff;text-decoration:none;background:#2a1f63;box-shadow:0 14px 34px -18px rgba(30,10,80,.6);-webkit-tap-highlight-color:transparent}
-.jb[hidden]{display:none}
-.jb::before{content:"";position:absolute;inset:-40%;z-index:-2;background:radial-gradient(circle at 20% 24%,#ff6a4d 0,transparent 30%),radial-gradient(circle at 80% 28%,#5b4bff 0,transparent 34%),radial-gradient(circle at 34% 82%,#1aa6b8 0,transparent 30%),radial-gradient(circle at 84% 84%,#ff4f9a 0,transparent 26%);animation:jbDrift 18s ease-in-out infinite alternate}
-.jb::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-size:180px 180px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .18 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-@keyframes jbDrift{0%{transform:translate(0,0) rotate(0) scale(1)}50%{transform:translate(4%,-3%) rotate(8deg) scale(1.06)}100%{transform:translate(-4%,3%) rotate(-6deg) scale(1)}}
-.jb-k{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.16em}
-.jb-k::before{content:"";width:18px;height:1px;background:#fff}
-.jb-k i{font-style:normal;opacity:.6}
-.jb-h{display:block;margin:12px 0 0;font-family:var(--f-min);font-weight:600;font-size:clamp(1.5rem,7.2vw,1.9rem);line-height:1.38;letter-spacing:.04em;text-shadow:0 2px 18px rgba(30,10,80,.25)}
-.jb-h span{display:inline-block}
-.jb-deck{position:relative;display:block;height:clamp(150px,44vw,200px);margin:14px -4px 0}
-.jb-deck img{position:absolute;width:58%;height:auto;aspect-ratio:960/504;object-fit:cover;border-radius:6px;box-shadow:0 16px 28px -10px rgba(20,8,60,.6),0 0 0 1px rgba(255,255,255,.18);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.jb-deck .c1{left:0;top:40%;transform:rotate(-9deg);z-index:1}
-.jb-deck .c2{left:10%;top:6%;transform:rotate(-4deg);z-index:2}
-.jb-deck .c3{left:42%;top:0;transform:rotate(5deg);z-index:3}
-.jb-deck .c4{left:44%;top:44%;transform:rotate(8deg);z-index:4}
-.jb-deck .c5{left:21%;top:34%;transform:rotate(-1deg);z-index:5}
-.jb:active .jb-deck img{transform:rotate(0) scale(.98)}
-.jb-f{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.4)}
-.jb-t{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.74rem;font-weight:700;line-height:1.5;letter-spacing:.04em}
-.jb-t small{display:block;font-size:.66rem;font-weight:500;opacity:.85}
-.jb-go{flex:none;padding:9px 14px;border-radius:999px;background:#fff;color:#2a1f63;font-size:.78rem;font-weight:800;letter-spacing:.06em}
-@media (prefers-reduced-motion:reduce){.jb::before{animation:none}}
+/* 記事タブの上の「ゼロから時事」の棚（NewsPicksの特集の棚が手本：見出し＋1行＋＞、下に表紙カードを横に並べる） */
+.js-shelf{margin:8px 12px 14px;padding:18px 0 20px;border-radius:18px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px -16px rgba(20,40,80,.4)}
+.js-shelf[hidden]{display:none}
+.js-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px 0 16px;color:var(--ink);text-decoration:none}
+.js-hd b{display:block;font-size:1.32rem;font-weight:800;letter-spacing:.04em;line-height:1.35}
+.js-hd small{display:block;margin-top:4px;font-size:.76rem;color:#6b7280;letter-spacing:.02em;line-height:1.5}
+.js-hd svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.js-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:16px 16px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.js-row::-webkit-scrollbar{display:none}
+.js-c{flex:0 0 74%;scroll-snap-align:start;color:var(--ink);text-decoration:none;min-width:0}
+.js-c img{display:block;width:100%;height:auto;aspect-ratio:960/504;object-fit:cover;border-radius:8px}
+.js-c b{display:block;margin-top:10px;font-size:.98rem;font-weight:800;line-height:1.55;letter-spacing:.02em}
+.js-c small{display:block;margin-top:4px;font-size:.74rem;color:#6b7280}
+.js-more{flex-basis:34%;display:flex;align-items:flex-start}
+.js-more span{display:grid;place-items:center;width:100%;aspect-ratio:7/8;border-radius:8px;background:rgba(20,23,31,.06);font-size:.82rem;font-weight:800;text-align:center;line-height:1.6}
+.js-c:active{opacity:.75}

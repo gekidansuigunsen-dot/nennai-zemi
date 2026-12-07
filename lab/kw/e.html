@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>試作E 言葉をたどる｜学部別キーワード辞典</title>
+<meta name="theme-color" content="#cfe8f2">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
+<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/lab/kw/kw.css">
+<style>
+.e-hero{padding:22px 20px 20px;margin:12px 0 0}
+.e-hero small{font-family:var(--f-lat);font-size:.74rem;letter-spacing:.32em;opacity:.9}
+.e-hero h1{margin:4px 0 4px;font-family:var(--f-min);font-weight:600;font-size:clamp(1.5rem,7vw,2.2rem);letter-spacing:.08em;line-height:1.45}
+.e-hero p{margin:0 0 14px;font-size:.8rem;line-height:1.8}
+.tabs4{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px}
+.tabs4::-webkit-scrollbar{display:none}
+.tabs4 button{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.tabs4 button.on{background:#fff;color:var(--ink)}
+.cloud{display:flex;flex-wrap:wrap;gap:8px 8px;margin:18px 0 0}
+.cloud button{border:0;background:none;color:#fff;font:inherit;font-family:var(--f-min);font-weight:600;cursor:pointer;padding:2px 2px;line-height:1.4;border-bottom:1px solid rgba(255,255,255,.55);transition:opacity .2s}
+.cloud button.s3{font-size:1.25rem}.cloud button.s2{font-size:1rem}.cloud button.s1{font-size:.86rem;opacity:.85}
+.cloud button.dn{opacity:.4;border-bottom-style:dashed}
+
+.chain{position:relative;margin:26px 0 0;padding-left:26px}
+.chain::before{content:"";position:absolute;left:9px;top:8px;bottom:30px;width:2px;background:linear-gradient(180deg,rgba(20,23,31,.25),rgba(20,23,31,.08))}
+.step{position:relative;background:rgba(255,255,255,.95);border-radius:18px;padding:16px 16px 16px;margin:0 0 18px;animation:pop .55s cubic-bezier(.2,1.2,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.step::before{content:"";position:absolute;left:-23px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 4px rgba(255,255,255,.8)}
+.step .via{display:inline-block;margin:0 0 6px;font-size:.66rem;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--dot);border-radius:999px;padding:2px 9px}
+.step .tg{font-size:.68rem;letter-spacing:.12em;color:var(--ink-2)}
+.step .tg .stars{color:#c08a1e}
+.step h2{margin:0 0 8px;font-family:var(--f-min);font-size:1.4rem;font-weight:600;letter-spacing:.06em;line-height:1.4}
+.ryo{display:flex;gap:10px;align-items:flex-start}
+.ryo img{width:32px;height:32px;border-radius:50%;flex:0 0 auto}
+.ryo p{margin:0;font-family:var(--f-min);font-size:1.02rem;font-weight:600;line-height:1.75}
+.step h3{margin:16px 0 8px;font-size:.72rem;font-weight:700;letter-spacing:.16em;color:var(--ink-2)}
+.nx{display:flex;flex-wrap:wrap;gap:8px}
+.nx button{display:flex;flex-direction:column;align-items:flex-start;padding:8px 12px;border-radius:12px;border:1px solid var(--hair);background:#fff;font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:background .2s}
+.nx button small{font-size:.6rem;color:var(--ink-2)}
+.nx button b{font-family:var(--f-min);font-size:.94rem}
+.nx button i{font-style:normal;font-size:.58rem;font-weight:700;color:#fff;border-radius:999px;padding:0 7px;margin-top:3px}
+.nx button.pk{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nx button.pk small{color:rgba(255,255,255,.7)}
+.step.past .nx button:not(.pk){opacity:.45}
+.step .lk{display:inline-block;margin-top:12px;font-size:.76rem;font-weight:700;border-bottom:1px solid currentColor}
+.sum{padding:20px 18px;margin:6px 0 0}
+.sum small{font-family:var(--f-lat);font-size:.72rem;letter-spacing:.3em}
+.sum h2{margin:4px 0 8px;font-family:var(--f-min);font-size:1.3rem;font-weight:600;line-height:1.6;letter-spacing:.06em}
+.sum .path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8rem;margin:0 0 14px}
+.sum .path span{padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.6)}
+.sum a{display:block;margin:8px 0 0;padding:12px 14px;border-radius:999px;background:#fff;color:var(--ink);font-size:.84rem;font-weight:700;text-align:center}
+.sum a.o{background:rgba(255,255,255,.14);color:#fff;border:1px solid #fff}
+.reset{display:block;margin:14px auto 0;border:0;background:none;font:inherit;font-size:.76rem;color:var(--ink-2);text-decoration:underline;cursor:pointer}
+@media (min-width:1024px){
+  .e-wrap{display:grid;grid-template-columns:400px minmax(0,1fr);gap:40px;align-items:start}
+  .e-side{position:sticky;top:20px}
+  .chain{margin-top:12px}
+}
+</style>
+</head>
+<body>
+<canvas id="sumi" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="kw-top"><a href="/lab/kw/">← 一覧へ</a><span class="tag">試作E・言葉をたどる</span></div>
+<main class="kw-main" id="note">
+ <div class="e-wrap">
+ <div class="e-side">
+  <div class="e-hero grain-st" id="hero">
+   <small>KEYWORD TRAIL</small>
+   <h1>学部別キーワード辞典</h1>
+   <p>気になる言葉を1つ押すと、そこから次の言葉へ。たどった道が下に残っていきます。</p>
+   <div class="tabs4" id="tabs"></div>
+   <div class="cloud" id="cloud"></div>
+  </div>
+ </div>
+ <div>
+  <div class="chain" id="chain"></div>
+  <div id="sumw"></div>
+  <p class="note-proto"><b>試作です。</b>4学部×15語だけ入れています。説明は用語集シートの文言そのままです。言葉どうしのつながりと「心理学から見ると」などの短い見出し、最後の一言は、形を見せるために私が仮に付けたものです。</p>
+ </div>
+ </div>
+</main>
+<script src="/lab/kw/kw2-data.js"></script>
+<script>
+(function(){
+ var G={keizai:'経済',shakai:'社会',shinri:'心理',kokusai:'国際'},C={keizai:'#e0582e',shakai:'#5a3df0',shinri:'#8b3fd9',kokusai:'#1f4fd8'};
+ var COL={'１':'新しい教育','２':'EUの光と影'};
+ var by={};KW2.forEach(function(w){by[w.t]=w;});
+ var N={};KE.forEach(function(e){(N[e[0]]=N[e[0]]||[]).push([e[1],e[2]]);(N[e[1]]=N[e[1]]||[]).push([e[0],e[2]]);});
+ var f='keizai',path=[];
+ var $=function(i){return document.getElementById(i);};
+ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ $('tabs').innerHTML=Object.keys(KF).map(function(k){return '<button data-f="'+k+'">'+KF[k][0]+'</button>';}).join('');
+ function side(){[].forEach.call($('tabs').children,function(b){b.classList.toggle('on',b.dataset.f===f);});
+  $('hero').setAttribute('data-g',G[f]);
+  var seen={};path.forEach(function(p){seen[p[0]]=1;});
+  $('cloud').innerHTML=KW2.filter(function(w){return w.f===f;}).sort(function(a,b){return b.s-a.s;}).map(function(w){return '<button class="s'+w.s+(seen[w.t]?' dn':'')+'" data-t="'+esc(w.t)+'">'+esc(w.t)+'</button>';}).join('');}
+ function step(t,via,i){var w=by[t],nb=N[t]||[],nxt=path[i+1];
+  return '<div class="step'+(nxt?' past':'')+'" style="--dot:'+C[w.f]+'" data-i="'+i+'">'+(via?'<span class="via">'+esc(via)+'</span>':'')+
+   '<div class="tg">'+KF[w.f][0]+'の言葉　<span class="stars">'+'★★★'.slice(0,w.s)+'</span></div><h2>'+esc(w.t)+'</h2>'+
+   '<div class="ryo"><img src="/favicon.png" alt=""><p>'+esc(w.d)+'</p></div>'+
+   '<h3>ここから、どこへ行く？</h3><div class="nx">'+nb.map(function(x){var o=by[x[0]];return '<button data-t="'+esc(o.t)+'" data-v="'+esc(x[1])+'" class="'+(nxt&&nxt[0]===o.t?'pk':'')+'"><small>'+esc(x[1])+'</small><b>'+esc(o.t)+'</b>'+(o.f!==w.f?'<i style="background:'+C[o.f]+'">'+KF[o.f][0]+'の言葉</i>':'')+'</button>';}).join('')+'</div>'+
+   (w.c&&COL[w.c]?'<a class="lk" href="#" onclick="return false">コラム「'+COL[w.c]+'」を読む →</a><br>':'')+
+   '<a class="lk" href="'+KF[w.f][1]+'">'+KF[w.f][0]+'の攻略法を読む →</a></div>';}
+ function render(scroll){
+  $('chain').innerHTML=path.map(function(p,i){return step(p[0],p[1],i);}).join('');
+  var fs=[];path.forEach(function(p){var g=by[p[0]].f;if(fs.indexOf(g)<0)fs.push(g);});
+  $('sumw').innerHTML=path.length>=3?'<div class="sum grain-st" data-g="'+G[by[path[path.length-1][0]].f]+'"><small>YOUR TRAIL</small><h2>'+path.length+'語たどって、'+fs.length+'つの学部をまたぎました。</h2><div class="path">'+fs.map(function(g){return '<span>'+KF[g][0]+'</span>';}).join('→')+'</div>'+
+   (fs.length>1?'<p style="margin:0 0 6px;font-size:.82rem;line-height:1.8">学部の境目は、思っているよりずっとあいまい。気になった学部をのぞいてみよう。</p>':'')+
+   fs.map(function(g,i){return '<a class="'+(i?'o':'')+'" href="'+KF[g][1]+'">'+KF[g][0]+'の攻略法へ →</a>';}).join('')+'<a class="o" href="/shindan">学部診断で確かめる →</a></div><button class="reset" id="rs">はじめからたどり直す</button>':(path.length?'<button class="reset" id="rs">はじめからたどり直す</button>':'');
+  var rs=$('rs');if(rs)rs.onclick=function(){path=[];render();side();scrollTo({top:0,behavior:'smooth'});};
+  side();
+  if(scroll){var last=$('chain').lastElementChild;if(last){var y=last.getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:'smooth'});}}}
+ $('chain').onclick=function(e){var b=e.target.closest('.nx button');if(!b)return;var i=+b.closest('.step').dataset.i;path=path.slice(0,i+1);path.push([b.dataset.t,b.dataset.v]);render(true);};
+ $('cloud').onclick=function(e){var b=e.target.closest('button');if(!b)return;path=[[b.dataset.t,'']];render(true);};
+ $('tabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;f=b.dataset.f;side();};
+ render();
+ if(location.hash==='#demo'){path=[['行動経済学',''],['確証バイアス','心理学から見ると'],['フィルターバブル','心理学から見ると'],['エコチェンバー現象','起きる仕組み']];render();}
+})();
+</script>
+<script src="/script.js"></script>
+<script src="/tabbar.js" defer></script>
+</body>
+</html>

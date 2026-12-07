@@ -7,7 +7,7 @@
     '/hoiku':['hoiku','学部別「こども・保育学部って何するところ？」',1],
     '/yakugaku':['yakugaku','学部別「薬学部って何するところ？」',1],
     '/jiji/kodomo':['jiji-kodomo2','時事解説「子どもの貧困編」',1],
-    '/jiji/jinko':['jiji-jinko','時事解説「人口減少・少子化編」',1],
+    '/jiji/jinko':['jiji-jinko2','時事解説「人口減少・少子化編」',1],
     '/jiji/kiko':['jiji-kiko','時事解説「気候の今をデータで知ろう」',1],
     '/calendar':['calendar','年内入試カレンダー',1],
     '/jiji/gender':['jiji-gender','時事解説「ジェンダー・多様性」',1],

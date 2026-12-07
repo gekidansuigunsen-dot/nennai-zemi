@@ -10,7 +10,7 @@ window.NZ = [
   { p: '/giho/interview', t: 'インタビューの技法', h: '調べればわかることは聞かない。探究や活動実績に効く聞き方。', m: '約7分', c: 'giho', th: 'giho-interview', q: '調べればわかることは、聞かない。', tg: 'hanasu,kangaeru' },
   { p: '/jiji/ai', t: 'AIのニュースが止まらない', h: 'リーマン予想の証明からAI楽曲の削除まで。11月の6本を図解で。', m: '約11分', c: 'jiji', th: 'jiji', q: 'AIのニュースが、止まらない。', tg: 'ai,seido' },
   { p: '/jiji/kodomo', t: '子どもの貧困は「お金がない」だけじゃない', h: '9人に1人、自殺538人、不登校35.9万人、ヤングケアラー。6本を図解で。', m: '約16分', c: 'jiji', th: 'jiji-kodomo2', q: '子どもの貧困は「お金がない」だけじゃない。', tg: 'kodomo,kokoro,seido' },
-  { p: '/jiji/jinko', t: '人口減少は「遠い未来の話」じゃない', h: '赤ちゃん67万人、5年で309万人減。人口のニュース6本を図解で。', m: '約15分', c: 'jiji', th: 'jiji-jinko', q: '人口減少は「遠い未来の話」じゃない。', tg: 'kodomo,keizai,kankyo' },
+  { p: '/jiji/jinko', t: '人口減少は「遠い未来の話」じゃない', h: '赤ちゃん67万人、5年で309万人減。人口のニュース6本を図解で。', m: '約15分', c: 'jiji', th: 'jiji-jinko2', q: '人口減少は「遠い未来の話」じゃない。', tg: 'kodomo,keizai,kankyo' },
   { p: '/jiji/gender', t: 'ジェンダーは「女性だけの話」じゃない', h: '名字・給料・結婚・女子枠。6つのニュースを、数字と図で読む。', m: '約14分', c: 'jiji', th: 'jiji-gender', q: 'ジェンダーは「女性だけの話」じゃない。', tg: 'tayou,seido,keizai' },
   { p: '/jiji/kiko', t: '温暖化は、もう「予報」じゃない', h: '1.47℃、40℃、決裂したCOP31。2026年の気候ニュース6本をデータで。', m: '約17分', c: 'jiji', th: 'jiji-kiko', q: '温暖化は、もう「予報」じゃない。', tg: 'kankyo,sekai,keizai' },
   { p: '/jiji/sensou', t: '戦争は「遠い国の話」じゃない', h: '中東・イラン・ロシア・台湾。いまの世界を地図5枚で読む。', m: '約16分', c: 'jiji', th: 'jiji-sensou', q: '地図の上では細い線。でも、世界の「のど元」。', tg: 'sekai,seido' },

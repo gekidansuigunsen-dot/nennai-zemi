@@ -11,7 +11,7 @@
     var TH = { '/gokui/shibou': 'gokui-shibou', '/giho/kincho': 'giho-kincho', '/giho/dokusho': 'giho-dokusho',
       '/giho/interview': 'giho-interview', '/giho/presentation': 'giho-presentation', '/hondana/': 'hondana',
       '/shindan': 'shindan', '/hou': 'hou', '/jiji/ai': 'jiji', '/jiji/': 'jiji-hub', '/kokusai': 'kokusai', '/#gakubu': 'gakubu',
-      '/calendar': 'calendar', '/giho/fukugan': 'giho-fukugan', '/giho/hyotei': 'giho-hyotei', '/giho/logic': 'giho-logic', '/jiji/sensou': 'jiji-sensou', '/jiji/kiko': 'jiji-kiko', '/jiji/gender': 'jiji-gender', '/jiji/jinko': 'jiji-jinko', '/jiji/kodomo': 'jiji-kodomo', '/kenchiku': 'kenchiku', '/kango': 'kango', '/yakugaku': 'yakugaku', '/keizai': 'keizai', '/column/beikoku-ao': 'column-beikoku-ao', '/column/gutai-chusho': 'column-gutai-chusho', '/column/oya': 'column-oya', '/column/kaibou': 'column-kaibou', '/column/ai': 'column-ai' };
+      '/calendar': 'calendar', '/giho/fukugan': 'giho-fukugan', '/giho/hyotei': 'giho-hyotei', '/giho/logic': 'giho-logic', '/jiji/sensou': 'jiji-sensou', '/jiji/kiko': 'jiji-kiko', '/jiji/gender': 'jiji-gender', '/jiji/jinko': 'jiji-jinko', '/jiji/kodomo': 'jiji-kodomo', '/kenchiku': 'kenchiku', '/kango': 'kango', '/yakugaku': 'yakugaku', '/hoiku': 'hoiku', '/keizai': 'keizai', '/column/beikoku-ao': 'column-beikoku-ao', '/column/gutai-chusho': 'column-gutai-chusho', '/column/oya': 'column-oya', '/column/kaibou': 'column-kaibou', '/column/ai': 'column-ai' };
     function thumb(href) { var k = TH[href]; return k ? '/og/thumb/' + k + '.jpg' : ''; }
     items.forEach(function (a) {
       var src = thumb(a.getAttribute('href'));

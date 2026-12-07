@@ -232,7 +232,7 @@ footer a{color:var(--yellow)}
 .reads li{position:relative;padding:8px 0 8px 22px;border-bottom:1px dashed rgba(0,0,0,.25);font-size:14.5px;line-height:1.75}
 .reads li:before{content:"";position:absolute;left:2px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
 .reads .rf{margin-top:12px;font-size:14.5px;line-height:1.85}
-/* 薬学部編：亀の甲（ベンゼン環）の模様、表紙の構造式、写真のグリッチ */
+/* 薬学部編：亀の甲（ベンゼン環）の模様、表紙の構造式 */
 .cover,.chap:not(.ink),.end{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90' viewBox='0 0 52 90'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.11' stroke-width='1.2'%3E%3Cpath d='M26 0l26 15v30L26 60 0 45V15z'/%3E%3Cpath d='M26 60v30M0 45L-26 60M52 45l26 15'/%3E%3C/g%3E%3C/svg%3E");background-size:52px 90px}
 .mol{display:block;width:78%;max-width:300px;height:auto;margin:10px auto 4px}
 .mol *{stroke:#fff}
@@ -241,8 +241,6 @@ footer a{color:var(--yellow)}
 .blue .photo,.ink .photo{box-shadow:6px 6px 0 rgba(0,0,0,.3)}
 .photo.tall{aspect-ratio:4/5}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
-.photo canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
-.photo.on canvas{opacity:1}
 .photo figcaption{position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;text-shadow:0 0 3px #000;letter-spacing:.04em;z-index:2}
 .toggle{display:flex;margin:12px auto 0;border:2.5px solid var(--ink);border-radius:99px;overflow:hidden;width:max-content;max-width:100%;background:#fff}
 .toggle button{font:inherit;font-size:13.5px;font-weight:900;padding:8px 16px;background:transparent;border:0;color:var(--ink);cursor:pointer;line-height:1.4}
@@ -296,7 +294,7 @@ footer a{color:var(--yellow)}
 <style>.sitelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.4em;margin:1.2em auto 0;padding:0;font-size:.8rem;letter-spacing:.08em;line-height:1.8}.sitelinks a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>
 <link rel="stylesheet" href="/next.css">
 </head>
-<body>
+<body class="glass">
 <canvas id="sumi" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
 <div class="bar" id="bar"></div>
 
@@ -404,7 +402,7 @@ footer a{color:var(--yellow)}
 <div class="case rv"><div class="case-h"><span>CASE</span>薬の説明書から</div><dl><dt>薬</dt><dd>血圧を下げる薬（の一部）</dd><dt>注意</dt><dd>「グレープフルーツジュースと一緒に飲まないでください」</dd><dt>ただし</dt><dd>オレンジジュースなら、ふつうは問題にならない</dd></dl><p class="case-q">同じ柑橘なのに、<br>なぜグレープフルーツだけ？</p></div>
 <div class="sp-s"></div>
 <div class="talk rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-mio"/></svg>受験生 ミオ</div><div class="bub hand">酸っぱいから、胃に悪いんじゃないですか？</div></div><div class="talk r rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-mensetsu"/></svg>面接官</div><div class="bub hand">オレンジも酸っぱいですよね。飲んだ薬は、体の中でどこを通ると思いますか？</div></div><div class="talk rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-mio"/></svg>受験生 ミオ</div><div class="bub hand">え、薬が……通る道ですか？</div></div>
-<figure class="photo gl rv"><img src="/img/yakugaku/grape.jpg" width="1000" height="667" alt="半分に切ったグレープフルーツが2つ、灰色の台の上に並んでいる" loading="lazy" decoding="async"><figcaption>Photo: charlesdeluvio / Unsplash</figcaption></figure>
+<figure class="photo rv"><img src="/img/yakugaku/grape.jpg" width="1000" height="667" alt="半分に切ったグレープフルーツが2つ、灰色の台の上に並んでいる" loading="lazy" decoding="async"><figcaption>Photo: charlesdeluvio / Unsplash</figcaption></figure>
 <p class="rv">薬学部の志望理由書でいちばん多いのが、「薬で人の役に立ちたい」「薬剤師になりたい」という言葉だけで組み立てた文章だ。でも薬学は、その前に<b>「その一粒が、体の中で何をするか」</b>を考える。</p>
 <div class="reads rv"><p class="rh">薬学部の先生なら、こう説明する</p><ul><li>飲み薬は、小腸の壁から血液に入る。小腸の壁には、<b>薬を分解する酵素（CYP3A4）</b>がある。</li><li>グレープフルーツの成分は、この<b>酵素の働きを止めてしまう</b>。</li><li>ふだんは小腸でかなり分解される薬が、分解されずに<b>どっと血液に入る</b>。</li><li>薬が<b>効きすぎて</b>、血圧が下がりすぎることがある。酵素の働きが戻るまで、およそ3日かかるとされる。</li></ul><p class="rf">1991年、カナダの研究チームが、別の目的の実験の中で偶然これに気づいた。血圧の薬をグレープフルーツジュースで飲むと、血液の中の薬の濃さが、ずっと高くなったのだ。<span class="r"><a href="#s1">1</a></span></p></div>
 <figure class="zu off rv" id="fig-curve"><svg viewBox="0 0 340 266" role="img" aria-label="血液中の薬の濃さの時間変化の模式図。ふつうに飲むと有効域におさまるが、グレープフルーツジュースで飲むと中毒域まで上がる"><rect x="30" y="16" width="300" height="68.4" fill="#f6dcdc"/><rect x="30" y="84.4" width="300" height="75.6" fill="#e3edf5"/><path d="M30 84.4H330M30 160.0H330" stroke="#6b7078" stroke-width="1" stroke-dasharray="3 3"/><text x="324" y="32" text-anchor="end" font-size="11.5" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#e0603f">副作用が出やすい濃さ</text><text x="324" y="100.4" text-anchor="end" font-size="11.5" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#15171a">ちょうど効く濃さ</text><text x="324" y="176.0" text-anchor="end" font-size="11.5" font-family="Noto Sans JP,sans-serif" fill="#6b7078">効かない濃さ</text><path d="M30 10V196H336" fill="none" stroke="#15171a" stroke-width="1.6"/><text x="24" y="46" text-anchor="end" font-size="10.5" font-family="Noto Sans JP,sans-serif" fill="#15171a">濃</text><text x="24" y="192" text-anchor="end" font-size="10.5" font-family="Noto Sans JP,sans-serif" fill="#15171a">薄</text><text x="30.0" y="212" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono,monospace" fill="#6b7078">0</text><text x="105.0" y="212" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono,monospace" fill="#6b7078">6</text><text x="180.0" y="212" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono,monospace" fill="#6b7078">12</text><text x="255.0" y="212" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono,monospace" fill="#6b7078">18</text><text x="330.0" y="212" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono,monospace" fill="#6b7078">24</text><text x="330" y="228" text-anchor="end" font-size="10.5" font-family="Noto Sans JP,sans-serif" fill="#6b7078">飲んでからの時間（時間）</text><path class="c-n" d="M30.0 196.0L33.1 169.1L36.2 151.1L39.4 139.5L42.5 132.4L45.6 128.4L48.8 126.8L51.9 126.6L55.0 127.6L58.1 129.3L61.2 131.4L64.4 133.8L67.5 136.4L70.6 139.0L73.8 141.7L76.9 144.3L80.0 146.9L83.1 149.3L86.2 151.7L89.4 154.0L92.5 156.2L95.6 158.3L98.8 160.3L101.9 162.2L105.0 164.0L108.1 165.7L111.2 167.3L114.4 168.8L117.5 170.3L120.6 171.6L123.8 172.9L126.9 174.2L130.0 175.3L133.1 176.5L136.2 177.5L139.4 178.5L142.5 179.4L145.6 180.3L148.8 181.1L151.9 181.9L155.0 182.7L158.1 183.4L161.2 184.1L164.4 184.7L167.5 185.3L170.6 185.9L173.8 186.4L176.9 186.9L180.0 187.4L183.1 187.9L186.2 188.3L189.4 188.7L192.5 189.1L195.6 189.5L198.8 189.8L201.9 190.2L205.0 190.5L208.1 190.8L211.2 191.1L214.4 191.3L217.5 191.6L220.6 191.8L223.8 192.0L226.9 192.2L230.0 192.4L233.1 192.6L236.2 192.8L239.4 193.0L242.5 193.1L245.6 193.3L248.8 193.4L251.9 193.6L255.0 193.7L258.1 193.8L261.2 193.9L264.4 194.1L267.5 194.2L270.6 194.3L273.8 194.4L276.9 194.4L280.0 194.5L283.1 194.6L286.2 194.7L289.4 194.8L292.5 194.8L295.6 194.9L298.8 194.9L301.9 195.0L305.0 195.1L308.1 195.1L311.2 195.1L314.4 195.2L317.5 195.2L320.6 195.3L323.8 195.3L326.9 195.4L330.0 195.4" fill="none" stroke="#15171a" stroke-width="2.8" stroke-linecap="round"/><path class="c-g" d="M30.0 196.0L33.1 131.5L36.2 88.3L39.4 60.4L42.5 43.3L45.6 33.9L48.8 29.8L51.9 29.5L55.0 31.8L58.1 35.8L61.2 40.9L64.4 46.7L67.5 52.9L70.6 59.2L73.8 65.6L76.9 71.9L80.0 78.1L83.1 84.0L86.2 89.8L89.4 95.3L92.5 100.5L95.6 105.5L98.8 110.3L101.9 114.8L105.0 119.1L108.1 123.2L111.2 127.1L114.4 130.8L117.5 134.3L120.6 137.5L123.8 140.7L126.9 143.6L130.0 146.4L133.1 149.1L136.2 151.6L139.4 154.0L142.5 156.2L145.6 158.3L148.8 160.4L151.9 162.3L155.0 164.1L158.1 165.8L161.2 167.4L164.4 168.9L167.5 170.4L170.6 171.7L173.8 173.0L176.9 174.3L180.0 175.4L183.1 176.5L186.2 177.6L189.4 178.6L192.5 179.5L195.6 180.4L198.8 181.2L201.9 182.0L205.0 182.8L208.1 183.5L211.2 184.1L214.4 184.8L217.5 185.4L220.6 185.9L223.8 186.5L226.9 187.0L230.0 187.5L233.1 187.9L236.2 188.4L239.4 188.8L242.5 189.2L245.6 189.5L248.8 189.9L251.9 190.2L255.0 190.5L258.1 190.8L261.2 191.1L264.4 191.3L267.5 191.6L270.6 191.8L273.8 192.1L276.9 192.3L280.0 192.5L283.1 192.7L286.2 192.8L289.4 193.0L292.5 193.2L295.6 193.3L298.8 193.5L301.9 193.6L305.0 193.7L308.1 193.8L311.2 194.0L314.4 194.1L317.5 194.2L320.6 194.3L323.8 194.4L326.9 194.4L330.0 194.5" fill="none" stroke="#e0603f" stroke-width="3" stroke-linecap="round"/><path d="M30 252h22" stroke="#15171a" stroke-width="2.8"/><text x="58" y="256" font-size="11.5" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#15171a">水で飲む</text><path class="c-g" d="M130 252h22" stroke="#e0603f" stroke-width="3"/><text class="c-g" x="158" y="256" font-size="11.5" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#e0603f">グレープフルーツジュースで飲む</text></svg><div class="toggle" role="group" aria-label="飲み方を切りかえる"><button type="button" data-v="off" aria-pressed="true">水で飲む</button><button type="button" data-v="on" aria-pressed="false">ジュースで飲む</button></div><figcaption>同じ1錠でも、飲み方で体の中の薬の濃さが変わる。「ジュースで飲む」を押すと線が出る。<span>図：オリジナル（数値を入れていない模式図）</span></figcaption></figure>
@@ -432,7 +430,7 @@ footer a{color:var(--yellow)}
 <div class="tool rv"><span class="n">③</span><h3>標的</h3><p class="one">決まった相手にくっついて働く</p><p>多くの薬は、体の中のタンパク質（受容体や酵素）にくっついて、その働きを強めたり止めたりする。鍵と鍵穴にたとえられる。形が合わなければ働かず、似た形の別の相手にくっつくと、副作用になる。</p><p class="ex">アスピリンは痛みのもとを作る酵素（COX）を止める。同じ働きで、なぜ胃が荒れるのか。</p></div>
 <div class="tool rv"><span class="n">④</span><h3>リスクとベネフィット</h3><p class="one">副作用のない薬はない</p><p>薬は、効き目（ベネフィット）が危険（リスク）を上回るときにだけ使う。その天秤の目盛りになるのが、人で効き目と安全を確かめる臨床試験（治験）のデータだ。重い病気なら強い副作用も受け入れ、軽い症状なら小さな危険も避ける。</p><p class="ex">同じ「吐き気」の副作用でも、がんの治療とかぜ薬では、受け入れられる重さがどう違うか。</p></div>
 <div class="tool rv"><span class="n">⑤</span><h3>個人差</h3><p class="one">同じ量でも、効き方は人それぞれ</p><p>年齢、体重、肝臓や腎臓の働き、遺伝子の違い、ほかに飲んでいる薬。高齢になると薬が体から出ていきにくくなり、何種類も同時に飲むと薬どうしの影響も増える。薬学は「平均の人」ではなく、目の前のこの人に合わせることを考える。</p><p class="ex">薬局で「ほかに飲んでいる薬はありますか」と聞かれるのは、なぜか。</p></div>
-<figure class="photo tall gl rv"><img src="/img/yakugaku/ptp.jpg" width="800" height="1000" alt="アルミのシートに収まった錠剤。いくつかは押し出されて空になっている" loading="lazy" decoding="async"><figcaption>Photo: Rapha Wilde / Unsplash</figcaption></figure></section>
+<figure class="photo tall rv"><img src="/img/yakugaku/ptp.jpg" width="800" height="1000" alt="アルミのシートに収まった錠剤。いくつかは押し出されて空になっている" loading="lazy" decoding="async"><figcaption>Photo: Rapha Wilde / Unsplash</figcaption></figure></section>
 <section class="sec ink center pulse"><p class="big rv">「この一粒は、<br>体の中で<br><mark>何をする？</mark>」</p><p class="after rv">と問えた瞬間、<br>君の関心は<br>薬学の学びになる。</p></section>
 
 <section class="chap" id="c3">
@@ -450,7 +448,7 @@ footer a{color:var(--yellow)}
 <div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#t-dna"/></svg><div class="yr num">2020<small>年</small></div><h3>mRNAワクチンの実用化</h3><p>新型コロナウイルスに対して、遺伝情報（mRNA）を体に届けるワクチンが使われ始めた。「分子を飲む」から「設計図を届ける」へ、薬の形が広がった。</p><span class="q">問い｜新しい形の薬を、短い期間でどう安全に確かめるか？</span></div>
 <div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#t-book"/></svg><div class="yr num">2024<small>年</small></div><h3>新しいカリキュラムが始まる</h3><p>薬学教育モデル・コア・カリキュラム（令和4年度改訂版）が、2024年度の入学生から使われている。君が入学するのは、この新しい教育の中だ。<span class="r"><a href="#s5">5</a></span></p><span class="q">問い｜これからの薬剤師に、何が求められているか？</span></div>
 </div><div class="sp"></div>
-<figure class="photo gl rv"><img src="/img/yakugaku/beaker.jpg" width="1000" height="667" alt="白い実験台の上の、ビーカーとフラスコとスポイト" loading="lazy" decoding="async"><figcaption>Photo: Hans Reniers / Unsplash</figcaption></figure>
+<figure class="photo rv"><img src="/img/yakugaku/beaker.jpg" width="1000" height="667" alt="白い実験台の上の、ビーカーとフラスコとスポイト" loading="lazy" decoding="async"><figcaption>Photo: Hans Reniers / Unsplash</figcaption></figure>
 <div class="sp-s"></div><p class="mid center rv">流れをひとことで言えば、<br><mark>「効く物質を見つける」から<br>「安全に、その人に<br>合わせて届ける」へ。</mark></p><div class="talk r rv" style="margin-top:30px"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">薬のニュースを見たら、この年表のどの問いの続きなのかを考えてみよう。</div></div></section>
 
 <section class="chap" id="c4">
@@ -476,7 +474,7 @@ footer a{color:var(--yellow)}
 </div>
 <div class="sp"></div><p class="lead center rv">創薬に興味があるなら、<br>この数字を知っておこう。</p>
 <figure class="zu rv"><svg viewBox="0 0 340 218" role="img" aria-label="新薬の研究100本のうち、各段階に進めるのは、51、46.8、25.9、6.8、3.5、承認まで3.4"><text x="104" y="18.5" text-anchor="end" font-size="12" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#15171a">研究を始める</text><rect x="112" y="4" width="170.0" height="20" fill="#15171a"/><text x="288.0" y="18.5" font-size="12.5" font-weight="600" font-family="IBM Plex Mono,monospace" fill="#15171a">100</text><text x="104" y="48.5" text-anchor="end" font-size="12" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#15171a">動物などで試す</text><rect x="112" y="34" width="86.7" height="20" fill="#15171a"/><text x="204.7" y="48.5" font-size="12.5" font-weight="600" font-family="IBM Plex Mono,monospace" fill="#15171a">51</text><text x="104" y="78.5" text-anchor="end" font-size="12" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#15171a">人で試す 第I相</text><rect x="112" y="64" width="79.6" height="20" fill="#15171a"/><text x="197.6" y="78.5" font-size="12.5" font-weight="600" font-family="IBM Plex Mono,monospace" fill="#15171a">46.8</text><text x="104" y="108.5" text-anchor="end" font-size="12" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#15171a">第II相</text><rect x="112" y="94" width="44.0" height="20" fill="#15171a"/><text x="162.0" y="108.5" font-size="12.5" font-weight="600" font-family="IBM Plex Mono,monospace" fill="#15171a">25.9</text><text x="104" y="138.5" text-anchor="end" font-size="12" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#15171a">第III相</text><rect x="112" y="124" width="11.6" height="20" fill="#15171a"/><text x="129.6" y="138.5" font-size="12.5" font-weight="600" font-family="IBM Plex Mono,monospace" fill="#15171a">6.8</text><text x="104" y="168.5" text-anchor="end" font-size="12" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#15171a">国に申請</text><rect x="112" y="154" width="6.0" height="20" fill="#15171a"/><text x="124.0" y="168.5" font-size="12.5" font-weight="600" font-family="IBM Plex Mono,monospace" fill="#15171a">3.5</text><text x="104" y="198.5" text-anchor="end" font-size="12" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#15171a">承認</text><rect x="112" y="184" width="5.8" height="20" fill="#e0603f"/><text x="123.8" y="198.5" font-size="12.5" font-weight="600" font-family="IBM Plex Mono,monospace" fill="#e0603f">3.4</text></svg><figcaption>研究を100本始めると、国に承認されるのは<b>約3.4本</b>。研究の開始から申請まで、平均で14年あまりかかった。医薬産業政策研究所の調査（2012〜2022年、日本の製薬企業22社）の段階ごとの成功確率から計算。<span class="r"><a href="#s6">6</a></span><span>図：オリジナル</span></figcaption></figure>
-<figure class="photo gl rv"><img src="/img/yakugaku/pipette.jpg" width="1000" height="667" alt="研究室の台に並んだ、液体を量りとるピペット" loading="lazy" decoding="async"><figcaption>Photo: Adam Bezer / Unsplash</figcaption></figure>
+<figure class="photo rv"><img src="/img/yakugaku/pipette.jpg" width="1000" height="667" alt="研究室の台に並んだ、液体を量りとるピペット" loading="lazy" decoding="async"><figcaption>Photo: Adam Bezer / Unsplash</figcaption></figure>
 <div class="talk rv" style="margin-top:30px"><div class="who" style="color:#fff"><svg viewBox="0 0 120 132"><use href="#c-kei"/></svg>受験生 ケイ</div><div class="bub hand">薬学部って、みんな薬剤師になるんだと思ってました。</div></div><div class="talk r rv"><div class="who" style="color:#fff"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">病院、薬局、製薬会社、行政、研究所。どの分野の問いが気になるかで、6年制か4年制かも、志望校の選び方も変わってくるよ。</div></div></section>
 
 <section class="chap" id="c5">
@@ -528,7 +526,7 @@ footer a{color:var(--yellow)}
 <p class="rv" style="margin-top:28px"><b>働く場所の6割は、薬局。</b>2024年末の薬剤師は全国で329,045人。薬局が60.0%、病院・診療所が19.2%、製薬会社などの企業が10.4%だ。<span class="r"><a href="#s12">12</a></span></p>
 <figure class="zu rv"><svg viewBox="0 0 340 246" role="img" aria-label="薬剤師の働く場所（2024年末）。薬局60.0%、病院・診療所19.2%、医薬品関係企業10.4%、行政・保健衛生2.1%、大学1.5%、介護保険施設0.4%、その他・無職6.4%"><text x="104" y="19.5" text-anchor="end" font-size="12" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#15171a">薬局</text><rect x="112" y="4" width="170.0" height="22" fill="#e0603f"/><text x="288.0" y="19.5" font-size="12.5" font-weight="600" font-family="IBM Plex Mono,monospace" fill="#e0603f">60.0%</text><text x="104" y="53.5" text-anchor="end" font-size="12" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#15171a">病院・診療所</text><rect x="112" y="38" width="54.4" height="22" fill="#15171a"/><text x="172.4" y="53.5" font-size="12.5" font-weight="600" font-family="IBM Plex Mono,monospace" fill="#15171a">19.2%</text><text x="104" y="87.5" text-anchor="end" font-size="12" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#15171a">医薬品の企業</text><rect x="112" y="72" width="29.5" height="22" fill="#15171a"/><text x="147.5" y="87.5" font-size="12.5" font-weight="600" font-family="IBM Plex Mono,monospace" fill="#15171a">10.4%</text><text x="104" y="121.5" text-anchor="end" font-size="12" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#15171a">行政・保健衛生</text><rect x="112" y="106" width="6.0" height="22" fill="#15171a"/><text x="124.0" y="121.5" font-size="12.5" font-weight="600" font-family="IBM Plex Mono,monospace" fill="#15171a">2.1%</text><text x="104" y="155.5" text-anchor="end" font-size="12" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#15171a">大学</text><rect x="112" y="140" width="4.2" height="22" fill="#15171a"/><text x="122.2" y="155.5" font-size="12.5" font-weight="600" font-family="IBM Plex Mono,monospace" fill="#15171a">1.5%</text><text x="104" y="189.5" text-anchor="end" font-size="12" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#15171a">介護保険施設</text><rect x="112" y="174" width="1.5" height="22" fill="#15171a"/><text x="119.5" y="189.5" font-size="12.5" font-weight="600" font-family="IBM Plex Mono,monospace" fill="#15171a">0.4%</text><text x="104" y="223.5" text-anchor="end" font-size="12" font-weight="700" font-family="Noto Sans JP,sans-serif" fill="#15171a">その他・無職</text><rect x="112" y="208" width="18.1" height="22" fill="#15171a"/><text x="136.1" y="223.5" font-size="12.5" font-weight="600" font-family="IBM Plex Mono,monospace" fill="#15171a">6.4%</text></svg><figcaption>薬剤師の働く場所（2024年12月末）。厚生労働省「医師・歯科医師・薬剤師統計」から。<span class="r"><a href="#s12">12</a></span><span>図：オリジナル</span></figcaption></figure>
 <p class="rv" style="margin-top:28px"><b>学費は、6年分で計算する。</b>6年制は4年制の学部より2年長い。特に私立大学では学費の総額が大きくなる。パンフレットの1年分ではなく、6年分の総額で計算して、家族と話しておこう。</p>
-<figure class="photo gl rv"><img src="/img/yakugaku/shelf.jpg" width="1000" height="667" alt="薬局の棚に並んだ、ラベルのついた薬のびん" loading="lazy" decoding="async"><figcaption>Photo: David Trinks / Unsplash</figcaption></figure>
+<figure class="photo rv"><img src="/img/yakugaku/shelf.jpg" width="1000" height="667" alt="薬局の棚に並んだ、ラベルのついた薬のびん" loading="lazy" decoding="async"><figcaption>Photo: David Trinks / Unsplash</figcaption></figure>
 <div class="sp-s"></div><p class="lead rv">いまからできること</p><ul class="todo"><li class="rv">志望校の学科が<b>6年制か4年制か</b>を、募集要項で確かめる。</li><li class="rv">志望校の<b>6年で卒業し、国家試験に合格する割合</b>を調べる。</li><li class="rv">高校の<b>化学</b>（有機化学、物質量と濃度）と<b>生物</b>（人体のしくみ）を復習しておく。</li><li class="rv">かかりつけの<b>薬局で、薬剤師さんの仕事</b>をよく見て、聞いてみる。</li><li class="rv">薬の供給不足、市販薬の乱用、新しい治療薬など、<b>薬のニュースをひとつ</b>決めて追い続ける。</li></ul></section>
 
 <section class="chap" id="c8">
@@ -581,7 +579,7 @@ footer a{color:var(--yellow)}
 .ofac .all{display:block;width:max-content;max-width:100%;margin:22px auto 0;font-size:13px;font-weight:700;color:inherit;letter-spacing:.08em}
 </style>
 <nav class="nz-next" aria-label="次に読む記事"><p class="nz-h">NEXT</p><p class="nz-hh">次に読むなら</p><a class="nz-c" href="/kango"><small>学部別・約12分</small><b>看護学部</b><span>同じ医療系でも、問いが違う。深夜2時、君ならどうする？</span><i aria-hidden="true">→</i></a><a class="nz-c" href="/gokui/shibou"><small>出願書類・約7分</small><b>志望理由書の極意</b><span>この学部で何を学びたいかを、あなたの言葉で書くために。</span><i aria-hidden="true">→</i></a><a class="nz-c" href="/shindan"><small>学部選び・16問</small><b>あなたにぴったり学部診断</b><span>ほかの学部とも迷っているなら。16問で向いている学部が分かる。</span><i aria-hidden="true">→</i></a><a class="nz-line" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener"><small>志望校・学部・方式に合わせて、ひとりずつ無料</small>「攻略の手引き」をLINEで受け取る →</a></nav>
-<nav class="ofac" aria-label="ほかの学部"><p class="oh">OTHER FACULTIES</p><h2>ほかの学部も読む</h2><ul><li><a href="/keizai">経済学部<span aria-hidden="true">→</span></a></li><li><a href="/keiei">経営学部<span aria-hidden="true">→</span></a></li><li><a href="/hou">法学部 法学科<span aria-hidden="true">→</span></a></li><li><a href="/shakai">社会学部<span aria-hidden="true">→</span></a></li><li><a href="/shinri">心理学部<span aria-hidden="true">→</span></a></li><li><a href="/kyoiku">教育学部<span aria-hidden="true">→</span></a></li><li><a href="/kokusai">国際系学部<span aria-hidden="true">→</span></a></li><li><a href="/fukushi">社会福祉学部<span aria-hidden="true">→</span></a></li><li><a href="/ds">データサイエンス<wbr>学部<span aria-hidden="true">→</span></a></li><li><a href="/kenchiku">建築学部<span aria-hidden="true">→</span></a></li><li><a href="/kango">看護学部<span aria-hidden="true">→</span></a></li></ul><a class="all" href="/#gakubu">学部別の攻略法の一覧へ →</a></nav>
+<nav class="ofac" aria-label="ほかの学部"><p class="oh">OTHER FACULTIES</p><h2>ほかの学部も読む</h2><ul><li><a href="/keizai">経済学部<span aria-hidden="true">→</span></a></li><li><a href="/keiei">経営学部<span aria-hidden="true">→</span></a></li><li><a href="/hou">法学部 法学科<span aria-hidden="true">→</span></a></li><li><a href="/shakai">社会学部<span aria-hidden="true">→</span></a></li><li><a href="/shinri">心理学部<span aria-hidden="true">→</span></a></li><li><a href="/kyoiku">教育学部<span aria-hidden="true">→</span></a></li><li><a href="/kokusai">国際系学部<span aria-hidden="true">→</span></a></li><li><a href="/fukushi">社会福祉学部<span aria-hidden="true">→</span></a></li><li><a href="/ds">データサイエンス<wbr>学部<span aria-hidden="true">→</span></a></li><li><a href="/kenchiku">建築学部<span aria-hidden="true">→</span></a></li><li><a href="/kango">看護学部<span aria-hidden="true">→</span></a></li><li><a href="/hoiku">こども・保育<wbr>学部<span aria-hidden="true">→</span></a></li></ul><a class="all" href="/#gakubu">学部別の攻略法の一覧へ →</a></nav>
 
 <footer>総合型選抜｜学部別・学問入門　薬学部編<br>監修｜総合型選抜9年選手<br>掲載書籍の版・価格は書店等で最新の情報をご確認ください。<br>登場する人物イラストはすべて架空のキャラクターです。<nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/#gakubu">学部別の攻略法</a><a href="/#jiji">思考の武器庫</a><a href="/tebiki">攻略の手引き</a><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a></nav></footer>
 </div>
@@ -605,60 +603,6 @@ footer a{color:var(--yellow)}
 </script>
 <script src="/script.js?v=2"></script>
 <script src="/t.js" defer></script>
-<script>
-/* スクロールと連動するグリッチ（写真だけ。文字や図解にはかけない） */
-(function(){
-  var figs=[].slice.call(document.querySelectorAll('.photo.gl'));
-  if(!figs.length)return;
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var items=[];
-  function chan(src,ci,CW,CH){var c=document.createElement('canvas');c.width=CW;c.height=CH;var x=c.getContext('2d');x.drawImage(src,0,0,CW,CH);var d=x.getImageData(0,0,CW,CH),a=d.data;for(var i=0;i<a.length;i+=4){if(ci!==0)a[i]=0;if(ci!==1)a[i+1]=0;if(ci!==2)a[i+2]=0;}x.putImageData(d,0,0);return c;}
-  function setup(f){
-    var img=f.querySelector('img');
-    var it={f:f,img:img,cv:null,cx:null,ch:null,vis:false,seed:Math.random()*1000,CW:720,CH:480};
-    function ready(){try{it.CW=720;it.CH=Math.round(720*img.naturalHeight/img.naturalWidth);
-      var cv=document.createElement('canvas');cv.width=it.CW;cv.height=it.CH;cv.setAttribute('aria-hidden','true');f.insertBefore(cv,img.nextSibling);it.cv=cv;it.cx=cv.getContext('2d');
-      it.ch=[chan(img,0,it.CW,it.CH),chan(img,1,it.CW,it.CH),chan(img,2,it.CW,it.CH)];f.classList.add('on');draw(it,reduce?.3:.16,0);}catch(e){}}
-    if(img.complete&&img.naturalWidth)ready();else img.addEventListener('load',ready);
-    items.push(it);return it;
-  }
-  function rnd(it,k){var x=Math.sin(it.seed+k*12.9898)*43758.5453;return x-Math.floor(x);}
-  function draw(it,amt,t){
-    if(!it.ch)return;var c=it.cx,CW=it.CW,CH=it.CH;
-    c.globalCompositeOperation='source-over';c.fillStyle='#000';c.fillRect(0,0,CW,CH);
-    c.globalCompositeOperation='lighter';
-    var s=amt*26;
-    c.drawImage(it.ch[0],s,0);c.drawImage(it.ch[1],0,0);c.drawImage(it.ch[2],-s*.8,s*.15);
-    c.globalCompositeOperation='source-over';
-    var n=Math.round(2+amt*12);
-    for(var i=0;i<n;i++){
-      var k=i+Math.floor(t/90);
-      var y=rnd(it,k)*CH,h=2+rnd(it,k+7)*(6+amt*34),dx=(rnd(it,k+3)-.5)*(10+amt*160);
-      c.drawImage(it.cv,0,y,CW,h,dx,y,CW,h);
-    }
-    if(amt>.45){c.globalAlpha=.2*amt;c.fillStyle=rnd(it,t|0)>.5?'#ff9a7a':'#eef0f2';c.fillRect(0,rnd(it,(t|0)+1)*CH,CW,2+amt*6);c.globalAlpha=1;}
-  }
-  figs.forEach(setup);
-  if(reduce||!('IntersectionObserver' in window))return;
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){items.forEach(function(it){if(it.f===e.target)it.vis=e.isIntersecting;});});},{rootMargin:'80px 0px'});
-  items.forEach(function(it){io.observe(it.f);});
-  var lastY=window.scrollY,vel=0,amt=.16,run=false;
-  function loop(t){
-    var y=window.scrollY,dy=Math.abs(y-lastY);lastY=y;
-    vel=vel*.82+dy*.18;
-    var target=Math.min(1,.14+vel/38);
-    amt+=(target-amt)*.25;
-    var any=false;
-    items.forEach(function(it){if(!it.vis)return;any=true;
-      var r=it.f.getBoundingClientRect(),mid=(r.top+r.height/2)/innerHeight;
-      var edge=Math.min(1,Math.abs(mid-.5)*1.6);
-      draw(it,Math.min(1,amt+edge*.35),t);});
-    if(any&&(vel>.3||Math.abs(target-amt)>.01)){requestAnimationFrame(loop);}else{run=false;}
-  }
-  function kick(){if(!run){run=true;requestAnimationFrame(loop);}}
-  addEventListener('scroll',kick,{passive:true});
-  kick();
-})();</script>
 <script src="/next.js" defer></script>
 <script src="/tabbar.js" defer></script>
 </body>

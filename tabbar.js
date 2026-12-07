@@ -3,7 +3,7 @@
   var ls = document.createElement('script'); ls.src = '/line.js'; document.head.appendChild(ls);
   if (document.querySelector('.tabbar')) return;
   var p = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
-  var FAC = ['/keizai', '/keiei', '/hou', '/shakai', '/shinri', '/kyoiku', '/kokusai', '/fukushi', '/ds', '/kenchiku', '/kango', '/yakugaku'];
+  var FAC = ['/keizai', '/keiei', '/hou', '/shakai', '/shinri', '/kyoiku', '/kokusai', '/fukushi', '/ds', '/kenchiku', '/kango', '/yakugaku', '/hoiku'];
   var cur = FAC.indexOf(p) >= 0 ? 'gakubu'
     : (p === '/shindan' || p.indexOf('/kekka/') === 0) ? 'shindan'
     : (p === '/tebiki' || p.indexOf('/hondana') === 0) ? 'tokuten'

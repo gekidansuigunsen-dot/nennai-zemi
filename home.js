@@ -3,6 +3,7 @@
   var by={};NZ.forEach(function(x){by[x.p]=x;});
   // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
   var F={
+    '/column/atarashii':['column-atarashii','コラム「新しい教育」',1],
     '/design':['design','学部別「デザイン学部って何するところ？」',1],
     '/hoiku':['hoiku','学部別「こども・保育学部って何するところ？」',1],
     '/yakugaku':['yakugaku','学部別「薬学部って何するところ？」',1],

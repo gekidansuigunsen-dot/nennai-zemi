@@ -89,3 +89,4 @@ footer nav a{text-underline-offset:3px}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.orb::before{animation:none}}
 @media (min-width:700px){.hero{padding:40px 40px 32px}.sec{padding:0 40px}}
+.back{display:block;margin:18px 0 0;font-size:13px;font-weight:700;text-align:center;text-underline-offset:4px}

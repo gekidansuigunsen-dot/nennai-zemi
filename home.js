@@ -91,16 +91,10 @@
     fb.addEventListener('click',function(){var open=fac.classList.toggle('fold')===false;fb.setAttribute('aria-expanded',open?'true':'false');fb.classList.toggle('open',open);
       fb.innerHTML=open?'<span class="ff-t">学部の一覧をたたむ</span><span class="ff-a" aria-hidden="true">▲</span>':lab;
       if(!open){var t=fac.getBoundingClientRect().top+scrollY-90;scrollTo({top:t,behavior:'smooth'});}});}
-  // 公開数の見せ方（プレビュー用に3案。?v=a 新着 / ?v=b 切り替え / ?v=c 見出し）
-  var fl=document.getElementById('facn'),all=FAC.length+FSOON.length,V=(location.search.match(/[?&]v=([abc])/)||[])[1]||'a';
-  var FNEW=['/design','/hoiku','/yakugaku'].map(function(p){return by[p];}).filter(Boolean);
+  // 公開数：大きな明朝の見出し「14学部、公開中。」＋最新の学部への1行（FNEW の先頭。学部を公開したら先頭に足す）
+  var fl=document.getElementById('facn'),FNEW=['/design','/hoiku','/yakugaku'].map(function(p){return by[p];}).filter(Boolean);
   var ARW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
-  if(fl){fl.className='facn v'+V;
-    if(V==='a'){fl.innerHTML='<span class="fn-h"><b>新しく読めるようになった学部</b><small>公開中 '+FAC.length+'学部・準備中 '+FSOON.length+'学部</small></span><span class="fn-row">'+FNEW.map(function(f){return '<a href="'+f.p+'"><span class="fn-c"><img src="/og/cover/'+f.th+'.jpg" alt="" width="960" height="504"><i>NEW</i></span><b>'+f.t+'</b><u>読む'+ARW+'</u></a>';}).join('')+'</span>';}
-    else if(V==='b'){fl.innerHTML='<span class="fn-seg" role="tablist">'+[['all','すべて',all],['open','読める',FAC.length],['soon','準備中',FSOON.length]].map(function(c,k){return '<button type="button" data-f="'+c[0]+'"'+(k===1?' class="on"':'')+'>'+c[1]+'<em>'+c[2]+'</em></button>';}).join('')+'</span>';
-      var setF=function(m){[].forEach.call(fl.querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-f')===m);});fac.setAttribute('data-f',m);if(m!=='all'){fac.classList.remove('fold');if(fb)fb.hidden=true;}else{fac.classList.add('fold');if(fb){fb.hidden=false;fb.classList.remove('open');fb.innerHTML=lab;}}};
-      fl.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setF(b.getAttribute('data-f'));});setF('open');}
-    else{var nw=FNEW[0];fl.innerHTML='<span class="fn-big"><em>'+FAC.length+'</em>学部、<br>公開中。</span><span class="fn-sub">ぼかしてある'+FSOON.length+'学部も、準備しています。</span>'+(nw?'<a class="fn-new" href="'+nw.p+'"><i>NEW</i>最新：'+nw.t+ARW+'</a>':'');}}
+  if(fl){var nw=FNEW[0];fl.className='facn vc';fl.innerHTML='<span class="fn-big"><em>'+FAC.length+'</em>学部、<br>公開中。</span><span class="fn-sub">ぼかしてある'+FSOON.length+'学部も、準備しています。</span>'+(nw?'<a class="fn-new" href="'+nw.p+'"><i>NEW</i>最新：'+nw.t+ARW+'</a>':'');}
 
   // タブの切り替え（#で覚えるので、戻るボタンで前のタブへ）
   var tabs=['home','read','gakubu','tokuten','shindan'];

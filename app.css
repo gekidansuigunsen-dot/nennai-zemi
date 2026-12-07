@@ -252,18 +252,6 @@ img{max-width:100%}
 .pcs{display:contents}
 .pcs-brand,.pcs-foot{display:none}
 /* 学部別：準備中の学部（ぼかした表紙＋COMING SOON。順にきらっと光る） */
-/* 公開数：粒状グラデの帯に大きな数字＋進み具合のバー */
-.facn{position:relative;display:flex;align-items:center;gap:14px;margin:18px 0 6px;padding:14px 16px;border-radius:14px;overflow:hidden;isolation:isolate;color:#fff}
-.facn::before{content:"";position:absolute;inset:-40%;z-index:-2;background:radial-gradient(circle at 18% 30%,#ff6a5c 0,transparent 32%),radial-gradient(circle at 80% 30%,#8a5cff 0,transparent 36%),radial-gradient(circle at 40% 90%,#19b5a6 0,transparent 32%),#5a3df0;animation:tkDrift 18s ease-in-out infinite alternate}
-.facn::after{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px;pointer-events:none}
-.fc-n{display:flex;align-items:flex-end;gap:6px;flex:0 0 auto}
-.fc-n em{font-family:var(--f-min);font-style:normal;font-weight:700;font-size:3.4rem;line-height:.82;letter-spacing:-.04em;text-shadow:0 2px 18px rgba(30,10,80,.25)}
-.fc-n>span{font-size:.8rem;font-weight:800;line-height:1.35;letter-spacing:.12em;padding-bottom:2px}
-.fc-r{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
-.fc-bar{display:block;height:6px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden}
-.fc-bar i{display:block;height:100%;border-radius:999px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.8)}
-.fc-s{font-size:.7rem;line-height:1.6;opacity:.95}
-.fc-s b{font-weight:800}
 /* 学部カードの「読む」ボタン */
 .fgo{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:6px 12px 6px 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.12em;transition:transform .2s,background .2s}
 .fgo svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
@@ -300,7 +288,7 @@ img{max-width:100%}
 .fgrid2 .fsoon-end b{margin:0;font-family:var(--f-min);font-size:1.02rem;font-weight:600;line-height:1.5;letter-spacing:.04em;color:#fff}
 .fsoon-end span{font-size:.7rem;line-height:1.6;opacity:.92}
 .fsoon-end u{text-decoration:none;font-size:.78rem;font-weight:800;margin-top:4px}
-@media (prefers-reduced-motion:reduce){.fsoon .fv::after,.fsoon-end::before,.facn::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.fsoon .fv::after,.fsoon-end::before{animation:none}}
 
 @media (min-width:1024px){
 body{font-size:16px}
@@ -406,9 +394,6 @@ body{font-size:16px}
 .fgrid2{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px;padding:20px 0 0}
 .fgrid2 b{margin-top:12px;font-size:.98rem}
 .fgrid2 small{font-size:.74rem;margin-top:2px}
-.facn{margin:-2px 0 8px;padding:18px 28px;gap:24px;max-width:720px}
-.fc-n em{font-size:4.6rem}
-.fc-s{font-size:.84rem}
 .ffold{max-width:720px;margin:28px auto 8px;padding:14px 20px}
 .ff-th img{width:70px}
 .ff-th img+img{margin-left:-34px}
@@ -462,40 +447,15 @@ body{font-size:16px}
 .rk2 a:nth-child(2){border-top:1px solid rgba(20,23,31,.08);padding-top:18px}
 }
 
-/* 公開数の見せ方3案（.facn.va/.vb/.vc）：帯の装飾を外す */
-.facn.va,.facn.vb,.facn.vc{display:block;padding:0;margin:22px 0 4px;border-radius:0;overflow:visible;color:var(--ink);max-width:none}
-.facn.va::before,.facn.va::after,.facn.vb::before,.facn.vb::after,.facn.vc::before,.facn.vc::after{display:none}
-/* A 新着 */
-.va .fn-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.va .fn-h b{font-family:var(--f-min);font-size:1.05rem;font-weight:700;letter-spacing:.06em}
-.va .fn-h small{font-size:.72rem;color:#6b7280}
-.va .fn-row{display:flex;gap:12px;overflow-x:auto;margin:12px 0 0;padding:0 0 6px;scrollbar-width:none;scroll-snap-type:x mandatory}
-.va .fn-row::-webkit-scrollbar{display:none}
-.va .fn-row a{flex:0 0 68%;scroll-snap-align:start;color:var(--ink)}
-.va .fn-c{position:relative;display:block}
-.va .fn-c img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;display:block}
-.va .fn-c i{position:absolute;left:10px;top:10px;font-style:normal;font-size:.66rem;font-weight:800;letter-spacing:.14em;padding:3px 8px;border-radius:4px;background:#ff3d5a;color:#fff}
-.va .fn-row b{display:block;margin-top:8px;font-size:.92rem;font-weight:800}
-.va .fn-row u,.vc .fn-new{text-decoration:none}
-.va .fn-row u{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:.76rem;font-weight:800;color:#5a3df0}
-.va .fn-row u svg,.vc .fn-new svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.va+.fgrid2{border-top:1px solid rgba(20,23,31,.1);margin-top:18px}
-/* B 切り替え */
-.vb .fn-seg{display:flex;gap:6px;padding:4px;border-radius:999px;background:rgba(20,23,31,.06)}
-.vb button{flex:1;display:flex;align-items:baseline;justify-content:center;gap:6px;padding:10px 6px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:.82rem;font-weight:700;color:#4b5160;cursor:pointer}
-.vb button em{font-style:normal;font-family:var(--f-min);font-size:1.35rem;font-weight:700;line-height:1;color:var(--ink)}
-.vb button.on{background:var(--ink);color:#fff;box-shadow:0 4px 12px rgba(20,23,31,.18)}
-.vb button.on em{color:#fff}
-#fac[data-f="open"]>.fsoon,#fac[data-f="open"]>.fsoon-end{display:none}
-#fac[data-f="soon"]>a:not(.fsoon-end){display:none}
+/* 公開数：大きな明朝の見出し */
+.facn.vc{display:block;margin:22px 0 4px;color:var(--ink)}
 /* C 見出し */
 .vc .fn-big{display:block;font-family:var(--f-min);font-size:2rem;font-weight:700;line-height:1.25;letter-spacing:.04em}
 .vc .fn-big em{font-style:normal;font-size:4.2rem;line-height:1;letter-spacing:-.03em;margin-right:.04em}
 .vc .fn-sub{display:block;margin-top:10px;font-size:.8rem;color:#6b7280}
-.vc .fn-new{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 0;border-bottom:1.5px solid var(--ink);font-size:.86rem;font-weight:800;color:var(--ink)}
+.vc .fn-new svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vc .fn-new{text-decoration:none;display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 0;border-bottom:1.5px solid var(--ink);font-size:.86rem;font-weight:800;color:var(--ink)}
 .vc .fn-new i{font-style:normal;font-size:.62rem;letter-spacing:.14em;padding:2px 6px;border-radius:3px;background:#ff3d5a;color:#fff}
 @media (min-width:1024px){
-.va .fn-row{margin:16px 0 0;padding:0;overflow:visible;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.vb .fn-seg{max-width:520px}
 .vc .fn-big{font-size:2.6rem}.vc .fn-big em{font-size:5.6rem}
 }

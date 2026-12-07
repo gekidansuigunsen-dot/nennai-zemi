@@ -1,4 +1,4 @@
-/* デジタル墨流し：渦と細い等高線の流れに、1画面あたり5色を流す。章ごとに5色の組み合わせへなめらかに移り変わる */
+/* デジタル墨流し：渦と細い等高線の流れに、1画面あたり5色を流す。章ごとに5色の組み合わせへなめらかに移り変わる（トップは区画ごと、記事は h2 の章ごと） */
 (function(){
   /* 章ごとの5色と、文字のアクセント色 */
   var PAL={top:{c:[[0.804,0.918,0.965],[0.373,0.557,0.941],[0.373,0.839,0.941],[0.361,0.804,0.722],[0.561,0.910,0.565]],a:'#1a62b8'},gokui:{c:[[0.937,0.894,0.984],[0.604,0.471,0.910],[0.894,0.541,0.784],[0.478,0.627,0.941],[0.965,0.698,0.824]],a:'#6f45c0'},jiji:{c:[[0.957,0.953,0.925],[0.290,0.420,0.820],[0.180,0.690,0.760],[0.950,0.780,0.310],[0.560,0.740,0.930]],a:'#2a56b0'},gakubu:{c:[[0.875,0.961,0.918],[0.298,0.753,0.627],[0.478,0.878,0.847],[0.769,0.925,0.478],[0.416,0.604,0.878]],a:'#13805c'},soudan:{c:[[0.992,0.933,0.886],[0.941,0.502,0.369],[0.965,0.706,0.353],[0.973,0.878,0.478],[0.878,0.478,0.651]],a:'#c0502a'},profile:{c:[[0.902,0.925,0.992],[0.435,0.549,0.941],[0.682,0.588,0.933],[0.447,0.812,0.949],[0.949,0.675,0.816]],a:'#3a58c0'},tokuten:{c:[[0.992,0.894,0.878],[0.941,0.376,0.353],[0.965,0.627,0.322],[0.973,0.847,0.439],[0.878,0.478,0.690]],a:'#cc3a32'}};
@@ -18,6 +18,35 @@
   var root=document.documentElement,lastA='';
   function pick(){var best=0,bd=1e9,mid=innerHeight*0.45;for(var i=0;i<els.length;i++){if(!els[i])continue;var r=els[i].getBoundingClientRect();var d=(r.top<=mid&&r.bottom>=mid)?0:Math.min(Math.abs(r.top-mid),Math.abs(r.bottom-mid));if(d<bd){bd=d;best=i;}}return PAL[ids[best]];}
   function accent(p){if(p.a!==lastA){lastA=p.a;root.style.setProperty('--accent',p.a);}}
+  /* 記事ページ：紙面（body>.page）の後ろの墨流しも、章が進むごとに色と模様が移り変わる。
+     色はその記事の紙面で使われている色相（アクセント色）から作るので、記事ごとの雰囲気は保ったまま。
+     章＝紙面の中の h2。h2 が少ないときは、およそ5画面ごとに区切る。 */
+  var sheet=document.querySelector('body>.page');
+  if(sheet){(function(){
+    function hsl(h,s,l){h=((h%360)+360)%360/360;function f(n){var k=(n+h*12)%12,a=s*Math.min(l,1-l);return l-a*Math.max(-1,Math.min(k-3,9-k,1));}return [f(0),f(8),f(4)];}
+    function toHsl(c){var m=c.match(/[\d.]+/g);if(!m||m.length<3)return null;if(m.length>3&&+m[3]<.5)return null;var r=m[0]/255,g=m[1]/255,b=m[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;if(d<.0001)return null;var s=d/(1-Math.abs(2*l-1)),h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return [(h*60+360)%360,s,l];}
+    /* 紙面の色相を数える（文字・罫線・面の色。彩度の低い灰色や紙の白は数えない） */
+    var bins=new Array(24).fill(0),all=sheet.getElementsByTagName('*'),step=Math.max(1,Math.floor(all.length/900));
+    for(var i=0;i<all.length;i+=step){var cs=getComputedStyle(all[i]);[cs.color,cs.borderTopColor,cs.backgroundColor].forEach(function(c,j){var x=toHsl(c);if(!x||x[1]<.3||x[2]<.18||x[2]>.88)return;bins[Math.floor(x[0]/15)%24]+=(j===2?3:1)*x[1];});}
+    var a=0;for(i=1;i<24;i++)if(bins[i]>bins[a])a=i;
+    var hA=bins[a]>0?a*15+7.5:205,hB=null,bb=-1;
+    for(i=0;i<24;i++){var dd=Math.min(Math.abs(i-a),24-Math.abs(i-a));if(dd>=3&&bins[i]>bins[a]*.18&&bins[i]>bb){bb=bins[i];hB=i*15+7.5;}}
+    /* 紫〜ピンクには自分から寄らない（記事がもともとその色ならそのまま） */
+    function own(h){return [hA,hB].some(function(o){return o!==null&&Math.min(Math.abs(h-o),360-Math.abs(h-o))<25;});}
+    function safe(h){h=((h%360)+360)%360;if(h>262&&h<352&&!own(h))h=h<307?250:10;return h;}
+    var OFF=[0,30,-28,56,-50,16,80,-72,40,-16,64,-38],KEYS=['top','jiji','gakubu','soudan','profile','tokuten','gokui'];
+    function pal(k){var base=(k%3===2&&hB!==null)?hB:hA,h=safe(base+OFF[k%OFF.length]),h2=safe(hB!==null&&base===hA?hB:h+48);
+      var pm=PM[KEYS[k%KEYS.length]];
+      return {c:[hsl(h,.55,.9),hsl(h,.66,.6),hsl(safe(h+24),.6,.7),hsl(safe(h-32),.55,.78),hsl(h2,.5,.74)],a:PAL.top.a,m:pm.m,n:pm.n};}
+    /* 章の頭 */
+    var heads=[].slice.call(sheet.querySelectorAll('h2')).filter(function(h){return !h.closest('.nz-next,.nz-theme,.nz-mid,nav,footer,header');});
+    var cache={};function P(k){return cache[k]||(cache[k]=pal(k));}
+    cur=JSON.parse(JSON.stringify(P(0).c));curM=P(0).m.slice();curN=P(0).n.slice();
+    pick=function(){var mid=innerHeight*.45,k=0;
+      if(heads.length>=3){for(var i=0;i<heads.length;i++){if(heads[i].getBoundingClientRect().top<mid)k=i+1;else break;}}
+      else{k=Math.floor(scrollY/(innerHeight*5));}
+      return P(k);};
+  })();}
 
   /* 画面の面（パネル）も液体に浮かぶように：スクロールの勢いで少し傾いて遅れ、止まるとまっすぐに戻る */
   var floats=[].slice.call(document.querySelectorAll('main .sec > .wrap, .gift-sec > .wrap')),lastK='';
@@ -86,8 +115,8 @@
     sv+=(raw-sv)*Math.min(1,dt*5);sy+=(y/innerHeight-sy)*Math.min(1,dt*3.5);
     tt+=dt*(1+Math.min(Math.abs(sv),3)*1.6);
     if(!still)flow(sv);
-    var km=Math.min(1,dt*1.6);for(var e=0;e<4;e++){var dm=p.m[e]-curM[e],dn=p.n[e]-curN[e];if(Math.abs(dm)+Math.abs(dn)>.002)moving=true;curM[e]+=dm*km;curN[e]+=dn*km;}
-    for(var i=0;i<5;i++)for(var j=0;j<3;j++){var d=p.c[i][j]-cur[i][j];if(Math.abs(d)>.002)moving=true;cur[i][j]+=d*.05;flat[i*3+j]=cur[i][j];}
+    var km=still?1:Math.min(1,dt*1.6);for(var e=0;e<4;e++){var dm=p.m[e]-curM[e],dn=p.n[e]-curN[e];if(Math.abs(dm)+Math.abs(dn)>.002)moving=true;curM[e]+=dm*km;curN[e]+=dn*km;}
+    for(var i=0;i<5;i++)for(var j=0;j<3;j++){var d=p.c[i][j]-cur[i][j];if(Math.abs(d)>.002)moving=true;cur[i][j]+=still?d:d*.05;flat[i*3+j]=cur[i][j];}
     gl.uniform2f(ur,c.width,c.height);gl.uniform1f(ut,still?8.:tt);gl.uniform1f(usy,still?0:sy);gl.uniform1f(usv,still?0:sv);gl.uniform4f(um,curM[0],curM[1],curM[2],curM[3]);gl.uniform4f(un,curN[0],curN[1],curN[2],curN[3]);gl.uniform3fv(uk,flat);
     gl.drawArrays(gl.TRIANGLES,0,3);
     if(!still||moving)requestAnimationFrame(frame);

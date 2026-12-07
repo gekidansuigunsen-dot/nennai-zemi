@@ -1,102 +1,122 @@
-/* 学部別攻略法タブの中に載せる「総合型選抜キーワード辞典」（試作・ブランチのみ） */
-.kd{margin:34px 0 10px;color:var(--ink)}
-.kd-st{position:relative;overflow:hidden;isolation:isolate;color:#fff;border-radius:22px}
+/* 総合型選抜キーワード辞典（学部別攻略法タブ #gakubu-dict と、全画面の「言葉の地図」） */
+.kd{margin:40px 0 10px;color:var(--ink)}
+.kd-st,.kdm .kd-map,.kd-cmap{--gA:#ff6a5c;--gB:#8a5cff;--gC:#19b5a6;--gD:#ff8fb8;--gBase:#5a3df0}
+.kd-st{position:relative;overflow:hidden;isolation:isolate;color:#fff}
 .kd-st::before{content:"";position:absolute;inset:-40%;z-index:-2;background:radial-gradient(circle at 22% 24%,var(--gA) 0,transparent 30%),radial-gradient(circle at 80% 30%,var(--gB) 0,transparent 34%),radial-gradient(circle at 30% 80%,var(--gC) 0,transparent 30%),radial-gradient(circle at 78% 82%,var(--gD) 0,transparent 28%),var(--gBase);animation:kdDrift 18s ease-in-out infinite alternate}
-.kd-st::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 40%,rgba(26,12,70,.3)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:auto,180px;pointer-events:none}
+.kd-st::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(26,12,70,.34)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:auto,180px;pointer-events:none}
 @keyframes kdDrift{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(6%,-5%) rotate(14deg)}}
-@media (prefers-reduced-motion:reduce){.kd-st::before{animation:none}}
-.kd [data-f="keizai"],.kd-st[data-f="keizai"]{--gA:#ffc94a;--gB:#ff7b3d;--gC:#24c2a0;--gD:#ffe27a;--gBase:#e0582e;--fc:#e0582e}
-.kd [data-f="shakai"],.kd-st[data-f="shakai"]{--gA:#ff6a5c;--gB:#8a5cff;--gC:#19b5a6;--gD:#ff8fb8;--gBase:#5a3df0;--fc:#5a3df0}
-.kd [data-f="shinri"],.kd-st[data-f="shinri"]{--gA:#ff9bd2;--gB:#b06bff;--gC:#ff7a9c;--gD:#7fd6ff;--gBase:#8b3fd9;--fc:#8b3fd9}
-.kd [data-f="kokusai"],.kd-st[data-f="kokusai"]{--gA:#3fd0ff;--gB:#4b6bff;--gC:#2fe0b0;--gD:#9b7bff;--gBase:#1f4fd8;--fc:#1f4fd8}
 
-/* 見出し */
-.kd-hd{padding:24px 20px 20px}
-.kd-hd .en{display:block;font-family:var(--f-lat);font-size:.74rem;letter-spacing:.32em;opacity:.92}
-.kd-hd h2{margin:6px 0 8px;font-family:var(--f-min);font-weight:600;font-size:clamp(1.7rem,8.2vw,2.6rem);line-height:1.35;letter-spacing:.08em}
-.kd-hd h2 small{display:block;font-size:.5em;letter-spacing:.2em;opacity:.95}
-.kd-hd p{margin:0 0 16px;font-size:.82rem;line-height:1.85}
-.kd-fac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.kd-fac button{position:relative;display:block;padding:11px 12px 10px 14px;border:0;border-radius:14px;background:rgba(255,255,255,.2);color:#fff;text-align:left;font:inherit;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);transition:background .25s,color .25s}
-.kd-fac button b{display:block;font-family:var(--f-min);font-size:.98rem;font-weight:600;letter-spacing:.06em}
-.kd-fac button small{display:block;font-size:.6rem;opacity:.85;line-height:1.5;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kd-fac button.on{background:#fff;color:var(--ink)}
-.kd-fac button.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--fc)}
-.kd-soon{margin:10px 0 0;font-size:.66rem;opacity:.85}
+/* 見出し（A・B共通） */
+.kd-h{padding:4px 0 6px;border-top:1px solid rgba(20,23,31,.12);padding-top:26px}
+.kd-h .en{display:block;font-family:var(--f-lat);font-size:.72rem;letter-spacing:.32em;color:#6b7280}
+.kd-h h2{margin:6px 0 10px;font-family:var(--f-min);font-weight:600;font-size:clamp(1.9rem,9vw,2.8rem);line-height:1.3;letter-spacing:.08em}
+.kd-h p{margin:0;font-size:.84rem;line-height:1.85;color:var(--ink-2)}
+.kd-cnt{display:flex;gap:18px;margin:14px 0 0;font-size:.74rem;color:#6b7280;letter-spacing:.06em}
+.kd-cnt b{font-family:var(--f-lat);font-size:1.5rem;font-weight:500;color:var(--ink);margin-right:2px}
 
-/* 試作だけの切り替え */
-.kd-sw{display:flex;align-items:center;gap:8px;margin:14px 0 0;padding:8px 10px;border-radius:12px;background:#fff7d6;font-size:.72rem;color:#5a4200}
-.kd-sw button{padding:5px 12px;border-radius:999px;border:1px solid #d9b84a;background:#fff;font:inherit;font-size:.74rem;font-weight:700;color:#5a4200;cursor:pointer}
-.kd-sw button.on{background:#5a4200;border-color:#5a4200;color:#fff}
+/* C 地図が表紙 */
+.kd-cw{position:relative;margin:18px 0 12px}
+.kd-cw::after{content:"";position:absolute;right:0;top:0;bottom:1px;width:36px;background:linear-gradient(90deg,rgba(246,244,239,0),var(--bg,#f6f4ef));pointer-events:none}
+.kd-ctabs{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(20,23,31,.12);padding-right:30px}
+.kd-ctabs::-webkit-scrollbar{display:none}
+.kd-ctabs button{flex:0 0 auto;padding:8px 0 10px;border:0;background:none;font:inherit;font-size:.86rem;font-weight:700;color:#6b7280;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.kd-ctabs button small{margin-left:4px;font-family:var(--f-lat);font-size:.72rem;font-weight:500;color:#9aa0ab}
+.kd-ctabs button.on{color:var(--ink);border-color:var(--ink)}
+.kd-cmap{position:relative;height:min(118vw,520px);border-radius:20px}
+.kd-cmap .kd-nd{animation:kdFloat 6s ease-in-out infinite alternate}
+@keyframes kdFloat{to{margin-top:-6px}}
+.kd-cmap .kd-nd{z-index:1}
+.kd-open{display:block;width:100%;margin:12px 0 0;padding:13px;border-radius:999px;border:1px solid var(--ink);background:#fff;font:inherit;font-size:.84rem;font-weight:700;letter-spacing:.06em;color:var(--ink);cursor:pointer}
 
-/* D 地図 */
-.kd-body{margin-top:12px}
-.kd-map{position:relative;height:min(120vw,540px)}
+
+/* 検索 */
+.kd-q{position:relative;margin:20px 0 0}
+.kd-q input{width:100%;box-sizing:border-box;padding:13px 16px 13px 42px;border:1px solid rgba(20,23,31,.16);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%2314171f' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 16px 50%;font:inherit;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.kd-q input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.kd-res{margin:8px 0 0;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(20,23,31,.12);overflow:hidden}
+.kd-res button{display:block;width:100%;padding:11px 16px;border:0;border-top:1px solid rgba(20,23,31,.07);background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.kd-res button:first-child{border-top:0}
+.kd-res button span{display:flex;align-items:center;gap:8px}
+.kd-res b{font-family:var(--f-min);font-size:1rem}
+.kd-res small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:.72rem;color:var(--ink-2);margin-top:2px}
+.kd-res i,.kd-nx button i,.kdm-info .fb{font-style:normal;font-size:.58rem;font-weight:700;color:#fff;border-radius:999px;padding:1px 8px;background:var(--fc)}
+.kd-res p{margin:0;padding:11px 16px;font-size:.74rem;color:var(--ink-2)}
+
+/* その分野の言葉、ぜんぶ */
+.kd-all h3{margin:28px 0 2px;font-family:var(--f-min);font-size:1.12rem;font-weight:600;letter-spacing:.08em}
+.kd-all h3 small{font-family:var(--f-lat);font-size:.86rem;color:#9aa0ab;margin-left:4px}
+.kd-allp{margin:0 0 10px;font-size:.72rem;color:var(--ink-2)}
+.kd-chips{display:flex;flex-wrap:wrap;gap:6px 6px}
+.kd-all .kd-chips{max-height:178px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.kd-all .kd-chips.open{max-height:none;-webkit-mask-image:none;mask-image:none}
+.kd-chip{padding:6px 12px;border-radius:999px;border:1px solid rgba(20,23,31,.14);background:#fff;font:inherit;font-family:var(--f-min);font-size:.84rem;color:var(--ink-2);cursor:pointer;line-height:1.4}
+.kd-chip.s3{font-weight:700;color:var(--ink);border-color:rgba(20,23,31,.4)}
+.kd-chip:hover{background:var(--ink);color:#fff}
+.kd-more2{display:block;margin:10px auto 0;padding:9px 22px;border:0;border-radius:999px;background:rgba(20,23,31,.06);font:inherit;font-size:.8rem;font-weight:700;color:var(--ink);cursor:pointer}
+.kd-more2[hidden]{display:none}
+.kdm-info .kd-chips{margin-top:12px}
+.kd-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(20,23,31,.08)}
+.kd-bk{border:0;background:none;padding:0;font:inherit;font-size:.76rem;color:var(--ink-2);text-decoration:underline;cursor:pointer}
+.kd-ft .kd-lk{margin-top:0}
+
+/* 地図の言葉 */
+.kd-map{position:relative}
 .kd-map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .4s}
 .kd-map line{stroke:rgba(255,255,255,.72);stroke-width:1.2;vector-effect:non-scaling-stroke}
 .kd-map line.w{stroke:rgba(255,255,255,.3)}
-.kd-nd{position:absolute;left:50%;top:50%;width:max-content;max-width:8em;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.16);color:#fff;font:inherit;font-family:var(--f-min);font-weight:600;font-size:.82rem;line-height:1.35;text-align:center;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere;transform:translate(-50%,-50%) scale(.6);opacity:0;visibility:hidden;pointer-events:none;transition:left .7s cubic-bezier(.3,1.2,.4,1),top .7s cubic-bezier(.3,1.2,.4,1),transform .5s,opacity .4s,visibility 0s .4s}
+.kd-nd{position:absolute;left:50%;top:50%;width:max-content;max-width:9.5em;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.16);color:#fff;font:inherit;font-family:var(--f-min);font-weight:600;font-size:.82rem;line-height:1.35;text-align:center;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere;transform:translate(-50%,-50%) scale(.6);opacity:0;visibility:hidden;pointer-events:none;transition:left .7s cubic-bezier(.3,1.2,.4,1),top .7s cubic-bezier(.3,1.2,.4,1),transform .5s,opacity .4s,visibility 0s .4s}
 .kd-nd.v{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%) scale(1);transition-delay:0s}
 .kd-nd.s3{font-size:.95rem}
+.kd-nd.l2{font-size:.72rem}
+.kd-nd.l3{font-size:.66rem;max-width:11em}
+.kd-nd.s3.l2{font-size:.8rem}
+.kd-nd.c.l2,.kd-nd.c.l3{font-size:.95rem}
 .kd-nd.dim{opacity:.13;pointer-events:none}
 .kd-nd.c{background:#fff;color:var(--ink);font-size:1.12rem;padding:10px 16px;max-width:10em;box-shadow:0 10px 30px rgba(30,10,80,.3);z-index:2}
-.kd-nd .lb{display:block;font-family:var(--f-go);font-size:.56rem;font-weight:500;opacity:.95}
 .kd-nd .ot{display:block;font-family:var(--f-go);font-size:.56rem;font-weight:800;letter-spacing:.06em}
-.kd-map .hint{position:absolute;left:12px;right:12px;bottom:12px;text-align:center;font-size:.72rem;letter-spacing:.18em;pointer-events:none}
-.kd-map .hint.on{background:rgba(255,255,255,.95);color:var(--ink);border-radius:14px;padding:10px 12px;font-family:var(--f-min);font-size:.86rem;font-weight:600;letter-spacing:.04em;line-height:1.6;text-align:left;box-shadow:0 8px 24px rgba(30,10,80,.2)}
-.kd-map .hint.on small{display:block;font-family:var(--f-go);font-size:.6rem;font-weight:500;color:var(--ink-2);letter-spacing:.12em}
+.kd-map .hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:.72rem;letter-spacing:.18em;pointer-events:none}
 
-/* 言葉の説明カード（D・E共通） */
-.kd-card{position:relative;background:rgba(255,255,255,.96);border-radius:18px;padding:16px 16px 16px;margin:12px 0 0;box-shadow:0 2px 10px rgba(20,23,31,.06)}
-.kd-card .tg{font-size:.68rem;letter-spacing:.12em;color:var(--ink-2)}
-.kd-card .tg .st{color:#c08a1e;margin-left:4px}
-.kd-card h3{margin:0 0 8px;font-family:var(--f-min);font-size:1.4rem;font-weight:600;letter-spacing:.06em;line-height:1.4}
-.kd-ryo{display:flex;gap:10px;align-items:flex-start}
-.kd-ryo img{width:32px;height:32px;border-radius:50%;flex:0 0 auto}
-.kd-ryo p{margin:0;font-family:var(--f-min);font-size:1.02rem;font-weight:600;line-height:1.75}
-.kd-card h4{margin:16px 0 8px;font-size:.7rem;font-weight:700;letter-spacing:.16em;color:var(--ink-2)}
+/* 全画面の「言葉の地図」 */
+html.kdm-lock,html.kdm-lock body{overflow:hidden}
+.kdm{position:fixed;inset:0;z-index:200;background:rgba(17,20,27,.45);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.kdm.on{opacity:1;visibility:visible;transition-delay:0s}
+.kdm-in{position:absolute;inset:0;display:flex;flex-direction:column;background:#f6f4ef;transform:translateY(30px);transition:transform .4s cubic-bezier(.2,.9,.2,1)}
+.kdm.on .kdm-in{transform:none}
+.kdm-top{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 8px}
+.kdm-tabs{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.kdm-tabs::-webkit-scrollbar{display:none}
+.kdm-tabs{scroll-behavior:smooth}
+.kdm-tabs button{flex:0 0 auto;padding:7px 12px;border-radius:999px;border:0;background:#fff;font:inherit;font-size:.76rem;font-weight:700;color:var(--ink);cursor:pointer}
+.kdm-tabs button.on{background:var(--ink);color:#fff}
+.kdm-x{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:1.1rem;cursor:pointer}
+.kdm-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;padding:0 12px calc(16px + env(safe-area-inset-bottom,0px))}
+.kdm .kd-map{flex:0 0 auto;height:min(128vw,64vh);border-radius:20px}
+.kdm-info{background:#fff;border-radius:18px;padding:16px;margin:10px 0 0}
+.kdm-info .tg{font-size:.68rem;letter-spacing:.12em;color:var(--ink-2)}
+.kdm-info .tg{display:flex;align-items:center;gap:8px}
+.kdm-info .tg .st{color:#c08a1e}
+.kdm-info h3{margin:0 0 6px;font-family:var(--f-min);font-size:1.45rem;font-weight:600;letter-spacing:.06em;line-height:1.4}
+.kdm-info .d{margin:0;font-family:var(--f-min);font-size:1.02rem;font-weight:600;line-height:1.8}
+.kdm-info h4{margin:16px 0 8px;font-size:.7rem;font-weight:700;letter-spacing:.16em;color:var(--ink-2)}
 .kd-nx{display:flex;flex-wrap:wrap;gap:8px}
-.kd-nx button{display:flex;flex-direction:column;align-items:flex-start;padding:8px 12px;border-radius:12px;border:1px solid rgba(20,23,31,.12);background:#fff;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
-.kd-nx button small{font-size:.6rem;color:var(--ink-2)}
+.kd-nx button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 12px;border-radius:12px;border:1px solid rgba(20,23,31,.12);background:#fff;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
 .kd-nx button b{font-family:var(--f-min);font-size:.94rem}
-.kd-nx button i{font-style:normal;font-size:.58rem;font-weight:700;color:#fff;border-radius:999px;padding:0 7px;margin-top:3px;background:var(--fc)}
-.kd-nx button.pk{background:var(--ink);color:#fff;border-color:var(--ink)}
-.kd-nx button.pk small{color:rgba(255,255,255,.7)}
-.kd-card.past .kd-nx button:not(.pk){opacity:.45}
-.kd-lk{display:inline-block;margin-top:12px;font-size:.76rem;font-weight:700;border-bottom:1px solid currentColor;color:var(--ink)}
+.kd-lk{display:inline-block;margin-top:14px;font-size:.78rem;font-weight:700;border-bottom:1px solid currentColor;color:var(--ink)}
 .kd-trail{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:.7rem;color:var(--ink-2);margin:0 0 10px}
 .kd-trail button{border:0;background:rgba(20,23,31,.06);border-radius:999px;padding:3px 9px;font:inherit;font-size:.7rem;color:var(--ink);cursor:pointer}
 .kd-trail button:last-child{background:var(--ink);color:#fff}
 .kd-empty{font-size:.84rem;line-height:1.9;color:var(--ink-2)}
 .kd-empty b{display:block;font-family:var(--f-min);font-size:1.08rem;color:var(--ink);margin-bottom:4px}
-
-/* E たどる */
-.kd-cloud{display:flex;flex-wrap:wrap;gap:8px 10px;padding:18px 18px 20px}
-.kd-cloud button{border:0;background:none;color:#fff;font:inherit;font-family:var(--f-min);font-weight:600;cursor:pointer;padding:2px 2px;line-height:1.4;border-bottom:1px solid rgba(255,255,255,.55)}
-.kd-cloud button.s3{font-size:1.2rem}.kd-cloud button.s2{font-size:1rem}.kd-cloud button.dn{opacity:.45;border-bottom-style:dashed}
-.kd-chain{position:relative;margin:16px 0 0;padding-left:24px}
-.kd-chain:not(:empty)::before{content:"";position:absolute;left:8px;top:10px;bottom:20px;width:2px;background:rgba(20,23,31,.16)}
-.kd-chain .kd-card{animation:kdPop .55s cubic-bezier(.2,1.2,.4,1)}
-@keyframes kdPop{from{opacity:0;transform:translateY(16px) scale(.97)}}
-.kd-chain .kd-card::before{content:"";position:absolute;left:-22px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--fc);box-shadow:0 0 0 4px rgba(255,255,255,.85)}
-.kd-chain .via{display:inline-block;margin:0 0 6px;font-size:.64rem;font-weight:700;color:#fff;background:var(--fc);border-radius:999px;padding:2px 9px}
-.kd-sum{padding:18px;margin:4px 0 0}
-.kd-sum b.n{font-family:var(--f-lat);font-size:1.6rem;font-weight:400}
-.kd-sum h3{margin:0 0 10px;font-family:var(--f-min);font-size:1.2rem;font-weight:600;line-height:1.6}
-.kd-sum a{display:block;margin:8px 0 0;padding:11px 14px;border-radius:999px;background:#fff;color:var(--ink);font-size:.82rem;font-weight:700;text-align:center}
-.kd-sum a.o{background:rgba(255,255,255,.14);color:#fff;border:1px solid #fff}
-.kd-reset{display:block;margin:12px auto 0;border:0;background:none;font:inherit;font-size:.74rem;color:var(--ink-2);text-decoration:underline;cursor:pointer}
-.kd-note{margin:14px 0 0;font-size:.68rem;line-height:1.7;color:#6b7280}
+@media (prefers-reduced-motion:reduce){.kd-st::before,.kd-cmap .kd-nd{animation:none}}
 
 @media (min-width:1024px){
-  .kd{margin-top:56px}
-  .kd-hd{padding:34px 34px 30px}
-  .kd-hd h2{font-size:2.6rem}
-  .kd-fac{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .kd-body.d{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
-  .kd-body.d .kd-card{margin-top:0}
-  .kd-map{height:600px}
-  .kd-map .hint.on{display:none}
-  .kd-body.e{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
-  .kd-body.e .kd-chain{margin-top:0}
+  .kd{margin-top:64px}
+  .kd-h h2 br{display:none}
+  .kd-c{display:block}
+  .kd-cmap{height:480px}
+    .kdm-in{inset:4vh 4vw;border-radius:24px;overflow:hidden}
+  .kdm-top{padding:16px 18px 10px}
+  .kdm-body{flex-direction:row;gap:18px;padding:0 18px 18px;overflow:hidden}
+  .kdm .kd-map{flex:1 1 auto;height:auto}
+  .kdm-info{flex:0 0 380px;margin:0;overflow-y:auto}
 }

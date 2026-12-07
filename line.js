@@ -1,10 +1,10 @@
-/* LINE受け取りボタン（緑のボタン）を、ふわっと浮かせて、ときどき小さく揺らし、光を走らせる */
+/* LINE受け取りボタン（緑のボタン）を、ふわっと浮かせて、ときどきぷるんと弾ませ、光を走らせる */
 (function () {
   if (window.__nzLine) return; window.__nzLine = 1;
   var css = '@keyframes nzLnFloat{0%,100%{translate:0 0;box-shadow:0 10px 22px -12px rgba(6,150,70,.55)}50%{translate:0 -6px;box-shadow:0 20px 30px -14px rgba(6,150,70,.42)}}'
-    + '@keyframes nzLnNudge{0%,78%,100%{rotate:0deg}81%{rotate:-2deg}84%{rotate:1.8deg}87%{rotate:-1.2deg}90%{rotate:.6deg}93%{rotate:0deg}}'
+    + '@keyframes nzLnJelly{0%,52%,100%{scale:1 1}56%{scale:1.07 .86}61%{scale:.95 1.12}66%{scale:1.05 .92}71%{scale:.97 1.06}76%{scale:1.02 .97}82%{scale:.99 1.015}88%{scale:1 1}}'
     + '@keyframes nzLnShine{0%,62%{background-position:160% 0}86%,100%{background-position:-60% 0}}'
-    + '.nz-ln{animation:nzLnFloat 3.2s ease-in-out infinite,nzLnNudge 5.6s ease-in-out 1.2s infinite,nzLnShine 5.6s ease-in-out 1.2s infinite;'
+    + '.nz-ln{animation:nzLnFloat 3.4s ease-in-out infinite,nzLnJelly 3.4s cubic-bezier(.45,0,.55,1) 1.6s infinite,nzLnShine 6.8s ease-in-out .6s infinite;'
     + 'background-image:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.55) 50%,transparent 64%)!important;background-size:250% 100%!important;background-repeat:no-repeat!important;background-position:160% 0}'
     + '.nz-ln:hover,.nz-ln:active{animation-play-state:paused}'
     + '@media (prefers-reduced-motion:reduce){.nz-ln{animation:none;background-image:none!important}}';

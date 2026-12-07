@@ -81,8 +81,18 @@
   var FSOON=[['bun','文学部'],['gaikokugo','外国語学部'],['seiji','政治学科・政治経済学部'],['seisaku','総合政策・地域系学部'],['media','メディア・情報コミュニケーション学部'],['kanko','観光学部'],['kankyo','環境学部'],['eiyo','栄養・食物系学部'],['sports','スポーツ科学部'],['riko','理工学部'],['nogaku','農学・生命科学部']];
   var fs=FSOON.map(function(f,i){return '<div class="fsoon" aria-disabled="true" style="--d:'+(i*0.7).toFixed(1)+'s"><span class="fv"><img src="/og/cover/soon/'+f[0]+'.jpg" alt="" width="960" height="504" loading="lazy"><span class="fveil" aria-hidden="true"><i>COMING SOON</i><em>準備中</em></span></span><b>'+f[1]+'</b><small><span class="fsn">近日公開</span></small></div>';}).join('')
     +'<a class="fsoon-end" href="/shindan"><i>NEXT</i><b>あなたの学部は、どれ？</b><span>準備中の学部も含めて、25の学部系統から診断できます</span><u>学部診断へ →</u></a>';
-  document.getElementById('fac').innerHTML=fh+fs;document.getElementById('fac2').innerHTML=fh;
-  var fl=document.getElementById('facn');if(fl)fl.innerHTML='いま読めるのは<b>'+FAC.length+'学部</b>。ぼかしてある<b>'+FSOON.length+'学部</b>は、ただいま準備中です。';
+  // 学部タブ：各カードに「読む」ボタン。最初の FOLD 枚だけ見せて、残りは折りたたむ（下に辞典を置くため）
+  var FOLD=8,GO='<span class="fgo">読む<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>';
+  var fg=FAC.map(function(f){var r=seen.indexOf(f.p)>=0;return '<a href="'+f.p+'"><img src="/og/cover/'+f.th+'.jpg" alt="" width="960" height="504" loading="lazy"><b>'+f.t+'</b><small>'+f.m+(r?'・読んだ':'')+'</small>'+GO+'</a>';}).join('');
+  var fac=document.getElementById('fac');fac.innerHTML=fg+fs;fac.classList.add('fold');document.getElementById('fac2').innerHTML=fh;
+  var rest=FAC.slice(FOLD),fb=document.getElementById('ffold');
+  if(fb){var lab='<span class="ff-th">'+rest.slice(0,3).map(function(f){return '<img src="/og/cover/'+f.th+'.jpg" alt="" width="960" height="504" loading="lazy">';}).join('')+'</span><span class="ff-t"><b>あと'+rest.length+'学部を見る</b><small>'+rest.map(function(f){return f.t.split(' ')[0].replace(/学部$/,'');}).slice(0,3).join('・')+' など＋準備中'+FSOON.length+'学部</small></span><span class="ff-a" aria-hidden="true">▼</span>';
+    fb.innerHTML=lab;fb.setAttribute('aria-expanded','false');
+    fb.addEventListener('click',function(){var open=fac.classList.toggle('fold')===false;fb.setAttribute('aria-expanded',open?'true':'false');fb.classList.toggle('open',open);
+      fb.innerHTML=open?'<span class="ff-t">学部の一覧をたたむ</span><span class="ff-a" aria-hidden="true">▲</span>':lab;
+      if(!open){var t=fac.getBoundingClientRect().top+scrollY-90;scrollTo({top:t,behavior:'smooth'});}});}
+  var fl=document.getElementById('facn');var all=FAC.length+FSOON.length;
+  if(fl)fl.innerHTML='<span class="fc-n"><em>'+FAC.length+'</em><span>学部<br>公開中</span></span><span class="fc-r"><span class="fc-bar" aria-hidden="true"><i style="width:'+Math.round(FAC.length/all*100)+'%"></i></span><span class="fc-s">全'+all+'学部のうち。ぼかしてある<b>'+FSOON.length+'学部</b>は準備中。</span></span>';
 
   // タブの切り替え（#で覚えるので、戻るボタンで前のタブへ）
   var tabs=['home','read','gakubu','tokuten','shindan'];

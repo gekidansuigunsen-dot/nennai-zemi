@@ -18,6 +18,17 @@
   var root=document.documentElement,lastA='';
   function pick(){var best=0,bd=1e9,mid=innerHeight*0.45;for(var i=0;i<els.length;i++){if(!els[i])continue;var r=els[i].getBoundingClientRect();var d=(r.top<=mid&&r.bottom>=mid)?0:Math.min(Math.abs(r.top-mid),Math.abs(r.bottom-mid));if(d<bd){bd=d;best=i;}}return PAL[ids[best]];}
   function accent(p){if(p.a!==lastA){lastA=p.a;root.style.setProperty('--accent',p.a);}}
+  /* 記事・学部ページ（トップの区切りがないページ）：表紙・章扉ごとに5色の組み合わせを順に切り替え、スクロールで少しずつ移り変わる */
+  var chapMode=els.slice(1).every(function(e){return !e;});
+  if(chapMode){
+    var seq=['top','gakubu','jiji','tokuten','gokui','soudan','profile'];
+    var marks=[].slice.call(document.querySelectorAll('.cover,.chap,.end,[data-pal]'));
+    if(marks.length>1){
+      pick=function(){var mid=innerHeight*0.6,k=-1;for(var i=0;i<marks.length;i++){if(marks[i].getBoundingClientRect().top<=mid)k=i;}
+        var el=marks[Math.max(0,k)],name=el.getAttribute('data-pal');return PAL[name]||PAL[seq[Math.max(0,k)%seq.length]];};
+      accent=function(){};
+    }
+  }
 
   /* 画面の面（パネル）も液体に浮かぶように：スクロールの勢いで少し傾いて遅れ、止まるとまっすぐに戻る */
   var floats=[].slice.call(document.querySelectorAll('main .sec > .wrap, .gift-sec > .wrap')),lastK='';

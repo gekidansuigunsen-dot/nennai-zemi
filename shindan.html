@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Klee+One:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Klee+One:wght@600&family=Murecho:wght@800;900&display=swap">
 <link rel="stylesheet" href="/style.css">
 <style>
 .sd-top .wrap{padding-block:20px}
@@ -28,6 +28,52 @@
 .go{display:flex;width:100%;justify-content:center;align-items:center;gap:14px;padding:17px 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-size:.95rem;letter-spacing:.24em;cursor:pointer;transition:background .3s,border-color .3s}
 .go:hover{background:var(--accent);border-color:var(--accent)}
 .small{font-size:.76rem;color:var(--ink-2);line-height:1.9;margin-top:16px!important}
+
+
+/* 開始画面（豪華版） */
+.sd .wrap:has(.is-intro){max-width:1060px}
+.sd .sheet.is-intro{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:0;min-height:0}
+.is-intro .crumb{display:inline-block;background:rgba(255,255,255,.82);padding:4px 12px;border-radius:999px;margin:0 0 12px}
+.sd-stage{--grainL:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--grainD:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 .2 0 0 0 .42 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");position:relative;overflow:hidden;isolation:isolate;border-radius:24px;color:#fff;background:#4a2fb0;min-height:min(132vw,600px);display:flex;align-items:flex-end;box-shadow:0 30px 60px -30px rgba(40,20,110,.55)}
+.sd-stage::before{content:"";position:absolute;inset:-40%;z-index:-3;background:radial-gradient(circle at 24% 22%,#ff6a5c 0,transparent 30%),radial-gradient(circle at 82% 26%,#8a5cff 0,transparent 34%),radial-gradient(circle at 26% 82%,#19b5a6 0,transparent 28%),radial-gradient(circle at 80% 84%,#ff8fb8 0,transparent 28%),radial-gradient(circle at 52% 52%,#5a3df0 0,transparent 46%);animation:sdDrift 16s ease-in-out infinite alternate}
+.sd-stage::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(26,12,70,.42) 100%),var(--grainL),var(--grainD);background-size:auto,180px 180px,180px 180px;pointer-events:none}
+.sd-stage .ph{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:62% 50%;mix-blend-mode:overlay;opacity:1;animation:sdZoom 22s ease-in-out infinite alternate;transform-origin:70% 50%}
+@keyframes sdDrift{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(6%,-5%) rotate(14deg)}}
+@keyframes sdZoom{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.sd-stage .tx{position:relative;padding:26px 22px 24px;width:100%}
+.sd-stage .k{margin:0 0 6px;font-family:var(--f-lat);font-size:.78rem;letter-spacing:.3em;line-height:1.6;color:rgba(255,255,255,.92)}
+.sd-stage .k span{display:block;font-family:var(--f-go);font-size:.7rem;font-weight:700;letter-spacing:.2em}
+.sd-stage h1{font-family:"Murecho",var(--f-go);font-weight:900;font-size:clamp(2.9rem,14.6vw,5.4rem);line-height:1.12;letter-spacing:.01em;margin:6px 0 16px;color:#fff;text-shadow:0 4px 30px rgba(30,10,80,.35)}
+.sd-stage .sub{font-size:.92rem;line-height:1.9;margin:0 0 20px;font-weight:700;letter-spacing:.06em;text-shadow:0 1px 12px rgba(30,10,80,.4)}
+.sd-stage .go{width:100%;background:#fff;border-color:#fff;color:#1d1450;font-weight:800;font-size:1.02rem;letter-spacing:.16em;padding:18px 20px;box-shadow:0 12px 30px -10px rgba(20,8,70,.6);animation:sdPulse 2.8s ease-in-out infinite}
+.sd-stage .go span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1d1450;color:#fff;font-size:.9rem;letter-spacing:0}
+.sd-stage .go:hover{background:#fff;border-color:#fff;transform:translateY(-1px)}
+@keyframes sdPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.sd-stage .m{margin:12px 0 0;text-align:center;font-size:.74rem;letter-spacing:.22em;color:rgba(255,255,255,.9);line-height:1.6}
+.sd-rail{margin:22px -2px 0;overflow:hidden}
+.sd-rail .cap{display:inline-block;margin:0 0 10px 2px;background:rgba(255,255,255,.86);padding:2px 12px;border-radius:999px;font-family:var(--f-min);font-weight:700;font-size:.86rem;letter-spacing:.12em;line-height:1.9}
+.sd-rail .row{overflow:hidden;margin:0 0 10px}
+.sd-rail .tr{display:flex;gap:10px;width:max-content;animation:sdRail 70s linear infinite}
+.sd-rail .r2 .tr{animation-direction:reverse;animation-duration:80s}
+.sd-rail img{display:block;width:170px;height:auto;aspect-ratio:400/210;border-radius:8px;box-shadow:0 8px 18px -10px rgba(20,30,80,.5)}
+@keyframes sdRail{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 5px))}}
+.sd-peek{margin:18px 0 0;padding:22px 18px 20px;border-radius:18px;background:var(--glass-strong);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--edge)}
+.sd-peek .pk{margin:0!important;font-size:.74rem;letter-spacing:.22em;color:var(--ink-2);line-height:1.6!important}
+.sd-peek .qq1{margin:0!important;font-family:var(--f-lat);font-size:2rem;line-height:1.2!important;color:var(--accent);transition:color 1.2s}
+.sd-peek .qq{min-height:0;margin:4px 0 16px;font-size:clamp(1.2rem,5.2vw,1.5rem)}
+.sd-seed{margin:18px 0 0;padding:18px 18px 6px;border-radius:18px;background:rgba(255,255,255,.78);font-size:.88rem}
+.sd-seed p{line-height:1.95!important}
+@media (min-width:860px){
+  .sd-stage{min-height:560px;align-items:center}
+  .sd-stage .ph{left:38%;width:62%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+  .sd-stage .tx{max-width:540px;padding:56px 56px 52px}
+  .sd-stage h1{font-size:5.2rem}
+  .sd-stage .go{width:auto;padding:18px 38px}
+  .sd-stage .m{text-align:left}
+  .sd-rail img{width:230px}
+  .sd-peek,.sd-seed{max-width:720px;margin-left:auto;margin-right:auto}
+}
+@media (prefers-reduced-motion:reduce){.sd-stage::before,.sd-stage .ph,.sd-stage .go,.sd-rail .tr{animation:none}}
 
 /* 質問 */
 .bar{display:flex;align-items:center;gap:14px;margin:0 0 26px}
@@ -110,16 +156,31 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
 <main>
 <section class="sec sd">
   <div class="wrap">
-  <article class="sheet" id="app" aria-live="polite">
+  <article class="sheet is-intro" id="app" aria-live="polite">
     <div class="fade" id="intro">
       <p class="crumb"><a href="/">トップ</a> ／ <a href="/#gakubu">学部別の攻略法</a> ／ 学部診断</p>
-      <p class="lab">Faculty Check</p>
-      <h1>あなたにぴったり<br><em>学部診断</em></h1>
-      <p>16の質問に、直感で答えてください。好きなこと、腹が立つこと、つい手が伸びるもの。その「考え方のクセ」から、あなたに近い学部を出します。</p>
-      <p>結果には、あなたが選んだ答えのうち、その学部につながったものも並びます。それは、志望理由書の「きっかけ」の種です。</p>
-      <div class="meta"><span><b>16</b>問</span><span>約<b>3</b>分</span><span><b>23</b>の学部系統から</span></div>
-      <button class="go" type="button" id="start">はじめる <span aria-hidden="true">→</span></button>
-      <p class="small">名前や連絡先は聞きません。答えはこの画面の中だけで計算し、どこにも送りません。</p>
+      <div class="sd-stage">
+        <img class="ph" src="/img/shindan/doors.jpg" width="860" height="1290" alt="" aria-hidden="true">
+        <div class="tx">
+          <p class="k">FACULTY CHECK<span>あなたにぴったり学部診断</span></p>
+          <h1>あなたは、<br>何学部<br>タイプ？</h1>
+          <p class="sub">16の質問に、直感で答えるだけ。<br>23の扉のどれかが、あなたの学部です。</p>
+          <button class="go" type="button" id="start">診断をはじめる <span aria-hidden="true">→</span></button>
+          <p class="m">16問 ・ 約3分 ・ 登録なし</p>
+        </div>
+      </div>
+      <div class="sd-rail" aria-hidden="true"><p class="cap">結果は、この23枚のどれか。</p><div class="row r1"><div class="tr"><img src="/og/shindan/s/keizai.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/hou.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/shinri.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kokusai.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/geijutsu.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kango.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/media.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kyoiku.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/ds.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kanko.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/bun.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/sports.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/keizai.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/hou.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/shinri.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kokusai.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/geijutsu.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kango.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/media.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kyoiku.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/ds.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kanko.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/bun.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/sports.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"></div></div><div class="row r2"><div class="tr"><img src="/og/shindan/s/keiei.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/shakai.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/riko.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/eiyo.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/fukushi.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/gaigo.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kenchiku.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/seiji.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/sousei.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kankyo.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/nou.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/keiei.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/shakai.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/riko.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/eiyo.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/fukushi.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/gaigo.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kenchiku.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/seiji.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/sousei.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kankyo.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/nou.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"></div></div></div>
+      <div class="sd-peek">
+        <p class="pk">さっそく1問目</p>
+        <p class="qq1">Q1</p>
+        <p class="qq" id="q1"></p>
+        <ul class="opts" id="q1o"></ul>
+      </div>
+      <div class="sd-seed">
+        <p>好きなこと、腹が立つこと、つい手が伸びるもの。その「考え方のクセ」から、あなたに近い学部を出します。</p>
+        <p>結果には、あなたが選んだ答えのうち、その学部につながったものも並びます。それは、志望理由書の「きっかけ」の種です。</p>
+        <p class="small">名前や連絡先は聞きません。答えはこの画面の中だけで計算し、どこにも送りません。</p>
+      </div>
     </div>
   </article>
   </div>
@@ -184,6 +245,7 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
   function toTop(){var r=app.getBoundingClientRect();if(r.top<0)window.scrollTo({top:window.scrollY+r.top-12,behavior:'smooth'});}
 
   function ask(){
+    app.classList.remove('is-intro');
     var q=Q[cur];pal(QPAL[cur%QPAL.length]);
     var h='<div class="fade"><div class="bar"><span class="n">Q<b>'+(cur+1)+'</b> / '+Q.length+'</span><span class="t"><i style="width:'+(cur/Q.length*100)+'%"></i></span></div>';
     h+='<p class="qq">'+esc(q[0])+'</p><ul class="opts">';
@@ -207,6 +269,7 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
   }
 
   function show(k,order,mine){
+    app.classList.remove('is-intro');
     var f=F[k];pal(f.p);
     var url=location.origin+'/kekka/'+k,txt='あなたにぴったり学部診断、わたしは「'+f.n+'」タイプでした。'+f.t+'。あなたは？';
     var h='<div class="fade">';
@@ -259,6 +322,14 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
   }
 
   document.getElementById('start').addEventListener('click',function(){ask();toTop();});
+  /* 開始画面で1問目をのぞかせる。選ぶとそのまま2問目へ */
+  (function(){var q=Q[0],h='';document.getElementById('q1').textContent=q[0];
+    q[1].forEach(function(o,i){h+='<li><button class="opt" type="button" data-i="'+i+'"><span class="k">'+'abcde'[i]+'</span><span>'+esc(o[0])+'</span></button></li>';});
+    var ul=document.getElementById('q1o');ul.innerHTML=h;
+    [].forEach.call(ul.querySelectorAll('.opt'),function(b){b.addEventListener('click',function(){
+      [].forEach.call(ul.querySelectorAll('.opt'),function(x){x.classList.toggle('on',x===b);});
+      ans=[];ans[0]=+b.getAttribute('data-i');cur=1;setTimeout(function(){ask();toTop();},260);});});
+  })();
   var r=(location.search.match(/[?&]r=([a-z]+)/)||[])[1];
   if(r&&F[r])show(r,null,false);
 })();

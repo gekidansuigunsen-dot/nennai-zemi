@@ -252,8 +252,19 @@ img{max-width:100%}
 .pcs{display:contents}
 .pcs-brand,.pcs-foot{display:none}
 /* 学部別：準備中の学部（ぼかした表紙＋COMING SOON。順にきらっと光る） */
-.facn{margin:14px 0 0;font-size:.8rem;line-height:1.7;color:#6b7280}
-.facn b{color:var(--ink);font-weight:800}
+/* 折りたたみ */
+#fac.fold>*:nth-child(n+9){display:none}
+.ffold{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 8px;padding:12px 16px;border:1px solid rgba(20,23,31,.14);border-radius:14px;background:rgba(255,255,255,.85);font:inherit;color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(20,23,31,.08)}
+.ffold:hover{border-color:var(--ink)}
+.ff-th{display:flex;flex:0 0 auto}
+.ff-th img{width:46px;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:5px;border:2px solid #fff;box-shadow:0 2px 6px rgba(20,23,31,.18)}
+.ff-th img+img{margin-left:-22px}
+.ff-t{flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.5}
+.ff-t b{font-size:.95rem;font-weight:800;letter-spacing:.06em}
+.ff-t small{font-size:.7rem;color:#6b7280}
+.ff-a{flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:.66rem}
+.ffold.open{justify-content:center;box-shadow:none;background:transparent}
+.ffold.open .ff-t{flex:0 0 auto;font-size:.86rem;font-weight:700}
 .fsoon{cursor:default;color:var(--ink)}
 .fsoon .fv{position:relative;display:block;overflow:hidden;border-radius:8px;aspect-ratio:1200/630;isolation:isolate;transform:translateZ(0)}
 .fgrid2 .fsoon img{position:absolute;inset:0;width:100%;height:100%;border-radius:0;filter:blur(4.5px) saturate(1.3) brightness(1.04);transform:scale(1.08);transition:filter .5s,transform .5s}
@@ -378,7 +389,12 @@ body{font-size:16px}
 .fgrid2{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px;padding:20px 0 0}
 .fgrid2 b{margin-top:12px;font-size:.98rem}
 .fgrid2 small{font-size:.74rem;margin-top:2px}
-.facn{margin:-6px 0 4px;font-size:.86rem}
+.ffold{max-width:720px;margin:28px auto 8px;padding:14px 20px}
+.ff-th img{width:70px}
+.ff-th img+img{margin-left:-34px}
+.ff-t b{font-size:1.05rem}
+.ff-t small{font-size:.8rem}
+#fac.fold>*:nth-child(n+9){display:none}
 .fgrid2 .fsoon-end{grid-column:span 3;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;column-gap:22px;padding:0 40px;min-height:0;aspect-ratio:auto}
 .fsoon-end i{flex-basis:100%}
 .fgrid2 .fsoon-end b{font-size:1.6rem}
@@ -417,10 +433,28 @@ body{font-size:16px}
 #feed,.js-row{grid-template-columns:repeat(2,minmax(0,1fr))}
 .fgrid2{grid-template-columns:repeat(3,minmax(0,1fr))}
 .fgrid2 .fsoon-end{grid-column:span 2}
+#fac.fold>*:nth-child(9){display:block}
 .qk2{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
 .qk2 a:nth-child(3){border-left:0;padding-left:0}
 .js-row .js-c:nth-child(n+4):not(.js-more){display:none}
 .rk2{grid-template-columns:minmax(0,1fr)}
 .rk2 a:first-child{grid-row:auto;padding-bottom:24px}
 .rk2 a:nth-child(2){border-top:1px solid rgba(20,23,31,.08);padding-top:18px}
+}
+
+/* 公開数：大きな明朝の見出し */
+.facn.vc{display:block;margin:22px 0 4px;color:var(--ink)}
+/* C 見出し */
+.vc .fn-big{display:block;font-family:var(--f-min);font-size:2rem;font-weight:700;line-height:1.25;letter-spacing:.04em}
+.vc .fn-big em{font-style:normal;font-size:4.2rem;line-height:1;letter-spacing:-.03em;margin-right:.04em}
+.fn-mk{position:relative;background:none;color:inherit;padding:0 .08em;z-index:0}
+.fn-mk::before{content:"";position:absolute;z-index:-1;left:-.06em;right:-.1em;bottom:.1em;height:.72em;background:#ffe14d;border-radius:.12em .3em .18em .26em;transform:rotate(-1.2deg) skewX(-8deg);transform-origin:left center;animation:fnMark .9s cubic-bezier(.6,.05,.3,1) .35s both;opacity:.92}
+@keyframes fnMark{from{transform:rotate(-1.2deg) skewX(-8deg) scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.fn-mk::before{animation:none}}
+.vc .fn-sub{display:block;margin-top:10px;font-size:.8rem;color:#6b7280}
+.vc .fn-new svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vc .fn-new{text-decoration:none;display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 0;border-bottom:1.5px solid var(--ink);font-size:.86rem;font-weight:800;color:var(--ink)}
+.vc .fn-new i{font-style:normal;font-size:.62rem;letter-spacing:.14em;padding:2px 6px;border-radius:3px;background:#ff3d5a;color:#fff}
+@media (min-width:1024px){
+.vc .fn-big{font-size:2.6rem}.vc .fn-big em{font-size:5.6rem}
 }

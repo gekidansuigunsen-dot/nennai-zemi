@@ -1,9 +1,9 @@
 /* 学部別攻略法タブの #gakubu-dict に「総合型選抜キーワード辞典」を描く。
    データは /kw/data.js（KF=学部、KW2=言葉、KE=言葉どうしのつながり）。学部や言葉を足すときは data.js だけを直す。
-   入口の見せ方は3案（?kd=a 言葉カードの棚 / ?kd=b 学部の特集表紙 / ?kd=c 地図が表紙）。言葉を押すと「言葉の地図」が全画面で開く。 */
+   入口はRYOさんが選んだ「C 地図が表紙」（?kd=a 言葉カードの棚 / ?kd=b 学部の特集表紙 も残してある）。言葉を押すと「言葉の地図」が全画面で開く。 */
 (function(){
   var box=document.getElementById('gakubu-dict');if(!box||!window.KW2)return;
-  var V=(location.search.match(/kd=([abc])/)||[])[1]||'a';
+  var V=(location.search.match(/kd=([abc])/)||[])[1]||'c';
   var by={};KW2.forEach(function(w){by[w.t]=w;});
   var N={};KE.forEach(function(e){(N[e[0]]=N[e[0]]||[]).push([e[1],e[2]]);(N[e[1]]=N[e[1]]||[]).push([e[0],e[2]]);});
   var FK=Object.keys(KF);
@@ -26,7 +26,7 @@
     H=head+'<div class="kd-covers">'+FK.map(function(f){var L=words(f);return '<button type="button" class="kd-cv" data-f="'+f+'"><img src="/kw/img/'+f+'.jpg" alt="" loading="lazy"><span class="ov"><small>KEYWORDS</small><b>'+KF[f][0]+'の<br>キーワード <em>'+L.length+'</em></b><span class="ws">'+L.slice(0,3).map(function(w){return '<i>'+esc(w.t)+'</i>';}).join('')+'</span></span></button>';}).join('')+'</div>'+
       '<div class="kd-today" data-f="'+tw.f+'"><small>きょうの1語</small><b>'+esc(tw.t)+'</b><p>'+esc(tw.d)+'</p><div class="kd-tl">'+(N[tw.t]||[]).map(function(x){return '<button type="button" data-t="'+esc(x[0])+'"><small>'+esc(x[1])+'</small>'+esc(x[0])+'</button>';}).join('')+'</div><button type="button" class="kd-go" data-t="'+esc(tw.t)+'">この言葉から地図をひらく →</button></div>';
   }else{
-    H=head+'<div class="kd-c"><div class="kd-ctabs">'+FK.map(function(f){return '<button type="button" data-f="'+f+'">'+KF[f][0]+'</button>';}).join('')+'</div><div class="kd-cmap kd-st" id="kdcm"></div></div>'+
+    H=head+'<div class="kd-c"><div class="kd-ctabs">'+FK.map(function(f){return '<button type="button" data-f="'+f+'">'+KF[f][0]+'</button>';}).join('')+'</div><div class="kd-cmap kd-st" id="kdcm"></div><button type="button" class="kd-open" id="kdopen">この学部の言葉の地図を、全画面でひらく →</button></div>'+
       '<div class="kd-top3"><h3>よく出る言葉</h3><ol id="kdtop"></ol></div>';
   }
   box.innerHTML='<section class="kd kd-'+V+'" aria-label="総合型選抜キーワード辞典">'+H+'</section>';
@@ -83,6 +83,7 @@
       for(var r=0;r<X.length&&k<L.length;r++)for(var c=0;c<X[r].length&&k<L.length;c++){var w=L[k];h+='<button type="button" class="kd-nd v'+(w.s===3?' s3':'')+'" data-t="'+esc(w.t)+'" style="left:'+(X[r][c]+((k*7)%5-2))+'%;top:'+(8+r*9)+'%;animation-delay:-'+(k*0.7)+'s">'+esc(w.t)+'</button>';k++;}
       cm.innerHTML=h;
       document.getElementById('kdtop').innerHTML=L.slice(0,3).map(function(w,i){return '<li><button type="button" data-t="'+esc(w.t)+'"><span class="n">'+(i+1)+'</span><span><b>'+esc(w.t)+'</b><small>'+esc(w.d)+'</small></span></button></li>';}).join('');}
+    document.getElementById('kdopen').onclick=function(e){e.stopPropagation();open(cfc);};
     tabs.onclick=function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();cfc=b.dataset.f;mini();};
     mini();}
 })();

@@ -68,6 +68,7 @@
 .kd-ccap h2 br{display:none}
 .kd-ccap p{margin:0;font-size:.74rem;color:var(--ink-2)}
 .kd-cmap .kd-nd{z-index:1}
+.kd-open{display:block;width:100%;margin:12px 0 0;padding:13px;border-radius:999px;border:1px solid var(--ink);background:#fff;font:inherit;font-size:.84rem;font-weight:700;letter-spacing:.06em;color:var(--ink);cursor:pointer}
 .kd-top3 h3{margin:22px 0 8px;font-family:var(--f-min);font-size:1rem;font-weight:600;letter-spacing:.12em}
 .kd-top3 ol{margin:0;padding:0;list-style:none}
 .kd-top3 li button{display:flex;gap:12px;width:100%;padding:12px 0;border:0;border-top:1px solid rgba(20,23,31,.1);background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
@@ -102,7 +103,7 @@ html.kdm-lock,html.kdm-lock body{overflow:hidden}
 .kdm-tabs button.on{background:var(--ink);color:#fff}
 .kdm-x{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:1.1rem;cursor:pointer}
 .kdm-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;padding:0 12px calc(16px + env(safe-area-inset-bottom,0px))}
-.kdm .kd-map{flex:0 0 auto;height:min(100vw,52vh);border-radius:20px}
+.kdm .kd-map{flex:0 0 auto;height:min(128vw,64vh);border-radius:20px}
 .kdm-info{background:#fff;border-radius:18px;padding:16px;margin:10px 0 0}
 .kdm-info .tg{font-size:.68rem;letter-spacing:.12em;color:var(--ink-2)}
 .kdm-info .tg .st{color:#c08a1e;margin-left:4px}

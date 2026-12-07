@@ -1,5 +1,6 @@
 /* 記事・学部ページの下に、トップと同じタブバーを出す（押すとトップの各タブへ） */
 (function () {
+  var ls = document.createElement('script'); ls.src = '/line.js'; document.head.appendChild(ls);
   if (document.querySelector('.tabbar')) return;
   var p = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
   var FAC = ['/keizai', '/keiei', '/hou', '/shakai', '/shinri', '/kyoiku', '/kokusai', '/fukushi', '/ds', '/kenchiku', '/kango'];

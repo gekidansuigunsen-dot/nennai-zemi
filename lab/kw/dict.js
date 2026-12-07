@@ -16,7 +16,7 @@
     '<div class="kd-fac" id="kdfac">'+Object.keys(KF).map(function(k){return '<button type="button" data-f="'+k+'"><b>'+KF[k][0]+'</b><small>'+EX[k]+'…</small></button>';}).join('')+'</div>'+
     '<p class="kd-soon">ほかの学部の言葉も、順に増やしていきます。</p></div>'+
     '<div class="kd-body" id="kdb"></div>'+
-    '<p class="kd-note">試作：4学部×15語。説明は用語集シートの文言そのまま。言葉どうしのつながりと短い見出しは仮のものです。</p></section>';
+    '<p class="kd-note">試作：4学部×15語。説明は簡潔に書き直した試作版。言葉どうしのつながりと短い見出しは仮のものです。</p></section>';
   var hd=document.getElementById('kdhd'),fac=document.getElementById('kdfac'),body=document.getElementById('kdb');
 
   function card(t,opt){var w=by[t],nb=N[t]||[];opt=opt||{};
@@ -52,7 +52,7 @@
       b.querySelector('.ot').textContent=isN&&w.f!==cf?KF[w.f][0]+'の言葉':'';
       if(p){b.style.left=p[0]+'%';b.style.top=p[1]+'%';}});
     ln.style.opacity=0;setTimeout(function(){var s='';KE.forEach(function(e){var a=P[e[0]],c=P[e[1]];if(!a||!c)return;var on=focus&&(e[0]===focus||e[1]===focus);if(focus&&!on)return;s+='<line class="'+(on?'':'w')+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+c[0]+'" y2="'+c[1]+'"/>';});ln.innerHTML=s;ln.style.opacity=1;},380);
-    hint.classList.toggle('on',!!focus);hint.innerHTML=focus?'<small>9年選手のひとこと</small>'+esc(by[focus].d):'気になる言葉を押してみて';
+    hint.classList.toggle('on',!!focus);hint.innerHTML=focus?'<small>ひとことで言うと</small>'+esc(by[focus].d):'気になる言葉を押してみて';
     var info=document.getElementById('kdinfo');
     if(!focus){info.innerHTML='<div class="kd-card kd-empty"><b>'+KF[f][0]+'の言葉 '+KW2.filter(function(w){return w.f===f;}).length+'</b>大きい言葉ほど、面接や小論文でよく出る言葉です（★★★）。線でつながった言葉は、いっしょに知ると理解が深まる組み合わせ。まずは気になる1語から。</div>';return;}
     var tr=trail.length>1?'<div class="kd-trail">たどった道：'+trail.map(function(t,i){return '<button type="button" data-i="'+i+'">'+esc(t)+'</button>';}).join('→')+'</div>':'';

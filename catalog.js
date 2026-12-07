@@ -32,7 +32,8 @@ window.NZ = [
   { p: '/fukushi', t: '社会福祉学部', h: '社会福祉学部の総合型選抜対策。', m: '約11分', c: 'gakubu', th: 'fukushi', tg: 'kodomo,seido' },
   { p: '/ds', t: 'データサイエンス学部', h: 'データサイエンス学部の総合型選抜対策。', m: '約11分', c: 'gakubu', th: 'ds', tg: 'ai,keizai' },
   { p: '/kenchiku', t: '建築学部', h: '建築学部の総合型選抜対策。', m: '約12分', c: 'gakubu', th: 'kenchiku', tg: 'kankyo,kaku' },
-  { p: '/kango', t: '看護学部', h: '深夜2時、君ならどうする？ 看護ならではの問い。', m: '約12分', c: 'gakubu', th: 'kango', tg: 'kodomo,kokoro' }
+  { p: '/kango', t: '看護学部', h: '深夜2時、君ならどうする？ 看護ならではの問い。', m: '約12分', c: 'gakubu', th: 'kango', tg: 'kodomo,kokoro' },
+  { p: '/yakugaku', t: '薬学部', h: 'グレープフルーツジュースで薬を飲んではいけないのは、なぜ？ 薬学ならではの問い。', m: '約18分', c: 'gakubu', th: 'yakugaku', tg: 'seido,kangaeru' }
 ];
 /* 記事のテーマ（各記事の tg に書く。先頭がいちばん近いテーマ）。記事の終わりの「テーマでつながる」（next.js）が使う */
 window.NZ_TG = {

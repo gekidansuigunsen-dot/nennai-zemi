@@ -46,7 +46,7 @@
     if(L&&by[L.p]&&L.d>=10&&L.d<90){var c=document.getElementById('cont');c.innerHTML='<h2>前回の続きから<small>'+L.d+'%まで読みました</small></h2>'+item(L.p,true,9);c.hidden=false;}}catch(e){}
 
   // 記事：上の「ゼロから時事」の棚（見出しで /jiji/、表紙カードを横に並べる。新しい時事はここの先頭に足す）
-  var JJ=[['/jiji/gender','2026/12/06'],['/jiji/jinko','2026/12/06'],['/jiji/kiko','2026/12/03'],['/jiji/sensou','2026/11/29'],['/jiji/ai','2026/11/26']];
+  var JJ=[['/jiji/kodomo','2026/12/07'],['/jiji/gender','2026/12/06'],['/jiji/jinko','2026/12/06'],['/jiji/kiko','2026/12/03'],['/jiji/sensou','2026/11/29'],['/jiji/ai','2026/11/26']];
   var jrow=document.getElementById('jrow');
   if(jrow)jrow.innerHTML=JJ.filter(function(j){return by[j[0]];}).map(function(j){var p=j[0];return '<a class="js-c" href="'+p+'"><img src="'+cover(p)+'" alt="" width="960" height="504" loading="lazy"><b>'+head(p).replace(/^時事解説「(.*)」$/,'$1')+'</b><small>'+by[p].m+'・'+j[1]+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></a>';}).join('')+'<a class="js-c js-more" href="/jiji/"><span>時事解説を<br>すべて見る</span></a>';
   // 記事：1列の大きな表紙のフィード＋絞り込み

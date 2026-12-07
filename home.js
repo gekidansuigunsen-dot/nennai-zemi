@@ -78,7 +78,7 @@
   // 学部
   var fh=FAC.map(function(f){return '<a href="'+f.p+'"><img src="/og/cover/'+f.th+'.jpg" alt="" width="960" height="504" loading="lazy"><b>'+f.t+'</b><small>'+f.m+(seen.indexOf(f.p)>=0?'・読んだ':'')+'</small></a>';}).join('');
   // 準備中の学部（押せないカード。表紙をぼかして見せる。公開したら NZ に足して、ここから外す）
-  var FSOON=[['bun','文学部'],['gaikokugo','外国語学部'],['seiji','政治学科・政治経済学部'],['seisaku','総合政策・地域系学部'],['media','メディア・情報コミュニケーション学部'],['kanko','観光学部'],['kankyo','環境学部'],['eiyo','栄養・食物系学部'],['sports','スポーツ科学部'],['geijutsu','芸術・デザイン学部'],['riko','理工学部'],['nogaku','農学・生命科学部']];
+  var FSOON=[['bun','文学部'],['gaikokugo','外国語学部'],['seiji','政治学科・政治経済学部'],['seisaku','総合政策・地域系学部'],['media','メディア・情報コミュニケーション学部'],['kanko','観光学部'],['kankyo','環境学部'],['eiyo','栄養・食物系学部'],['sports','スポーツ科学部'],['riko','理工学部'],['nogaku','農学・生命科学部']];
   var fs=FSOON.map(function(f,i){return '<div class="fsoon" aria-disabled="true" style="--d:'+(i*0.7).toFixed(1)+'s"><span class="fv"><img src="/og/cover/soon/'+f[0]+'.jpg" alt="" width="960" height="504" loading="lazy"><span class="fveil" aria-hidden="true"><i>COMING SOON</i><em>準備中</em></span></span><b>'+f[1]+'</b><small><span class="fsn">近日公開</span></small></div>';}).join('')
     +'<a class="fsoon-end" href="/shindan"><i>NEXT</i><b>あなたの学部は、どれ？</b><span>準備中の学部も含めて、25の学部系統から診断できます</span><u>学部診断へ →</u></a>';
   document.getElementById('fac').innerHTML=fh+fs;document.getElementById('fac2').innerHTML=fh;

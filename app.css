@@ -461,3 +461,41 @@ body{font-size:16px}
 .rk2 a:first-child{grid-row:auto;padding-bottom:24px}
 .rk2 a:nth-child(2){border-top:1px solid rgba(20,23,31,.08);padding-top:18px}
 }
+
+/* 公開数の見せ方3案（.facn.va/.vb/.vc）：帯の装飾を外す */
+.facn.va,.facn.vb,.facn.vc{display:block;padding:0;margin:22px 0 4px;border-radius:0;overflow:visible;color:var(--ink);max-width:none}
+.facn.va::before,.facn.va::after,.facn.vb::before,.facn.vb::after,.facn.vc::before,.facn.vc::after{display:none}
+/* A 新着 */
+.va .fn-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.va .fn-h b{font-family:var(--f-min);font-size:1.05rem;font-weight:700;letter-spacing:.06em}
+.va .fn-h small{font-size:.72rem;color:#6b7280}
+.va .fn-row{display:flex;gap:12px;overflow-x:auto;margin:12px 0 0;padding:0 0 6px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.va .fn-row::-webkit-scrollbar{display:none}
+.va .fn-row a{flex:0 0 68%;scroll-snap-align:start;color:var(--ink)}
+.va .fn-c{position:relative;display:block}
+.va .fn-c img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;display:block}
+.va .fn-c i{position:absolute;left:10px;top:10px;font-style:normal;font-size:.66rem;font-weight:800;letter-spacing:.14em;padding:3px 8px;border-radius:4px;background:#ff3d5a;color:#fff}
+.va .fn-row b{display:block;margin-top:8px;font-size:.92rem;font-weight:800}
+.va .fn-row u,.vc .fn-new{text-decoration:none}
+.va .fn-row u{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:.76rem;font-weight:800;color:#5a3df0}
+.va .fn-row u svg,.vc .fn-new svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.va+.fgrid2{border-top:1px solid rgba(20,23,31,.1);margin-top:18px}
+/* B 切り替え */
+.vb .fn-seg{display:flex;gap:6px;padding:4px;border-radius:999px;background:rgba(20,23,31,.06)}
+.vb button{flex:1;display:flex;align-items:baseline;justify-content:center;gap:6px;padding:10px 6px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:.82rem;font-weight:700;color:#4b5160;cursor:pointer}
+.vb button em{font-style:normal;font-family:var(--f-min);font-size:1.35rem;font-weight:700;line-height:1;color:var(--ink)}
+.vb button.on{background:var(--ink);color:#fff;box-shadow:0 4px 12px rgba(20,23,31,.18)}
+.vb button.on em{color:#fff}
+#fac[data-f="open"]>.fsoon,#fac[data-f="open"]>.fsoon-end{display:none}
+#fac[data-f="soon"]>a:not(.fsoon-end){display:none}
+/* C 見出し */
+.vc .fn-big{display:block;font-family:var(--f-min);font-size:2rem;font-weight:700;line-height:1.25;letter-spacing:.04em}
+.vc .fn-big em{font-style:normal;font-size:4.2rem;line-height:1;letter-spacing:-.03em;margin-right:.04em}
+.vc .fn-sub{display:block;margin-top:10px;font-size:.8rem;color:#6b7280}
+.vc .fn-new{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 0;border-bottom:1.5px solid var(--ink);font-size:.86rem;font-weight:800;color:var(--ink)}
+.vc .fn-new i{font-style:normal;font-size:.62rem;letter-spacing:.14em;padding:2px 6px;border-radius:3px;background:#ff3d5a;color:#fff}
+@media (min-width:1024px){
+.va .fn-row{margin:16px 0 0;padding:0;overflow:visible;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.vb .fn-seg{max-width:520px}
+.vc .fn-big{font-size:2.6rem}.vc .fn-big em{font-size:5.6rem}
+}

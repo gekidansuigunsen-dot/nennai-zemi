@@ -1,5 +1,5 @@
-/* 学部別攻略法タブの #gakubu-dict に「総合型選抜キーワード辞典」を描く（試作・ブランチのみ）
-   データは /lab/kw/kw2-data.js（KF・KW2・KE）。RYOさんが選んだ D=言葉の地図。E（たどる）は ?kw=e で比べられるよう残している */
+/* 学部別攻略法タブの #gakubu-dict に「総合型選抜キーワード辞典」（言葉の地図）を描く。
+   データは /kw/data.js（KF=学部、KW2=言葉、KE=言葉どうしのつながり）。学部や言葉を足すときは data.js だけを直す */
 (function(){
   var box=document.getElementById('gakubu-dict');if(!box||!window.KW2)return;
   var COL={'１':'新しい教育','２':'EUの光と影'};
@@ -15,8 +15,7 @@
     '<p>小論文・面接・志望理由書で出会う言葉を、学部ごとに。1語押すと、となりの言葉へ、となりの学部へ広がっていきます。</p>'+
     '<div class="kd-fac" id="kdfac">'+Object.keys(KF).map(function(k){return '<button type="button" data-f="'+k+'"><b>'+KF[k][0]+'</b><small>'+EX[k]+'…</small></button>';}).join('')+'</div>'+
     '<p class="kd-soon">ほかの学部の言葉も、順に増やしていきます。</p></div>'+
-    '<div class="kd-body" id="kdb"></div>'+
-    '<p class="kd-note">試作：4学部×15語。説明は簡潔に書き直した試作版。言葉どうしのつながりと短い見出しは仮のものです。</p></section>';
+    '<div class="kd-body" id="kdb"></div>'+'</section>';
   var hd=document.getElementById('kdhd'),fac=document.getElementById('kdfac'),body=document.getElementById('kdb');
 
   function card(t,opt){var w=by[t],nb=N[t]||[];opt=opt||{};
@@ -25,7 +24,6 @@
       '<div class="tg">'+KF[w.f][0]+'の言葉<span class="st">'+stars(w.s)+'</span></div><h3>'+esc(w.t)+'</h3>'+
       '<div class="kd-ryo"><img src="/favicon.png" alt="" width="32" height="32"><p>'+esc(w.d)+'</p></div>'+
       '<h4>ここから、どこへ行く？</h4><div class="kd-nx">'+nb.map(function(x){var o=by[x[0]];return '<button type="button" data-t="'+esc(o.t)+'" data-v="'+esc(x[1])+'" data-f="'+o.f+'" class="'+(opt.pk===o.t?'pk':'')+'"><small>'+esc(x[1])+'</small><b>'+esc(o.t)+'</b>'+(o.f!==w.f?'<i>'+KF[o.f][0]+'の言葉</i>':'')+'</button>';}).join('')+'</div>'+
-      (w.c&&COL[w.c]?'<a class="kd-lk" href="#" onclick="return false">コラム「'+COL[w.c]+'」を読む →</a><br>':'')+
       '<a class="kd-lk" href="'+KF[w.f][1]+'">'+KF[w.f][0]+'の攻略法を読む →</a></div>';}
   function head(){var cur=mode==='d'&&focus?by[focus].f:f;hd.setAttribute('data-f',cur);
     [].forEach.call(fac.children,function(b){b.classList.toggle('on',b.dataset.f===cur);});

@@ -1,0 +1,221 @@
+/* ゼロから時事　ジェンダー・多様性編
+   紙×墨×黄土の1色。表紙とまとめだけ粒子入りのメッシュ。「ものさし（目盛り）」が全体のモチーフ */
+:root{
+  --paper:#f2eee4;--paper2:#e9e3d5;--ink:#18181c;--ink2:#3d3b36;--sub:#6a665c;--rule:#cbc3b1;
+  --oc:#b47a14;--oc-d:#8a5a08;--oc-l:#e6c47c;
+  --jp:'IBM Plex Sans JP',system-ui,-apple-system,'Hiragino Sans',sans-serif;
+  --num:'Big Shoulders Display','IBM Plex Sans JP',sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--jp);color:var(--ink);font-feature-settings:"palt" 1}
+.page{background:var(--paper);position:relative}
+img{display:block;max-width:100%}
+a{color:inherit}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;background:var(--oc)}
+
+/* 上の帯（追従しない） */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 20px;border-bottom:1px solid var(--ink)}
+.brand{font-weight:700;font-size:14px;text-decoration:none;letter-spacing:.02em}
+.brand b{color:var(--oc-d)}
+.topbar .home{font-size:12px;text-decoration:none;color:var(--ink2);white-space:nowrap}
+
+/* ===== 表紙 ===== */
+.cover{position:relative;overflow:hidden;padding:26px 22px 0;color:var(--ink);isolation:isolate}
+.mesh{position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(60% 55% at 12% 18%,#f4dca3 0%,transparent 70%),
+    radial-gradient(55% 60% at 88% 28%,#d89a3a 0%,transparent 68%),
+    radial-gradient(70% 60% at 70% 92%,#9a5a1c 0%,transparent 70%),
+    radial-gradient(60% 50% at 8% 88%,#e7b35a 0%,transparent 70%),
+    #efd7a4}
+.mesh::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.issue{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;font-weight:700;border-bottom:1px solid rgba(24,24,28,.55);padding-bottom:8px}
+.issue span:last-child{font-family:var(--num);font-size:13px;letter-spacing:.06em}
+.series{margin:30px 0 10px;font-size:13px;font-weight:700}
+.cover h1{margin:0;font-weight:700;font-size:clamp(36px,10.6vw,58px);line-height:1.22;letter-spacing:-.01em}
+.cover h1 .q{color:#fff;background:var(--ink);padding:0 .12em;margin-left:-.05em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cover .sub{margin:22px 0 0;font-size:15px;line-height:1.85;font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:0;margin:22px 0 0;font-size:12px;font-weight:700}
+.meta span{padding:0 12px;border-left:1px solid rgba(24,24,28,.5)}
+.meta span:first-child{padding-left:0;border-left:0}
+.ruler{margin:34px -22px 0;padding:0 22px 18px;border-top:1px solid var(--ink);background:rgba(242,238,228,.55)}
+.ruler svg{width:100%;height:auto;display:block}
+.ruler p{margin:4px 0 0;font-size:11.5px;color:var(--ink2);line-height:1.6}
+
+/* ===== 本文の共通 ===== */
+.sec{padding:56px 22px 8px}
+.kick{font-family:var(--num);font-weight:700;font-size:14px;letter-spacing:.08em;color:var(--oc-d);margin:0 0 8px}
+.h2{margin:0;font-size:clamp(25px,7.2vw,34px);line-height:1.38;font-weight:700;letter-spacing:-.005em}
+.lead{font-size:17px;line-height:1.9;font-weight:500;margin:22px 0 0}
+.t{font-size:15.5px;line-height:2;margin:18px 0 0;color:var(--ink2)}
+.t b,.lead b{color:var(--ink);font-weight:700}
+.t em{font-style:normal;color:var(--oc-d);font-weight:700}
+.note{font-size:12.5px;line-height:1.8;color:var(--sub);margin:14px 0 0}
+hr.cut{border:0;border-top:1px solid var(--ink);margin:56px 22px 0}
+
+/* プロローグの悪い例 */
+.said{margin:24px 0 0;padding:16px 0 16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.said small{display:block;font-size:11.5px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.said p{margin:0;font-size:16px;line-height:1.85}
+
+/* ことばをそろえる */
+.defs{margin:26px 0 0;border-top:1px solid var(--ink)}
+.defs div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.defs dt{font-weight:700;font-size:14.5px;line-height:1.6}
+.defs dd{margin:0;font-size:14px;line-height:1.8;color:var(--ink2)}
+
+/* 4本のものさし */
+.sticks{margin:24px 0 0;padding:0;list-style:none}
+.sticks li{padding:14px 0 12px;border-top:1px solid var(--rule)}
+.sticks li:last-child{border-bottom:1px solid var(--rule)}
+.sticks b{display:block;font-size:14px}
+.sticks small{display:block;font-size:12px;color:var(--sub);margin-top:2px;line-height:1.6}
+.stick{position:relative;height:18px;margin:10px 0 0}
+.stick::before{content:"";position:absolute;left:0;right:0;top:8px;border-top:1.5px solid var(--ink)}
+.stick::after{content:"";position:absolute;left:0;right:0;top:4px;height:9px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10%)}
+.stick i{position:absolute;top:0;width:2px;height:18px;background:var(--oc)}
+.ends{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin-top:2px}
+
+/* 目次 */
+.index{padding-top:48px}
+.index ol{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--ink)}
+.index a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.index .n{font-family:var(--num);font-weight:800;font-size:30px;line-height:1;color:var(--oc-d)}
+.index .tt{font-size:15.5px;font-weight:700;line-height:1.55}
+.index small{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-top:2px}
+
+/* ===== 章 ===== */
+.ch{padding-top:72px}
+.chhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+.chhead .no{font-family:var(--num);font-weight:800;font-size:84px;line-height:.8;color:var(--ink)}
+.chhead .tag{font-size:12px;font-weight:700;color:var(--oc-d);line-height:1.5}
+.chhead .tag span{display:block;color:var(--sub);font-weight:500}
+.big{display:flex;align-items:baseline;gap:10px;margin:26px 0 0;border-top:1px solid var(--rule);padding-top:16px}
+.big strong{font-family:var(--num);font-weight:800;font-size:72px;line-height:.9;color:var(--oc-d)}
+.big span{font-size:13.5px;line-height:1.6;font-weight:700}
+
+/* 写真（グリッチはここだけ） */
+.photo{position:relative;margin:28px -22px 0;background:#111}
+.photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.photo canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}
+.photo.on canvas{opacity:1}
+.cap{font-size:11px;color:var(--sub);margin:6px 0 0;line-height:1.6}
+
+/* 図 */
+.fig{margin:30px 0 0;padding:16px 0 0;border-top:2px solid var(--ink)}
+.fig .ft{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;line-height:1.5;margin-bottom:10px}
+.fig .ft span{font-family:var(--num);font-size:13px;letter-spacing:.06em;color:var(--oc-d);white-space:nowrap}
+.fig svg{width:100%;height:auto;display:block;overflow:visible}
+.fig figcaption{font-size:11.5px;color:var(--sub);line-height:1.7;margin-top:10px;padding-top:8px;border-top:1px solid var(--rule)}
+
+/* 名字の3つの道 */
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.paths div{padding:12px 8px 14px;border-right:1px solid var(--rule)}
+.paths div:first-child{padding-left:0}
+.paths div:last-child{border-right:0;padding-right:0}
+.paths b{display:block;font-size:13.5px;line-height:1.45;white-space:nowrap}
+.paths p.s{color:var(--ink);font-weight:700;font-size:12px;min-height:3.4em;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.paths .tg{display:block;font-family:var(--num);font-size:30px;font-weight:800;line-height:1;color:var(--oc-d);margin-bottom:6px}
+.paths p{margin:6px 0 0;font-size:12px;line-height:1.7;color:var(--ink2)}
+.paths .who{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap}
+.paths .who i{font-style:normal;font-size:11px;font-weight:700;border:1px solid var(--ink);padding:2px 5px;line-height:1.3}
+.paths .who i.o{border-color:var(--oc-d);color:var(--oc-d)}
+
+/* 年表 */
+.tl{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.7}
+.tl time{font-family:var(--num);font-weight:700;font-size:15px;color:var(--oc-d);line-height:1.55}
+.tl li.now time{color:var(--ink)}
+
+/* 高裁の6つの判決 */
+.courts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);border-left:1px solid var(--rule)}
+.courts div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 8px 12px;min-height:96px}
+.courts small{display:block;font-size:11px;color:var(--sub);line-height:1.4}
+.courts b{display:block;font-size:13.5px;margin-top:2px}
+.courts em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;margin-top:10px;padding-top:4px;border-top:3px solid var(--ink)}
+.courts .ok em{border-top-color:var(--oc);color:var(--oc-d)}
+.legend{display:flex;gap:16px;font-size:11.5px;margin-top:10px;color:var(--ink2)}
+.legend i{display:inline-block;width:16px;height:3px;background:var(--ink);vertical-align:middle;margin-right:6px}
+.legend i.o{background:var(--oc)}
+
+/* 見方は割れている */
+.views{margin:34px 0 0}
+.views h3{font-size:15px;margin:0;padding-bottom:10px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.views h3 small{font-family:var(--num);font-size:12px;letter-spacing:.08em;color:var(--sub);font-weight:700}
+.views .vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.views .vs div{padding:12px 12px 14px 0;border-bottom:1px solid var(--rule)}
+.views .vs div+div{padding:12px 0 14px 12px;border-left:1px solid var(--rule)}
+.views .vs b{display:block;font-size:13.5px;line-height:1.55;margin-bottom:6px}
+.views .vs p{margin:0;font-size:13px;line-height:1.8;color:var(--ink2)}
+.views .mid{font-size:13px;line-height:1.8;color:var(--ink2);margin:12px 0 0}
+.ask{margin:28px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.ask span{font-family:var(--num);font-weight:800;font-size:13px;letter-spacing:.06em;background:var(--ink);color:var(--paper);padding:4px 7px 3px;line-height:1.2;margin-top:3px}
+.ask p{margin:0;font-size:15.5px;line-height:1.8;font-weight:700}
+
+/* 言葉づかい */
+.words{margin:24px 0 0;border-top:1px solid var(--ink)}
+.words div{display:grid;grid-template-columns:minmax(0,1fr) 1.4em minmax(0,1fr);gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.6}
+.words s{color:var(--sub);text-decoration-thickness:1px}
+.words i{font-style:normal;text-align:center;color:var(--oc-d);font-weight:700}
+.words b{font-weight:700}
+
+/* ===== まとめ（メッシュの面） ===== */
+.epi{position:relative;overflow:hidden;isolation:isolate;margin-top:72px;padding:56px 22px 52px}
+.epi .kick{color:var(--ink)}
+.epi .one{font-size:clamp(26px,7.4vw,36px);line-height:1.45;font-weight:700;margin:14px 0 0}
+.epi .t{color:var(--ink)}
+.threads{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--ink)}
+.threads li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid rgba(24,24,28,.35);font-size:14px;line-height:1.75}
+.threads i{font-style:normal;font-family:var(--num);font-weight:800;font-size:15px}
+
+.manners{list-style:none;counter-reset:m;margin:20px 0 0;padding:0}
+.manners li{counter-increment:m;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--rule)}
+.manners li::before{content:counter(m);font-family:var(--num);font-weight:800;font-size:38px;line-height:.9;color:var(--oc-d);grid-row:1/3}
+.manners b{font-size:15.5px}
+.manners span{font-size:14px;line-height:1.85;color:var(--ink2)}
+.ex{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--rule)}
+.ex small{display:block;font-size:12px;font-weight:700;color:var(--sub)}
+.ex.ok small{color:var(--oc-d)}
+.ex p{margin:6px 0 0;font-size:14.5px;line-height:1.9}
+
+.qs{list-style:none;counter-reset:q;margin:20px 0 0;padding:0;border-top:1px solid var(--ink)}
+.qs li{counter-increment:q;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.8;font-weight:500}
+.qs li::before{content:"Q" counter(q);font-family:var(--num);font-weight:800;font-size:15px;color:var(--oc-d);padding-top:2px}
+.qs small{grid-column:2;display:block;font-size:12px;color:var(--sub);margin-top:4px;font-weight:400}
+
+.cta{margin:56px 22px 0;padding:24px 0 0;border-top:2px solid var(--ink)}
+.cta h2{margin:0;font-size:21px;line-height:1.5}
+.cta p{font-size:14.5px;line-height:1.9;color:var(--ink2);margin:12px 0 0}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:14px 22px;margin-top:14px;font-size:14.5px}
+.btn.line{background:#06c755;color:#fff}
+.btn.ghost{border:1px solid var(--ink);color:var(--ink);background:transparent}
+.backs{padding:6px 22px 0;text-align:center}
+
+.sources{margin:48px 0 0;padding:28px 22px 24px;background:var(--paper2);border-top:1px solid var(--ink)}
+.sources h2{margin:0 0 6px;font-size:16px}
+.sources h3{font-size:13px;margin:18px 0 4px;color:var(--oc-d)}
+.sources ol{margin:0;padding-left:1.4em}
+.sources li{font-size:12px;line-height:1.75;margin:6px 0;color:var(--ink2);overflow-wrap:anywhere}
+.sources p{font-size:12px;line-height:1.8;color:var(--sub);margin:16px 0 0}
+.end{padding:26px 22px 40px;text-align:center;font-size:12px;color:var(--sub);line-height:1.9}
+.end b{display:block;font-size:14px;color:var(--ink)}
+.end .totop{display:inline-block;margin-top:8px}
+.sitelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:12px}
+.sitelinks a{color:var(--sub)}
+
+@media (min-width:721px){
+  .page{max-width:760px;margin-left:auto;margin-right:auto}
+  .cover,.sec,.epi{padding-left:48px;padding-right:48px}
+  .ruler{margin-left:-48px;margin-right:-48px;padding-left:48px;padding-right:48px}
+  .photo{margin-left:-48px;margin-right:-48px}
+  hr.cut,.cta{margin-left:48px;margin-right:48px}
+  .sources{padding-left:48px;padding-right:48px}
+}
+@media (max-width:360px){
+  .paths{grid-template-columns:minmax(0,1fr)}
+  .paths b{white-space:normal}.paths p.s{min-height:0}
+  .paths div{border-right:0;border-bottom:1px solid var(--rule);padding:12px 0}
+  .paths b{min-height:0}
+}

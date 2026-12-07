@@ -3,6 +3,7 @@
   var by={};NZ.forEach(function(x){by[x.p]=x;});
   // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
   var F={
+    '/column/atarashii':['column-atarashii','コラム「新しい教育」',1],
     '/design':['design','学部別「デザイン学部って何するところ？」',1],
     '/hoiku':['hoiku','学部別「こども・保育学部って何するところ？」',1],
     '/yakugaku':['yakugaku','学部別「薬学部って何するところ？」',1],
@@ -66,7 +67,8 @@
     var jb=document.getElementById('jb');if(jb){jb.hidden=true;if(jb.parentNode)jb.parentNode.removeChild(jb);}window.NZ_JB=window.NZ_JB||jb;
     var nb=document.getElementById('nb');if(nb){nb.hidden=true;if(nb.parentNode)nb.parentNode.removeChild(nb);}window.NZ_NB=window.NZ_NB||nb;
     if(cur==='note'){renderNote();return;}
-    var LIST=cur==='all'?['/gokui/shibou'].concat(Object.keys(F).filter(function(p){return p!=='/gokui/shibou'&&by[p].c!=='jiji';})):Object.keys(F).filter(function(p){return by[p].c===cur;});
+    // 先頭に固定する記事（すべて・各カテゴリの一覧で、この順で上に出る）
+    var PIN=['/gokui/shibou','/calendar'],ok=function(p){return cur==='all'?by[p].c!=='jiji':by[p].c===cur;};var LIST=PIN.filter(function(p){return by[p]&&F[p]&&ok(p);}).concat(Object.keys(F).filter(function(p){return PIN.indexOf(p)<0&&ok(p);}));
     feed.innerHTML=(cur==='jiji'?'<a class="js-top" href="/jiji/">時事解説のまとめページへ<span>なんのための時事か・語り方の3つの作法 →</span></a>':'')+LIST.map(function(p,i){return item(p,false,i);}).join('')+SOON.filter(function(x){return cur==='all'||x[0]===cur;}).map(function(x){return '<div class="fi soon" aria-disabled="true"><span class="sc"><i>COMING SOON</i><b>'+x[1]+'</b></span><span class="hl"><span class="nw sn">近日公開</span>'+x[1]+'</span><span class="mt">'+NZ_CAT[x[0]]+'・'+x[2]+'</span></div>';}).join('');
     var J=window.NZ_JB;if(J&&cur==='all'){var cs=feed.querySelectorAll('.fi');var at=cs[3]||null;feed.insertBefore(J,at);J.hidden=false;}
     // 新着記事の棚は、時事の棚からさらに記事3本あと（7本目の前）。最初の画面と時事の棚の位置は変えない

@@ -3,7 +3,12 @@ function jstDay(ms) {
   return new Date(ms + 9 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ env, waitUntil }) {
+  // 30分は同じ結果を使い回す（トップを開くたびにデータベースを読まないように）
+  const cache = caches.default;
+  const ck = new Request('https://popular-cache.internal/v1');
+  const hit = await cache.match(ck);
+  if (hit) return new Response(hit.body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=1800', 'X-Robots-Tag': 'noindex' } });
   const since = jstDay(Date.now() - 6 * 86400000);
   let paths = [];
   try {
@@ -12,6 +17,7 @@ export async function onRequestGet({ env }) {
     ).bind(since).all();
     paths = r.results.map(x => x.path);
   } catch (e) { /* 失敗したら空で返し、ページ側はHTMLの並びのまま */ }
+  if (paths.length) waitUntil(cache.put(ck, new Response(JSON.stringify({ paths }), { headers: { 'Cache-Control': 'max-age=1800' } })));
   return new Response(JSON.stringify({ paths }), {
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=1800', 'X-Robots-Tag': 'noindex' }
   });

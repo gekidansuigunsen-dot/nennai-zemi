@@ -1,8 +1,9 @@
 /* 記事・学部ページの下に、トップと同じタブバーを出す（押すとトップの各タブへ） */
 (function () {
+  var ls = document.createElement('script'); ls.src = '/line.js'; document.head.appendChild(ls);
   if (document.querySelector('.tabbar')) return;
   var p = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
-  var FAC = ['/keizai', '/keiei', '/hou', '/shakai', '/shinri', '/kyoiku', '/kokusai', '/fukushi', '/ds', '/kenchiku', '/kango'];
+  var FAC = ['/keizai', '/keiei', '/hou', '/shakai', '/shinri', '/kyoiku', '/kokusai', '/fukushi', '/ds', '/kenchiku', '/kango', '/yakugaku'];
   var cur = FAC.indexOf(p) >= 0 ? 'gakubu'
     : (p === '/shindan' || p.indexOf('/kekka/') === 0) ? 'shindan'
     : (p === '/tebiki' || p.indexOf('/hondana') === 0) ? 'tokuten'
@@ -18,7 +19,9 @@
     + '.nz-tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:0;white-space:nowrap;line-height:1.3;color:#2a2f3a;text-decoration:none;-webkit-tap-highlight-color:transparent}'
     + '.nz-tabbar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
     + '.nz-tabbar a.on{background:rgba(20,23,31,.09)}.nz-tabbar a.on svg{fill:rgba(20,23,31,.9);stroke:rgba(20,23,31,.9)}'
-        + 'body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}';
+        + 'body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}'
+    // PC：下の浮きタブを、左下の縦の柱にする（記事の本文の左の余白に置く）
+    + '@media (min-width:1280px){.nz-tabbar{left:20px;bottom:20px;transform:none;width:92px;grid-template-columns:minmax(0,1fr);gap:4px;padding:8px;border-radius:28px}.nz-tabbar a{padding:10px 2px 8px;border-radius:20px;font-size:10.5px}.nz-tabbar a:hover{background:rgba(20,23,31,.06)}body{padding-bottom:0}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var nav = document.createElement('nav');
   nav.className = 'nz-tabbar'; nav.setAttribute('aria-label', 'メインメニュー');

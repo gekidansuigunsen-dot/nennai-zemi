@@ -10,8 +10,8 @@
     // サムネイル（各ページのOGP画像を小さくしたもの）
     var TH = { '/gokui/shibou': 'gokui-shibou', '/giho/kincho': 'giho-kincho', '/giho/dokusho': 'giho-dokusho',
       '/giho/interview': 'giho-interview', '/giho/presentation': 'giho-presentation', '/hondana/': 'hondana',
-      '/shindan': 'shindan', '/hou': 'hou', '/jiji/': 'jiji', '/kokusai': 'kokusai', '/#gakubu': 'gakubu',
-      '/calendar': 'calendar', '/giho/fukugan': 'giho-fukugan', '/giho/hyotei': 'giho-hyotei', '/giho/logic': 'giho-logic', '/jiji/sensou': 'jiji-sensou', '/column/beikoku-ao': 'column-beikoku-ao', '/column/gutai-chusho': 'column-gutai-chusho', '/column/oya': 'column-oya', '/column/kaibou': 'column-kaibou' };
+      '/shindan': 'shindan', '/hou': 'hou', '/jiji/ai': 'jiji', '/jiji/': 'jiji-hub', '/kokusai': 'kokusai', '/#gakubu': 'gakubu',
+      '/calendar': 'calendar', '/giho/fukugan': 'giho-fukugan', '/giho/hyotei': 'giho-hyotei', '/giho/logic': 'giho-logic', '/jiji/sensou': 'jiji-sensou', '/jiji/kiko': 'jiji-kiko', '/jiji/gender': 'jiji-gender', '/jiji/jinko': 'jiji-jinko', '/jiji/kodomo': 'jiji-kodomo', '/kenchiku': 'kenchiku', '/kango': 'kango', '/yakugaku': 'yakugaku', '/keizai': 'keizai', '/column/beikoku-ao': 'column-beikoku-ao', '/column/gutai-chusho': 'column-gutai-chusho', '/column/oya': 'column-oya', '/column/kaibou': 'column-kaibou', '/column/ai': 'column-ai' };
     function thumb(href) { var k = TH[href]; return k ? '/og/thumb/' + k + '.jpg' : ''; }
     items.forEach(function (a) {
       var src = thumb(a.getAttribute('href'));
@@ -65,7 +65,94 @@
       best.el.parentElement.insertBefore(box, best.el);
     });
   }
-  if (document.readyState === 'complete') run(); else addEventListener('load', run);
+  // 記事の終わりの「テーマでつながる」。catalog.js の tg（テーマ）で、棚をまたいで同じテーマの記事をすすめる
+  function themes(cur) {
+    var end = document.querySelector('.nz-next');
+    if (!end || !window.NZ || !window.NZ_TG || document.querySelector('.nz-theme')) return;
+    var me = null;
+    NZ.forEach(function (x) { if (x.p.replace(/\/$/, '') === cur.replace(/\/$/, '')) me = x; });
+    if (!me || !me.tg) return;
+    var tg = function (x) { return (x.tg || '').split(',').filter(Boolean); };
+    var mine = tg(me);
+    // 「次に読むなら」にもう出ている記事は、なるべく重ねない
+    var shown = [].slice.call(end.querySelectorAll('a.nz-c')).map(function (a) { return a.getAttribute('href'); });
+    var used = [me.p];
+    function pick(key, n) {
+      var c = NZ.filter(function (x) { return used.indexOf(x.p) < 0 && tg(x).indexOf(key) >= 0; });
+      c.sort(function (a, b) {
+        function sc(x) { return (shown.indexOf(x.p) >= 0 ? 4 : 0) + (x.c === me.c ? 2 : 0) + (tg(x).indexOf(key) > 0 ? 1 : 0); }
+        return sc(a) - sc(b);
+      });
+      var out = [], cats = [];
+      c.forEach(function (x) { if (out.length < n && cats.indexOf(x.c) < 0) { out.push(x); cats.push(x.c); } });
+      c.forEach(function (x) { if (out.length < n && out.indexOf(x) < 0) out.push(x); });
+      out.forEach(function (x) { used.push(x.p); });
+      return out;
+    }
+    var CAT = window.NZ_CAT || {};
+    function item(x) {
+      var a = document.createElement('a');
+      a.className = 'nz-t-a'; a.href = x.p;
+      a.innerHTML = (x.th ? '<img src="/og/thumb/' + x.th + '.jpg" alt="" loading="lazy" width="480" height="252">' : '') + '<small></small><b></b><span></span>';
+      a.querySelector('small').textContent = (CAT[x.c] || '') + (x.m ? '・' + x.m : '');
+      a.querySelector('b').textContent = x.t;
+      a.querySelector('span').textContent = x.h;
+      return a;
+    }
+    function group(key, n) {
+      var list = pick(key, n);
+      if (!list.length) return null;
+      var g = document.createElement('div');
+      g.className = 'nz-t-g';
+      var h = document.createElement('p');
+      h.className = 'nz-t-h';
+      h.innerHTML = '<b></b>に関心がある人へ';
+      h.querySelector('b').textContent = '「' + NZ_TG[key] + '」';
+      g.appendChild(h);
+      list.forEach(function (x) { g.appendChild(item(x)); });
+      return g;
+    }
+    var box = document.createElement('section');
+    box.className = 'nz-theme';
+    box.setAttribute('aria-label', 'テーマでつながる記事');
+    box.innerHTML = '<p class="nz-t-k">READ BY THEME</p><p class="nz-t-hh">気になったテーマで、もう1本。</p>';
+    mine.slice(0, 2).forEach(function (k, i) { var g = group(k, i ? 2 : 3); if (g) box.appendChild(g); });
+    if (box.children.length < 3) return;
+    // ほかのテーマ：押すと、そのテーマの記事に入れ替わる
+    var others = Object.keys(NZ_TG).filter(function (k) { return mine.slice(0, 2).indexOf(k) < 0; });
+    var more = document.createElement('p');
+    more.className = 'nz-t-more';
+    more.innerHTML = '<small>ほかのテーマから探す</small>';
+    var slot = document.createElement('div');
+    others.forEach(function (k) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = NZ_TG[k];
+      b.addEventListener('click', function () {
+        [].forEach.call(more.querySelectorAll('button'), function (o) { o.removeAttribute('aria-pressed'); });
+        b.setAttribute('aria-pressed', 'true');
+        used = [me.p];
+        var g = group(k, 3);
+        slot.innerHTML = '';
+        if (g) slot.appendChild(g);
+      });
+      more.appendChild(b);
+    });
+    box.appendChild(more);
+    box.appendChild(slot);
+    end.parentElement.insertBefore(box, end);
+  }
+  function start() {
+    var cur = location.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
+    if (window.NZ) themes(cur);
+    else {
+      var sc = document.createElement('script');
+      sc.src = '/catalog.js';
+      sc.onload = function () { themes(cur); };
+      document.head.appendChild(sc);
+    }
+    run();
+  }
+  if (document.readyState === 'complete') start(); else addEventListener('load', start);
 
   // トップの「前回の続きから読む」用に、最後に読んでいた記事とどこまで読んだかをこの端末だけに覚える
   var path = location.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');

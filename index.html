@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=3">
-<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/app.css?v=pc1">
 <meta property="og:site_name" content="年内入試攻略まるごとゼミ">
 <meta property="og:url" content="https://nennai-zemi.pages.dev/">
 <meta property="og:image" content="https://nennai-zemi.pages.dev/og.jpg">
@@ -56,6 +56,10 @@
   <!-- 記事 -->
   <section class="pane" data-tab="read" data-title="記事">
     <div class="chips-bar" id="chips"></div>
+    <section class="js-shelf" id="jb" aria-labelledby="jsh">
+      <a class="js-hd" href="/jiji/"><span><b id="jsh">ゼロから時事</b><small>面接・小論文・志望理由書のための時事解説</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <div class="js-row" id="jrow"></div>
+    </section>
     <div class="fd"><div id="feed"></div></div>
   </section>
   <!-- 学部 -->
@@ -222,7 +226,7 @@
   <!-- 診断 -->
   <section class="pane" data-tab="shindan" data-title="診断">
     <div class="fd">
-      <a class="fi" href="/shindan"><img src="/og/thumb/shindan.jpg?v=2" alt="" style="aspect-ratio:480/252"><span class="hl"><span class="nw">3分</span>あなたにぴったり学部診断</span><span class="mt">16問・約3分。23の学部系統から、あなたに近い学部が分かる</span></a>
+      <a class="fi" href="/shindan"><img src="/og/thumb/shindan.jpg?v=2" alt="" style="aspect-ratio:480/252"><span class="hl"><span class="nw">3分</span>あなたにぴったり学部診断</span><span class="mt">16問・約3分。24の学部系統から、あなたに近い学部が分かる</span></a>
       <p class="lead2p">直感で答えてください。好きなこと、腹が立つこと、つい手が伸びるもの。その「考え方のクセ」から、あなたに近い学部を出します。まだ攻略ページがない学部も出ます。</p>
       <a class="bigbtn" href="/shindan">診断をはじめる →</a>
       <p class="lead2p" style="margin:16px 0 4px;font-weight:800;color:var(--ink)">診断のあとに読む</p>
@@ -231,6 +235,8 @@
   </section>
 </div>
 
+<aside class="pcs">
+<a class="pcs-brand" href="#home" data-tab-link="home"><span class="s">総合型選抜九年選手運営</span><span class="a">年内入試攻略</span><span class="b">まるごとゼミ</span></a>
 <nav class="tabbar" id="tabbar" aria-label="メインメニュー">
   <button data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</button>
   <button data-tab="read"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5V20"/></svg>記事</button>
@@ -238,10 +244,16 @@
   <button data-tab="tokuten"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7C10 3 6 3 7 6c.5 1 5 1 5 1zm0 0c2-4 6-4 5-1-.5 1-5 1-5 1z"/></svg>無料特典</button>
   <button data-tab="shindan"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/></svg>診断</button>
 </nav>
+<div class="pcs-foot">
+<a class="pcs-line" href="#" data-line><b>無料特典を受け取る</b><small>LINEで友だち追加</small></a>
+<a class="pcs-me" href="#profile" data-tab-link="profile"><img src="/favicon.png" alt="" width="36" height="36"><span>運営者のプロフィール</span></a>
+</div>
+</aside>
 
 <script src="/catalog.js"></script>
 <script src="/home.js"></script>
 <script src="/script.js"></script>
+<script src="/line.js"></script>
 <script src="/t.js" defer></script>
 </body>
 </html>

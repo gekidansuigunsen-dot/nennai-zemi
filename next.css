@@ -28,3 +28,31 @@
 .nz-mid a img{grid-column:1/3;width:100%;height:auto;aspect-ratio:480/252;object-fit:cover;border-radius:8px;display:block;margin-bottom:8px}
 .nz-mid a img+small{margin-top:2px}
 .nz-mid a img~i{grid-row:2/5}
+
+/* 時事の記事の上に出す現在地（記事 ／ ゼロから時事 ／ 〇〇編）。どの記事の見た目にもなじむよう、文字だけで細く */
+.nz-crumb{box-sizing:border-box;max-width:720px;margin:0 auto;padding:10px 18px 0;font-size:11.5px;line-height:1.6;letter-spacing:.04em;color:inherit;opacity:.72;position:relative;z-index:2}
+.nz-crumb a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.nz-crumb span{margin:0 .45em}
+
+/* 記事の終わりの「テーマでつながる」（next.js が catalog.js の tg から作る）。
+   どの記事の色にもなじむよう、色と書体はページから受け継ぎ、罫線と余白だけで組む */
+.nz-theme{box-sizing:border-box;max-width:640px;margin:48px auto 8px;padding:0 18px;color:inherit;font-family:inherit;text-align:left;position:relative;z-index:2}
+.nz-theme *{box-sizing:border-box}
+.nz-theme .nz-t-k{margin:0;padding-top:12px;border-top:2px solid currentColor;font-size:.68rem;letter-spacing:.22em;font-weight:700;opacity:.7}
+.nz-theme .nz-t-hh{margin:4px 0 6px;font-size:1.25rem;font-weight:800;line-height:1.45;letter-spacing:.02em;font-feature-settings:"palt"}
+.nz-theme .nz-t-g{margin-top:18px}
+.nz-theme .nz-t-h{margin:0 0 2px;font-size:.84rem;line-height:1.6;opacity:.85}
+.nz-theme .nz-t-h b{font-weight:800}
+.nz-theme a.nz-t-a{display:grid;grid-template-columns:minmax(0,1fr);gap:1px 14px;padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);color:inherit;text-decoration:none}
+.nz-theme a.nz-t-a:has(img){grid-template-columns:92px minmax(0,1fr)}
+.nz-theme a.nz-t-a img{grid-row:1/4;width:92px;height:auto;aspect-ratio:480/252;object-fit:cover;display:block;align-self:start;margin-top:3px}
+.nz-theme a.nz-t-a small{font-size:.68rem;letter-spacing:.08em;opacity:.65}
+.nz-theme a.nz-t-a b{font-size:.96rem;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.nz-theme a.nz-t-a span{font-size:.78rem;line-height:1.6;opacity:.75;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nz-theme a.nz-t-a:hover b,.nz-theme a.nz-t-a:active b{text-decoration:underline;text-underline-offset:3px}
+.nz-theme .nz-t-g a.nz-t-a:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.nz-theme .nz-t-more{margin:22px 0 0;font-size:.8rem;line-height:2}
+.nz-theme .nz-t-more small{display:block;font-size:.68rem;letter-spacing:.12em;opacity:.65}
+.nz-theme .nz-t-more button{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;white-space:nowrap}
+.nz-theme .nz-t-more button:not(:last-of-type)::after{content:"／";display:inline-block;margin:0 .45em;opacity:.4;font-weight:400}
+.nz-theme .nz-t-more button[aria-pressed=true]{font-weight:800;text-decoration:none}

@@ -1,0 +1,46 @@
+/* キーワード辞典の試作（A めくる単語帳 / B 引く辞典 / C 4択チャレンジ）。本番には未使用 */
+body{overflow-x:hidden}
+img{max-width:100%}
+.kw-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 0;position:relative;z-index:3;max-width:760px;margin:0 auto}
+.kw-top a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.86);font-size:.74rem;font-weight:700;letter-spacing:.06em;color:var(--ink)}
+.kw-top .tag{font-size:.66rem;color:var(--ink-2);background:rgba(255,255,255,.7);padding:6px 10px;border-radius:999px}
+.kw-main{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:10px 16px 120px}
+
+/* 粒状グラデの舞台（サイトのアイキャッチと同じ質感） */
+.grain-st{--gA:#ff6a5c;--gB:#8a5cff;--gC:#19b5a6;--gD:#ff8fb8;--gBase:#5a3df0;position:relative;overflow:hidden;isolation:isolate;color:#fff;border-radius:22px}
+.grain-st::before{content:"";position:absolute;inset:-40%;z-index:-2;background:radial-gradient(circle at 22% 24%,var(--gA) 0,transparent 30%),radial-gradient(circle at 80% 30%,var(--gB) 0,transparent 34%),radial-gradient(circle at 30% 80%,var(--gC) 0,transparent 30%),radial-gradient(circle at 78% 82%,var(--gD) 0,transparent 28%),var(--gBase);animation:kwDrift 18s ease-in-out infinite alternate;transition:background 1s}
+.grain-st::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 40%,rgba(26,12,70,.32)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:auto,180px;pointer-events:none}
+@keyframes kwDrift{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(6%,-5%) rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){.grain-st::before{animation:none}}
+
+/* 系統ごとの色（表紙の色が学部で変わる） */
+[data-g="政治"]{--gA:#ff7a59;--gB:#d94bff;--gC:#ffb347;--gD:#ff5c8a;--gBase:#7a2fd0}
+[data-g="経済"]{--gA:#ffc94a;--gB:#ff7b3d;--gC:#24c2a0;--gD:#ffe27a;--gBase:#e0582e}
+[data-g="社会"]{--gA:#ff6a5c;--gB:#8a5cff;--gC:#19b5a6;--gD:#ff8fb8;--gBase:#5a3df0}
+[data-g="国際"]{--gA:#3fd0ff;--gB:#4b6bff;--gC:#2fe0b0;--gD:#9b7bff;--gBase:#1f4fd8}
+[data-g="心理"]{--gA:#ff9bd2;--gB:#b06bff;--gC:#ff7a9c;--gD:#7fd6ff;--gBase:#8b3fd9}
+[data-g="メディア"]{--gA:#ff5cc8;--gB:#5c7bff;--gC:#ffd25c;--gD:#45e0d0;--gBase:#3f2fb8}
+[data-g="環境"]{--gA:#7be05c;--gB:#1fb59a;--gC:#ffe066;--gD:#3fa8ff;--gBase:#128a6e}
+[data-g="教育"]{--gA:#ffb05c;--gB:#ff6aa0;--gC:#6ad0ff;--gD:#ffe08a;--gBase:#e0506e}
+[data-g="福祉"]{--gA:#ffa07a;--gB:#ff7fbf;--gC:#7ee0c0;--gD:#ffd59a;--gBase:#d8577a}
+[data-g="哲学"]{--gA:#a08bff;--gB:#5c5cff;--gC:#ff9ad5;--gD:#7cc7ff;--gBase:#3b2fa0}
+[data-g="医"]{--gA:#5ce0d0;--gB:#4b9bff;--gC:#ff8fa8;--gD:#a0f0e0;--gBase:#178fa0}
+[data-g="観光"]{--gA:#ffd04a;--gB:#2fc6ff;--gC:#ff7a6a;--gD:#7affc4;--gBase:#0f8fd0}
+[data-g="ビジネス"]{--gA:#ff8a3d;--gB:#3d7bff;--gC:#ffd23d;--gD:#ff5c7a;--gBase:#2c3fd0}
+[data-g="情報"]{--gA:#3dffd2;--gB:#5c6bff;--gC:#d25cff;--gD:#5cd2ff;--gBase:#2a2fc0}
+
+/* 絞り込みチップ */
+.kw-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.kw-chips::-webkit-scrollbar{display:none}
+.kw-chips button{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:0;background:rgba(255,255,255,.86);font:inherit;font-size:.8rem;font-weight:700;color:var(--ink);letter-spacing:.04em;box-shadow:0 2px 8px rgba(20,23,31,.08);cursor:pointer}
+.kw-chips button.on{background:var(--ink);color:#fff}
+.kw-chips .st{letter-spacing:.1em}
+
+.stars{font-family:var(--f-lat);letter-spacing:.08em}
+.note-proto{margin:28px 0 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.78);font-size:.72rem;line-height:1.8;color:var(--ink-2)}
+.note-proto b{color:var(--ink)}
+
+@media (min-width:1024px){
+  .kw-top,.kw-main{max-width:1080px}
+  .kw-chips{margin:0;padding-left:0;padding-right:0;flex-wrap:wrap}
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>総合型選抜キーワード辞典 3案｜試作</title>
+<meta name="theme-color" content="#cfe8f2">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
+<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/lab/kw/kw.css">
+<style>
+.ttl{display:flex;justify-content:center;margin:10px 0 14px}
+.ttl span{padding:8px 22px;border-radius:999px;background:rgba(255,255,255,.86);font-family:var(--f-min);font-weight:600;font-size:1.1rem;letter-spacing:.14em}
+.panel{background:rgba(255,255,255,.93);border-radius:22px;padding:18px 16px 22px}
+.lead{margin:0;font-size:.88rem;line-height:1.85;color:var(--ink-2)}
+.cnt{margin:12px 0 0;font-size:.8rem;color:#6b7280}.cnt b{color:var(--ink)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;padding:14px 0 0}
+.fg a{color:var(--ink)}
+.fg img{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:8px;display:block}
+.fg b{display:block;margin-top:6px;font-size:.86rem;font-weight:800;line-height:1.45}
+.fg small{font-size:.68rem;color:#6b7280}
+.fold{position:relative;margin-top:-40px;padding-top:40px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.96) 40px)}
+.fold button{display:block;width:100%;padding:13px;border-radius:999px;border:1px solid var(--ink);background:#fff;font:inherit;font-size:.84rem;font-weight:700;letter-spacing:.1em;cursor:pointer;color:var(--ink)}
+.mk{display:inline-block;margin:0 0 6px;font-size:.62rem;font-weight:700;letter-spacing:.12em;padding:2px 9px;border-radius:999px;background:#ffe27a;color:#5a4200}
+
+/* 辞典の入口 */
+.entry{display:block;margin:28px 0 0;padding:22px 20px 20px;min-height:290px}
+.entry small{font-family:var(--f-lat);font-size:.74rem;letter-spacing:.32em;opacity:.9}
+.entry h2{margin:4px 0 0;font-family:var(--f-min);font-weight:600;font-size:clamp(1.7rem,8.4vw,2.6rem);line-height:1.35;letter-spacing:.08em}
+.entry h2 .n{font-family:var(--f-lat);font-weight:300;font-size:1.5em;letter-spacing:0;margin-right:.08em}
+.entry p{margin:8px 0 0;font-size:.82rem;line-height:1.8}
+.float{position:relative;height:96px;margin:14px -6px 6px;overflow:hidden}
+.float span{position:absolute;white-space:nowrap;font-family:var(--f-min);font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);animation:fl 9s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translate(14px,-8px)}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.three b{display:block;padding:10px 4px;border-radius:12px;background:#fff;color:var(--ink);text-align:center;font-size:.78rem;line-height:1.4}
+.three b i{display:block;font-style:normal;font-family:var(--f-lat);font-size:1.15rem;line-height:1}
+.tie{margin:10px 0 0;font-size:.72rem;line-height:1.7;color:var(--ink-2)}
+
+.opts h2{margin:40px 0 4px;font-family:var(--f-min);font-size:1.2rem;font-weight:600;letter-spacing:.12em}
+.opts>p{margin:0 0 14px;font-size:.82rem;line-height:1.8;color:var(--ink-2)}
+.opt{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;padding:14px;margin:0 0 12px;border-radius:18px;background:rgba(255,255,255,.93);color:var(--ink)}
+.opt .cv{height:120px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--f-lat);font-size:2.6rem;font-weight:300}
+.opt small{font-size:.66rem;letter-spacing:.14em;color:var(--ink-2)}
+.opt b{display:block;font-family:var(--f-min);font-size:1.08rem;letter-spacing:.06em}
+.opt span{display:block;margin-top:4px;font-size:.78rem;line-height:1.7;color:var(--ink-2)}
+.opt u{text-decoration:none;font-size:.76rem;font-weight:800;color:var(--ink)}
+@media (min-width:1024px){
+  .pc2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+  .fg{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .entry{margin-top:0;position:sticky;top:24px}
+}
+</style>
+</head>
+<body>
+<canvas id="sumi" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="kw-top"><a href="/">← 本番サイト</a><span class="tag">試作・キーワード辞典</span></div>
+<main class="kw-main" id="gakubu">
+ <div class="ttl"><span>学部別攻略法</span></div>
+ <div class="pc2">
+ <div class="panel">
+  <p class="lead">学部が変われば、求められる人物像も、小論文で問われることも変わります。学ぶ中身・読んでおきたい本・面接で聞かれることを、学部ごとにまとめました。</p>
+  <p class="cnt">いま読めるのは<b>14学部</b>。ぼかしてある11学部は、ただいま準備中です。</p>
+  <div class="fg">
+   <a href="/keizai"><img src="/og/cover/keizai.jpg" alt=""><b>経済学部</b><small>約10分</small></a>
+   <a href="/keiei"><img src="/og/cover/keiei.jpg" alt=""><b>経営学部</b><small>約11分</small></a>
+   <a href="/hou"><img src="/og/cover/hou.jpg" alt=""><b>法学部 法学科</b><small>約10分</small></a>
+   <a href="/shakai"><img src="/og/cover/shakai.jpg" alt=""><b>社会学部</b><small>約11分</small></a>
+   <a href="/shinri"><img src="/og/cover/shinri.jpg" alt=""><b>心理学部</b><small>約11分</small></a>
+   <a href="/kokusai"><img src="/og/cover/kokusai.jpg" alt=""><b>国際系学部</b><small>約11分</small></a>
+  </div>
+  <div class="fold"><button type="button" onclick="this.textContent='（試作のため、ここで開く動きは省略しています）'">ほかの8学部と、準備中の11学部を見る　▾</button></div>
+ </div>
+
+ <div>
+ <a class="entry grain-st" href="#opts" data-g="社会">
+  <span class="mk">NEW</span><br>
+  <small>KEYWORD DICTIONARY</small>
+  <h2>総合型選抜<br>キーワード辞典 <span class="n">850</span>語</h2>
+  <p>小論文・面接・志望理由書で使う言葉を、<br>9年選手のひとことで。</p>
+  <div class="float" aria-hidden="true">
+   <span style="left:2%;top:6px;font-size:.9rem">トレードオフ</span>
+   <span style="left:44%;top:0;font-size:.78rem;animation-delay:-3s">エコチェンバー現象</span>
+   <span style="left:10%;top:52px;font-size:.78rem;animation-delay:-5s">シルバー民主主義</span>
+   <span style="left:58%;top:46px;font-size:.9rem;animation-delay:-2s">ギャップイヤー</span>
+  </div>
+  <div class="three"><b><i>A</i>めくる</b><b><i>B</i>引く</b><b><i>C</i>挑戦</b></div>
+ </a>
+ <p class="tie">入口はこの1枚。学部一覧を途中で折りたたみ、そのすぐ下（PCでは右）に置く想定です。下の3案のどれを中に入れるかで、表紙の下の3つの印が変わります。</p>
+ </div>
+ </div>
+
+ <section class="opts" id="opts">
+  <h2>中身の3案</h2>
+  <p>どれも同じ39語（シートの文言そのまま）で作っています。iPhoneで触ってみてください。組み合わせることもできます。</p>
+  <a class="opt" href="/lab/kw/a.html"><span class="cv grain-st" data-g="政治">A</span><span><small>Duolingo・暗記カードアプリ型</small><b>めくって覚える単語帳</b><span>表紙の色の大きなカード。押すと裏返ってひとことが出ます。左右にはらって「覚えた・まだ」。学部系統と★で束を作れます。</span><u>さわってみる →</u></span></a>
+  <a class="opt" href="/lab/kw/b.html"><span class="cv grain-st" data-g="国際">B</span><span><small>NewsPicks・辞書アプリ型</small><b>引いて使う辞典</b><span>検索窓と絞り込み。言葉を押すと下から詳しいシートが出て、小論文・面接・志望理由書での使いどころ、関連語、その言葉が出る学部ページへ進めます。</span><u>さわってみる →</u></span></a>
+  <a class="opt" href="/lab/kw/c.html"><span class="cv grain-st" data-g="経済">C</span><span><small>学部診断と同じ「遊べる」型</small><b>4択キーワード・チャレンジ</b><span>ひとことを読んで、どの言葉か当てる8問。1問15秒。結果は「面接で困らない」などのランクで出て、シェアできます。間違えた語はその場で一覧に。</span><u>さわってみる →</u></span></a>
+ </section>
+</main>
+<script src="/script.js"></script>
+<script src="/tabbar.js" defer></script>
+</body>
+</html>

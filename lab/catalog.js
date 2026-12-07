@@ -24,7 +24,8 @@ window.NZ = [
   { p: '/kenchiku', t: '建築学部', h: '建築学部の総合型選抜対策。', m: '約12分', c: 'gakubu', th: 'kenchiku' },
   { p: '/kango', t: '看護学部', h: '深夜2時、君ならどうする？ 看護ならではの問い。', m: '約12分', c: 'gakubu', th: 'kango' },
   { p: '/yakugaku', t: '薬学部', h: 'グレープフルーツジュースで薬を飲んではいけないのは、なぜ？ 薬学ならではの問い。', m: '約18分', c: 'gakubu', th: 'yakugaku' },
-  { p: '/hoiku', t: 'こども・保育学部', h: '砂場のケンカ、すぐ止める？ 保育ならではの問い。', m: '約18分', c: 'gakubu', th: 'hoiku' }
+  { p: '/hoiku', t: 'こども・保育学部', h: '砂場のケンカ、すぐ止める？ 保育ならではの問い。', m: '約18分', c: 'gakubu', th: 'hoiku' },
+  { p: '/design', t: 'デザイン学部', h: 'エレベーターの「開」ボタン、迷わず押せる？ デザインならではの問い。', m: '約19分', c: 'gakubu', th: 'design' }
 ];
 window.NZ_CAT = { gokui: '極意', giho: '考具', jiji: '時事', column: 'コラム', gakubu: '学部', tebiki: '手引き' };
 window.NZ_LINE = 'https://lin.ee/QtevyPN';

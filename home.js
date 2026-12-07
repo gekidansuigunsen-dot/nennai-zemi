@@ -9,7 +9,7 @@
     '/jiji/kodomo':['jiji-kodomo2','時事解説「子どもの貧困編」',1],
     '/jiji/jinko':['jiji-jinko2','時事解説「人口減少・少子化編」',1],
     '/jiji/kiko':['jiji-kiko','時事解説「気候の今をデータで知ろう」',1],
-    '/calendar':['calendar3','年内入試カレンダー',1],
+    '/calendar':['calendar4','年内入試カレンダー',1],
     '/jiji/gender':['jiji-gender','時事解説「ジェンダー・多様性」',1],
     '/gokui/shibou':['gokui-shibou','志望理由書の極意',0],
     '/column/ai':['column-ai','総合型に生成AIは、どこまで使っていいのか。',1],

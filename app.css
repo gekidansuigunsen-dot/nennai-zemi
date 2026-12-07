@@ -252,11 +252,6 @@ img{max-width:100%}
 .pcs{display:contents}
 .pcs-brand,.pcs-foot{display:none}
 /* 学部別：準備中の学部（ぼかした表紙＋COMING SOON。順にきらっと光る） */
-/* 学部カードの「読む」ボタン */
-.fgo{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:6px 12px 6px 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.12em;transition:transform .2s,background .2s}
-.fgo svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
-.fgrid2 a:hover .fgo{background:#5a3df0}.fgrid2 a:hover .fgo svg{transform:translateX(3px)}
-.fgrid2 a:active .fgo{transform:scale(.96)}
 /* 折りたたみ */
 #fac.fold>*:nth-child(n+9){display:none}
 .ffold{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 8px;padding:12px 16px;border:1px solid rgba(20,23,31,.14);border-radius:14px;background:rgba(255,255,255,.85);font:inherit;color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(20,23,31,.08)}
@@ -452,6 +447,10 @@ body{font-size:16px}
 /* C 見出し */
 .vc .fn-big{display:block;font-family:var(--f-min);font-size:2rem;font-weight:700;line-height:1.25;letter-spacing:.04em}
 .vc .fn-big em{font-style:normal;font-size:4.2rem;line-height:1;letter-spacing:-.03em;margin-right:.04em}
+.fn-mk{position:relative;background:none;color:inherit;padding:0 .08em;z-index:0}
+.fn-mk::before{content:"";position:absolute;z-index:-1;left:-.06em;right:-.1em;bottom:.1em;height:.72em;background:#ffe14d;border-radius:.12em .3em .18em .26em;transform:rotate(-1.2deg) skewX(-8deg);transform-origin:left center;animation:fnMark .9s cubic-bezier(.6,.05,.3,1) .35s both;opacity:.92}
+@keyframes fnMark{from{transform:rotate(-1.2deg) skewX(-8deg) scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.fn-mk::before{animation:none}}
 .vc .fn-sub{display:block;margin-top:10px;font-size:.8rem;color:#6b7280}
 .vc .fn-new svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .vc .fn-new{text-decoration:none;display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 0;border-bottom:1.5px solid var(--ink);font-size:.86rem;font-weight:800;color:var(--ink)}

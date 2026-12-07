@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Klee+One:wght@600&family=Murecho:wght@800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Klee+One:wght@600&family=Murecho:wght@800;900&family=Space+Mono:wght@700&display=swap">
 <link rel="stylesheet" href="/style.css">
 <style>
 .sd-top .wrap{padding-block:20px}
@@ -34,17 +34,38 @@
 .sd .wrap:has(.is-intro){max-width:1060px}
 .sd .sheet.is-intro{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:0;min-height:0}
 .is-intro .crumb{display:inline-block;background:rgba(255,255,255,.82);padding:4px 12px;border-radius:999px;margin:0 0 12px}
-.sd-stage{--grainL:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--grainD:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 .2 0 0 0 .42 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");position:relative;overflow:hidden;isolation:isolate;border-radius:24px;color:#fff;background:#4a2fb0;min-height:min(132vw,600px);display:flex;align-items:flex-end;box-shadow:0 30px 60px -30px rgba(40,20,110,.55)}
+.sd-stage{--grainL:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--grainD:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 .2 0 0 0 .42 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");position:relative;overflow:hidden;isolation:isolate;border-radius:24px;color:#fff;background:#4a2fb0;display:grid;box-shadow:0 30px 60px -30px rgba(40,20,110,.55)}
 .sd-stage::before{content:"";position:absolute;inset:-40%;z-index:-3;background:radial-gradient(circle at 24% 22%,#ff6a5c 0,transparent 30%),radial-gradient(circle at 82% 26%,#8a5cff 0,transparent 34%),radial-gradient(circle at 26% 82%,#19b5a6 0,transparent 28%),radial-gradient(circle at 80% 84%,#ff8fb8 0,transparent 28%),radial-gradient(circle at 52% 52%,#5a3df0 0,transparent 46%);animation:sdDrift 16s ease-in-out infinite alternate}
 .sd-stage::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(26,12,70,.42) 100%),var(--grainL),var(--grainD);background-size:auto,180px 180px,180px 180px;pointer-events:none}
-.sd-stage .ph{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:62% 50%;mix-blend-mode:overlay;opacity:1;animation:sdZoom 22s ease-in-out infinite alternate;transform-origin:70% 50%}
 @keyframes sdDrift{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(6%,-5%) rotate(14deg)}}
-@keyframes sdZoom{from{transform:scale(1.02)}to{transform:scale(1.12)}}
-.sd-stage .tx{position:relative;padding:26px 22px 24px;width:100%}
-.sd-stage .k{margin:0 0 6px;font-family:var(--f-lat);font-size:.78rem;letter-spacing:.3em;line-height:1.6;color:rgba(255,255,255,.92)}
+.sd-stage .hd{padding:20px 22px 0}
+.sd-stage .tx{position:relative;padding:14px 22px 22px}
+.demo{position:relative;margin:12px 14px 0;padding:12px 14px 4px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.demo .hud{display:flex;align-items:baseline;gap:6px;font-family:"Space Mono",ui-monospace,monospace;line-height:1}
+.demo .qn{font-size:1.5rem;font-weight:700;letter-spacing:.02em}
+.demo .of{font-size:.78rem;opacity:.75}
+.demo .st{margin-left:auto;font-family:var(--f-go);font-size:.74rem;font-weight:700;letter-spacing:.18em;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.2)}
+.demo .st.scan{background:#fff;color:#3b1f9e}
+.demo .pb{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin:10px 0 10px;overflow:hidden}
+.demo .pb b{display:block;height:100%;width:6%;background:#fff;border-radius:4px;transition:width .35s ease}
+.demo .qa{min-height:3.9em;transition:opacity .25s}
+.demo .qa.out{opacity:0}
+.demo .dq{margin:0!important;font-size:.84rem;font-weight:700;line-height:1.6!important;letter-spacing:.04em}
+.demo .da{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0!important;padding:4px 12px 4px 5px;border-radius:999px;background:#1d1450;font-size:.76rem;font-weight:700;line-height:1.5!important;max-width:100%}
+.demo .da span{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#ff5f8f;font-size:.62rem}
+.demo .da em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo .rw{position:relative}
+.radar{display:block;width:100%;max-width:min(290px,72vw);margin:0 auto;overflow:visible}
+.radar text{fill:#fff;font-size:11px;font-weight:700;font-family:var(--f-go);letter-spacing:.02em;opacity:.85;transition:opacity .3s}
+.radar text.hi{opacity:1;fill:#fff;font-size:14px}
+.demo .res{position:absolute;left:50%;bottom:6%;width:72%;transform:translate(-50%,16px) scale(.92);opacity:0;transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1.2);text-align:center;pointer-events:none}
+.demo .res.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.demo .res small{display:inline-block;margin:0 0 6px;padding:2px 10px;border-radius:999px;background:#1d1450;font-size:.7rem;font-weight:700;letter-spacing:.14em}
+.demo .res img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 16px 34px -10px rgba(20,8,70,.7)}
+.sd-stage .k{margin:0 0 2px;font-family:var(--f-lat);font-size:.78rem;letter-spacing:.3em;line-height:1.6;color:rgba(255,255,255,.92)}
 .sd-stage .k span{display:block;font-family:var(--f-go);font-size:.7rem;font-weight:700;letter-spacing:.2em}
-.sd-stage h1{font-family:"Murecho",var(--f-go);font-weight:900;font-size:clamp(2.9rem,14.6vw,5.4rem);line-height:1.12;letter-spacing:.01em;margin:6px 0 16px;color:#fff;text-shadow:0 4px 30px rgba(30,10,80,.35)}
-.sd-stage .sub{font-size:.92rem;line-height:1.9;margin:0 0 20px;font-weight:700;letter-spacing:.06em;text-shadow:0 1px 12px rgba(30,10,80,.4)}
+.sd-stage h1{font-family:"Murecho",var(--f-go);font-weight:900;font-size:clamp(2rem,10.2vw,4.4rem);line-height:1.18;white-space:nowrap;letter-spacing:.01em;margin:6px 0 0;color:#fff;text-shadow:0 4px 30px rgba(30,10,80,.35)}
+.sd-stage .sub{font-size:.84rem;line-height:1.85;margin:14px 0 0;text-align:center;font-weight:700;letter-spacing:.06em;text-shadow:0 1px 12px rgba(30,10,80,.4)}
 .sd-stage .go{width:100%;background:#fff;border-color:#fff;color:#1d1450;font-weight:800;font-size:1.02rem;letter-spacing:.16em;padding:18px 20px;box-shadow:0 12px 30px -10px rgba(20,8,70,.6);animation:sdPulse 2.8s ease-in-out infinite}
 .sd-stage .go span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1d1450;color:#fff;font-size:.9rem;letter-spacing:0}
 .sd-stage .go:hover{background:#fff;border-color:#fff;transform:translateY(-1px)}
@@ -64,16 +85,19 @@
 .sd-seed{margin:18px 0 0;padding:18px 18px 6px;border-radius:18px;background:rgba(255,255,255,.78);font-size:.88rem}
 .sd-seed p{line-height:1.95!important}
 @media (min-width:860px){
-  .sd-stage{min-height:560px;align-items:center}
-  .sd-stage .ph{left:38%;width:62%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
-  .sd-stage .tx{max-width:540px;padding:56px 56px 52px}
-  .sd-stage h1{font-size:5.2rem}
+  .sd-stage{grid-template-columns:minmax(0,1fr) minmax(0,460px);grid-template-rows:auto 1fr;column-gap:28px;padding:0 44px 0 0}
+  .sd-stage .hd{padding:64px 0 0 56px}
+  .sd-stage .tx{padding:28px 0 56px 56px;align-self:start}
+  .sd-stage .demo{grid-column:2;grid-row:1/3;align-self:center;margin:44px 0;padding:18px 20px 8px}
+  .sd-stage h1{font-size:clamp(2.7rem,4.2vw,3.8rem)}
   .sd-stage .go{width:auto;padding:18px 38px}
-  .sd-stage .m{text-align:left}
+  .sd-stage .m,.sd-stage .sub{text-align:left}
+  .demo .dq{font-size:.92rem}
+  .radar{max-width:360px}
   .sd-rail img{width:230px}
   .sd-peek,.sd-seed{max-width:720px;margin-left:auto;margin-right:auto}
 }
-@media (prefers-reduced-motion:reduce){.sd-stage::before,.sd-stage .ph,.sd-stage .go,.sd-rail .tr{animation:none}}
+@media (prefers-reduced-motion:reduce){.sd-stage::before,.sd-stage .go,.sd-rail .tr{animation:none}}
 
 /* 質問 */
 .bar{display:flex;align-items:center;gap:14px;margin:0 0 26px}
@@ -160,13 +184,21 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
     <div class="fade" id="intro">
       <p class="crumb"><a href="/">トップ</a> ／ <a href="/#gakubu">学部別の攻略法</a> ／ 学部診断</p>
       <div class="sd-stage">
-        <img class="ph" src="/img/shindan/doors.jpg" width="860" height="1290" alt="" aria-hidden="true">
-        <div class="tx">
+        <div class="hd">
           <p class="k">FACULTY CHECK<span>あなたにぴったり学部診断</span></p>
-          <h1>あなたは、<br>何学部<br>タイプ？</h1>
-          <p class="sub">16の質問に、直感で答えるだけ。<br>25の扉のどれかが、あなたの学部です。</p>
+          <h1>あなたは、<br>何学部タイプ？</h1>
+        </div>
+        <div class="demo" id="demo" aria-hidden="true">
+          <div class="hud"><span class="qn" id="dqn">Q01</span><span class="of">/ 16</span><span class="st" id="dst">回答中</span></div>
+          <i class="pb"><b id="dpb"></b></i>
+          <div class="qa"><p class="dq" id="dq">ニュースで、つい手が止まるのは？</p><p class="da"><span>✓</span><em id="da">物価が上がった、円安が進んだ</em></p></div>
+          <div class="rw"><svg class="radar" id="radar" viewBox="-170 -170 340 340"></svg>
+            <div class="res" id="dres"><small>いちばん近いのは</small><img id="dimg" src="/og/shindan/s/keizai.jpg" width="400" height="210" alt=""></div></div>
+        </div>
+        <div class="tx">
           <button class="go" type="button" id="start">診断をはじめる <span aria-hidden="true">→</span></button>
           <p class="m">16問 ・ 約3分 ・ 登録なし</p>
+          <p class="sub">16の質問に、直感で答えるだけ。<br>25の学部系統から、あなたに近い学部を出します。</p>
         </div>
       </div>
       <div class="sd-rail" aria-hidden="true"><p class="cap">結果は、この25枚のどれか。</p><div class="row r1"><div class="tr"><img src="/og/shindan/s/keizai.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/hou.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/shinri.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kokusai.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/geijutsu.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kango.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/media.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kyoiku.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/ds.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kanko.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/hoiku.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/bun.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/sports.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/keizai.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/hou.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/shinri.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kokusai.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/geijutsu.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kango.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/media.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kyoiku.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/ds.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kanko.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/hoiku.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/bun.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/sports.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"></div></div><div class="row r2"><div class="tr"><img src="/og/shindan/s/keiei.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/shakai.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/riko.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/eiyo.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/fukushi.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/gaigo.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kenchiku.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/seiji.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/sousei.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kankyo.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/nou.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/yakugaku.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/keiei.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/shakai.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/riko.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/eiyo.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/fukushi.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/gaigo.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kenchiku.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/seiji.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/sousei.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/kankyo.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/nou.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"><img src="/og/shindan/s/yakugaku.jpg" width="400" height="210" alt="" loading="lazy" decoding="async"></div></div></div>
@@ -324,6 +356,59 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
   }
 
   document.getElementById('start').addEventListener('click',function(){ask();toTop();});
+  /* 開始画面のデモ：本物の質問と採点で、答えるたびにレーダーが育つ */
+  (function(){
+    var svg=document.getElementById('radar');if(!svg)return;
+    var SH={keizai:'経済',keiei:'経営',hou:'法',shakai:'社会',shinri:'心理',kyoiku:'教育',kokusai:'国際',fukushi:'福祉',ds:'データ',kenchiku:'建築',bun:'文',gaigo:'外国語',seiji:'政治',sousei:'総合政策',media:'メディア',kanko:'観光',kankyo:'環境',kango:'看護',eiyo:'栄養',sports:'スポーツ',geijutsu:'芸術',riko:'理工',nou:'農',yakugaku:'薬',hoiku:'保育'};
+    var K=Object.keys(F),N=K.length,R=118,NS='http://www.w3.org/2000/svg';
+    function ang(i){return -Math.PI/2+i*2*Math.PI/N;}
+    function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
+    [.25,.5,.75,1].forEach(function(f){var pts=K.map(function(_,i){return (Math.cos(ang(i))*R*f).toFixed(1)+','+(Math.sin(ang(i))*R*f).toFixed(1);}).join(' ');el('polygon',{points:pts,fill:'none',stroke:'rgba(255,255,255,'+(f==1?.5:.22)+')','stroke-width':f==1?1.2:.8});});
+    K.forEach(function(_,i){el('line',{x1:0,y1:0,x2:(Math.cos(ang(i))*R).toFixed(1),y2:(Math.sin(ang(i))*R).toFixed(1),stroke:'rgba(255,255,255,.16)','stroke-width':.8});});
+    var scan=el('path',{d:'M0 0 L0 -'+R+' A'+R+' '+R+' 0 0 1 '+(Math.sin(.6)*R).toFixed(1)+' '+(-Math.cos(.6)*R).toFixed(1)+' Z',fill:'rgba(255,255,255,.28)',opacity:0});
+    var poly=el('polygon',{points:'',fill:'rgba(255,95,143,.42)',stroke:'#fff','stroke-width':2,'stroke-linejoin':'round'});
+    var dot=el('circle',{r:6,fill:'#ff5f8f',stroke:'#fff','stroke-width':2,opacity:0});
+    var labs=K.map(function(k,i){var r=R+16,x=Math.cos(ang(i))*r,y=Math.sin(ang(i))*r;var t=el('text',{x:x.toFixed(1),y:(y+4).toFixed(1),'text-anchor':Math.abs(x)<8?'middle':(x>0?'start':'end')});t.textContent=SH[k]||k;return t;});
+    var cur=K.map(function(){return 0;}),tgt=cur.slice(),raf=0;
+    function draw(){var done=true;cur=cur.map(function(v,i){var d=tgt[i]-v;if(Math.abs(d)>.002)done=false;return v+d*.18;});
+      poly.setAttribute('points',cur.map(function(v,i){var r=R*(.05+.95*v);return (Math.cos(ang(i))*r).toFixed(1)+','+(Math.sin(ang(i))*r).toFixed(1);}).join(' '));
+      raf=done?0:requestAnimationFrame(draw);}
+    function setT(v){tgt=v;if(!raf)raf=requestAnimationFrame(draw);}
+    var $=function(id){return document.getElementById(id);},qa=document.querySelector('.demo .qa'),timer=0,live=true,vis=true;
+    function later(f,ms){timer=setTimeout(function(){if(!document.body.contains(svg)){live=false;return;}if(!vis){var w=setInterval(function(){if(vis){clearInterval(w);f();}},400);return;}f();},ms);}
+    function scores(a){var s={};K.forEach(function(k){s[k]=0;});a.forEach(function(x,qi){var w=Q[qi][1][x][1];for(var k in w)s[k]+=w[k];});
+      var v=K.map(function(k){return MAX[k]?s[k]/Math.sqrt(MAX[k]):0;}),m=Math.max.apply(null,v)||1;return v.map(function(x){return x/m;});}
+    function run(){
+      var goal=K[Math.floor(Math.random()*N)],picks=[];
+      Q.forEach(function(q){var best=-1,bw=0;q[1].forEach(function(o,i){var w=o[1][goal]||0;if(w>bw){bw=w;best=i;}});picks.push(best>=0&&Math.random()<.8?best:Math.floor(Math.random()*q[1].length));});
+      labs.forEach(function(t){t.classList.remove('hi');});dot.setAttribute('opacity',0);$('dres').classList.remove('on');
+      $('dst').textContent='回答中';$('dst').classList.remove('scan');setT(K.map(function(){return 0;}));
+      var i=0;
+      (function step(){
+        if(i>=Q.length){return finish(picks);}
+        qa.classList.add('out');
+        later(function(){
+          $('dq').textContent=Q[i][0];$('da').textContent=Q[i][1][picks[i]][0];$('dqn').textContent='Q'+(i<9?'0':'')+(i+1);
+          $('dpb').style.width=((i+1)/Q.length*100)+'%';qa.classList.remove('out');
+          setT(scores(picks.slice(0,i+1)));i++;later(step,i<4?1300:620);
+        },220);
+      })();
+    }
+    function finish(picks){
+      $('dst').textContent='診断中…';$('dst').classList.add('scan');
+      scan.setAttribute('opacity',1);var t0=performance.now();
+      (function spin(t){var a=((t-t0)/1800)*360;scan.setAttribute('transform','rotate('+a.toFixed(1)+')');if(t-t0<1800&&live)requestAnimationFrame(spin);else scan.setAttribute('opacity',0);})(t0);
+      later(function(){
+        var v=scores(picks),top=0;v.forEach(function(x,i){if(x>v[top])top=i;});
+        var r=R*(.05+.95*v[top]);dot.setAttribute('cx',(Math.cos(ang(top))*r).toFixed(1));dot.setAttribute('cy',(Math.sin(ang(top))*r).toFixed(1));dot.setAttribute('opacity',1);
+        labs[top].classList.add('hi');$('dst').textContent='結果';$('dimg').src='/og/shindan/s/'+K[top]+'.jpg';
+        later(function(){$('dres').classList.add('on');later(run,3600);},700);
+      },1900);
+    }
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(svg);
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){var p=Q.map(function(q){return 0;});cur=scores(p);tgt=cur;draw();return;}
+    run();
+  })();
   /* 開始画面で1問目をのぞかせる。選ぶとそのまま2問目へ */
   (function(){var q=Q[0],h='';document.getElementById('q1').textContent=q[0];
     q[1].forEach(function(o,i){h+='<li><button class="opt" type="button" data-i="'+i+'"><span class="k">'+'abcde'[i]+'</span><span>'+esc(o[0])+'</span></button></li>';});

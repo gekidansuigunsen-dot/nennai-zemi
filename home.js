@@ -3,6 +3,7 @@
   var by={};NZ.forEach(function(x){by[x.p]=x;});
   // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
   var F={
+    '/hoiku':['hoiku','学部別「こども・保育学部って何するところ？」',1],
     '/yakugaku':['yakugaku','学部別「薬学部って何するところ？」',1],
     '/jiji/kodomo':['jiji-kodomo','時事解説「子どもの貧困編」',1],
     '/jiji/jinko':['jiji-jinko','時事解説「人口減少・少子化編」',1],

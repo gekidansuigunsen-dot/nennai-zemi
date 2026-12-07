@@ -1,7 +1,7 @@
 /* サイトの中身の一覧（トップページが使う） */
 window.NZ = [
   { p: '/calendar', t: '年内入試カレンダー', h: '高2の冬から合格発表まで16か月。月ごとに、いま何をやるかが分かる。', m: '約9分', c: 'column', th: 'calendar', q: '年内入試は「高3の夏から」じゃない。', tg: 'junbi,kaku' },
-  { p: '/shindan', t: 'あなたにぴったり学部診断', h: '16問・約3分。24の学部系統から、あなたに近い学部が分かる。', m: '16問・約3分', c: 'gakubu', th: 'shindan', q: '迷ったら、まず16問。', tg: 'junbi' },
+  { p: '/shindan', t: 'あなたにぴったり学部診断', h: '16問・約3分。25の学部系統から、あなたに近い学部が分かる。', m: '16問・約3分', c: 'gakubu', th: 'shindan', q: '迷ったら、まず16問。', tg: 'junbi' },
   { p: '/gokui/shibou', t: '志望理由書の極意', h: '型に流し込んだ「機内食みたいな志望理由書」をやめる。', m: '約7分', c: 'gokui', th: 'gokui-shibou', q: '機内食みたいな志望理由書を、やめる。', tg: 'kaku,junbi' },
   { p: '/giho/logic', t: 'ロジカルシンキング', h: '「ロジックが通ってない」を、つながりの点検で直す。志望理由書・小論文・面接で使う7つの技法。', m: '約17分', c: 'giho', th: 'giho-logic', q: '論理は「頭の良さ」じゃない。', tg: 'kangaeru,kaku' },
   { p: '/giho/hyotei', t: '評定平均をザクザク稼ぐ方法', h: '評定はテストの点だけで決まらない。3つの観点で今日から積み上げる。', m: '約13分', c: 'giho', th: 'giho-hyotei', q: '評定は「テストの点」じゃない。', tg: 'junbi,kokoro' },
@@ -33,7 +33,8 @@ window.NZ = [
   { p: '/ds', t: 'データサイエンス学部', h: 'データサイエンス学部の総合型選抜対策。', m: '約11分', c: 'gakubu', th: 'ds', tg: 'ai,keizai' },
   { p: '/kenchiku', t: '建築学部', h: '建築学部の総合型選抜対策。', m: '約12分', c: 'gakubu', th: 'kenchiku', tg: 'kankyo,kaku' },
   { p: '/kango', t: '看護学部', h: '深夜2時、君ならどうする？ 看護ならではの問い。', m: '約12分', c: 'gakubu', th: 'kango', tg: 'kodomo,kokoro' },
-  { p: '/yakugaku', t: '薬学部', h: 'グレープフルーツジュースで薬を飲んではいけないのは、なぜ？ 薬学ならではの問い。', m: '約18分', c: 'gakubu', th: 'yakugaku', tg: 'seido,kangaeru' }
+  { p: '/yakugaku', t: '薬学部', h: 'グレープフルーツジュースで薬を飲んではいけないのは、なぜ？ 薬学ならではの問い。', m: '約18分', c: 'gakubu', th: 'yakugaku', tg: 'seido,kangaeru' },
+  { p: '/hoiku', t: 'こども・保育学部', h: '砂場のケンカ、すぐ止める？ 保育ならではの問い。', m: '約18分', c: 'gakubu', th: 'hoiku', tg: 'kodomo,kokoro' }
 ];
 /* 記事のテーマ（各記事の tg に書く。先頭がいちばん近いテーマ）。記事の終わりの「テーマでつながる」（next.js）が使う */
 window.NZ_TG = {

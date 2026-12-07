@@ -1,92 +1,78 @@
 /* 総合型選抜キーワード辞典（学部別攻略法タブ #gakubu-dict と、全画面の「言葉の地図」） */
 .kd{margin:40px 0 10px;color:var(--ink)}
-.kd [data-f="keizai"],.kd[data-f="keizai"],.kdm [data-f="keizai"]{--gA:#ffc94a;--gB:#ff7b3d;--gC:#24c2a0;--gD:#ffe27a;--gBase:#e0582e;--fc:#e0582e}
-.kd [data-f="shakai"],.kdm [data-f="shakai"]{--gA:#ff6a5c;--gB:#8a5cff;--gC:#19b5a6;--gD:#ff8fb8;--gBase:#5a3df0;--fc:#5a3df0}
-.kd [data-f="shinri"],.kdm [data-f="shinri"]{--gA:#ff9bd2;--gB:#b06bff;--gC:#ff7a9c;--gD:#7fd6ff;--gBase:#8b3fd9;--fc:#8b3fd9}
-.kd [data-f="kokusai"],.kdm [data-f="kokusai"]{--gA:#3fd0ff;--gB:#4b6bff;--gC:#2fe0b0;--gD:#9b7bff;--gBase:#1f4fd8;--fc:#1f4fd8}
-.kd-st,.kd-wc,.kd-today,.kd-more{position:relative;overflow:hidden;isolation:isolate;color:#fff}
-.kd-st::before,.kd-wc::before,.kd-today::before{content:"";position:absolute;inset:-40%;z-index:-2;background:radial-gradient(circle at 22% 24%,var(--gA) 0,transparent 30%),radial-gradient(circle at 80% 30%,var(--gB) 0,transparent 34%),radial-gradient(circle at 30% 80%,var(--gC) 0,transparent 30%),radial-gradient(circle at 78% 82%,var(--gD) 0,transparent 28%),var(--gBase);animation:kdDrift 18s ease-in-out infinite alternate}
-.kd-st::after,.kd-wc::after,.kd-today::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(26,12,70,.34)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:auto,180px;pointer-events:none}
+.kd-st,.kdm .kd-map,.kd-cmap{--gA:#ff6a5c;--gB:#8a5cff;--gC:#19b5a6;--gD:#ff8fb8;--gBase:#5a3df0}
+.kd-st{position:relative;overflow:hidden;isolation:isolate;color:#fff}
+.kd-st::before{content:"";position:absolute;inset:-40%;z-index:-2;background:radial-gradient(circle at 22% 24%,var(--gA) 0,transparent 30%),radial-gradient(circle at 80% 30%,var(--gB) 0,transparent 34%),radial-gradient(circle at 30% 80%,var(--gC) 0,transparent 30%),radial-gradient(circle at 78% 82%,var(--gD) 0,transparent 28%),var(--gBase);animation:kdDrift 18s ease-in-out infinite alternate}
+.kd-st::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(26,12,70,.34)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:auto,180px;pointer-events:none}
 @keyframes kdDrift{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(6%,-5%) rotate(14deg)}}
 
 /* 見出し（A・B共通） */
 .kd-h{padding:4px 0 6px;border-top:1px solid rgba(20,23,31,.12);padding-top:26px}
-.kd-h .en,.kd-ccap .en{display:block;font-family:var(--f-lat);font-size:.72rem;letter-spacing:.32em;color:#6b7280}
+.kd-h .en{display:block;font-family:var(--f-lat);font-size:.72rem;letter-spacing:.32em;color:#6b7280}
 .kd-h h2{margin:6px 0 10px;font-family:var(--f-min);font-weight:600;font-size:clamp(1.9rem,9vw,2.8rem);line-height:1.3;letter-spacing:.08em}
 .kd-h p{margin:0;font-size:.84rem;line-height:1.85;color:var(--ink-2)}
-.kd-cnt{margin:14px 0 0;font-size:.74rem;color:#6b7280;letter-spacing:.06em}
+.kd-cnt{display:flex;gap:18px;margin:14px 0 0;font-size:.74rem;color:#6b7280;letter-spacing:.06em}
 .kd-cnt b{font-family:var(--f-lat);font-size:1.5rem;font-weight:500;color:var(--ink);margin-right:2px}
 
-/* A 言葉カードの棚 */
-.kd-shelf{margin:26px 0 0}
-.kd-sh{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
-.kd-sh b{display:block;font-size:1.08rem;font-weight:800;letter-spacing:.04em}
-.kd-sh small{display:block;font-size:.7rem;color:#6b7280}
-.kd-sh i{font-style:normal;font-size:1.1rem}
-.kd-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px -16px 0;padding:2px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.kd-row::-webkit-scrollbar{display:none}
-.kd-wc{flex:0 0 46%;max-width:220px;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;padding:14px 13px 12px;border:0;border-radius:14px;text-align:left;font:inherit;cursor:pointer;scroll-snap-align:start;box-shadow:0 6px 18px rgba(30,10,80,.14)}
-.kd-wc::before{animation-delay:calc(var(--i,0)*-1.3s)}
-.kd-wc .st{font-family:var(--f-lat);font-size:.8rem;letter-spacing:.1em;opacity:.95}
-.kd-wc b{display:block;font-family:var(--f-min);font-weight:600;line-height:1.35;letter-spacing:.04em;margin:auto 0 8px;word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 2px 14px rgba(30,10,80,.25)}
-.kd-wc small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.66rem;line-height:1.6;opacity:.92}
-.kd-wc em{display:block;margin-top:8px;font-style:normal;font-size:.6rem;font-weight:700;letter-spacing:.06em;opacity:.95}
-.kd-more{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(20,23,31,.14);align-items:center;justify-content:center;text-align:center}
-.kd-more::before,.kd-more::after{display:none}
-.kd-more span{font-family:var(--f-min);font-size:.92rem;font-weight:600;line-height:1.7}
-
-/* B 学部の特集表紙 */
-.kd-covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 0}
-.kd-cv{position:relative;display:block;padding:0;border:0;border-radius:12px;overflow:hidden;isolation:isolate;aspect-ratio:4/5;cursor:pointer;font:inherit;color:#fff;text-align:left;background:radial-gradient(circle at 20% 20%,var(--gA) 0,transparent 45%),radial-gradient(circle at 85% 30%,var(--gB) 0,transparent 45%),radial-gradient(circle at 30% 90%,var(--gC) 0,transparent 45%),var(--gBase)}
-.kd-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.55;transition:transform .6s}
-.kd-cv:hover img{transform:scale(1.05)}
-.kd-cv .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;background:linear-gradient(180deg,transparent 30%,rgba(20,8,60,.55))}
-.kd-cv small{font-family:var(--f-lat);font-size:.62rem;letter-spacing:.28em;opacity:.9}
-.kd-cv b{font-family:var(--f-min);font-size:1.12rem;font-weight:600;line-height:1.4;letter-spacing:.04em}
-.kd-cv b em{font-style:normal;font-family:var(--f-lat);font-size:1.9rem;font-weight:400;line-height:1}
-.kd-cv .ws{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
-.kd-cv .ws i{font-style:normal;font-size:.56rem;padding:1px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12)}
-.kd-today{margin:16px 0 0;padding:20px 18px 18px;border-radius:18px}
-.kd-today>small{font-size:.68rem;letter-spacing:.24em;opacity:.95}
-.kd-today>b{display:block;margin:6px 0 8px;font-family:var(--f-min);font-size:clamp(1.8rem,9vw,2.6rem);font-weight:600;line-height:1.3;letter-spacing:.04em}
-.kd-today>p{margin:0;font-family:var(--f-min);font-size:.98rem;line-height:1.8}
-.kd-tl{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
-.kd-tl button{display:flex;flex-direction:column;align-items:flex-start;padding:6px 11px;border-radius:12px;border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-family:var(--f-min);font-size:.86rem;font-weight:600;cursor:pointer;text-align:left}
-.kd-tl button small{font-family:var(--f-go);font-size:.56rem;font-weight:500;opacity:.9}
-.kd-go{display:block;width:100%;margin:16px 0 0;padding:13px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:.84rem;font-weight:700;letter-spacing:.08em;cursor:pointer}
-
 /* C 地図が表紙 */
-.kd-c{position:relative;margin-top:22px}
-.kd-ctabs{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(20,23,31,.12);margin-bottom:12px}
+.kd-cw{position:relative;margin:18px 0 12px}
+.kd-cw::after{content:"";position:absolute;right:0;top:0;bottom:1px;width:36px;background:linear-gradient(90deg,rgba(246,244,239,0),var(--bg,#f6f4ef));pointer-events:none}
+.kd-ctabs{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(20,23,31,.12);padding-right:30px}
+.kd-ctabs::-webkit-scrollbar{display:none}
 .kd-ctabs button{flex:0 0 auto;padding:8px 0 10px;border:0;background:none;font:inherit;font-size:.86rem;font-weight:700;color:#6b7280;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.kd-ctabs button small{margin-left:4px;font-family:var(--f-lat);font-size:.72rem;font-weight:500;color:#9aa0ab}
 .kd-ctabs button.on{color:var(--ink);border-color:var(--ink)}
 .kd-cmap{position:relative;height:min(118vw,520px);border-radius:20px}
 .kd-cmap .kd-nd{animation:kdFloat 6s ease-in-out infinite alternate}
 @keyframes kdFloat{to{margin-top:-6px}}
-.kd-ccap{position:absolute;left:14px;right:14px;bottom:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.94);pointer-events:none}
-.kd-ccap h2{margin:2px 0 4px;font-family:var(--f-min);font-weight:600;font-size:1.5rem;line-height:1.3;letter-spacing:.08em}
-.kd-ccap h2 br{display:none}
-.kd-ccap p{margin:0;font-size:.74rem;color:var(--ink-2)}
 .kd-cmap .kd-nd{z-index:1}
 .kd-open{display:block;width:100%;margin:12px 0 0;padding:13px;border-radius:999px;border:1px solid var(--ink);background:#fff;font:inherit;font-size:.84rem;font-weight:700;letter-spacing:.06em;color:var(--ink);cursor:pointer}
-.kd-top3 h3{margin:22px 0 8px;font-family:var(--f-min);font-size:1rem;font-weight:600;letter-spacing:.12em}
-.kd-top3 ol{margin:0;padding:0;list-style:none}
-.kd-top3 li button{display:flex;gap:12px;width:100%;padding:12px 0;border:0;border-top:1px solid rgba(20,23,31,.1);background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
-.kd-top3 .n{font-family:var(--f-lat);font-size:1.8rem;line-height:1;color:#9aa0ab;width:24px;flex:0 0 auto}
-.kd-top3 b{display:block;font-family:var(--f-min);font-size:1.04rem}
-.kd-top3 small{display:block;font-size:.74rem;line-height:1.6;color:var(--ink-2)}
+
+
+/* 検索 */
+.kd-q{position:relative;margin:20px 0 0}
+.kd-q input{width:100%;box-sizing:border-box;padding:13px 16px 13px 42px;border:1px solid rgba(20,23,31,.16);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%2314171f' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 16px 50%;font:inherit;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.kd-q input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.kd-res{margin:8px 0 0;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(20,23,31,.12);overflow:hidden}
+.kd-res button{display:block;width:100%;padding:11px 16px;border:0;border-top:1px solid rgba(20,23,31,.07);background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.kd-res button:first-child{border-top:0}
+.kd-res button span{display:flex;align-items:center;gap:8px}
+.kd-res b{font-family:var(--f-min);font-size:1rem}
+.kd-res small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:.72rem;color:var(--ink-2);margin-top:2px}
+.kd-res i,.kd-nx button i,.kdm-info .fb{font-style:normal;font-size:.58rem;font-weight:700;color:#fff;border-radius:999px;padding:1px 8px;background:var(--fc)}
+.kd-res p{margin:0;padding:11px 16px;font-size:.74rem;color:var(--ink-2)}
+
+/* その分野の言葉、ぜんぶ */
+.kd-all h3{margin:28px 0 2px;font-family:var(--f-min);font-size:1.12rem;font-weight:600;letter-spacing:.08em}
+.kd-all h3 small{font-family:var(--f-lat);font-size:.86rem;color:#9aa0ab;margin-left:4px}
+.kd-allp{margin:0 0 10px;font-size:.72rem;color:var(--ink-2)}
+.kd-chips{display:flex;flex-wrap:wrap;gap:6px 6px}
+.kd-all .kd-chips{max-height:178px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.kd-all .kd-chips.open{max-height:none;-webkit-mask-image:none;mask-image:none}
+.kd-chip{padding:6px 12px;border-radius:999px;border:1px solid rgba(20,23,31,.14);background:#fff;font:inherit;font-family:var(--f-min);font-size:.84rem;color:var(--ink-2);cursor:pointer;line-height:1.4}
+.kd-chip.s3{font-weight:700;color:var(--ink);border-color:rgba(20,23,31,.4)}
+.kd-chip:hover{background:var(--ink);color:#fff}
+.kd-more2{display:block;margin:10px auto 0;padding:9px 22px;border:0;border-radius:999px;background:rgba(20,23,31,.06);font:inherit;font-size:.8rem;font-weight:700;color:var(--ink);cursor:pointer}
+.kd-more2[hidden]{display:none}
+.kdm-info .kd-chips{margin-top:12px}
+.kd-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(20,23,31,.08)}
+.kd-bk{border:0;background:none;padding:0;font:inherit;font-size:.76rem;color:var(--ink-2);text-decoration:underline;cursor:pointer}
+.kd-ft .kd-lk{margin-top:0}
 
 /* 地図の言葉 */
 .kd-map{position:relative}
 .kd-map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .4s}
 .kd-map line{stroke:rgba(255,255,255,.72);stroke-width:1.2;vector-effect:non-scaling-stroke}
 .kd-map line.w{stroke:rgba(255,255,255,.3)}
-.kd-nd{position:absolute;left:50%;top:50%;width:max-content;max-width:8em;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.16);color:#fff;font:inherit;font-family:var(--f-min);font-weight:600;font-size:.82rem;line-height:1.35;text-align:center;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere;transform:translate(-50%,-50%) scale(.6);opacity:0;visibility:hidden;pointer-events:none;transition:left .7s cubic-bezier(.3,1.2,.4,1),top .7s cubic-bezier(.3,1.2,.4,1),transform .5s,opacity .4s,visibility 0s .4s}
+.kd-nd{position:absolute;left:50%;top:50%;width:max-content;max-width:9.5em;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.16);color:#fff;font:inherit;font-family:var(--f-min);font-weight:600;font-size:.82rem;line-height:1.35;text-align:center;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere;transform:translate(-50%,-50%) scale(.6);opacity:0;visibility:hidden;pointer-events:none;transition:left .7s cubic-bezier(.3,1.2,.4,1),top .7s cubic-bezier(.3,1.2,.4,1),transform .5s,opacity .4s,visibility 0s .4s}
 .kd-nd.v{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%) scale(1);transition-delay:0s}
 .kd-nd.s3{font-size:.95rem}
+.kd-nd.l2{font-size:.72rem}
+.kd-nd.l3{font-size:.66rem;max-width:11em}
+.kd-nd.s3.l2{font-size:.8rem}
+.kd-nd.c.l2,.kd-nd.c.l3{font-size:.95rem}
 .kd-nd.dim{opacity:.13;pointer-events:none}
 .kd-nd.c{background:#fff;color:var(--ink);font-size:1.12rem;padding:10px 16px;max-width:10em;box-shadow:0 10px 30px rgba(30,10,80,.3);z-index:2}
-.kd-nd .lb{display:block;font-family:var(--f-go);font-size:.56rem;font-weight:500;opacity:.95}
 .kd-nd .ot{display:block;font-family:var(--f-go);font-size:.56rem;font-weight:800;letter-spacing:.06em}
 .kd-map .hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:.72rem;letter-spacing:.18em;pointer-events:none}
 
@@ -99,6 +85,7 @@ html.kdm-lock,html.kdm-lock body{overflow:hidden}
 .kdm-top{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 8px}
 .kdm-tabs{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .kdm-tabs::-webkit-scrollbar{display:none}
+.kdm-tabs{scroll-behavior:smooth}
 .kdm-tabs button{flex:0 0 auto;padding:7px 12px;border-radius:999px;border:0;background:#fff;font:inherit;font-size:.76rem;font-weight:700;color:var(--ink);cursor:pointer}
 .kdm-tabs button.on{background:var(--ink);color:#fff}
 .kdm-x{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:1.1rem;cursor:pointer}
@@ -106,38 +93,28 @@ html.kdm-lock,html.kdm-lock body{overflow:hidden}
 .kdm .kd-map{flex:0 0 auto;height:min(128vw,64vh);border-radius:20px}
 .kdm-info{background:#fff;border-radius:18px;padding:16px;margin:10px 0 0}
 .kdm-info .tg{font-size:.68rem;letter-spacing:.12em;color:var(--ink-2)}
-.kdm-info .tg .st{color:#c08a1e;margin-left:4px}
+.kdm-info .tg{display:flex;align-items:center;gap:8px}
+.kdm-info .tg .st{color:#c08a1e}
 .kdm-info h3{margin:0 0 6px;font-family:var(--f-min);font-size:1.45rem;font-weight:600;letter-spacing:.06em;line-height:1.4}
 .kdm-info .d{margin:0;font-family:var(--f-min);font-size:1.02rem;font-weight:600;line-height:1.8}
 .kdm-info h4{margin:16px 0 8px;font-size:.7rem;font-weight:700;letter-spacing:.16em;color:var(--ink-2)}
 .kd-nx{display:flex;flex-wrap:wrap;gap:8px}
-.kd-nx button{display:flex;flex-direction:column;align-items:flex-start;padding:8px 12px;border-radius:12px;border:1px solid rgba(20,23,31,.12);background:#fff;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
-.kd-nx button small{font-size:.6rem;color:var(--ink-2)}
+.kd-nx button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 12px;border-radius:12px;border:1px solid rgba(20,23,31,.12);background:#fff;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
 .kd-nx button b{font-family:var(--f-min);font-size:.94rem}
-.kd-nx button i{font-style:normal;font-size:.58rem;font-weight:700;color:#fff;border-radius:999px;padding:0 7px;margin-top:3px;background:var(--fc)}
 .kd-lk{display:inline-block;margin-top:14px;font-size:.78rem;font-weight:700;border-bottom:1px solid currentColor;color:var(--ink)}
 .kd-trail{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:.7rem;color:var(--ink-2);margin:0 0 10px}
 .kd-trail button{border:0;background:rgba(20,23,31,.06);border-radius:999px;padding:3px 9px;font:inherit;font-size:.7rem;color:var(--ink);cursor:pointer}
 .kd-trail button:last-child{background:var(--ink);color:#fff}
 .kd-empty{font-size:.84rem;line-height:1.9;color:var(--ink-2)}
 .kd-empty b{display:block;font-family:var(--f-min);font-size:1.08rem;color:var(--ink);margin-bottom:4px}
-@media (prefers-reduced-motion:reduce){.kd-st::before,.kd-wc::before,.kd-today::before,.kd-cmap .kd-nd{animation:none}}
+@media (prefers-reduced-motion:reduce){.kd-st::before,.kd-cmap .kd-nd{animation:none}}
 
 @media (min-width:1024px){
   .kd{margin-top:64px}
   .kd-h h2 br{display:none}
-  .kd-row{margin:12px 0 0;padding:2px 0 8px}
-  .kd-wc{flex:0 0 200px}
-  .kd-covers{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-  .kd-b .kd-today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:30px;padding:30px}
-  .kd-b .kd-today>small,.kd-b .kd-today>b,.kd-b .kd-today>p{grid-column:1}
-  .kd-b .kd-today .kd-tl,.kd-b .kd-today .kd-go{grid-column:2}
-  .kd-b .kd-today .kd-tl{grid-row:1/4;align-content:center}
   .kd-c{display:block}
-  .kd-cmap{height:560px}
-  .kd-ccap{left:auto;right:20px;bottom:20px;width:340px}
-  .kd-top3 ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-  .kdm-in{inset:4vh 4vw;border-radius:24px;overflow:hidden}
+  .kd-cmap{height:480px}
+    .kdm-in{inset:4vh 4vw;border-radius:24px;overflow:hidden}
   .kdm-top{padding:16px 18px 10px}
   .kdm-body{flex-direction:row;gap:18px;padding:0 18px 18px;overflow:hidden}
   .kdm .kd-map{flex:1 1 auto;height:auto}

@@ -55,8 +55,11 @@
   var chips=document.getElementById('chips'),feed=document.getElementById('feed');
   chips.innerHTML=C.map(function(c){return '<button data-c="'+c[0]+'">'+c[1]+'</button>';}).join('');
   function render(){[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.getAttribute('data-c')===cur);});
-    if(cur==='note'){var jb0=document.getElementById('jb');if(jb0)jb0.hidden=true;renderNote();return;}
-    var jb=document.getElementById('jb');if(jb)jb.hidden=!(cur==='all'||cur==='jiji');feed.innerHTML=Object.keys(F).filter(function(p){return cur==='all'||by[p].c===cur;}).map(function(p,i){return item(p,false,i);}).join('')+SOON.filter(function(x){return cur==='all'||x[0]===cur;}).map(function(x){return '<div class="fi soon" aria-disabled="true"><span class="sc"><i>COMING SOON</i><b>'+x[1]+'</b></span><span class="hl"><span class="nw sn">近日公開</span>'+x[1]+'</span><span class="mt">'+NZ_CAT[x[0]]+'・'+x[2]+'</span></div>';}).join('');}
+    var jb=document.getElementById('jb');if(jb){jb.hidden=true;if(jb.parentNode)jb.parentNode.removeChild(jb);}window.NZ_JB=window.NZ_JB||jb;
+    if(cur==='note'){renderNote();return;}
+    var LIST=cur==='all'?['/gokui/shibou'].concat(Object.keys(F).filter(function(p){return p!=='/gokui/shibou'&&by[p].c!=='jiji';})):Object.keys(F).filter(function(p){return by[p].c===cur;});
+    feed.innerHTML=(cur==='jiji'?'<a class="js-top" href="/jiji/">時事解説のまとめページへ<span>なんのための時事か・語り方の3つの作法 →</span></a>':'')+LIST.map(function(p,i){return item(p,false,i);}).join('')+SOON.filter(function(x){return cur==='all'||x[0]===cur;}).map(function(x){return '<div class="fi soon" aria-disabled="true"><span class="sc"><i>COMING SOON</i><b>'+x[1]+'</b></span><span class="hl"><span class="nw sn">近日公開</span>'+x[1]+'</span><span class="mt">'+NZ_CAT[x[0]]+'・'+x[2]+'</span></div>';}).join('');
+    var J=window.NZ_JB;if(J&&cur==='all'){var cs=feed.querySelectorAll('.fi');var at=cs[3]||null;feed.insertBefore(J,at);J.hidden=false;}}
   // note：運営者のnoteの記事（/api/note がRSSから返す。押すとnoteが開く）
   var NOTE=null,NOTE_URL='https://note.com/sougougataao';
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}

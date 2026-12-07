@@ -242,3 +242,8 @@ img{max-width:100%}
 .js-more{flex-basis:26%;display:flex;align-items:flex-start}
 .js-more span{display:grid;place-items:center;width:100%;aspect-ratio:960/1015;border-radius:8px;background:rgba(20,23,31,.06);font-size:.72rem;font-weight:800;text-align:center;line-height:1.6}
 .js-c:active{opacity:.75}
+/* 記事一覧の途中に入る時事の棚（サブメニュー）。白い紙面の中では影を消し、上下を薄い灰色の帯で区切る */
+.fd .js-shelf{margin:0 -14px;padding:16px 0 18px;border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-top:8px solid rgba(20,23,31,.05);border-bottom:8px solid rgba(20,23,31,.05)}
+.fd .js-shelf+.fi{border-top:0}
+.js-top{display:block;margin:12px 0 4px;padding:14px 16px;border-radius:12px;background:rgba(20,23,31,.05);color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:800}
+.js-top span{display:block;margin-top:2px;font-size:.72rem;font-weight:500;color:#6b7280}

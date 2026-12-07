@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>試作B 引く辞典｜総合型選抜キーワード辞典</title>
+<meta name="theme-color" content="#cfe8f2">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
+<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/lab/kw/kw.css">
+<style>
+.b-hero{padding:22px 20px 20px;margin:12px 0 18px}
+.b-hero small{font-family:var(--f-lat);font-size:.74rem;letter-spacing:.32em;opacity:.9}
+.b-hero h1{margin:4px 0 6px;font-family:var(--f-min);font-weight:600;font-size:clamp(1.6rem,7.6vw,2.4rem);letter-spacing:.1em;line-height:1.4}
+.b-hero p{margin:0 0 16px;font-size:.8rem;line-height:1.8;opacity:.95}
+.srch{display:flex;align-items:center;gap:10px;padding:0 16px;border-radius:999px;background:#fff;box-shadow:0 8px 24px rgba(30,10,80,.18)}
+.srch svg{width:18px;height:18px;fill:none;stroke:#6b7280;stroke-width:2;flex:0 0 auto}
+.srch input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;padding:14px 0;color:var(--ink)}
+.today{display:flex;gap:12px;align-items:baseline;margin:14px 2px 0;font-size:.76rem}
+.today b{font-family:var(--f-min);font-size:1rem;letter-spacing:.06em;border-bottom:1px solid rgba(255,255,255,.7);cursor:pointer}
+.cnt{margin:6px 0 4px;font-size:.76rem;color:var(--ink-2)}
+.cnt b{color:var(--ink);font-family:var(--f-lat);font-size:1.05rem;font-weight:500}
+.dict{background:rgba(255,255,255,.93);border-radius:18px;padding:4px 18px;margin-top:6px}
+.row{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--hair);padding:16px 0;font:inherit;color:var(--ink);cursor:pointer}
+.row:first-child{border-top:0}
+.row .h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.row .h b{font-family:var(--f-min);font-size:1.16rem;font-weight:600;letter-spacing:.06em;line-height:1.5}
+.row .h span{flex:0 0 auto;font-size:.68rem;color:var(--ink-2)}
+.row .h span .stars{color:#c08a1e;margin-left:4px;font-size:.8rem}
+.row p{margin:4px 0 0;font-size:.84rem;line-height:1.75;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row .use{display:flex;gap:6px;margin-top:8px}
+.row .use i{font-style:normal;font-size:.64rem;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(20,23,31,.06);color:var(--ink-2)}
+.row mark{background:#ffe27a;color:inherit}
+.empty{padding:30px 0;text-align:center;font-size:.86rem;color:var(--ink-2)}
+
+/* 詳細のシート */
+.sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(17,20,27,.38);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+.ksh{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:88vh;overflow-y:auto;background:#fffdf9;border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.9,.2,1);padding:0 0 calc(30px + env(safe-area-inset-bottom,0px))}
+.ksh.on{transform:none}
+.ksh .cv{padding:22px 22px 26px;border-radius:22px 22px 0 0}
+.ksh .cv .bar{width:40px;height:4px;border-radius:9px;background:rgba(255,255,255,.7);margin:0 auto 16px}
+.ksh .cv small{font-size:.72rem;letter-spacing:.16em}
+.ksh .cv h2{margin:4px 0 0;font-family:var(--f-min);font-weight:600;font-size:clamp(1.7rem,8vw,2.4rem);letter-spacing:.06em;line-height:1.35}
+.ksh .bd{padding:18px 22px 0}
+.ksh .ryo{display:flex;gap:12px;align-items:flex-start}
+.ksh .ryo img{width:40px;height:40px;border-radius:50%;flex:0 0 auto}
+.ksh .ryo p{margin:0;font-family:var(--f-min);font-size:1.15rem;font-weight:600;line-height:1.75}
+.ksh .ryo p small{display:block;font-family:var(--f-go);font-size:.66rem;font-weight:500;letter-spacing:.16em;color:var(--ink-2)}
+.ksh h3{margin:26px 0 10px;font-family:var(--f-min);font-size:.98rem;font-weight:600;letter-spacing:.12em}
+.tabs{display:flex;gap:6px;margin:0 0 10px}
+.tabs button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid var(--hair);background:#fff;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.usebox{padding:14px 16px;border-radius:12px;background:rgba(20,23,31,.04);font-size:.86rem;line-height:1.9;min-height:96px}
+.usebox em{font-style:normal;font-size:.64rem;color:#a06a00;display:block;margin-top:6px}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel button{padding:7px 12px;border-radius:999px;border:1px solid var(--hair);background:#fff;font:inherit;font-size:.8rem;cursor:pointer;color:var(--ink)}
+.go-fac{display:flex;gap:12px;align-items:center;margin-top:10px;padding:10px;border-radius:12px;border:1px solid var(--hair);color:var(--ink)}
+.go-fac img{width:96px;border-radius:6px;aspect-ratio:1200/630;object-fit:cover}
+.go-fac span{font-size:.8rem;line-height:1.6}
+.go-fac b{display:block;font-family:var(--f-min);font-size:.94rem}
+.x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.28);color:#fff;font-size:1.1rem;cursor:pointer}
+@media (min-width:1024px){
+  .b-wrap{display:grid;grid-template-columns:360px minmax(0,1fr);gap:40px;align-items:start}
+  .b-side{position:sticky;top:24px}
+  .ksh{left:auto;right:24px;bottom:24px;top:24px;width:460px;max-height:none;border-radius:22px;transform:translateX(120%)}
+  .ksh .cv{border-radius:22px 22px 0 0}
+}
+</style>
+</head>
+<body>
+<canvas id="sumi" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="kw-top"><a href="/lab/kw/">← 3案の一覧</a><span class="tag">試作B・引く辞典</span></div>
+<main class="kw-main" id="note">
+ <div class="b-wrap">
+  <div class="b-side">
+   <div class="b-hero grain-st">
+    <small>KEYWORD DICTIONARY</small>
+    <h1>総合型選抜<br>キーワード辞典</h1>
+    <p>小論文・面接・志望理由書で使う言葉を、9年選手のひとことで。</p>
+    <label class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="言葉をさがす（例：格差、バブル）" autocomplete="off"></label>
+    <div class="today">今日の1語：<b id="today"></b></div>
+   </div>
+   <div class="kw-chips" id="gch"></div>
+   <div class="kw-chips" id="sch"></div>
+  </div>
+  <div>
+   <p class="cnt"><b id="n">0</b> 語</p>
+   <div class="dict" id="list"></div>
+   <p class="note-proto"><b>試作です。</b>850語のうち39語だけを入れています。説明はシートの文言そのままです。「小論文・面接・志望理由書での使いどころ」は6語だけ、形を見せるために仮の文例を入れました（シートにはない内容です）。本番ではRYOさんの言葉に差し替える想定です。</p>
+  </div>
+ </div>
+</main>
+<div class="sheet-bg" id="bg"></div>
+<div class="ksh" id="sh" role="dialog" aria-modal="true"></div>
+<script src="/lab/kw/kw-data.js"></script>
+<script>
+(function(){
+ /* 試作用の文例（シートにはない。形を見せるためだけ） */
+ var USE={
+  'シルバー民主主義':['少子高齢化の論述で「数の多い世代の声が政治に通りやすい」という構造を説明する時に。','「若者の投票率」を聞かれたら、責める前にこの構造から話すと一段深くなる。','政治学・公共政策系で、問題意識の出発点として。'],
+  'トレードオフ':['賛否を問う設問で「何を得て、何を失うか」を並べると、両論併記が一気に締まる。','「あなたの短所は？」にも使える。長所とセットで語れる。','経済・経営系で、選択の学問だと捉えていることを示す一言に。'],
+  'エコチェンバー現象':['SNS・メディア系のテーマで、分断がなぜ起きるかを説明する時の核に。','「普段どこで情報を集める？」と聞かれた時、自分の偏りに気づいていると言える。','メディア・情報系で、研究したい問いの入口に。'],
+  'ギャップイヤー':['大学の秋入学や学び直しのテーマで、日本の一斉進学と比べる材料に。','「大学で何を学びたいか、いつ決めた？」への返しの視点として。','教育学部・国際系で、学びの順序を問い直す切り口に。'],
+  'サードプレイス':['地域・孤立・居場所のテーマで、家庭でも学校でもない場の価値を言う時に。','課外活動で居場所づくりをした人は、自分の活動に名前がつく。','社会・福祉・まちづくり系で、活動と学問をつなぐ言葉に。'],
+  '相対的貧困':['「日本に貧困はない」という思い込みを崩す導入に。絶対的貧困との対比で使う。','子どもの貧困について聞かれたら、まずこの定義から話す。','社会・福祉・経済系で、データで語れる問題意識として。']
+ };
+ var FAC={'経済':['/keizai','keizai','経済学部'],'社会':['/shakai','shakai','社会学部'],'心理':['/shinri','shinri','心理学部'],'国際':['/kokusai','kokusai','国際系学部'],'教育':['/kyoiku','kyoiku','教育学部'],'福祉':['/fukushi','fukushi','社会福祉学部'],'ビジネス':['/keiei','keiei','経営学部'],'政治':['/hou','hou','法学部'],'医':['/kango','kango','看護学部'],'情報':['/ds','ds','データサイエンス学部']};
+ var COL={'１':'現代の貧困','２':'EUの光と影'};
+ var G=['すべて'].concat(KW.map(function(k){return k.g;}).filter(function(g,i,a){return a.indexOf(g)===i;}));
+ var S=[[0,'重要度：すべて'],[3,'★★★だけ'],[2,'★★以上']];
+ var g='すべて',s=0,q='';
+ var $=function(id){return document.getElementById(id);};
+ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ function hl(t){t=esc(t);if(!q)return t;var e=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return t.replace(new RegExp(e,'g'),'<mark>$&</mark>');}
+ $('gch').innerHTML=G.map(function(x){return '<button data-v="'+x+'">'+x+'</button>';}).join('');
+ $('sch').innerHTML=S.map(function(x){return '<button class="st" data-v="'+x[0]+'">'+x[1]+'</button>';}).join('');
+ function render(){
+  [].forEach.call($('gch').children,function(b){b.classList.toggle('on',b.dataset.v===g);});
+  [].forEach.call($('sch').children,function(b){b.classList.toggle('on',+b.dataset.v===s);});
+  var L=KW.filter(function(k){return (g==='すべて'||k.g===g)&&k.s>=s&&(!q||k.t.indexOf(q)>=0||k.d.indexOf(q)>=0);}).sort(function(a,b){return b.s-a.s;});
+  $('n').textContent=L.length;
+  $('list').innerHTML=L.length?L.map(function(k){return '<button class="row" data-t="'+esc(k.t)+'"><span class="h"><b>'+hl(k.t)+'</b><span>'+esc(k.g)+'<span class="stars">'+'★★★'.slice(0,k.s)+'</span></span></span><p>'+hl(k.d)+'</p>'+(USE[k.t]?'<span class="use"><i>小論文</i><i>面接</i><i>志望理由書</i></span>':'')+'</button>';}).join(''):'<p class="empty">見つかりませんでした。<br>別の言い方でさがしてみてください。</p>';}
+ function open(t){var k=KW.filter(function(x){return x.t===t;})[0];if(!k)return;
+  var rel=KW.filter(function(x){return x.g===k.g&&x.t!==k.t;}).slice(0,5),f=FAC[k.g],u=USE[k.t];
+  $('sh').innerHTML='<div class="cv grain-st" data-g="'+esc(k.g)+'"><div class="bar"></div><button class="x" id="x" aria-label="閉じる">×</button><small>'+esc(k.g)+'　<span class="stars">'+'★★★'.slice(0,k.s)+'</span></small><h2>'+esc(k.t)+'</h2></div><div class="bd">'+
+   '<div class="ryo"><img src="/favicon.png" alt=""><p><small>9年選手のひとこと</small>'+esc(k.d)+'</p></div>'+
+   '<h3>どこで使う？</h3><div class="tabs" id="tabs"><button class="on" data-i="0">小論文</button><button data-i="1">面接</button><button data-i="2">志望理由書</button></div><div class="usebox" id="ub"></div>'+
+   (k.c&&COL[k.c]?'<h3>この言葉が出てくるコラム</h3><a class="go-fac" href="#" onclick="return false"><span><b>「'+COL[k.c]+'」</b>コラムを読む →</span></a>':'')+
+   (rel.length?'<h3>いっしょに覚えたい言葉</h3><div class="rel">'+rel.map(function(r){return '<button data-t="'+esc(r.t)+'">'+esc(r.t)+'</button>';}).join('')+'</div>':'')+
+   (f?'<h3>この言葉が出る学部</h3><a class="go-fac" href="'+f[0]+'"><img src="/og/cover/'+f[1]+'.jpg" alt=""><span><b>'+f[2]+'の攻略法</b>学ぶ中身・面接で聞かれること →</span></a>':'')+'</div>';
+  function ub(i){$('ub').innerHTML=u?esc(u[i])+'<em>※試作用の仮の文例です</em>':'<span style="color:#6b7280">ここに、小論文・面接・志望理由書それぞれでの使い方が入ります（本番でRYOさんが書く想定）。</span>';}
+  ub(0);
+  $('tabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(c){c.classList.toggle('on',c===b);});ub(+b.dataset.i);};
+  $('x').onclick=close;
+  [].forEach.call($('sh').querySelectorAll('.rel button'),function(b){b.onclick=function(){open(b.dataset.t);$('sh').scrollTop=0;};});
+  $('sh').classList.add('on');$('bg').classList.add('on');}
+ function close(){$('sh').classList.remove('on');$('bg').classList.remove('on');}
+ $('bg').onclick=close;
+ $('list').onclick=function(e){var b=e.target.closest('.row');if(b)open(b.dataset.t);};
+ $('gch').onclick=function(e){var b=e.target.closest('button');if(!b)return;g=b.dataset.v;render();};
+ $('sch').onclick=function(e){var b=e.target.closest('button');if(!b)return;s=+b.dataset.v;render();};
+ $('q').oninput=function(){q=this.value.trim();render();};
+ var td=KW[new Date().getDate()%KW.length];$('today').textContent=td.t;$('today').onclick=function(){open(td.t);};
+ render();
+ if(location.hash==='#open')open('トレードオフ');
+})();
+</script>
+<script src="/script.js"></script>
+<script src="/tabbar.js" defer></script>
+</body>
+</html>

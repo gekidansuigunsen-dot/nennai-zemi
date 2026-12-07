@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>試作D 言葉の地図｜学部別キーワード辞典</title>
+<meta name="theme-color" content="#cfe8f2">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
+<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/lab/kw/kw.css">
+<style>
+.d-head{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:20px;padding:14px 16px 6px;margin:12px 0 12px}
+.d-head small{font-family:var(--f-lat);font-size:.74rem;letter-spacing:.32em;color:var(--ink-2)}
+.d-head h1{margin:2px 0 4px;font-family:var(--f-min);font-size:1.4rem;font-weight:600;letter-spacing:.1em;line-height:1.5}
+.d-head p{margin:0 0 10px;font-size:.78rem;line-height:1.7;color:var(--ink-2)}
+.fac{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.fac button{padding:9px 2px;border-radius:12px;border:0;font:inherit;font-size:.74rem;font-weight:700;color:#fff;cursor:pointer;opacity:.55;transition:opacity .3s,transform .3s}
+.fac button.on{opacity:1;transform:translateY(-2px)}
+.fac button[data-f="keizai"]{background:#e0582e}.fac button[data-f="shakai"]{background:#5a3df0}.fac button[data-f="shinri"]{background:#8b3fd9}.fac button[data-f="kokusai"]{background:#1f4fd8}
+
+.map{position:relative;height:min(122vw,560px);border-radius:22px;touch-action:manipulation}
+.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.map line{stroke:rgba(255,255,255,.7);stroke-width:1.2;vector-effect:non-scaling-stroke;transition:opacity .4s}
+.map line.weak{stroke:rgba(255,255,255,.28)}
+.map .hint{position:absolute;left:12px;right:12px;bottom:12px;text-align:center;font-size:.72rem;letter-spacing:.18em;pointer-events:none;transition:all .4s}
+.map .hint.on{background:rgba(255,255,255,.95);color:var(--ink);border-radius:14px;padding:10px 12px;font-family:var(--f-min);font-size:.86rem;font-weight:600;letter-spacing:.04em;line-height:1.6;text-align:left;box-shadow:0 8px 24px rgba(30,10,80,.2)}
+.map .hint.on small{display:block;font-family:var(--f-go);font-size:.6rem;font-weight:500;color:var(--ink-2);letter-spacing:.12em}
+@media (min-width:1024px){.map .hint.on{display:none}}
+.nd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;max-width:8em;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.16);color:#fff;visibility:hidden;width:max-content;font:inherit;font-family:var(--f-min);font-weight:600;font-size:.82rem;line-height:1.35;text-align:center;cursor:pointer;transition:left .7s cubic-bezier(.3,1.2,.4,1),top .7s cubic-bezier(.3,1.2,.4,1),transform .5s,opacity .4s,background .3s,visibility 0s .4s;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.nd.v{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%) scale(1);transition-delay:0s}
+.nd.s3{font-size:.95rem}
+.nd.dim{opacity:.14;pointer-events:none}
+.nd.other::before{content:attr(data-fl);display:block;font-family:var(--f-go);font-size:.56rem;font-weight:700;letter-spacing:.08em;opacity:.9}
+.nd.c{background:#fff;color:var(--ink);font-size:1.12rem;padding:10px 16px;max-width:10em;box-shadow:0 10px 30px rgba(30,10,80,.3);z-index:2}
+.nd .lb{display:block;font-family:var(--f-go);font-size:.56rem;font-weight:500;letter-spacing:.04em;opacity:.95;margin-bottom:1px}
+.nd.c .lb{display:none}
+
+.info{background:rgba(255,255,255,.94);border-radius:20px;padding:18px 18px 20px;margin:12px 0 0}
+.trail{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:.72rem;color:var(--ink-2);margin:0 0 12px}
+.trail button{border:0;background:rgba(20,23,31,.06);border-radius:999px;padding:3px 9px;font:inherit;font-size:.72rem;color:var(--ink);cursor:pointer}
+.trail button.last{background:var(--ink);color:#fff}
+.info .tg{font-size:.7rem;letter-spacing:.12em;color:var(--ink-2)}
+.info .tg .stars{color:#c08a1e}
+.info h2{margin:2px 0 10px;font-family:var(--f-min);font-size:1.5rem;font-weight:600;letter-spacing:.06em;line-height:1.4}
+.ryo{display:flex;gap:10px;align-items:flex-start}
+.ryo img{width:34px;height:34px;border-radius:50%;flex:0 0 auto}
+.ryo p{margin:0;font-family:var(--f-min);font-size:1.06rem;font-weight:600;line-height:1.75}
+.info h3{margin:20px 0 8px;font-family:var(--f-min);font-size:.92rem;font-weight:600;letter-spacing:.12em}
+.nx{display:grid;gap:8px}
+.nx button{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;border:1px solid var(--hair);background:#fff;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.nx button small{display:block;font-size:.66rem;color:var(--ink-2)}
+.nx button b{font-family:var(--f-min);font-size:1rem}
+.nx button i{font-style:normal;flex:0 0 auto;font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff}
+.lk{display:flex;gap:12px;align-items:center;margin-top:8px;padding:10px;border-radius:12px;border:1px solid var(--hair);color:var(--ink)}
+.lk img{width:92px;border-radius:6px;aspect-ratio:1200/630;object-fit:cover}
+.lk span{font-size:.78rem;line-height:1.6}.lk b{display:block;font-family:var(--f-min);font-size:.94rem}
+.stat{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:rgba(20,23,31,.05);font-size:.76rem;line-height:1.7}
+.stat b{font-family:var(--f-lat);font-size:1.15rem;font-weight:500}
+.empty-info p{margin:0;font-size:.86rem;line-height:1.9;color:var(--ink-2)}
+@media (min-width:1024px){
+  .d-wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
+  .map{height:640px}
+  .info{margin:0;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+  .d-head{display:flex;align-items:flex-end;gap:30px;justify-content:space-between}
+  .d-head .fac{width:440px;flex:0 0 auto}
+}
+</style>
+</head>
+<body>
+<canvas id="sumi" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="kw-top"><a href="/lab/kw/">← 一覧へ</a><span class="tag">試作D・言葉の地図</span></div>
+<main class="kw-main" id="gakubu">
+ <div class="d-head"><div><small>KEYWORD MAP</small><h1>学部別キーワード辞典</h1><p>学部を選ぶと、その学部の言葉が浮かびます。押した言葉が真ん中に来て、つながる言葉が周りに広がります。ほかの学部の言葉にも飛べます。</p></div><div class="fac" id="fac"></div></div>
+ <div class="d-wrap">
+  <div class="map grain-st" id="map"><svg id="ln" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="hint" id="hint">気になる言葉を押してみて</div></div>
+  <div class="info" id="info"></div>
+ </div>
+ <p class="note-proto"><b>試作です。</b>4学部×15語だけ入れています。説明は用語集シートの文言そのままです。言葉どうしのつながりと「心理学から見ると」などの短い見出しは、形を見せるために私が仮に付けたものです。</p>
+</main>
+<script src="/lab/kw/kw2-data.js"></script>
+<script>
+(function(){
+ var G={keizai:'経済',shakai:'社会',shinri:'心理',kokusai:'国際'},C={keizai:'#e0582e',shakai:'#5a3df0',shinri:'#8b3fd9',kokusai:'#1f4fd8'};
+ var COL={'１':'新しい教育','２':'EUの光と影'};
+ var by={};KW2.forEach(function(w){by[w.t]=w;});
+ var N={};KE.forEach(function(e){(N[e[0]]=N[e[0]]||[]).push([e[1],e[2]]);(N[e[1]]=N[e[1]]||[]).push([e[0],e[2]]);});
+ var map=document.getElementById('map'),ln=document.getElementById('ln'),info=document.getElementById('info'),fac=document.getElementById('fac');
+ var f='keizai',focus=null,trail=[],P={};
+ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ fac.innerHTML=Object.keys(KF).map(function(k){return '<button data-f="'+k+'">'+KF[k][0]+'</button>';}).join('');
+ var el={};
+ KW2.forEach(function(w){var b=document.createElement('button');b.className='nd'+(w.s===3?' s3':'');b.dataset.t=w.t;b.dataset.fl=KF[w.f][0];b.innerHTML='<span class="lb"></span>'+esc(w.t);b.onclick=function(){go(w.t);};map.appendChild(b);el[w.t]=b;});
+ function layoutAll(){var L=KW2.filter(function(w){return w.f===f;}),n=L.length,pos={};
+  var X=[[24,74],[50],[22,77],[48],[25,73],[52],[22,76],[47],[26,74],[50]],k=0;
+  for(var r=0;r<X.length&&k<n;r++)for(var c=0;c<X[r].length&&k<n;c++){pos[L[k].t]=[X[r][c]+((k*7)%5-2),7+r*8.6];k++;}return pos;}
+ function layoutFocus(t){var pos={},nb=(N[t]||[]),k=nb.length;pos[t]=[50,42];
+  nb.forEach(function(x,i){var a=-Math.PI/2+i*2*Math.PI/k+(k%2?0:Math.PI/k);pos[x[0]]=[50+Math.cos(a)*33,42+Math.sin(a)*27];});
+  // 同じ学部のほかの言葉は外周にうっすら
+  var rest=KW2.filter(function(w){return w.f===by[t].f&&!pos[w.t];});
+  rest.forEach(function(w,i){var a=i*2*Math.PI/rest.length+.3;pos[w.t]=[50+Math.cos(a)*44,42+Math.sin(a)*36];});
+  return pos;}
+ function draw(){var s='';
+  KE.forEach(function(e){var a=P[e[0]],b=P[e[1]];if(!a||!b)return;
+   var strong=focus&&(e[0]===focus||e[1]===focus);if(focus&&!strong)return;
+   s+='<line class="'+(strong?'':'weak')+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>';});
+  ln.innerHTML=s;}
+ function render(){
+  [].forEach.call(fac.children,function(b){b.classList.toggle('on',b.dataset.f===(focus?by[focus].f:f));});
+  map.setAttribute('data-g',G[focus?by[focus].f:f]);
+  P=focus?layoutFocus(focus):layoutAll();
+  var nb=focus?(N[focus]||[]).map(function(x){return x[0];}):[];
+  KW2.forEach(function(w){var b=el[w.t],p=P[w.t];
+   b.classList.toggle('v',!!p);b.classList.toggle('c',w.t===focus);
+   b.classList.toggle('dim',!!focus&&w.t!==focus&&nb.indexOf(w.t)<0);
+   b.classList.toggle('other',!!focus&&w.f!==by[focus].f&&!!p);
+   var lab='';if(focus&&nb.indexOf(w.t)>=0)lab=(N[focus].filter(function(x){return x[0]===w.t;})[0]||[])[1]||'';
+   b.querySelector('.lb').textContent=lab;
+   if(p){b.style.left=p[0]+'%';b.style.top=p[1]+'%';}});
+  ln.style.opacity=0;setTimeout(function(){draw();ln.style.opacity=1;},380);
+  var h=document.getElementById('hint');h.classList.toggle('on',!!focus);h.innerHTML=focus?'<small>9年選手のひとこと</small>'+esc(by[focus].d):'気になる言葉を押してみて';
+  renderInfo();}
+ ln.style.transition='opacity .4s';
+ function renderInfo(){
+  if(!focus){info.innerHTML='<div class="empty-info"><h2 style="font-family:var(--f-min);margin:0 0 6px;font-size:1.2rem">'+KF[f][0]+'の言葉 15</h2><p>大きい言葉ほど、面接や小論文でよく出る言葉です（★★★）。線でつながっている言葉は、いっしょに知ると理解が深まる組み合わせ。まずは気になる1語から。</p></div>';return;}
+  var w=by[focus],nb=N[focus]||[],fs={};trail.forEach(function(t){fs[by[t].f]=1;});
+  info.innerHTML=(trail.length>1?'<div class="trail">たどった道：'+trail.map(function(t,i){return '<button class="'+(i===trail.length-1?'last':'')+'" data-i="'+i+'">'+esc(t)+'</button>';}).join('→')+'</div>':'')+
+   '<div class="tg">'+KF[w.f][0]+'の言葉　<span class="stars">'+'★★★'.slice(0,w.s)+'</span></div><h2>'+esc(w.t)+'</h2>'+
+   '<div class="ryo"><img src="/favicon.png" alt=""><p>'+esc(w.d)+'</p></div>'+
+   '<h3>ここから広がる</h3><div class="nx">'+nb.map(function(x){var o=by[x[0]];return '<button data-t="'+esc(o.t)+'"><span><small>'+esc(x[1])+'</small><b>'+esc(o.t)+'</b></span>'+(o.f!==w.f?'<i style="background:'+C[o.f]+'">'+KF[o.f][0]+'へ</i>':'')+'</button>';}).join('')+'</div>'+
+   (w.c&&COL[w.c]?'<h3>この言葉が出てくるコラム</h3><a class="lk" href="#" onclick="return false"><span><b>「'+COL[w.c]+'」</b>コラムを読む →</span></a>':'')+
+   '<h3>この言葉を学ぶ学部</h3><a class="lk" href="'+KF[w.f][1]+'"><img src="/og/cover/'+w.f+'.jpg" alt=""><span><b>'+KF[w.f][0]+'の攻略法</b>学ぶ中身・面接で聞かれること →</span></a>'+
+   (trail.length>1?'<div class="stat"><b>'+trail.length+'</b> 語たどって、<b>'+Object.keys(fs).length+'</b> つの学部をまたぎました。</div>':'');
+  [].forEach.call(info.querySelectorAll('.nx button'),function(b){b.onclick=function(){go(b.dataset.t);};});
+  [].forEach.call(info.querySelectorAll('.trail button'),function(b){b.onclick=function(){var i=+b.dataset.i;trail=trail.slice(0,i);go(b.textContent);};});}
+ function go(t){if(t===focus){return;}focus=t;if(trail[trail.length-1]!==t)trail.push(t);render();
+  if(innerWidth<1024){var y=map.getBoundingClientRect().top+scrollY-10;if(Math.abs(scrollY-y)>40)scrollTo({top:y,behavior:'smooth'});}}
+ fac.onclick=function(e){var b=e.target.closest('button');if(!b)return;f=b.dataset.f;focus=null;trail=[];render();};
+ render();
+ if(location.hash==='#demo'){go('行動経済学');setTimeout(function(){go('確証バイアス');},900);setTimeout(function(){go('フィルターバブル');},1800);}
+})();
+</script>
+<script src="/script.js"></script>
+<script src="/tabbar.js" defer></script>
+</body>
+</html>

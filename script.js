@@ -18,11 +18,17 @@
   var root=document.documentElement,lastA='';
   function pick(){var best=0,bd=1e9,mid=innerHeight*0.45;for(var i=0;i<els.length;i++){if(!els[i])continue;var r=els[i].getBoundingClientRect();var d=(r.top<=mid&&r.bottom>=mid)?0:Math.min(Math.abs(r.top-mid),Math.abs(r.bottom-mid));if(d<bd){bd=d;best=i;}}return PAL[ids[best]];}
   function accent(p){if(p.a!==lastA){lastA=p.a;root.style.setProperty('--accent',p.a);}}
-  /* 記事・学部ページ（トップの区切りがないページ）：表紙・章扉ごとに5色の組み合わせを順に切り替え、スクロールで少しずつ移り変わる */
-  var chapMode=els.slice(1).every(function(e){return !e;});
-  if(chapMode){
-    var seq=['top','gakubu','jiji','tokuten','gokui','soudan','profile'];
-    var marks=[].slice.call(document.querySelectorAll('.cover,.chap,.end,[data-pal]'));
+  /* 記事・学部ページ：表紙・章扉・章ごとに5色の組み合わせを順に切り替え、スクロールで少しずつ移り変わる
+     トップ（タブのアプリ）：タブごとの色から始まり、下へ読むほど次の色へ移っていく */
+  var seq=['top','gakubu','jiji','tokuten','gokui','soudan','profile'];
+  var panes=[].slice.call(document.querySelectorAll('.pane[data-tab]'));
+  if(panes.length){
+    var TB={home:0,read:2,gakubu:1,tokuten:3,shindan:4};
+    pick=function(){var b=0;for(var i=0;i<panes.length;i++){if(panes[i].offsetParent!==null||getComputedStyle(panes[i]).display!=='none'){b=TB[panes[i].getAttribute('data-tab')]||0;break;}}
+      return PAL[seq[(b+Math.floor(scrollY/(innerHeight*1.1)))%seq.length]];};
+    accent(PAL.top);accent=function(){};
+  }else if(els.slice(1).every(function(e){return !e;})){
+    var marks=[].slice.call(document.querySelectorAll('.cover,.chap,.end,[data-pal],.page section[id]'));
     if(marks.length>1){
       pick=function(){var mid=innerHeight*0.6,k=-1;for(var i=0;i<marks.length;i++){if(marks[i].getBoundingClientRect().top<=mid)k=i;}
         var el=marks[Math.max(0,k)],name=el.getAttribute('data-pal');return PAL[name]||PAL[seq[Math.max(0,k)%seq.length]];};

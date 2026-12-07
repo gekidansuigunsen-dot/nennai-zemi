@@ -19,11 +19,11 @@
     '/column/gutai-chusho':['column-gutai-chusho','『具体⇄抽象トレーニング』の読み方',1],
     '/column/beikoku-ao':['column-beikoku-ao','コラム「日本の10年先を行くアメリカのAO指導」',1],
     '/giho/fukugan':['giho-fukugan','『知的複眼思考法』の読み方',1],
-    '/jiji/':['jiji','時事解説「AIについて詳しくなろう」',0],
+    '/jiji/ai':['jiji','時事解説「AIについて詳しくなろう」',0],
     '/giho/interview':['giho-interview','インタビューの技法',0],
     '/giho/presentation':['giho-presentation','プレゼンの技法',0]
   };
-  var POP=['/gokui/shibou','/keizai','/giho/dokusho','/jiji/','/giho/hyotei'];
+  var POP=['/gokui/shibou','/keizai','/giho/dokusho','/jiji/ai','/giho/hyotei'];
   var FAC=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan';});
   var seen=NZ_SEEN||[];
   [].forEach.call(document.querySelectorAll('[data-line]'),function(a){a.href=NZ_LINE;a.target='_blank';a.rel='noopener';});
@@ -52,7 +52,7 @@
   chips.innerHTML=C.map(function(c){return '<button data-c="'+c[0]+'">'+c[1]+'</button>';}).join('');
   function render(){[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.getAttribute('data-c')===cur);});
     if(cur==='note'){renderNote();return;}
-    feed.innerHTML=Object.keys(F).filter(function(p){return cur==='all'||by[p].c===cur;}).map(function(p,i){return item(p,false,i);}).join('')+SOON.filter(function(x){return cur==='all'||x[0]===cur;}).map(function(x){return '<div class="fi soon" aria-disabled="true"><span class="sc"><i>COMING SOON</i><b>'+x[1]+'</b></span><span class="hl"><span class="nw sn">近日公開</span>'+x[1]+'</span><span class="mt">'+NZ_CAT[x[0]]+'・'+x[2]+'</span></div>';}).join('');}
+    feed.innerHTML=(cur==='jiji'?'<a class="fi jhub" href="/jiji/"><span class="hl">時事解説をまとめて見る</span><span class="mt">なんのための時事か、語り方の3つの作法もここに →</span></a>':'')+Object.keys(F).filter(function(p){return cur==='all'||by[p].c===cur;}).map(function(p,i){return item(p,false,i);}).join('')+SOON.filter(function(x){return cur==='all'||x[0]===cur;}).map(function(x){return '<div class="fi soon" aria-disabled="true"><span class="sc"><i>COMING SOON</i><b>'+x[1]+'</b></span><span class="hl"><span class="nw sn">近日公開</span>'+x[1]+'</span><span class="mt">'+NZ_CAT[x[0]]+'・'+x[2]+'</span></div>';}).join('');}
   // note：運営者のnoteの記事（/api/note がRSSから返す。押すとnoteが開く）
   var NOTE=null,NOTE_URL='https://note.com/sougougataao';
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}

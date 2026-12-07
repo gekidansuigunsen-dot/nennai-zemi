@@ -227,18 +227,18 @@ img{max-width:100%}
 .tk-zm img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .tk-zm p{margin:0;font-family:var(--f-min);font-size:1rem;line-height:1.7}
 /* 記事タブの上の「ゼロから時事」の棚（NewsPicksの特集の棚が手本：見出し＋1行＋＞、下に表紙カードを横に並べる） */
-.js-shelf{margin:8px 12px 14px;padding:18px 0 20px;border-radius:18px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px -16px rgba(20,40,80,.4)}
+.js-shelf{margin:8px 12px 12px;padding:14px 0 14px;border-radius:18px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px -16px rgba(20,40,80,.4)}
 .js-shelf[hidden]{display:none}
 .js-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px 0 16px;color:var(--ink);text-decoration:none}
-.js-hd b{display:block;font-size:1.32rem;font-weight:800;letter-spacing:.04em;line-height:1.35}
-.js-hd small{display:block;margin-top:4px;font-size:.76rem;color:#6b7280;letter-spacing:.02em;line-height:1.5}
-.js-hd svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.js-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:16px 16px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.js-hd b{display:block;font-size:1.08rem;font-weight:800;letter-spacing:.04em;line-height:1.35}
+.js-hd small{display:block;margin-top:2px;font-size:.7rem;color:#6b7280;letter-spacing:.02em;line-height:1.5}
+.js-hd svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.js-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:12px 16px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .js-row::-webkit-scrollbar{display:none}
-.js-c{flex:0 0 74%;scroll-snap-align:start;color:var(--ink);text-decoration:none;min-width:0}
-.js-c img{display:block;width:100%;height:auto;aspect-ratio:960/504;object-fit:cover;border-radius:8px}
-.js-c b{display:block;margin-top:10px;font-size:.98rem;font-weight:800;line-height:1.55;letter-spacing:.02em}
-.js-c small{display:block;margin-top:4px;font-size:.74rem;color:#6b7280}
-.js-more{flex-basis:34%;display:flex;align-items:flex-start}
-.js-more span{display:grid;place-items:center;width:100%;aspect-ratio:7/8;border-radius:8px;background:rgba(20,23,31,.06);font-size:.82rem;font-weight:800;text-align:center;line-height:1.6}
+.js-c{flex:0 0 52%;line-height:1.5;scroll-snap-align:start;color:var(--ink);text-decoration:none;min-width:0}
+.js-c img{display:block;width:100%;height:auto;aspect-ratio:960/504;object-fit:cover;border-radius:6px}
+.js-c b{display:block;margin-top:7px;font-size:.84rem;font-weight:800;line-height:1.55;letter-spacing:.02em}
+.js-c small{display:block;margin-top:2px;font-size:.66rem;color:#6b7280}
+.js-more{flex-basis:26%;display:flex;align-items:flex-start}
+.js-more span{display:grid;place-items:center;width:100%;aspect-ratio:960/1015;border-radius:8px;background:rgba(20,23,31,.06);font-size:.72rem;font-weight:800;text-align:center;line-height:1.6}
 .js-c:active{opacity:.75}

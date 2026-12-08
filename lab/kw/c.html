@@ -95,7 +95,7 @@
   app.innerHTML='<div class="stage grain-st res" data-g="'+(cur||'社会')+'"><small class="lb">RESULT</small><div class="sc">'+score+'<small> / '+Q.length+'</small></div><div><span class="rank">'+lbl+'語彙力：'+rk+'</span></div><p class="msg">'+msg+'</p><div class="btns"><button class="w" id="shr">結果をシェアする</button><button id="re">もう一回</button><a href="/lab/kw/b.html">辞典で言葉をさがす →</a></div></div>'+
    (miss.length?'<div class="miss"><h2>覚えておきたい言葉</h2>'+miss.map(function(k){return '<div><b>'+esc(k.t)+'</b><p>'+esc(k.d)+'</p></div>';}).join('')+'</div>':'');
   document.getElementById('re').onclick=intro;
-  document.getElementById('shr').onclick=function(){var t='総合型選抜キーワード・チャレンジ '+score+'/'+Q.length+'問正解！「'+rk+'」';if(navigator.share)navigator.share({title:'キーワード・チャレンジ',text:t,url:'https://nennai-zemi.pages.dev/'}).catch(function(){});else if(navigator.clipboard){navigator.clipboard.writeText(t);this.textContent='結果の文をコピーしました';}};
+  document.getElementById('shr').onclick=function(){var t='総合型選抜キーワード・チャレンジ '+score+'/'+Q.length+'問正解！「'+rk+'」';if(navigator.share)navigator.share({title:'キーワード・チャレンジ',text:t,url:'https://nennainyushi.com/'}).catch(function(){});else if(navigator.clipboard){navigator.clipboard.writeText(t);this.textContent='結果の文をコピーしました';}};
   scrollTo(0,0);}
  intro();
 })();

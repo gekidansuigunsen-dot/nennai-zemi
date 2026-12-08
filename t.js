@@ -38,7 +38,7 @@
     if (/(^|\/\/)(lin\.ee|line\.me)\//.test(href)) {
       kind = (a.closest('#soudan,#tk3') || /申し込|相談/.test(a.textContent)) ? 'zoom' : 'line';
       // トップはどこも「/」なので、押した場所（タブ・プロフィール）を残す
-      target = a.closest('#profile') ? 'profile' : a.closest('.pcs') ? 'side' : TOPTAB(a);
+      target = a.closest('#profile') ? 'profile' : a.closest('.nz-lc') ? 'lead' : a.closest('.pcs') ? 'side' : TOPTAB(a);
     } else {
       if (a.closest('.nz-next')) kind = 'next';
       else if (a.closest('.nz-mid')) kind = 'mid';

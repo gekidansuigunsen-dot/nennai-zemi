@@ -39,7 +39,16 @@ window.NZ = [
   { p: '/gakubu/hoiku', t: 'こども・保育学部', h: '砂場のケンカ、すぐ止める？ 保育ならではの問い。', m: '約18分', c: 'gakubu', th: 'hoiku', tg: 'kodomo,kokoro' },
   { p: '/gakubu/design', t: 'デザイン学部', h: 'エレベーターの「開」ボタン、迷わず押せる？ デザインならではの問い。', m: '約19分', c: 'gakubu', th: 'design', tg: 'kangaeru,ai' },
   { p: '/gakubu/bun', t: '文学部', h: 'その小説の「語り手」、信じていい？ 文学部ならではの問い。', m: '約17分', c: 'gakubu', th: 'bun', tg: 'kangaeru,kaku' },
-  { p: '/gakubu/kanko', t: '観光学部', h: '行列の人気店、地元の人は並んでる？ 観光学ならではの問い。', m: '約17分', c: 'gakubu', th: 'kanko', tg: 'keizai,kankyo' }
+  { p: '/gakubu/kanko', t: '観光学部', h: '行列の人気店、地元の人は並んでる？ 観光学ならではの問い。', m: '約17分', c: 'gakubu', th: 'kanko', tg: 'keizai,kankyo' },
+  { p: '/gakubu/gaikokugo', t: '外国語学部', h: '「よろしくお願いします」、英語でどう言う？ 外国語学部ならではの問い。', m: '約17分', c: 'gakubu', th: 'gaikokugo', tg: 'sekai,tayou' },
+  { p: '/gakubu/seiji', t: '政治学科・政治経済学部', h: '多数決で決めたのに、なぜ不満が残る？ 政治学ならではの問い。', m: '約17分', c: 'gakubu', th: 'seiji', tg: 'seido,sekai' },
+  { p: '/gakubu/seisaku', t: '総合政策・地域系学部', h: '「地域を活性化」って、何がどうなること？ 総合政策ならではの問い。', m: '約17分', c: 'gakubu', th: 'seisaku', tg: 'seido,keizai' },
+  { p: '/gakubu/media', t: 'メディア・情報コミュニケーション学部', h: 'そのニュース、何が写っていない？ メディア学ならではの問い。', m: '約17分', c: 'gakubu', th: 'media', tg: 'ai,kangaeru' },
+  { p: '/gakubu/kankyo', t: '環境学部', h: '紙のストロー、本当にエコ？ 環境学ならではの問い。', m: '約17分', c: 'gakubu', th: 'kankyo', tg: 'kankyo,sekai' },
+  { p: '/gakubu/eiyo', t: '栄養・食物系学部', h: '部活のあと、何を食べるのが正解？ 栄養学ならではの問い。', m: '約17分', c: 'gakubu', th: 'eiyo', tg: 'kodomo,kankyo' },
+  { p: '/gakubu/sports', t: 'スポーツ科学部', h: '練習を長くすれば、本当にうまくなる？ スポーツ科学ならではの問い。', m: '約17分', c: 'gakubu', th: 'sports', tg: 'kokoro,kodomo' },
+  { p: '/gakubu/riko', t: '理工学部', h: 'その実験、もう一度やっても同じになる？ 理工学ならではの問い。', m: '約17分', c: 'gakubu', th: 'riko', tg: 'ai,kangaeru' },
+  { p: '/gakubu/nogaku', t: '農学・生命科学部', h: '雑草は、なぜそこに生えている？ 農学ならではの問い。', m: '約17分', c: 'gakubu', th: 'nogaku', tg: 'kankyo,keizai' }
 ];
 /* 記事のテーマ（各記事の tg に書く。先頭がいちばん近いテーマ）。記事の終わりの「テーマでつながる」（next.js）が使う */
 window.NZ_TG = {

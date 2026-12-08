@@ -132,9 +132,10 @@
   var S3=[];KW.forEach(function(w,i){if(w[1]===3&&w[0].length<=6)S3.push(i);});var d0=Math.floor(Date.now()/864e5);
   function pick(n,o){var r=[];for(var k=0;k<n;k++)r.push(S3[(d0*7+o+k*37)%S3.length]);return r;}
   var tile=document.getElementById('kdtile');
-  if(tile){tile.setAttribute('style',pal(d0%G.length));var TP=[[30,16],[70,30],[34,46],[68,62],[32,76],[66,90]];
+  if(tile){var TP=[[30,16],[70,30],[34,46],[68,62],[32,76],[66,90]];
     tile.innerHTML=pick(6,0).map(function(i,k){return '<i style="left:'+TP[k][0]+'%;top:'+TP[k][1]+'%;animation-delay:-'+k*.9+'s">'+esc(KW[i][0])+'</i>';}).join('');
-    var tk=document.getElementById('kdtilek');if(tk)tk.textContent=KW.length+'語・'+G.length+'分野';
+    var tk=document.getElementById('kdtilek');if(window.NZ){var nf=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan';}).length,pf=document.querySelector('#pt-fac .pt-big');if(nf&&pf)pf.innerHTML=nf+'<em>学部</em>';}
+    if(tk)tk.textContent=KW.length+'語・'+G.length+'分野';
 }
   document.addEventListener('click',function(e){var b=e.target.closest('[data-scroll]');if(!b)return;var x=document.querySelector(b.getAttribute('data-scroll'));if(x)x.scrollIntoView({behavior:'smooth',block:'start'});});
   /* コラムなどから /?kw=言葉#gakubu で来たら、その言葉の地図をひらく */

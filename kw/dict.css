@@ -151,3 +151,11 @@ html.kdm-lock,html.kdm-lock body{overflow:hidden}
   .play-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:48px}
   .play-t b{font-size:1.05rem}.play-t small{font-size:.74rem}.play-t .k{font-size:.68rem}.play-t .im i{font-size:.74rem;padding:3px 9px}
 }
+/* 遊ぶタブのタイル：学部別・診断は写真を切り抜かず、枠に合わせた文字の絵 */
+.pt-art{container-type:inline-size}
+.pt-art .pt-sm{position:absolute;left:9%;top:9%;font-family:"Cormorant Garamond",var(--f-min);font-size:7.5cqw;letter-spacing:.16em;opacity:.9}
+.pt-art .pt-big{position:absolute;left:8%;bottom:7%;white-space:nowrap;font-family:var(--f-min);font-weight:500;font-size:40cqw;line-height:.9;letter-spacing:-.02em}
+.pt-art .pt-big em{font-style:normal;font-size:13cqw;letter-spacing:.08em;margin-left:3%}
+.pt-art .pt-ttl{position:absolute;left:9%;bottom:9%;font-family:var(--f-min);font-weight:600;font-size:13.5cqw;line-height:1.35;letter-spacing:.04em}
+.pt-art .pt-q{position:absolute;right:-2%;top:-22%;font-family:var(--f-min);font-size:80cqw;line-height:1;color:rgba(255,255,255,.14)}
+#kdtile{container-type:inline-size}.play-t #kdtile i{font-size:6cqw;padding:.3em .85em}

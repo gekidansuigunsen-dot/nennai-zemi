@@ -116,7 +116,7 @@
     document.getElementById('tbt').textContent=title;document.body.classList.toggle('on-home',t==='home');
     var u=o==='profile'?'/#profile':PATH[t]+(chip?'?c='+chip:'');
     if(push)history.pushState(null,'',u);else if(push===0)history.replaceState(null,'',u+(t==='gakubu'?location.search:''));
-    document.title=TT[t]?TT[t]+'｜年内入試攻略まるごとゼミ':HT;
+    document.title=TT[t]?TT[t]+'｜年内入試攻略まるごとゼミ':HT;var cl=document.querySelector('link[rel=canonical]');if(cl)cl.href='https://nennainyushi.com'+PATH[t];
     scrollTo(0,0);
     if(o==='profile'){var pf=document.getElementById('profile');if(pf)setTimeout(function(){pf.scrollIntoView({behavior:'smooth',block:'start'});},60);}}
   // タブごとのページ名（functions/_middleware.js の TABS と同じにする）

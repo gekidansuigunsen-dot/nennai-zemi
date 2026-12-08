@@ -72,7 +72,7 @@
   // 記事：1列の大きな表紙のフィード＋絞り込み
   // 近日公開の予告（押せないカード）
   var SOON=[['gokui','小論文の極意','段落の組み立て方、時間内に書き切る練習、学部ごとの頻出テーマ'],['gokui','面接の極意','想定質問と答えの軸、深掘り質問への返し方、オンライン面接の注意点']];
-  var C=[['all','すべて'],['gokui','極意'],['giho','考具'],['jiji','時事'],['column','コラム'],['daigaku','大学別'],['note','note']],cur='all';
+  var C=[['all','すべて'],['gokui','極意'],['giho','考具'],['jiji','時事'],['column','コラム'],['daigaku','大学別']],cur='all';
   var chips=document.getElementById('chips'),feed=document.getElementById('feed');
   chips.innerHTML=C.map(function(c){return '<button data-c="'+c[0]+'">'+c[1]+'</button>';}).join('');
   function render(){[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.getAttribute('data-c')===cur);});
@@ -86,6 +86,8 @@
     feed.innerHTML=(cur==='jiji'?'<a class="js-top" href="/jiji/">時事解説のまとめページへ<span>なんのための時事か・語り方の3つの作法 →</span></a>':'')+LIST.map(function(p,i){return item(p,false,i);}).join('')+SOON.filter(function(x){return cur==='all'||x[0]===cur;}).map(function(x){return '<div class="fi soon" aria-disabled="true"><span class="sc"><i>COMING SOON</i><b>'+x[1]+'</b></span><span class="hl"><span class="nw sn">近日公開</span>'+x[1]+'</span><span class="mt">'+NZ_CAT[x[0]]+'・'+x[2]+'</span></div>';}).join('');
     var J=window.NZ_JB;if(J&&cur==='all'){var cs=feed.querySelectorAll('.fi');var at=cs[3]||null;feed.insertBefore(J,at);J.hidden=false;}
     // 新着記事の棚は、時事の棚からさらに記事3本あと（7本目の前）。最初の画面と時事の棚の位置は変えない
+    // note：チップではなく、一覧のいちばん上の黒い棚（新着を表紙つきで横に並べる）
+    if(cur==='all')noteShelf();
     var N=window.NZ_NB;if(N&&cur==='all'){var cs2=feed.querySelectorAll('.fi');var at2=cs2[6]||null;feed.insertBefore(N,at2);N.hidden=false;}}
   // note：運営者のnoteの記事（/api/note がRSSから返す。押すとnoteが開く）
   var NOTE=null,NOTE_URL='https://note.com/sougougataao';
@@ -95,6 +97,15 @@
       fetch('/api/note').then(function(r){return r.ok?r.json():{items:[]};}).catch(function(){return {items:[]};}).then(function(d){NOTE=d.items||[];if(cur==='note')renderNote();});return;}
     var h=NOTE.map(function(n,i){return '<a class="fi" href="'+esc(n.l)+'" target="_blank" rel="noopener">'+(n.th?'<img src="'+esc(n.th)+'" alt="" width="1280" height="670" loading="'+(i<2?'eager':'lazy')+'" referrerpolicy="no-referrer">':'')+'<span class="hl">'+esc(n.t)+'</span><span class="mt">note'+(n.d?'・'+n.d.replace(/-/g,'.'):'')+'・noteで読む ↗</span></a>';}).join('');
     feed.innerHTML=(h||'<p class="lead2p" style="padding:16px 0 0">いまnoteの記事を読み込めませんでした。下のボタンから、noteで直接読めます。</p>')+'<a class="bigbtn" href="'+NOTE_URL+'" target="_blank" rel="noopener" style="margin:16px 0">noteをすべて見る ↗</a>';}
+  var NTB=null;
+  function noteShelf(){
+    if(!NTB){NTB=document.createElement('section');NTB.className='nt-shelf';NTB.setAttribute('aria-labelledby','ntsh');
+      NTB.innerHTML='<a class="nt-hd" href="'+NOTE_URL+'" target="_blank" rel="noopener"><span class="nt-lg" id="ntsh">note</span><span class="nt-tx"><b>運営者のnote</b><small>志望理由書・面接・総合型選抜のこと、ここでも書いています</small></span><span class="nt-go">フォロー ↗</span></a><div class="nt-row" id="ntrow"><span class="nt-ld">noteの新着を読み込んでいます…</span></div>';}
+    feed.insertBefore(NTB,feed.firstChild);
+    if(NOTE===null){if(!noteShelf.f){noteShelf.f=1;fetch('/api/note').then(function(r){return r.ok?r.json():{items:[]};}).catch(function(){return {items:[]};}).then(function(d){NOTE=d.items||[];fillNote();});}}else fillNote();}
+  function fillNote(){var row=NTB&&NTB.querySelector('#ntrow');if(!row)return;
+    if(!NOTE.length){row.innerHTML='<a class="nt-c nt-more" href="'+NOTE_URL+'" target="_blank" rel="noopener"><span>noteで<br>記事を読む ↗</span></a>';return;}
+    row.innerHTML=NOTE.slice(0,8).map(function(n){return '<a class="nt-c" href="'+esc(n.l)+'" target="_blank" rel="noopener">'+(n.th?'<img src="'+esc(n.th)+'" alt="" width="1280" height="670" loading="lazy" referrerpolicy="no-referrer">':'<span class="nt-ph">note</span>')+'<b>'+esc(n.t)+'</b><small>'+(n.d?n.d.replace(/-/g,'.')+'・':'')+'noteで読む ↗</small></a>';}).join('')+'<a class="nt-c nt-more" href="'+NOTE_URL+'" target="_blank" rel="noopener"><span>noteを<br>すべて見る ↗</span></a>';}
   chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.getAttribute('data-c');render();scrollTo(0,0);});
   render();
 

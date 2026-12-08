@@ -140,6 +140,11 @@ ref = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True)
 os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, 'pages.json'), 'w', encoding='utf-8') as fo:
     json.dump({'ref': ref, 'catalog': cat, 'tabs': tabs, 'fac': fac, 'pages': pages}, fo, ensure_ascii=False)
+# サイトマップのうち、ページとして取り込まない分（タブのURL、辞典の静的ページ /kw/ など）
+_have = {pg['path'] for pg in pages}
+_extra = [[p or '/', m] for p, m in re.findall(r'<loc>https://nennainyushi\.com([^<]*)</loc><lastmod>([^<]*)</lastmod>', read('sitemap.xml')) if (p or '/') not in _have]
+with open(os.path.join(OUT, 'sitemap-extra.json'), 'w', encoding='utf-8') as fo:
+    json.dump(_extra, fo, ensure_ascii=False)
 with open(os.path.join(OUT, 'static.json'), 'w', encoding='utf-8') as fo:
     json.dump({'ref': ref, 'repo': 'gekidansuigunsen-dot/nennai-zemi', 'files': static}, fo, ensure_ascii=False)
 print('ページ', len(pages), '／ファイル', len(static), '（%.1fMB）' % (sum(x[1] for x in static) / 1e6), '／', ref[:7])

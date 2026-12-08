@@ -202,6 +202,12 @@ function nz_sitemap() {
 		if (!$lm || strtotime($p->post_modified_gmt . ' UTC') > $imp + 120) $lm = get_post_modified_time('Y-m-d', false, $p);
 		echo '  <url><loc>' . esc_url(home_url(get_post_meta($id, 'nz_path', true))) . '</loc><lastmod>' . esc_html($lm) . "</lastmod></url>\n";
 	}
+	/* タブのURLと辞典の静的ページ（/kw/ など）。ページとして持たない分を足す */
+	$extra = @json_decode((string) @file_get_contents(NZ_DIR . '/data/sitemap-extra.json'), true);
+	foreach ((array) $extra as $e) {
+		if (!is_array($e) || isset($map[$e[0]])) continue;
+		echo '  <url><loc>' . esc_url(home_url($e[0])) . '</loc><lastmod>' . esc_html($e[1]) . "</lastmod></url>\n";
+	}
 	echo "</urlset>\n";
 }
 

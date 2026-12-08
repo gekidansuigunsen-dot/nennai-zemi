@@ -1,0 +1,169 @@
+/* コラム「黒真珠の値段は、だれが決めた？」行動経済学入門
+   実験ノート：生成りの紙 × 墨 × ライム一色。読者が「被験者」として問いに答えながら読む。
+   ライムは面（図の棒・ラベル・黒地の上のアクセント）にだけ使い、文字の下線には使わない。 */
+:root{
+  --paper:#f1efe8;--paper2:#e7e4da;--ink:#121212;--sub:#5d5a53;--rule:#d2cdc0;
+  --lime:#c6ec1f;--limeD:#6f8a00;--gray:#a29f96;--night:#141414;
+  --mc:"Noto Serif JP","Hiragino Mincho ProN",serif;
+  --jp:"Noto Sans JP",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--jp);font-size:16px;line-height:1.95;-webkit-text-size-adjust:100%}
+.page{background:var(--paper);max-width:780px}
+img{max-width:100%;display:block}
+a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;background:var(--ink)}
+h1,h2,h3,.mc{font-family:var(--mc);font-feature-settings:"palt" 1;letter-spacing:.01em}
+
+/* 帯 */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px;background:var(--ink);color:#fff}
+.topbar .tag{font:500 11px/1.2 var(--mono);letter-spacing:.14em;color:#d9d6cd;white-space:nowrap}
+.topbar .tag b{display:inline-block;width:9px;height:9px;background:var(--lime);margin-right:8px;vertical-align:0}
+
+/* 表紙 */
+.cover{padding:30px 22px 26px;border-bottom:2px solid var(--ink)}
+.cover .issue{display:flex;justify-content:space-between;gap:12px;font:500 11px/1.5 var(--mono);letter-spacing:.12em;color:var(--sub);border-bottom:1px solid var(--ink);padding-bottom:8px}
+.cover h1{margin:26px 0 0;font-weight:900;font-size:clamp(36px,10.6vw,66px);line-height:1.14;letter-spacing:-.01em}
+.cover h1 span{display:block}
+.cover h1 small{display:block;font-family:var(--jp);font-weight:700;font-size:13px;letter-spacing:.2em;margin-bottom:14px}
+.cover h1 small i{font-style:normal;background:var(--lime);padding:2px 6px}
+.cover .sub{margin:16px 0 0;font-family:var(--mc);font-weight:700;font-size:17px;line-height:1.7}
+.ml{margin:24px 0 0;border-top:1px solid var(--ink);padding-top:12px}
+.ml .q{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:500 11px/1.5 var(--mono);letter-spacing:.1em;color:var(--sub)}
+.ml .q b{font-family:var(--jp);font-size:14px;letter-spacing:.04em;color:var(--ink)}
+.ml svg{display:block;width:100%;height:auto;margin-top:6px}
+.ml .guide{opacity:0;transition:opacity .35s}
+.ml.on .guide{opacity:1}
+.ml button,.tgl{appearance:none;border:1px solid var(--ink);background:var(--ink);color:#fff;font:700 13px/1 var(--jp);letter-spacing:.06em;padding:11px 14px;border-radius:0;cursor:pointer}
+.ml button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+.ml .ans{margin:10px 0 0;font-size:14px;line-height:1.8;min-height:3.6em}
+
+.dekwrap{padding:24px 22px 8px}
+.dek{margin:0;font-family:var(--mc);font-size:17px;line-height:2;font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin:16px 0 0;font:500 11.5px/1.6 var(--mono);letter-spacing:.06em;color:var(--sub)}
+.meta span::before{content:"— ";color:var(--gray)}
+
+/* 目次 */
+.index{margin:22px 22px 6px;border-top:2px solid var(--ink)}
+.index h2{margin:10px 0 2px;font:700 11px/1.4 var(--mono);letter-spacing:.2em}
+.index ol{list-style:none;margin:0;padding:0}
+.index a{display:grid;grid-template-columns:36px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule);text-decoration:none;align-items:baseline}
+.index .n{font:700 13px/1 var(--mono)}
+.index small{display:block;font:500 10.5px/1.4 var(--mono);letter-spacing:.12em;color:var(--sub)}
+.index span{font-weight:700;font-size:15px;line-height:1.55}
+
+/* 章 */
+.sec{padding:46px 22px 12px}
+.kicker{display:flex;align-items:flex-end;justify-content:space-between;border-top:6px solid var(--ink);padding-top:8px}
+.kicker b{font:700 54px/0.9 var(--mono);letter-spacing:-.04em}
+.kicker i{font:500 11px/1.4 var(--mono);font-style:normal;letter-spacing:.16em;color:var(--sub);text-align:right}
+.sec h2{margin:18px 0 20px;font-weight:900;font-size:clamp(25px,7vw,36px);line-height:1.38}
+.sec h3{margin:34px 0 8px;font-weight:700;font-size:20px;line-height:1.5}
+.sec p{margin:0 0 1.15em}
+.sec p.lead{font-family:var(--mc);font-size:17.5px;line-height:2;font-weight:500}
+.sec strong{font-weight:700}
+.sec em{font-style:normal;font-weight:700;border-bottom:2px solid var(--ink)}
+
+/* 実験カード（読者が答える） */
+.exp{margin:0 -22px 30px;padding:24px 22px 22px;background:var(--night);color:#f2f0ea}
+.exp .lab{display:flex;justify-content:space-between;align-items:center;font:700 11px/1 var(--mono);letter-spacing:.18em;color:var(--lime)}
+.exp .lab span{color:#9c998f;font-weight:500;letter-spacing:.1em}
+.exp .qq{margin:14px 0 0;font-family:var(--mc);font-weight:700;font-size:19px;line-height:1.75}
+.exp .qq big{font-family:var(--mono);font-size:1.15em;color:var(--lime);white-space:nowrap}
+.exp ul{list-style:none;margin:14px 0 0;padding:0}
+.exp li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid #3a3a37;font-size:15px;line-height:1.55}
+.exp li:last-child{border-bottom:1px solid #3a3a37}
+.exp li b{font:700 13px/1 var(--mono);color:var(--lime)}
+.exp li em{font:500 14px/1 var(--mono);color:#d9d6cd;font-style:normal;white-space:nowrap}
+.exp .hint{margin:12px 0 0;font-size:13px;color:#b4b1a8;line-height:1.75}
+.exp details{margin:16px 0 0;border-top:1px solid #3a3a37}
+.exp summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:11px 16px;background:var(--lime);color:var(--ink);font-weight:700;font-size:14px;letter-spacing:.06em}
+.exp summary::-webkit-details-marker{display:none}
+.exp summary::after{content:"↓";font-family:var(--mono)}
+.exp details[open] summary::after{content:"↑"}
+.exp details p{margin:14px 0 0;font-size:15px;line-height:1.9;color:#f2f0ea}
+.exp details p b{color:var(--lime)}
+
+/* 図 */
+.fig{margin:30px 0 30px;padding:14px 0 10px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.fig .fl{display:flex;justify-content:space-between;gap:10px;font:700 11px/1.4 var(--mono);letter-spacing:.14em}
+.fig .fl span{font-weight:500;color:var(--sub);letter-spacing:.06em;text-align:right}
+.fig h4{margin:8px 0 10px;font-family:var(--mc);font-size:17px;line-height:1.55;font-weight:700;font-feature-settings:"palt" 1}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{margin-top:8px;font-size:12.5px;line-height:1.7;color:var(--sub)}
+svg text{font-family:"Noto Sans JP",system-ui,sans-serif}
+svg .m{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+/* 写真（スクロール連動グリッチは写真だけ） */
+.photo{position:relative;margin:30px -22px 6px;background:#111}
+.photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.photo canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}
+.photo.on canvas{opacity:1}
+.pcap{margin:0 0 26px;font:500 11px/1.6 var(--mono);color:var(--sub);letter-spacing:.04em}
+
+/* 引用 */
+.pull{margin:30px 0;padding:18px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);font-family:var(--mc);font-weight:900;font-size:clamp(21px,6vw,28px);line-height:1.6;font-feature-settings:"palt" 1}
+.pull small{display:block;margin-top:8px;font:500 11.5px/1.6 var(--mono);letter-spacing:.04em;color:var(--sub)}
+
+/* 入試での使いどころ */
+.use{margin:30px 0 10px;padding:16px 0 4px;border-top:2px dashed var(--ink)}
+.use .k{font:700 11px/1 var(--mono);letter-spacing:.18em}
+.use .k b{display:inline-block;background:var(--lime);padding:3px 6px;margin-right:8px;color:var(--ink)}
+.use p{margin:10px 0 12px;font-size:15.5px}
+.note{font-size:13px;color:var(--sub);line-height:1.8;margin:-4px 0 18px}
+
+/* システム1と2の対照表 */
+.two{display:grid;grid-template-columns:1fr 1fr;margin:24px 0 28px;border-top:2px solid var(--ink)}
+.two>div{padding:12px 12px 14px 0}
+.two>div+div{padding-left:12px;border-left:1px solid var(--ink)}
+.two h4{margin:0;font:700 12px/1.3 var(--mono);letter-spacing:.12em}
+.two h4 b{display:block;font-family:var(--mc);font-size:24px;letter-spacing:0;margin-top:4px;font-feature-settings:"palt" 1}
+.two>div:first-child h4 b{background:var(--lime);display:inline-block;padding:0 6px;margin-left:-2px}
+.two dl{margin:10px 0 0;font-size:13.5px;line-height:1.7}
+.two dt{font:500 10.5px/1.4 var(--mono);letter-spacing:.12em;color:var(--sub);margin-top:8px}
+.two dd{margin:0}
+
+/* 本 */
+.books{list-style:none;margin:18px 0 8px;padding:0;counter-reset:b}
+.books li{counter-increment:b;display:grid;grid-template-columns:34px 1fr;gap:6px 10px;padding:14px 0;border-top:1px solid var(--ink)}
+.books li:last-child{border-bottom:1px solid var(--ink)}
+.books li::before{content:counter(b,decimal-leading-zero);font:700 14px/1.6 var(--mono)}
+.books b{font-family:var(--mc);font-size:17px;line-height:1.5;font-feature-settings:"palt" 1}
+.books small{display:block;font-size:12.5px;color:var(--sub);line-height:1.6}
+.books p{margin:6px 0 0;font-size:14.5px;line-height:1.8}
+.books a{display:inline-block;margin-top:6px;font:700 12px/1 var(--mono);letter-spacing:.06em;color:var(--ink)}
+
+/* 結び（黒地） */
+.final{padding:44px 22px 40px;background:var(--night);color:#f2f0ea}
+.final .k{font:700 11px/1 var(--mono);letter-spacing:.2em;color:var(--lime)}
+.final .big{margin:16px 0 18px;font-family:var(--mc);font-weight:900;font-size:clamp(28px,8vw,42px);line-height:1.42;font-feature-settings:"palt" 1}
+.final p{font-size:15.5px;line-height:1.95}
+.final ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:q}
+.final li{counter-increment:q;display:grid;grid-template-columns:40px 1fr;gap:10px;padding:14px 0;border-top:1px solid #3a3a37;font-family:var(--mc);font-weight:700;font-size:16.5px;line-height:1.7}
+.final li::before{content:"Q" counter(q);font:700 14px/1.7 var(--mono);color:var(--lime)}
+
+.cta{padding:30px 22px 34px;text-align:center;background:var(--paper2)}
+.cta h2{font-family:var(--mc);font-weight:900;font-size:21px;line-height:1.5;margin:0 0 10px}
+.cta p{font-size:14.5px;margin:0}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:14px 22px;margin-top:14px}
+.btn.line{background:#06c755;color:#fff}
+.btn.ghost{border:1px solid var(--ink);color:var(--ink);background:#fff}
+.sources{padding:28px 22px 22px;font-size:13px;line-height:1.75}
+.sources h2{font:700 12px/1.4 var(--mono);letter-spacing:.18em;margin:0 0 10px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.sources ol{padding-left:1.4em;margin:0 0 12px}
+.sources li{margin-bottom:6px;word-break:break-word}
+.sources p{color:var(--sub);font-size:12px;margin:0 0 8px}
+.backs{padding:22px;text-align:center;background:var(--paper2)}
+.end{padding:26px 22px 40px;text-align:center;font-size:12px;color:var(--sub);line-height:1.9;background:var(--paper)}
+.end b{display:block;font-size:14px;color:var(--ink)}
+.totop{display:inline-block;margin-top:10px}
+.sitelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:12px}
+
+@media (min-width:721px){
+  .cover,.dekwrap,.sec,.sources,.final{padding-left:48px;padding-right:48px}
+  .index{margin-left:48px;margin-right:48px}
+  .exp,.photo{margin-left:-48px;margin-right:-48px;padding-left:48px;padding-right:48px}
+  .photo{padding:0}
+  .kicker b{font-size:68px}
+}

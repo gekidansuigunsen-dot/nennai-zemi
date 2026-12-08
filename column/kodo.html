@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黒真珠の値段は、だれが決めた？ 行動経済学入門｜コラム｜年内入試攻略まるごとゼミ</title>
+<meta name="description" content="売れなかった黒真珠、発売2か月で値下げしたiPhone、ノーベル賞をとった心理学者カーネマン。人が「予想どおりに」まちがえる仕組みを、自分で答える7つの実験で読む行動経済学の入門。">
+<link rel="canonical" href="https://nennai-zemi.pages.dev/column/kodo">
+<meta name="theme-color" content="#121212">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="黒真珠の値段は、だれが決めた？ 行動経済学入門｜コラム｜年内入試攻略まるごとゼミ">
+<meta property="og:description" content="売れなかった黒真珠、発売2か月で値下げしたiPhone、ノーベル賞をとった心理学者カーネマン。人が「予想どおりに」まちがえる仕組みを、自分で答える7つの実験で読む行動経済学の入門。">
+<meta property="og:site_name" content="年内入試攻略まるごとゼミ">
+<meta property="og:url" content="https://nennai-zemi.pages.dev/column/kodo">
+<meta property="og:image" content="https://nennai-zemi.pages.dev/og/share/column-kodo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="黒真珠の値段は、だれが決めた？ 行動経済学入門｜年内入試攻略まるごとゼミ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nennai-zemi.pages.dev/og/share/column-kodo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kodo.css">
+<link rel="stylesheet" href="/sheet.css?v=2">
+<link rel="stylesheet" href="/next.css">
+<link rel="stylesheet" href="/nzh.css">
+</head>
+<body>
+<header class="nzh"><div class="nzh-in"><a class="nzh-b" href="/"><b>年内入試攻略<i>まるごとゼミ</i></b><small>総合型選抜9年選手運営</small></a></div></header>
+<canvas id="sumi" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress"></div>
+<div class="page" id="top">
+<header class="topbar"><span class="tag"><b></b>LAB NOTE / BEHAVIORAL ECONOMICS</span></header>
+
+<section class="cover">
+  <div class="issue"><span>思考の武器庫 ／ コラム</span><span>被験者：あなた</span></div>
+  <h1><small><i>行動経済学入門</i></small><span>黒真珠の値段は、</span><span>だれが決めた？</span></h1>
+  <p class="sub">人は、思ったほど合理的じゃない。<br>でも、まちがえ方には「型」がある。</p>
+  <div class="ml" id="ml">
+    <p class="q"><span>EXPERIMENT 00</span><b>AとB、長いのはどっち？</b></p>
+    <svg viewBox="0 0 600 250" role="img" aria-label="ミュラー・リヤー錯視。Aは両端に外向きの矢羽、Bは両端に内向きの矢じりがついた2本の横線">
+      <g stroke="#121212" stroke-width="6" stroke-linecap="round" fill="none">
+        <line x1="150" y1="75" x2="450" y2="75"/>
+        <polyline points="105,35 150,75 105,115"/><polyline points="495,35 450,75 495,115"/>
+        <line x1="150" y1="180" x2="450" y2="180"/>
+        <polyline points="195,140 150,180 195,220"/><polyline points="405,140 450,180 405,220"/>
+      </g>
+      <text x="22" y="86" font-size="30" font-weight="700" class="m">A</text>
+      <text x="22" y="191" font-size="30" font-weight="700" class="m">B</text>
+      <g class="guide">
+        <rect x="150" y="26" width="300" height="208" fill="#c6ec1f" opacity=".28"/>
+        <line x1="150" y1="14" x2="150" y2="244" stroke="#121212" stroke-width="2" stroke-dasharray="6 6"/>
+        <line x1="450" y1="14" x2="450" y2="244" stroke="#121212" stroke-width="2" stroke-dasharray="6 6"/>
+      </g>
+    </svg>
+    <button type="button" id="mlb" aria-pressed="false">定規をあてる</button>
+    <p class="ans" id="mla" aria-live="polite">答えは、記事の中で。まずは直感で決めてください。</p>
+  </div>
+</section>
+
+<div class="dekwrap">
+  <p class="dek">売れなかった黒い真珠が、一枚の値札で「高級品」に変わった。発売から2か月で値下げしたiPhoneに、買った人たちが怒った。心理学者なのにノーベル経済学賞をとった人がいる。どれも、同じ学問の話です。行動経済学。人が「予想どおりに」まちがえる仕組みを調べる学問です。この記事では、あなた自身が被験者になって7つの実験に答えながら読み進めます。</p>
+  <div class="meta"><span>読む時間 約18分</span><span>高校生向け</span><span>2026.12.08 時点</span></div>
+</div>
+
+<nav class="index" aria-label="目次"><h2>CONTENTS</h2><ol>
+<li><a href="#k0"><span class="n">00</span><span>人間は、電卓じゃない。<small>PROLOGUE</small></span></a></li>
+<li><a href="#k1"><span class="n">01</span><span>値段は「最初に見た数字」で決まる。<small>BLACK PEARL / ANCHORING</small></span></a></li>
+<li><a href="#k2"><span class="n">02</span><span>「高い」「安い」は、比べる相手で決まる。<small>IPHONE / REFERENCE POINT</small></span></a></li>
+<li><a href="#k3"><span class="n">03</span><span>速い頭と、遅い頭。<small>KAHNEMAN / SYSTEM 1・2</small></span></a></li>
+<li><a href="#k4"><span class="n">04</span><span>人は、得より損を重く感じる。<small>LOSS AVERSION</small></span></a></li>
+<li><a href="#k5"><span class="n">05</span><span>人を動かすのは、命令より「初期設定」。<small>NUDGE</small></span></a></li>
+<li><a href="#k6"><span class="n">06</span><span>あなたの計画は、たぶん楽観的すぎる。<small>PLANNING FALLACY</small></span></a></li>
+<li><a href="#k7"><span class="n">07</span><span>行動経済学も、疑っていい。<small>REPLICATION</small></span></a></li>
+</ol></nav>
+
+<!-- 00 -->
+<section class="sec" id="k0">
+  <div class="kicker"><b>00</b><i>PROLOGUE</i></div>
+  <h2>人間は、<br>電卓じゃない。</h2>
+  <div class="exp">
+    <p class="lab">EXPERIMENT 01<span>所要 10秒</span></p>
+    <p class="qq">バットとボール、合わせて<big>1,100</big>円。<br>バットはボールより<big>1,000</big>円高い。<br>ボールはいくら？</p>
+    <p class="hint">頭に浮かんだ数字を、ひとつ決めてから開いてください。</p>
+    <details><summary>答えを見る</summary>
+      <p>答えは<b>50円</b>です（バットは1,050円）。100円と答えた人、あなただけではありません。もとはドルで出された問題で、ハーバード、MIT、プリンストンの学生でも半数以上が、すぐ浮かぶほうの答え（日本円にすると100円）を書きました。</p>
+      <p>計算が苦手だったわけではありません。確かめれば、だれでも解けます。<b>確かめなかった</b>のです。</p>
+    </details>
+  </div>
+  <p class="lead">昔ながらの経済学は、人を「いつも損得を正しく計算して選ぶ生きもの」として考えてきました。経済学の教科書に出てくる、この理想の人間を「ホモ・エコノミクス（経済人）」と呼びます。</p>
+  <p>でも、本物の人間は、さっきのボールの値段をまちがえます。初めて見た値札に引っぱられ、損をやたら怖がり、決められた計画を守れません。しかもそのまちがえ方は、でたらめではなく、<em>だれでも同じ方向にズレる</em>。</p>
+  <p>このズレを実験で一つずつ確かめ、経済や社会のしくみに生かそうとするのが、<strong>行動経済学</strong>です。心理学と経済学のあいだに生まれた学問で、ダン・アリエリーの本のタイトルを借りれば、人は<strong>「予想どおりに不合理」</strong>なのです。</p>
+  <div class="pull">まちがえ方に、型がある。<br>型があるなら、備えられる。</div>
+</section>
+
+<!-- 01 -->
+<section class="sec" id="k1">
+  <div class="kicker"><b>01</b><i>BLACK PEARL<br>ANCHORING</i></div>
+  <h2>値段は「最初に見た<br>数字」で決まる。</h2>
+  <div class="exp">
+    <p class="lab">EXPERIMENT 02<span>所要 20秒</span></p>
+    <p class="qq">国連に加盟している国のうち、アフリカの国の割合は<big>65</big>%より多い？ 少ない？</p>
+    <p class="hint">では、ずばり何%だと思いますか。数字をひとつ決めてから開いてください。</p>
+    <details><summary>答えを見る</summary>
+      <p>国連の加盟国は193か国、そのうちアフリカの国は54か国。<b>約28%</b>です。</p>
+      <p>もし、あなたの答えが30%よりずっと上だったなら、それは問題文の「65」に引っぱられたのかもしれません。この問いは、1974年にカーネマンとトヴェルスキーが行った有名な実験のアレンジです。続きは本文で。</p>
+    </details>
+  </div>
+  <p class="lead">1973年、南フランスの港町サントロペ。ヨットの上で、二人の男が出会います。</p>
+  <p>ひとりは、イタリア出身の宝石商サルバドール・アサエル。のちに「真珠王」と呼ばれる人です。もうひとりは、フランス人のジャン＝クロード・ブルイエ。彼はフランス領ポリネシアに島を買っていて、そこの貝が<strong>黒い真珠</strong>をつくる、と言いました。</p>
+  <p>当時、タヒチの黒真珠には市場がありませんでした。ほしがる人がいなかったのです。アサエルは売り込みに出ますが、くすんだ鉄のような灰色で、昔の銃の弾ほどの大きさの真珠は、ひと粒も売れませんでした。</p>
+  <figure class="photo gl"><img src="img/kodo/pearl.jpg" width="1200" height="800" alt="黒い布の上に置かれた、灰色と生成り色の真珠のネックレス" loading="lazy" decoding="async"></figure>
+  <p class="pcap">PHOTO：灰色の真珠のネックレス（イメージ。記事の黒真珠そのものではありません）</p>
+  <p>アサエルは、あきらめませんでした。1年待って質のよい粒をそろえると、宝石商ハリー・ウィンストンに頼み、ニューヨーク5番街の店のショーウィンドウに、<strong>とんでもなく高い値札をつけて</strong>並べてもらいます。さらに、豪華な雑誌に全面広告を出しました。ダイヤ、ルビー、エメラルドに囲まれた、黒真珠のネックレスの写真です。</p>
+  <p>それまで「売れない灰色の玉」だったものが、こうして「ダイヤと同じ棚に並ぶ宝石」になりました。黒真珠は、お金持ちが高いお金を払って買うものになったのです。</p>
+  <figure class="photo gl"><img src="img/kodo/window.jpg" width="1200" height="800" alt="夜、明かりのついた宝飾店のショーウィンドウ" loading="lazy" decoding="async"></figure>
+  <p class="pcap">PHOTO：夜の宝飾店（イメージ。ハリー・ウィンストンの店ではありません）</p>
+  <h3>ひよこは、最初に見たものを親だと思う</h3>
+  <p>行動経済学者のダン・アリエリーは、著書『予想どおりに不合理』でこの話を紹介し、動物学者ローレンツの観察を重ねます。生まれたばかりのガチョウのひなは、最初に見た動くものを親だと思いこんで、ついて歩く。人も同じで、<strong>初めて見た値段</strong>に心が刷りこまれ、そのあとの「高い・安い」の物差しになる。この最初の数字を<strong>アンカー（いかり）</strong>と呼び、引っぱられることを<strong>アンカリング</strong>と言います。</p>
+  <p>黒真珠には、比べる値段がありませんでした。だから、5番街の値札が、そのまま世界の物差しになったのです。</p>
+  <figure class="fig">
+    <div class="fl">FIG.02<span>Tversky &amp; Kahneman, Science, 1974</span></div>
+    <h4>ルーレットの数字が、答えを動かした</h4>
+    <svg viewBox="0 0 600 270" role="img" aria-label="ルーレットで10が出た組の答えの中央値は25%、65が出た組は45%">
+      <circle cx="58" cy="70" r="44" fill="none" stroke="#121212" stroke-width="3"/>
+      <text x="58" y="82" font-size="32" font-weight="700" text-anchor="middle" class="m">10</text>
+      <rect x="130" y="44" width="200" height="52" fill="#a29f96"/>
+      <text x="344" y="82" font-size="34" font-weight="700" class="m">25%</text>
+      <circle cx="58" cy="190" r="44" fill="#121212"/>
+      <text x="58" y="202" font-size="32" font-weight="700" text-anchor="middle" fill="#c6ec1f" class="m">65</text>
+      <rect x="130" y="164" width="360" height="52" fill="#c6ec1f" stroke="#121212" stroke-width="2"/>
+      <text x="504" y="202" font-size="34" font-weight="700" class="m">45%</text>
+      <text x="130" y="258" font-size="23" fill="#5d5a53">「国連のアフリカの国の割合」を答えた中央値</text>
+    </svg>
+    <figcaption>目の前でルーレットを回し、出た数字（10か65）より多いか少ないかを聞いてから、割合を答えてもらいました。ルーレットは問題と何の関係もないのに、65を見た組の答えは20ポイントも高くなりました。</figcaption>
+  </figure>
+  <p>アリエリーもMITの学生で試しています。自分の社会保障番号（日本のマイナンバーのようなもの）の下2けたを書かせてから、ワイヤレスキーボードやワインにいくら払うかを入札させたのです。</p>
+  <figure class="fig">
+    <div class="fl">FIG.03<span>Ariely, Predictably Irrational, ch.2</span></div>
+    <h4>番号の下2けたが大きい人ほど、高く入札した</h4>
+    <svg viewBox="0 0 600 230" role="img" aria-label="下2けたが下位2割の人の平均入札額は16ドル、上位2割の人は56ドル">
+      <text x="0" y="34" font-size="24" fill="#5d5a53">番号の下2けたが いちばん小さい2割</text>
+      <rect x="0" y="48" width="112" height="46" fill="#a29f96"/>
+      <text x="124" y="82" font-size="32" font-weight="700" class="m">$16</text>
+      <text x="0" y="140" font-size="24" fill="#5d5a53">番号の下2けたが いちばん大きい2割</text>
+      <rect x="0" y="154" width="392" height="46" fill="#c6ec1f" stroke="#121212" stroke-width="2"/>
+      <text x="404" y="188" font-size="32" font-weight="700" class="m">$56</text>
+    </svg>
+    <figcaption>ワイヤレスキーボードへの平均入札額。自分の番号は、キーボードの価値と何の関係もありません。それでも3倍以上の差がつきました。</figcaption>
+  </figure>
+  <div class="use"><p class="k"><b>入試では</b>アンカーは、あなたの側にもある</p>
+  <p>面接官も人間です。書類のいちばん最初の一文、面接の最初の30秒は、そのあとを読む「物差し」になりやすい。これは研究結果ではなく、この記事の読み方の提案ですが、志望理由書の書き出しを「どこにでもある一文」にしない理由は、ここにもあります。書き出しの考え方は<a href="/gokui/shibou">志望理由書の極意</a>へ。</p></div>
+</section>
+
+<!-- 02 -->
+<section class="sec" id="k2">
+  <div class="kicker"><b>02</b><i>IPHONE<br>REFERENCE POINT</i></div>
+  <h2>「高い」「安い」は、<br>比べる相手で決まる。</h2>
+  <div class="exp">
+    <p class="lab">EXPERIMENT 03<span>所要 15秒</span></p>
+    <p class="qq">ある雑誌の年間購読。<br>あなたなら、どれを選ぶ？</p>
+    <ul>
+      <li><b>A</b><span>ウェブ版だけ</span><em>59ドル</em></li>
+      <li><b>B</b><span>紙の雑誌だけ</span><em>125ドル</em></li>
+      <li><b>C</b><span>紙の雑誌＋ウェブ版</span><em>125ドル</em></li>
+    </ul>
+    <details><summary>答えを見る</summary>
+      <p>正解はありません。気になるのは、みんなが何を選んだかです。MITの学生100人に聞くと、<b>Aが16人、Bが0人、Cが84人</b>でした。</p>
+      <p>だれも選ばなかったBを消して、AとCだけにすると？ 結果は<b>Aが68人、Cが32人</b>に逆転しました。だれも選ばない選択肢が、Cを「お得」に見せていたのです。これは『予想どおりに不合理』1章に出てくる、英国の経済誌エコノミストの実際の広告をもとにした実験です。</p>
+    </details>
+  </div>
+  <p class="lead">2007年1月9日。スティーブ・ジョブズは、ひとつの新しい機械を発表しました。</p>
+  <p>アップルの発表文は、iPhoneを「画期的な携帯電話」「タッチ操作のワイド画面のiPod」「インターネット通信機」の<strong>3つの製品をひとつにしたもの</strong>と紹介しています。新しいものは、比べる相手がいないと値打ちがわかりません。電話とiPodとインターネット、3つを並べる見せ方は、聞く人に「比べる相手」を渡す見せ方でもあった、と読むことができます。</p>
+  <figure class="photo gl"><img src="img/kodo/iphone.jpg" width="1200" height="800" alt="手に持った初期のiPhone（iPhone 3GS）" loading="lazy" decoding="async"></figure>
+  <p class="pcap">PHOTO：初期のiPhone（写真は2009年発売のiPhone 3GS）</p>
+  <h3>200ドル安くなって、怒った人たち</h3>
+  <p>iPhoneは2007年6月末にアメリカで発売されました。8GBのモデルは599ドル。そして9月5日、アップルはその値段を<strong>399ドルに下げる</strong>と発表します。発売から2か月あまりでした。</p>
+  <p>喜んだのは、これから買う人です。怒ったのは、もう買った人でした。翌日、ジョブズは公開の手紙で謝り、早く買った人に<strong>100ドル分のクレジット</strong>を出すと約束します。</p>
+  <figure class="fig">
+    <div class="fl">FIG.04<span>Apple Newsroom, 2007</span></div>
+    <h4>電話は同じ。動いたのは「基準」だけ</h4>
+    <svg viewBox="0 0 600 340" role="img" aria-label="2007年6月末の発売時は599ドル、9月5日に399ドルへ値下げ。早く買った人の基準は599ドルのままで、差の200ドルが損に感じられる。9月6日に100ドル分のクレジット">
+      <line x1="40" y1="290" x2="580" y2="290" stroke="#121212" stroke-width="2"/>
+      <rect x="330" y="96" width="250" height="114" fill="#c6ec1f" opacity=".55"/>
+      <line x1="330" y1="96" x2="580" y2="96" stroke="#121212" stroke-width="2" stroke-dasharray="7 7"/>
+      <polyline points="40,96 330,96 330,210 580,210" fill="none" stroke="#121212" stroke-width="6"/>
+      <text x="44" y="80" font-size="30" font-weight="700" class="m">$599</text>
+      <text x="344" y="244" font-size="30" font-weight="700" class="m">$399</text>
+      <text x="346" y="136" font-size="20" font-weight="700">買った人の基準</text>
+      <text x="346" y="164" font-size="20" font-weight="700">との差 = 損した気分</text>
+      <line x1="40" y1="282" x2="40" y2="298" stroke="#121212" stroke-width="3"/>
+      <line x1="330" y1="282" x2="330" y2="298" stroke="#121212" stroke-width="3"/>
+      <line x1="420" y1="282" x2="420" y2="298" stroke="#121212" stroke-width="3"/>
+      <text x="40" y="324" font-size="20" class="m">6月末 発売</text>
+      <text x="300" y="324" font-size="20" class="m">9/5</text>
+      <text x="406" y="324" font-size="20" class="m">9/6 謝罪と$100</text>
+    </svg>
+    <figcaption>8GBモデルの値段の動き。電話の中身は何も変わっていません。変わったのは、買った人が心の中で持っている「基準の値段」との差だけです。</figcaption>
+  </figure>
+  <p>1日前まで、彼らは599ドルに満足していました。電話の性能は1ミリも変わっていません。それでも、399ドルという新しい数字を見た瞬間、手もとの電話は「200ドル損した買い物」に変わりました。</p>
+  <p>行動経済学では、人は物の値打ちを<strong>絶対の大きさではなく、基準（参照点）からの差</strong>で感じる、と考えます。冒頭のA・B・Cの実験も同じです。Cの値打ちは、隣にBが置かれたかどうかで変わりました。</p>
+  <div class="use"><p class="k"><b>入試では</b>自分の評価も、何と比べたかで変わる</p>
+  <p>「自分の活動実績は大したことない」と感じるとき、その基準はだれですか。SNSで見た全国大会の優勝者なら、だれの実績も小さく見えます。比べる相手を、去年の自分に置き直してみると、書ける材料が見つかることがあります。</p></div>
+</section>
+
+<!-- 03 -->
+<section class="sec" id="k3">
+  <div class="kicker"><b>03</b><i>KAHNEMAN<br>SYSTEM 1・2</i></div>
+  <h2>速い頭と、<br>遅い頭。</h2>
+  <div class="exp">
+    <p class="lab">EXPERIMENT 04<span>所要 30秒</span></p>
+    <p class="qq">リンダは31歳、独身。はっきりものを言い、とても頭がいい。大学では哲学を学び、差別や社会正義の問題に強い関心を持ち、反核のデモにも参加した。</p>
+    <p class="hint">いまのリンダについて、ありそうなのはどっち？</p>
+    <ul>
+      <li><b>A</b><span>銀行の窓口係である</span><em></em></li>
+      <li><b>B</b><span>銀行の窓口係で、フェミニズムの運動にも参加している</span><em></em></li>
+    </ul>
+    <details><summary>答えを見る</summary>
+      <p>答えは<b>A</b>です。Bの人は、全員Aにも当てはまります。「窓口係」の中に「窓口係でフェミニスト」が入っているので、Bの確率がAを上回ることは、論理的にありえません。</p>
+      <p>それでも、いくつもの有名大学で、学生の85〜90%がBを選びました。Bのほうが「リンダらしい話」に聞こえるからです。</p>
+    </details>
+  </div>
+  <p class="lead">この問題をつくったのが、ダニエル・カーネマンと、相棒のエイモス・トヴェルスキーです。</p>
+  <p>カーネマンは経済学者ではなく、<strong>心理学者</strong>でした。1970年代、二人は人の判断のクセを、こうした短い問題で次々に示していきます。経済学が前提にしてきた「合理的な人間」を、実験で一つずつ崩していったのです。</p>
+  <p>2002年、カーネマンは心理学者でありながら<strong>ノーベル経済学賞</strong>を受けました。トヴェルスキーは1996年に亡くなっていて、ともに受けることはできませんでした。2011年に出た一般向けの本『ファスト&amp;スロー』は世界的なベストセラーになり、カーネマンは2024年3月27日、90歳で亡くなっています。</p>
+  <h3>頭の中の、二人の登場人物</h3>
+  <p>『ファスト&amp;スロー』は、私たちの頭の働きを、二つの「登場人物」にたとえて説明します。</p>
+  <div class="two">
+    <div><h4>SYSTEM 1<b>速い頭</b></h4><dl><dt>はたらき方</dt><dd>自動で、勝手に、一瞬で動く。疲れない</dd><dt>たとえば</dt><dd>怒った顔に気づく。2＋2に答える。「100円」が浮かぶ</dd></dl></div>
+    <div><h4>SYSTEM 2<b>遅い頭</b></h4><dl><dt>はたらき方</dt><dd>意識して、手間をかけて動く。疲れる。なまけたがる</dd><dt>たとえば</dt><dd>17×24を計算する。答えが合っているか確かめる</dd></dl></div>
+  </div>
+  <p>バットとボールで「100円」が浮かんだのは、速い頭です。それを確かめるはずの遅い頭が、なまけて通してしまった。リンダの問題でも、速い頭が「らしさ」で答え、遅い頭が確率の計算をしませんでした。</p>
+  <h3>表紙の線を、思い出してください</h3>
+  <p>表紙のAとBの線。定規をあてると、<strong>2本はまったく同じ長さ</strong>です。カーネマンは、この「ミュラー・リヤー錯視」を使って大事なことを言っています。<em>同じ長さだと知ったあとでも、Aはやっぱり長く見える</em>。</p>
+  <div class="pull">錯覚は、知っていても消えない。<br>だから「気をつける」より「確かめる仕組み」。<small>『ファスト&amp;スロー』1章の議論をもとに要約</small></div>
+  <p>知識があっても、速い頭はだまされ続けます。カーネマンのすすめは、自分の頭を信じすぎないこと。そして、まちがいやすい場面を知り、そこだけは遅い頭を呼び出すことです。</p>
+  <div class="use"><p class="k"><b>入試では</b>小論文の見直しは「遅い頭」の出番</p>
+  <p>書き終えた直後の自分の文章は、速い頭には完璧に見えます。時間を置く、声に出して読む、人に読んでもらう。どれも、遅い頭を呼び出すための仕組みです。つながりの点検のしかたは<a href="/giho/logic">ロジカルシンキング</a>へ。</p></div>
+</section>
+
+<!-- 04 -->
+<section class="sec" id="k4">
+  <div class="kicker"><b>04</b><i>LOSS AVERSION</i></div>
+  <h2>人は、得より損を<br>重く感じる。</h2>
+  <div class="exp">
+    <p class="lab">EXPERIMENT 05<span>所要 10秒</span></p>
+    <p class="qq">コインを投げます。<br>表なら<big>15,000</big>円もらえる。<br>裏なら<big>10,000</big>円はらう。<br>この賭け、受ける？</p>
+    <details><summary>答えを見る</summary>
+      <p>平均すると、1回あたり<b>2,500円のプラス</b>です。計算だけなら、受けたほうが得。それでも、ほとんどの人は断ります。カーネマンが紹介する同じ形の問題（もとはドル）でも、多くの人にとって「1万円を失う怖さ」は「1万5千円を得る期待」より大きい、という結果でした。</p>
+    </details>
+  </div>
+  <p class="lead">カーネマンとトヴェルスキーが1979年に発表した「プロスペクト理論」は、行動経済学の土台になった理論です。</p>
+  <p>いちばん有名な結論は、<strong>同じ大きさなら、得の喜びより損の痛みのほうが大きい</strong>ということ。これを<strong>損失回避</strong>と呼びます。カーネマンによれば、損の重さは得のおよそ1.5〜2.5倍と見積もられてきました。</p>
+  <figure class="fig">
+    <div class="fl">FIG.05<span>Kahneman &amp; Tversky, 1979 をもとに模式化</span></div>
+    <h4>損の側だけ、カーブが急になる</h4>
+    <svg viewBox="0 0 600 400" role="img" aria-label="価値関数の模式図。横軸は得と損、縦軸は気持ち。得の側はゆるやかに上がり、損の側は急に下がる">
+      <line x1="30" y1="200" x2="570" y2="200" stroke="#121212" stroke-width="2"/>
+      <line x1="300" y1="20" x2="300" y2="380" stroke="#121212" stroke-width="2"/>
+      <path d="M300,200 C345,150 420,128 570,108" fill="none" stroke="#121212" stroke-width="6"/>
+      <path d="M300,200 C272,270 220,340 30,372" fill="none" stroke="#121212" stroke-width="6"/>
+      <line x1="450" y1="200" x2="450" y2="124" stroke="#121212" stroke-width="2" stroke-dasharray="5 5"/>
+      <line x1="150" y1="200" x2="150" y2="352" stroke="#121212" stroke-width="2" stroke-dasharray="5 5"/>
+      <rect x="440" y="124" width="20" height="76" fill="#a29f96"/>
+      <rect x="140" y="200" width="20" height="152" fill="#c6ec1f" stroke="#121212" stroke-width="2"/>
+      <text x="560" y="230" font-size="22" font-weight="700" text-anchor="end">得</text>
+      <text x="40" y="186" font-size="22" font-weight="700">損</text>
+      <text x="312" y="40" font-size="23" fill="#5d5a53">うれしい</text>
+      <text x="312" y="378" font-size="23" fill="#5d5a53">つらい</text>
+      <text x="470" y="160" font-size="19" font-weight="700">同じ額の得</text>
+      <text x="172" y="300" font-size="19" font-weight="700">同じ額の損</text>
+    </svg>
+    <figcaption>横は「得したか損したか」、縦は「どう感じるか」。基準（真ん中）から同じだけ動いても、損の側に動いたときの落ちこみのほうが大きくなります。iPhoneを先に買った人の怒りも、この形で説明できます。</figcaption>
+  </figure>
+  <h3>持ったとたん、マグカップの値段が上がる</h3>
+  <p>1990年、カーネマンは経済学者のリチャード・セイラーらと、コーネル大学で実験をしました。学生の半分に、大学の売店で6ドルのマグカップを配ります。そして「いくらなら売る？」「いくらなら買う？」と聞きました。</p>
+  <figure class="fig">
+    <div class="fl">FIG.06<span>Kahneman, Knetsch &amp; Thaler, 1990</span></div>
+    <h4>持っている人は、2倍以上の値をつけた</h4>
+    <svg viewBox="0 0 600 250" role="img" aria-label="マグカップを持っている売り手の値段の中央値は5.25ドル、持っていない買い手は2.25ドル。売店の値段は6ドル">
+      <line x1="420" y1="10" x2="420" y2="215" stroke="#121212" stroke-width="2" stroke-dasharray="6 6"/>
+      <text x="414" y="240" font-size="18" text-anchor="end" fill="#5d5a53">売店の値段 $6</text>
+      <text x="0" y="34" font-size="24" fill="#5d5a53">配られた人（売り手）</text>
+      <rect x="0" y="46" width="368" height="46" fill="#c6ec1f" stroke="#121212" stroke-width="2"/>
+      <text x="354" y="80" font-size="28" font-weight="700" class="m" text-anchor="end">$5.25</text>
+      <text x="0" y="138" font-size="24" fill="#5d5a53">配られなかった人（買い手）</text>
+      <rect x="0" y="150" width="158" height="46" fill="#a29f96"/>
+      <text x="170" y="184" font-size="28" font-weight="700" class="m">$2.25</text>
+    </svg>
+    <figcaption>実験1の後半の回の中央値。同じマグカップでも、手もとにあるかどうかだけで値打ちの感じ方が倍以上ちがいました。これを「保有効果」と呼びます。</figcaption>
+  </figure>
+  <p>数分前にもらったばかりのカップです。それでも、手放すことは「損」に感じられる。だから売り値が上がるのです。</p>
+  <div class="use"><p class="k"><b>入試では</b>「もったいない」で志望校を決めない</p>
+  <p>何か月もかけて準備した志望校や、書きかけの志望理由書。合わないと気づいても、手放すのは損に感じます。でも、それまでの時間はもう戻りません。これから先の得と損だけで、もう一度比べてみる価値はあります。</p></div>
+</section>
+
+<!-- 05 -->
+<section class="sec" id="k5">
+  <div class="kicker"><b>05</b><i>NUDGE</i></div>
+  <h2>人を動かすのは、<br>命令より「初期設定」。</h2>
+  <div class="exp">
+    <p class="lab">EXPERIMENT 06<span>所要 15秒</span></p>
+    <p class="qq">ドイツとオーストリア。となりどうしで、言葉も文化も近い二つの国。臓器提供に同意している人の割合は、どれくらいちがうと思う？</p>
+    <details><summary>答えを見る</summary>
+      <p>ドイツは<b>12%</b>、オーストリアは<b>99.98%</b>（2003年の研究）。</p>
+      <p>ちがいは国民性ではなく、<b>書類の初期設定</b>でした。ドイツは「提供します」に自分で印をつけた人だけが同意したことになる方式。オーストリアは「提供しません」と書かない限り同意とみなす方式です。</p>
+    </details>
+  </div>
+  <figure class="fig">
+    <div class="fl">FIG.07<span>Johnson &amp; Goldstein, Science, 2003</span></div>
+    <h4>チェックボックスの初期値が、国の数字を変える</h4>
+    <svg viewBox="0 0 600 260" role="img" aria-label="臓器提供の同意率。ドイツ12%、オーストリア99.98%">
+      <text x="0" y="30" font-size="21" font-weight="700">ドイツ</text>
+      <text x="80" y="30" font-size="18" fill="#5d5a53">□ 提供します（自分で印をつける）</text>
+      <rect x="0" y="44" width="58" height="46" fill="#a29f96"/>
+      <text x="70" y="78" font-size="30" font-weight="700" class="m">12%</text>
+      <text x="0" y="146" font-size="21" font-weight="700">オーストリア</text>
+      <text x="140" y="146" font-size="18" fill="#5d5a53">■ 同意とみなす（断るなら書く）</text>
+      <rect x="0" y="160" width="480" height="46" fill="#c6ec1f" stroke="#121212" stroke-width="2"/>
+      <text x="492" y="194" font-size="28" font-weight="700" class="m">99.98%</text>
+      <text x="0" y="246" font-size="17" fill="#5d5a53">ヨーロッパ各国の同意率を比べた研究から、2国を抜き出した</text>
+    </svg>
+    <figcaption>人は、決めるのが面倒なとき、最初から選ばれているほうに残りやすい。その性質だけで、二つの国の数字がこれほど開きました。</figcaption>
+  </figure>
+  <p class="lead">こうした性質を、人を責めずに、よい方向へ生かそうという考え方があります。<strong>ナッジ</strong>です。</p>
+  <p>英語で「ひじで軽くつつく」という意味。禁止も、罰金も、ごほうびも使わず、選び方の見せ方を少し変えて、人が自分で選びやすくする工夫のことです。言い出したのは、マグカップの実験にも参加した経済学者リチャード・セイラーと、法学者キャス・サンスティーン。2008年の本『ナッジ』で広まり、セイラーは2017年にノーベル経済学賞を受けました。</p>
+  <figure class="photo gl"><img src="img/kodo/shelf.jpg" width="1200" height="800" alt="お菓子がぎっしり並んだスーパーの通路" loading="lazy" decoding="async"></figure>
+  <p class="pcap">PHOTO：スーパーの棚。目の高さに何を置くかも、ナッジの代表例です</p>
+  <p>有名なのは、オランダのスキポール空港の話です。男性用トイレの小便器に、小さな<strong>ハエの絵</strong>を描いた。すると、人は思わずそこを狙い、床の汚れが減った。セイラーたちの本では、担当者の話として「飛び散りが8割減った」と紹介されています（きちんとした実験で測った数字ではない点には注意が必要です）。</p>
+  <p>日本でも、2017年4月に環境省が中心となって「日本版ナッジ・ユニット（BEST）」が立ち上がり、省エネや健康診断の受診を後押しする工夫が試されています。</p>
+  <h3>罰金が、逆効果になった保育園</h3>
+  <p>ナッジの反対側にある話もしておきます。イスラエルの保育園で、お迎えに遅れる親に<strong>罰金</strong>を科してみました。遅刻は減ったでしょうか。</p>
+  <p>結果は逆でした。<strong>遅刻はむしろ増え</strong>、最初の2倍近くになりました。罰金のおかげで「先生に悪い」という気持ちが消え、「お金を払えば遅れていい」に変わったのです。研究のタイトルは「罰金は、値段である」。罰金をやめても、遅刻は元に戻りませんでした。</p>
+  <div class="use"><p class="k"><b>入試では</b>「ナッジは親切か、操作か」は良い問い</p>
+  <p>初期設定で人の行動を変えるのは、相手のためになる親切でしょうか。それとも、本人の知らないうちに選ばされる操作でしょうか。ナッジには、こうした倫理の議論がずっとついて回ります。政策系・経済系・心理系の小論文や面接で、自分の答えを持っておく価値のある問いです。</p></div>
+</section>
+
+<!-- 06 -->
+<section class="sec" id="k6">
+  <div class="kicker"><b>06</b><i>PLANNING FALLACY</i></div>
+  <h2>あなたの計画は、<br>たぶん楽観的すぎる。</h2>
+  <div class="exp">
+    <p class="lab">EXPERIMENT 07<span>所要 10秒</span></p>
+    <p class="qq">志望理由書を書き始めてから、「これで出せる」と思える形になるまで。あなたなら何日かかる？</p>
+    <p class="hint">日数をひとつ決めて、どこかにメモしてから読み進めてください。</p>
+    <details><summary>この実験について</summary>
+      <p>この問いには、この記事の中で答えは出せません。答えが出るのは、あなたが実際に書き終えたときです。メモした日数と、実際にかかった日数を、あとで比べてみてください。たぶん、実際のほうが長くなります。</p>
+    </details>
+  </div>
+  <p class="lead">カーネマン自身が、この罠にはまった話を書いています。</p>
+  <p>若いころ、彼はイスラエルで高校向けの新しい教科書をつくるチームにいました。あるとき全員に「完成まであと何年？」と聞くと、答えはだいたい<strong>2年前後</strong>。</p>
+  <p>次に、カリキュラムづくりにくわしい仲間に「似たチームは、ふつう何年かかった？」と聞きます。答えは衝撃的でした。<strong>4割のチームは完成しなかった</strong>。完成したチームも、<strong>7年より短かったところはなく、10年以上かかったところもなかった</strong>。</p>
+  <p>それでもチームは計画を続けました。教科書が完成したのは、<strong>8年後</strong>です。</p>
+  <figure class="fig">
+    <div class="fl">FIG.08<span>Kahneman, Thinking, Fast and Slow, ch.23</span></div>
+    <h4>「内側の見積もり」と「外側の実績」</h4>
+    <svg viewBox="0 0 600 300" role="img" aria-label="チームの見積もりは約2年。似たチームの実績は7年から10年で、4割は完成しなかった。実際には8年かかった">
+      <g stroke="#d2cdc0" stroke-width="1">
+        <line x1="0" y1="20" x2="0" y2="250"/><line x1="96" y1="20" x2="96" y2="250"/><line x1="192" y1="20" x2="192" y2="250"/><line x1="288" y1="20" x2="288" y2="250"/><line x1="384" y1="20" x2="384" y2="250"/><line x1="480" y1="20" x2="480" y2="250"/>
+      </g>
+      <text x="0" y="38" font-size="23" fill="#5d5a53">チーム自身の見積もり</text>
+      <rect x="0" y="48" width="96" height="40" fill="#a29f96"/>
+      <text x="108" y="78" font-size="26" font-weight="700" class="m">約2年</text>
+      <text x="0" y="118" font-size="23" fill="#5d5a53">似たチームの実績（4割は未完成）</text>
+      <rect x="336" y="128" width="144" height="40" fill="none" stroke="#121212" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="320" y="158" font-size="26" font-weight="700" class="m" text-anchor="end">7〜10年</text>
+      <text x="0" y="198" font-size="23" fill="#5d5a53">実際にかかった年数</text>
+      <rect x="0" y="208" width="384" height="40" fill="#c6ec1f" stroke="#121212" stroke-width="2"/>
+      <text x="396" y="238" font-size="26" font-weight="700" class="m">8年</text>
+      <text x="0" y="286" font-size="18" class="m" fill="#5d5a53">0</text><text x="192" y="286" font-size="18" class="m" fill="#5d5a53" text-anchor="middle">4</text><text x="384" y="286" font-size="18" class="m" fill="#5d5a53" text-anchor="middle">8</text><text x="480" y="286" font-size="18" class="m" fill="#5d5a53" text-anchor="middle">10年</text>
+    </svg>
+    <figcaption>自分たちの事情だけを見て立てた見積もり（内側の見方）は、似た例の実績（外側の見方）よりずっと楽観的でした。</figcaption>
+  </figure>
+  <p>カーネマンはこれを<strong>計画の錯誤</strong>と呼びました。自分の計画は、うまくいく場合の筋書きで立ててしまう。邪魔が入る確率は、自分のことになると見えなくなる。</p>
+  <p>処方箋は、<strong>外側の見方</strong>です。「自分なら何日でできるか」ではなく、「似た人は実際に何日かかったか」から始める。先輩に聞く、去年の自分の課題の実績を見る。そうして出た数字を出発点に、自分の事情で少しだけ直すのです。</p>
+  <div class="use"><p class="k"><b>入試では</b>締め切りから逆算した計画に、余白を</p>
+  <p>年内入試は、出願書類、課題、面接と、締め切りが続きます。計画を立てたら、そこに「たぶん予定どおりにはいかない」分の余白を最初から入れておく。月ごとの動き方は<a href="/calendar">年内入試カレンダー</a>で確かめられます。</p></div>
+</section>
+
+<!-- 07 -->
+<section class="sec" id="k7">
+  <div class="kicker"><b>07</b><i>REPLICATION</i></div>
+  <h2>行動経済学も、<br>疑っていい。</h2>
+  <p class="lead">最後に、この記事そのものを疑う話をします。</p>
+  <p>黒真珠の話や、マイナンバーの下2けたの実験を紹介したダン・アリエリー。彼が共著者となった2012年の論文が、2021年に<strong>撤回</strong>されました。「書類の最後ではなく最初に署名させると、人はうそをつきにくくなる」という、行動経済学の代表例として広く引かれた研究です。外部の研究者が、データの一部が作られたものだと指摘しました。共著者のうち4人は、そのデータを集めていないと説明し、データを担ったのはアリエリーでした。アリエリー本人は、データをねつ造したことは否定しています。</p>
+  <p>カーネマンも、自分の本の一部について、2017年に誤りを認めています。『ファスト&amp;スロー』で強く紹介した「プライミング」と呼ばれる研究の多くが、あとから同じ結果をくり返せなかった。カーネマンはブログへのコメントで「規模の小さい研究を信じすぎた」と書きました。</p>
+  <div class="pull">有名な実験ほど、<br>いまも成り立っているかを確かめる。</div>
+  <p>これは、行動経済学がダメだという話ではありません。逆です。まちがいを見つけて、直していくこと自体が科学です。カーネマンがすすめた「遅い頭で確かめる」を、学問が自分自身に向けているとも言えます。</p>
+  <p>あなたが志望理由書や小論文で研究を引くときも同じです。本やネットで見た「〇〇という実験で証明された」は、その後どうなったか。ひと手間かけて調べるだけで、話の信頼度が変わります。ものの見方を複数持つ練習は<a href="/giho/fukugan">知的複眼思考法</a>へ。</p>
+</section>
+
+<!-- 本 -->
+<section class="sec" id="books">
+  <div class="kicker"><b>+</b><i>FURTHER READING</i></div>
+  <h2>もっと知りたい人の<br>4冊</h2>
+  <ol class="books">
+    <li><div><b>『ファスト&amp;スロー（上）』</b><small>ダニエル・カーネマン著、村井章子訳、ハヤカワ文庫NF</small><p>速い頭と遅い頭、アンカリング、損失回避、計画の錯誤。この記事の3・4・6章のもと。厚いので、気になる章から。</p><a href="https://www.amazon.co.jp/dp/4150504105?tag=yamakado02-22" target="_blank" rel="noopener">AMAZONで見る →</a></div></li>
+    <li><div><b>『予想どおりに不合理』</b><small>ダン・アリエリー著、熊谷淳子訳、ハヤカワ文庫NF</small><p>黒真珠、雑誌の購読、マイナンバーの入札。読み物としていちばん入りやすい1冊。7章で書いたことも頭に置いて読むと、なお面白い。</p><a href="https://www.amazon.co.jp/dp/4150503915?tag=yamakado02-22" target="_blank" rel="noopener">AMAZONで見る →</a></div></li>
+    <li><div><b>『行動経済学の逆襲（上）』</b><small>リチャード・セイラー著、遠藤真美訳、ハヤカワ文庫NF</small><p>「合理的な人間」を前提にする経済学者たちと、セイラーがどう戦ってきたか。学問が生まれる現場の話。</p><a href="https://www.amazon.co.jp/dp/4150505470?tag=yamakado02-22" target="_blank" rel="noopener">AMAZONで見る →</a></div></li>
+    <li><div><b>『行動経済学の使い方』</b><small>大竹文雄著、岩波新書</small><p>日本の医療や働き方、政策にナッジをどう使うか。日本の例で考えたい人に。</p><a href="https://www.amazon.co.jp/dp/4004317959?tag=yamakado02-22" target="_blank" rel="noopener">AMAZONで見る →</a></div></li>
+  </ol>
+  <p class="note">経済学部・経営学部・心理学部を考えている人は、学部の入門も読んでみてください。<a href="/keizai">経済学部</a>／<a href="/keiei">経営学部</a>／<a href="/shinri">心理学部</a></p>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="k">ひとことで言うと</div>
+  <p class="big">人はズレる。<br>だから、<br>仕組みで備える。</p>
+  <p>黒真珠の値札も、iPhoneの値下げも、臓器提供の書類も、同じことを教えてくれます。人の選択は、中身だけでなく、最初に見た数字、比べる相手、初期設定に動かされる。そのズレには型がある。型を知れば、自分の判断を確かめる場面を決められるし、だれかの選択を少しよい方向に後押しすることもできます。</p>
+  <p>面接や小論文で使える問いを3つ置いておきます。</p>
+  <ol>
+    <li>あなたが最近「自分で選んだ」と思っているものは、何に引っぱられて選んだのか。</li>
+    <li>初期設定で人の行動を変えるナッジは、親切か、操作か。</li>
+    <li>学校や地域の困りごとを一つ選び、罰則を使わずに解決するとしたら、どんな「初期設定」を変える？</li>
+  </ol>
+</section>
+
+<section class="cta">
+  <h2>あなたの志望校は、何を問うてくる？</h2>
+  <p>志望校・志望学部・受験方式に合わせた「攻略の手引き」を、ひとりずつ無料でお作りしています。40分の無料Zoom相談も、LINEから申し込めます。</p>
+  <a class="btn line" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">LINEで受け取る・相談する →</a>
+</section>
+
+<nav class="nz-next" aria-label="次に読む記事"><p class="nz-h">NEXT</p><p class="nz-hh">次に読むなら</p><a class="nz-c" href="/keizai"><small>学部別・約10分</small><b>経済学部</b><span>経済学者の「5つの道具」と、読んでおきたい12冊。</span><i aria-hidden="true">→</i></a><a class="nz-c" href="/giho/fukugan"><small>コラム・約17分</small><b>知的複眼思考法</b><span>「ひとつの正解」を探す頭を、やめる。問いを立てる考え方。</span><i aria-hidden="true">→</i></a><a class="nz-c" href="/giho/logic"><small>考具・約17分</small><b>ロジカルシンキング</b><span>「ロジックが通ってない」を、つながりの点検で直す。</span><i aria-hidden="true">→</i></a><a class="nz-all" href="/#jiji">ほかの記事をすべて見る</a></nav>
+
+<section class="sources">
+  <h2>SOURCES ／ 参考にした資料</h2>
+  <ol>
+    <li>ダン・アリエリー『予想どおりに不合理』（熊谷淳子訳、ハヤカワ文庫NF）2章「需要と供給の誤謬」：黒真珠とアサエル、ローレンツの刷りこみ、社会保障番号の入札実験（キーボードの平均入札額 上位2割56ドル・下位2割16ドル）／1章「相対性の真相」：エコノミスト誌の購読実験（16・0・84、68・32）。原書 <i>Predictably Irrational</i>, HarperCollins, 2008</li>
+    <li><a href="https://sites.stat.washington.edu/peter/498.Sp16/Tversky.pdf" target="_blank" rel="noopener">Tversky, A. &amp; Kahneman, D. (1974) "Judgment under Uncertainty: Heuristics and Biases." <i>Science</i> 185: 1124–1131</a>：ルーレット（10と65）と答えの中央値（25%と45%）</li>
+    <li><a href="https://www.un.org/en/about-us/member-states" target="_blank" rel="noopener">United Nations, Member States</a>：加盟国193か国。アフリカの54か国は<a href="https://www.un.org/en/about-us/member-states/regional-groups" target="_blank" rel="noopener">アフリカ・グループ</a>の数</li>
+    <li><a href="https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/" target="_blank" rel="noopener">Apple Newsroom "Apple Reinvents the Phone with iPhone"（2007年1月9日）</a></li>
+    <li><a href="https://www.apple.com/newsroom/2007/09/05Apple-Sets-iPhone-Price-at-399-for-this-Holiday-Season/" target="_blank" rel="noopener">Apple Newsroom "Apple Sets iPhone Price at $399 for this Holiday Season"（2007年9月5日）</a>：8GBモデルを599ドルから399ドルへ</li>
+    <li><a href="https://lists.apple.com/archives/fed-talk/2007/Sep/msg00001.html" target="_blank" rel="noopener">Steve Jobs "To all iPhone customers"（2007年9月6日、アップルのメーリングリストの記録）</a>／<a href="https://fortune.com/2007/09/06/to-appease-iphone-owners-a-100-shopping-spree/" target="_blank" rel="noopener">Fortune（2007年9月6日）</a>：100ドルのストアクレジット</li>
+    <li>ダニエル・カーネマン『ファスト&amp;スロー』（村井章子訳、ハヤカワ文庫NF）：1章（システム1・2、ミュラー・リヤー錯視）、3章（バットとボール）、15章（リンダ問題）、23章（教科書づくりと計画の錯誤）、26章（損失回避）。原書 <i>Thinking, Fast and Slow</i>, 2011</li>
+    <li><a href="https://doi.org/10.1257/089533005775196732" target="_blank" rel="noopener">Frederick, S. (2005) "Cognitive Reflection and Decision Making." <i>Journal of Economic Perspectives</i> 19(4): 25–42</a>：バットとボールの問題</li>
+    <li><a href="https://www.princeton.edu/news/2024/03/28/daniel-kahneman-pioneering-behavioral-psychologist-nobel-laureate-and-giant-field" target="_blank" rel="noopener">Princeton University "Daniel Kahneman, pioneering behavioral psychologist, Nobel laureate and 'giant in the field,' dies at 90"（2024年3月28日）</a></li>
+    <li><a href="https://www.nobelprize.org/prizes/economic-sciences/2002/summary/" target="_blank" rel="noopener">The Nobel Prize, Economic Sciences 2002</a>／<a href="https://www.nobelprize.org/prizes/economic-sciences/2017/summary/" target="_blank" rel="noopener">Economic Sciences 2017（Richard H. Thaler）</a></li>
+    <li>Kahneman, D. &amp; Tversky, A. (1979) "Prospect Theory: An Analysis of Decision under Risk." <i>Econometrica</i> 47(2): 263–291</li>
+    <li><a href="https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Behavioral_Decision_Theory/Kahneman_et_al_1990_Experimental_tests.pdf" target="_blank" rel="noopener">Kahneman, D., Knetsch, J. L. &amp; Thaler, R. H. (1990) "Experimental Tests of the Endowment Effect and the Coase Theorem." <i>Journal of Political Economy</i> 98(6)</a>：コーネル大学のマグカップ（売店価格6ドル、実験1の中央値）</li>
+    <li><a href="https://business.columbia.edu/press-release/cbs-press-releases/opt-out-best-plan-donors" target="_blank" rel="noopener">Columbia Business School（Johnson &amp; Goldstein, <i>Science</i> 2003 "Do Defaults Save Lives?" の紹介）</a>：ドイツ12%、オーストリア99.98%</li>
+    <li>Thaler, R. H. &amp; Sunstein, C. R. (2008) <i>Nudge</i>, Yale University Press：スキポール空港のハエの絵</li>
+    <li><a href="https://www.env.go.jp/earth/best.html" target="_blank" rel="noopener">環境省「日本版ナッジ・ユニット（BEST）」</a>：2017年4月発足</li>
+    <li><a href="https://Rady.ucsd.edu/_files/faculty-research/uri-gneezy/fine.pdf" target="_blank" rel="noopener">Gneezy, U. &amp; Rustichini, A. (2000) "A Fine Is a Price." <i>Journal of Legal Studies</i> 29(1): 1–17</a>：イスラエルの保育園10園</li>
+    <li><a href="https://retractionwatch.com/2021/09/14/highly-criticized-paper-on-dishonesty-retracted" target="_blank" rel="noopener">Retraction Watch "Highly criticized paper on dishonesty retracted"（2021年9月14日）</a>／<a href="https://www.npr.org/transcripts/1190568472" target="_blank" rel="noopener">NPR</a></li>
+    <li><a href="https://retractionwatch.com/2017/02/20/placed-much-faith-underpowered-studies-nobel-prize-winner-admits-mistakes" target="_blank" rel="noopener">Retraction Watch "'I placed too much faith in underpowered studies:' Nobel Prize winner admits mistakes"（2017年2月20日）</a></li>
+    <li>写真：<a href="https://unsplash.com/photos/three-strand-of-beads-on-a-black-background-oDnR9pertPI" target="_blank" rel="noopener">Andrea Guidera / Unsplash</a>、<a href="https://unsplash.com/photos/person-working-in-jewelry-store-J34r3CJFdns" target="_blank" rel="noopener">Peter Wilkinson / Unsplash</a>、<a href="https://unsplash.com/photos/person-holding-black-iphone-4-k_HrQOVGtKs" target="_blank" rel="noopener">Jonas Vandermeiren / Unsplash</a>、<a href="https://unsplash.com/photos/a-grocery-store-aisle-filled-with-lots-of-food-IH65r4HEQWQ" target="_blank" rel="noopener">Jack Lee / Unsplash</a></li>
+  </ol>
+  <p>※実験の問題文は、もとの研究をこの記事向けに日本語にし、ドルの問題は円に置きかえたものがあります。図は各研究の数字をもとに、この記事のために描き直したものです。「入試では」の欄は、研究の結果ではなく、この記事からの提案です。情報は2026年12月8日時点のものです。</p>
+</section>
+<div class="backs"><a class="btn ghost" href="../#jiji">思考の武器庫へ戻る →</a></div>
+
+<footer class="end"><b>年内入試攻略まるごとゼミ</b>総合型選抜9年選手運営<br>© 年内入試攻略まるごとゼミ<br><a class="totop" href="#top">↑ 最初にもどる</a><nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/#gakubu">学部別の攻略法</a><a href="/#jiji">思考の武器庫</a><a href="/tebiki">攻略の手引き</a><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a></nav></footer>
+</div>
+
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function p(){var h=document.documentElement,max=h.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';}
+  addEventListener('scroll',p,{passive:true});p();
+  var ml=document.getElementById('ml'),b=document.getElementById('mlb'),a=document.getElementById('mla');
+  b.addEventListener('click',function(){var on=!ml.classList.contains('on');ml.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'定規をはずす':'定規をあてる';
+    a.textContent=on?'AとBは、まったく同じ長さです。定規をはずしても、Aはまだ長く見えませんか。その理由は3章で。':'答えは、記事の中で。まずは直感で決めてください。';});
+})();
+</script>
+<script>
+/* スクロールと連動するグリッチ（写真だけ。文字や図解にはかけない） */
+(function(){
+  var figs=[].slice.call(document.querySelectorAll('.photo.gl'));
+  if(!figs.length)return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CW=720,CH=480,items=[];
+  function chan(src,ci){var c=document.createElement('canvas');c.width=CW;c.height=CH;var x=c.getContext('2d');x.drawImage(src,0,0,CW,CH);var d=x.getImageData(0,0,CW,CH),a=d.data;for(var i=0;i<a.length;i+=4){if(ci!==0)a[i]=0;if(ci!==1)a[i+1]=0;if(ci!==2)a[i+2]=0;}x.putImageData(d,0,0);return c;}
+  function setup(f){
+    var img=f.querySelector('img');
+    var cv=document.createElement('canvas');cv.width=CW;cv.height=CH;cv.setAttribute('aria-hidden','true');
+    f.insertBefore(cv,img.nextSibling);
+    var it={f:f,img:img,cv:cv,cx:cv.getContext('2d'),ch:null,vis:false,seed:Math.random()*1000};
+    function ready(){try{it.ch=[chan(img,0),chan(img,1),chan(img,2)];f.classList.add('on');draw(it,reduce?.3:.16,0);}catch(e){}}
+    if(img.complete&&img.naturalWidth)ready();else img.addEventListener('load',ready);
+    items.push(it);return it;
+  }
+  function rnd(it,k){var x=Math.sin(it.seed+k*12.9898)*43758.5453;return x-Math.floor(x);}
+  function draw(it,amt,t){
+    if(!it.ch)return;var c=it.cx;
+    c.globalCompositeOperation='source-over';c.fillStyle='#000';c.fillRect(0,0,CW,CH);
+    c.globalCompositeOperation='lighter';
+    var s=amt*26;
+    c.drawImage(it.ch[0],s,0);c.drawImage(it.ch[1],0,0);c.drawImage(it.ch[2],-s*.8,s*.15);
+    c.globalCompositeOperation='source-over';
+    var n=Math.round(2+amt*12);
+    for(var i=0;i<n;i++){
+      var k=i+Math.floor(t/90);
+      var y=rnd(it,k)*CH,h=2+rnd(it,k+7)*(6+amt*34),dx=(rnd(it,k+3)-.5)*(10+amt*160);
+      c.drawImage(it.cv,0,y,CW,h,dx,y,CW,h);
+    }
+    if(amt>.45){c.globalAlpha=.18*amt;c.fillStyle=rnd(it,t|0)>.5?'#f2c46d':'#9fd6d9';c.fillRect(0,rnd(it,(t|0)+1)*CH,CW,2+amt*6);c.globalAlpha=1;}
+  }
+  figs.forEach(setup);
+  if(reduce||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){items.forEach(function(it){if(it.f===e.target)it.vis=e.isIntersecting;});});},{rootMargin:'80px 0px'});
+  items.forEach(function(it){io.observe(it.f);});
+  var lastY=window.scrollY,vel=0,amt=.16,run=false;
+  function loop(t){
+    var y=window.scrollY,dy=Math.abs(y-lastY);lastY=y;
+    vel=vel*.82+dy*.18;
+    var target=Math.min(1,.14+vel/38);
+    amt+=(target-amt)*.25;
+    var any=false;
+    items.forEach(function(it){if(!it.vis)return;any=true;
+      var r=it.f.getBoundingClientRect(),mid=(r.top+r.height/2)/innerHeight;
+      var edge=Math.min(1,Math.abs(mid-.5)*1.6);
+      draw(it,Math.min(1,amt+edge*.35),t);});
+    if(any&&(vel>.3||Math.abs(target-amt)>.01)){requestAnimationFrame(loop);}else{run=false;}
+  }
+  function kick(){if(!run){run=true;requestAnimationFrame(loop);}}
+  addEventListener('scroll',kick,{passive:true});
+  kick();
+})();
+</script>
+<script src="/next.js?v=c6" defer></script>
+<script src="/tabbar.js" defer></script>
+<script src="/kw/data.js?v=2" defer></script><script src="/kw/cols.js?v=1" defer></script><script src="/kw/colink.js?v=1" defer></script>
+<script src="/script.js?v=2"></script>
+<script src="/t.js" defer></script>
+</body>
+</html>

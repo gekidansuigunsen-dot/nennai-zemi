@@ -458,26 +458,3 @@ body{font-size:16px}
 @media (min-width:1024px){
 .vc .fn-big{font-size:2.6rem}.vc .fn-big em{font-size:5.6rem}
 }
-
-/* 大学別の攻略法・まとめて読む（ホーム・記事・無料特典の入口。中身は /mnt/project-files/homepage/daigaku/entry.py が書く） */
-.pl-g{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-.pl-c,.dg-c{display:block;min-width:0;color:var(--ink);text-decoration:none;line-height:1.5}
-.pl-c img,.dg-c img{display:block;width:100%;height:auto;aspect-ratio:640/336;object-fit:cover;border-radius:8px}
-.pl-c b,.dg-c b{display:block;margin-top:10px;font-size:.92rem;font-weight:800;letter-spacing:.02em;line-height:1.5}
-.pl-c small,.dg-c small{display:block;margin-top:3px;font-size:.72rem;color:#6b7280;line-height:1.6}
-.dg-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:2px 22px 4px;scroll-padding:0 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.dg-row::-webkit-scrollbar{display:none}
-.dg-c{flex:0 0 72%;scroll-snap-align:start}
-.tk-dg{margin:34px 0 6px;text-align:left}
-.tk-dgh{margin:0 0 14px;font-family:var(--f-min);font-size:1.05rem;font-weight:600;letter-spacing:.06em}
-.tk-dgh small{display:block;margin-top:4px;font-family:inherit;font-size:.72rem;font-weight:500;color:#6b7280;letter-spacing:.02em}
-.tbk .tk-dg .dg-row{margin:0 -22px;padding:2px 22px 4px;scroll-padding:0 22px}
-@media (min-width:1024px){
-.pl-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.dg-row{margin:0 calc(-1 * clamp(32px,3.8vw,60px));padding:2px clamp(32px,3.8vw,60px) 6px;scroll-padding:0 clamp(32px,3.8vw,60px);gap:20px}
-.dg-c{flex-basis:calc((100% - 40px) / 3)}
-.tbk .tk-dg .dg-row{margin:0;padding:2px 0 6px;scroll-padding:0}
-#dgb .js-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:10px}
-#dgb .js-row .js-c{display:block;flex:0 0 calc((100% - 60px) / 4)}
-}
-@media (min-width:1024px) and (max-width:1199px){#dgb .js-row .js-c{flex-basis:calc((100% - 20px) / 2)}}

@@ -42,6 +42,15 @@ add_filter('do_parse_request', function ($do, $wp) {
 	/* 生成するファイルと、受け口 */
 	if ($path === '/catalog.js') { nz_catalog_js(); exit; }
 	if ($path === '/sitemap.xml') { nz_sitemap(); exit; }
+	/* 切り替えの途中でブラウザに残った古いエラーページを消す（開くとこのサイトのキャッシュを消してトップへ戻る） */
+	if ($path === '/refresh') {
+		header('Clear-Site-Data: "cache"');
+		header('Cache-Control: no-store');
+		header('X-Robots-Tag: noindex');
+		header('Content-Type: text/html; charset=utf-8');
+		echo '<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="1;url=/"><p style="font-family:sans-serif;padding:40px">読み込み直しています…</p>';
+		exit;
+	}
 	if (preg_match('#^/api/(hit|note|popular|stats)$#', $path, $m)) { nz_api($m[1]); exit; }
 	if (preg_match('#^/og/(cover|thumb|share)/wp-(\d+)\.jpg$#', $path, $m)) { nz_cover_image((int) $m[2], $m[1]); exit; }
 

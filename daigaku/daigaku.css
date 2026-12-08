@@ -176,3 +176,4 @@ footer{max-width:620px;margin:0 auto;padding:0 20px 24px;font-size:.78rem;color:
 .st.gift .cv{width:min(40%,180px);margin:22px auto 6px}
 .ch .no b,.sum li::before,.toc a i,.sum .kk,.toc .kk{font-variant-numeric:lining-nums}
 @media (min-width:900px){.st .row{grid-template-columns:minmax(0,1fr) 170px;gap:32px}.st .row .ld{font-size:.98rem}}
+.st h1.lg{font-size:clamp(1.7rem,8vw,2.45rem)}

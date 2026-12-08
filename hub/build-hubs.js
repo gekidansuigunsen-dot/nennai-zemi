@@ -22,12 +22,22 @@ const jp = d => { const [y, m, dd] = d.split('-').map(Number); return `${y}年${
 const cover = p => by[p] ? (by[p].c === 'gakubu' ? '/og/cover/' : '/og/thumb/') + by[p].th + '.jpg' : '';
 // 柱の外にあるページ（catalog.js に載っていないもの）
 const EXTRA = {
-  '/daigaku/keio-hou-fit': { t: '慶應義塾大学 法学部 FIT入試の対策', h: '2028年度から新FIT入試。評定3.7と3つの試験。', img: '/hondana/covers/keio-hou.jpg', fit: 'contain' },
-  '/daigaku/waseda-sils-ao': { t: '早稲田大学 国際教養学部 AO入試の対策', h: '4月入学・国内選考の書類と試験。', img: '/hondana/covers/waseda-sils.jpg', fit: 'contain' },
   '/jiji/': { t: '時事のまとめ', h: 'なんのための時事か。語り方の3つの作法と、テーマ別の解説。', img: '/og/cover/jiji-hub.jpg' },
   '/kw/': { t: '総合型選抜キーワード辞典', h: '小論文・面接・志望理由書で使える895語を、20の分野に。', img: '/og/kw/index.jpg' },
   '/gakubu/': { t: '学部別の総合型選抜対策', h: '学部ごとに、志望理由書と面接で何を語るか。', img: '/og/cover/hou.jpg' },
 };
+// 大学別のページ（daigaku/*.html）は自動で拾う：題名は h1、ひと言は .yr、表紙は手引きの表紙
+const DAIGAKU = fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html')).sort().map(f => {
+  const s = fs.readFileSync(path.join(ROOT, 'daigaku', f), 'utf8');
+  const strip = t => t.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const h1 = (s.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || f;
+  const t = strip(h1.replace(/<span class="t">[\s\S]*?<\/span>/, ''));
+  const h = strip((s.match(/<span class="yr">([\s\S]*?)<\/span>/) || [])[1] || '');
+  const img = (s.match(/class="cv"><img src="([^"]+)"/) || [])[1] || '/og/cover/hondana.jpg';
+  const p = '/daigaku/' + f.replace(/\.html$/, '');
+  EXTRA[p] = { t, h, img, fit: 'contain' };
+  return p;
+});
 const card = (p, opt = {}) => {
   const x = EXTRA[p] || by[p];
   if (!x) return '';
@@ -61,7 +71,7 @@ const head = ({ url, title, desc, og, ld, theme }) => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
-<link rel="stylesheet" href="/daigaku/daigaku.css?v=d2">
+<link rel="stylesheet" href="/daigaku/daigaku.css?v=d3">
 <link rel="stylesheet" href="/hub/hub.css?v=1">
 <link rel="stylesheet" href="/nzh.css?v=3">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -96,7 +106,7 @@ const out = {};
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', '@id': B + url + '#article', headline: '総合型選抜とは？仕組み・日程・学校推薦型との違いを公式資料で解説', description: desc, url: B + url, mainEntityOfPage: B + url, inLanguage: 'ja', image: B + '/og.jpg', datePublished: PUBLISHED, dateModified: MODIFIED, author: AUTHOR, publisher: PUB,
       about: { '@type': 'Thing', name: '総合型選抜' },
-      hasPart: ['/gokui/shibou', '/gakubu/', '/jiji/', '/kw/', '/calendar'].map(p => ({ '@type': 'WebPage', url: B + p })) },
+      hasPart: ['/gokui/shibou', '/gakubu/', '/jiji/', '/kw/', '/calendar', ...DAIGAKU].map(p => ({ '@type': 'WebPage', url: B + p })) },
     { '@type': 'FAQPage', '@id': B + url + '#faq', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     crumbLd([['トップ', '/'], ['総合型選抜とは']]) ] };
   let h = head({ url, title, desc, og: '/og.jpg', ld, theme: '#1d2f6b' });
@@ -207,7 +217,7 @@ ${card('/gakubu/')}${card('/shindan')}${card('/kw/')}
 </ul></div>
 
 <div class="th"><h3>大学別の対策</h3><ul class="shelf">
-${card('/daigaku/keio-hou-fit')}${card('/daigaku/waseda-sils-ao')}${card('/hondana/')}
+${DAIGAKU.map(p => card(p)).join('')}${card('/hondana/')}
 </ul></div>
 
 <div class="th"><h3>面接・話す力</h3><ul class="shelf">

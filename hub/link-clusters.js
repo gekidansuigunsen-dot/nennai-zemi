@@ -18,6 +18,11 @@ const PIL = {
   jiji: ['/jiji/', '時事のまとめ', 'なんのための時事か。語り方の3つの作法'],
 };
 const NAME = { '/kw/': '総合型選抜キーワード辞典', '/jiji/': '時事のまとめ', '/sogo': '総合型選抜とは', '/gakubu/': '学部別の対策' };
+for (const f of fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html'))) {
+  const h1 = (fs.readFileSync(path.join(ROOT, 'daigaku', f), 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '';
+  NAME['/daigaku/' + f.replace(/\.html$/, '')] = h1.replace(/<span class="t">[\s\S]*?<\/span>/, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+NAME['/hondana/'] = '攻略の手引き 本棚';
 const title = p => NAME[p] || (by[p] && by[p].t) || p;
 
 // クラスター：柱、記事、パンくずの親（[名前, URL]）
@@ -29,6 +34,7 @@ const CL = [
   { pil: 'sogo', label: '学問のコラム', pages: ['/column/kodo', '/column/atarashii'], crumb: ['コラム', '/kiji?c=column'] },
   { pil: 'jiji', label: '時事', pages: ['/jiji/ai', '/jiji/kodomo', '/jiji/jinko', '/jiji/gender', '/jiji/kiko', '/jiji/sensou'], more: ['/kw/'] },
   { pil: 'gakubu', label: '学部別の対策', pages: window.NZ.filter(x => x.c === 'gakubu' && x.p.startsWith('/gakubu/')).map(x => x.p), crumb: ['学部別の対策', '/gakubu/'], few: true, more: ['/shindan', '/kw/'] },
+  { pil: 'sogo', label: '大学別の対策', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/hondana/'] },
   // 柱どうし：志望理由書の極意と時事のまとめは、総合型選抜とはにつなぐ
   { pil: 'sogo', label: '総合型選抜の全体', pages: ['/gokui/shibou'], crumb: ['総合型選抜とは', '/sogo'], kids: ['/column/kaibou', '/column/gutai-chusho', '/column/ai'] },
   { pil: 'sogo', label: '総合型選抜の全体', pages: ['/jiji/'], kids: ['/kw/'] },

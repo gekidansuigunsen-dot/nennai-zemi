@@ -81,6 +81,7 @@ h2 .no{font-family:var(--latin);color:var(--red);font-size:1.5rem;letter-spacing
 .flow{font-size:.74rem;color:var(--ink-2);margin:2px 0 0;line-height:1.7}
 .flow i{font-style:normal;color:var(--red);padding:0 3px}
 .pick{font-size:.88rem;line-height:1.85;margin:4px 0 0}
+.rd{align-self:flex-start;margin-top:6px;font-size:.8rem;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:4px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--rule);font-size:.72rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .take{font-family:inherit;font-size:.76rem;letter-spacing:.08em;color:var(--line-dark);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 .empty{padding:24px 0;color:var(--ink-2);font-size:.9rem}
@@ -199,6 +200,8 @@ const BOOKS=[
 ];
 const PUBLIC=["国際教養大学","横浜市立大学","お茶の水女子大学","東京学芸大学","東京都立大学","大阪大学","名古屋大学","新潟大学","信州大学","宇都宮大学","弘前大学","滋賀大学","和歌山大学","山梨県立大学","宮崎県立看護大学"];
 const PRIVATE=["慶應義塾大学","早稲田大学","国際基督教大学","明治学院大学","中央大学","國學院大學","法政大学","武蔵大学","立教大学","明治大学","青山学院大学","学習院大学","同志社大学","立命館大学","立命館アジア太平洋大学","東洋大学","日本大学","日本女子大学","芝浦工業大学","東京都市大学","桜美林大学","関東学院大学","千葉商科大学","神田外語大学","帝京平成大学","東邦大学","文教大学","京都外国語大学","近畿大学","愛知大学","愛知学院大学","岡山理科大学","酪農学園大学","国際武道大学"];
+// 表紙 → 大学別の攻略法ページ（/daigaku/）
+const PG={"keio-hou":"keio-hou-fit","waseda-sils":"waseda-sils-ao","icu":"icu-sougou","aiu":"aiu-sougou","ycu-kokusai":"ycu-kokusai","rikkyo-gendai":"rikkyo-gendai","hosei-ningen":"hosei-ningen","musashi-media":"musashi-media","kokugakuin-kanko":"kokugakuin-kanko","meigaku-kokusai":"meigaku-kokusai","meigaku-fukushi":"meigaku-fukushi","chuo-shou":"chuo-shou","chuo-keizai":"chuo-keizai"};
 const FEATURED=new Set(BOOKS.map(b=>b.u));
 const esc=s=>s.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
 
@@ -219,6 +222,7 @@ function render(){
         <span class="method">${esc(b.m)}</span>
         <p class="flow">${b.f.map(esc).join('<i>→</i>')}</p>
         <p class="pick">${b.k}</p>
+        ${(k=>PG[k]?`<a class="rd" href="/daigaku/${PG[k]}">攻略法のページを読む →</a>`:"")((b.img||"").replace(/^.*\/|\.jpg$/g,""))}
       </div>
       <div class="foot"><span>A4・${b.p}ページ</span><button class="take" type="button" data-req="${esc(b.u+' '+b.d+' '+b.m)}">この1冊を受け取る</button></div>
     </article>`;}).join("");

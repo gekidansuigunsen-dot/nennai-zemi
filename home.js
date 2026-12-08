@@ -78,13 +78,16 @@
   function render(){[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.getAttribute('data-c')===cur);});
     var jb=document.getElementById('jb');if(jb){jb.hidden=true;if(jb.parentNode)jb.parentNode.removeChild(jb);}window.NZ_JB=window.NZ_JB||jb;
     var nb=document.getElementById('nb');if(nb){nb.hidden=true;if(nb.parentNode)nb.parentNode.removeChild(nb);}window.NZ_NB=window.NZ_NB||nb;
+    // 大学別の棚（新着の棚から記事3本あと）と、まとめて読む棚（さらに3本あと）
+    ['dgb','plb'].forEach(function(id){var e=document.getElementById(id);if(e){e.hidden=true;if(e.parentNode)e.parentNode.removeChild(e);window['NZ_'+id]=e;}});
     if(cur==='note'){renderNote();return;}
     // 先頭に固定する記事（すべて・各カテゴリの一覧で、この順で上に出る）
     var PIN=['/gokui/shibou','/calendar'],ok=function(p){return cur==='all'?by[p].c!=='jiji':by[p].c===cur;};var LIST=PIN.filter(function(p){return by[p]&&F[p]&&ok(p);}).concat(Object.keys(F).filter(function(p){return PIN.indexOf(p)<0&&ok(p);}));
     feed.innerHTML=(cur==='jiji'?'<a class="js-top" href="/jiji/">時事解説のまとめページへ<span>なんのための時事か・語り方の3つの作法 →</span></a>':'')+LIST.map(function(p,i){return item(p,false,i);}).join('')+SOON.filter(function(x){return cur==='all'||x[0]===cur;}).map(function(x){return '<div class="fi soon" aria-disabled="true"><span class="sc"><i>COMING SOON</i><b>'+x[1]+'</b></span><span class="hl"><span class="nw sn">近日公開</span>'+x[1]+'</span><span class="mt">'+NZ_CAT[x[0]]+'・'+x[2]+'</span></div>';}).join('');
     var J=window.NZ_JB;if(J&&cur==='all'){var cs=feed.querySelectorAll('.fi');var at=cs[3]||null;feed.insertBefore(J,at);J.hidden=false;}
     // 新着記事の棚は、時事の棚からさらに記事3本あと（7本目の前）。最初の画面と時事の棚の位置は変えない
-    var N=window.NZ_NB;if(N&&cur==='all'){var cs2=feed.querySelectorAll('.fi');var at2=cs2[6]||null;feed.insertBefore(N,at2);N.hidden=false;}}
+    var N=window.NZ_NB;if(N&&cur==='all'){var cs2=feed.querySelectorAll('.fi');var at2=cs2[6]||null;feed.insertBefore(N,at2);N.hidden=false;}
+    [['dgb',9],['plb',12]].forEach(function(x){var E=window['NZ_'+x[0]];if(E&&cur==='all'){var cs3=feed.querySelectorAll('.fi');feed.insertBefore(E,cs3[x[1]]||null);E.hidden=false;}});}
   // note：運営者のnoteの記事（/api/note がRSSから返す。押すとnoteが開く）
   var NOTE=null,NOTE_URL='https://note.com/sougougataao';
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}

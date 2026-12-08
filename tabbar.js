@@ -30,3 +30,19 @@
   }).join('');
   document.body.appendChild(nav);
 })();
+
+/* iPhoneで小さすぎる文字（12px未満）を12.5pxに引き上げる（図の中の文字は除く） */
+(function () {
+  function fix() {
+    var els = document.querySelectorAll('body p, body li, body span, body small, body figcaption, body a, body i, body b, body em, body time, body dd, body dt, body div, body footer');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (e.closest('svg') || e.closest('.nz-tabbar')) continue;
+      var t = '';
+      for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) t += n.textContent.trim();
+      if (t.length < 4) continue;
+      if (parseFloat(getComputedStyle(e).fontSize) < 12) e.style.fontSize = '12.5px';
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
+})();

@@ -150,6 +150,7 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
 .more ul{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
 .more li a,.more .ml a{text-decoration:underline;text-underline-offset:4px}
 .more li span{color:var(--ink-2)}
+.more .sfc{display:block;margin:14px 0 4px;padding:13px 16px;border-radius:14px;text-decoration:none;color:#fff;background:radial-gradient(circle at 15% 20%,#19c2a0 0,transparent 55%),radial-gradient(circle at 90% 85%,#7a52ff 0,transparent 55%),#0f5f6e}.more .sfc small{display:block;font-size:.68rem;letter-spacing:.14em;opacity:.9}.more .sfc b{display:block;font-size:1rem;line-height:1.5;margin-top:2px}.more .sfc span{display:block;font-size:.76rem;opacity:.92;margin-top:2px}
 .more .ml{margin:0 0 6px!important;line-height:1.8}
 .sd h2{display:block!important}
 /* 背景の色を変えるための目印（見えない） */
@@ -343,7 +344,8 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
       h+='</ul>';
     }
     if(f.u)h+='<p class="ml"><a href="'+LINE+'" target="_blank" rel="noopener">志望校が決まったら、攻略の手引きをLINEで無料で受け取る</a></p>';
-    h+='<p class="ml"><a href="'+LINE+'" target="_blank" rel="noopener">学部を決めきれないなら、40分無料Zoom相談へ</a></p></div>';
+    h+='<p class="ml"><a href="'+LINE+'" target="_blank" rel="noopener">学部を決めきれないなら、40分無料Zoom相談へ</a></p>';
+    h+='<a class="sfc" href="/sfc"><small>KEIO SFC・夏秋AO</small><b>慶應SFCを受験する人は<br>必見です！</b><span>総合政策・環境情報の攻略の手引き →</span></a></div>';
     h+='<button class="again" type="button" id="again">'+(mine?'もう一度診断する':'自分も診断する')+' →</button>';
     h+='<p class="note">この診断は、学部選びの入口です。向き不向きや合否を決めるものではありません。気になった学部は、攻略ページを読んでから決めてください。</p></div>';
     app.innerHTML=h;

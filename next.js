@@ -10,8 +10,8 @@
     // サムネイル（各ページのOGP画像を小さくしたもの）
     var TH = { '/gokui/shibou': 'gokui-shibou', '/giho/kincho': 'giho-kincho', '/giho/dokusho': 'giho-dokusho',
       '/giho/interview': 'giho-interview', '/giho/presentation': 'giho-presentation', '/hondana/': 'hondana',
-      '/shindan': 'shindan', '/hou': 'hou', '/jiji/ai': 'jiji', '/jiji/': 'jiji-hub', '/kokusai': 'kokusai', '/#gakubu': 'gakubu',
-      '/calendar': 'calendar4', '/giho/fukugan': 'giho-fukugan', '/giho/hyotei': 'giho-hyotei', '/giho/logic': 'giho-logic', '/jiji/sensou': 'jiji-sensou', '/jiji/kiko': 'jiji-kiko', '/jiji/gender': 'jiji-gender', '/jiji/jinko': 'jiji-jinko2', '/jiji/kodomo': 'jiji-kodomo2', '/column/kodo': 'column-kodo', '/column/atarashii': 'column-atarashii', '/kenchiku': 'kenchiku', '/kango': 'kango', '/yakugaku': 'yakugaku', '/hoiku': 'hoiku', '/design': 'design', '/keizai': 'keizai', '/column/beikoku-ao': 'column-beikoku-ao', '/column/gutai-chusho': 'column-gutai-chusho', '/column/oya': 'column-oya', '/column/kaibou': 'column-kaibou', '/column/ai': 'column-ai' };
+      '/shindan': 'shindan', '/gakubu/hou': 'hou', '/jiji/ai': 'jiji', '/jiji/': 'jiji-hub', '/gakubu/kokusai': 'kokusai', '/asobu': 'gakubu',
+      '/calendar': 'calendar4', '/giho/fukugan': 'giho-fukugan', '/giho/hyotei': 'giho-hyotei', '/giho/logic': 'giho-logic', '/jiji/sensou': 'jiji-sensou', '/jiji/kiko': 'jiji-kiko', '/jiji/gender': 'jiji-gender', '/jiji/jinko': 'jiji-jinko2', '/jiji/kodomo': 'jiji-kodomo2', '/column/kodo': 'column-kodo', '/column/atarashii': 'column-atarashii', '/gakubu/kenchiku': 'kenchiku', '/gakubu/kango': 'kango', '/gakubu/yakugaku': 'yakugaku', '/gakubu/hoiku': 'hoiku', '/gakubu/design': 'design', '/gakubu/keizai': 'keizai', '/column/beikoku-ao': 'column-beikoku-ao', '/column/gutai-chusho': 'column-gutai-chusho', '/column/oya': 'column-oya', '/column/kaibou': 'column-kaibou', '/column/ai': 'column-ai' };
     function thumb(href) { var k = TH[href]; return k ? '/og/thumb/' + k + '.jpg' : ''; }
     items.forEach(function (a) {
       var src = thumb(a.getAttribute('href'));

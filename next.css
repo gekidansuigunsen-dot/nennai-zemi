@@ -38,7 +38,7 @@
    どの記事の色にもなじむよう、色と書体はページから受け継ぎ、罫線と余白だけで組む */
 .nz-theme{box-sizing:border-box;max-width:640px;margin:48px auto 8px;padding:0 18px;color:inherit;font-family:inherit;text-align:left;position:relative;z-index:2}
 .nz-theme *{box-sizing:border-box}
-.nz-theme .nz-t-k{margin:0;padding-top:12px;border-top:2px solid currentColor;font-size:.68rem;letter-spacing:.22em;font-weight:700;opacity:.7}
+.nz-theme .nz-t-k{margin:0;padding-top:12px;border-top:2px solid currentColor;font-size:.8rem;letter-spacing:.22em;font-weight:700;opacity:.7}
 .nz-theme .nz-t-hh{margin:4px 0 6px;font-size:1.25rem;font-weight:800;line-height:1.45;letter-spacing:.02em;font-feature-settings:"palt"}
 .nz-theme .nz-t-g{margin-top:18px}
 .nz-theme .nz-t-h{margin:0 0 2px;font-size:.84rem;line-height:1.6;opacity:.85}

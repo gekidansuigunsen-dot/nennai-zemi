@@ -27,5 +27,6 @@ if ($id === (int) get_option('page_on_front') && strpos($body, '<div id="dgl" hi
 	$dgl = nz_dgl_html();
 	if ($dgl !== '') $body = preg_replace_callback('#<div id="dgl" hidden>.*?</div>#s', function () use ($dgl) { return '<div id="dgl" hidden>' . $dgl . '</div>'; }, $body, 1);
 }
+nz_page_cache_headers();
 header('Content-Type: text/html; charset=utf-8');
 echo "<!DOCTYPE html>\n<html" . ($html_attr ? ' ' . $html_attr : ' lang="ja"') . ">\n<head>\n" . $head . "\n</head>\n<body" . ($body_attr ? ' ' . $body_attr : '') . ">\n" . $body . "\n" . nz_edit_button($id) . "\n</body>\n</html>\n";

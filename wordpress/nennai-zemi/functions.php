@@ -23,6 +23,14 @@ if (nz_req_host() === NZ_HOST) {
 	add_filter('pre_option_siteurl', $nz_main);
 }
 
+/* 表のページのキャッシュ：Cloudflare の入口に10分置き、ブラウザには毎回確かめさせる。
+   ログイン中（編集ボタンが出る）は置かない。 */
+function nz_page_cache_headers() {
+	if (headers_sent()) return;
+	if (is_user_logged_in() || is_preview()) { header('Cache-Control: private, no-store'); return; }
+	header('Cache-Control: public, max-age=0, s-maxage=600, must-revalidate');
+}
+
 require NZ_DIR . '/inc/types.php';
 require NZ_DIR . '/inc/router.php';
 require NZ_DIR . '/inc/api.php';

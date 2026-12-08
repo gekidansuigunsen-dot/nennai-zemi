@@ -25,6 +25,7 @@ $ld = array(
 	'author' => array('@type' => 'Person', 'name' => '総合型選抜9年選手', 'url' => home_url('/about')),
 	'publisher' => array('@type' => 'Organization', 'name' => '年内入試攻略まるごとゼミ', 'logo' => array('@type' => 'ImageObject', 'url' => home_url('/favicon.png'))),
 );
+nz_page_cache_headers();
 ?><!DOCTYPE html>
 <html lang="ja">
 <head>

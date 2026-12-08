@@ -23,6 +23,9 @@
   function chips(gi){return G[gi].w.map(function(i){var w=KW[i];return '<button type="button" class="kd-chip'+(w[1]===3?' s3':'')+'" data-i="'+i+'">'+esc(w[0])+'</button>';}).join('');}
   function norm(s){return String(s).normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96);}).replace(/[\s・＝=＆&（）()「」『』、。\-ー]/g,'');}
   var NT=KW.map(function(w){return norm(w[0]);});
+  /* コラムとのつながり（/kw/cols.js） */
+  var COL={};(window.KCOL||[]).forEach(function(c){c.w.forEach(function(t){(COL[t]=COL[t]||[]).push(c);});});
+  function cols(t){var L=COL[t];if(!L)return '';return '<h4>この言葉とつながるコラム</h4>'+L.map(function(c){return '<a class="kd-col" href="'+c.p+'"><img src="/og/thumb/'+c.th+'.jpg" alt="" loading="lazy"><span><small>COLUMN</small><b>'+esc(c.t)+'</b></span><i aria-hidden="true">→</i></a>';}).join('');}
 
   /* ---------- 入口（C 地図が表紙） ---------- */
   box.innerHTML='<section class="kd kd-c" aria-label="総合型選抜キーワード辞典">'+
@@ -56,7 +59,7 @@
     rest.forEach(function(x,j){var a=j*2*Math.PI/rest.length+.3;pos[x]=[50+Math.cos(a)*44,46+Math.sin(a)*40];});return pos;}
   function card(i){var w=KW[i],g=G[w[2]];
     var tr=trail.length>1?'<div class="kd-trail">たどった道：'+trail.map(function(x,j){return '<button type="button" data-tr="'+j+'" data-w="'+x+'">'+esc(KW[x][0])+'</button>';}).join('→')+'</div>':'';
-    return tr+'<div class="tg"><span class="fb" style="'+pal(w[2])+'">'+esc(g.n)+'</span><span class="st">'+stars(w[1])+'</span></div><h3>'+esc(w[0])+'</h3><p class="d">'+esc(w[3])+'</p>'+
+    return tr+'<div class="tg"><span class="fb" style="'+pal(w[2])+'">'+esc(g.n)+'</span><span class="st">'+stars(w[1])+'</span></div><h3>'+esc(w[0])+'</h3><p class="d">'+esc(w[3])+'</p>'+cols(w[0])+
       '<h4>ここから、どこへ行く？</h4><div class="kd-nx">'+w[4].map(function(x){var o=KW[x];return '<button type="button" data-i="'+x+'"><b>'+esc(o[0])+'</b>'+(o[2]!==w[2]?'<i style="'+pal(o[2])+'">'+esc(G[o[2]].n)+'</i>':'')+'</button>';}).join('')+'</div>'+
       '<div class="kd-ft"><button type="button" class="kd-bk" data-back="1">'+esc(g.n)+'の言葉 '+g.w.length+'語を見る</button>'+(g.u?'<a class="kd-lk" href="'+g.u+'">学部の攻略法を読む →</a>':'')+'</div>';}
   function render(){var gi=focus!=null?KW[focus][2]:cg,P=focus!=null?posFocus(focus):rows(top(gi,15),8,8.6),nb=focus!=null?KW[focus][4].slice(0,8):[];
@@ -100,4 +103,7 @@
     res.innerHTML=L.length?L.map(function(i){var w=KW[i];return '<button type="button" data-i="'+i+'"><span><b>'+esc(w[0])+'</b><i style="'+pal(w[2])+'">'+esc(G[w[2]].n)+'</i></span><small>'+esc(w[3])+'</small></button>';}).join('')+(a.length+b.length>8?'<p>ほか '+(a.length+b.length-8)+'語。もう少しくわしく入れてみて。</p>':''):'<p>見つかりませんでした。別の言い方でさがしてみて。</p>';
     res.hidden=false;});
   mini();
+  /* コラムなどから /?kw=言葉#gakubu で来たら、その言葉の地図をひらく */
+  var kq=(location.search.match(/[?&]kw=([^&]+)/)||[])[1];
+  if(kq){try{kq=decodeURIComponent(kq.replace(/\+/g,' '));}catch(e){}var ki=-1;KW.forEach(function(w,i){if(w[0]===kq)ki=i;});if(ki>=0)open(null,ki);}
 })();

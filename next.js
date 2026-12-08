@@ -11,7 +11,7 @@
     var TH = { '/gokui/shibou': 'gokui-shibou', '/giho/kincho': 'giho-kincho', '/giho/dokusho': 'giho-dokusho',
       '/giho/interview': 'giho-interview', '/giho/presentation': 'giho-presentation', '/hondana/': 'hondana',
       '/shindan': 'shindan', '/gakubu/hou': 'hou', '/jiji/ai': 'jiji', '/jiji/': 'jiji-hub', '/gakubu/kokusai': 'kokusai', '/asobu': 'gakubu',
-      '/calendar': 'calendar4', '/giho/fukugan': 'giho-fukugan', '/giho/hyotei': 'giho-hyotei', '/giho/logic': 'giho-logic', '/jiji/sensou': 'jiji-sensou', '/jiji/kiko': 'jiji-kiko', '/jiji/gender': 'jiji-gender', '/jiji/jinko': 'jiji-jinko2', '/jiji/kodomo': 'jiji-kodomo2', '/column/kodo': 'column-kodo', '/column/atarashii': 'column-atarashii', '/gakubu/kenchiku': 'kenchiku', '/gakubu/kango': 'kango', '/gakubu/yakugaku': 'yakugaku', '/gakubu/hoiku': 'hoiku', '/gakubu/design': 'design', '/gakubu/bun': 'bun', '/gakubu/kanko': 'kanko', '/gakubu/gaikokugo': 'gaikokugo', '/gakubu/seiji': 'seiji', '/gakubu/seisaku': 'seisaku', '/gakubu/media': 'media', '/gakubu/kankyo': 'kankyo', '/gakubu/eiyo': 'eiyo', '/gakubu/sports': 'sports', '/gakubu/riko': 'riko', '/gakubu/nogaku': 'nogaku', '/gakubu/keizai': 'keizai', '/column/beikoku-ao': 'column-beikoku-ao', '/column/gutai-chusho': 'column-gutai-chusho', '/column/oya': 'column-oya', '/column/kaibou': 'column-kaibou', '/column/ai': 'column-ai' };
+      '/calendar': 'calendar4', '/giho/fukugan': 'giho-fukugan', '/giho/hyotei': 'giho-hyotei', '/giho/logic': 'giho-logic', '/jiji/sensou': 'jiji-sensou', '/jiji/kiko': 'jiji-kiko', '/jiji/gender': 'jiji-gender', '/jiji/jinko': 'jiji-jinko2', '/jiji/kodomo': 'jiji-kodomo2', '/column/kodo': 'column-kodo', '/column/atarashii': 'column-atarashii', '/gakubu/kenchiku': 'kenchiku', '/gakubu/kango': 'kango', '/gakubu/yakugaku': 'yakugaku', '/gakubu/hoiku': 'hoiku', '/gakubu/design': 'design', '/gakubu/bun': 'bun', '/gakubu/kanko': 'kanko', '/gakubu/gaikokugo': 'gaikokugo', '/gakubu/seiji': 'seiji', '/gakubu/seisaku': 'seisaku', '/gakubu/media': 'media', '/gakubu/kankyo': 'kankyo', '/gakubu/eiyo': 'eiyo', '/gakubu/sports': 'sports', '/gakubu/riko': 'riko', '/gakubu/nogaku': 'nogaku', '/gakubu/keizai': 'keizai', '/column/beikoku-ao': 'column-beikoku-ao', '/column/gutai-chusho': 'column-gutai-chusho', '/column/oya': 'column-oya', '/column/juku': 'column-juku', '/column/kaibou': 'column-kaibou', '/column/ai': 'column-ai' };
     function thumb(href) { var k = TH[href]; return k ? '/og/thumb/' + k + '.jpg' : ''; }
     items.forEach(function (a) {
       var src = thumb(a.getAttribute('href'));
@@ -146,7 +146,7 @@
     if (window.NZ) themes(cur);
     else {
       var sc = document.createElement('script');
-      sc.src = '/catalog.js?v=c8';
+      sc.src = '/catalog.js?v=c9';
       sc.onload = function () { themes(cur); };
       document.head.appendChild(sc);
     }

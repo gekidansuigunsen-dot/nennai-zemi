@@ -8,6 +8,21 @@ const ROOT = path.join(__dirname, '..');
 global.window = {};
 require('./data.js');
 const { KG, KW } = window;
+require('./cols.js');
+require('../catalog.js');
+const KCOL = window.KCOL || [], NZ = window.NZ || [];
+// 1語1ページのURL（/kw/t/<番号>）。番号は kw/ids.json に残し、data.js の並びが変わっても同じ言葉は同じURLのままにする
+const idsPath = path.join(__dirname, 'ids.json');
+const IDS = fs.existsSync(idsPath) ? JSON.parse(fs.readFileSync(idsPath, 'utf8')) : {};
+let nextId = Math.max(0, ...Object.values(IDS)) + 1;
+KW.forEach(w => { if (!IDS[w[0]]) IDS[w[0]] = nextId++; });
+fs.writeFileSync(idsPath, JSON.stringify(IDS, null, 0).replace(/,"/g, ',\n"') + '\n');
+const tUrl = i => '/kw/t/' + IDS[KW[i][0]];
+const byName = {}; KW.forEach((w, i) => byName[w[0]] = i);
+const artOf = {}; // 言葉 → この言葉が出てくる記事
+KCOL.forEach(c => { const a = NZ.find(x => x.p === c.p); if (!a) return; c.w.forEach(t => { if (byName[t] != null) (artOf[byName[t]] = artOf[byName[t]] || []).push(a); }); });
+// 検索に出すページ：★★★の言葉と、記事に出てくる言葉。それ以外は説明が短いので noindex（ページはあり、リンクもたどれる）
+const indexable = i => KW[i][1] === 3 || !!artOf[i];
 
 const B = 'https://nennainyushi.com';
 const SITE = '年内入試攻略まるごとゼミ';
@@ -27,7 +42,7 @@ KW.forEach((w, i) => { const s = SLUG[w[2]]; (groups[s] = groups[s] || { slug: s
 ORDER.forEach(s => groups[s].words.sort((a, b) => KW[b][1] - KW[a][1] || a - b));
 const where = i => SLUG[KW[i][2]];
 const anchor = i => 'w' + i;
-const termHref = (i, from) => (where(i) === from ? '' : '/kw/' + where(i)) + '#' + anchor(i);
+const termHref = i => tUrl(i);
 const mapHref = t => '/asobu?kw=' + encodeURIComponent(t);
 const stars = n => '★'.repeat(n) + '<span class="off">' + '★'.repeat(3 - n) + '</span>';
 const today = new Date().toISOString().slice(0, 10);
@@ -74,10 +89,20 @@ h2 small{font-weight:500;color:var(--sub);font-size:.78em;margin-left:8px}
 .next{margin:34px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .next a{display:block;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-size:14.5px}
 .upd{margin:28px 0 0;font-size:12.5px;color:var(--sub)}
+.t h3 a{text-decoration:none}
+.t h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.def{margin:6px 0 18px;padding:22px 22px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.def p{margin:0;font-size:17.5px;line-height:2;font-weight:500}
+.lv{margin:0 0 8px;font-size:13.5px;color:var(--sub);line-height:1.8}
+.lv .s{font-size:13px;color:#c7871a;letter-spacing:.08em;margin-right:10px}
+.lv .s .off{color:#ddd6c6}
+.rel small{color:var(--ink);opacity:.78}
+.next small{display:block;margin-top:2px;font-size:12.5px;color:var(--sub);line-height:1.7}
+.btns.end{margin:34px 0 0}
 @media (max-width:380px){.cards{grid-template-columns:minmax(0,1fr)}}
 `;
 
-function head({ url, title, desc, og, ld }) {
+function head({ url, title, desc, og, ld, noindex }) {
   return `<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -85,7 +110,7 @@ function head({ url, title, desc, og, ld }) {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${B}${url}">
+<link rel="canonical" href="${B}${url}">${noindex ? '\n<meta name="robots" content="noindex,follow">' : ''}
 <meta name="theme-color" content="#f6f4ee">
 <link rel="icon" type="image/png" href="/favicon.png">
 <meta property="og:type" content="article">
@@ -102,7 +127,7 @@ function head({ url, title, desc, og, ld }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
-<link rel="stylesheet" href="/nzh.css">
+<link rel="stylesheet" href="/nzh.css?v=3">
 <style>${CSS}</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
@@ -148,8 +173,8 @@ ORDER.forEach((s, gi) => {
   g.words.forEach(i => {
     const w = KW[i];
     const rel = w[4].slice(0, 6).filter(x => KW[x]);
-    h += `<section class="t" id="${anchor(i)}"><h3>${esc(w[0])}<span class="s" aria-label="重要度${w[1]}">${stars(w[1])}</span></h3><p>${esc(w[3])}</p>` +
-      (rel.length ? `<p class="nx"><span>つながる言葉</span>${rel.map(x => `<a href="${termHref(x, s)}">${esc(KW[x][0])}</a>`).join('')}</p>` : '') +
+    h += `<section class="t" id="${anchor(i)}"><h3><a href="${tUrl(i)}">${esc(w[0])}</a><span class="s" aria-label="重要度${w[1]}">${stars(w[1])}</span></h3><p>${esc(w[3])}</p>` +
+      (rel.length ? `<p class="nx"><span>つながる言葉</span>${rel.map(x => `<a href="${termHref(x)}">${esc(KW[x][0])}</a>`).join('')}</p>` : '') +
       `</section>\n`;
   });
   h += `</div>\n`;
@@ -184,7 +209,7 @@ ${ORDER.map(s => { const g = groups[s]; return `<li><a href="/kw/${s}"><b>${esc(
 </ul>
 <h2>まず押さえたい★★★の言葉</h2>
 <ul class="toc">
-${ORDER.map(s => groups[s].words.filter(i => KW[i][1] === 3).slice(0, 3)).flat().map(i => `<li><a href="/kw/${where(i)}#${anchor(i)}">${esc(KW[i][0])}</a></li>`).join('')}
+${ORDER.map(s => groups[s].words.filter(i => KW[i][1] === 3).slice(0, 3)).flat().map(i => `<li><a href="${tUrl(i)}">${esc(KW[i][0])}</a></li>`).join('')}
 </ul>
 <ul class="next">
 <li><a href="/gokui/shibou">言葉を志望理由書でどう使うか → 志望理由書の極意</a></li>
@@ -196,12 +221,57 @@ ${ORDER.map(s => groups[s].words.filter(i => KW[i][1] === 3).slice(0, 3)).flat()
   out['kw/index.html'] = h + foot;
 }
 
+
+// ---- 1語1ページ
+const LV = { 3: '総合型選抜の小論文・面接で、とくによく出る言葉です。自分の言葉で説明できるようにしておきましょう。', 2: '知っていると、小論文や面接の話に深みが出る言葉です。', 1: 'この分野をもっと深く学びたい人向けの言葉です。' };
+fs.mkdirSync(path.join(ROOT, 'kw', 't'), { recursive: true });
+for (const f of fs.readdirSync(path.join(ROOT, 'kw', 't'))) if (f.endsWith('.html')) fs.unlinkSync(path.join(ROOT, 'kw', 't', f));
+KW.forEach((w, i) => {
+  const s = where(i), g = groups[s], url = tUrl(i), fac = FAC[s];
+  const rel = w[4].filter(x => KW[x]).slice(0, 8);
+  const same = g.words.filter(x => x !== i && rel.indexOf(x) < 0 && KW[x][1] === 3).slice(0, 8);
+  const arts = artOf[i] || [];
+  const title = `${w[0]}とは？意味をひと言で｜総合型選抜キーワード辞典（${g.name}）｜${SITE}`;
+  const desc = `${w[0]}とは、${w[3]}${rel.length ? 'つながる言葉は' + rel.slice(0, 3).map(x => KW[x][0]).join('、') + 'など。' : ''}総合型選抜の小論文・面接で使える言葉を、9年選手が整理した辞典です。`;
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'DefinedTerm', '@id': B + url + '#term', name: w[0], description: w[3], url: B + url, inLanguage: 'ja',
+      inDefinedTermSet: { '@type': 'DefinedTermSet', name: g.name + 'のキーワード', url: B + '/kw/' + s } },
+    crumbLd([['トップ', '/'], ['キーワード辞典', '/kw/'], [g.name, '/kw/' + s], [w[0]]]) ] };
+  let h = head({ url, title, desc, og: 'kw/' + s, ld, noindex: !indexable(i) });
+  h += `<p class="crumb"><a href="/">トップ</a> ／ <a href="/kw/">キーワード辞典</a> ／ <a href="/kw/${s}">${esc(g.name)}</a> ／ ${esc(w[0])}</p>
+<p class="kick">${esc(g.name)}のキーワード</p>
+<h1>${esc(w[0])}とは<small>総合型選抜キーワード辞典</small></h1>
+<div class="def"><p>${esc(w[3])}</p></div>
+<p class="lv"><span class="s" aria-label="重要度${w[1]}">${stars(w[1])}</span>${LV[w[1]]}</p>
+`;
+  if (rel.length) h += `<h2>つながる言葉<small>${rel.length}語</small></h2>
+<p class="note">「${esc(w[0])}」を説明するときは、つながる言葉と比べたり、組み合わせたりすると、話に筋が通ります。</p>
+<ul class="cards rel">
+${rel.map(x => `<li><a href="${tUrl(x)}"><b>${esc(KW[x][0])}</b><small>${esc(KW[x][3])}</small></a></li>`).join('\n')}
+</ul>
+`;
+  if (arts.length) h += `<h2>この言葉が出てくる記事</h2>
+<ul class="next">
+${arts.map(a => `<li><a href="${a.p}">${esc(a.t)}${a.h ? `<small>${esc(a.h)}</small>` : ''}</a></li>`).join('\n')}
+</ul>
+`;
+  if (fac) h += `<div class="fac"><p>「${esc(w[0])}」のような${esc(g.name)}の言葉を、志望理由書や面接でどう使うかは、学部ページでくわしく書いています。</p><a class="btn" href="${fac[0]}">${esc(fac[1])}の総合型選抜対策を読む →</a></div>
+`;
+  if (same.length) h += `<h2>${esc(g.name)}でよく出るほかの言葉</h2>
+<ul class="toc">${same.map(x => `<li><a href="${tUrl(x)}">${esc(KW[x][0])}</a></li>`).join('')}</ul>
+`;
+  h += `<div class="btns end"><a class="btn" href="${mapHref(w[0])}">言葉の地図でつながりを見る →</a><a class="btn ghost" href="/kw/${s}">${esc(g.name)}の言葉をすべて見る</a></div>
+<p class="upd">更新日：${today}　監修：<a href="/about">総合型選抜9年選手</a></p>
+`;
+  out[`kw/t/${IDS[w[0]]}.html`] = h + foot;
+});
+
 for (const [f, html] of Object.entries(out)) fs.writeFileSync(path.join(ROOT, f), html);
 
 // ---- sitemap.xml の /kw/ の行を入れかえる
 const smPath = path.join(ROOT, 'sitemap.xml');
 let sm = fs.readFileSync(smPath, 'utf8').split('\n').filter(l => !l.includes(B + '/kw/')).join('\n');
-const rows = ['/kw/', ...ORDER.map(s => '/kw/' + s)].map(u => `  <url><loc>${B}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n');
+const rows = ['/kw/', ...ORDER.map(s => '/kw/' + s), ...KW.map((w, i) => i).filter(indexable).map(tUrl)].map(u => `  <url><loc>${B}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n');
 sm = sm.replace('</urlset>', rows + '\n</urlset>');
 fs.writeFileSync(smPath, sm);
 console.log('wrote', Object.keys(out).length, 'pages;', KW.length, 'words');

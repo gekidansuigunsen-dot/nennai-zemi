@@ -1,0 +1,72 @@
+/* トピッククラスターの内部リンク。各記事の執筆者欄の前に「このテーマをまとめて読む」を入れ、
+   パンくず（構造化データ）の親を柱のページにする。何度実行しても同じ結果になる。
+     node hub/link-clusters.js
+   記事を足したら、下の CL のどれかに入れて実行する。 */
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.join(__dirname, '..');
+global.window = {};
+require('../catalog.js');
+const by = {}; window.NZ.forEach(x => by[x.p] = x);
+const B = 'https://nennainyushi.com';
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const PIL = {
+  sogo: ['/sogo', '総合型選抜とは', '仕組み・日程・学校推薦型との違いと、テーマ別の記事'],
+  shibou: ['/gokui/shibou', '志望理由書の極意', '志望理由書のまとめ'],
+  gakubu: ['/gakubu/', '学部別の総合型選抜対策', '学部ごとに、志望理由書と面接で何を語るか'],
+  jiji: ['/jiji/', '時事のまとめ', 'なんのための時事か。語り方の3つの作法'],
+};
+const NAME = { '/kw/': '総合型選抜キーワード辞典', '/jiji/': '時事のまとめ', '/sogo': '総合型選抜とは', '/gakubu/': '学部別の対策' };
+for (const f of fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html'))) {
+  const h1 = (fs.readFileSync(path.join(ROOT, 'daigaku', f), 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '';
+  NAME['/daigaku/' + f.replace(/\.html$/, '')] = h1.replace(/<span class="t">[\s\S]*?<\/span>/, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+NAME['/hondana/'] = '攻略の手引き 本棚';
+const title = p => NAME[p] || (by[p] && by[p].t) || p;
+
+// クラスター：柱、記事、パンくずの親（[名前, URL]）
+const CL = [
+  { pil: 'shibou', label: '志望理由書', pages: ['/column/kaibou', '/column/gutai-chusho', '/column/ai'], crumb: ['志望理由書の極意', '/gokui/shibou'] },
+  { pil: 'sogo', label: '総合型選抜の準備', pages: ['/calendar', '/giho/hyotei', '/column/oya', '/column/juku', '/column/beikoku-ao'], crumb: ['総合型選抜とは', '/sogo'] },
+  { pil: 'sogo', label: '面接・話す力', pages: ['/giho/kincho', '/giho/presentation', '/giho/interview'] },
+  { pil: 'sogo', label: '小論文・考える力', pages: ['/giho/logic', '/giho/dokusho', '/giho/fukugan'] },
+  { pil: 'sogo', label: '学問のコラム', pages: ['/column/kodo', '/column/atarashii'], crumb: ['コラム', '/kiji?c=column'] },
+  { pil: 'jiji', label: '時事', pages: ['/jiji/ai', '/jiji/kodomo', '/jiji/jinko', '/jiji/gender', '/jiji/kiko', '/jiji/sensou'], more: ['/kw/'] },
+  { pil: 'gakubu', label: '学部別の対策', pages: window.NZ.filter(x => x.c === 'gakubu' && x.p.startsWith('/gakubu/')).map(x => x.p), crumb: ['学部別の対策', '/gakubu/'], few: true, more: ['/shindan', '/kw/'] },
+  { pil: 'sogo', label: '大学別の対策', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/hondana/'] },
+  // 柱どうし：志望理由書の極意と時事のまとめは、総合型選抜とはにつなぐ
+  { pil: 'sogo', label: '総合型選抜の全体', pages: ['/gokui/shibou'], crumb: ['総合型選抜とは', '/sogo'], kids: ['/column/kaibou', '/column/gutai-chusho', '/column/ai'] },
+  { pil: 'sogo', label: '総合型選抜の全体', pages: ['/jiji/'], kids: ['/kw/'] },
+];
+
+const fileOf = p => { const f = p.endsWith('/') ? p + 'index.html' : p + '.html'; return path.join(ROOT, f.slice(1)); };
+let n = 0;
+for (const c of CL) {
+  const [pu, pt, ph] = PIL[c.pil];
+  for (const p of c.pages) {
+    const f = fileOf(p);
+    if (!fs.existsSync(f)) { console.warn('no file', p); continue; }
+    let s = fs.readFileSync(f, 'utf8');
+    // 兄弟（同じクラスターのほかの記事）。学部は多いので数を絞る
+    let sib = c.kids || c.pages.filter(x => x !== p);
+    if (c.few) { const i = c.pages.indexOf(p); sib = [1, 2, 3].map(k => c.pages[(i + k) % c.pages.length]).filter(x => x !== p); }
+    sib = sib.concat(c.more || []);
+    const box = `<aside class="nzp" aria-label="このテーマをまとめて読む"><p class="nzp-k">${esc(c.label)}をまとめて読む</p><a class="nzp-p" href="${pu}"><b>${esc(pt)}</b><small>${esc(ph)}</small></a><ul>${sib.map(x => `<li><a href="${x}">${esc(title(x))}</a></li>`).join('')}</ul></aside>\n`;
+    s = s.replace(/<aside class="nzp"[\s\S]*?<\/aside>\n?/, '');
+    if (!s.includes('<aside class="nza"')) { console.warn('no author box', p); continue; }
+    s = s.replace('<aside class="nza"', box + '<aside class="nza"');
+    // パンくず（構造化データ）の2番目を柱に
+    if (c.crumb) {
+      s = s.replace(/("BreadcrumbList",\s*"itemListElement":\s*\[)([\s\S]*?)(\]\s*\})/, (all, a, items, z) => {
+        let arr; try { arr = JSON.parse('[' + items + ']'); } catch (e) { return all; }
+        const top = arr[0], last = arr[arr.length - 1];
+        const mid = { '@type': 'ListItem', position: 2, name: c.crumb[0], item: B + c.crumb[1] };
+        const out = [top, mid, Object.assign({}, last, { position: 3 })].map(x => Object.assign({ '@type': 'ListItem' }, x));
+        return a + out.map(x => JSON.stringify(x).replace(/","/g, '", "').replace(/":/g, '": ')).join(', ') + z;
+      });
+    }
+    fs.writeFileSync(f, s); n++;
+  }
+}
+console.log('linked', n, 'pages');

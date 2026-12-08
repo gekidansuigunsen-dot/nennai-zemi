@@ -20,6 +20,7 @@ window.NZ = [
   { p: '/column/atarashii', t: '新しい教育', h: '通信制31万人、学校に行かない選択、フリースクール、シュタイナー、変わる学校と入試。6つの話で。', m: '約19分', c: 'column', th: 'column-atarashii', q: '「学校に行く」だけが、学びじゃなくなった。', tg: 'kokoro,kodomo' },
   { p: '/column/ai', t: '総合型に生成AIは、どこまで使っていいのか。', h: '志望理由書や面接準備で、生成AIはどこまで使っていいのか。文科省と6大学の公表文を原文で整理。', m: '約12分', c: 'column', th: 'column-ai', q: 'AIには問わせる。書くのは、あなた。', tg: 'ai,kaku' },
   { p: '/column/kaibou', t: '落ちた志望理由書を、解剖する。', h: '型どおりの志望理由書を一文ずつ開く。読み手の手が止まる7か所と、嘘を足さない書き直し。', m: '約12分', c: 'column', th: 'column-kaibou', q: '嘘を足さずに、材料を掘る。', tg: 'kaku,kangaeru' },
+  { p: '/column/juku', t: '総合型選抜の塾は行くべき？契約前に聞く7つの質問', h: '専門塾で8年教えた9年選手が、塾でよく起きる16のことと、契約前に聞く7つの質問をまとめた。塾の名前もランキングも出さない。', m: '約8分', c: 'column', th: 'column-juku', q: '塾に入る前に、7つ聞く。', tg: 'junbi,kodomo' },
   { p: '/column/oya', t: '親の「赤ペン」を、やめる。', h: '保護者向け。年内入試で親がやっていいこと・やってはいけないこと。声かけの言い換えと時期別チェックリスト。', m: '約13分', c: 'column', th: 'column-oya', q: '親の「赤ペン」を、やめる。', tg: 'junbi,kodomo' },
   { p: '/column/gutai-chusho', t: '「具体⇄抽象」トレーニングの読み方', h: '「もっと具体的に」だけでは、届かない。具体と抽象を往復する7つの移動。', m: '約15分', c: 'column', th: 'column-gutai-chusho', q: '「もっと具体的に」だけでは、届かない。', tg: 'kangaeru,kaku' },
   { p: '/column/beikoku-ao', t: '米国AO指導に学ぶこと', h: '日本の総合型選抜は10年遅れている。米国の受験指導から見えること。', m: '約12分', c: 'column', th: 'column-beikoku-ao', q: '日本の総合型選抜は、10年遅れている。', tg: 'junbi,sekai' },
@@ -37,7 +38,18 @@ window.NZ = [
   { p: '/gakubu/kango', t: '看護学部', h: '深夜2時、君ならどうする？ 看護ならではの問い。', m: '約12分', c: 'gakubu', th: 'kango', tg: 'kodomo,kokoro' },
   { p: '/gakubu/yakugaku', t: '薬学部', h: 'グレープフルーツジュースで薬を飲んではいけないのは、なぜ？ 薬学ならではの問い。', m: '約18分', c: 'gakubu', th: 'yakugaku', tg: 'seido,kangaeru' },
   { p: '/gakubu/hoiku', t: 'こども・保育学部', h: '砂場のケンカ、すぐ止める？ 保育ならではの問い。', m: '約18分', c: 'gakubu', th: 'hoiku', tg: 'kodomo,kokoro' },
-  { p: '/gakubu/design', t: 'デザイン学部', h: 'エレベーターの「開」ボタン、迷わず押せる？ デザインならではの問い。', m: '約19分', c: 'gakubu', th: 'design', tg: 'kangaeru,ai' }
+  { p: '/gakubu/design', t: 'デザイン学部', h: 'エレベーターの「開」ボタン、迷わず押せる？ デザインならではの問い。', m: '約19分', c: 'gakubu', th: 'design', tg: 'kangaeru,ai' },
+  { p: '/gakubu/bun', t: '文学部', h: 'その小説の「語り手」、信じていい？ 文学部ならではの問い。', m: '約17分', c: 'gakubu', th: 'bun', tg: 'kangaeru,kaku' },
+  { p: '/gakubu/kanko', t: '観光学部', h: '行列の人気店、地元の人は並んでる？ 観光学ならではの問い。', m: '約17分', c: 'gakubu', th: 'kanko', tg: 'keizai,kankyo' },
+  { p: '/gakubu/gaikokugo', t: '外国語学部', h: '「よろしくお願いします」、英語でどう言う？ 外国語学部ならではの問い。', m: '約17分', c: 'gakubu', th: 'gaikokugo', tg: 'sekai,tayou' },
+  { p: '/gakubu/seiji', t: '政治学科・政治経済学部', h: '多数決で決めたのに、なぜ不満が残る？ 政治学ならではの問い。', m: '約17分', c: 'gakubu', th: 'seiji', tg: 'seido,sekai' },
+  { p: '/gakubu/seisaku', t: '総合政策・地域系学部', h: '「地域を活性化」って、何がどうなること？ 総合政策ならではの問い。', m: '約17分', c: 'gakubu', th: 'seisaku', tg: 'seido,keizai' },
+  { p: '/gakubu/media', t: 'メディア・情報コミュニケーション学部', h: 'そのニュース、何が写っていない？ メディア学ならではの問い。', m: '約17分', c: 'gakubu', th: 'media', tg: 'ai,kangaeru' },
+  { p: '/gakubu/kankyo', t: '環境学部', h: '紙のストロー、本当にエコ？ 環境学ならではの問い。', m: '約17分', c: 'gakubu', th: 'kankyo', tg: 'kankyo,sekai' },
+  { p: '/gakubu/eiyo', t: '栄養・食物系学部', h: '部活のあと、何を食べるのが正解？ 栄養学ならではの問い。', m: '約17分', c: 'gakubu', th: 'eiyo', tg: 'kodomo,kankyo' },
+  { p: '/gakubu/sports', t: 'スポーツ科学部', h: '練習を長くすれば、本当にうまくなる？ スポーツ科学ならではの問い。', m: '約17分', c: 'gakubu', th: 'sports', tg: 'kokoro,kodomo' },
+  { p: '/gakubu/riko', t: '理工学部', h: 'その実験、もう一度やっても同じになる？ 理工学ならではの問い。', m: '約17分', c: 'gakubu', th: 'riko', tg: 'ai,kangaeru' },
+  { p: '/gakubu/nogaku', t: '農学・生命科学部', h: '雑草は、なぜそこに生えている？ 農学ならではの問い。', m: '約17分', c: 'gakubu', th: 'nogaku', tg: 'kankyo,keizai' }
 ];
 /* 記事のテーマ（各記事の tg に書く。先頭がいちばん近いテーマ）。記事の終わりの「テーマでつながる」（next.js）が使う */
 window.NZ_TG = {

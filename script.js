@@ -47,6 +47,8 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
     rv.forEach(function(el){var sib=el.parentNode?[].indexOf.call(el.parentNode.children,el):0;el.style.setProperty('--d',(Math.min(sib,5)*90)+'ms');el.classList.add('rv');io.observe(el);});
   }
+  /* 墨流しの描画は、記事や画像が先に表示されるよう、ページの読み込みが終わってから（遅くとも2.2秒後に）始める */
+  var started=false;function go(){if(started)return;started=true;
   var c=document.getElementById('sumi');var gl=c&&c.getContext('webgl',{antialias:false});
   if(!gl){addEventListener('scroll',function(){accent(pick());},{passive:true});accent(pick());return;}
   var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
@@ -112,6 +114,8 @@
   requestAnimationFrame(frame);
   if(still){addEventListener('scroll',function(){requestAnimationFrame(frame);},{passive:true});}
   addEventListener('resize',function(){size();if(still)requestAnimationFrame(frame);});
+  }
+  if(document.readyState==='complete')go();else{addEventListener('load',function(){setTimeout(go,0);});setTimeout(go,2200);}
 })();
 
 /* スマホのハンバーガーメニュー */

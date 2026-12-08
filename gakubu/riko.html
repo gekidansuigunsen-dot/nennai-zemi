@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>理工学部の総合型選抜対策｜志望理由書と面接で何を語るか｜年内入試攻略まるごとゼミ</title>
+<meta name="description" content="総合型選抜で理工学部を志望する受験生のための入門冊子。理学と工学の考え方、分野マップ、読んでおきたい12冊、本を志望理由書に変える方法まで。">
+<link rel="canonical" href="https://nennainyushi.com/gakubu/riko">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"></noscript>
+<style>
+:root{
+  --blue:#243447;
+  --blue-d:#121c28;
+  --ink:#121212;
+  --cream:#eef1f4;
+  --paper:#fffdf7;
+  --yellow:#ffb63d;
+  --red:#ff5436;
+  --w:520px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:#121c28;
+  color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+  font-weight:500;
+  line-height:1.9;
+  letter-spacing:.06em;
+  font-feature-settings:"palt";
+}
+.page{max-width:var(--w);margin:0 auto;background:var(--paper);overflow:hidden;position:relative}
+svg{display:block}
+.num{font-family:"Abril Fatface",Georgia,serif;letter-spacing:.02em;font-weight:400}
+.hand{font-family:"Yusei Magic","Zen Kaku Gothic New",sans-serif;letter-spacing:.04em}
+mark{background:linear-gradient(transparent 55%,var(--yellow) 55%);color:inherit;padding:0 .1em}
+.blue mark,.ink mark,.end mark,.chap mark{background:none;color:var(--yellow)}
+.ink .who svg{background:var(--cream);border-radius:14px;padding:4px 4px 0}
+
+/* progress */
+.home{display:block;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:8px 16px;text-decoration:none;letter-spacing:.1em}
+.home:hover{color:var(--yellow)}
+.bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--yellow);z-index:50}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.pop{transform:scale(.86)}
+.js .rv.pop.in{transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* cover */
+.cover{background:var(--blue);color:#fff;padding:64px 28px 120px;clip-path:polygon(0 0,100% 0,100% 100%,0 91%);text-align:center;position:relative}
+.cover .series{display:inline-block;border:1.5px solid #fff;border-radius:99px;padding:2px 16px;font-size:12px;font-weight:700;letter-spacing:.14em}
+.faces{display:flex;justify-content:center;gap:10px;margin:44px 0 28px}
+.faces svg{width:23%;max-width:104px;height:auto}
+.cover h1{font-size:clamp(30px,8.4vw,42px);font-weight:900;line-height:1.45;letter-spacing:.08em}
+.cover h1 span{color:var(--yellow)}
+.cover .sub{margin-top:22px;font-size:14px;font-weight:700;letter-spacing:.12em}
+.cover .vol{margin-top:30px;font-size:22px}
+.cover .vol small{display:block;font-size:13px;margin-top:2px;opacity:.9}
+.kanshu{display:inline-block;margin-top:22px;background:var(--yellow);color:var(--ink);font-size:13px;font-weight:900;padding:2px 18px;letter-spacing:.12em}
+.scroll{margin:34px auto 0;width:22px;height:36px;border:2px solid #fff;border-radius:12px;position:relative}
+.scroll:after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;background:var(--yellow);border-radius:2px;animation:sc 1.6s infinite}
+@keyframes sc{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.scroll:after{animation:none}}
+
+/* sections */
+.sec{padding:64px 28px}
+.blue{background:var(--blue);color:#fff}
+.ink{background:var(--ink);color:#fff}
+.cream{background:var(--cream)}
+.slant-t{clip-path:polygon(0 0,100% 44px,100% 100%,0 100%);padding-top:108px;margin-top:-44px}
+.center{text-align:center}
+p+p{margin-top:1.3em}
+.lead{font-size:17px;font-weight:700;line-height:2.1}
+.big{font-size:clamp(25px,7vw,34px);font-weight:900;line-height:1.6;letter-spacing:.08em}
+.mid{font-size:20px;font-weight:900;line-height:1.75}
+.note{font-size:12px;opacity:.8;line-height:1.7}
+.sp{height:44px}.sp-s{height:24px}
+
+/* index */
+.index{padding:56px 28px 64px}
+.index h2{font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.index a{display:flex;align-items:baseline;gap:14px;padding:15px 4px;border-bottom:1px solid var(--ink);color:inherit;text-decoration:none;font-weight:700;font-size:17px}
+.index a .num{font-size:15px;color:var(--blue);min-width:86px}
+.index a:after{content:"↓";margin-left:auto;color:var(--blue)}
+.index a:hover,.index a:focus-visible{background:var(--yellow);outline:none}
+
+/* chapter head */
+.chap{background:var(--blue);color:#fff;padding:120px 28px 64px;margin-top:-1px;clip-path:polygon(0 44px,100% 0,100% 100%,0 100%);text-align:center}
+.chap.ink{background:var(--ink)}
+.chap .lbl{font-size:22px}
+.chap .ttl{background:var(--cream);color:var(--ink);margin:16px auto 0;padding:34px 16px;font-size:clamp(24px,6.6vw,32px);font-weight:900;letter-spacing:.1em;line-height:1.5;border-top:6px solid var(--yellow)}
+.chap .desc{margin-top:22px;font-size:14px;font-weight:700}
+
+/* talk */
+.talk{display:flex;align-items:flex-end;gap:12px;margin:26px 0}
+.talk.r{flex-direction:row-reverse}
+.talk .who{flex:0 0 84px;text-align:center;font-size:11px;font-weight:700;line-height:1.4}
+.talk .who svg{width:84px;height:auto;margin-bottom:2px}
+.bub{position:relative;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px;font-size:16px;line-height:1.7;margin-bottom:26px;flex:1}
+.bub:after{content:"";position:absolute;bottom:14px;left:-11px;width:18px;height:18px;background:#fff;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg)}
+.talk.r .bub:after{left:auto;right:-11px;border:0;border-right:2.5px solid var(--ink);border-top:2.5px solid var(--ink)}
+.bub.y{background:var(--yellow)}.bub.y:after{background:var(--yellow)}
+
+/* cards */
+.card{background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:6px;padding:22px 20px;box-shadow:6px 6px 0 var(--ink)}
+.blue .card,.ink .card{box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.card h3{font-size:19px;font-weight:900;line-height:1.5}
+.card+.card{margin-top:22px}
+.tag{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:1px 10px;letter-spacing:.1em;margin-bottom:8px}
+.tag.y{background:var(--yellow);color:var(--ink)}
+.tag.b{background:var(--blue)}
+
+/* definition */
+.def{border:3px solid #fff;padding:30px 18px;text-align:center;position:relative;margin-top:36px}
+.def .cap{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--yellow);color:var(--ink);font-size:13px;font-weight:900;padding:1px 16px;white-space:nowrap}
+
+/* vs */
+.vs .row{display:grid;grid-template-columns:84px 1fr;border-top:2px solid var(--ink)}
+.vs .row:last-child{border-bottom:2px solid var(--ink)}
+.vs .k{font-weight:900;font-size:17px;padding:16px 0;display:flex;align-items:center}
+.vs .v{padding:16px 0 16px 14px;font-size:14px;line-height:1.75;border-left:1px dashed var(--ink)}
+.vs .v b{display:block;font-size:15px}
+.vs .row.me{background:var(--yellow);margin:0 -12px;padding:0 12px}
+
+/* tools */
+.tool{position:relative;padding:26px 0 26px 66px;border-bottom:1px dashed rgba(255,255,255,.6)}
+.tool:last-of-type{border-bottom:0}
+.tool .n{position:absolute;left:0;top:24px;width:50px;height:50px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-size:26px;font-weight:900;letter-spacing:0}
+.tool h3{font-size:22px;font-weight:900;line-height:1.4}
+.tool .one{font-size:14px;font-weight:700;color:var(--yellow);margin:2px 0 8px}
+.tool p{font-size:15px;line-height:1.85}
+.tool .ex{margin-top:12px;background:rgba(255,255,255,.12);border-left:4px solid var(--yellow);padding:10px 14px;font-size:14px;line-height:1.75}
+
+/* timeline */
+.tl{position:relative;margin-left:8px;padding-left:28px;border-left:5px dotted var(--blue)}
+.tl .it{position:relative;padding-bottom:46px}
+.tl .it:last-child{padding-bottom:6px}
+.tl .it:before{content:"";position:absolute;left:-41px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--cream)}
+.tl .yr{font-size:30px;line-height:1.2;color:var(--ink)}
+.tl .yr small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;font-weight:700;margin-left:2px}
+.tl h3{font-size:19px;font-weight:900;color:var(--blue);line-height:1.5;margin:6px 0 4px}
+.tl p{font-size:15px;line-height:1.85}
+.tl .q{clear:both;display:inline-block;margin-top:10px;background:#fff;border:2px solid var(--ink);padding:4px 12px;font-size:14px;font-weight:700;line-height:1.6}
+.fig{float:right;width:112px;height:auto;margin:-6px 0 6px 10px}
+.bust{float:right;width:64px;margin:-4px 0 4px 10px}
+
+/* map */
+.base{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.base div{background:var(--yellow);color:var(--ink);text-align:center;padding:14px 4px;font-weight:900;font-size:16px;line-height:1.4;border:2.5px solid var(--ink)}
+.base small{display:block;font-size:11px;font-weight:700;margin-top:4px;line-height:1.5}
+.map{margin-top:10px}
+.map .m{display:grid;grid-template-columns:1fr 20px 128px;align-items:center;gap:6px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.5);font-size:14.5px;line-height:1.65}
+.map .m i{font-style:normal;color:var(--yellow);font-weight:900;text-align:center}
+.map .m b{background:#fff;color:var(--blue);text-align:center;padding:5px 2px;font-size:13.5px;font-weight:900;line-height:1.4}
+
+/* books */
+.theme{display:flex;align-items:center;gap:10px;margin:44px 0 18px;font-weight:900;font-size:18px}
+.theme:first-of-type{margin-top:8px}
+.theme:before,.theme:after{content:"";flex:1;height:2px;background:var(--ink)}
+.book{display:grid;grid-template-columns:64px 1fr;gap:16px;background:#fff;border:2.5px solid var(--ink);padding:18px 16px;box-shadow:5px 5px 0 var(--blue)}
+.book{color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+a.book:hover,a.book:focus-visible{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--blue);outline:none}
+.js a.book.rv.in:hover{transform:translate(-2px,-2px)}
+.amz{display:inline-block;margin-top:10px;background:var(--ink);color:#fff;font-size:12px;font-weight:900;padding:3px 14px;border-radius:99px;letter-spacing:.08em}
+.book+.book{margin-top:20px}
+.spine{background:var(--blue);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:900;letter-spacing:0;min-height:96px;border:2.5px solid var(--ink);border-left-width:7px}
+.spine.y{background:var(--yellow);color:var(--ink)}
+.spine.r{background:var(--red)}
+.spine.k{background:var(--ink)}
+.book h3{font-size:16.5px;font-weight:900;line-height:1.5}
+.book .au{font-size:12px;font-weight:700;opacity:.75;line-height:1.5;margin-top:2px}
+.book .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:11px;font-weight:700}
+.book .meta span{border:1.5px solid var(--ink);padding:0 8px;border-radius:99px;line-height:1.8}
+.book .meta .st{background:var(--ink);color:var(--yellow);letter-spacing:.1em}
+.book p{font-size:13.5px;line-height:1.75}
+.book .ask{margin-top:8px;background:var(--cream);padding:8px 10px;font-size:13px;font-weight:700;line-height:1.65}
+.book .ask:before{content:"立てられる問い";display:block;font-size:10px;color:var(--blue);letter-spacing:.14em}
+
+/* steps */
+.step{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;padding:22px 0;border-bottom:2px solid var(--ink)}
+.step .n{font-size:44px;line-height:1;color:var(--blue)}
+.step h3{font-size:18px;font-weight:900;line-height:1.5}
+.step p{font-size:14.5px;line-height:1.8;margin-top:4px}
+.ba{margin-top:30px}
+.ba .x,.ba .o{padding:18px 16px 18px;border:2.5px solid var(--ink);font-size:14.5px;line-height:1.85;position:relative;background:#fff}
+.ba .x{color:#555}
+.ba .o{background:var(--yellow);margin-top:34px}
+.ba .x:before,.ba .o:before{position:absolute;top:-14px;left:12px;font-size:12px;font-weight:900;padding:0 12px;color:#fff;letter-spacing:.1em}
+.ba .x:before{content:"✕ 感想文で終わる例";background:#777}
+.ba .o:before{content:"◎ 問いに変換した例";background:var(--blue)}
+.ba .arrow{text-align:center;font-size:26px;font-weight:900;line-height:1;margin-top:12px;color:var(--blue)}
+
+/* list */
+.todo li{list-style:none;position:relative;padding:12px 0 12px 34px;border-bottom:1px dashed rgba(255,255,255,.55);font-size:15px;line-height:1.75}
+.todo li:before{content:"";position:absolute;left:2px;top:17px;width:18px;height:18px;border:2.5px solid var(--yellow);border-radius:3px}
+.todo li b{color:var(--yellow)}
+.cream .todo li,.paper .todo li{border-color:var(--ink)}
+.cream .todo li:before{border-color:var(--blue)}
+
+/* interview */
+.iq{background:#fff;color:var(--ink);border:2.5px solid var(--ink);padding:18px 16px 16px 60px;position:relative}
+.iq+.iq{margin-top:16px}
+.iq .n{position:absolute;left:14px;top:14px;font-size:30px;font-weight:900;color:var(--blue);line-height:1.2;letter-spacing:0}
+.iq h3{font-size:16.5px;font-weight:900;line-height:1.55}
+.iq p{font-size:13.5px;line-height:1.75;margin-top:6px;color:#333}
+.iq p:before{content:"考えるヒント｜";font-weight:900;color:var(--blue)}
+
+/* vertical statement */
+.vert{writing-mode:vertical-rl;margin:0 auto;font-size:21px;font-weight:900;line-height:2.1;letter-spacing:.16em;height:15em;text-align:left}
+.vert .hl{color:var(--yellow)}
+
+/* ending */
+.end{background:var(--blue);color:#fff;padding:120px 28px 72px;clip-path:polygon(0 44px,100% 0,100% 100%,0 100%);margin-top:-1px;text-align:center}
+footer{background:var(--ink);color:#fff;text-align:center;padding:28px 20px;font-size:11px;letter-spacing:.12em;line-height:1.9}
+footer a{color:var(--yellow)}
+.top{display:inline-block;margin-top:40px;color:#fff;border:2px solid #fff;padding:6px 26px;border-radius:99px;font-weight:700;font-size:13px;text-decoration:none}
+.top:hover,.top:focus-visible{background:#fff;color:var(--blue);outline:none}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="理工学部の総合型選抜対策｜志望理由書と面接で何を語るか｜年内入試攻略まるごとゼミ">
+<meta property="og:description" content="総合型選抜で理工学部を志望する受験生のための入門冊子。理学と工学の考え方、分野マップ、読んでおきたい12冊、本を志望理由書に変える方法まで。">
+<meta property="og:site_name" content="年内入試攻略まるごとゼミ">
+<meta property="og:url" content="https://nennainyushi.com/gakubu/riko">
+<meta property="og:image" content="https://nennainyushi.com/og/share/riko.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="理工学部の総合型選抜対策｜理工学は「しくみ」を解き、つくる。｜年内入試攻略まるごとゼミ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nennainyushi.com/og/share/riko.jpg">
+<link rel="stylesheet" href="/sheet.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "理工学部の総合型選抜対策｜志望理由書と面接で何を語るか", "description": "総合型選抜で理工学部を志望する受験生のための入門冊子。理学と工学の考え方、分野マップ、読んでおきたい12冊、本を志望理由書に変える方法まで。", "image": "https://nennainyushi.com/og/share/riko.jpg", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://nennainyushi.com/about#person", "name": "総合型選抜9年選手", "url": "https://nennainyushi.com/about", "description": "総合型選抜専門塾のトップ講師として8年勤務。1,000人以上の授業を行い、合格をサポート。", "sameAs": ["https://note.com/sougougataao", "https://x.com/ningentoha0724", "https://www.threads.com/@sougougatao"]}, "publisher": {"@type": "Organization", "@id": "https://nennainyushi.com/#org", "name": "年内入試攻略まるごとゼミ", "url": "https://nennainyushi.com/", "logo": "https://nennainyushi.com/favicon.png", "founder": {"@id": "https://nennainyushi.com/about#person"}}, "mainEntityOfPage": "https://nennainyushi.com/gakubu/riko"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1,"name": "トップ", "item": "https://nennainyushi.com/"}, {"@type": "ListItem", "position": 2,"name": "学部別の対策", "item": "https://nennainyushi.com/gakubu/"}, {"@type": "ListItem", "position": 3,"name": "理工学部の総合型選抜対策｜志望理由書と面接で何を語るか"}]}]}</script>
+<style>.sitelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.4em;margin:1.2em auto 0;padding:0;font-size:.8rem;letter-spacing:.08em;line-height:1.8}.sitelinks a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>
+<link rel="stylesheet" href="/next.css">
+<link rel="stylesheet" href="/nzh.css?v=3">
+</head>
+<body class="glass">
+<header class="nzh"><div class="nzh-in"><a class="nzh-b" href="/"><b>年内入試攻略<i>まるごとゼミ</i></b><small>総合型選抜9年選手運営</small></a></div></header>
+<canvas id="sumi" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+<div class="bar" id="bar"></div>
+
+<!-- character symbols (all original, fictional) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 受験生 ケイ -->
+    <symbol id="c-kei" viewBox="0 0 120 132">
+      <path d="M22 132c2-20 16-28 38-28s36 8 38 28z" fill="#fff" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 108l10 10 10-10" fill="none" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 90v16q10 8 20 0V90" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="29" cy="64" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="91" cy="64" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M30 58c0-26 12-40 30-40s30 14 30 40c0 22-12 40-30 40S30 80 30 58z" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M27 56C22 26 40 8 62 10c22 2 36 18 31 46-3-10-8-17-15-22-4 6-10 9-16 10 2-3 3-6 3-9-8 8-22 12-32 12-3 3-5 6-6 9z" fill="#121212"/>
+      <path d="M42 56q6-4 12-1M66 55q6-3 12 1" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="48" cy="65" r="3.2" fill="#121212"/><circle cx="72" cy="65" r="3.2" fill="#121212"/>
+      <path d="M59 68q-3 7 1 9" fill="none" stroke="#121212" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M51 84q9 6 18 0" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <!-- 受験生 ミオ -->
+    <symbol id="c-mio" viewBox="0 0 120 132">
+      <path d="M22 132c2-20 16-28 38-28s36 8 38 28z" fill="#fff" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M24 50C22 22 40 8 60 8s38 14 36 42c-1 18 2 34 4 44H20c2-10 5-26 4-44z" fill="#121212"/>
+      <path d="M50 90v16q10 8 20 0V90" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M31 58c0-24 12-36 29-36s29 12 29 36c0 22-12 40-29 40S31 80 31 58z" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M30 56c2-22 12-34 30-36 18 2 28 14 30 36-10-4-18-12-22-22-8 12-24 20-38 22z" fill="#121212"/>
+      <path d="M42 62q6-5 12 0M66 62q6-5 12 0" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="48" cy="68" r="3" fill="#121212"/><circle cx="72" cy="68" r="3" fill="#121212"/>
+      <path d="M53 84q7 5 14 0" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="40" cy="78" r="4" fill="none" stroke="#121212" stroke-width="1.5" stroke-dasharray="2 2"/>
+      <circle cx="80" cy="78" r="4" fill="none" stroke="#121212" stroke-width="1.5" stroke-dasharray="2 2"/>
+    </symbol>
+    <!-- 先生 -->
+    <symbol id="c-sensei" viewBox="0 0 120 132">
+      <path d="M20 132c2-20 16-28 40-28s38 8 40 28z" fill="#121212" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M48 104l12 16 12-16z" fill="#fff" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 90v14q10 8 20 0V90" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="29" cy="64" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="91" cy="64" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M30 58c0-26 12-40 30-40s30 14 30 40c0 24-12 40-30 40S30 82 30 58z" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M28 50C24 24 42 10 60 10c20 0 36 12 32 40-4-12-12-20-26-22-14-2-28 2-38 22z" fill="#121212"/>
+      <rect x="36" y="56" width="20" height="16" rx="5" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <rect x="64" y="56" width="20" height="16" rx="5" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M56 62h8M36 62l-6-2M84 62l6-2" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="46" cy="64" r="2.6" fill="#121212"/><circle cx="74" cy="64" r="2.6" fill="#121212"/>
+      <path d="M48 82q12 9 24 0" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 76q-2 6 2 10M80 76q2 6-2 10" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <!-- 面接官 -->
+    <symbol id="c-mensetsu" viewBox="0 0 120 132">
+      <path d="M20 132c2-20 16-28 40-28s38 8 40 28z" fill="#fff" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M56 106h8l3 22h-14z" fill="#121212"/>
+      <path d="M50 90v14q10 8 20 0V90" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="29" cy="66" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="91" cy="66" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M30 56c0-26 12-40 30-40s30 14 30 40c0 26-12 42-30 42S30 82 30 56z" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M29 58c-4-14 0-28 8-34-2 10-3 22-2 30zM91 58c4-14 0-28-8-34 2 10 3 22 2 30z" fill="#121212"/>
+      <path d="M44 22q16-8 32 0" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round"/>
+      <path d="M38 52l16 3M82 52l-16 3" fill="none" stroke="#121212" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="47" cy="64" r="8" fill="#fff" stroke="#121212" stroke-width="2.5"/>
+      <circle cx="73" cy="64" r="8" fill="#fff" stroke="#121212" stroke-width="2.5"/>
+      <path d="M55 64h10" stroke="#121212" stroke-width="2.5"/>
+      <circle cx="47" cy="65" r="2.4" fill="#121212"/><circle cx="73" cy="65" r="2.4" fill="#121212"/>
+      <path d="M50 86h20" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 78q4 4 2 10M80 78q-4 4-2 10" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <!-- 学説を象徴するアイコン -->
+    <symbol id="i-hand" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffa62b" stroke="#121212" stroke-width="2.5"/><path d="M22 50V30a3 3 0 0 1 6 0v-9a3 3 0 0 1 6 0v-2a3 3 0 0 1 6 0v4a3 3 0 0 1 6 0v17c0 8-5 12-12 12-6 0-9-2-12-8l-5-9a3 3 0 0 1 5-3z" fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4" fill="#fff"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffa62b" stroke="#121212" stroke-width="2.5"/><circle cx="32" cy="32" r="15" fill="none" stroke="#121212" stroke-width="9" stroke-dasharray="6.2 5.58"/><circle cx="32" cy="32" r="12" fill="#fff" stroke="#121212" stroke-width="2.8"/><circle cx="32" cy="32" r="4" fill="#121212"/></symbol>
+    <symbol id="i-gov" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffa62b" stroke="#121212" stroke-width="2.5"/><path d="M14 26l18-11 18 11z" fill="#fff" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 31v14M27 31v14M37 31v14M46 31v14M13 49h38" fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-game" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffa62b" stroke="#121212" stroke-width="2.5"/><rect x="16" y="16" width="32" height="32" fill="#fff" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16v32M16 32h32" fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="3" fill="#121212"/><path d="M37 37l6 6M43 37l-6 6" fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bias" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffa62b" stroke="#121212" stroke-width="2.5"/><path d="M32 46V24M12 30l40-10" fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 50h16" fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="38" r="6" fill="#fff" stroke="#121212" stroke-width="2.8"/><circle cx="50" cy="26" r="4" fill="#121212"/><path d="M14 30v2M50 20v2" fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffa62b" stroke="#121212" stroke-width="2.5"/><path d="M27 14h10M29 14v13L18 46a3 3 0 0 0 3 5h22a3 3 0 0 0 3-5L35 27V14" fill="#fff" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 40h18" fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="45" r="1.8" fill="#121212"/><circle cx="36" cy="43" r="1.4" fill="#121212"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffa62b" stroke="#121212" stroke-width="2.5"/><path d="M16 16v32h34" fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="36" width="6" height="12" fill="#121212"/><rect x="32" y="29" width="6" height="19" fill="#121212"/><rect x="42" y="21" width="6" height="27" fill="#fff" stroke="#121212" stroke-width="2.5"/></symbol>
+  <symbol id="j-people" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffa62b" stroke="#121212" stroke-width="2.5"/><circle cx="23" cy="26" r="6" fill="#fff" stroke="#121212" stroke-width="2.8"/><circle cx="41" cy="26" r="6" fill="#fff" stroke="#121212" stroke-width="2.8"/><path d="M12 48c1-9 5-13 11-13s10 4 11 13M30 48c1-9 5-13 11-13s10 4 11 13" fill="#fff" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="b-watch" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffa62b" stroke="#121212" stroke-width="2.5"/><circle cx="32" cy="35" r="14" fill="#fff" stroke="#121212" stroke-width="2.8"/><path d="M32 35V26M32 35l6 4M28 15h8M32 15v6" fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="b-target" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffa62b" stroke="#121212" stroke-width="2.5"/><circle cx="32" cy="32" r="16" fill="#fff" stroke="#121212" stroke-width="2.8"/><circle cx="32" cy="32" r="9" fill="none" stroke="#121212" stroke-width="2.8"/><circle cx="32" cy="32" r="3" fill="#121212"/></symbol>
+<symbol id="b-bolt" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffa62b" stroke="#121212" stroke-width="2.5"/><path d="M36 12L20 35h10l-3 17 17-24H33z" fill="#fff" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="b-globe" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffa62b" stroke="#121212" stroke-width="2.5"/><circle cx="32" cy="32" r="16" fill="#fff" stroke="#121212" stroke-width="2.8"/><path d="M16 32h32M32 16c-7 6-7 26 0 32M32 16c7 6 7 26 0 32" fill="none" stroke="#121212" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="page" id="top">
+<header class="cover"><span class="series">総合型選抜｜学部別・学問入門</span>
+<figure class="nzc"><img src="/img/gakubu/riko.jpg" width="960" height="720" alt="" decoding="async" fetchpriority="high"></figure>
+<h1>理工学は<br><span>「しくみ」</span><br>を解き、つくる。</h1>
+<p class="sub">理工学部を志望する君が<br>出願前に知っておきたいこと</p>
+<p class="vol num">Science and Engineering<small>理工学部編</small></p>
+<p class="kanshu">監修｜総合型選抜9年選手</p>
+<div class="scroll" aria-hidden="true"></div></header>
+<!-- 40分無料Zoom面談の申込み（リード文の前） -->
+<link rel="stylesheet" href="/lc.css?v=1">
+<aside class="nz-lc zm" aria-label="無料Zoom面談"><span class="nz-lc-top"><span class="nz-lc-av" aria-hidden="true"><img src="/favicon.png" width="64" height="64" alt="" loading="lazy" decoding="async"><i>ZOOM</i><b>40<small>分</small></b></span><span><span class="nz-lc-k">無料・1対1</span><b class="nz-lc-h"><span>9年選手に、</span><span><mark>直接相談</mark>できる。</span></b><span class="nz-lc-s">理工学部で何を書くか、どの大学・どの方式で行くか。40分のZoomで一緒に考えます。</span></span></span><a class="nz-lc-btn" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.3-.2.9-.7 2.4-1.6 3.4 0 0 2.9-.3 5.2-2.1.8.2 1.6.3 2.4.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>LINEでZoom面談を申し込む</a></aside>
+<section class="nzsum" aria-labelledby="nzsum-h">
+  <p class="nzsum-k">SUMMARY</p>
+  <h2 id="nzsum-h">3分でわかる要点</h2>
+  <dl>
+    <dt><span>01</span>よくある失敗</dt><dd>「ものづくりが好き」「ロボットを作りたい」「数学が得意」だけで書くこと。好きや得意は、出発点にすぎない。</dd>
+    <dt><span>02</span>ひとことで言うと</dt><dd>自然の法則を解き明かす理学と、それを使って役に立つものをつくる工学を、あわせて学ぶ学部。</dd>
+    <dt><span>03</span>大学の先生が見ているのは</dt><dd>君が「なぜ動くのか」「どうすればもっとよくなるか」を、自分の手と頭で確かめた経験を持っているか。</dd>
+  </dl>
+  <p class="nzsum-line">この学部で何を書くか、どの大学・どの方式で行くか迷っているなら、9年選手と1対1の<a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">40分無料Zoom面談を公式LINEから申し込めます</a>。</p>
+</section>
+<nav class="index" aria-label="目次"><h2 class="num">Index</h2>
+<a href="#c1"><span class="num">Chapter 1</span>その志望理由、「ものづくりが好き」だけ？</a>
+<a href="#c2"><span class="num">Chapter 2</span>理工学の「5つの道具」</a>
+<a href="#c3"><span class="num">Chapter 3</span>340年を3分で</a>
+<a href="#c4"><span class="num">Chapter 4</span>君の関心はどの分野？</a>
+<a href="#c5"><span class="num">Chapter 5</span>読んでおきたい12冊</a>
+<a href="#c6"><span class="num">Chapter 6</span>読んだ本を志望理由書に変える</a>
+<a href="#c7"><span class="num">Chapter 7</span>数学と物理から逃げられない話</a>
+<a href="#c8"><span class="num">Chapter 8</span>面接で聞かれる7つの問い</a></nav>
+<section class="chap" id="c1"><div class="lbl num">Chapter 1</div><h2 class="ttl rv">その志望理由、<br>「ものづくりが<br>好き」だけ？</h2><p class="desc">まず、いちばん多い失敗から。</p></section>
+<section class="sec cream"><div class="talk rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-kei"/></svg>受験生 ケイ</div><div class="bub hand">ものづくりが好きで、将来はロボットを作る仕事がしたいので、理工学部を志望します！</div></div><div class="talk r rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-mensetsu"/></svg>面接官</div><div class="bub hand">いまのロボットに足りないものは何だと思いますか？ それを解くには、何を学ぶ必要がありますか？</div></div><div class="talk rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-kei"/></svg>受験生 ケイ</div><div class="bub hand">……えっと……</div></div><div class="sp-s"></div><p class="big center rv">理工学は、<br><mark>「好き」を<br>「確かめる」に変える。</mark></p><div class="sp-s"></div>
+<p class="rv">理工学部の志望理由書でよく見るのが、「ものづくりが好き」「ロボットを作りたい」「数学や理科が得意」という言葉だけで組み立てられた文章だ。</p>
+<p class="rv">気持ちは伝わる。でも、総合型選抜の理工系では、好きの中身が問われる。大学の先生が知りたいのは、<b>君が「なぜそうなるのか」を自分で調べ、試し、失敗した経験を持っているか、そして大学で解きたい技術の課題があるかどうか</b>だ。</p></section>
+<section class="sec blue"><p class="center lead rv">では、理工学とは何か。</p>
+<div class="def rv pop"><span class="cap">ひとことで言うと</span><p class="big">自然の法則を<br>解き明かし、<br>それを使って<br><mark>ものをつくる学問</mark></p></div><div class="sp"></div>
+<p class="rv">理学は、「なぜ」を追う学問だ。物はなぜ落ちるのか。光とは何か。数の世界にはどんな規則があるのか。役に立つかどうかより先に、自然の仕組みそのものを明らかにしようとする。</p>
+<p class="rv">工学は、「どうすれば」を追う学問だ。もっと速く、軽く、安全に、安く。法則を使って、人の役に立つものや仕組みを設計し、つくる。</p>
+<p class="rv">理工学部は、<mark>この「なぜ」と「どうすれば」を、同じ学部の中で行き来できる</mark>のが特徴だ。基礎の研究と応用の研究が近くにあることで、新しい発見と技術が生まれる。</p></section>
+<section class="sec"><p class="mid center rv">同じ「スマートフォン」でも、<br>問いがこれだけ違う。</p><div class="sp-s"></div>
+<div class="vs rv">
+<div class="row me"><div class="k">理学</div><div class="v"><b>法則を見る</b>画面やバッテリーは、どんな物理や化学の法則で動いているのか？</div></div>
+<div class="row"><div class="k">工学</div><div class="v"><b>設計を見る</b>もっと軽く、長持ちするバッテリーは、どう設計できるか？</div></div>
+<div class="row"><div class="k">経営学</div><div class="v"><b>市場を見る</b>新しい技術が、売れたり売れなかったりするのはなぜか？</div></div></div>
+<p class="note rv" style="margin-top:14px">※理工学部、理学部、工学部、基幹理工学部など、学部の分け方は大学によって大きく違う。学科を入学時に選ぶか、あとから選ぶかも大学ごとに違うので、志望校の募集要項は必ず自分で確認しよう。</p><div class="talk r rv" style="margin-top:36px"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">「何を作りたいか」の次に、「それはなぜ、まだ誰も作れていないのか」と問えたら、それが理工学だよ。</div></div></section>
+<section class="chap" id="c2"><div class="lbl num">Chapter 2</div><h2 class="ttl rv">理工学の<br>「5つの道具」</h2><p class="desc">この5つで身の回りを見ると、<br>志望理由書の語彙が変わる。</p></section>
+<section class="sec blue" style="padding-top:20px"><div class="tool rv"><span class="n">①</span><h3>モデル化</h3><p class="one">複雑な現実を、単純な式に置きかえる</p><p>空気の抵抗、摩擦、材料のゆがみ。現実は複雑すぎるので、大事なところだけを残した単純なモデルにして、式やシミュレーションで考える。</p><p class="ex">紙飛行機の飛ぶ距離を、何と何で決まると考えればよいか。</p></div><div class="tool rv"><span class="n">②</span><h3>実験と測定</h3><p class="one">確かめなければ、わからない</p><p>予想が正しいかは、実験で測って確かめる。測れば必ず誤差が出る。その誤差まで含めて、どこまで言えるのかを考える。</p><p class="ex">同じ実験を3回したら、結果が少しずつ違ったのはなぜか。</p></div><div class="tool rv"><span class="n">③</span><h3>設計</h3><p class="one">目的と制約から、形を決める</p><p>重さ、費用、安全性、作りやすさ。たくさんの条件を満たす形を考えるのが設計だ。条件がぶつかったときに、どれを優先するかを決める。</p><p class="ex">軽くて丈夫な橋をつくるには、どこを細くし、どこを太くするか。</p></div><div class="tool rv"><span class="n">④</span><h3>アルゴリズム</h3><p class="one">手順を、誰でもできる形にする</p><p>問題を解く手順を、あいまいさのない形で書き表す。コンピュータに仕事をさせるときにも、実験の手順を決めるときにも使う考え方だ。</p><p class="ex">100人の名前を、いちばん早く五十音順に並べる方法は何か。</p></div><div class="tool rv"><span class="n">⑤</span><h3>検証と再現</h3><p class="one">誰がやっても同じ結果になるか</p><p>一度うまくいっただけでは、技術にも発見にもならない。別の人が別の場所でやっても同じ結果になることを確かめて、はじめて信頼される。</p><p class="ex">SNSで見た「すごい実験」を、自分でやっても同じになるか。</p></div></section>
+<section class="sec ink center"><div class="vert rv"><span class="hl">「なぜ、まだ誰も<br>　作れていないのか」</span><br>と問えた瞬間、<br>君の関心は<br>理工学になる。</div></section>
+<section class="chap" id="c3"><div class="lbl num">Chapter 3</div><h2 class="ttl rv">340年を3分で</h2><p class="desc">法則の発見が、<br>技術を生み、社会を変えてきた。</p></section>
+<section class="sec cream"><div class="tl"><div class="it rv"><div class="yr num">1687<small>年</small></div><h3>ニュートン『プリンキピア』</h3><p>リンゴが落ちるのも、月が地球のまわりを回るのも、同じ万有引力の法則で説明できることを、数学を使って示した。</p><span class="q">問い｜地上の法則と、宇宙の法則は同じなのか？</span></div><div class="it rv"><div class="yr num">1769<small>年</small></div><h3>ワットの蒸気機関</h3><p>ワットは蒸気機関の効率を大きく高める改良で特許をとった。蒸気の力で工場や機関車が動き、産業革命が進んだ。</p><span class="q">問い｜ひとつの技術は、社会をどこまで変えるのか？</span></div><div class="it rv"><div class="yr num">1873<small>年</small></div><h3>日本の工学教育の始まり</h3><p>明治政府は工部省の工学寮（のちの工部大学校）をつくり、海外から先生を招いて技術者を育て始めた。</p><span class="q">問い｜技術は、学校で教えられるものなのか？</span></div><div class="it rv"><div class="yr num">1905<small>年</small></div><h3>アインシュタインの特殊相対性理論</h3><p>光の速さは誰から見ても変わらないという考えから、時間や空間ののび縮みを導いた。のちにGPSの時計の補正にも使われている。</p><span class="q">問い｜役に立たないように見える理論は、いつ役に立つのか？</span></div><div class="it rv"><div class="yr num">1947<small>年</small></div><h3>トランジスタの発明</h3><p>アメリカのベル研究所で、電気の流れを小さな部品で制御するトランジスタが生まれた。いまのコンピュータやスマホの土台になっている。</p><span class="q">問い｜小さな部品が、なぜ世界を変えたのか？</span></div><div class="it rv"><div class="yr num">1969<small>年</small></div><h3>アポロ11号の月面着陸</h3><p>人類が初めて月に降り立った。数学、物理、材料、通信、コンピュータなど、多くの分野の力が結集した計画だった。</p><span class="q">問い｜大きな目標は、技術をどう進めるのか？</span></div><div class="it rv"><div class="yr num">2012<small>年</small></div><h3>深層学習の飛躍</h3><p>画像を見分けるコンテストで、深層学習を使ったプログラムが大きな差をつけて優勝した。いまのAIブームのきっかけになった。</p><span class="q">問い｜機械が学ぶ時代に、人は何を設計するのか？</span></div></div><div class="sp"></div><p class="mid center rv">流れをひとことで言えば、<br><mark>「自然を理解する」から<br>「自然の力で社会をつくる」へ。</mark></p><div class="talk r rv" style="margin-top:30px"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">相対性理論ができたとき、それがスマホの地図に使われるとは誰も思わなかった。基礎の研究がいつ役に立つかは、誰にもわからないんだ。</div></div></section>
+<section class="chap" id="c4"><div class="lbl num">Chapter 4</div><h2 class="ttl rv">君の関心は<br>どの分野？</h2><p class="desc">理工学部の中には、<br>たくさんの学科がある。</p></section>
+<section class="sec blue" style="padding-top:24px"><p class="lead center rv">まず、多くの大学で学ぶ3つの土台。</p><div class="sp-s"></div>
+<div class="base rv"><div>数学<small>微分積分や<br>線形代数</small></div><div>物理・化学<small>自然の法則の<br>基本</small></div><div>プログラミング<small>考えを<br>動く形にする</small></div></div>
+<div class="sp"></div><p class="lead center rv">その上に、テーマ別の分野が広がる。</p><div class="map"><div class="m rv"><span>エンジンやロボットは、どう動かすのか</span><i>→</i><b>機械工学</b></div><div class="m rv"><span>電気や電子回路は、どう設計するのか</span><i>→</i><b>電気電子工学</b></div><div class="m rv"><span>コンピュータとソフトウェアは、どう進化するのか</span><i>→</i><b>情報工学</b></div><div class="m rv"><span>新しい物質や薬のもとを、どうつくるのか</span><i>→</i><b>応用化学</b></div><div class="m rv"><span>宇宙や物質の仕組みは、どうなっているのか</span><i>→</i><b>物理学</b></div><div class="m rv"><span>数の世界には、どんな美しい規則があるのか</span><i>→</i><b>数学</b></div><div class="m rv"><span>新しい素材で、何ができるようになるのか</span><i>→</i><b>材料工学</b></div><div class="m rv"><span>橋や道路やダムを、どう安全に保つのか</span><i>→</i><b>土木<br>社会基盤</b></div><div class="m rv"><span>生きものの仕組みを、技術にどう生かすのか</span><i>→</i><b>生命科学<br>バイオ工学</b></div><div class="m rv"><span>ロボットやドローンを、思い通りに動かすには</span><i>→</i><b>ロボット<br>制御工学</b></div></div><div class="sp"></div><div class="card rv"><span class="tag b">やってみよう</span><h3>志望校の研究室一覧を開き、<br>研究テーマを読む。</h3><p style="font-size:14.5px;margin-top:8px">理工学部では、4年生から研究室に入って研究を始めることが多い。どの研究室が何を研究しているのかを調べ、自分の解きたい課題に近い先生を見つけておくと、「なぜこの大学か」に具体的な答えが生まれる。</p></div></section>
+<section class="chap" id="c5"><div class="lbl num">Chapter 5</div><h2 class="ttl rv">読んでおきたい<br>12冊</h2><p class="desc">全部読まなくていい。<br>関心に近い2冊を、深く。</p></section>
+<section class="sec cream" style="padding-top:28px"><p class="note center rv">カードをタップするとAmazonの検索結果が開きます。難易度は★が多いほど歯ごたえあり。読了時間は高校生が読む場合のおおよその目安。</p><div class="theme rv">最初の一冊</div><a class="book rv" href="https://www.amazon.co.jp/s?k=%E7%90%86%E7%B3%BB%E3%81%AE%E5%AD%90%20%E3%82%B8%E3%83%A5%E3%83%87%E3%82%A3%E3%83%BB%E3%83%80%E3%83%83%E3%83%88%E3%83%B3" target="_blank" rel="noopener"><div class="spine ">①</div><div><h3>理系の子</h3><p class="au">ジュディ・ダットン（文春文庫）</p><div class="meta"><span class="st">★☆☆</span><span>約6時間</span></div><p>アメリカの高校生科学コンテストに挑む若者たちの実話。自分の疑問から研究を始める高校生の姿は、総合型選抜の手本になる。</p><p class="ask">君が、自分で確かめてみたい「なぜ」は何か？</p><span class="amz">Amazonで見る →</span></div></a><a class="book rv" href="https://www.amazon.co.jp/s?k=%E3%81%94%E5%86%97%E8%AB%87%E3%81%A7%E3%81%97%E3%82%87%E3%81%86%20%E3%83%95%E3%82%A1%E3%82%A4%E3%83%B3%E3%83%9E%E3%83%B3%E3%81%95%E3%82%93" target="_blank" rel="noopener"><div class="spine ">②</div><div><h3>ご冗談でしょう、ファインマンさん</h3><p class="au">R・P・ファインマン（岩波現代文庫）</p><div class="meta"><span class="st">★☆☆</span><span>約8時間</span></div><p>ノーベル賞をとった物理学者が、好奇心のままに生きた日々を語る。科学者のものの見方の自由さがわかる。</p><p class="ask">「なぜ？」を最後まで追いかけたことはあるか？</p><span class="amz">Amazonで見る →</span></div></a><div class="theme rv">科学の考え方</div><a class="book rv" href="https://www.amazon.co.jp/s?k=%E7%A7%91%E5%AD%A6%E3%81%AE%E6%96%B9%E6%B3%95%20%E4%B8%AD%E8%B0%B7%E5%AE%87%E5%90%89%E9%83%8E" target="_blank" rel="noopener"><div class="spine y">③</div><div><h3>科学の方法</h3><p class="au">中谷宇吉郎（岩波新書）</p><div class="meta"><span class="st">★★☆</span><span>約4時間</span></div><p>雪の結晶の研究で知られる物理学者が、科学とは何ができて何ができないのかを、わかりやすく語る。</p><p class="ask">科学で答えられない問いとは、どんな問いか？</p><span class="amz">Amazonで見る →</span></div></a><a class="book rv" href="https://www.amazon.co.jp/s?k=%E7%90%86%E7%A7%91%E7%B3%BB%E3%81%AE%E4%BD%9C%E6%96%87%E6%8A%80%E8%A1%93%20%E6%9C%A8%E4%B8%8B%E6%98%AF%E9%9B%84" target="_blank" rel="noopener"><div class="spine y">④</div><div><h3>理科系の作文技術</h3><p class="au">木下是雄（中公新書）</p><div class="meta"><span class="st">★★☆</span><span>約4時間</span></div><p>事実と意見を分け、短くはっきり書く方法を教える、理系の文章の定番。志望理由書を書くときにも役に立つ。</p><p class="ask">君の文章の中で、事実と意見はきちんと分かれているか？</p><span class="amz">Amazonで見る →</span></div></a><div class="theme rv">数学の世界</div><a class="book rv" href="https://www.amazon.co.jp/s?k=%E6%95%B0%E5%AD%A6%E3%82%AC%E3%83%BC%E3%83%AB%20%E7%B5%90%E5%9F%8E%E6%B5%A9" target="_blank" rel="noopener"><div class="spine r">⑤</div><div><h3>数学ガール</h3><p class="au">結城浩（SBクリエイティブ）</p><div class="meta"><span class="st">★★☆</span><span>約8時間</span></div><p>高校生たちが数学の問題を語りあう物語。数式を追いながら、数学の美しさと考える楽しさを味わえる。</p><p class="ask">数学の問題が「美しい」とは、どういうことか？</p><span class="amz">Amazonで見る →</span></div></a><a class="book rv" href="https://www.amazon.co.jp/s?k=%E3%83%95%E3%82%A7%E3%83%AB%E3%83%9E%E3%83%BC%E3%81%AE%E6%9C%80%E7%B5%82%E5%AE%9A%E7%90%86%20%E3%82%B5%E3%82%A4%E3%83%A2%E3%83%B3%E3%83%BB%E3%82%B7%E3%83%B3" target="_blank" rel="noopener"><div class="spine r">⑥</div><div><h3>フェルマーの最終定理</h3><p class="au">サイモン・シン（新潮文庫）</p><div class="meta"><span class="st">★★☆</span><span>約8時間</span></div><p>350年以上だれにも解けなかった問題が証明されるまでの、数学者たちの物語。</p><p class="ask">答えが出るかわからない問いに、人はなぜ挑むのか？</p><span class="amz">Amazonで見る →</span></div></a><div class="theme rv">ものづくりと技術</div><a class="book rv" href="https://www.amazon.co.jp/s?k=%E5%A4%B1%E6%95%97%E5%AD%A6%E3%81%AE%E3%81%99%E3%81%99%E3%82%81%20%E7%95%91%E6%9D%91%E6%B4%8B%E5%A4%AA%E9%83%8E" target="_blank" rel="noopener"><div class="spine k">⑦</div><div><h3>失敗学のすすめ</h3><p class="au">畑村洋太郎（講談社文庫）</p><div class="meta"><span class="st">★☆☆</span><span>約4時間</span></div><p>失敗を隠さず、原因を分析して次に生かす「失敗学」を提案する。技術者にとって失敗が宝である理由がわかる。</p><p class="ask">君の失敗のうち、記録に残しておくべきものはどれか？</p><span class="amz">Amazonで見る →</span></div></a><a class="book rv" href="https://www.amazon.co.jp/s?k=%E5%8D%8A%E5%B0%8E%E4%BD%93%E6%88%A6%E4%BA%89%20%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%BB%E3%83%9F%E3%83%A9%E3%83%BC" target="_blank" rel="noopener"><div class="spine k">⑧</div><div><h3>半導体戦争</h3><p class="au">クリス・ミラー（ダイヤモンド社）</p><div class="meta"><span class="st">★★★</span><span>約12時間</span></div><p>小さな半導体チップをめぐって、国と企業が争ってきた歴史をたどる。技術が国際政治を動かすことがわかる。</p><p class="ask">技術の進歩は、国と国の関係をどう変えるのか？</p><span class="amz">Amazonで見る →</span></div></a><div class="theme rv">情報とAI</div><a class="book rv" href="https://www.amazon.co.jp/s?k=%E4%BA%BA%E5%B7%A5%E7%9F%A5%E8%83%BD%E3%81%AF%E4%BA%BA%E9%96%93%E3%82%92%E8%B6%85%E3%81%88%E3%82%8B%E3%81%8B%20%E6%9D%BE%E5%B0%BE%E8%B1%8A" target="_blank" rel="noopener"><div class="spine ">⑨</div><div><h3>人工知能は人間を超えるか</h3><p class="au">松尾豊（角川EPUB選書）</p><div class="meta"><span class="st">★☆☆</span><span>約4時間</span></div><p>AI研究者が、人工知能の歴史と深層学習の仕組みを、専門知識がなくてもわかるように説明する。</p><p class="ask">AIが「わかっている」とは、どういう状態なのか？</p><span class="amz">Amazonで見る →</span></div></a><a class="book rv" href="https://www.amazon.co.jp/s?k=%E6%95%99%E9%A4%8A%E3%81%A8%E3%81%97%E3%81%A6%E3%81%AE%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%82%BF%E3%83%BC%E3%82%B5%E3%82%A4%E3%82%A8%E3%83%B3%E3%82%B9%E8%AC%9B%E7%BE%A9%20%E3%82%AB%E3%83%BC%E3%83%8B%E3%83%8F%E3%83%B3" target="_blank" rel="noopener"><div class="spine ">⑩</div><div><h3>教養としてのコンピューターサイエンス講義</h3><p class="au">ブライアン・カーニハン（日経BP）</p><div class="meta"><span class="st">★★☆</span><span>約10時間</span></div><p>コンピュータとインターネットがどう動いているのかを、プログラミングの経験がなくても理解できるように説明する。</p><p class="ask">スマホでメッセージを送ると、何が起きているのか？</p><span class="amz">Amazonで見る →</span></div></a><div class="theme rv">宇宙と自然</div><a class="book rv" href="https://www.amazon.co.jp/s?k=%E9%87%8D%E5%8A%9B%E3%81%A8%E3%81%AF%E4%BD%95%E3%81%8B%20%E5%A4%A7%E6%A0%97%E5%8D%9A%E5%8F%B8" target="_blank" rel="noopener"><div class="spine y">⑪</div><div><h3>重力とは何か</h3><p class="au">大栗博司（幻冬舎新書）</p><div class="meta"><span class="st">★★★</span><span>約5時間</span></div><p>ニュートンからアインシュタイン、最新の理論まで、重力の謎に挑んできた物理学の歩みを紹介する。</p><p class="ask">なぜ、重力だけがほかの力と仲間になれないのか？</p><span class="amz">Amazonで見る →</span></div></a><a class="book rv" href="https://www.amazon.co.jp/s?k=%E3%81%AF%E3%82%84%E3%81%B6%E3%81%95%20%E3%81%9D%E3%81%86%E3%81%BE%E3%81%A7%E3%81%97%E3%81%A6%E5%90%9B%E3%81%AF%20%E5%B7%9D%E5%8F%A3%E6%B7%B3%E4%B8%80%E9%83%8E" target="_blank" rel="noopener"><div class="spine y">⑫</div><div><h3>はやぶさ、そうまでして君は</h3><p class="au">川口淳一郎（宝島社）</p><div class="meta"><span class="st">★☆☆</span><span>約3時間</span></div><p>小惑星探査機「はやぶさ」のプロジェクトを率いた研究者が、数々のトラブルを乗りこえて地球に帰るまでを語る。</p><p class="ask">想定外のトラブルに、技術者はどう立ち向かうのか？</p><span class="amz">Amazonで見る →</span></div></a><div class="talk r rv" style="margin-top:44px"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">読んだ冊数は聞かれない。聞かれるのは「読んで、何を考えたか」だよ。</div></div></section>
+<section class="chap" id="c6"><div class="lbl num">Chapter 6</div><h2 class="ttl rv">読んだ本を<br>志望理由書に変える</h2><p class="desc">「面白かった」で終わらせない、<br>3つのステップ。</p></section>
+<section class="sec" style="padding-top:20px">
+<div class="step rv"><div class="n num">1</div><div><h3>著者の主張を、一文で言う</h3><p>「この本は〇〇だと主張している」。あらすじではなく主張を取り出す。一文にできなければ、まだ読めていない。</p></div></div>
+<div class="step rv"><div class="n num">2</div><div><h3>自分の経験とぶつける</h3><p>その主張は、君が見てきた現実に当てはまるか。当てはまらない場面こそが宝物になる。</p></div></div>
+<div class="step rv"><div class="n num">3</div><div><h3>大学で確かめたい問いにする</h3><p>「では〇〇の場合はどうなのか」。答えがまだ出ていない問いを立て、Chapter 4の分野と志望校の先生につなげる。</p></div></div>
+<div class="ba"><div class="x rv">『失敗学のすすめ』を読み、失敗から学ぶことの大切さを知りました。失敗をおそれずに挑戦できる技術者になるために、理工学部で学びたいと考えました。</div>
+<div class="arrow rv" aria-hidden="true">↓</div>
+<div class="o rv">『失敗学のすすめ』は、失敗を隠さずに原因を分析すれば、次の成功の材料になると論じる。私はロボット部で、大会前にモーターを焼き切る失敗をした。原因を調べてノートに残したが、翌年、後輩が同じ失敗をくり返した。記録はあったのに、読まれなかったのだ。失敗の知識は、記録するだけでは伝わらないのではないか。設計の段階で過去の失敗を自然に避けられる仕組みは、どうつくれるのか。貴学の機械工学科で、故障の記録を設計の改善に生かす信頼性工学を学び、部活のものづくりでも使える形を考えたい。</div></div>
+<p class="note rv" style="margin-top:14px">※上の文章は型を示すための創作例。そのまま使わず、必ず自分の経験で書こう。</p>
+<div class="sp"></div><p class="mid center rv">型はこれだけ。<br><mark>主張 → 衝突 → 問い</mark></p></section>
+<section class="chap ink" id="c7"><div class="lbl num">Chapter 7</div><h2 class="ttl rv">数学と物理から<br>逃げられない話</h2><p class="desc">入学前に知っておきたい、<br>ちょっと耳の痛い現実。</p></section>
+<section class="sec ink" style="padding-top:20px"><div class="talk rv"><div class="who" style="color:#fff"><svg viewBox="0 0 120 132"><use href="#c-mio"/></svg>受験生 ミオ</div><div class="bub hand">理工学部って、好きなものを作っていればいいんですよね？</div></div><div class="talk r rv"><div class="who" style="color:#fff"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">作る時間もあるよ。でもその前に、数学と物理の基礎をしっかり固めるんだ。</div></div><div class="sp-s"></div><p class="rv">理工学部の1年生は、微分積分、線形代数、物理、化学といった基礎の授業が中心だ。<mark>総合型選抜で入った人も、一般選抜で入った人と同じ授業を受ける</mark>。高校の数学と理科をおろそかにすると、入学後に苦しくなる。</p>
+<p class="rv">実験の授業では、毎週のようにレポートを書く。結果を正確に記録し、うまくいかなかった理由を考察する。地道な作業だが、研究者や技術者の基本になる力だ。</p>
+<p class="rv">そして4年生になると研究室に入り、卒業研究に取り組む。さらに深く研究するために、大学院へ進む人も多い。6年間の学びを見通しておくとよい。</p>
+<div class="sp-s"></div><p class="lead rv">いまからできること</p><ul class="todo"><li class="rv">身の回りの機械を一つ選び、<b>なぜ動くのか</b>を調べて図にする。</li><li class="rv">気になった現象を一つ選び、<b>簡単な実験</b>をして結果を記録する。</li><li class="rv">プログラミングの入門教材で、<b>小さなプログラム</b>を一つ動かしてみる。</li><li class="rv">失敗した作品や実験について、<b>原因と次の改善案</b>を書き残す。</li><li class="rv">高校の<b>数学Ⅲ・物理</b>の単元のうち、志望学科に関わるものを確認しておく。</li></ul><p class="note rv" style="margin-top:18px">※入試で求められる科目や、学科の選び方は大学によって異なる。必ず最新の募集要項とシラバスで確認しよう。</p></section>
+<section class="chap" id="c8"><div class="lbl num">Chapter 8</div><h2 class="ttl rv">面接で聞かれる<br>7つの問い</h2><p class="desc">答えを暗記するのではなく、<br>考えた跡を持っていこう。</p></section>
+<section class="sec blue" style="padding-top:24px"><div class="iq rv"><span class="n">①</span><h3>なぜ理学部や工学部ではなく、理工学部なのですか？</h3><p>Chapter 1の表に戻る。「なぜ」と「どうすれば」の両方に関心がある理由を、経験から語る。</p></div><div class="iq rv"><span class="n">②</span><h3>あなたが大学で解きたい技術の課題は何ですか？</h3><p>理工系でとくに聞かれやすい。いまの技術の何が足りず、なぜまだ解けていないのかまで話す。</p></div><div class="iq rv"><span class="n">③</span><h3>これまでに取り組んだ研究や作品について説明してください。</h3><p>成功した点より、うまくいかなかった点と、その原因の分析を話すと強い。</p></div><div class="iq rv"><span class="n">④</span><h3>最近気になった科学や技術のニュースを教えてください。</h3><p>Chapter 2の道具を使い、その技術の仕組みと課題を説明する。</p></div><div class="iq rv"><span class="n">⑤</span><h3>あなたの関心は、どの学科・分野にあたりますか？</h3><p>Chapter 4の分野名で答え、志望校の研究室や先生の名前を添える。</p></div><div class="iq rv"><span class="n">⑥</span><h3>数学や物理の勉強に、不安はありませんか？</h3><p>「得意です」と言えなくていい。Chapter 7のリストのうち、実際にやったことを具体的に話す。</p></div><div class="iq rv"><span class="n">⑦</span><h3>その本を読んで、納得できなかった点はありますか？</h3><p>批判は失礼ではない。Chapter 6のステップ2で見つけた「当てはまらない場面」がそのまま答えになる。</p></div></section>
+<section class="sec cream"><p class="mid center rv">出願前の<br>最終チェックリスト</p><div class="sp-s"></div><ul class="todo"><li class="rv">「なぜ理工学部か」を、ものづくりが好き以外の言葉で30秒で説明できる</li><li class="rv">5つの道具のうち、ひとつを自分の経験で説明できる</li><li class="rv">自分の関心が、どの学科・分野にあたるかを言える</li><li class="rv">本を1冊、「主張 → 衝突 → 問い」で語れる</li><li class="rv">自分で試した実験や作品と、その失敗の原因を話せる</li><li class="rv">志望校の研究室の名前と研究テーマを言える</li></ul></section>
+<section class="end"><div class="faces" aria-hidden="true" style="margin-top:0"><svg viewBox="0 0 120 132"><use href="#c-kei"/></svg><svg viewBox="0 0 120 132"><use href="#c-mio"/></svg></div>
+<p class="big rv">「なぜ？」と<br>「どうすれば？」が、<br>未来の技術をつくる。</p><div class="sp-s"></div>
+<p class="lead rv">その両方を追いかけたいと思ったなら、<br>君はもう、<br><mark>理工学の入り口に立っている。</mark></p>
+<a class="top" href="#top">↑ 最初に戻る</a></section>
+<style>
+.ofac{background:var(--cream,#f6f1e4);color:var(--ink,#121212);padding:40px 20px 44px;border-top:6px solid var(--ink,#121212)}
+.ofac .oh{margin:0 0 4px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.3em}
+.ofac h2{margin:0 0 20px;text-align:center;font-size:22px;font-weight:900;letter-spacing:.12em}
+.ofac ul{list-style:none;margin:0 auto;padding:0;max-width:520px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ofac li a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:52px;box-sizing:border-box;padding:10px 14px;background:#fff;border:2px solid var(--ink,#121212);color:inherit;text-decoration:none;font-weight:700;font-size:14px;line-height:1.4;letter-spacing:.04em;word-break:keep-all;transition:background .15s,color .15s}
+.ofac li a span{flex:none}
+@media (max-width:420px){.ofac li a{font-size:13px;padding:10px 10px;letter-spacing:0}}
+.ofac li a:hover,.ofac li a:active{background:var(--ink,#121212);color:#fff}
+.ofac .all{display:block;width:max-content;max-width:100%;margin:22px auto 0;font-size:13px;font-weight:700;color:inherit;letter-spacing:.08em}
+</style>
+<nav class="nz-next" aria-label="次に読む記事"><p class="nz-h">NEXT</p><p class="nz-hh">次に読むなら</p><a class="nz-c" href="/gokui/shibou"><small>出願書類・約7分</small><b>志望理由書の極意</b><span>この学部で何を学びたいかを、あなたの言葉で書くために。</span><i aria-hidden="true">→</i></a><a class="nz-c" href="/shindan"><small>学部選び・16問</small><b>あなたにぴったり学部診断</b><span>ほかの学部とも迷っているなら。16問で向いている学部が分かる。</span><i aria-hidden="true">→</i></a><a class="nz-c" href="/hondana/"><small>無料の手引き</small><b>攻略の手引き 本棚</b><span>大学・学部・方式ごとの「攻略の手引き」。いま渡せる15冊。</span><i aria-hidden="true">→</i></a><a class="nz-line" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener"><small>9年選手と1対1・40分・無料</small>Zoom面談をLINEで申し込む →</a></nav>
+<nav class="ofac" aria-label="ほかの学部"><p class="oh">OTHER FACULTIES</p><h2>ほかの学部も読む</h2><ul><li><a href="/gakubu/keizai">経済学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/keiei">経営学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/hou">法学部 法学科<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/shakai">社会学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/shinri">心理学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/kyoiku">教育学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/kokusai">国際系学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/fukushi">社会福祉学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/ds">データサイエンス<wbr>学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/kenchiku">建築学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/kango">看護学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/yakugaku">薬学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/hoiku">こども・保育<wbr>学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/design">デザイン学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/bun">文学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/kanko">観光学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/gaikokugo">外国語学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/seiji">政治経済学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/seisaku">総合政策学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/media">メディア学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/kankyo">環境学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/eiyo">栄養学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/sports">スポーツ<wbr>科学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/nogaku">農学部<span aria-hidden="true">→</span></a></li></ul><a class="all" href="/asobu">学部別の攻略法の一覧へ →</a></nav>
+
+<aside class="nzp" aria-label="このテーマをまとめて読む"><p class="nzp-k">学部別の対策をまとめて読む</p><a class="nzp-p" href="/gakubu/"><b>学部別の総合型選抜対策</b><small>学部ごとに、志望理由書と面接で何を語るか</small></a><ul><li><a href="/gakubu/nogaku">農学・生命科学部</a></li><li><a href="/gakubu/keizai">経済学部</a></li><li><a href="/gakubu/keiei">経営学部</a></li><li><a href="/shindan">あなたにぴったり学部診断</a></li><li><a href="/kw/">総合型選抜キーワード辞典</a></li></ul></aside>
+<aside class="nza" aria-label="執筆者"><p class="nza-k">執筆者</p><div class="nza-in"><img src="/favicon.png" alt="" width="56" height="56" loading="lazy"><div><b>総合型選抜9年選手</b><small>年内入試攻略まるごとゼミ 運営</small><p class="nza-d">執筆日 <time datetime="2026-12-09">2026年12月9日</time><span>更新日 <time datetime="2026-12-09">2026年12月9日</time></span></p><p>総合型選抜専門塾のトップ講師として8年勤務。1,000人以上の授業を行い、合格をサポートしてきた。総合型選抜がAO入試と呼ばれていた時代からの老害。</p><a href="/about">プロフィールを見る →</a></div></div></aside>
+<footer>総合型選抜｜学部別・学問入門　理工学部編<br>監修｜総合型選抜9年選手<br>掲載書籍の版・価格は書店等で最新の情報をご確認ください。<br>登場する人物イラストはすべて架空のキャラクターです。<nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/asobu">学部別の攻略法</a><a href="/kiji?c=giho">思考の武器庫</a><a href="/tebiki">攻略の手引き</a></nav><div class="nzf"><small>© 2026 年内入試攻略まるごとゼミ</small><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">お問い合わせ</a></div></footer>
+</div>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(el){io.observe(el);});
+  }else{
+    els.forEach(function(el){el.classList.add('in');});
+  }
+  var bar=document.getElementById('bar');
+  function prog(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  }
+  window.addEventListener('scroll',prog,{passive:true});
+  prog();
+})();
+</script>
+<script src="/script.js?v=3"></script>
+<script src="/t.js" defer></script>
+<script src="/next.js?v=c9" defer></script>
+<script src="/tabbar.js?v=3" defer></script>
+<script src="/kw/data.js?v=3" defer></script><script src="/kw/inline.js?v=3" defer></script>
+</body>
+</html>

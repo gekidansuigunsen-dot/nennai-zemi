@@ -31,7 +31,8 @@ function nz_import_page() {
 	<h2>3. 本番ドメインとつなぐ</h2>
 	<p>サーバーに追加した <?php echo esc_html(NZ_HOST); ?> の置き場所を、このWordPressにつなぎます（中身は同じものが両方のドメインで出ます）。</p>
 	<form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="nz_link"><?php wp_nonce_field('nz_link'); ?>
-	<button class="button">つなぐ</button> <?php echo esc_html((string) get_option('nz_link_msg', '')); ?></form>
+	<select name="mode"><option value="mixed">つなぐ（中身ごとにリンク）</option><option value="link">つなぐ（フォルダごとリンク）</option><option value="test">確認用ページだけ置く</option></select>
+	<button class="button">実行</button> <?php echo esc_html((string) get_option('nz_link_msg', '')); ?></form>
 	<h2>4. 集計ページの合言葉</h2>
 	<p>/stats を開くときの合言葉です。管理画面にログインしていれば、合言葉なしでも見られます。</p>
 	<form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="nz_key"><?php wp_nonce_field('nz_key'); ?>
@@ -63,20 +64,29 @@ add_action('admin_post_nz_key', function () {
 
 add_action('admin_post_nz_link', function () {
 	if (!current_user_can('manage_options') || !check_admin_referer('nz_link')) wp_die('no');
-	update_option('nz_link_msg', nz_link_domain(), false);
+	update_option('nz_link_msg', nz_link_domain(isset($_POST['mode']) ? sanitize_key($_POST['mode']) : 'mixed'), false);
 	wp_safe_redirect(admin_url('admin.php?page=nz-import'));
 	exit;
 });
 
 /* 本番ドメインの公開フォルダ（/home/<id>/nennainyushi.com/public_html）を、このWordPressのフォルダへのリンクに置きかえる */
-function nz_link_domain() {
+function nz_link_domain($mode = 'mixed') {
 	$wp = untrailingslashit(wp_normalize_path(realpath(ABSPATH)));
 	$root = dirname(dirname($wp)) . '/' . NZ_HOST . '/public_html';
-	if (is_link($root)) return 'つながっています（' . readlink($root) . '）';
 	if (!is_dir(dirname($root))) return '見つかりません：' . dirname($root);
-	if (!function_exists('symlink')) return 'このサーバーではリンクを作れません';
-	if (is_dir($root) && !@rename($root, $root . '_old_' . date('YmdHis'))) return '元のフォルダを動かせませんでした：' . $root;
-	return @symlink($wp, $root) ? 'つなぎました（' . $root . ' → ' . $wp . '）' : 'リンクを作れませんでした：' . $root;
+	/* 今あるものを片づける（リンクなら外す、フォルダなら名前を変えて残す） */
+	if (is_link($root)) @unlink($root);
+	elseif (is_dir($root) && !@rename($root, $root . '_old_' . date('YmdHis'))) return '元のフォルダを動かせませんでした：' . $root;
+	if ($mode === 'link') return @symlink($wp, $root) ? 'フォルダごとつなぎました' : 'リンクを作れませんでした';
+	if (!@mkdir($root, 0755)) return 'フォルダを作れませんでした：' . $root;
+	file_put_contents($root . '/nzok.html', 'nzok ' . $mode);
+	if ($mode === 'test') return '確認用ページを置きました（/nzok.html）';
+	$n = 0; $bad = array();
+	foreach (scandir($wp) as $f) {
+		if ($f === '.' || $f === '..') continue;
+		if (@symlink($wp . '/' . $f, $root . '/' . $f)) $n++; else $bad[] = $f;
+	}
+	return '中身ごとにつなぎました（' . $n . '件' . ($bad ? '、失敗：' . implode(' ', $bad) : '') . '）';
 }
 
 /* 1) ページ */

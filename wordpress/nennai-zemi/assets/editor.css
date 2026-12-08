@@ -1,0 +1,8 @@
+/* 管理画面の書く画面を、サイトの本文に近い見た目に */
+body{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-weight:500;line-height:1.95;color:#1e1c18}
+.editor-styles-wrapper{background:#f7f2e9}
+.wp-block{max-width:560px}
+h2{font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif;font-weight:900;font-size:28px;line-height:1.42}
+h3{font-size:18px;font-weight:900;padding-left:12px;border-left:4px solid #d9482a}
+mark{background:linear-gradient(transparent 62%,#f4dc95 62%)}
+a{color:#d9482a}

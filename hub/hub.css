@@ -1,0 +1,20 @@
+/* 柱のページ（/sogo /gakubu/）で、daigaku.css に足す部分：テーマごとの記事の棚 */
+.th{margin:0 0 34px}
+.th h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px;font-family:"Shippori Mincho",serif;font-size:1.2rem;letter-spacing:.04em}
+.th h3 a{font-family:"Noto Sans JP",sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap;text-underline-offset:3px;color:inherit}
+.th>p{margin:-4px 0 14px;font-size:14px;line-height:1.9;color:rgba(20,23,31,.72)}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin:0;padding:0;list-style:none}
+.shelf a{display:block;text-decoration:none;color:inherit}
+.shelf img{display:block;width:100%;height:auto;aspect-ratio:960/504;object-fit:cover;border-radius:10px;background:#e9e6df}
+.shelf b{display:block;margin-top:8px;font-size:14px;line-height:1.6;font-weight:700}
+.shelf small{display:block;margin-top:2px;font-size:12px;line-height:1.7;color:rgba(20,23,31,.6)}
+.shelf .soon{opacity:.55}
+.shelf .soon i{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px solid currentColor;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.06em}
+.pillar{display:block;margin:0 0 18px;padding:18px 18px 16px;border-radius:14px;background:#fff;border:1px solid rgba(20,23,31,.12);text-decoration:none;color:inherit}
+.pillar span{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;color:rgba(20,23,31,.5)}
+.pillar b{display:block;margin-top:6px;font-family:"Shippori Mincho",serif;font-size:1.15rem;line-height:1.5}
+.pillar small{display:block;margin-top:4px;font-size:13px;line-height:1.8;color:rgba(20,23,31,.68)}
+@media (min-width:760px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kwl{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.kwl a{display:block;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid rgba(20,23,31,.14);font-size:13.5px;text-decoration:none;color:inherit}
+.kwl a:hover{border-color:currentColor}

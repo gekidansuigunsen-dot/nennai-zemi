@@ -39,8 +39,9 @@ export async function onRequest(context) {
     url.pathname = '/gakubu/' + m[1];
     return Response.redirect(url.toString(), 301);
   }
-  if (path === '/gakubu' || path === '/gakubu/' || path === '/gakubu/index.html') {
-    url.pathname = '/asobu';
+  // /gakubu/ は学部別の対策の柱のページ（gakubu/index.html）。末尾のスラッシュなしは付きへそろえる
+  if (path === '/gakubu' || path === '/gakubu/index.html') {
+    url.pathname = '/gakubu/';
     return Response.redirect(url.toString(), 301);
   }
   // トップの各タブ

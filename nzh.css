@@ -36,3 +36,5 @@
 .nza small{display:block;margin-top:2px;font-size:12px;color:rgba(20,23,31,.6)}
 .nza p{margin:10px 0 8px!important;font-size:13.5px!important;line-height:1.85!important;color:rgba(20,23,31,.82)!important;font-weight:500}
 .nza a{font-size:13px;font-weight:700;color:#14171f!important;text-decoration:underline;text-underline-offset:3px}
+.nza-d{margin:3px 0 0!important;font-size:12px!important;line-height:1.6!important;color:rgba(20,23,31,.6)!important}
+.nza-d span{display:block}

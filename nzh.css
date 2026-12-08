@@ -28,13 +28,16 @@
 .nzf a{color:inherit!important;text-decoration:none!important;white-space:nowrap}
 .nzf a:hover{text-decoration:underline!important}
 /* 全ページ共通の執筆者の欄 */
-.nza{clear:both;position:relative;z-index:2;box-sizing:border-box;width:calc(100% - 32px);max-width:680px;margin:40px auto 28px;padding:18px 18px 16px;background:#fff;color:#14171f;border:1px solid rgba(20,23,31,.12);border-radius:14px;font-family:"Noto Sans JP","Hiragino Sans",sans-serif;text-align:left;letter-spacing:.02em}
-.nza-k{margin:0 0 10px!important;padding:0!important;font:700 11px/1 "Space Mono",monospace!important;letter-spacing:.22em!important;color:rgba(20,23,31,.55)!important}
-.nza-in{display:flex;gap:14px;align-items:flex-start}
-.nza-in img{flex:none;width:56px!important;height:56px!important;margin:0!important;border-radius:50%;object-fit:cover}
-.nza b{display:block;font-size:16px;font-weight:800;line-height:1.4;color:#14171f}
-.nza small{display:block;margin-top:2px;font-size:12px;color:rgba(20,23,31,.6)}
-.nza p{margin:10px 0 8px!important;font-size:13.5px!important;line-height:1.85!important;color:rgba(20,23,31,.82)!important;font-weight:500}
-.nza a{font-size:13px;font-weight:700;color:#14171f!important;text-decoration:underline;text-underline-offset:3px}
-.nza-d{margin:3px 0 0!important;font-size:12px!important;line-height:1.6!important;color:rgba(20,23,31,.6)!important}
-.nza-d span{display:block}
+.nza{clear:both;position:relative;z-index:2;box-sizing:border-box;width:calc(100% - 32px);max-width:680px;margin:72px auto 56px;padding:36px 28px 32px;background:#fff;color:#14171f;border:1px solid rgba(20,23,31,.1);border-radius:18px;font-family:"Noto Sans JP","Hiragino Sans",sans-serif;text-align:left;letter-spacing:.02em}
+.nza-k{margin:0 0 22px!important;padding:0!important;font:700 10.5px/1 "Space Mono",monospace!important;letter-spacing:.28em!important;color:rgba(20,23,31,.5)!important}
+.nza-in{display:grid;grid-template-columns:64px 1fr;column-gap:18px;align-items:center}
+.nza-in>div{display:contents}
+.nza-in img{grid-row:1/3;width:64px!important;height:64px!important;margin:0!important;border-radius:50%;object-fit:cover}
+.nza b{grid-column:2;align-self:end;display:block;font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-size:19px;font-weight:600;line-height:1.4;letter-spacing:.04em;color:#14171f}
+.nza small{grid-column:2;align-self:start;display:block;margin-top:4px;font-size:12px;letter-spacing:.06em;color:rgba(20,23,31,.55)}
+.nza-d{grid-column:1/-1;display:block;margin:24px 0 0!important;padding:14px 0!important;border-top:1px solid rgba(20,23,31,.1);border-bottom:1px solid rgba(20,23,31,.1);font-size:12px!important;line-height:1.6!important;letter-spacing:.06em;color:rgba(20,23,31,.6)!important}
+.nza-d span{display:inline-block;margin-left:1.6em}
+.nza p:not(.nza-k):not(.nza-d){grid-column:1/-1;margin:20px 0 0!important;font-size:14px!important;line-height:2!important;color:rgba(20,23,31,.82)!important;font-weight:500}
+.nza a{grid-column:1/-1;justify-self:start;display:inline-block;margin-top:22px;padding:10px 20px;border:1px solid rgba(20,23,31,.8);border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;color:#14171f!important;text-decoration:none!important}
+.nza a:hover{background:#14171f;color:#fff!important}
+@media (max-width:480px){.nza{width:calc(100% - 32px);margin:56px auto 44px;padding:30px 22px 28px}.nza-in{grid-template-columns:56px 1fr;column-gap:14px}.nza-in img{width:56px!important;height:56px!important}.nza b{font-size:17px}.nza-d span{display:block;margin-left:0}}

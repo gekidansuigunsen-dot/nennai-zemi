@@ -106,19 +106,31 @@
   var ARW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
   if(fl){var nw=FNEW[0];fl.className='facn vc';fl.innerHTML='<span class="fn-big"><mark class="fn-mk"><em>'+FAC.length+'</em>学部</mark>、<br>公開中。</span><span class="fn-sub">ぼかしてある'+FSOON.length+'学部も、準備しています。</span>'+(nw?'<a class="fn-new" href="'+nw.p+'"><i>NEW</i>最新：'+nw.t+ARW+'</a>':'');}
 
-  // タブの切り替え（#で覚えるので、戻るボタンで前のタブへ）
+  // タブの切り替え（タブごとに普通のURL：/kiji /asobu /tokuten /shindan-annai。戻るボタンで前のタブへ）
   var tabs=['home','read','gakubu','tokuten','shindan'];
-  var AL={top:'home',profile:'home',gokui:'read',jiji:'read',news:'read',soudan:'tokuten',asobu:'gakubu',jiten:'gakubu'};
+  var PATH={home:'/',read:'/kiji',gakubu:'/asobu',tokuten:'/tokuten',shindan:'/shindan-annai'};
+  var AL={top:'home',profile:'home',gokui:'read',jiji:'read',news:'read',soudan:'tokuten',asobu:'gakubu',jiten:'gakubu',kiji:'read','shindan-annai':'shindan'};
   function go(t,push){var o=t,chip={gokui:'gokui',jiji:'jiji'}[t];if(AL[t])t=AL[t];if(tabs.indexOf(t)<0)t='home';if(chip&&cur!==chip){cur=chip;render();}var title='';
     [].forEach.call(document.querySelectorAll('.pane'),function(p){var on=p.getAttribute('data-tab')===t;p.classList.toggle('on',on);if(on)title=p.getAttribute('data-title');});
     [].forEach.call(document.querySelectorAll('.tabbar button'),function(b){var on=b.getAttribute('data-tab')===t;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');});
     document.getElementById('tbt').textContent=title;document.body.classList.toggle('on-home',t==='home');
-    if(push)history.pushState(null,'','#'+(o==='profile'?o:t));scrollTo(0,0);
+    var u=o==='profile'?'/#profile':PATH[t]+(chip?'?c='+chip:'');
+    if(push)history.pushState(null,'',u);else if(push===0)history.replaceState(null,'',u+(t==='gakubu'?location.search:''));
+    document.title=TT[t]?TT[t]+'｜年内入試攻略まるごとゼミ':HT;
+    scrollTo(0,0);
     if(o==='profile'){var pf=document.getElementById('profile');if(pf)setTimeout(function(){pf.scrollIntoView({behavior:'smooth',block:'start'});},60);}}
+  // タブごとのページ名（functions/_middleware.js の TABS と同じにする）
+  var TT={read:'記事一覧（志望理由書・小論文・面接・時事・コラム）',gakubu:'遊ぶ（学部別の攻略法・キーワード辞典）',tokuten:'無料特典（攻略の手引き・要約の極意・Zoom相談）',shindan:'診断（学部診断）'};
+  var HT='年内入試攻略まるごとゼミ｜総合型選抜・学校推薦型選抜の対策を9年選手が解説';
+  // 今のURLからタブを決める（古い /#gakubu などのリンクは、新しいURLに書きかえる）
+  function fromUrl(first){var h=location.hash.slice(1),seg=location.pathname.replace(/\/+$/,'').split('/').pop()||'home',c=(location.search.match(/[?&]c=(gokui|jiji)/)||[])[1];
+    if(seg==='index.html'||seg==='index')seg='home';
+    if(h&&(tabs.indexOf(h)>=0||AL[h])){go(h,first?0:false);return;}
+    go(c||seg,false);}
   document.getElementById('tabbar').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.getAttribute('data-tab'),true);});
   document.addEventListener('click',function(e){var a=e.target.closest('[data-tab-link]');if(!a)return;e.preventDefault();go(a.getAttribute('data-tab-link'),true);});
   // 特典の一覧から、同じタブの中の説明へ（タブは切り替えない）
   document.addEventListener('click',function(e){var a=e.target.closest('.tk-list a');if(!a)return;e.preventDefault();var x=document.querySelector(a.getAttribute('href'));if(x)x.scrollIntoView({behavior:'smooth',block:'start'});});
-  addEventListener('popstate',function(){go(location.hash.slice(1),false);});
-  go(location.hash.slice(1),false);
+  addEventListener('popstate',function(){fromUrl(false);});
+  fromUrl(true);
 })();

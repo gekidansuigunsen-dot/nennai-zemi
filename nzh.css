@@ -21,3 +21,9 @@
 .nzsum dd:last-of-type{background:linear-gradient(transparent 0,transparent 0)}
 .nzsum-line{margin:22px 0 0;font-size:14px;line-height:1.9;color:rgba(20,23,31,.8)}
 .nzsum-line a{color:#06a447;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* 全ページ共通の一番下の行（© ／ 運営者情報 ／ プライバシーポリシー ／ お問い合わせ） */
+.nzf{clear:both;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 0;max-width:1080px;margin:28px auto 0;padding:16px 18px 6px;border-top:1px solid rgba(127,127,127,.32);font:500 12.5px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif;letter-spacing:.03em;color:inherit;text-align:center;opacity:.78}
+.nzf small{flex-basis:100%;font-size:12.5px}
+.nzf a+a::before{content:"／";margin:0 .4em;opacity:.55}
+.nzf a{color:inherit!important;text-decoration:none!important;white-space:nowrap}
+.nzf a:hover{text-decoration:underline!important}

@@ -1,13 +1,13 @@
-/* 記事・学部ページの下に、トップと同じタブバーを出す（押すとトップの各タブへ） */
+/* 記事・学部ページの下に、トップと同じタブバーを出す（押すとトップの各タブのURLへ） */
 (function () {
   var ls = document.createElement('script'); ls.src = '/line.js'; document.head.appendChild(ls);
   if (document.querySelector('.tabbar')) return;
   var p = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
-  var FAC = ['/gakubu/keizai', '/gakubu/keiei', '/gakubu/hou', '/gakubu/shakai', '/gakubu/shinri', '/gakubu/kyoiku', '/gakubu/kokusai', '/gakubu/fukushi', '/gakubu/ds', '/gakubu/kenchiku', '/gakubu/kango', '/gakubu/yakugaku', '/gakubu/hoiku', '/gakubu/design'];
-  var cur = FAC.indexOf(p) >= 0 ? 'gakubu'
+  var cur = (p.indexOf('/gakubu/') === 0 || p.indexOf('/kw/') === 0) ? 'gakubu'
     : (p === '/shindan' || p.indexOf('/kekka/') === 0) ? 'shindan'
     : (p === '/tebiki' || p.indexOf('/hondana') === 0) ? 'tokuten'
     : (p === '/about' || p === '/privacy') ? '' : 'read';
+  var PATH = { home: '/', read: '/kiji', gakubu: '/asobu', tokuten: '/tokuten', shindan: '/shindan-annai' };
   var T = [
     ['home', 'ホーム', '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'],
     ['read', '記事', '<path d="M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5V20"/>'],
@@ -26,7 +26,7 @@
   var nav = document.createElement('nav');
   nav.className = 'nz-tabbar'; nav.setAttribute('aria-label', 'メインメニュー');
   nav.innerHTML = T.map(function (t) {
-    return '<a href="/#' + t[0] + '"' + (t[0] === cur ? ' class="on" aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + t[2] + '</svg>' + t[1] + '</a>';
+    return '<a href="' + PATH[t[0]] + '"' + (t[0] === cur ? ' class="on" aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + t[2] + '</svg>' + t[1] + '</a>';
   }).join('');
   document.body.appendChild(nav);
 })();

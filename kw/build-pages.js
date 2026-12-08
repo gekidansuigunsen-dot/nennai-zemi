@@ -112,8 +112,9 @@ function head({ url, title, desc, og, ld }) {
 `;
 }
 const foot = `</main>
+<footer class="kwf"><div class="nzf"><small>© 2026 年内入試攻略まるごとゼミ</small><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">お問い合わせ</a></div></footer>
 <script src="/t.js" defer></script>
-<script src="/tabbar.js?v=2" defer></script>
+<script src="/tabbar.js?v=3" defer></script>
 </body>
 </html>
 `;

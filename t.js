@@ -102,3 +102,26 @@
   addEventListener('pageshow', function (e) { if (e.persisted && !start) start = Date.now(); });
   setInterval(function () { if (start) flush(false); }, 30000);
 })();
+
+/* Google アナリティクス 4（測定ID G-DNP8R0SG1R、プロパティ「年内入試攻略まるごとゼミ」）
+   表示速度を落とさないよう、ページを読み終えて少したってから読む。
+   本番の nennainyushi.com だけで動かし、プレビュー・/stats・計測オフ（/stats/me/ で設定）の端末では読まない。
+   トップのタブ切り替え（URLが /kiji などに変わる）は、GA4の拡張計測機能がページビューとして数える。 */
+(function () {
+  try { if (localStorage.getItem('nz_notrack') === '1') return; } catch (e) {}
+  if (location.hostname !== 'nennainyushi.com') return;
+  if (/^\/stats(\/|$)/.test(location.pathname)) return;
+  var ID = 'G-DNP8R0SG1R';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', ID);
+  function load() {
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+  }
+  function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 1) })(load, { timeout: 3000 }); }
+  if (document.readyState === 'complete') setTimeout(later, 1500);
+  else addEventListener('load', function () { setTimeout(later, 1500); });
+})();

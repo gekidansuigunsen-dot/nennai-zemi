@@ -151,3 +151,29 @@ html.kdm-lock,html.kdm-lock body{overflow:hidden}
   .play-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:48px}
   .play-t b{font-size:1.05rem}.play-t small{font-size:.74rem}.play-t .k{font-size:.68rem}.play-t .im i{font-size:.74rem;padding:3px 9px}
 }
+/* 遊ぶタブのタイル：正方形の中で「そこで何をするか」を小さく見せる（写真の切り抜きはしない） */
+.pt-art,#kdtile{container-type:inline-size}
+/* 辞典：言葉がつながる小さな地図 */
+#kdtile svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#kdtile line{stroke:rgba(255,255,255,.55);stroke-width:.5;stroke-dasharray:2 1.6;animation:ptDash 3s linear infinite}
+.play-t #kdtile i{z-index:1;font-size:6.4cqw;padding:.3em .8em;animation:none;background:rgba(255,255,255,.14);backdrop-filter:blur(2px)}
+.play-t #kdtile i.c{font-size:8.6cqw;padding:.38em 1em;background:#fff;color:#2b1d6b;border-color:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:ptPulse 2.4s ease-out infinite}
+@keyframes ptDash{to{stroke-dashoffset:-7.2}}
+@keyframes ptPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 4cqw rgba(255,255,255,0)}}
+/* 学部別：学部ページの表紙が重なる（表紙は横長のまま、切らずに縮める） */
+.pt-cv{position:absolute;inset:0}
+.play-t .pt-cv img{position:absolute;left:9%;width:82%;height:auto;aspect-ratio:960/504;object-fit:contain;border-radius:2.4cqw;border:1px solid rgba(255,255,255,.8);box-shadow:0 3cqw 6cqw -2cqw rgba(40,10,0,.45);animation:ptBob 5s ease-in-out infinite alternate}
+.play-t .pt-cv img:nth-child(1){top:8%;transform:rotate(-5deg)}
+.play-t .pt-cv img:nth-child(2){top:34%;left:13%;transform:rotate(3deg);animation-delay:-1.6s}
+.play-t .pt-cv img:nth-child(3){top:58%;left:7%;transform:rotate(-2deg);animation-delay:-3.2s}
+@keyframes ptBob{to{translate:0 -2.5cqw}}
+/* 診断：問題の画面そのもの */
+.pt-qz{position:absolute;left:9%;right:9%;top:10%;bottom:10%;display:flex;flex-direction:column;justify-content:space-between;gap:2cqw;padding:6cqw 6cqw;border-radius:5cqw;background:rgba(255,255,255,.94);color:#1e2140;box-shadow:0 4cqw 8cqw -3cqw rgba(10,20,80,.5)}
+.pt-qn{font-family:"Cormorant Garamond",var(--f-min);font-size:9cqw;font-weight:500;line-height:1;color:#2338b0}.pt-qn em{font-style:normal;font-size:6cqw;color:#8a90b0}
+.pt-bar{height:1.6cqw;border-radius:9px;background:#e3e6f5;overflow:hidden}.play-t .pt-bar i{position:static;transform:none;padding:0;border:0;display:block;height:100%;width:19%;background:linear-gradient(90deg,#5c7aff,#a05cff);border-radius:9px;animation:ptBar 7.2s ease-in-out infinite}
+.pt-qt{font-family:var(--f-min);font-weight:600;font-size:5.6cqw;line-height:1.45;letter-spacing:0}
+.pt-op{flex:none;font-size:4.6cqw;line-height:1.3;padding:1.8cqw 3.4cqw;letter-spacing:0;border-radius:99px;border:1px solid #d5d9ee;white-space:nowrap;overflow:hidden;text-overflow:clip;animation:ptPick 7.2s step-end infinite}
+.pt-op:nth-of-type(5){animation-delay:-4.8s}.pt-op:nth-of-type(6){animation-delay:-2.4s}
+@keyframes ptPick{0%{background:transparent;color:inherit;border-color:#d5d9ee}66.6%{background:#2338b0;color:#fff;border-color:#2338b0}100%{background:transparent;color:inherit;border-color:#d5d9ee}}
+@keyframes ptBar{0%{width:12%}100%{width:25%}}
+@media (prefers-reduced-motion:reduce){.pt-cv img,.pt-op,.pt-bar i,#kdtile line,#kdtile i.c{animation:none}}

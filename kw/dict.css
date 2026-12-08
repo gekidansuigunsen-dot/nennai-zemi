@@ -137,3 +137,17 @@ html.kdm-lock,html.kdm-lock body{overflow:hidden}
   .kdm .kd-map{flex:1 1 auto;height:auto}
   .kdm-info{flex:0 0 380px;margin:0;overflow-y:auto}
 }
+
+/* 「遊ぶ」タブの入口（辞典・学部別の攻略法・学部診断。遊べるものが増えたら .play-g に1枚足す） */
+.play-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 30px}
+.play-t{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer;min-width:0}
+.play-t .im{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;margin-bottom:7px;box-shadow:0 8px 22px -10px rgba(20,23,31,.35)}
+.play-t .im img{width:100%;height:100%;object-fit:cover}
+.play-t .k{font-size:.6rem;font-weight:700;letter-spacing:.06em;color:#6b7280}
+.play-t b{font-family:var(--f-min);font-size:.9rem;font-weight:600;line-height:1.4;letter-spacing:.02em}
+.play-t small{font-size:.64rem;line-height:1.55;color:var(--ink-2)}
+.play-t .im i{position:absolute;transform:translate(-50%,-50%);font-style:normal;white-space:nowrap;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.16);color:#fff;font-family:var(--f-min);font-size:.6rem;font-weight:600;animation:kdFloat 6s ease-in-out infinite alternate}
+@media (min-width:1024px){
+  .play-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:48px}
+  .play-t b{font-size:1.05rem}.play-t small{font-size:.74rem}.play-t .k{font-size:.68rem}.play-t .im i{font-size:.74rem;padding:3px 9px}
+}

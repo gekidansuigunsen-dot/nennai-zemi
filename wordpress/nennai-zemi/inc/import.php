@@ -86,6 +86,7 @@ function nz_import_pages() {
 			'nz_path' => $p['path'], 'nz_raw' => '1', 'nz_head' => $p['head'], 'nz_html_attr' => $p['html_attr'], 'nz_body_attr' => $p['body_attr'],
 			'nz_src' => $p['file'], 'nz_lastmod' => $p['lastmod'] ?? '', 'nz_imported' => (string) time(),
 		);
+		$meta['nz_dg'] = !empty($p['dg']) ? wp_json_encode($p['dg'], JSON_UNESCAPED_UNICODE) : '';
 		if ($p['type'] !== 'page') {
 			$meta += array('nz_m' => $p['m'], 'nz_th' => $p['th'], 'nz_q' => $p['q'], 'nz_tg' => $p['tg'], 'nz_order' => (string) $p['order'],
 				'nz_feed' => $p['feed'] ? wp_json_encode($p['feed'], JSON_UNESCAPED_UNICODE) : '');

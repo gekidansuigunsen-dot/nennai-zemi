@@ -89,9 +89,27 @@ for i, x in enumerate(nz):
     })
     used.add(f)
 
+# 記事タブの「大学別」（index.html の #dgl の並び）。/daigaku/ は記事（種類：大学別）、柱のページは固定ページ
+idx = read('index.html')
+dgm = re.search(r'<div id="dgl" hidden>(.*?)</div>', idx, re.S)
+DGL = re.findall(r'<a class="fi" href="([^"]+)"><img src="([^"]+)"[^>]*><span class="hl">(.*?)</span><span class="mt">(.*?)</span></a>', dgm.group(1)) if dgm else []
+dg_fixed = []
+for i, (p, img, hl, mt) in enumerate(DGL):
+    f = path_to_file(p)
+    if not f or f in used:
+        continue
+    ha, head, ba, body = split_html(read(f))
+    title = re.sub(r'<[^>]+>', '', hl)
+    is_dai = p.startswith('/daigaku/')
+    pages.append({'type': 'nz_kiji' if is_dai else 'page', 'term': 'daigaku' if is_dai else '', 'path': p, 'file': f,
+                  'title': title, 'excerpt': meta(head, 'description'), 'm': '', 'th': '', 'q': '', 'tg': '', 'order': 1000 + i,
+                  'feed': None, 'dg': {'img': img, 'hl': hl, 'mt': mt, 'order': i},
+                  'html_attr': ha, 'body_attr': ba, 'head': head, 'body': body, 'lastmod': LASTMOD.get(p, '')})
+    used.add(f)
+
 # 固定ページ（記事・遊ぶ以外で、管理画面から直せるようにするもの）
 FIXED = [('/', 'ホーム'), ('/about', '運営者情報'), ('/privacy', 'プライバシーポリシー'),
-         ('/jiji/', '時事解説のまとめ'), ('/tebiki', '攻略の手引き')]
+         ('/jiji/', '時事解説のまとめ'), ('/tebiki', '攻略の手引き'), ('/soudan', '無料Zoom相談')]
 for p, name in FIXED:
     f = path_to_file(p)
     if not f or f in used:

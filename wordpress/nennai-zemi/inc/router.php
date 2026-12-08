@@ -53,17 +53,19 @@ add_filter('do_parse_request', function ($do, $wp) {
 		$to = $m[1] === '' ? '/' : $m[1] . (isset($m[2]) && $m[2] ? '/' : '');
 		if (isset($map[nz_norm($to)])) { wp_redirect(home_url(nz_post_path($map[nz_norm($to)])), 301); exit; }
 	}
-	/* 学部ページの旧URL（/hou など）は /gakubu/hou へ、/gakubu は「遊ぶ」タブへ */
+	/* 学部ページの旧URL（/hou など）は /gakubu/hou へ */
 	if (preg_match('#^/([a-z]+)(?:\.html|/)?$#', $path, $m) && in_array($m[1], (array) get_option('nz_fac_old', array()), true)) {
 		wp_redirect(home_url('/gakubu/' . $m[1]), 301); exit;
 	}
-	if (preg_match('#^/gakubu(/|/index\.html)?$#', $path)) { wp_redirect(home_url('/asobu'), 301); exit; }
 	if (in_array($key, nz_tab_paths(), true)) {
 		if ($path !== $key) { wp_redirect(home_url($key), 301); exit; }
 		$key = '/';
 	}
 
 	if (!isset($map[$key])) return $do;
+	/* 末尾の「/」は、そのページのURLの形にそろえる（/gakubu → /gakubu/、/kiji/ → /kiji） */
+	$own = get_post_meta($map[$key], 'nz_path', true);
+	if ($own && $key !== '/' && $path !== $own && rtrim($path, '/') === rtrim($own, '/')) { wp_redirect(home_url($own), 301); exit; }
 	$GLOBALS['nz_routed'] = $map[$key];
 	return $do;
 }, 10, 2);
@@ -135,6 +137,7 @@ function nz_catalog_data() {
 	foreach ($list as $p) {
 		$path = nz_post_path($p);
 		$c = nz_cat($p);
+		if ($c === 'daigaku') continue; /* 大学別は記事タブの「大学別」の棚に別で並ぶ */
 		if ($c === 'shindan') $c = 'gakubu';
 		$th = get_post_meta($p->ID, 'nz_th', true);
 		if (!$th) $th = 'wp-' . $p->ID;
@@ -200,4 +203,30 @@ function nz_sitemap() {
 		echo '  <url><loc>' . esc_url(home_url(get_post_meta($id, 'nz_path', true))) . '</loc><lastmod>' . esc_html($lm) . "</lastmod></url>\n";
 	}
 	echo "</urlset>\n";
+}
+
+/* 記事タブの「大学別」の棚（トップの #dgl）。取り込んだ並びのあとに、新しく書いた大学別の記事を足す */
+function nz_dgl_html() {
+	$posts = get_posts(array('post_type' => array('nz_kiji', 'page'), 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'date', 'order' => 'DESC'));
+	$fixed = array(); $fresh = array(); $old = array();
+	foreach ($posts as $p) {
+		$dg = get_post_meta($p->ID, 'nz_dg', true);
+		$dg = $dg ? json_decode($dg, true) : null;
+		if (!$dg && !($p->post_type === 'nz_kiji' && nz_cat($p) === 'daigaku')) continue;
+		$path = nz_post_path($p);
+		if (!$dg) {
+			$mt = '大学別・' . wp_trim_words($p->post_excerpt, 30, '…');
+			$fresh[] = array('/og/thumb/wp-' . $p->ID . '.jpg', esc_html(get_the_title($p)), esc_html($mt), $path);
+		} elseif ($p->post_type === 'page' && (int) $dg['order'] < 2) {
+			$fixed[(int) $dg['order']] = array($dg['img'], $dg['hl'], $dg['mt'], $path);
+		} else {
+			$old[(int) $dg['order']] = array($dg['img'], $dg['hl'], $dg['mt'], $path);
+		}
+	}
+	ksort($fixed); ksort($old);
+	$h = '';
+	foreach (array_merge(array_values($fixed), $fresh, array_values($old)) as $x) {
+		$h .= '<a class="fi" href="' . esc_attr($x[3]) . '"><img src="' . esc_attr($x[0]) . '" alt="" width="640" height="336" loading="lazy"><span class="hl">' . $x[1] . '</span><span class="mt">' . $x[2] . '</span></a>';
+	}
+	return $h;
 }

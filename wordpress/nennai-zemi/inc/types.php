@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) exit;
 /* 分類（スラッグは今のサイトの c の値と同じにする） */
 function nz_terms() {
 	return array(
-		'nz_kiji_cat'  => array('gokui' => '極意', 'giho' => '考具', 'jiji' => '時事', 'column' => 'コラム', 'tebiki' => '手引き'),
+		'nz_kiji_cat'  => array('gokui' => '極意', 'giho' => '考具', 'jiji' => '時事', 'column' => 'コラム', 'tebiki' => '手引き', 'daigaku' => '大学別'),
 		'nz_asobu_cat' => array('gakubu' => '学部', 'shindan' => '診断'),
 	);
 }
@@ -29,7 +29,7 @@ function nz_register_types() {
 			'name' => '記事', 'singular_name' => '記事', 'menu_name' => '記事', 'add_new' => '記事を書く', 'add_new_item' => '新しい記事を書く',
 			'edit_item' => '記事を編集', 'all_items' => '記事の一覧', 'search_items' => '記事を探す', 'not_found' => '記事はまだありません',
 		),
-		'description' => '「記事」タブに並ぶもの（極意・考具・時事・コラム・手引き）',
+		'description' => '「記事」タブに並ぶもの（極意・考具・時事・コラム・手引き・大学別）',
 		'menu_position' => 4, 'menu_icon' => 'dashicons-media-document',
 	));
 	register_post_type('nz_asobu', $common + array(
@@ -48,13 +48,13 @@ add_action('init', 'nz_register_types');
 
 /* 種類（極意・考具…）をはじめから用意しておく */
 add_action('init', function () {
-	if (get_option('nz_terms_v') === '1') return;
+	if (get_option('nz_terms_v') === '2') return;
 	foreach (nz_terms() as $tax => $list) {
 		foreach ($list as $slug => $name) {
 			if (!term_exists($slug, $tax)) wp_insert_term($name, $tax, array('slug' => $slug));
 		}
 	}
-	update_option('nz_terms_v', '1');
+	update_option('nz_terms_v', '2');
 }, 20);
 
 /* 記事の種類（スラッグ）。遊ぶの「診断」は、トップの一覧では今まで通り gakubu として扱う */

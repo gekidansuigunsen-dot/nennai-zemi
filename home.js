@@ -37,13 +37,13 @@
   function head(p){if(F[p])return F[p][1];var it=by[p];return it.c==='gakubu'?'<span class="wb">'+it.t.split(' ')[0]+'って</span><span class="wb">何するところ？</span>':it.t;}
   function meta(p){var it=by[p],r=POP.indexOf(p);return '<span class="mt">'+(r>=0?'<b>いま'+(r+1)+'位</b>・':'')+NZ_CAT[it.c]+'・'+it.m+(seen.indexOf(p)>=0?'<span class="rd">読んだ</span>':'')+'</span>';}
   function item(p,small,i){var nw=F[p]&&F[p][2]?'<span class="nw">NEW</span>':'';
-    var img='<img src="'+cover(p)+'" alt="" width="960" height="504" loading="'+(i<2?'eager':'lazy')+'">';
+    var img='<img src="'+cover(p)+'" alt="" width="960" height="504" loading="'+(i<2&&/^\/kiji/.test(location.pathname)?'eager':'lazy')+'">';
     return small?'<a class="fi sm" href="'+p+'">'+img+'<span><span class="hl">'+nw+head(p)+'</span>'+meta(p)+'</span></a>'
                 :'<a class="fi" href="'+p+'">'+img+'<span class="hl">'+nw+head(p)+'</span>'+meta(p)+'</a>';}
 
   // ホーム：人気1位を大きく、続いて新着、人気の残り
   var NEWS=Object.keys(F).filter(function(p){return F[p][2];});
-  function rank(list){document.getElementById('rank').innerHTML=list.slice(0,5).map(function(p,i){return '<a href="'+p+'"><span class="n">'+(i+1)+'</span><img src="'+cover(p)+'" alt="" width="960" height="504" loading="'+(i<2?'eager':'lazy')+'"><span><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+by[p].m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}).join('');}
+  function rank(list){document.getElementById('rank').innerHTML=list.slice(0,5).map(function(p,i){return '<a href="'+p+'"><span class="n">'+(i+1)+'</span><img src="'+cover(p)+'" alt="" width="960" height="504" loading="'+(i<2?'eager':'lazy')+'"'+(i<1?' fetchpriority="high"':'')+'><span><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+by[p].m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}).join('');}
   rank(POP);
   // 直近7日の実数で並べ替え（取れなければ上の並びのまま）
   if(window.fetch)fetch('/api/popular').then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.paths)return;var l=d.paths.filter(function(p){return by[p]&&p!=='/shindan'&&p!=='/hondana/';});if(l.length>=5){POP=l.slice(0,5);rank(POP);}}).catch(function(){});
@@ -110,10 +110,13 @@
   var tabs=['home','read','gakubu','tokuten','shindan'];
   var PATH={home:'/',read:'/kiji',gakubu:'/asobu',tokuten:'/tokuten',shindan:'/shindan-annai'};
   var AL={top:'home',profile:'home',gokui:'read',jiji:'read',news:'read',soudan:'tokuten',asobu:'gakubu',jiten:'gakubu',kiji:'read',giho:'read',column:'read','shindan-annai':'shindan'};
+  // キーワード辞典（143KB）は「遊ぶ」タブを開いたとき（またはページを読み終えて少したってから）に読む
+  var kwL=false;function loadKw(){if(kwL)return;kwL=true;['/kw/data.js?v=3','/kw/cols.js?v=2','/kw/dict.js?v=12'].forEach(function(u){var e=document.createElement('script');e.src=u;e.async=false;document.body.appendChild(e);});}
+  addEventListener('load',function(){setTimeout(loadKw,4000);});
   function go(t,push){var o=t,chip={gokui:'gokui',jiji:'jiji',giho:'giho',column:'column'}[t];if(AL[t])t=AL[t];if(tabs.indexOf(t)<0)t='home';if(chip&&cur!==chip){cur=chip;render();}var title='';
     [].forEach.call(document.querySelectorAll('.pane'),function(p){var on=p.getAttribute('data-tab')===t;p.classList.toggle('on',on);if(on)title=p.getAttribute('data-title');});
     [].forEach.call(document.querySelectorAll('.tabbar button'),function(b){var on=b.getAttribute('data-tab')===t;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');});
-    document.getElementById('tbt').textContent=title;document.body.classList.toggle('on-home',t==='home');
+    document.getElementById('tbt').textContent=title;if(t==='gakubu')loadKw();document.body.classList.toggle('on-home',t==='home');
     var u=o==='profile'?'/#profile':PATH[t]+(chip?'?c='+chip:'');
     if(push)history.pushState(null,'',u);else if(push===0)history.replaceState(null,'',u+(t==='gakubu'?location.search:''));
     document.title=TT[t]?TT[t]+'｜年内入試攻略まるごとゼミ':HT;var cl=document.querySelector('link[rel=canonical]');if(cl)cl.href='https://nennainyushi.com'+PATH[t];

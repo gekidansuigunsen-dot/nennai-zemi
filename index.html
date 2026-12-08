@@ -13,8 +13,8 @@
 <meta name="theme-color" content="#cfe8f2">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap"></noscript>
 <link rel="stylesheet" href="style.css?v=3">
 <link rel="stylesheet" href="/app.css?v=pc1">
 <link rel="stylesheet" href="/kw/dict.css?v=11">
@@ -27,7 +27,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:image" content="https://nennainyushi.com/og.jpg?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://nennainyushi.com/#website", "name": "年内入試攻略まるごとゼミ", "alternateName": "総合型選抜9年選手運営の「年内入試攻略まるごとゼミ」", "url": "https://nennainyushi.com/", "description": "年内入試（総合型選抜・公募推薦など）に関するアレやコレ、ここに全部あります。総合型選抜9年選手が運営する年内入試のポータルサイトです。", "inLanguage": "ja", "publisher": {"@id": "https://nennainyushi.com/#org"}}, {"@type": "Organization", "@id": "https://nennainyushi.com/#org", "name": "年内入試攻略まるごとゼミ", "url": "https://nennainyushi.com/", "logo": "https://nennainyushi.com/favicon.png", "founder": {"@id": "https://nennainyushi.com/about#person"}}, {"@type": "Person", "@id": "https://nennainyushi.com/about#person", "name": "総合型選抜9年選手", "url": "https://nennainyushi.com/about", "description": "総合型選抜専門塾のトップ講師として8年勤務。1,000人以上の授業を行い、合格をサポート。", "sameAs": ["https://note.com/sougougataao", "https://x.com/ningentoha0724", "https://www.threads.com/@sougougatao"]}]}</script>
-<style>/* 全ページ共通の一番下の行（© ／ 運営者情報 ／ プライバシーポリシー ／ お問い合わせ） */.nzf{clear:both;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 0;max-width:1080px;margin:28px auto 0;padding:16px 18px 6px;border-top:1px solid rgba(127,127,127,.32);font:500 12.5px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif;letter-spacing:.03em;color:inherit;text-align:center;opacity:.78}.nzf small{flex-basis:100%;font-size:12.5px}.nzf a+a::before{content:"／";margin:0 .4em;opacity:.55}.nzf a{color:inherit!important;text-decoration:none!important;white-space:nowrap}.nzf a:hover{text-decoration:underline!important}.nzf{margin:8px 16px 0;padding:14px 12px;border:0;border-radius:14px;background:rgba(255,255,255,.8);color:#2a2f3a;opacity:1}</style>
+<style>/* 全ページ共通の一番下の行（© ／ 運営者情報 ／ プライバシーポリシー ／ お問い合わせ） */.nzf{clear:both;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 0;max-width:1080px;margin:28px auto 0;padding:16px 18px 6px;border-top:1px solid rgba(127,127,127,.32);font:500 12.5px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif;letter-spacing:.03em;color:inherit;text-align:center;opacity:.78}.nzf small{flex-basis:100%;font-size:12.5px}.nzf a+a::before{content:"／";margin:0 .4em;opacity:.55}.nzf a{color:inherit!important;text-decoration:none!important;white-space:nowrap}.nzf a:hover{text-decoration:underline!important}.nzf{margin:8px 16px 0;padding:14px 12px;border:0;border-radius:14px;background:rgba(255,255,255,.8);color:#2a2f3a;opacity:1}@media (min-width:1024px){.nzf{max-width:1160px;margin:28px auto 0;padding:16px 24px;border-radius:24px}}</style>
 </head>
 <body>
 <canvas id="sumi" aria-hidden="true"></canvas>
@@ -73,7 +73,7 @@
     <div class="fd"><!-- 「遊ぶ」タブの入口。遊べるものが増えたら .play-g に1枚足す -->
       <div class="play-g">
         <button type="button" class="play-t" data-scroll="#gakubu-dict"><span class="im kd-st" id="kdtile"></span><span class="k" id="kdtilek">言葉の地図</span><b>キーワード辞典</b><small>言葉をたどって、となりの分野へ</small></button>
-        <button type="button" class="play-t" data-scroll="#facn"><span class="im kd-st pt-art" id="pt-fac" style="--gA:#ffd36b;--gB:#ff7a59;--gC:#7ad6a8;--gD:#ff9ab8;--gBase:#e0644a"><span class="pt-cv"><img src="/og/cover/keizai.jpg" alt=""><img src="/og/cover/shinri.jpg" alt=""><img src="/og/cover/kango.jpg" alt=""></span></span><span class="k">学部ごとに</span><b>学部別の攻略法</b><small>学ぶ中身・読む本・面接で聞かれること</small></button>
+        <button type="button" class="play-t" data-scroll="#facn"><span class="im kd-st pt-art" id="pt-fac" style="--gA:#ffd36b;--gB:#ff7a59;--gC:#7ad6a8;--gD:#ff9ab8;--gBase:#e0644a"><span class="pt-cv"><img loading="lazy" src="/og/cover/keizai.jpg" alt=""><img loading="lazy" src="/og/cover/shinri.jpg" alt=""><img loading="lazy" src="/og/cover/kango.jpg" alt=""></span></span><span class="k">学部ごとに</span><b>学部別の攻略法</b><small>学ぶ中身・読む本・面接で聞かれること</small></button>
         <a class="play-t" href="/shindan"><span class="im kd-st pt-art" style="--gA:#5cf0ff;--gB:#5c7aff;--gC:#a05cff;--gD:#5cffc0;--gBase:#2338b0"><span class="pt-qz" aria-hidden="true"><span class="pt-qn">Q3<em> / 16</em></span><span class="pt-bar"><i></i></span><span class="pt-qt">「なんで？」と思ったら、まずどうする？</span><span class="pt-op">数字やデータを探す</span><span class="pt-op">いろんな人に聞いてまわる</span><span class="pt-op">実験して、自分で確かめる</span></span></span><span class="k">16問・約3分</span><b>学部診断</b><small>あなたに近い学部が分かる</small></a>
       </div><p class="lead2p" style="margin-top:14px">学部が変われば、求められる人物像も、小論文で問われることも変わります。学ぶ中身・読んでおきたい本・面接で聞かれることを、学部ごとにまとめました。</p><p class="facn" id="facn"></p><div class="fgrid2" id="fac"></div><button type="button" class="ffold" id="ffold"></button><!-- 総合型選抜キーワード辞典（/kw/dict.js が描く） --><div id="gakubu-dict"></div><p class="lead2p" style="margin-top:14px"><a href="/kw/" style="text-underline-offset:3px">分野ごとの言葉の一覧（895語）を見る →</a></p></div>
   </section>
@@ -85,11 +85,11 @@
           <p class="k">LINEを友だち追加するだけ</p>
           <h2 aria-label="豪華3つの特典"><span class="g" aria-hidden="true">豪華</span><em aria-hidden="true">3</em><span class="t" aria-hidden="true">つの特典</span></h2>
           <div class="tk-props" aria-hidden="true">
-            <span class="pb b1"><img src="/hondana/covers/waseda-sils.jpg" alt="" width="480" height="680"></span>
-            <span class="pb b2"><img src="/hondana/covers/icu.jpg" alt="" width="480" height="680"></span>
-            <span class="pb b3"><img src="/hondana/covers/keio-hou.jpg" alt="" width="480" height="680"></span>
-            <span class="pb b4"><img src="/og/yoyaku/0.webp" alt="" width="560" height="792"></span>
-            <span class="pz"><small>ZOOM</small><img src="/favicon.png" alt="" width="64" height="64"><b>40<i>分</i></b><span>無料相談</span></span>
+            <span class="pb b1"><img loading="lazy" src="/hondana/covers/waseda-sils.jpg" alt="" width="480" height="680"></span>
+            <span class="pb b2"><img loading="lazy" src="/hondana/covers/icu.jpg" alt="" width="480" height="680"></span>
+            <span class="pb b3"><img loading="lazy" src="/hondana/covers/keio-hou.jpg" alt="" width="480" height="680"></span>
+            <span class="pb b4"><img loading="lazy" src="/og/yoyaku/0.webp" alt="" width="560" height="792"></span>
+            <span class="pz"><small>ZOOM</small><img loading="lazy" src="/favicon.png" alt="" width="64" height="64"><b>40<i>分</i></b><span>無料相談</span></span>
           </div>
           <p class="tk-zero">3つとも、<b>0</b>円。</p>
         </div>
@@ -103,7 +103,7 @@
       </div>
       <section class="tk-item" id="tk1">
         <p class="tk-no"><b>特典1</b>あなたの志望学部の攻略の手引き</p>
-        <a class="fi" href="/hondana/"><img src="/og/cover/hondana.jpg?v=2" alt="攻略の手引きの表紙5冊（慶應義塾大学 法学部、早稲田大学 国際教養学部、国際基督教大学 教養学部、立教大学 社会学部、中央大学 経済学部）" width="960" height="504" style="aspect-ratio:1200/630"><span class="hl"><span class="nw">無料</span>攻略の手引き 本棚</span><span class="mt">慶應・早稲田・ICU・立教・明治ほか、いま渡せる14冊</span></a>
+        <a class="fi" href="/hondana/"><img loading="lazy" src="/og/cover/hondana.jpg?v=2" alt="攻略の手引きの表紙5冊（慶應義塾大学 法学部、早稲田大学 国際教養学部、国際基督教大学 教養学部、立教大学 社会学部、中央大学 経済学部）" width="960" height="504" style="aspect-ratio:1200/630"><span class="hl"><span class="nw">無料</span>攻略の手引き 本棚</span><span class="mt">慶應・早稲田・ICU・立教・明治ほか、いま渡せる14冊</span></a>
         <p class="lead2p"><b style="color:var(--ink)">あなたが受ける大学・学部・学科・受験方式の詳しい攻略の手引きを渡します。</b><br>志望校、志望学部・学科、受験方式の3つをLINEで送るだけ。出願資格や日程から、書類・小論文・面接の対策まで、その方式に必要なことを1冊にまとめてお渡しします。本棚にない大学・学部・方式も作ります。</p>
       </section>
       <section class="tk-item" id="tk2">
@@ -113,7 +113,7 @@
       </section>
       <section class="tk-item" id="tk3">
         <p class="tk-no"><b>特典3</b>Zoom 40分無料相談</p>
-        <div class="tk-zm"><img src="/favicon.png" alt="" width="64" height="64"><p><b>総合型選抜9年選手</b>と<br>1対1で40分</p></div>
+        <div class="tk-zm"><img loading="lazy" src="/favicon.png" alt="" width="64" height="64"><p><b>総合型選抜9年選手</b>と<br>1対1で40分</p></div>
         <p class="lead2p">志望校選び、書類、面接のことなど、何でも相談できます。保護者の方も一緒に参加できます。</p>
       </section>
       <a class="bigbtn ln" href="#" data-line style="margin:22px 0 18px">LINEで3つとも受け取る →</a>
@@ -237,7 +237,7 @@
   <!-- 診断 -->
   <section class="pane" data-tab="shindan" data-title="診断">
     <div class="fd">
-      <a class="fi" href="/shindan"><img src="/og/thumb/shindan.jpg?v=2" alt="" style="aspect-ratio:480/252"><span class="hl"><span class="nw">3分</span>あなたにぴったり学部診断</span><span class="mt">16問・約3分。25の学部系統から、あなたに近い学部が分かる</span></a>
+      <a class="fi" href="/shindan"><img loading="lazy" src="/og/thumb/shindan.jpg?v=2" alt="" style="aspect-ratio:480/252"><span class="hl"><span class="nw">3分</span>あなたにぴったり学部診断</span><span class="mt">16問・約3分。25の学部系統から、あなたに近い学部が分かる</span></a>
       <p class="lead2p">直感で答えてください。好きなこと、腹が立つこと、つい手が伸びるもの。その「考え方のクセ」から、あなたに近い学部を出します。まだ攻略ページがない学部も出ます。</p>
       <a class="bigbtn" href="/shindan">診断をはじめる →</a>
       <p class="lead2p" style="margin:16px 0 4px;font-weight:800;color:var(--ink)">診断のあとに読む</p>
@@ -265,10 +265,7 @@
 </aside>
 
 <script src="/catalog.js?v=c6"></script>
-<script src="/home.js?v=c12"></script>
-<script src="/kw/data.js?v=3" defer></script>
-<script src="/kw/cols.js?v=2" defer></script>
-<script src="/kw/dict.js?v=12" defer></script>
+<script src="/home.js?v=c14"></script>
 <script src="/script.js"></script>
 <script src="/line.js"></script>
 <script src="/t.js?v=2" defer></script>

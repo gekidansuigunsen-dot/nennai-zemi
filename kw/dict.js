@@ -23,9 +23,11 @@
   function chips(gi){return G[gi].w.map(function(i){var w=KW[i];return '<button type="button" class="kd-chip'+(w[1]===3?' s3':'')+'" data-i="'+i+'">'+esc(w[0])+'</button>';}).join('');}
   function norm(s){return String(s).normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96);}).replace(/[\s・＝=＆&（）()「」『』、。\-ー]/g,'');}
   var NT=KW.map(function(w){return norm(w[0]);});
-  /* コラムとのつながり（/kw/cols.js） */
-  var COL={};(window.KCOL||[]).forEach(function(c){c.w.forEach(function(t){(COL[t]=COL[t]||[]).push(c);});});
-  function cols(t){var L=COL[t];if(!L)return '';return '<h4>この言葉とつながるコラム</h4>'+L.map(function(c){return '<a class="kd-col" href="'+c.p+'"><img src="/og/thumb/'+c.th+'.jpg" alt="" loading="lazy"><span><small>COLUMN</small><b>'+esc(c.t)+'</b></span><i aria-hidden="true">→</i></a>';}).join('');}
+  /* 記事とのつながり（/kw/cols.js）。題名・表紙・種類は catalog.js（NZ）から */
+  var ART={};(window.NZ||[]).forEach(function(a){ART[a.p]=a;});var CAT=window.NZ_CAT||{};
+  var COL={};(window.KCOL||[]).forEach(function(c){if(!ART[c.p])return;c.w.forEach(function(t){(COL[t]=COL[t]||[]).push(c.p);});});
+  function artCard(pth){var a=ART[pth];return '<a class="kd-col" href="'+a.p+'"><img src="/og/thumb/'+a.th+'.jpg" alt="" loading="lazy"><span><small>'+esc(CAT[a.c]||'記事')+'</small><b>'+esc(a.t)+'</b></span><i aria-hidden="true">→</i></a>';}
+  function cols(t){var L=COL[t];if(!L)return '';return '<h4>この言葉とつながる記事</h4>'+L.map(artCard).join('');}
 
   /* ---------- 入口（C 地図が表紙） ---------- */
   box.innerHTML='<section class="kd kd-c" aria-label="総合型選抜キーワード辞典">'+
@@ -94,14 +96,37 @@
   document.getElementById('kdopen').onclick=function(){open(cfc);};
   tabs.onclick=function(e){var b=e.target.closest('button');if(!b)return;cfc=+b.dataset.g;mini();};
   more.onclick=function(){allOpen=!allOpen;chipsEl.classList.toggle('open',allOpen);more.textContent=allOpen?'たたむ':'ぜんぶ見る（'+G[cfc].w.length+'語）';};
-  /* 検索：用語に含まれるもの → 説明に含まれるもの の順 */
-  var q=document.getElementById('kdq'),res=document.getElementById('kdres');
-  q.addEventListener('input',function(){var s=norm(q.value);if(!s){res.hidden=true;res.innerHTML='';return;}
-    var a=[],b=[];KW.forEach(function(w,i){if(NT[i].indexOf(s)>=0)a.push(i);else if(norm(w[3]).indexOf(s)>=0)b.push(i);});
-    a.sort(function(x,y){return (NT[x].indexOf(s)?1:0)-(NT[y].indexOf(s)?1:0)||KW[y][1]-KW[x][1];});
-    var L=a.concat(b).slice(0,8);
-    res.innerHTML=L.length?L.map(function(i){var w=KW[i];return '<button type="button" data-i="'+i+'"><span><b>'+esc(w[0])+'</b><i style="'+pal(w[2])+'">'+esc(G[w[2]].n)+'</i></span><small>'+esc(w[3])+'</small></button>';}).join('')+(a.length+b.length>8?'<p>ほか '+(a.length+b.length-8)+'語。もう少しくわしく入れてみて。</p>':''):'<p>見つかりませんでした。別の言い方でさがしてみて。</p>';
-    res.hidden=false;});
+  /* 検索：用語 → 言いかえ（KW[5]）→ 説明 の順に点をつける。分野名・記事も出す。0件なら近い言葉を出し、何が0件だったかを記録する。 */
+  var q=document.getElementById('kdq'),res=document.getElementById('kdres'),NK=KW.map(function(w){return (w[5]||'').split(' ').map(norm);}),ND=KW.map(function(w){return norm(w[3]);}),logged={},lt;
+  function bi(s){var o={};for(var i=0;i<s.length-1;i++)o[s.substr(i,2)]=1;if(s.length===1)o[s]=1;return o;}
+  function near(s){var B=bi(s),n=Object.keys(B).length,sc=[];KW.forEach(function(w,i){var t=NT[i]+' '+NK[i].join(' '),h=0;for(var k in B)if(t.indexOf(k)>=0)h++;if(h)sc.push([h/n+(w[1]/30),i]);});
+    sc.sort(function(x,y){return y[0]-x[0];});return sc.filter(function(x){return x[0]>=.5;}).slice(0,6).map(function(x){return x[1];});}
+  function search(s){var sc=[];KW.forEach(function(w,i){var t=NT[i],v=0;
+      if(t===s)v=100;else if(t.indexOf(s)===0)v=80;else if(t.indexOf(s)>=0)v=60;
+      if(v<60)NK[i].forEach(function(k){if(!k)return;if(k===s)v=Math.max(v,55);else if(s.length>=2&&(k.indexOf(s)>=0||(k.length>=2&&k.length>s.length*.66&&s.indexOf(k)>=0)))v=Math.max(v,40);});
+      if(!v&&s.length>=2&&ND[i].indexOf(s)>=0)v=20;
+      if(v)sc.push([v+w[1],i]);});
+    sc.sort(function(x,y){return y[0]-x[0];});return sc.map(function(x){return x[1];});}
+  function wbtn(i){var w=KW[i];return '<button type="button" data-i="'+i+'"><span><b>'+esc(w[0])+'</b><i style="'+pal(w[2])+'">'+esc(G[w[2]].n)+'</i></span><small>'+esc(w[3])+'</small></button>';}
+  function log(s,n){if(logged[s]||s.length<1)return;logged[s]=1;try{var id=Math.random().toString(36).slice(2,12)+Date.now().toString(36);
+    fetch('/api/hit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({t:'q',id:id,q:q.value.trim().slice(0,40),n:n})}).catch(function(){});}catch(e){}}
+  function run(){var raw=q.value.trim(),s=norm(raw);clearTimeout(lt);if(!s){res.hidden=true;res.innerHTML='';return;}
+    var L=search(s),gs=G.filter(function(g){return norm(g.n).indexOf(s)>=0||(s.length>=2&&norm(g.k).indexOf(s)>=0);}),
+      AR=(window.NZ||[]).filter(function(a){return a.c!=='gakubu'&&(norm(a.t+a.h+(a.q||'')).indexOf(s)>=0);}).map(function(a){return a.p;});
+    L.slice(0,6).forEach(function(i){(COL[KW[i][0]]||[]).forEach(function(p){if(AR.indexOf(p)<0)AR.push(p);});});
+    var h='';
+    if(gs.length)h+='<div class="kd-rg">'+gs.map(function(g){return '<button type="button" data-g="'+g.i+'" style="'+pal(g.i)+'">分野「'+esc(g.n)+'」の言葉 '+g.w.length+'語 →</button>';}).join('')+'</div>';
+    var arH=AR.length?'<h5>記事 <small>'+AR.length+'本</small></h5><div class="kd-ra">'+AR.slice(0,4).map(artCard).join('')+'</div>':'';
+    if(L.length){h+='<h5>言葉 <small>'+L.length+'語</small></h5>'+L.slice(0,5).map(wbtn).join('')+arH;
+      if(L.length>5)h+=(arH?'<h5>ほかの言葉</h5>':'')+'<div class="kd-rmore" hidden>'+L.slice(5,40).map(wbtn).join('')+'</div><button type="button" class="kd-rm">ほかの'+(Math.min(L.length,40)-5)+'語も見る</button>';}
+    else h+=arH;
+    if(!L.length&&!gs.length){var nr=near(s);h='<p class="kd-r0">「'+esc(raw)+'」の言葉は、まだ辞典にありません。<br>リクエストとして記録しました。'+(nr.length?'近い言葉はこちら。':'かわりに、こんな言葉から歩いてみて。')+'</p>'+(nr.length?nr:G[0].w.slice(0,3)).map(wbtn).join('')+(AR.length?'<h5>記事</h5><div class="kd-ra">'+AR.slice(0,4).map(artCard).join('')+'</div>':'');}
+    res.innerHTML=h;res.hidden=false;
+    lt=setTimeout(function(){log(s,L.length);},1500);}
+  q.addEventListener('input',run);
+  res.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.classList.contains('kd-rm')){b.previousElementSibling.hidden=false;b.remove();e.stopPropagation();return;}
+    if(b.dataset.g){e.stopPropagation();cfc=+b.dataset.g;mini();tabs.querySelector('[data-g="'+cfc+'"]').scrollIntoView({block:'nearest',inline:'center'});cm.scrollIntoView({behavior:'smooth',block:'center'});}});
   mini();
   /* コラムなどから /?kw=言葉#gakubu で来たら、その言葉の地図をひらく */
   var kq=(location.search.match(/[?&]kw=([^&]+)/)||[])[1];

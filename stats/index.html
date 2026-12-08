@@ -161,6 +161,15 @@ h1{font-size:24px;font-weight:600;letter-spacing:.08em;margin:2px 0 2px}
     </div>
 
     <div class="card">
+      <h2>キーワード辞典の検索</h2>
+      <p class="note">学部別攻略法タブの辞典で打たれた言葉です。0件だった言葉は、辞典に足す候補です（12月8日から記録）。</p>
+      <h3>0件だった言葉</h3>
+      <ul class="rows" id="kwZero"></ul>
+      <h3>よく検索された言葉</h3>
+      <ul class="rows" id="kwTop"></ul>
+    </div>
+
+    <div class="card">
       <h2>日ごとの訪問</h2>
       <p class="note">直近30日。棒にふれると数字が出ます。</p>
       <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
@@ -329,6 +338,12 @@ h1{font-size:24px;font-weight:600;letter-spacing:.08em;margin:2px 0 2px}
     var tl = order.filter(function(k){ return TB[k]; }).map(function(k){ return {name: TAB[k], v: TB[k].visits, n: TB[k].n}; });
     rows($('topTabs'), tl, tl.length ? Math.max.apply(null, tl.map(function(r){return r.v})) : 0, function(r){ return '<b>' + fmtN(r.v) + '</b> 人（' + fmtN(r.n) + '回）'; });
     navList2(['guide'], 'navGuide', function(r){ var h = (r.target.match(/#.*/) || [''])[0]; return GUIDE[h] || pageName(r.target); });
+
+    var kw = d.kw || {zero: [], top: []};
+    var kz = kw.zero.map(function(x){ return {name: x.q, v: x.c}; });
+    rows($('kwZero'), kz, kz.length ? kz[0].v : 0, function(r){ return '<b>' + fmtN(r.v) + '</b> 回'; });
+    var kt = kw.top.map(function(x){ return {name: x.q, v: x.c, h: x.hits}; });
+    rows($('kwTop'), kt, kt.length ? kt[0].v : 0, function(r){ return '<b>' + fmtN(r.v) + '</b> 回 ・ ' + (r.h ? r.h + '語ヒット' : '0件'); });
 
     chart(d.daily, d.today);
 

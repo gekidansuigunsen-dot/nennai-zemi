@@ -50,6 +50,13 @@ add_filter('show_admin_bar', '__return_false');
 remove_action('wp_head', 'print_emoji_detection_script', 7);
 remove_action('wp_print_styles', 'print_emoji_styles');
 
+/* WordPress標準のフィード（/feed/ など）は使わないので 404 にする */
+foreach (array('do_feed', 'do_feed_rdf', 'do_feed_rss', 'do_feed_rss2', 'do_feed_atom', 'do_feed_rss2_comments', 'do_feed_atom_comments') as $nz_f) {
+	add_action($nz_f, function () { status_header(404); nocache_headers(); exit; }, 1);
+}
+remove_action('wp_head', 'feed_links', 2);
+remove_action('wp_head', 'feed_links_extra', 3);
+
 /* テーマを有効にしたとき：URLの形、計測の表 */
 add_action('after_switch_theme', function () {
 	if (!get_option('permalink_structure')) update_option('permalink_structure', '/%postname%/');

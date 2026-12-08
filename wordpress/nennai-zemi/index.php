@@ -1,7 +1,9 @@
 <?php
-/* 見つからないページなど */
+/* 見つからないページなど。サイトのページはすべて raw.php / article.php で出すので、ここに来るもの
+   （WordPress標準のサンプルページ、カテゴリー一覧など）は検索に載らないよう 404 にする */
 if (!defined('ABSPATH')) exit;
-status_header(is_404() ? 404 : 200);
+status_header(404);
+nocache_headers();
 ?><!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ページが見つかりません｜年内入試攻略まるごとゼミ</title><meta name="robots" content="noindex">

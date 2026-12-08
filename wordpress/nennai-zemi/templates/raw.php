@@ -9,12 +9,17 @@ $head = get_post_meta($id, 'nz_head', true);
 $body = preg_replace('/^\s*<!-- wp:html -->\s*|\s*<!-- \/wp:html -->\s*$/', '', $post->post_content);
 /* トップのタブのURL（/kiji など）は、タブごとの題名にする */
 if ($id === (int) get_option('page_on_front')) {
-	$tabs = array('/kiji' => '記事', '/asobu' => '遊ぶ', '/tokuten' => '無料特典', '/shindan-annai' => '診断');
+	$tabs = (array) get_option('nz_tabs', array());
 	$p = nz_norm(nz_request_path());
 	if (isset($tabs[$p])) {
-		$t = $tabs[$p] . '｜年内入試攻略まるごとゼミ';
-		$head = preg_replace('#<title>.*?</title>#s', '<title>' . esc_html($t) . '</title>', $head, 1);
-		$head = preg_replace('#<link rel="canonical" href="[^"]*">#', '<link rel="canonical" href="' . esc_url(home_url($p)) . '">', $head, 1);
+		$t = esc_attr($tabs[$p][0] . '｜年内入試攻略まるごとゼミ');
+		$d = esc_attr($tabs[$p][1]);
+		$u = esc_url('https://nennainyushi.com' . $p);
+		$head = preg_replace('#<title>.*?</title>#s', '<title>' . $t . '</title>', $head, 1);
+		$head = preg_replace('#(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*#', '${1}' . $t, $head);
+		$head = preg_replace('#(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*#', '${1}' . $d, $head);
+		$head = preg_replace('#(<link rel="canonical" href=")[^"]*#', '${1}' . $u, $head, 1);
+		$head = preg_replace('#(<meta property="og:url" content=")[^"]*#', '${1}' . $u, $head, 1);
 	}
 }
 header('Content-Type: text/html; charset=utf-8');

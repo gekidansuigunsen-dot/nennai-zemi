@@ -98,10 +98,19 @@ function nz_import_pages() {
 			update_option('page_on_front', $id);
 		}
 	}
+	/* 前に取り込んだページで、今のサイトからなくなった（URLが変わった）ものはゴミ箱へ */
+	$paths = array_column($data['pages'], 'path');
+	$old = get_posts(array('post_type' => array('nz_kiji', 'nz_asobu', 'page'), 'post_status' => 'any', 'numberposts' => -1, 'meta_key' => 'nz_src', 'fields' => 'ids'));
+	$gone = 0;
+	foreach ($old as $oid) {
+		if (get_post_meta($oid, 'nz_raw', true) === '1' && !in_array(get_post_meta($oid, 'nz_path', true), $paths, true)) { wp_trash_post($oid); $gone++; }
+	}
 	update_option('nz_catalog_src', $data['catalog'], false);
+	update_option('nz_tabs', isset($data['tabs']) ? $data['tabs'] : array());
+	update_option('nz_fac_old', isset($data['fac']) ? $data['fac'] : array());
 	delete_transient('nz_pathmap');
 	delete_transient('nz_catalog');
-	return sprintf('完了。新しく %d 本、上書き %d 本。', $made, $upd);
+	return sprintf('完了。新しく %d 本、上書き %d 本、なくなったページ %d 本はゴミ箱へ。', $made, $upd, $gone);
 }
 
 /* 2) ファイル */

@@ -4,7 +4,8 @@ if (!defined('ABSPATH')) exit;
 
 /* トップのタブのURL（どれもトップのページを出す） */
 function nz_tab_paths() {
-	return array('/kiji', '/asobu', '/tokuten', '/shindan-annai');
+	$t = get_option('nz_tabs');
+	return $t ? array_keys($t) : array('/kiji', '/asobu', '/tokuten', '/shindan-annai');
 }
 
 /* URL → 投稿ID の表 */
@@ -52,7 +53,15 @@ add_filter('do_parse_request', function ($do, $wp) {
 		$to = $m[1] === '' ? '/' : $m[1] . (isset($m[2]) && $m[2] ? '/' : '');
 		if (isset($map[nz_norm($to)])) { wp_redirect(home_url(nz_post_path($map[nz_norm($to)])), 301); exit; }
 	}
-	if (in_array($key, nz_tab_paths(), true)) $key = '/';
+	/* 学部ページの旧URL（/hou など）は /gakubu/hou へ、/gakubu は「遊ぶ」タブへ */
+	if (preg_match('#^/([a-z]+)(?:\.html|/)?$#', $path, $m) && in_array($m[1], (array) get_option('nz_fac_old', array()), true)) {
+		wp_redirect(home_url('/gakubu/' . $m[1]), 301); exit;
+	}
+	if (preg_match('#^/gakubu(/|/index\.html)?$#', $path)) { wp_redirect(home_url('/asobu'), 301); exit; }
+	if (in_array($key, nz_tab_paths(), true)) {
+		if ($path !== $key) { wp_redirect(home_url($key), 301); exit; }
+		$key = '/';
+	}
 
 	if (!isset($map[$key])) return $do;
 	$GLOBALS['nz_routed'] = $map[$key];

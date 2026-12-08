@@ -112,10 +112,15 @@ for f in files:
         continue
     static.append([f, os.path.getsize(os.path.join(ROOT, f))])
 
+# トップのタブのURLの題名・説明と、学部ページの旧URL（functions/_middleware.js から）
+mw = read('functions/_middleware.js')
+tabs = js_obj(re.search(r'const TABS = (\{.*?\n\});', mw, re.S).group(1)) if 'const TABS' in mw else {}
+fac = re.findall(r"'([a-z]+)'", re.search(r'const FAC = new Set\(\[(.*?)\]\)', mw).group(1)) if 'const FAC' in mw else []
+
 ref = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
 os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, 'pages.json'), 'w', encoding='utf-8') as fo:
-    json.dump({'ref': ref, 'catalog': cat, 'pages': pages}, fo, ensure_ascii=False)
+    json.dump({'ref': ref, 'catalog': cat, 'tabs': tabs, 'fac': fac, 'pages': pages}, fo, ensure_ascii=False)
 with open(os.path.join(OUT, 'static.json'), 'w', encoding='utf-8') as fo:
     json.dump({'ref': ref, 'repo': 'gekidansuigunsen-dot/nennai-zemi', 'files': static}, fo, ensure_ascii=False)
 print('ページ', len(pages), '／ファイル', len(static), '（%.1fMB）' % (sum(s for _, s in static) / 1e6), '／', ref[:7])

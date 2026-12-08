@@ -31,6 +31,14 @@ function nz_page_cache_headers() {
 	header('Cache-Control: public, max-age=0, s-maxage=600, must-revalidate');
 }
 
+/* 確認用の初期ドメインで表のページを開いたら本番へ（検索で同じページが2つ並ばないように）。
+   管理画面・ログイン中のプレビューはそのまま使える */
+add_action('template_redirect', function () {
+	if (substr(nz_req_host(), -12) !== '.stars.ne.jp' || is_user_logged_in() || is_preview()) return;
+	wp_redirect('https://' . NZ_HOST . (isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/'), 301);
+	exit;
+}, 0);
+
 require NZ_DIR . '/inc/types.php';
 require NZ_DIR . '/inc/router.php';
 require NZ_DIR . '/inc/api.php';

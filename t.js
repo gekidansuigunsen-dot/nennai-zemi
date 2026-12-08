@@ -31,6 +31,8 @@
 
   // LINE・Zoom相談ボタンと、サイト内の案内リンクのクリック
   var TOPTAB = function (el) { var pn = el.closest('.pane'); return pn ? pn.getAttribute('data-tab') : ''; };
+  // トップ（アプリ型）はタブごとにURLが変わる（/kiji など）が、押した記録はトップ「/」としてまとめる
+  var APP = !!document.querySelector('.pane[data-tab]');
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
@@ -54,7 +56,7 @@
       if (tl) target = '/#' + tl;
       else { try { var u = new URL(href, location.href); target = u.host === location.host ? (u.pathname + u.hash) : u.hostname; } catch (er) { target = href; } }
     }
-    send({ t: 'c', id: id, sid: sid, p: location.pathname, k: kind, g: target.slice(0, 200) }, true);
+    send({ t: 'c', id: id, sid: sid, p: APP ? '/' : location.pathname, k: kind, g: target.slice(0, 200) }, true);
   }, true);
 
   // トップ（アプリ型）で開かれたタブ。タブを替えてもページは読み込み直さないので、ここで数える
@@ -66,7 +68,7 @@
       var t = on ? on.getAttribute('data-tab') : '';
       if (!t || t === lastTab) return;
       lastTab = t;
-      send({ t: 'c', id: id, sid: sid, p: location.pathname, k: 'tab', g: t }, false);
+      send({ t: 'c', id: id, sid: sid, p: '/', k: 'tab', g: t }, false);
     };
     var mo = new MutationObserver(seeTab);
     for (var i = 0; i < panes.length; i++) mo.observe(panes[i], { attributes: true, attributeFilter: ['class'] });

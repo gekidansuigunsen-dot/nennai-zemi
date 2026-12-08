@@ -15,9 +15,9 @@ const SITE = '年内入試攻略まるごとゼミ';
 const SLUG = { 0: 'manabi', 1: 'shakai', 2: 'business', 3: 'kokusai', 4: 'shinri', 5: 'keizai', 6: 'seiji', 7: 'jinbun', 8: 'kankyo', 9: 'shukyo', 10: 'iryo', 11: 'fukushi', 12: 'geijutsu', 13: 'media', 14: 'tetsugaku', 15: 'joho', 16: 'horitsu', 17: 'kyoiku', 18: 'machi', 19: 'machi' };
 const NAME = { machi: 'まちづくり・観光' };
 const FAC = { // 分野 → 学部ページ（KG の3列目に無いものも足す）
-  shakai: ['/shakai', '社会学部'], business: ['/keiei', '経営学部'], kokusai: ['/kokusai', '国際系学部'], shinri: ['/shinri', '心理学部'],
-  keizai: ['/keizai', '経済学部'], seiji: ['/hou', '法学部'], iryo: ['/kango', '看護学部'], fukushi: ['/fukushi', '社会福祉学部'],
-  joho: ['/ds', 'データサイエンス学部'], horitsu: ['/hou', '法学部'], kyoiku: ['/kyoiku', '教育学部'], geijutsu: ['/design', 'デザイン学部'], machi: ['/kenchiku', '建築学部'],
+  shakai: ['/gakubu/shakai', '社会学部'], business: ['/gakubu/keiei', '経営学部'], kokusai: ['/gakubu/kokusai', '国際系学部'], shinri: ['/gakubu/shinri', '心理学部'],
+  keizai: ['/gakubu/keizai', '経済学部'], seiji: ['/gakubu/hou', '法学部'], iryo: ['/gakubu/kango', '看護学部'], fukushi: ['/gakubu/fukushi', '社会福祉学部'],
+  joho: ['/gakubu/ds', 'データサイエンス学部'], horitsu: ['/gakubu/hou', '法学部'], kyoiku: ['/gakubu/kyoiku', '教育学部'], geijutsu: ['/gakubu/design', 'デザイン学部'], machi: ['/gakubu/kenchiku', '建築学部'],
 };
 const ORDER = ['manabi', 'shakai', 'business', 'kokusai', 'shinri', 'keizai', 'seiji', 'horitsu', 'kyoiku', 'iryo', 'fukushi', 'joho', 'media', 'kankyo', 'jinbun', 'tetsugaku', 'shukyo', 'geijutsu', 'machi'];
 
@@ -28,7 +28,7 @@ ORDER.forEach(s => groups[s].words.sort((a, b) => KW[b][1] - KW[a][1] || a - b))
 const where = i => SLUG[KW[i][2]];
 const anchor = i => 'w' + i;
 const termHref = (i, from) => (where(i) === from ? '' : '/kw/' + where(i)) + '#' + anchor(i);
-const mapHref = t => '/?kw=' + encodeURIComponent(t) + '#gakubu';
+const mapHref = t => '/asobu?kw=' + encodeURIComponent(t);
 const stars = n => '★'.repeat(n) + '<span class="off">' + '★'.repeat(3 - n) + '</span>';
 const today = new Date().toISOString().slice(0, 10);
 
@@ -175,7 +175,7 @@ ORDER.forEach((s, gi) => {
 <h1>総合型選抜キーワード辞典<small>小論文・面接・志望理由書で使える${N}語</small></h1>
 <p class="lead">小論文のテーマ、面接で聞かれる時事、志望理由書で書きたい学問の話。そこで使える言葉を、${ORDER.length}の分野に分けて${N}語集めました。どれも、ひと言で言える短い説明つきです。</p>
 <p class="note">言葉を知っているだけでは合格しません。大事なのは、その言葉で自分の経験や問いを説明できることです。まず★★★の言葉から、自分の体験とつなげて読んでみてください。</p>
-<div class="btns"><a class="btn" href="/#gakubu">言葉の地図・4択で遊ぶ →</a><a class="btn ghost" href="/shindan">学部診断をする</a></div>
+<div class="btns"><a class="btn" href="/asobu">言葉の地図・4択で遊ぶ →</a><a class="btn ghost" href="/shindan">学部診断をする</a></div>
 <h2>分野から探す<small>${ORDER.length}分野・${N}語</small></h2>
 <ul class="cards">
 ${ORDER.map(s => { const g = groups[s]; return `<li><a href="/kw/${s}"><b>${esc(g.name)}</b><span class="c">${g.words.length}語</span><small>${g.words.slice(0, 3).map(i => esc(KW[i][0])).join('・')} など</small></a></li>`; }).join('\n')}

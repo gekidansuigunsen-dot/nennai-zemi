@@ -24,7 +24,7 @@
   var s=document.createElement('section');s.className='kwc';s.setAttribute('aria-label','この記事とつながる言葉');
   s.innerHTML='<span class="en">KEYWORD DICTIONARY</span><h2>この記事とつながる言葉</h2><p class="l">押すと「総合型選抜キーワード辞典」の言葉の地図が開きます。となりの言葉へ、ほかの分野へ、たどってみてください。</p><ul>'+
     L.map(function(t){var w=by[t];return '<li><a href="/?kw='+encodeURIComponent(t)+'#gakubu"><span><b>'+esc(t)+'</b><small>'+esc(w[3])+'</small></span><i aria-hidden="true">→</i></a></li>';}).join('')+
-    '</ul><a class="all" href="/#gakubu">キーワード辞典をひらく（'+KW.length+'語）→</a>';
+    '</ul><a class="all" href="/asobu">キーワード辞典をひらく（'+KW.length+'語）→</a>';
   var f=document.querySelector('footer.end')||document.querySelector('footer');
   if(f)f.parentNode.insertBefore(s,f);else document.body.appendChild(s);
 })();

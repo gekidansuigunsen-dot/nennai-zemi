@@ -139,7 +139,7 @@
     if(tk)tk.textContent=KW.length+'語・'+G.length+'分野';
 }
   document.addEventListener('click',function(e){var b=e.target.closest('[data-scroll]');if(!b)return;var x=document.querySelector(b.getAttribute('data-scroll'));if(x)x.scrollIntoView({behavior:'smooth',block:'start'});});
-  /* コラムなどから /?kw=言葉#gakubu で来たら、その言葉の地図をひらく */
+  /* コラムなどから /asobu?kw=言葉 で来たら、その言葉の地図をひらく */
   var kq=(location.search.match(/[?&]kw=([^&]+)/)||[])[1];
   if(kq){try{kq=decodeURIComponent(kq.replace(/\+/g,' '));}catch(e){}var ki=-1;KW.forEach(function(w,i){if(w[0]===kq)ki=i;});if(ki>=0)open(null,ki);}
 })();

@@ -5,9 +5,9 @@
   var F={
     '/column/kodo':['column-kodo','行動経済学入門「黒真珠の値段は、だれが決めた？」',1],
     '/column/atarashii':['column-atarashii','コラム「新しい教育」',1],
-    '/design':['design','学部別「デザイン学部って何するところ？」',1],
-    '/hoiku':['hoiku','学部別「こども・保育学部って何するところ？」',1],
-    '/yakugaku':['yakugaku','学部別「薬学部って何するところ？」',1],
+    '/gakubu/design':['design','学部別「デザイン学部って何するところ？」',1],
+    '/gakubu/hoiku':['hoiku','学部別「こども・保育学部って何するところ？」',1],
+    '/gakubu/yakugaku':['yakugaku','学部別「薬学部って何するところ？」',1],
     '/jiji/kodomo':['jiji-kodomo2','時事解説「子どもの貧困編」',1],
     '/jiji/jinko':['jiji-jinko2','時事解説「人口減少・少子化編」',1],
     '/jiji/kiko':['jiji-kiko','時事解説「気候の今をデータで知ろう」',1],
@@ -29,7 +29,7 @@
     '/giho/interview':['giho-interview','インタビューの技法',0],
     '/giho/presentation':['giho-presentation','プレゼンの技法',0]
   };
-  var POP=['/gokui/shibou','/keizai','/giho/dokusho','/jiji/ai','/giho/hyotei'];
+  var POP=['/gokui/shibou','/gakubu/keizai','/giho/dokusho','/jiji/ai','/giho/hyotei'];
   var FAC=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan';});
   var seen=NZ_SEEN||[];
   [].forEach.call(document.querySelectorAll('[data-line]'),function(a){a.href=NZ_LINE;a.target='_blank';a.rel='noopener';});
@@ -55,7 +55,7 @@
   var jrow=document.getElementById('jrow');
   if(jrow)jrow.innerHTML=JJ.filter(function(j){return by[j[0]];}).map(function(j){var p=j[0];return '<a class="js-c" href="'+p+'"><img src="'+cover(p)+'" alt="" width="960" height="504" loading="lazy"><b>'+head(p).replace(/^時事解説「(.*)」$/,'$1')+'</b><small>'+by[p].m+'・'+j[1]+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></a>';}).join('')+'<a class="js-c js-more" href="/jiji/"><span>時事解説を<br>すべて見る</span></a>';
   // 記事：「新着記事」の棚（トップのカタログ catalog.js に載った日＝公開日。新しい記事はここの先頭に足す）
-  var NW=[['/design','2026/12/08'],['/hoiku','2026/12/07'],['/yakugaku','2026/12/07'],['/jiji/kodomo','2026/12/07'],['/jiji/gender','2026/12/06'],['/jiji/jinko','2026/12/06'],['/column/ai','2026/12/06'],['/giho/logic','2026/12/05']];
+  var NW=[['/gakubu/design','2026/12/08'],['/gakubu/hoiku','2026/12/07'],['/gakubu/yakugaku','2026/12/07'],['/jiji/kodomo','2026/12/07'],['/jiji/gender','2026/12/06'],['/jiji/jinko','2026/12/06'],['/column/ai','2026/12/06'],['/giho/logic','2026/12/05']];
   var nrow=document.getElementById('nrow');
   if(nrow)nrow.innerHTML=NW.filter(function(j){return by[j[0]];}).map(function(j){var p=j[0];return '<a class="js-c" href="'+p+'"><img src="'+cover(p)+'" alt="" width="960" height="504" loading="lazy"><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+j[1]+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></a>';}).join('');
   // 記事：1列の大きな表紙のフィード＋絞り込み
@@ -102,7 +102,7 @@
       fb.innerHTML=open?'<span class="ff-t">学部の一覧をたたむ</span><span class="ff-a" aria-hidden="true">▲</span>':lab;
       if(!open){var t=fac.getBoundingClientRect().top+scrollY-90;scrollTo({top:t,behavior:'smooth'});}});}
   // 公開数：大きな明朝の見出し「14学部、公開中。」＋最新の学部への1行（FNEW の先頭。学部を公開したら先頭に足す）
-  var fl=document.getElementById('facn'),FNEW=['/design','/hoiku','/yakugaku'].map(function(p){return by[p];}).filter(Boolean);
+  var fl=document.getElementById('facn'),FNEW=['/gakubu/design','/gakubu/hoiku','/gakubu/yakugaku'].map(function(p){return by[p];}).filter(Boolean);
   var ARW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
   if(fl){var nw=FNEW[0];fl.className='facn vc';fl.innerHTML='<span class="fn-big"><mark class="fn-mk"><em>'+FAC.length+'</em>学部</mark>、<br>公開中。</span><span class="fn-sub">ぼかしてある'+FSOON.length+'学部も、準備しています。</span>'+(nw?'<a class="fn-new" href="'+nw.p+'"><i>NEW</i>最新：'+nw.t+ARW+'</a>':'');}
 

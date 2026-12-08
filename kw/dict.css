@@ -138,26 +138,16 @@ html.kdm-lock,html.kdm-lock body{overflow:hidden}
   .kdm-info{flex:0 0 380px;margin:0;overflow-y:auto}
 }
 
-/* 「遊ぶ」タブ（診断・辞典をまとめる。遊べるものが増えたら .play-g に1枚足す） */
-.pane[data-tab="shindan"] .fd.play{display:block}
-.play-lead{margin:0 0 18px;font-family:var(--f-min);font-size:1.12rem;font-weight:600;line-height:1.9;letter-spacing:.06em}
-.play-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.play-t{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}
-.play-t .im{position:relative;display:block;width:100%;aspect-ratio:4/3;border-radius:18px;overflow:hidden;margin-bottom:8px;box-shadow:0 8px 24px -10px rgba(20,23,31,.35)}
+/* 「遊ぶ」タブの入口（辞典・学部別の攻略法・学部診断。遊べるものが増えたら .play-g に1枚足す） */
+.play-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 30px}
+.play-t{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer;min-width:0}
+.play-t .im{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;margin-bottom:7px;box-shadow:0 8px 22px -10px rgba(20,23,31,.35)}
 .play-t .im img{width:100%;height:100%;object-fit:cover}
-.play-t .k{font-size:.66rem;font-weight:700;letter-spacing:.1em;color:#6b7280}
-.play-t b{font-family:var(--f-min);font-size:1rem;font-weight:600;line-height:1.45;letter-spacing:.03em}
-.play-t small{font-size:.72rem;line-height:1.6;color:var(--ink-2)}
-.play-t .im i{position:absolute;transform:translate(-50%,-50%);font-style:normal;white-space:nowrap;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.16);color:#fff;font-family:var(--f-min);font-size:.7rem;font-weight:600;animation:kdFloat 6s ease-in-out infinite alternate}
-.pane[data-tab="shindan"] .kd{margin-top:44px}
-.play-after{margin:40px 0 4px!important;font-weight:800;color:var(--ink)}
-.kd-teaser{display:block;width:100%;margin:40px 0 0;padding:22px 20px;border:1px solid rgba(20,23,31,.14);border-radius:20px;background:#fff;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
-.kd-teaser .en{display:block;font-family:var(--f-lat);font-size:.7rem;letter-spacing:.3em;color:#6b7280}
-.kd-teaser b{display:block;margin:4px 0 12px;font-family:var(--f-min);font-size:1.3rem;font-weight:600;letter-spacing:.06em}
-.kd-teaser .ws{display:flex;flex-wrap:wrap;gap:6px}
-.kd-teaser .ws i{font-style:normal;padding:4px 11px;border-radius:999px;border:1px solid rgba(20,23,31,.14);font-family:var(--f-min);font-size:.82rem}
-.kd-teaser u{display:inline-block;margin-top:14px;font-size:.82rem;font-weight:700;text-decoration:none;border-bottom:1px solid currentColor}
+.play-t .k{font-size:.6rem;font-weight:700;letter-spacing:.06em;color:#6b7280}
+.play-t b{font-family:var(--f-min);font-size:.9rem;font-weight:600;line-height:1.4;letter-spacing:.02em}
+.play-t small{font-size:.64rem;line-height:1.55;color:var(--ink-2)}
+.play-t .im i{position:absolute;transform:translate(-50%,-50%);font-style:normal;white-space:nowrap;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.16);color:#fff;font-family:var(--f-min);font-size:.6rem;font-weight:600;animation:kdFloat 6s ease-in-out infinite alternate}
 @media (min-width:1024px){
-  .play-lead{font-size:1.4rem}
-  .play-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+  .play-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:48px}
+  .play-t b{font-size:1.05rem}.play-t small{font-size:.74rem}.play-t .k{font-size:.68rem}.play-t .im i{font-size:.74rem;padding:3px 9px}
 }

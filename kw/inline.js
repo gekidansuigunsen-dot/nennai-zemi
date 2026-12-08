@@ -1,5 +1,5 @@
 /* 記事・学部ページの本文に出てくるキーワード辞典の言葉を、押せるようにする。
-   押すと下から説明が出て、そのまま辞典の「言葉の地図」（/?kw=言葉#shindan）へ進める。
+   押すと下から説明が出て、そのまま辞典の「言葉の地図」（/?kw=言葉#gakubu）へ進める。
    読みやすさのため：1ページで同じ言葉は最初の1回だけ、1段落に2語まで、1ページ18語まで。見出し・リンク・ボタン・図の注記などは対象外。
    データは /kw/data.js。この順で読み込む：data.js → inline.js（defer）。 */
 (function(){
@@ -55,7 +55,7 @@
   var sh=document.createElement('div');sh.id='kwi-sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','キーワード辞典');
   document.body.appendChild(sh);
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function href(t){return '/?kw='+encodeURIComponent(t)+'#shindan';}
+  function href(t){return '/?kw='+encodeURIComponent(t)+'#gakubu';}
   function show(t){var w=KW[by[t]];
     sh.innerHTML='<div class="in"><div class="tp">KEYWORD<i>'+esc(KG[w[2]][1])+'</i><button type="button" class="x" aria-label="閉じる">×</button></div><h3>'+esc(w[0])+'</h3><p>'+esc(w[3])+'</p>'+
       (w[4].length?'<div class="nx"><span>つながる言葉</span>'+w[4].slice(0,4).map(function(x){return '<a href="'+href(KW[x][0])+'">'+esc(KW[x][0])+'</a>';}).join('')+'</div>':'')+

@@ -1,4 +1,4 @@
-/* 「遊ぶ」タブの #gakubu-dict に「総合型選抜キーワード辞典」を描く。
+/* 「遊ぶ」タブ（もとの学部別攻略法タブ）の #gakubu-dict に「総合型選抜キーワード辞典」を描く。
    データは /kw/data.js（KG=分野、KW=言葉。つながりは言葉の番号）。言葉や分野を足すときは data.js を作り直す。
    入口はRYOさんが選んだ「C 地図が表紙」：分野タブ＋浮かぶ言葉の地図＋その分野の言葉ぜんぶ＋検索。
    言葉を押すと「言葉の地図」が全画面で開き、となりの言葉・となりの分野へたどれる。 */
@@ -128,17 +128,16 @@
     if(b.classList.contains('kd-rm')){b.previousElementSibling.hidden=false;b.remove();e.stopPropagation();return;}
     if(b.dataset.g){e.stopPropagation();cfc=+b.dataset.g;mini();tabs.querySelector('[data-g="'+cfc+'"]').scrollIntoView({block:'nearest',inline:'center'});cm.scrollIntoView({behavior:'smooth',block:'center'});}});
   mini();
-  /* 「遊ぶ」タブの入口の1枚と、学部別攻略法タブの入口に、言葉を浮かべる */
+  /* 「遊ぶ」タブの入口の1枚に、言葉を浮かべる */
   var S3=[];KW.forEach(function(w,i){if(w[1]===3&&w[0].length<=6)S3.push(i);});var d0=Math.floor(Date.now()/864e5);
   function pick(n,o){var r=[];for(var k=0;k<n;k++)r.push(S3[(d0*7+o+k*37)%S3.length]);return r;}
   var tile=document.getElementById('kdtile');
   if(tile){tile.setAttribute('style',pal(d0%G.length));var TP=[[30,16],[70,30],[34,46],[68,62],[32,76],[66,90]];
     tile.innerHTML=pick(6,0).map(function(i,k){return '<i style="left:'+TP[k][0]+'%;top:'+TP[k][1]+'%;animation-delay:-'+k*.9+'s">'+esc(KW[i][0])+'</i>';}).join('');
     var tk=document.getElementById('kdtilek');if(tk)tk.textContent=KW.length+'語・'+G.length+'分野';
-    document.getElementById('kdgo').onclick=function(){box.scrollIntoView({behavior:'smooth',block:'start'});};}
-  var tz=document.getElementById('kdteaser');
-  if(tz)tz.innerHTML=pick(5,3).map(function(i){return '<i>'+esc(KW[i][0])+'</i>';}).join('')+'<i>ほか'+(KW.length-5)+'語</i>';
-  /* コラムなどから /?kw=言葉#shindan で来たら、その言葉の地図をひらく */
+}
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-scroll]');if(!b)return;var x=document.querySelector(b.getAttribute('data-scroll'));if(x)x.scrollIntoView({behavior:'smooth',block:'start'});});
+  /* コラムなどから /?kw=言葉#gakubu で来たら、その言葉の地図をひらく */
   var kq=(location.search.match(/[?&]kw=([^&]+)/)||[])[1];
   if(kq){try{kq=decodeURIComponent(kq.replace(/\+/g,' '));}catch(e){}var ki=-1;KW.forEach(function(w,i){if(w[0]===kq)ki=i;});if(ki>=0)open(null,ki);}
 })();

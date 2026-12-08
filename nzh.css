@@ -21,3 +21,20 @@
 .nzsum dd:last-of-type{background:linear-gradient(transparent 0,transparent 0)}
 .nzsum-line{margin:22px 0 0;font-size:14px;line-height:1.9;color:rgba(20,23,31,.8)}
 .nzsum-line a{color:#06a447;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* 全ページ共通の一番下の行（© ／ 運営者情報 ／ プライバシーポリシー ／ お問い合わせ） */
+.nzf{clear:both;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 0;max-width:1080px;margin:28px auto 0;padding:16px 18px 6px;border-top:1px solid rgba(127,127,127,.32);font:500 12.5px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif;letter-spacing:.03em;color:inherit;text-align:center;opacity:.78}
+.nzf small{flex-basis:100%;font-size:12.5px}
+.nzf a+a::before{content:"／";margin:0 .4em;opacity:.55}
+.nzf a{color:inherit!important;text-decoration:none!important;white-space:nowrap}
+.nzf a:hover{text-decoration:underline!important}
+/* 全ページ共通の執筆者の欄 */
+.nza{clear:both;position:relative;z-index:2;box-sizing:border-box;width:calc(100% - 32px);max-width:680px;margin:40px auto 28px;padding:18px 18px 16px;background:#fff;color:#14171f;border:1px solid rgba(20,23,31,.12);border-radius:14px;font-family:"Noto Sans JP","Hiragino Sans",sans-serif;text-align:left;letter-spacing:.02em}
+.nza-k{margin:0 0 10px!important;padding:0!important;font:700 11px/1 "Space Mono",monospace!important;letter-spacing:.22em!important;color:rgba(20,23,31,.55)!important}
+.nza-in{display:flex;gap:14px;align-items:flex-start}
+.nza-in img{flex:none;width:56px!important;height:56px!important;margin:0!important;border-radius:50%;object-fit:cover}
+.nza b{display:block;font-size:16px;font-weight:800;line-height:1.4;color:#14171f}
+.nza small{display:block;margin-top:2px;font-size:12px;color:rgba(20,23,31,.6)}
+.nza p{margin:10px 0 8px!important;font-size:13.5px!important;line-height:1.85!important;color:rgba(20,23,31,.82)!important;font-weight:500}
+.nza a{font-size:13px;font-weight:700;color:#14171f!important;text-decoration:underline;text-underline-offset:3px}
+.nza-d{margin:3px 0 0!important;font-size:12px!important;line-height:1.6!important;color:rgba(20,23,31,.6)!important}
+.nza-d span{display:block}

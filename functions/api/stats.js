@@ -39,7 +39,7 @@ async function handle({ request, env, waitUntil }) {
   const [tot, daily, pages, refs, devs, live, stay, titles, goals, goalPages, navs, depth, tabs] = await db.batch([
     db.prepare("SELECT COUNT(*) pv, COUNT(DISTINCT sid) visits, COALESCE(SUM(sec),0) tsec, SUM(CASE WHEN sec > 0 THEN 1 ELSE 0 END) nsec FROM views WHERE day >= ?").bind(since),
     db.prepare("SELECT day, COUNT(*) pv, COUNT(DISTINCT sid) visits, COALESCE(SUM(sec),0) tsec FROM views WHERE day >= ? GROUP BY day ORDER BY day").bind(chartSince),
-    db.prepare("SELECT g AS path, COUNT(*) pv, COUNT(DISTINCT sid) visits, COALESCE(AVG(NULLIF(sec,0)),0) avgsec, AVG(NULLIF(depth,0)) depth, SUM(depth >= 90) d90, SUM(depth > 0) dn FROM (SELECT *, CASE WHEN path GLOB '*[^A-Za-z0-9/_.-]*' THEN '(broken)' ELSE path END g FROM views WHERE day >= ?) t GROUP BY g ORDER BY pv DESC LIMIT 60").bind(since),
+    db.prepare("SELECT g AS path, COUNT(*) pv, COUNT(DISTINCT sid) visits, COALESCE(AVG(NULLIF(sec,0)),0) avgsec, AVG(NULLIF(depth,0)) depth, SUM(depth >= 90) d90, SUM(depth > 0) dn FROM (SELECT *, CASE WHEN path GLOB '*[^A-Za-z0-9/_.-]*' THEN '(broken)' WHEN path IN ('/hou','/keizai','/keiei','/shakai','/shinri','/kyoiku','/kokusai','/fukushi','/ds','/design','/hoiku','/kango','/kenchiku','/yakugaku') THEN '/gakubu' || path ELSE path END g FROM views WHERE day >= ?) t GROUP BY g ORDER BY pv DESC LIMIT 60").bind(since),
     db.prepare("SELECT ref, COUNT(DISTINCT sid) visits FROM views WHERE day >= ? AND ref != '' GROUP BY ref ORDER BY visits DESC LIMIT 15").bind(since),
     db.prepare("SELECT dev, COUNT(DISTINCT sid) visits FROM views WHERE day >= ? GROUP BY dev").bind(since),
     db.prepare("SELECT COUNT(DISTINCT sid) n FROM views WHERE last > ?").bind(now - 5 * 60000),

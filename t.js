@@ -31,6 +31,8 @@
 
   // LINE・Zoom相談ボタンと、サイト内の案内リンクのクリック
   var TOPTAB = function (el) { var pn = el.closest('.pane'); return pn ? pn.getAttribute('data-tab') : ''; };
+  // トップ（アプリ型）はタブごとにURLが変わる（/kiji など）が、押した記録はトップ「/」としてまとめる
+  var APP = !!document.querySelector('.pane[data-tab]');
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
@@ -38,7 +40,7 @@
     if (/(^|\/\/)(lin\.ee|line\.me)\//.test(href)) {
       kind = (a.closest('#soudan,#tk3') || /申し込|相談/.test(a.textContent)) ? 'zoom' : 'line';
       // トップはどこも「/」なので、押した場所（タブ・プロフィール）を残す
-      target = a.closest('#profile') ? 'profile' : a.closest('.pcs') ? 'side' : TOPTAB(a);
+      target = a.closest('#profile') ? 'profile' : a.closest('.nz-lc') ? 'lead' : a.closest('.pcs') ? 'side' : TOPTAB(a);
     } else {
       if (a.closest('.nz-next')) kind = 'next';
       else if (a.closest('.nz-mid')) kind = 'mid';
@@ -54,7 +56,7 @@
       if (tl) target = '/#' + tl;
       else { try { var u = new URL(href, location.href); target = u.host === location.host ? (u.pathname + u.hash) : u.hostname; } catch (er) { target = href; } }
     }
-    send({ t: 'c', id: id, sid: sid, p: location.pathname, k: kind, g: target.slice(0, 200) }, true);
+    send({ t: 'c', id: id, sid: sid, p: APP ? '/' : location.pathname, k: kind, g: target.slice(0, 200) }, true);
   }, true);
 
   // トップ（アプリ型）で開かれたタブ。タブを替えてもページは読み込み直さないので、ここで数える
@@ -66,7 +68,7 @@
       var t = on ? on.getAttribute('data-tab') : '';
       if (!t || t === lastTab) return;
       lastTab = t;
-      send({ t: 'c', id: id, sid: sid, p: location.pathname, k: 'tab', g: t }, false);
+      send({ t: 'c', id: id, sid: sid, p: '/', k: 'tab', g: t }, false);
     };
     var mo = new MutationObserver(seeTab);
     for (var i = 0; i < panes.length; i++) mo.observe(panes[i], { attributes: true, attributeFilter: ['class'] });
@@ -99,4 +101,27 @@
   addEventListener('pagehide', function () { stop(); flush(true); });
   addEventListener('pageshow', function (e) { if (e.persisted && !start) start = Date.now(); });
   setInterval(function () { if (start) flush(false); }, 30000);
+})();
+
+/* Google アナリティクス 4（測定ID G-DNP8R0SG1R、プロパティ「年内入試攻略まるごとゼミ」）
+   表示速度を落とさないよう、ページを読み終えて少したってから読む。
+   本番の nennainyushi.com だけで動かし、プレビュー・/stats・計測オフ（/stats/me/ で設定）の端末では読まない。
+   トップのタブ切り替え（URLが /kiji などに変わる）は、GA4の拡張計測機能がページビューとして数える。 */
+(function () {
+  try { if (localStorage.getItem('nz_notrack') === '1') return; } catch (e) {}
+  if (location.hostname !== 'nennainyushi.com') return;
+  if (/^\/stats(\/|$)/.test(location.pathname)) return;
+  var ID = 'G-DNP8R0SG1R';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', ID);
+  function load() {
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+  }
+  function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 1) })(load, { timeout: 3000 }); }
+  if (document.readyState === 'complete') setTimeout(later, 1500);
+  else addEventListener('load', function () { setTimeout(later, 1500); });
 })();

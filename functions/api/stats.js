@@ -55,6 +55,15 @@ async function handle({ request, env, waitUntil }) {
   titles.results.forEach(r => { titleOf[r.path] = r.title; });
   pages.results.forEach(p => { p.title = titleOf[p.path] || ''; });
 
+  // キーワード辞典で検索された言葉（表は最初の検索のときに作られるので、まだないこともある）
+  let kw = { zero: [], top: [] };
+  try {
+    const [z, t] = await db.batch([
+      db.prepare("SELECT q, COUNT(*) c FROM kwq WHERE day >= ? AND n = 0 GROUP BY q ORDER BY c DESC LIMIT 40").bind(since),
+      db.prepare("SELECT q, COUNT(*) c, MAX(n) hits FROM kwq WHERE day >= ? GROUP BY q ORDER BY c DESC LIMIT 30").bind(since),
+    ]);
+    kw = { zero: z.results, top: t.results };
+  } catch (e) { /* まだ検索がない */ }
   const out = {
     days, since, today: jstDay(now),
     totals: tot.results[0],
@@ -70,6 +79,7 @@ async function handle({ request, env, waitUntil }) {
     navs: navs.results,
     depth: depth.results[0],
     tabs: tabs.results,
+    kw: kw,
   };
   waitUntil(cache.put(ck, new Response(JSON.stringify(out), { headers: { 'Cache-Control': 'max-age=120' } })));
   return json(out);

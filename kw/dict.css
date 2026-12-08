@@ -41,6 +41,16 @@
 .kd-res small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:.72rem;color:var(--ink-2);margin-top:2px}
 .kd-res i,.kd-nx button i,.kdm-info .fb{font-style:normal;font-size:.58rem;font-weight:700;color:#fff;border-radius:999px;padding:1px 8px;background:var(--fc)}
 .kd-res p{margin:0;padding:11px 16px;font-size:.74rem;color:var(--ink-2)}
+.kd-res h5{margin:0;padding:12px 16px 4px;font-size:.66rem;font-weight:700;letter-spacing:.16em;color:var(--ink-2);border-top:1px solid rgba(20,23,31,.07)}
+.kd-res h5:first-child{border-top:0}
+.kd-res h5 small{display:inline;margin:0 0 0 6px;font-weight:500;letter-spacing:.04em}
+.kd-rg{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 4px}
+.kd-res .kd-rg button{width:auto;padding:7px 14px;border:0;border-radius:999px;background:var(--fc);color:#fff;font-size:.78rem;font-weight:700}
+.kd-res .kd-rm{text-align:center;font-size:.78rem;font-weight:700;color:var(--ink);background:rgba(20,23,31,.04)}
+.kd-ra{padding:4px 10px 10px}
+.kd-ra .kd-col{margin:6px 0 0}
+.kd-ra .kd-col img{width:48px;height:48px}
+.kd-res .kd-r0{padding:16px 16px 8px;font-size:.84rem;line-height:1.8;color:var(--ink)}
 
 /* その分野の言葉、ぜんぶ */
 .kd-all h3{margin:28px 0 2px;font-family:var(--f-min);font-size:1.12rem;font-weight:600;letter-spacing:.08em}

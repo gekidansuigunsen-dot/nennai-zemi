@@ -37,7 +37,9 @@ window.NZ = [
   { p: '/gakubu/kango', t: '看護学部', h: '深夜2時、君ならどうする？ 看護ならではの問い。', m: '約12分', c: 'gakubu', th: 'kango', tg: 'kodomo,kokoro' },
   { p: '/gakubu/yakugaku', t: '薬学部', h: 'グレープフルーツジュースで薬を飲んではいけないのは、なぜ？ 薬学ならではの問い。', m: '約18分', c: 'gakubu', th: 'yakugaku', tg: 'seido,kangaeru' },
   { p: '/gakubu/hoiku', t: 'こども・保育学部', h: '砂場のケンカ、すぐ止める？ 保育ならではの問い。', m: '約18分', c: 'gakubu', th: 'hoiku', tg: 'kodomo,kokoro' },
-  { p: '/gakubu/design', t: 'デザイン学部', h: 'エレベーターの「開」ボタン、迷わず押せる？ デザインならではの問い。', m: '約19分', c: 'gakubu', th: 'design', tg: 'kangaeru,ai' }
+  { p: '/gakubu/design', t: 'デザイン学部', h: 'エレベーターの「開」ボタン、迷わず押せる？ デザインならではの問い。', m: '約19分', c: 'gakubu', th: 'design', tg: 'kangaeru,ai' },
+  { p: '/gakubu/bun', t: '文学部', h: 'その小説の「語り手」、信じていい？ 文学部ならではの問い。', m: '約17分', c: 'gakubu', th: 'bun', tg: 'kangaeru,kaku' },
+  { p: '/gakubu/kanko', t: '観光学部', h: '行列の人気店、地元の人は並んでる？ 観光学ならではの問い。', m: '約17分', c: 'gakubu', th: 'kanko', tg: 'keizai,kankyo' }
 ];
 /* 記事のテーマ（各記事の tg に書く。先頭がいちばん近いテーマ）。記事の終わりの「テーマでつながる」（next.js）が使う */
 window.NZ_TG = {

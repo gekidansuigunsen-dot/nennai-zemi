@@ -108,7 +108,7 @@
 
   // タブの切り替え（#で覚えるので、戻るボタンで前のタブへ）
   var tabs=['home','read','gakubu','tokuten','shindan'];
-  var AL={top:'home',profile:'home',gokui:'read',jiji:'read',news:'read',soudan:'tokuten'};
+  var AL={top:'home',profile:'home',gokui:'read',jiji:'read',news:'read',soudan:'tokuten',asobu:'shindan',jiten:'shindan'};
   function go(t,push){var o=t,chip={gokui:'gokui',jiji:'jiji'}[t];if(AL[t])t=AL[t];if(tabs.indexOf(t)<0)t='home';if(chip&&cur!==chip){cur=chip;render();}var title='';
     [].forEach.call(document.querySelectorAll('.pane'),function(p){var on=p.getAttribute('data-tab')===t;p.classList.toggle('on',on);if(on)title=p.getAttribute('data-title');});
     [].forEach.call(document.querySelectorAll('.tabbar button'),function(b){var on=b.getAttribute('data-tab')===t;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');});

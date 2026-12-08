@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=3">
 <link rel="stylesheet" href="/app.css?v=pc1">
-<link rel="stylesheet" href="/kw/dict.css?v=7">
+<link rel="stylesheet" href="/kw/dict.css?v=8">
 <meta property="og:site_name" content="年内入試攻略まるごとゼミ">
 <meta property="og:url" content="https://nennai-zemi.pages.dev/">
 <meta property="og:image" content="https://nennai-zemi.pages.dev/og.jpg?v=2">
@@ -69,7 +69,7 @@
   </section>
   <!-- 学部 -->
   <section class="pane" data-tab="gakubu" data-title="学部別攻略法">
-    <div class="fd"><p class="lead2p" style="margin-top:14px">学部が変われば、求められる人物像も、小論文で問われることも変わります。学ぶ中身・読んでおきたい本・面接で聞かれることを、学部ごとにまとめました。</p><p class="facn" id="facn"></p><div class="fgrid2" id="fac"></div><button type="button" class="ffold" id="ffold"></button><!-- 総合型選抜キーワード辞典（/kw/dict.js が描く） --><div id="gakubu-dict"></div></div>
+    <div class="fd"><p class="lead2p" style="margin-top:14px">学部が変われば、求められる人物像も、小論文で問われることも変わります。学ぶ中身・読んでおきたい本・面接で聞かれることを、学部ごとにまとめました。</p><p class="facn" id="facn"></p><div class="fgrid2" id="fac"></div><button type="button" class="ffold" id="ffold"></button><!-- キーワード辞典は「遊ぶ」タブへ。ここには入口だけ（/kw/dict.js が言葉を入れる） --><button type="button" class="kd-teaser" data-tab-link="shindan"><span class="en">KEYWORD DICTIONARY</span><b>総合型選抜キーワード辞典</b><span class="ws" id="kdteaser"></span><u>「遊ぶ」タブでひらく →</u></button></div>
   </section>
   <!-- 無料特典 -->
   <section class="pane" data-tab="tokuten" data-title="無料特典">
@@ -228,13 +228,16 @@
     <p class="note">掲載している手引きの画像は、実際に作成した手引きの一部です。倍率などの数字は、各手引きの作成時点（2026年11月）のものです。</p>
     </article><!-- /tbk -->
   </section>
-  <!-- 診断 -->
-  <section class="pane" data-tab="shindan" data-title="診断">
-    <div class="fd">
-      <a class="fi" href="/shindan"><img src="/og/thumb/shindan.jpg?v=2" alt="" style="aspect-ratio:480/252"><span class="hl"><span class="nw">3分</span>あなたにぴったり学部診断</span><span class="mt">16問・約3分。25の学部系統から、あなたに近い学部が分かる</span></a>
-      <p class="lead2p">直感で答えてください。好きなこと、腹が立つこと、つい手が伸びるもの。その「考え方のクセ」から、あなたに近い学部を出します。まだ攻略ページがない学部も出ます。</p>
-      <a class="bigbtn" href="/shindan">診断をはじめる →</a>
-      <p class="lead2p" style="margin:16px 0 4px;font-weight:800;color:var(--ink)">診断のあとに読む</p>
+  <!-- 遊ぶ（診断・キーワード辞典。遊べるものが増えたら .play-g に1枚足す） -->
+  <section class="pane" data-tab="shindan" data-title="遊ぶ">
+    <div class="fd play">
+      <p class="play-lead">診断して、言葉をたどって。<br>考えるための、遊び場です。</p>
+      <div class="play-g">
+        <a class="play-t" href="/shindan"><span class="im"><img src="/og/thumb/shindan.jpg?v=2" alt=""></span><span class="k">16問・約3分</span><b>あなたにぴったり学部診断</b><small>25の学部系統から、あなたに近い学部が分かる</small></a>
+        <button type="button" class="play-t" id="kdgo"><span class="im kd-st" id="kdtile"></span><span class="k" id="kdtilek">言葉の地図</span><b>総合型選抜キーワード辞典</b><small>言葉をたどって、となりの分野へ</small></button>
+      </div>
+      <!-- 総合型選抜キーワード辞典（/kw/dict.js が描く） --><div id="gakubu-dict"></div>
+      <p class="lead2p play-after">診断のあとに読む</p>
       <div class="fgrid2" id="fac2"></div>
     </div>
   </section>
@@ -247,7 +250,7 @@
   <button data-tab="read"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5V20"/></svg>記事</button>
   <button data-tab="gakubu"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c2 2 10 2 12 0v-5M22 9v6"/></svg>学部別攻略法</button>
   <button data-tab="tokuten"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7C10 3 6 3 7 6c.5 1 5 1 5 1zm0 0c2-4 6-4 5-1-.5 1-5 1-5 1z"/></svg>無料特典</button>
-  <button data-tab="shindan"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/></svg>診断</button>
+  <button data-tab="shindan"><svg viewBox="0 0 24 24"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" stroke-width="2.6"/></svg>遊ぶ</button>
 </nav>
 <div class="pcs-foot">
 <a class="pcs-line" href="#" data-line><b>無料特典を受け取る</b><small>LINEで友だち追加</small></a>
@@ -256,10 +259,10 @@
 </aside>
 
 <script src="/catalog.js?v=c6"></script>
-<script src="/home.js?v=c8"></script>
+<script src="/home.js?v=c9"></script>
 <script src="/kw/data.js?v=3" defer></script>
 <script src="/kw/cols.js?v=2" defer></script>
-<script src="/kw/dict.js?v=8" defer></script>
+<script src="/kw/dict.js?v=9" defer></script>
 <script src="/script.js"></script>
 <script src="/line.js"></script>
 <script src="/t.js" defer></script>

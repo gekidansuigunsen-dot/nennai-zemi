@@ -154,7 +154,7 @@ h1{font-size:24px;font-weight:600;letter-spacing:.08em;margin:2px 0 2px}
       <ul class="rows" id="navGuide"></ul>
       <h3>記事タブの一覧から開かれた記事</h3>
       <ul class="rows" id="navFeed"></ul>
-      <h3>学部別攻略法・診断タブから開かれた学部</h3>
+      <h3>学部別攻略法・遊ぶタブから開かれた学部</h3>
       <ul class="rows" id="navFac"></ul>
       <h3>記事ページ下のタブバーから戻った先</h3>
       <ul class="rows" id="navBar"></ul>
@@ -230,7 +230,7 @@ h1{font-size:24px;font-weight:600;letter-spacing:.08em;margin:2px 0 2px}
   };
   var TITLES = {};
   var GUIDE = {'#read':'何から始めればいいか分からない','#gokui':'何から始めればいいか分からない','#shindan':'学部で迷っている','#gakubu':'学部で迷っている','#tokuten':'志望校はもう決まっている','#soudan':'プロに直接相談したい'};
-  var TAB = {home:'ホーム', read:'記事', gakubu:'学部別攻略法', tokuten:'無料特典', shindan:'診断', profile:'プロフィール'};
+  var TAB = {home:'ホーム', read:'記事', gakubu:'学部別攻略法', tokuten:'無料特典', shindan:'遊ぶ（診断・辞典）', profile:'プロフィール'};
   function pageName(p){
     var path = typeof p === 'string' ? p : p.path;
     if (NAMES[path]) return NAMES[path];

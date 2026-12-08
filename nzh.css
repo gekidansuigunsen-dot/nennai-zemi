@@ -41,3 +41,18 @@
 .nza a{grid-column:1/-1;justify-self:start;display:inline-block;margin-top:22px;padding:10px 20px;border:1px solid rgba(20,23,31,.8);border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;color:#14171f!important;text-decoration:none!important}
 .nza a:hover{background:#14171f;color:#fff!important}
 @media (max-width:480px){.nza{width:calc(100% - 32px);margin:56px auto 44px;padding:30px 22px 28px}.nza-in{grid-template-columns:56px 1fr;column-gap:14px}.nza-in img{width:56px!important;height:56px!important}.nza b{font-size:17px}.nza-d span{display:block;margin-left:0}}
+/* このテーマをまとめて読む（トピッククラスターの柱へのリンク。hub/link-clusters.js が入れる） */
+.nzp{clear:both;position:relative;z-index:2;box-sizing:border-box;width:calc(100% - 32px);max-width:680px;margin:64px auto 0;padding:30px 28px 26px;background:#fff;color:#14171f;border:1px solid rgba(20,23,31,.1);border-radius:18px;font-family:"Noto Sans JP","Hiragino Sans",sans-serif;text-align:left;letter-spacing:.02em}
+.nzp-k{margin:0 0 16px!important;padding:0!important;font:700 10.5px/1.4 "Noto Sans JP",sans-serif!important;letter-spacing:.24em!important;color:rgba(20,23,31,.5)!important}
+.nzp .nzp-p{display:block;padding:0 0 18px;border-bottom:1px solid rgba(20,23,31,.1);text-decoration:none!important;color:#14171f!important}
+.nzp .nzp-p b{display:block;font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-size:20px;font-weight:600;line-height:1.5;letter-spacing:.04em}
+.nzp .nzp-p b::after{content:" →";font-family:"Noto Sans JP",sans-serif;font-size:.8em}
+.nzp .nzp-p small{display:block;margin-top:4px;font-size:12.5px;line-height:1.7;color:rgba(20,23,31,.58)}
+.nzp ul{margin:14px 0 0!important;padding:0!important;list-style:none!important}
+.nzp li{margin:0!important;padding:0!important;list-style:none!important;border:0!important}
+.nzp li::before{content:none!important}
+.nzp li a{display:block;padding:9px 0;font-size:14px!important;line-height:1.7;font-weight:500;color:#14171f!important;text-decoration:none!important}
+.nzp li a::before{content:"―";margin-right:.6em;color:rgba(20,23,31,.35)}
+.nzp li a:hover{text-decoration:underline!important;text-underline-offset:3px}
+.nzp+.nza{margin-top:24px}
+@media (max-width:480px){.nzp{margin-top:48px;padding:26px 22px 22px}.nzp .nzp-p b{font-size:18px}}

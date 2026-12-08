@@ -27,3 +27,4 @@
 .nz-lc .nz-lc-av i{position:absolute;left:-2px;top:2px;padding:2px 6px;border-radius:5px;background:#14171f;color:#fff;font-style:normal;font-family:"Zen Kaku Gothic New",sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.08em}
 @container (max-width:262px){.nz-lc .nz-lc-h{font-size:14.5px}}
 @container (max-width:310px){.nz-lc .nz-lc-av{width:80px;height:84px}.nz-lc .nz-lc-av img{width:72px!important;height:72px!important}.nz-lc .nz-lc-av b{width:38px;height:38px;font-size:15px}}
+.nz-lc .nz-lc-btn.cal{background-color:#16130f}

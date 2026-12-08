@@ -28,7 +28,11 @@ function nz_import_page() {
 	<h2>2. 画像・CSS・JSなどのファイル</h2>
 	<p><?php echo (int) count($static['files']); ?>個（<?php echo esc_html(number_format(array_sum(array_column($static['files'], 1)) / 1e6, 1)); ?>MB）。数分かかります。この画面を開いたままにしてください。</p>
 	<p><button class="button button-primary" id="nz-static">ファイルを取り込む</button> <span id="nz-static-out"><?php echo $done ? '前回 ' . $done . '個まで済み' : ''; ?></span></p>
-	<h2>3. 集計ページの合言葉</h2>
+	<h2>3. 本番ドメインとつなぐ</h2>
+	<p>サーバーに追加した <?php echo esc_html(NZ_HOST); ?> の置き場所を、このWordPressにつなぎます（中身は同じものが両方のドメインで出ます）。</p>
+	<form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="nz_link"><?php wp_nonce_field('nz_link'); ?>
+	<button class="button">つなぐ</button> <?php echo esc_html((string) get_option('nz_link_msg', '')); ?></form>
+	<h2>4. 集計ページの合言葉</h2>
 	<p>/stats を開くときの合言葉です。管理画面にログインしていれば、合言葉なしでも見られます。</p>
 	<form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="nz_key"><?php wp_nonce_field('nz_key'); ?>
 	<input type="password" name="key" autocomplete="new-password"> <button class="button">保存</button> <?php echo get_option('nz_keyhash') ? '（設定済み）' : ''; ?></form>
@@ -56,6 +60,24 @@ add_action('admin_post_nz_key', function () {
 	wp_safe_redirect(admin_url('admin.php?page=nz-import'));
 	exit;
 });
+
+add_action('admin_post_nz_link', function () {
+	if (!current_user_can('manage_options') || !check_admin_referer('nz_link')) wp_die('no');
+	update_option('nz_link_msg', nz_link_domain(), false);
+	wp_safe_redirect(admin_url('admin.php?page=nz-import'));
+	exit;
+});
+
+/* 本番ドメインの公開フォルダ（/home/<id>/nennainyushi.com/public_html）を、このWordPressのフォルダへのリンクに置きかえる */
+function nz_link_domain() {
+	$wp = untrailingslashit(wp_normalize_path(realpath(ABSPATH)));
+	$root = dirname(dirname($wp)) . '/' . NZ_HOST . '/public_html';
+	if (is_link($root)) return 'つながっています（' . readlink($root) . '）';
+	if (!is_dir(dirname($root))) return '見つかりません：' . dirname($root);
+	if (!function_exists('symlink')) return 'このサーバーではリンクを作れません';
+	if (is_dir($root) && !@rename($root, $root . '_old_' . date('YmdHis'))) return '元のフォルダを動かせませんでした：' . $root;
+	return @symlink($wp, $root) ? 'つなぎました（' . $root . ' → ' . $wp . '）' : 'リンクを作れませんでした：' . $root;
+}
 
 /* 1) ページ */
 add_action('wp_ajax_nz_import_pages', function () {
@@ -124,9 +146,10 @@ add_action('wp_ajax_nz_import_static', function () {
 	$i = max(0, (int) ($_POST['from'] ?? 0));
 	$t0 = microtime(true); $bytes = 0; $err = 0;
 	while ($i < $total && microtime(true) - $t0 < 15 && $bytes < 6e6) {
-		list($f, $size) = $files[$i];
+		$f = $files[$i][0]; $size = (int) $files[$i][1]; $sum = isset($files[$i][2]) ? $files[$i][2] : '';
 		$dest = NZ_STATIC_DIR . '/' . $f;
-		if (!is_file($dest) || filesize($dest) !== (int) $size) {
+		$same = is_file($dest) && filesize($dest) === $size && (!$sum || substr(sha1_file($dest), 0, 12) === $sum);
+		if (!$same) {
 			$body = nz_fetch_static($st, $f);
 			if ($body === null) { $err++; }
 			else {

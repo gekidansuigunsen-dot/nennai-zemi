@@ -8,7 +8,7 @@
   wordpress/nennai-zemi/data/static.json  … そのまま置くファイル（画像・CSS・JSなど）の一覧
 mainに新しいページが入ったら、もう一度実行してテーマを入れ直し、管理画面の「取り込み」を押す。
 """
-import json, os, re, subprocess, sys
+import hashlib, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'wordpress', 'nennai-zemi', 'data')
@@ -128,7 +128,8 @@ static = []
 for f in files:
     if not f or f in used or f in SKIP or f.startswith(SKIP_DIR):
         continue
-    static.append([f, os.path.getsize(os.path.join(ROOT, f))])
+    _b = open(os.path.join(ROOT, f), 'rb').read()
+    static.append([f, len(_b), hashlib.sha1(_b).hexdigest()[:12]])
 
 # トップのタブのURLの題名・説明と、学部ページの旧URL（functions/_middleware.js から）
 mw = read('functions/_middleware.js')
@@ -141,4 +142,4 @@ with open(os.path.join(OUT, 'pages.json'), 'w', encoding='utf-8') as fo:
     json.dump({'ref': ref, 'catalog': cat, 'tabs': tabs, 'fac': fac, 'pages': pages}, fo, ensure_ascii=False)
 with open(os.path.join(OUT, 'static.json'), 'w', encoding='utf-8') as fo:
     json.dump({'ref': ref, 'repo': 'gekidansuigunsen-dot/nennai-zemi', 'files': static}, fo, ensure_ascii=False)
-print('ページ', len(pages), '／ファイル', len(static), '（%.1fMB）' % (sum(s for _, s in static) / 1e6), '／', ref[:7])
+print('ページ', len(pages), '／ファイル', len(static), '（%.1fMB）' % (sum(x[1] for x in static) / 1e6), '／', ref[:7])

@@ -5,6 +5,23 @@ if (!defined('ABSPATH')) exit;
 define('NZ_DIR', __DIR__);
 define('NZ_STATIC_DIR', WP_CONTENT_DIR . '/nz-static');
 define('NZ_LINE', 'https://lin.ee/QtevyPN');
+define('NZ_HOST', 'nennainyushi.com');
+
+/* 本番ドメイン（Cloudflare 経由）で開かれたときは、そのドメインのURLで動かす。
+   確認用の初期ドメイン（ss907831.stars.ne.jp）でもそのまま動くので、切り替えの前後どちらでも壊れない。 */
+function nz_req_host() { return strtolower(preg_replace('/:\d+$/', '', isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '')); }
+if (!empty($_SERVER['HTTP_CF_CONNECTING_IP'])) {
+	if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') $_SERVER['HTTPS'] = 'on';
+}
+if (nz_req_host() === 'www.' . NZ_HOST) {
+	header('Location: https://' . NZ_HOST . (isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/'), true, 301);
+	exit;
+}
+if (nz_req_host() === NZ_HOST) {
+	$nz_main = function () { return 'https://' . NZ_HOST; };
+	add_filter('pre_option_home', $nz_main);
+	add_filter('pre_option_siteurl', $nz_main);
+}
 
 require NZ_DIR . '/inc/types.php';
 require NZ_DIR . '/inc/router.php';

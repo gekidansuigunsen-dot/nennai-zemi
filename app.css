@@ -487,3 +487,62 @@ body{font-size:16px}
 .nt-c{flex-basis:calc((100% - 60px) / 4)}
 .nt-more{flex-basis:14%}
 }
+
+/* ===== ホーム：周遊の作り直し（2026-12-09）大きな明朝の見出し＋黄色マーカー、中身が見える横の棚 ===== */
+.pane[data-tab="home"] .hm-sec h2{font-size:1.32rem;letter-spacing:.1em;margin-bottom:16px}
+.pane[data-tab="home"] .hm-sec h2 mark{background:linear-gradient(transparent 62%,#ffe45c 62%);color:inherit;padding:0 .08em}
+.pane[data-tab="home"] .hm-sec h2 small{margin-top:8px}
+.hs{padding-left:0;padding-right:0;overflow:hidden}
+.hs>h2,.hs>.more,.hs>#hwb{margin-left:22px;margin-right:22px}
+.hs-chips{display:flex;gap:8px;overflow-x:auto;padding:0 22px 4px;scrollbar-width:none}
+.hs-chips::-webkit-scrollbar{display:none}
+.hs-chips button{flex:none;padding:8px 14px;border-radius:999px;border:1px solid rgba(20,23,31,.16);background:#fff;font:inherit;font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--ink);cursor:pointer}
+.hs-chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.hs-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;padding:14px 22px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hs-row::-webkit-scrollbar{display:none}
+.hs-c{flex:0 0 66%;min-width:0;scroll-snap-align:start;color:var(--ink);text-decoration:none;line-height:1.5}
+.hs-c img{display:block;width:100%;height:auto;aspect-ratio:960/504;object-fit:cover;border-radius:8px;background:#e9edf2}
+.hs-c b{display:block;margin-top:9px;font-size:.88rem;font-weight:700;line-height:1.55;letter-spacing:.02em}
+.hs-c b .wb{display:inline-block}
+.hs-c small{display:block;margin-top:3px;font-size:.68rem;color:#6b7280;line-height:1.6}
+.hs-c:active{opacity:.75}
+.hs-fac .hs-c{flex-basis:44%}
+.hs>.more{margin-top:16px}
+#hsel .hs-row{min-height:230px}
+/* 今日の言葉 */
+#hwb{min-height:200px}
+.hw-wait{margin:0;font-size:.8rem;color:#6b7280}
+.hw-w{display:block;color:var(--ink);text-decoration:none}
+.hw-g{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.08em;color:#6b7280;border:1px solid rgba(20,23,31,.2);border-radius:999px;padding:2px 10px}
+.hw-w b{display:block;margin-top:14px;font-family:var(--f-min);font-size:clamp(1.9rem,8.4vw,2.6rem);font-weight:600;line-height:1.3;letter-spacing:.06em}
+.hw-w b mark{background:linear-gradient(transparent 64%,#ffe45c 64%);color:inherit}
+.hw-d{display:block;margin-top:14px;font-family:var(--f-min);font-size:.95rem;line-height:2;color:var(--ink-2)}
+.hw-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0}
+.hw-r span{font-size:.68rem;font-weight:700;color:#6b7280;letter-spacing:.06em;margin-right:2px}
+.hw-r a{padding:5px 12px;border-radius:999px;background:rgba(20,23,31,.06);font-size:.78rem;font-weight:600;color:var(--ink);text-decoration:none}
+.hw-b{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(20,23,31,.1)}
+.hw-b button{padding:9px 18px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;font-size:.8rem;font-weight:700;letter-spacing:.06em;cursor:pointer}
+.hw-b a{font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+/* 無料特典の1枚 */
+a.hs-gift{display:block;padding:0;overflow:hidden;color:var(--ink);text-decoration:none}
+.hs-gift img{display:block;width:100%;height:auto;aspect-ratio:640/336;object-fit:cover}
+.hg-t{display:block;padding:20px 22px 22px}
+.hg-t small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.12em;color:#d6403a}
+.hg-t b{display:block;margin-top:8px;font-family:var(--f-min);font-size:1.22rem;font-weight:600;line-height:1.7;letter-spacing:.06em}
+.hg-t>span{display:block;margin-top:10px;font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.04em}
+@media (min-width:600px){.hs-c{flex-basis:40%}.hs-fac .hs-c{flex-basis:28%}}
+@media (min-width:1024px){
+  .pane[data-tab="home"] .hm-sec h2{font-size:1.6rem}
+  .hs{padding-left:0!important;padding-right:0!important}
+  .hs>h2,.hs>.more,.hs>#hwb{margin-left:40px;margin-right:40px}
+  .hs-chips{padding:0 40px 4px;flex-wrap:wrap}
+  .hs-row{padding:18px 40px 6px;scroll-padding:0 40px;gap:20px}
+  .hs-c{flex-basis:calc((100% - 40px)/3)}
+  .hs-fac .hs-c{flex-basis:calc((100% - 60px)/4)}
+  .hs-c b{font-size:.95rem}
+  #hwb{max-width:760px}
+  a.hs-gift{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+  .hs-gift img{height:100%}
+  .hg-t{padding:32px 40px}
+  .hg-t b{font-size:1.5rem}
+}

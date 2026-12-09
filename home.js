@@ -63,14 +63,14 @@
   function rkHtml(list){return list.filter(function(p){return by[p];}).slice(0,5).map(function(p,i){return '<a href="'+p+'"><span class="n">'+(i+1)+'</span><img src="'+cover(p)+'" alt="" width="960" height="504" loading="'+(i<2?'eager':'lazy')+'"'+(i<1?' fetchpriority="high"':'')+'><span><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+by[p].m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}).join('');}
   rank(POP);
   // 直近7日の実数で並べ替え（取れなければ上の並びのまま）
-  if(window.fetch)fetch('/api/popular').then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.paths)return;var l=d.paths.filter(function(p){return by[p]&&p!=='/shindan'&&p!=='/hondana/';});if(l.length>=5){POP=l.slice(0,5);rank(POP);}}).catch(function(){});
+  if(window.fetch)fetch('/api/popular').then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.paths)return;var l=d.paths.filter(function(p){return by[p]&&p!=='/shindan'&&p!=='/hondana/';});if(l.length>=5){POP=l.slice(0,5);rank(POP);if(PPB&&PPB.parentNode&&cur==='all')render();}}).catch(function(){});
   try{var L=JSON.parse(localStorage.getItem('nz_last')||'null');
     if(L&&by[L.p]&&L.d>=10&&L.d<90){var c=document.getElementById('cont');c.innerHTML='<h2>前回の続きから<small>'+L.d+'%まで読みました</small></h2>'+item(L.p,true,9);c.hidden=false;}}catch(e){}
 
   // 記事：上の「ゼロから時事」の棚（見出しで /jiji/、表紙カードを横に並べる。新しい時事はここの先頭に足す）
   var JJ=[['/jiji/kodomo','2026/12/07'],['/jiji/gender','2026/12/06'],['/jiji/jinko','2026/12/06'],['/jiji/kiko','2026/12/03'],['/jiji/sensou','2026/11/29'],['/jiji/ai','2026/11/26']];
   var jrow=document.getElementById('jrow');
-  if(jrow)jrow.innerHTML=JJ.filter(function(j){return by[j[0]];}).map(function(j){var p=j[0];return '<a class="js-c" href="'+p+'"><img src="'+cover(p)+'" alt="" width="960" height="504" loading="lazy"><b>'+head(p).replace(/^時事解説「(.*)」$/,'$1')+'</b><small>'+by[p].m+'・'+j[1]+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></a>';}).join('')+'<a class="js-c js-more" href="/jiji/"><span>時事解説を<br>すべて見る</span></a>';
+  if(jrow)jrow.innerHTML=JJ.filter(function(j){return by[j[0]];}).map(function(j){var p=j[0];return '<a class="nt-c" href="'+p+'"><img src="'+cover(p)+'" alt="" width="960" height="504" loading="lazy"><b>'+head(p).replace(/^時事解説「(.*)」$/,'$1')+'</b><small>'+by[p].m+'・'+j[1]+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></a>';}).join('')+'<a class="nt-c nt-more" href="/jiji/"><span>時事解説を<br>すべて見る</span></a>';
   // 記事：「新着記事」の棚（トップのカタログ catalog.js に載った日＝公開日。新しい記事はここの先頭に足す）
   var NW=[['/column/hattatsu','2026/12/10'],['/column/libertarian','2026/12/10'],['/gakubu/shingaku','2026/12/10'],['/column/hiphop','2026/12/09'],['/column/juku','2026/12/09'],['/gakubu/gaikokugo','2026/12/09'],['/gakubu/seiji','2026/12/09'],['/gakubu/seisaku','2026/12/09'],['/gakubu/media','2026/12/09'],['/gakubu/kankyo','2026/12/09'],['/gakubu/eiyo','2026/12/09'],['/gakubu/sports','2026/12/09'],['/gakubu/riko','2026/12/09'],['/gakubu/nogaku','2026/12/09'],['/gakubu/bun','2026/12/09'],['/gakubu/kanko','2026/12/09'],['/gakubu/design','2026/12/08'],['/gakubu/hoiku','2026/12/07'],['/gakubu/yakugaku','2026/12/07'],['/jiji/kodomo','2026/12/07'],['/jiji/gender','2026/12/06'],['/jiji/jinko','2026/12/06'],['/column/ai','2026/12/06'],['/giho/logic','2026/12/05']];
   var nrow=document.getElementById('nrow');
@@ -119,7 +119,9 @@
     // 大学別：柱のページ2つと /daigaku/ の各ページ（中身は index.html の #dgl。entry.py が書く）
     if(cur==='daigaku'){var dl=document.getElementById('dgl');feed.innerHTML=dl?dl.innerHTML:'';return;}
     // 先頭に固定する記事（すべて・各カテゴリの一覧で、この順で上に出る）
-    var PIN=['/gokui/shibou','/calendar'],ok=function(p){return cur==='all'?by[p].c!=='jiji':by[p].c===cur;};var LIST=PIN.filter(function(p){return by[p]&&F[p]&&ok(p);}).concat(Object.keys(F).filter(function(p){return PIN.indexOf(p)<0&&ok(p);}));
+    var PIN=['/gokui/shibou','/calendar'],ok=function(p){return cur==='all'?by[p].c!=='jiji':by[p].c===cur;};var LIST=PIN.filter(function(p){return by[p]&&F[p]&&ok(p);}).concat(Object.keys(F).filter(function(p){return PIN.indexOf(p)<0&&ok(p);}))
+    // 「すべて」では、上の人気ランキングに出ている記事を一覧から外す（固定の記事も。2026-12-10 RYO「ランキングとかぶってるので」）
+    if(cur==='all')LIST=LIST.filter(function(p){return POP.indexOf(p)<0;});
     feed.innerHTML=(cur==='jiji'?'<a class="js-top" href="/jiji/">時事解説のまとめページへ<span>なんのための時事か・語り方の3つの作法 →</span></a>':'')+LIST.map(function(p,i){return item(p,false,i);}).join('')+SOON.filter(function(x){return cur==='all'||x[0]===cur;}).map(function(x){return '<div class="fi soon" aria-disabled="true"><span class="sc"><i>COMING SOON</i><b>'+x[1]+'</b></span><span class="hl"><span class="nw sn">近日公開</span>'+x[1]+'</span><span class="mt">'+NZ_CAT[x[0]]+'・'+x[2]+'</span></div>';}).join('');
     var J=window.NZ_JB;if(J&&cur==='all'){var cs=feed.querySelectorAll('.fi');var at=cs[3]||null;feed.insertBefore(J,at);J.hidden=false;}
     // 新着記事の棚は、時事の棚からさらに記事3本あと（7本目の前）。最初の画面と時事の棚の位置は変えない

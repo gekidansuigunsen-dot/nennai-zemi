@@ -3,7 +3,7 @@
   var by={};NZ.forEach(function(x){by[x.p]=x;});
   // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
   var F={
-    '/column/libertarian':['column-libertarian','テック・リバタリアン入門「政府はいらない、と言っていた人たち」',1],
+    '/column/libertarian':['column-libertarian2','テック・リバタリアンってなに？',1],
     '/column/hiphop':['column-hiphop','教養の扉「教養としての、ヒップホップ」',1],
     '/column/kodo':['column-kodo','行動経済学入門「黒真珠の値段は、だれが決めた？」',1],
     '/column/atarashii':['column-atarashii','新しい教育',1],

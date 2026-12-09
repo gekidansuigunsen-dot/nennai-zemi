@@ -24,9 +24,10 @@ const cover = p => by[p] ? (by[p].c === 'gakubu' ? '/og/cover/' : '/og/thumb/') 
 // 柱の外にあるページ（catalog.js に載っていないもの）
 const EXTRA = {
   '/jiji/': { t: '時事のまとめ', h: 'なんのための時事か。語り方の3つの作法と、テーマ別の解説。', img: '/og/cover/jiji-hub.jpg' },
-  '/kw/': { t: '総合型選抜キーワード辞典', h: '小論文・面接・志望理由書で使える895語を、20の分野に。', img: '/og/kw/index.jpg' },
+  '/kw/': { t: '総合型選抜キーワード辞典', h: '小論文・面接・志望理由書で使える1007語を、25の分野に。', img: '/og/kw/index.jpg' },
   '/sogo': { t: '総合型選抜とは', h: '仕組み・日程・学校推薦型との違いと、テーマ別の記事。', img: '/og.jpg' },
   '/suisen': { t: '学校推薦型選抜とは', h: '公募制・指定校制の違い、総合型との違い、国公立の推薦。', img: '/og/cover/suisen.jpg' },
+  '/shiteiko': { t: '指定校推薦と公募推薦の違い', h: '出願できる人、校内選考、面接、日程を公式資料で比べる。', img: '/og/cover/shiteiko.jpg' },
   '/gakubu/': { t: '学部別の総合型選抜対策', h: '学部ごとに、志望理由書と面接で何を語るか。', img: '/og/cover/hou.jpg' },
 };
 // 大学別のページ（daigaku/*.html）は自動で拾う：題名は h1、ひと言は .yr、表紙は手引きの表紙
@@ -332,7 +333,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', '@id': B + url + '#article', headline: '学校推薦型選抜とは？公募制・指定校制の違い、総合型との違い、国公立の推薦を公式資料で解説', description: desc, url: B + url, mainEntityOfPage: B + url, inLanguage: 'ja', image: B + '/og/share/suisen.jpg', datePublished: PUBLISHED_S, dateModified: PUBLISHED_S, author: AUTHOR, publisher: PUB,
       about: { '@type': 'Thing', name: '学校推薦型選抜' },
-      hasPart: ['/sogo', '/calendar', '/giho/hyotei', '/gokui/shibou', ...SUISEN_D].map(p => ({ '@type': 'WebPage', url: B + p })) },
+      hasPart: ['/shiteiko', '/sogo', '/calendar', '/giho/hyotei', '/gokui/shibou', ...SUISEN_D].map(p => ({ '@type': 'WebPage', url: B + p })) },
     { '@type': 'FAQPage', '@id': B + url + '#faq', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     crumbLd([['トップ', '/'], ['学校推薦型選抜とは']]) ] };
   let h = head({ url, title, desc, og: '/og/share/suisen.jpg', ld, theme: '#5a2a6e' });
@@ -379,14 +380,14 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 
 <section class="ch" id="c2"><p class="no"><b>02</b>TWO TYPES</p><h2>公募制と、<br>指定校制。</h2>
 <p class="lead">学校推薦型選抜には、大きく2つの出し方があります。実施要項では、指定校制のような方式を「非公募型」と書いています。</p>
-<div class="tw"><table class="vs"><thead><tr><th>項目</th><th>公募制（公募推薦）</th><th>指定校制（指定校推薦）</th></tr></thead><tbody>
+<div class="tw"><table class="vs"><thead><tr><th>項目</th><th>公募制</th><th>指定校制</th></tr></thead><tbody>
 <tr><th>出願できる人</th><td>推薦要件を満たせば、どの高校からでも</td><td>大学が指定した高校の生徒だけ</td></tr>
 <tr><th>高校の推薦</th><td>必要</td><td>必要。高校ごとの推薦枠に入る</td></tr>
 <tr><th>最初の関門</th><td>出願の条件（評定など）を満たすこと</td><td>高校の中で推薦される人に選ばれること（校内選考）</td></tr>
 <tr><th>面接</th><td>必ず行う</td><td>入学を約束して受ける方式なら、大学の判断で省ける</td></tr>
 <tr><th>どこで分かるか</th><td>大学の募集要項</td><td>大学から高校に届く案内（高校の進路の先生に聞く）</td></tr>
 </tbody></table></div>
-<p>指定校制は、どの大学からどれだけ推薦枠が来ているかが高校ごとに違います。<mark>まずは自分の高校の進路の先生に、指定校の一覧と校内選考の時期を聞く</mark>ところから始めます。</p>
+<p>指定校制は、どの大学からどれだけ推薦枠が来ているかが高校ごとに違います。<mark>まずは自分の高校の進路の先生に、指定校の一覧と校内選考の時期を聞く</mark>ところから始めます。2つの違いは<a href="/shiteiko">指定校推薦と公募推薦の違い</a>でくわしく比べています。</p>
 </section>
 
 <section class="ch" id="c3"><p class="no"><b>03</b>DIFFERENCES</p><h2>推薦は、学校が送り出す。<br>総合型は、自分で出る。</h2>
@@ -440,7 +441,7 @@ ${SUISEN_D.map(p => card(p)).join('')}
 </ul></div>` : ''}
 
 <div class="th"><h3>あわせて読む</h3><ul class="shelf">
-${card('/sogo')}${card('/calendar')}${card('/giho/hyotei')}${card('/gokui/shibou')}${card('/gakubu/')}${card('/column/oya')}
+${card('/shiteiko')}${card('/sogo')}${card('/calendar')}${card('/giho/hyotei')}${card('/gokui/shibou')}${card('/column/oya')}
 </ul></div>
 </section>
 
@@ -454,6 +455,130 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 </ul></section>
 `;
   out['suisen.html'] = h + foot('学校推薦型選抜とは');
+}
+
+/* ================= /shiteiko 指定校推薦と公募推薦の違い ================= */
+{
+  const url = '/shiteiko';
+  const H = '指定校推薦と公募推薦の違い｜出願できる人・校内選考・面接・日程を公式資料で比較';
+  const title = H + '｜' + SITE;
+  const desc = '指定校推薦と公募推薦は、どちらも学校推薦型選抜の出し方の一つです。出願できる人、校内選考、面接の扱い、合格後の辞退、日程の違いを、文部科学省の大学入学者選抜実施要項と大学の募集要項をもとに比べました。';
+  const TU = 'https://www.tohtech.ac.jp/admission/requirements/pdf/koubo.pdf';
+  const FAQ = [
+    ['指定校推薦と公募推薦の違いは何ですか？', 'どちらも学校推薦型選抜で、高校の校長の推薦が必要です。違いは出願できる人です。公募推薦は、大学が示す条件を満たせばどの高校からでも出願できます。指定校推薦は、大学が指定した高校の生徒だけが出願でき、高校ごとの推薦枠に入るための校内選考があります。'],
+    ['指定校推薦には面接がないのですか？', '必ずなくなるわけではありません。文部科学省の実施要項では、面接は原則として必ず行いますが、合格したら入学することを確約して受ける非公募型（指定校推薦など）では、面接をするかどうかを大学が判断できるとされています。たとえば東北工業大学の指定校推薦（2025年度の要項）は、3分のプレゼンテーションを含む面接を行っています。'],
+    ['指定校推薦の枠は、どこで分かりますか？', '大学から高校に届く案内で決まるため、自分の高校の進路の先生に聞くのが確実です。どの大学から何人分の枠が来ているか、出願に必要な評定などの条件は、高校ごとに違います。'],
+    ['公募推薦は、ほかの大学と併願できますか？', '大学によって決まりが違います。合格したら入学することを出願の条件にしている大学（専願）もあります。国公立大学の学校推薦型選抜は、1つの大学・学部にしか出願できません。必ず志望校の募集要項の「出願資格」と「併願」の項目を確かめてください。'],
+    ['推薦で合格して入学手続をしたあと、辞退するとどうなりますか？', '文部科学省の実施要項では、3月31日までに入学を辞退した人には授業料などを原則として返すこととされていますが、学校推薦型選抜に合格して入学の契約を結んだ人は、その原則から外されています。推薦は高校が責任をもって送り出す入試なので、出願する前に本当に進学するかを決めておく必要があります。'],
+  ];
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Article', '@id': B + url + '#article', headline: H, description: desc, url: B + url, mainEntityOfPage: B + url, inLanguage: 'ja', image: B + '/og/share/shiteiko.jpg', datePublished: PUBLISHED_S, dateModified: PUBLISHED_S, author: AUTHOR, publisher: PUB,
+      about: [{ '@type': 'Thing', name: '指定校推薦' }, { '@type': 'Thing', name: '公募推薦' }, { '@type': 'Thing', name: '学校推薦型選抜' }],
+      isPartOf: { '@type': 'WebPage', url: B + '/suisen' } },
+    { '@type': 'FAQPage', '@id': B + url + '#faq', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    crumbLd([['トップ', '/'], ['学校推薦型選抜とは', '/suisen'], ['指定校推薦と公募推薦の違い']]) ] };
+  let h = head({ url, title, desc, og: '/og/share/shiteiko.jpg', ld, theme: '#3b2a7a' });
+  h += `<body style="--c1:#3b2a7a;--c2:#ff6b4a;--c3:#3fc7b4;--c4:#ffd166">
+<header class="nzh"><div class="nzh-in"><a class="nzh-b" href="/"><b>年内入試攻略<i>まるごとゼミ</i></b><small>総合型選抜9年選手運営</small></a></div></header>
+<main class="page">
+<nav class="crumb" aria-label="パンくずリスト"><a href="/">トップ</a><span>/</span><a href="/suisen">学校推薦型選抜とは</a><span>/</span>指定校推薦と公募推薦</nav>
+
+<section class="st" aria-labelledby="h">
+  <p class="k">推薦入試の2つの出し方</p>
+  <h1 id="h"><span class="u">学校推薦型選抜の中の</span>指定校推薦と公募推薦の違い</h1>
+  <span class="yr">2027年度入試（2026年実施）の実施要項にもとづく</span>
+  <p class="ld">指定校推薦も公募推薦も、<b>どちらも学校推薦型選抜</b>です。高校の校長の推薦が要るのは同じで、違うのは<b>だれが出願できるか</b>。そこから、最初の関門、面接の扱い、日程の違いが生まれます。文部科学省の実施要項と、大学の募集要項から比べました。</p>
+</section>
+
+<section class="sum" aria-labelledby="sum-h"><p class="kk">SUMMARY</p><h2 id="sum-h">3分でわかる要点</h2><ol>
+<li>公募推薦は、大学の条件を満たせば<b>どの高校からでも</b>出願できる。指定校推薦は、<b>大学が指定した高校の生徒だけ</b>。</li>
+<li>指定校推薦の最初の関門は、高校ごとの推薦枠に入るための<b>校内選考</b>。枠と条件は、高校に届く案内で分かります。</li>
+<li>面接は原則として必ず行います。ただし<b>入学を確約して受ける非公募型（指定校など）は、面接をするか大学が決められます</b>。</li>
+<li>日程は大学ごとに違います。同じ大学でも、<b>指定校の方が先に決まる</b>例があります。</li>
+<li>推薦で合格して入学手続をすると、3月31日までに辞退しても<b>授業料などを返す原則の対象から外れます</b>。</li>
+</ol></section>
+
+<nav class="toc" aria-label="目次"><p class="kk">CONTENTS</p><ol>
+<li><a href="#c1"><i>01</i><span>ひと目でわかる違い</span></a></li>
+<li><a href="#c2"><i>02</i><span>実施要項で決まっていること</span></a></li>
+<li><a href="#c3"><i>03</i><span>同じ大学で比べる</span></a></li>
+<li><a href="#c4"><i>04</i><span>確かめる順番</span></a></li>
+<li><a href="#faq"><i>Q</i><span>よくある質問</span></a></li>
+</ol></nav>
+
+<section class="ch" id="c1"><p class="no"><b>01</b>AT A GLANCE</p><h2>違うのは、<br>だれが出せるか。</h2>
+<p class="lead">文部科学省の実施要項は、学校推薦型選抜を<mark>出身高校の校長の推薦にもとづく入試</mark>としています。指定校推薦も公募推薦も、この中の出し方の違いです。</p>
+<div class="tw"><table class="vs"><thead><tr><th>項目</th><th>公募推薦</th><th>指定校推薦</th></tr></thead><tbody>
+<tr><th>出願できる人</th><td>大学の条件を満たせば、どの高校からでも</td><td>大学が指定した高校の生徒だけ</td></tr>
+<tr><th>高校の推薦</th><td>必要</td><td>必要。高校ごとの推薦枠に入る</td></tr>
+<tr><th>最初の関門</th><td>出願の条件（評定など）を満たすこと</td><td>高校の中で推薦される人に選ばれること（校内選考）</td></tr>
+<tr><th>条件が書かれている所</th><td>大学の募集要項（だれでも読める）</td><td>大学から高校に届く案内（進路の先生に聞く）</td></tr>
+<tr><th>面接</th><td>原則として必ず行う</td><td>入学を確約して受ける方式なら、大学の判断で省ける</td></tr>
+<tr><th>学力の評価</th><td colspan="2">小論文・口頭試問・教科のテスト・共通テストなどを、少なくとも1つ使う（どちらも同じ）</td></tr>
+</tbody></table></div>
+<p>実施要項は、指定校推薦という言葉は使わず、こうした方式を<b>「非公募型」</b>と書いています。公募推薦は、募集要項が公開され、条件を満たせばだれでも挑戦できる入試です。指定校推薦は、<mark>大学と高校のあいだで決まった枠</mark>に、高校が生徒を選んで送り出す入試です。</p>
+</section>
+
+<section class="ch" id="c2"><p class="no"><b>02</b>THE RULES</p><h2>実施要項で、<br>決まっていること。</h2>
+<p class="lead">2027年度入試の「大学入学者選抜実施要項」で、学校推薦型選抜について決まっていることです。公募推薦にも指定校推薦にもかかります。</p>
+<ul class="pts">
+<li><b>推薦書に、学びと活動をふまえた評価を書いてもらう。</b>大学は、本人の学習歴や活動歴をふまえた記載を推薦書に求めます。</li>
+<li><b>調査書や推薦書だけで決めない。</b>小論文、プレゼンテーション、口頭試問、実技、教科のテスト、資格・検定試験、共通テストのどれかを必ず使います。</li>
+<li><b>面接は原則として必ず行う。</b>例外は、合格したら入学することを確約して受ける非公募型だけで、面接をするかを大学が決められます。</li>
+<li><b>出願は11月1日から、判定結果の発表は12月1日から。</b>一般選抜の試験日の10日前までに発表します。</li>
+<li><b>募集人員は入学定員の5割まで。</b>附属高校からの推薦の分も含みます。</li>
+<li><b>合格したあとも、高校と大学で学びをつなぐ。</b>推薦した高校の指導のもとで入学までの学習計画を立てさせるなど、高大連携の取り組みが望ましいとされています。</li>
+</ul>
+<p>もう一つ、知っておきたい決まりがあります。3月31日までに入学を辞退した人には授業料などを原則として返すことになっていますが、<mark>学校推薦型選抜に合格して入学の契約を結んだ人は、この原則から外されています</mark>。推薦は、出す前に「ここに進む」と決めて受ける入試です。</p>
+</section>
+
+<section class="ch" id="c3"><p class="no"><b>03</b>SIDE BY SIDE</p><h2>同じ大学で、<br>比べてみる。</h2>
+<p class="lead">指定校推薦と公募推薦の両方を行う例として、東北工業大学の2027年度の要項を見てみます。<mark>指定校推薦は、公募推薦より1か月ほど早く決まります</mark>。</p>
+<div class="tw"><table class="stk"><thead><tr><th>項目</th><th>指定校推薦</th><th>公募推薦</th></tr></thead><tbody>
+<tr><th>出願期間（必着）</th><td data-l="指定校推薦">2026年11月2日〜11月9日</td><td data-l="公募推薦">2026年11月30日〜12月9日</td></tr>
+<tr><th>試験</th><td data-l="指定校推薦">11月19日</td><td data-l="公募推薦">12月18日（金）</td></tr>
+<tr><th>合格発表</th><td data-l="指定校推薦">12月1日</td><td data-l="公募推薦">12月25日（金）</td></tr>
+<tr><th>入学手続の締切</th><td data-l="指定校推薦">12月22日</td><td data-l="公募推薦">2027年1月15日（金）</td></tr>
+<tr><th>評定の条件</th><td data-l="指定校推薦">高校に知らせた推薦条件（要項には数字なし）</td><td data-l="公募推薦">普通科（理数科を含む）3.3以上、そのほかの学科3.5以上</td></tr>
+<tr><th>選抜方法</th><td data-l="指定校推薦">書類審査と、3分のプレゼンテーションを含む約10分の面接（2025年度の要項）</td><td data-l="公募推薦">書類審査30点、小論文40点（80分・800字以内）、面接30点（約10分）</td></tr>
+<tr><th>専願</th><td data-l="指定校推薦">専願・現役に限る</td><td data-l="公募推薦">専願・現役に限る</td></tr>
+</tbody></table></div>
+<p>この大学では、指定校推薦の条件は<b>高校に知らせる</b>形で、要項には「高校別の基準・人数枠などは在籍校に問い合わせ」と書かれています。公募推薦は条件も配点も要項で公開されていて、<b>小論文がいちばん大きい</b>配点です。</p>
+<p class="small">どの大学でもこの形とは限りません。日程・条件・専願かどうかは、必ず志望校の要項で確かめてください。</p>
+</section>
+
+<section class="ch" id="c4"><p class="no"><b>04</b>CHECK</p><h2>どちらで行くか、<br>確かめる順番。</h2>
+<p class="lead">どちらが向いているかは、志望校と自分の成績しだいです。決める前に、この順で確かめます。</p>
+<h3>1. 志望校の指定校枠が、自分の高校に来ているか</h3>
+<p>指定校推薦の一覧は、高校の進路の先生が持っています。枠の数、評定などの条件、校内選考の時期と決め方を聞きます。<b>校内選考は、大学の出願よりかなり前に行われます。</b></p>
+<h3>2. 公募推薦の条件を、自分が満たしているか</h3>
+<p>志望校の募集要項で、評定の条件、英語資格などの条件、1つの高校から推薦できる人数を確かめます。評定は高3の1学期までの成績で決まることが多く、いまから上げられる余地は限られます。→ <a href="/giho/hyotei">評定平均をザクザク稼ぐ方法</a></p>
+<h3>3. 専願かどうか、ほかの入試との日程</h3>
+<p>合格したら入学する約束（専願）かどうかで、総合型選抜や一般選抜との組み合わせ方が変わります。国公立大学の学校推薦型選抜は、1つの大学・学部にしか出願できません。→ <a href="/sogo">総合型選抜とは</a>、<a href="/calendar">年内入試カレンダー</a></p>
+<h3>4. 何で選ばれるか</h3>
+<p>公募推薦では、上の東北工業大学のように小論文や面接に大きな配点をおく大学があります。指定校推薦でも、面接や志望理由書が求められることがあります。→ <a href="/gokui/shibou">志望理由書の極意</a>、<a href="/giho/kincho">面接前の緊張をほぐす、科学的な方法</a></p>
+
+${SUISEN_D.length ? `<div class="th"><h3>国公立大学の学校推薦型選抜（公募）</h3><ul class="shelf">
+${SUISEN_D.map(p => card(p)).join('')}
+</ul></div>` : ''}
+
+<div class="th"><h3>あわせて読む</h3><ul class="shelf">
+${card('/suisen')}${card('/sogo')}${card('/calendar')}${card('/giho/hyotei')}${card('/gokui/shibou')}
+</ul></div>
+</section>
+
+<section class="ch" id="faq"><p class="no"><b>Q</b>FAQ</p><h2>よくある質問</h2><div class="faq">
+${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+</div></section>
+
+<section class="srcs" aria-labelledby="src-h"><h2 id="src-h">出典</h2><ul>
+<li><a href="https://www.mext.go.jp/content/20260529-mxt_daigakuc02--000010813_1.pdf" target="_blank" rel="noopener">令和９年度大学入学者選抜実施要項（文部科学省、2026年5月27日）</a></li>
+<li><a href="${TU}" target="_blank" rel="noopener">2027年度 学生募集要項 学校推薦型選抜 公募制推薦型選抜（東北工業大学）</a></li>
+<li><a href="https://www.tohtech.ac.jp/admission/requirements/pdf/siteikou.pdf" target="_blank" rel="noopener">学生募集要項 学校推薦型選抜 指定校推薦型選抜（東北工業大学、2025年度版）</a></li>
+</ul>
+<p>このページの事実は、文部科学省と大学が公開している資料から書いています（2026年12月9日に確認）。出願の前には、必ずその年度の募集要項を確認してください。</p></section>
+`;
+  out['shiteiko.html'] = h + foot('指定校推薦と公募推薦の違い');
 }
 
 for (const [f, html] of Object.entries(out)) fs.writeFileSync(path.join(ROOT, f), html);

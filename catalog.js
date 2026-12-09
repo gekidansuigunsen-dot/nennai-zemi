@@ -16,6 +16,7 @@ window.NZ = [
   { p: '/jiji/sensou', t: '世界の4つの火種を、地図で', h: '中東・イラン・ロシア・台湾。いまの世界を地図5枚で読む。', m: '約16分', c: 'jiji', th: 'jiji-sensou', q: '地図の上では細い線。でも、世界の「のど元」。', tg: 'sekai,seido' },
   { p: '/giho/presentation', t: 'プレゼンの技法', h: '読み上げるだけのプレゼンをやめる。結論は最初と最後に。', m: '約6分', c: 'giho', th: 'giho-presentation', q: '読み上げるだけのプレゼンを、やめる。', tg: 'hanasu,kangaeru' },
   { p: '/giho/kincho', t: '面接前の緊張をほぐす、科学的な方法', h: '緊張は消さなくていい。本番の力に変える4つの方法。', m: '約8分', c: 'giho', th: 'giho-kincho', q: '緊張は、消さなくていい。', tg: 'hanasu,kokoro' },
+  { p: '/column/genome', t: 'ゲノム編集で「頭のいい子」をつくっていいのか', h: '映画『ガタカ』から、CRISPRのしくみ、2018年のゲノム編集ベビー、「頭のよさ」の遺伝、優生学の歴史、2026年の日本の規制法へ。最後に7つの場面で、あなたが線を引く。', m: '約18分', c: 'column', th: 'column-genome', q: '30億文字の、どこを書きかえる？', tg: 'kangaeru,seido,tayou' },
   { p: '/column/hattatsu', t: '発達障害ってなに？', h: 'ASD・ADHD・学習障害とは何か。何度も書きかえられてきた名前、「8.8％」の読み方、法改正と社会モデル、入試の合理的配慮、ニューロダイバーシティ。相談先つき。', m: '約16分', c: 'column', th: 'column-hattatsu', q: '名前は、何度も書きかえられてきた。', tg: 'kokoro,tayou,kodomo' },
   { p: '/column/libertarian', t: 'テック・リバタリアンってなに？', h: '政府はいらない、と言っていた人たち。ヒッピーとパソコン、サイバースペース独立宣言、ティール、マスク。2024年の大統領選から2026年の中間選挙まで。', m: '約18分', c: 'column', th: 'column-libertarian2', q: '自由の代名詞は、なぜ権力の側に立ったのか。', tg: 'seido,ai' },
   { p: '/column/hiphop', t: '教養としての、ヒップホップ', h: '『アンビバレント・ヒップホップ』の目次順に名盤17枚を聴く入門。ジェイ・Z、DJ KRUSH、KOHH、舐達麻、Creepy Nutsまで。', m: '約20分', c: 'column', th: 'column-hiphop', q: '引き裂かれた場所から、自分の言葉をつくる。', tg: 'kangaeru,kaku' },

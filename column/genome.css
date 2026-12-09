@@ -1,0 +1,197 @@
+/* 教養の扉「ゲノム編集で『頭のいい子』をつくっていいのか」
+   配列の紙：DNAの4文字（A・T・G・C）を刷った冷たい白の紙 × 墨 × 血の一滴の深紅、一色。
+   深紅は「書きかえ」と「選ばれたもの」の印と、図の面にだけ使う。
+   箱で囲まず、罫線と余白で組む。メッシュは表紙の一面だけ。写真は墨の単色に落とし、スクロールに合わせてずらす。 */
+:root{
+  --paper:#eeefea;--paper2:#e3e4de;--ink:#121416;--sub:#585b5e;--rule:#cdcfc8;
+  --cr:#b3122e;--cr2:#d9566b;--pale:#f2dcdd;--gray:#9a9d98;
+  --mc:"Noto Serif JP","Hiragino Mincho ProN",serif;
+  --jp:"Noto Sans JP",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--jp);font-size:16px;line-height:1.95;-webkit-text-size-adjust:100%}
+.page{background:var(--paper);max-width:780px}
+img{max-width:100%;display:block}
+a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;background:var(--cr)}
+h1,h2,h3,h4,.mc{font-family:var(--mc);font-feature-settings:"palt" 1;letter-spacing:.01em}
+.cr{color:var(--cr)}
+
+/* 表紙：墨の地に、配列の文字を敷きつめる。GATTACA だけ深紅 */
+.cover{border-bottom:2px solid var(--ink)}
+.face{position:relative;padding:20px 20px 24px;overflow:hidden;color:#e9eae5;
+  background:
+    radial-gradient(55% 60% at 100% 0%,rgba(179,18,46,.55) 0%,transparent 64%),
+    radial-gradient(60% 50% at 0% 100%,rgba(90,96,104,.6) 0%,transparent 62%),
+    radial-gradient(40% 40% at 70% 80%,rgba(179,18,46,.22) 0%,transparent 70%),
+    #121416}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.42;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .6 0 0 0 0 .6 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.face>*{position:relative;z-index:1}
+.issue{display:flex;justify-content:space-between;gap:12px;font:500 11px/1.5 var(--jp);letter-spacing:.08em;border-bottom:1px solid rgba(233,234,229,.35);padding-bottom:8px;color:#c9cbc5}
+.seqfield{margin:20px 0 0;font:500 13px/1.75 var(--mono);letter-spacing:.14em;color:#5d6166;word-break:break-all;overflow-wrap:anywhere}
+.seqfield b{display:inline-block;white-space:nowrap;color:#fff;background:var(--cr);padding:0 .15em;letter-spacing:.14em;font-weight:700}
+.seqcap{margin:12px 0 0;font-size:12.5px;line-height:1.7;color:#c9cbc5}
+.ttl{padding:26px 20px 24px}
+.ttl h1{margin:0;font-weight:900;font-size:clamp(32px,9.6vw,58px);line-height:1.22;letter-spacing:-.01em}
+.ttl h1 span{display:block}
+.ttl h1 small{display:block;font-family:var(--jp);font-weight:700;font-size:13px;letter-spacing:.18em;margin-bottom:14px;color:var(--cr)}
+.ttl .sub{margin:16px 0 0;font-family:var(--mc);font-weight:700;font-size:16.5px;line-height:1.8}
+
+.dekwrap{padding:22px 20px 8px}
+.dek{margin:0 0 1em;font-family:var(--mc);font-size:16.5px;line-height:2;font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin:16px 0 0;font:500 12px/1.6 var(--jp);color:var(--sub)}
+.meta span::before{content:"― ";color:var(--gray)}
+
+.promise{margin:22px 20px 4px;padding:12px 0 14px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.promise h2{margin:0 0 4px;font-size:15px;font-weight:700}
+.promise p{margin:.4em 0 0;font-size:14px;line-height:1.85}
+
+/* 目次 */
+.index{margin:26px 20px 8px}
+.index h2{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--sub)}
+.index ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.index li{border-bottom:1px solid var(--rule)}
+.index a{display:grid;grid-template-columns:4.2em 1fr;gap:0 8px;align-items:baseline;padding:9px 0;text-decoration:none}
+.index .n{font-size:12px;color:var(--cr);font-weight:700}
+.index b{font-family:var(--mc);font-weight:700;font-size:15.5px;line-height:1.55;font-feature-settings:"palt" 1}
+
+/* 章 */
+.chap{padding:40px 20px 10px}
+.chap>header{margin:0 0 18px;padding-top:12px;border-top:2px solid var(--ink)}
+.chap .no{display:block;font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--cr);margin-bottom:8px}
+.chap h2{margin:0;font-weight:900;font-size:clamp(25px,7vw,36px);line-height:1.38}
+.chap h3{margin:34px 0 8px;font-weight:700;font-size:19.5px;line-height:1.55;padding-top:10px;border-top:1px solid var(--rule)}
+.chap p{margin:0 0 1.05em}
+.chap strong{font-weight:700;background:linear-gradient(transparent 0,transparent 100%);border-bottom:2px solid var(--cr)}
+.note{font-size:13px;line-height:1.8;color:var(--sub)}
+.aside{margin:22px 0;padding:10px 0 12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-size:14.5px;line-height:1.9}
+.aside h4{margin:0 0 4px;font-size:15px;font-weight:700}
+.aside p:last-child{margin-bottom:0}
+
+/* 写真：墨の単色。スクロールで色がずれる（写真だけ） */
+.photo{position:relative;margin:28px -20px 6px;background:#111}
+.photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.photo canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}
+.photo.on canvas{opacity:1}
+.cap{margin:6px 0 22px;font-size:12px;line-height:1.7;color:var(--sub)}
+
+/* 図の共通 */
+.fig{margin:28px 0 26px;padding:14px 0 12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.fig .fk{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0 0 10px}
+.fig .fk b{font-size:12px;font-weight:700;color:var(--cr);letter-spacing:.08em}
+.fig .fk span{font-family:var(--mc);font-weight:700;font-size:16px;line-height:1.5;font-feature-settings:"palt" 1}
+.fig figcaption{margin:10px 0 0;font-size:12.5px;line-height:1.75;color:var(--sub)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.btns button{appearance:none;border:1px solid var(--ink);background:transparent;color:var(--ink);font:700 13px/1 var(--jp);padding:10px 12px;border-radius:2px;cursor:pointer}
+.btns button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* 図1：探す・切る・直す */
+.dna{font:500 14px/1.9 var(--mono);letter-spacing:.06em;word-break:break-all;overflow-wrap:anywhere;padding:10px 0;border-top:1px dashed var(--rule);border-bottom:1px dashed var(--rule)}
+.dna .tg{transition:background .2s,color .2s}
+.dna.s1 .tg,.dna.s2 .tg,.dna.s3 .tg{background:var(--pale)}
+.dna .cut{display:inline-block;width:0;transition:width .25s;overflow:hidden;vertical-align:bottom;color:var(--cr);font-weight:700}
+.dna.s2 .cut{width:1.2em}
+.dna .old{display:inline}
+.dna .new{display:none;color:#fff;background:var(--cr);font-weight:700}
+.dna.s3 .old{display:none}
+.dna.s3 .new{display:inline}
+.dna .guide{display:block;height:0;overflow:hidden}
+.crstep{margin:8px 0 0;font-size:14px;line-height:1.85;min-height:5.5em}
+
+/* 図2：受け継がれるか */
+.tree{display:grid;gap:10px;margin:6px 0 0}
+.tree .gen{display:grid;grid-template-columns:4.5em 1fr;align-items:center;gap:8px}
+.tree .gen>span{font-size:12px;color:var(--sub)}
+.tree .ps{display:flex;gap:10px;flex-wrap:wrap}
+.tree i{display:block;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:transparent;transition:background .25s,border-color .25s}
+.tree.som .g0 i,.tree.germ .g0 i{background:var(--cr);border-color:var(--cr)}
+.tree.germ .g1 i,.tree.germ .g2 i{border-color:var(--cr);background:repeating-linear-gradient(45deg,var(--cr) 0 3px,transparent 3px 7px)}
+.treeres{margin:10px 0 0;font-size:14px;line-height:1.85;min-height:4em}
+
+/* 年表 */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:5.2em 1fr;gap:0 10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.75}
+.tl li:last-child{border-bottom:0}
+.tl time{font:500 13px/1.75 var(--mono);color:var(--sub)}
+.tl li.k time{color:var(--cr);font-weight:700}
+
+/* 図3：3,952本の線 */
+#ticks{display:block;width:100%;height:120px;background:transparent}
+/* 図4：IQの分布 */
+.curve svg{display:block;width:100%;height:auto}
+
+/* 二つの道（選ぶ・書きかえる）：表ではなく、2段の罫線 */
+.ways{margin:22px 0;border-top:1px solid var(--ink)}
+.ways div{padding:10px 0 12px;border-bottom:1px solid var(--rule)}
+.ways b{display:block;font-family:var(--mc);font-size:17px;line-height:1.55;font-feature-settings:"palt" 1}
+.ways p{margin:4px 0 0;font-size:14.5px;line-height:1.85}
+
+/* 第7章：7つの場面 */
+.ladder{list-style:none;margin:20px 0 0;padding:0;border-top:2px solid var(--ink);counter-reset:l}
+.ladder>li{padding:16px 0 16px;border-bottom:1px solid var(--rule)}
+.ladder .q{display:grid;grid-template-columns:2.2em 1fr;gap:0 10px}
+.ladder .q>em{font:700 26px/1 var(--mc);font-style:normal;color:var(--cr);padding-top:3px}
+.ladder h3{margin:0;padding:0;border:0;font-size:17px;line-height:1.6}
+.ladder .tag{display:block;margin:4px 0 0;font-size:12.5px;line-height:1.6;color:var(--sub)}
+.ladder .btns{margin-left:calc(2.2em + 10px)}
+.ladder .btns button[data-v="yes"][aria-pressed="true"]{background:var(--ink)}
+.ladder .btns button[data-v="no"][aria-pressed="true"]{background:var(--cr);border-color:var(--cr)}
+.ladder .btns button[data-v="mid"][aria-pressed="true"]{background:var(--gray);border-color:var(--gray)}
+.ladder .why{display:none;margin:12px 0 0 calc(2.2em + 10px);font-size:14.5px;line-height:1.9}
+.ladder li.done .why{display:block}
+.ladder .why p{margin:0 0 .7em}
+.ladder .why p:last-child{margin:0}
+.ladder .why b{font-weight:700}
+.myline{margin:22px 0 6px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.myline .row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0 10px}
+.myline .row span{display:block;height:34px;border:1px solid var(--ink);font:700 12px/32px var(--mono);text-align:center;color:var(--sub)}
+.myline .row span.yes{background:var(--ink);color:#fff}
+.myline .row span.no{background:var(--cr);border-color:var(--cr);color:#fff}
+.myline .row span.mid{background:var(--gray);border-color:var(--gray);color:#fff}
+.myline p{margin:0;font-size:14.5px;line-height:1.9}
+.myline .lg{font-size:12px;color:var(--sub);margin-top:6px}
+
+/* 考えてみよう */
+.qs{list-style:none;margin:14px 0 0;padding:0;counter-reset:q}
+.qs li{counter-increment:q;display:grid;grid-template-columns:1.8em 1fr;gap:0 8px;padding:12px 0;border-bottom:1px solid var(--rule);font-family:var(--mc);font-weight:700;font-size:16px;line-height:1.75;font-feature-settings:"palt" 1}
+.qs li::before{content:counter(q);color:var(--cr);font:700 18px/1.5 var(--mc)}
+.qs li small{display:block;font-family:var(--jp);font-weight:400;font-size:13px;line-height:1.75;color:var(--sub);margin-top:4px}
+
+/* 本 */
+.books{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--ink)}
+.books li{padding:12px 0 14px;border-bottom:1px solid var(--rule)}
+.books b{display:block;font-family:var(--mc);font-size:16.5px;line-height:1.6;font-feature-settings:"palt" 1}
+.books small{display:block;font-size:12.5px;color:var(--sub);margin:2px 0 6px}
+.books p{margin:0 0 8px;font-size:14.5px;line-height:1.85}
+.books a.am{display:inline-block;font-size:13px;font-weight:700;padding:7px 10px;border:1px solid var(--ink);border-radius:2px;text-decoration:none}
+
+/* 出典 */
+.sources{padding:34px 20px 20px;font-size:13px;line-height:1.8}
+.sources h2{margin:0 0 8px;font-size:16px;padding-top:10px;border-top:2px solid var(--ink)}
+.sources ol{margin:0;padding-left:1.4em}
+.sources li{margin:0 0 6px;overflow-wrap:anywhere}
+.sources>p{color:var(--sub);margin:14px 0 0}
+.backs{padding:6px 20px 24px}
+.btn.ghost{display:inline-block;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--ink)}
+
+/* 結びの案内 */
+.close{margin:36px 20px 0;padding:18px 0 4px;border-top:2px solid var(--ink)}
+.close p{margin:0 0 1em}
+
+.end{padding:28px 20px 30px;font-size:13px;line-height:1.9;border-top:1px solid var(--rule)}
+.end b{display:block;font-family:var(--mc);font-size:15px}
+.end .sitelinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0}
+
+@media (min-width:721px){
+  .face,.ttl,.dekwrap,.chap,.sources,.backs,.end{padding-left:48px;padding-right:48px}
+  .promise,.index,.close{margin-left:48px;margin-right:48px}
+  .photo{margin-left:-48px;margin-right:-48px}
+  .seqfield{font-size:15px}
+  body{font-size:16.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:520px){
+  .ladder .btns,.ladder .why{margin-left:0}
+}

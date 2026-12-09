@@ -1,0 +1,194 @@
+/* 教養の扉「発達障害ってなに？」
+   見え消しの紙：法律の改正で使う「新旧対照表」と、取り消し線を残したまま書きかえる「見え消し」が下敷き。
+   生成りの紙 × 墨 × 古い書類のセピア一色。セピアは「書きかえられた古い言葉」の印と、図の面にだけ使う。
+   箱で囲まず、罫線と余白で組む。写真はグリッチをかけず、墨とセピアの二色に落とすだけ。 */
+:root{
+  --paper:#f4f3ee;--paper2:#e9e6dd;--ink:#16181b;--sub:#5b5c5f;--rule:#d2cec4;
+  --se:#9a5a2c;--se2:#c99a6e;--pale:#efe3d4;--gray:#a19d93;
+  --mc:"Noto Serif JP","Hiragino Mincho ProN",serif;
+  --jp:"Noto Sans JP",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--jp);font-size:16px;line-height:1.95;-webkit-text-size-adjust:100%}
+.page{background:var(--paper);max-width:780px}
+img{max-width:100%;display:block}
+a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;background:var(--se)}
+h1,h2,h3,h4,.mc{font-family:var(--mc);font-feature-settings:"palt" 1;letter-spacing:.01em}
+s.old{text-decoration:line-through;text-decoration-color:var(--se);text-decoration-thickness:2px;color:var(--sub)}
+
+/* 表紙：上に粒子入りのメッシュ。そこに ADHD の呼び名の移り変わりを、見え消しで並べる */
+.cover{border-bottom:2px solid var(--ink)}
+.face{position:relative;padding:22px 20px 26px;overflow:hidden;color:var(--ink);
+  background:
+    radial-gradient(60% 70% at 10% 12%,#f6e7d2 0%,transparent 62%),
+    radial-gradient(55% 60% at 92% 22%,#d9b48c 0%,transparent 60%),
+    radial-gradient(70% 70% at 78% 100%,#9a5a2c 0%,transparent 66%),
+    radial-gradient(50% 60% at 8% 92%,#e9d3b8 0%,transparent 60%),
+    #e6cfb3}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 1.3 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.face>*{position:relative;z-index:1}
+.issue{display:flex;justify-content:space-between;gap:12px;font:500 11px/1.5 var(--mono);letter-spacing:.06em;border-bottom:1px solid rgba(22,24,27,.45);padding-bottom:8px}
+.names{margin:22px 0 0;background:var(--paper);padding:14px 16px 12px;box-shadow:0 14px 30px -16px rgba(60,30,10,.55)}
+.names .k{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:500 10.5px/1.5 var(--mono);color:var(--sub);border-bottom:1px solid var(--rule);padding-bottom:6px}
+.names ol{list-style:none;margin:0;padding:0}
+.names li{display:grid;grid-template-columns:3.2em 1fr;gap:0 10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--rule)}
+.names li:last-child{border-bottom:0}
+.names time{font:500 12px/1.5 var(--mono);color:var(--sub)}
+.names s{font-family:var(--mc);font-weight:700;font-size:15.5px;line-height:1.5;color:#6d6458;text-decoration:line-through;text-decoration-color:var(--se);text-decoration-thickness:2px}
+.names b{font-family:var(--mc);font-weight:900;font-size:20px;line-height:1.45}
+.names li.now small{display:block;font:500 11px/1.4 var(--jp);color:var(--se)}
+.names .by{margin:8px 0 0;font-size:11.5px;line-height:1.6;color:var(--sub)}
+.ttl{padding:26px 20px 24px}
+.ttl h1{margin:0;font-weight:900;font-size:clamp(36px,11vw,66px);line-height:1.16;letter-spacing:-.01em}
+.ttl h1 span{display:block}
+.ttl h1 small{display:block;font-family:var(--jp);font-weight:700;font-size:13px;letter-spacing:.18em;margin-bottom:14px;color:var(--se)}
+.ttl .sub{margin:16px 0 0;font-family:var(--mc);font-weight:700;font-size:17px;line-height:1.75}
+
+.dekwrap{padding:24px 20px 8px}
+.dek{margin:0 0 1em;font-family:var(--mc);font-size:16.5px;line-height:2;font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin:16px 0 0;font:500 11.5px/1.6 var(--mono);color:var(--sub)}
+.meta span::before{content:"— ";color:var(--gray)}
+
+/* この記事の約束（チェックリストを載せない、など） */
+.promise{margin:22px 20px 4px;padding:12px 0 14px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.promise h2{margin:0 0 4px;font-size:15px;font-weight:700}
+.promise p{margin:.4em 0 0;font-size:14px;line-height:1.85}
+
+/* 目次 */
+.index{margin:24px 20px 6px;border-top:2px solid var(--ink)}
+.index h2{margin:10px 0 2px;font-size:13px;font-weight:700;letter-spacing:.12em}
+.index ol{list-style:none;margin:0;padding:0}
+.index a{display:grid;grid-template-columns:3.4em 1fr;gap:0 8px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.index .n{font:500 12px/1.4 var(--mono);color:var(--sub)}
+.index b{font-family:var(--mc);font-size:16px;line-height:1.5}
+
+/* 章 */
+.sec{padding:10px 20px 18px}
+.chap{margin:36px 0 0;padding-top:12px;border-top:2px solid var(--ink)}
+.chap .no{margin:0;font-family:var(--mc);font-weight:700;font-size:14px;color:var(--se);letter-spacing:.08em}
+.chap h2{margin:8px 0 0;font-weight:900;font-size:clamp(25px,7vw,36px);line-height:1.38}
+.sec p{margin:1em 0}
+.sec h3{margin:2em 0 .4em;font-size:19px;font-weight:700;line-height:1.5}
+.sec strong{font-weight:700}
+.sec .note{font-size:13.5px;color:var(--sub);line-height:1.8}
+.sec ul.plain{margin:.6em 0 1em;padding-left:1.2em}
+.sec ul.plain li{margin:.3em 0}
+
+/* 条文・原文の引用：上下の罫線だけ */
+.doc{margin:26px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 0 14px}
+.doc .k{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:500 11px/1.5 var(--mono);color:var(--sub)}
+.doc .ja{margin:10px 0 0;font-family:var(--mc);font-weight:700;font-size:16.5px;line-height:1.85}
+.doc .by{margin:6px 0 0;font-size:12.5px;color:var(--sub)}
+
+/* 新旧対照表（スマホは上下に、広い画面は左右に。左が改正後、右が改正前という本物の並びにそろえる） */
+.taisho{margin:28px 0 10px}
+.taisho .fl{display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--ink);padding-top:8px}
+.taisho .fl b{font:700 12px/1.4 var(--mono);color:var(--se);white-space:nowrap}
+.taisho .fl h4{margin:0;font-size:16px;line-height:1.5}
+.taisho .tb{margin-top:10px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.taisho .col{padding:10px 0 12px}
+.taisho .col+.col{border-top:1px solid var(--rule)}
+.taisho .h{margin:0;font:700 12.5px/1.5 var(--jp);letter-spacing:.2em;color:var(--sub)}
+.taisho .col p{margin:6px 0 0;font-family:var(--mc);font-weight:500;font-size:15.5px;line-height:1.95}
+.taisho u{text-decoration:none;border-bottom:2px solid var(--se);padding-bottom:1px}
+.taisho .col.old u{border-bottom-style:dashed}
+.taisho figcaption{margin-top:8px;font-size:12.5px;line-height:1.7;color:var(--sub)}
+
+/* 年表（名前の移り変わり） */
+.nenpyo{margin:22px 0 8px}
+.nenpyo ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.nenpyo li{display:grid;grid-template-columns:3.2em 1fr;gap:0 10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.7}
+.nenpyo time{font:700 13px/1.7 var(--mono)}
+.nenpyo li span{min-width:0}
+.nenpyo .nm{display:block;margin-top:2px;font-family:var(--mc);font-weight:700;font-size:15.5px}
+.nenpyo .nm s{text-decoration:line-through;text-decoration-color:var(--se);text-decoration-thickness:2px;color:#6d6458}
+
+/* 写真（グリッチはかけない。二色に落としただけ） */
+.photo{margin:30px -20px 0;background:var(--paper2)}
+.photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.pcap{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:var(--sub)}
+
+/* 図 */
+.fig{margin:28px 0 8px}
+.fig .fl{display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--ink);padding-top:8px}
+.fig .fl b{font:700 12px/1.4 var(--mono);color:var(--se);white-space:nowrap}
+.fig .fl h4{margin:0;font-size:16px;line-height:1.5}
+.fig svg{display:block;width:100%;height:auto;margin-top:10px}
+.fig figcaption{margin-top:6px;font-size:12.5px;line-height:1.7;color:var(--sub)}
+svg text{font-family:"Noto Sans JP",system-ui,sans-serif}
+svg .m{font-family:"IBM Plex Mono",ui-monospace,monospace}
+svg .s{font-family:"Noto Serif JP",serif;font-weight:700}
+
+/* 図4：環境を変えてみる */
+.env{margin:28px 0 8px}
+.env .fl{display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--ink);padding-top:8px}
+.env .fl b{font:700 12px/1.4 var(--mono);color:var(--se);white-space:nowrap}
+.env .fl h4{margin:0;font-size:16px;line-height:1.5}
+.env .who{margin:10px 0 0;font-size:14.5px;line-height:1.8}
+.env .bars{margin:12px 0 0}
+.env .row{display:grid;grid-template-columns:6.2em 1fr;gap:0 10px;align-items:center;padding:6px 0}
+.env .row span{font-size:13px;font-weight:700;line-height:1.4}
+.env .track{height:16px;background:var(--paper2);position:relative}
+.env .bar{position:absolute;left:0;top:0;bottom:0;background:var(--ink);transition:width .45s cubic-bezier(.3,.7,.3,1)}
+.env .bar.se{background:var(--se)}
+.env .sw{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--rule)}
+.env .sw li{border-bottom:1px solid var(--rule)}
+.env button{appearance:none;display:grid;grid-template-columns:1.6em 1fr;gap:0 8px;align-items:start;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font:500 14.5px/1.65 var(--jp);padding:11px 0;cursor:pointer;border-radius:0}
+.env button i{font-style:normal;display:inline-block;width:1.25em;height:1.25em;margin-top:.2em;border:1.5px solid var(--ink);position:relative}
+.env button[aria-pressed=true] i{background:var(--ink)}
+.env button[aria-pressed=true] i::after{content:"";position:absolute;left:.36em;top:.12em;width:.32em;height:.6em;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.env .res{margin:12px 0 0;font-size:14.5px;line-height:1.8;min-height:3.6em}
+
+/* 相談先 */
+.soudan{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--ink)}
+.soudan li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.soudan b{display:block;font-family:var(--mc);font-size:17px;line-height:1.55}
+.soudan span{display:block;margin-top:2px;font-size:14px;line-height:1.8}
+.soudan a{font-size:13.5px}
+
+/* 考えてみよう */
+.ask>ol{margin:10px 0 0;padding:0;list-style:none;counter-reset:a}
+.ask>ol>li{counter-increment:a;padding:12px 0;border-bottom:1px solid var(--rule)}
+.ask>ol>li b{display:block;font-family:var(--mc);font-size:17px;line-height:1.6}
+.ask>ol>li b::before{content:"問" counter(a) "　";color:var(--se);font-family:var(--mono);font-size:13px}
+.ask>ol>li span{display:block;margin-top:4px;font-size:14px;line-height:1.8;color:var(--sub)}
+.gk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;font-size:14px}
+
+/* 本 */
+.books{list-style:none;margin:10px 0 0;padding:0}
+.books li{padding:14px 0;border-bottom:1px solid var(--rule)}
+.books b{font-family:var(--mc);font-size:17px}
+.books small{display:block;color:var(--sub);font-size:12.5px}
+.books p{margin:6px 0 0;font-size:14.5px;line-height:1.85}
+.books a{font-size:13.5px}
+
+.cta{padding:30px 20px 34px;text-align:center;background:var(--paper2)}
+.cta h2{font-family:var(--mc);font-weight:900;font-size:21px;line-height:1.5;margin:0 0 10px}
+.cta p{font-size:14.5px;margin:0}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:14px 22px;margin-top:14px}
+.btn.line{background:#06c755;color:#fff}
+.btn.ghost{border:1px solid var(--ink);color:var(--ink);background:#fff}
+.sources{padding:28px 20px 22px;font-size:13px;line-height:1.75}
+.sources h2{font-size:14px;margin:0 0 10px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.sources ol{padding-left:1.4em;margin:0 0 12px}
+.sources li{margin-bottom:6px;word-break:break-word}
+.sources p{color:var(--sub);font-size:12px;margin:0 0 8px}
+.backs{padding:22px;text-align:center;background:var(--paper2)}
+.end{padding:26px 20px 40px;text-align:center;font-size:12px;color:var(--sub);line-height:1.9;background:var(--paper)}
+.end b{display:block;font-size:14px;color:var(--ink)}
+.totop{display:inline-block;margin-top:8px;color:var(--ink)}
+.sitelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:10px}
+
+@media (min-width:721px){
+  .face{padding:30px 48px 36px}
+  .names{max-width:520px}
+  .ttl,.dekwrap,.sec,.sources{padding-left:48px;padding-right:48px}
+  .index,.promise{margin-left:48px;margin-right:48px}
+  .photo{margin-left:-48px;margin-right:-48px}
+  .taisho .tb{display:grid;grid-template-columns:1fr 1fr}
+  .taisho .col{padding:10px 16px 12px 0}
+  .taisho .col+.col{border-top:0;border-left:1px solid var(--rule);padding-left:16px}
+}

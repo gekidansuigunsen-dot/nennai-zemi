@@ -130,7 +130,7 @@
   var PPB=null;
   function popShelf(){
     if(!PPB){PPB=document.createElement('section');PPB.className='pp-sec';PPB.setAttribute('aria-labelledby','ppsh');
-      PPB.innerHTML='<h2 id="ppsh"><mark>人気・特集記事</mark><small>いま、いちばん読まれている記事から</small></h2><div class="rk2" id="pprk">'+rkHtml(POP)+'</div>';}
+      PPB.innerHTML='<h2 id="ppsh"><mark>人気ランキング</mark><small>いま、いちばん読まれている記事 TOP5</small></h2><div class="rk2" id="pprk">'+rkHtml(POP)+'</div>';}
     feed.insertBefore(PPB,feed.firstChild);}
   // 教養の扉：記事タブのいちばん上に、ホームの教養の扉タイルと同じ色の面で横に並べる（2026-12-10 RYOの指示）
   var CLB=null;

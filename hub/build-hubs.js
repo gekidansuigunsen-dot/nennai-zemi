@@ -24,7 +24,7 @@ const cover = p => by[p] ? (by[p].c === 'gakubu' ? '/og/cover/' : '/og/thumb/') 
 // 柱の外にあるページ（catalog.js に載っていないもの）
 const EXTRA = {
   '/jiji/': { t: '時事のまとめ', h: 'なんのための時事か。語り方の3つの作法と、テーマ別の解説。', img: '/og/cover/jiji-hub.jpg' },
-  '/kw/': { t: '総合型選抜キーワード辞典', h: '小論文・面接・志望理由書で使える895語を、20の分野に。', img: '/og/kw/index.jpg' },
+  '/kw/': { t: '総合型選抜キーワード辞典', h: '小論文・面接・志望理由書で使える1007語を、25の分野に。', img: '/og/kw/index.jpg' },
   '/sogo': { t: '総合型選抜とは', h: '仕組み・日程・学校推薦型との違いと、テーマ別の記事。', img: '/og.jpg' },
   '/suisen': { t: '学校推薦型選抜とは', h: '公募制・指定校制の違い、総合型との違い、国公立の推薦。', img: '/og/cover/suisen.jpg' },
   '/gakubu/': { t: '学部別の総合型選抜対策', h: '学部ごとに、志望理由書と面接で何を語るか。', img: '/og/cover/hou.jpg' },

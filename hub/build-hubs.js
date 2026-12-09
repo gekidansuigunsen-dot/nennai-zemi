@@ -15,6 +15,7 @@ const B = 'https://nennainyushi.com';
 const SITE = '年内入試攻略まるごとゼミ';
 const PUBLISHED = '2026-12-09';
 const MODIFIED = '2026-12-09';
+const PUBLISHED_S = '2026-12-09';
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const jp = d => { const [y, m, dd] = d.split('-').map(Number); return `${y}年${m}月${dd}日`; };
 
@@ -24,6 +25,8 @@ const cover = p => by[p] ? (by[p].c === 'gakubu' ? '/og/cover/' : '/og/thumb/') 
 const EXTRA = {
   '/jiji/': { t: '時事のまとめ', h: 'なんのための時事か。語り方の3つの作法と、テーマ別の解説。', img: '/og/cover/jiji-hub.jpg' },
   '/kw/': { t: '総合型選抜キーワード辞典', h: '小論文・面接・志望理由書で使える895語を、20の分野に。', img: '/og/kw/index.jpg' },
+  '/sogo': { t: '総合型選抜とは', h: '仕組み・日程・学校推薦型との違いと、テーマ別の記事。', img: '/og.jpg' },
+  '/suisen': { t: '学校推薦型選抜とは', h: '公募制・指定校制の違い、総合型との違い、国公立の推薦。', img: '/og/cover/suisen.jpg' },
   '/gakubu/': { t: '学部別の総合型選抜対策', h: '学部ごとに、志望理由書と面接で何を語るか。', img: '/og/cover/hou.jpg' },
 };
 // 大学別のページ（daigaku/*.html）は自動で拾う：題名は h1、ひと言は .yr、表紙は手引きの表紙
@@ -106,7 +109,7 @@ const out = {};
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', '@id': B + url + '#article', headline: '総合型選抜とは？仕組み・日程・学校推薦型との違いを公式資料で解説', description: desc, url: B + url, mainEntityOfPage: B + url, inLanguage: 'ja', image: B + '/og.jpg', datePublished: PUBLISHED, dateModified: MODIFIED, author: AUTHOR, publisher: PUB,
       about: { '@type': 'Thing', name: '総合型選抜' },
-      hasPart: ['/gokui/shibou', '/gakubu/', '/jiji/', '/kw/', '/calendar', ...DAIGAKU].map(p => ({ '@type': 'WebPage', url: B + p })) },
+      hasPart: ['/suisen', '/gokui/shibou', '/gakubu/', '/jiji/', '/kw/', '/calendar', ...DAIGAKU].map(p => ({ '@type': 'WebPage', url: B + p })) },
     { '@type': 'FAQPage', '@id': B + url + '#faq', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     crumbLd([['トップ', '/'], ['総合型選抜とは']]) ] };
   let h = head({ url, title, desc, og: '/og.jpg', ld, theme: '#1d2f6b' });
@@ -162,7 +165,7 @@ const out = {};
 <tr><th>出願の受付</th><td><b>9月1日から</b></td><td>11月1日から</td><td>大学による（試験は2月1日から）</td></tr>
 <tr><th>合格発表</th><td><b>11月1日から</b></td><td>12月1日から</td><td>3月31日まで</td></tr>
 </tbody></table></div>
-<p class="small">「公募推薦」「指定校推薦」は、学校推薦型選抜の中の種類です。年内入試は、この2つの入試をまとめた呼び方です。</p>
+<p class="small">「公募推薦」「指定校推薦」は、学校推薦型選抜の中の種類です。年内入試は、この2つの入試をまとめた呼び方です。学校推薦型選抜のくわしい仕組みは<a href="/suisen">学校推薦型選抜とは</a>にまとめています。</p>
 </section>
 
 <section class="ch" id="c3"><p class="no"><b>03</b>SCHEDULE</p><h2>出願は9月1日から。<br>一般選抜より5か月早い。</h2>
@@ -233,7 +236,7 @@ ${card('/jiji/')}${card('/kw/')}${card('/jiji/ai')}${card('/jiji/kodomo')}${card
 </ul></div>
 
 <div class="th"><h3>準備とスケジュール</h3><ul class="shelf">
-${card('/calendar')}${card('/giho/hyotei')}${card('/column/oya')}${card('/column/juku')}${card('/column/beikoku-ao')}
+${card('/suisen')}${card('/calendar')}${card('/giho/hyotei')}${card('/column/oya')}${card('/column/juku')}${card('/column/beikoku-ao')}
 </ul></div>
 </section>
 
@@ -309,6 +312,141 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 </section>
 `;
   out['gakubu/index.html'] = h + foot('学部別の総合型選抜対策');
+}
+
+/* ================= /suisen 学校推薦型選抜とは ================= */
+{
+  const url = '/suisen';
+  const title = '学校推薦型選抜とは？公募制・指定校制の違い、総合型との違い、国公立の推薦を公式資料で解説｜' + SITE;
+  const desc = '学校推薦型選抜（推薦入試）とは何かを、文部科学省の実施要項と入学者選抜の統計から解説。公募制と指定校制の違い、総合型選抜との違い、国公立大学の推薦と共通テスト、2027年度入試の日程、評定・面接・小論文の準備までまとめた入口です。';
+  const FAQ = [
+    ['学校推薦型選抜と指定校推薦は何が違いますか？', '指定校推薦は、学校推薦型選抜の中の種類の一つです。学校推薦型選抜には、条件を満たせばどの高校からでも出願できる「公募制」と、大学が指定した高校の生徒だけが出願できる「指定校制」があります。どちらも高校の校長の推薦が必要です。'],
+    ['学校推薦型選抜の「公募制」とは何ですか？', '大学が示す出願の条件（推薦要件）を満たし、高校の校長の推薦を受けられれば、どの高校からでも出願できる方式です。評定平均などの条件は大学ごとに違うので、募集要項で確かめてください。'],
+    ['総合型選抜と学校推薦型選抜は、両方受けられますか？', '大学や方式によって決まりが違います。日程の上では、総合型選抜の合格発表が11月1日から、学校推薦型選抜の出願が11月1日からなので、総合型選抜の結果を見てから推薦に出願する流れもあり得ます。専願（合格したら入学する約束）の方式もあるため、出願前に募集要項の「併願」の項目を確かめてください。'],
+    ['学校推薦型選抜に評定はいくつ必要ですか？', '大学によります。実施要項では、大学が「一定水準以上の具体的な評定の獲得」を出願の条件にできるとされています。必要な評定平均は大学・学部ごとに違うので、志望校の募集要項で確かめてください。'],
+    ['国公立大学の学校推薦型選抜に共通テストは必要ですか？', '大学によって、共通テストを課す推薦と課さない推薦があります。共通テストを課す場合は、合格発表が共通テストの後になります。志望校の募集要項で、共通テストの有無と科目を確かめてください。'],
+  ];
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Article', '@id': B + url + '#article', headline: '学校推薦型選抜とは？公募制・指定校制の違い、総合型との違い、国公立の推薦を公式資料で解説', description: desc, url: B + url, mainEntityOfPage: B + url, inLanguage: 'ja', image: B + '/og/share/suisen.jpg', datePublished: PUBLISHED_S, dateModified: PUBLISHED_S, author: AUTHOR, publisher: PUB,
+      about: { '@type': 'Thing', name: '学校推薦型選抜' },
+      hasPart: ['/sogo', '/calendar', '/giho/hyotei', '/gokui/shibou'].map(p => ({ '@type': 'WebPage', url: B + p })) },
+    { '@type': 'FAQPage', '@id': B + url + '#faq', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    crumbLd([['トップ', '/'], ['学校推薦型選抜とは']]) ] };
+  let h = head({ url, title, desc, og: '/og/share/suisen.jpg', ld, theme: '#5a2a6e' });
+  h += `<body style="--c1:#5a2a6e;--c2:#ffb347;--c3:#5fd0c8;--c4:#ff7aa2">
+<header class="nzh"><div class="nzh-in"><a class="nzh-b" href="/"><b>年内入試攻略<i>まるごとゼミ</i></b><small>総合型選抜9年選手運営</small></a></div></header>
+<main class="page">
+<nav class="crumb" aria-label="パンくずリスト"><a href="/">トップ</a><span>/</span>学校推薦型選抜とは</nav>
+
+<section class="st" aria-labelledby="h">
+  <p class="k">はじめての推薦入試</p>
+  <h1 id="h"><span class="u">公募制・指定校制・国公立の推薦まで</span>学校推薦型選抜とは</h1>
+  <span class="yr">2027年度入試（2026年実施）の実施要項にもとづく</span>
+  <p class="ld">学校推薦型選抜は、<b>高校の校長の推薦を受けて出願する入試</b>です。昔の「推薦入試」が名前を変えたもので、いまは大学の入学者のおよそ3人に1人がこの入試で入っています。文部科学省の資料から、公募制と指定校制の違い、総合型選抜との違い、国公立大学の推薦をまとめました。</p>
+</section>
+
+<section class="sum" aria-labelledby="sum-h"><p class="kk">SUMMARY</p><h2 id="sum-h">3分でわかる要点</h2><ol>
+<li>学校推薦型選抜は、<b>出身高校の校長の推薦にもとづき、調査書を主な資料にする</b>入試です。自分の意志だけでは出願できません。</li>
+<li>大学が出す条件（推薦要件）を満たした人が出願できます。<b>評定平均を条件にする大学</b>もあります。</li>
+<li>どの高校からでも出せる<b>「公募制」</b>と、大学が指定した高校の生徒だけが出せる<b>「指定校制」</b>があります。</li>
+<li>出願は<b>11月1日から</b>、合格発表は<b>12月1日から</b>。総合型選抜より2か月あとです。</li>
+<li>2026年度の大学入学者のうち<b>33.4%</b>が学校推薦型選抜でした。私立大学では37.8%です。</li>
+</ol></section>
+
+<nav class="toc" aria-label="目次"><p class="kk">CONTENTS</p><ol>
+<li><a href="#c1"><i>01</i><span>学校推薦型選抜とは</span></a></li>
+<li><a href="#c2"><i>02</i><span>公募制と指定校制の違い</span></a></li>
+<li><a href="#c3"><i>03</i><span>総合型選抜との違い</span></a></li>
+<li><a href="#c4"><i>04</i><span>国公立大学の推薦</span></a></li>
+<li><a href="#c5"><i>05</i><span>日程と数字</span></a></li>
+<li><a href="#c6"><i>06</i><span>何を準備するか</span></a></li>
+<li><a href="#faq"><i>Q</i><span>よくある質問</span></a></li>
+</ol></nav>
+
+<section class="ch" id="c1"><p class="no"><b>01</b>WHAT IT IS</p><h2>高校が、<br>あなたを送り出す入試。</h2>
+<p class="lead">文部科学省の「大学入学者選抜実施要項」は、学校推薦型選抜を、<mark>出身高校の校長の推薦にもとづき、調査書を主な資料にして評価する入試</mark>と位置づけています。</p>
+<p>実施要項は、学校推薦型選抜を「自らの意志のみで出願できるものではない」入試としています。ここが、自分で出願できる総合型選抜との一番の違いです。大学は、どんな人を推薦してほしいか（推薦要件）を、できるだけ具体的に募集要項に書くことになっています。実施要項が求めているのは、次のようなことです。</p>
+<ul class="pts">
+<li><b>学力を見る方法を1つ以上使う。</b>調査書や推薦書だけで決めず、小論文、プレゼンテーション、口頭試問、実技、教科・科目のテスト、資格・検定試験の成績、大学入学共通テストのどれかを必ず使います。</li>
+<li><b>面接をする。</b>ディベート、集団討論、プレゼンテーション、口頭試問なども面接に含まれます。ただし、合格したら入学すると約束して受ける非公募型（指定校制など）では、面接をするかどうかを大学が決められます。</li>
+<li><b>推薦書に、学びと活動をふまえた評価を書いてもらう。</b>高校の先生が書く推薦書には、本人の学習歴や活動歴をふまえた評価が求められます。</li>
+</ul>
+<p class="small">学校推薦型選抜の募集人員は、学部などの入学定員の5割までと決められています。</p>
+</section>
+
+<section class="ch" id="c2"><p class="no"><b>02</b>TWO TYPES</p><h2>公募制と、<br>指定校制。</h2>
+<p class="lead">学校推薦型選抜には、大きく2つの出し方があります。実施要項では、指定校制のような方式を「非公募型」と書いています。</p>
+<div class="tw"><table class="vs"><thead><tr><th>項目</th><th>公募制（公募推薦）</th><th>指定校制（指定校推薦）</th></tr></thead><tbody>
+<tr><th>出願できる人</th><td>推薦要件を満たせば、どの高校からでも</td><td>大学が指定した高校の生徒だけ</td></tr>
+<tr><th>高校の推薦</th><td>必要</td><td>必要。高校ごとの推薦枠に入る</td></tr>
+<tr><th>最初の関門</th><td>出願の条件（評定など）を満たすこと</td><td>高校の中で推薦される人に選ばれること（校内選考）</td></tr>
+<tr><th>面接</th><td>必ず行う</td><td>入学を約束して受ける方式なら、大学の判断で省ける</td></tr>
+<tr><th>どこで分かるか</th><td>大学の募集要項</td><td>大学から高校に届く案内（高校の進路の先生に聞く）</td></tr>
+</tbody></table></div>
+<p>指定校制は、どの大学からどれだけ推薦枠が来ているかが高校ごとに違います。<mark>まずは自分の高校の進路の先生に、指定校の一覧と校内選考の時期を聞く</mark>ところから始めます。</p>
+</section>
+
+<section class="ch" id="c3"><p class="no"><b>03</b>DIFFERENCES</p><h2>推薦は、学校が送り出す。<br>総合型は、自分で出る。</h2>
+<p class="lead">年内に結果が出る入試には、総合型選抜と学校推薦型選抜の2つがあります。実施要項にもとづいて並べました。</p>
+<div class="tw"><table class="vs"><thead><tr><th>項目</th><th>学校推薦型選抜</th><th>総合型選抜</th></tr></thead><tbody>
+<tr><th>出願</th><td>高校の校長の推薦が必要</td><td>自分の意志で出願できる</td></tr>
+<tr><th>主な資料</th><td>調査書（高校の成績など）と推薦書</td><td>本人が書く書類と面接</td></tr>
+<tr><th>面接</th><td>必ず行う（一部の例外あり）</td><td>必ず行う</td></tr>
+<tr><th>学力の評価</th><td>小論文・口頭試問・共通テストなどから1つ以上</td><td>同じく1つ以上</td></tr>
+<tr><th>出願の受付</th><td>11月1日から</td><td>9月1日から</td></tr>
+<tr><th>合格発表</th><td>12月1日から</td><td>11月1日から</td></tr>
+</tbody></table></div>
+<p>総合型選抜の合格発表（11月1日から）と、学校推薦型選抜の出願（11月1日から）は日程がつながっています。そのため、<mark>総合型選抜の結果を見てから、推薦に出願する</mark>ことも日程の上ではできます。ただし、専願（合格したら入学する約束）の方式もあるので、両方を考えるなら出願前に募集要項の「併願」の項目を確かめてください。総合型選抜のくわしい仕組みは<a href="/sogo">総合型選抜とは</a>にまとめています。</p>
+</section>
+
+<section class="ch" id="c4"><p class="no"><b>04</b>NATIONAL &amp; PUBLIC</p><h2>国公立の推薦は、<br>共通テストを見る。</h2>
+<p class="lead">国公立大学の学校推薦型選抜には、<mark>大学入学共通テストを課すものと、課さないもの</mark>があります。</p>
+<p>実施要項は、総合型選抜と学校推薦型選抜でも共通テストを使えるとしています。共通テストを課す推薦では、合格発表が共通テストの後になり、一般選抜の試験日の前日までのなるべく早い日に発表されます。共通テストを課さない推薦は、ほかの推薦と同じく12月1日から発表できます。</p>
+<p>2026年度、国立大学の入学者のうち学校推薦型選抜で入った人は12.8%でした。私立大学（37.8%）より少なく、募集人員も学部ごとに数人から数十人のことが多いので、<b>志望校の募集要項で、共通テストの有無と科目、推薦できる人数（高校ごとの上限）を早めに確かめる</b>ことが大切です。</p>
+</section>
+
+<section class="ch" id="c5"><p class="no"><b>05</b>SCHEDULE &amp; NUMBERS</p><h2>出願は11月1日から。<br>入学者の、3人に1人。</h2>
+<p class="lead">2027年度入試（2026年度に実施）の、実施要項で決まっている日付です。</p>
+<ul class="tl">
+<li><span class="d">2026年9月1日から</span><span>総合型選抜の出願受付</span></li>
+<li class="hot"><span class="d">2026年11月1日から</span><span>学校推薦型選抜の出願受付（総合型選抜の合格発表も）</span></li>
+<li class="hot"><span class="d">2026年12月1日から</span><span>学校推薦型選抜の合格発表（共通テストを課さない場合）</span></li>
+<li><span class="d">2027年1月16日・17日</span><span>大学入学共通テスト（本試験）</span></li>
+<li><span class="d">一般選抜の試験日の前日まで</span><span>共通テストを課す学校推薦型選抜の合格発表</span></li>
+<li><span class="d">2027年2月1日〜3月25日</span><span>一般選抜の個別試験</span></li>
+</ul>
+<ul class="nums">
+<li><span class="v">33.4<small>%</small></span><p><b>2026年度、学校推薦型選抜で入学した人の割合</b>（大学全体、217,276人）。</p></li>
+<li><span class="v">37.8<small>%</small></span><p><b>私立大学では、3人に1人を超えます。</b>国立大学は12.8%です。</p></li>
+<li><span class="v">54.4<small>%</small></span><p><b>総合型選抜（21.0%）と合わせた年内入試の割合。</b>大学に入る人の半分を超えます。</p></li>
+</ul>
+<p>高2の冬から合格発表までの動きは、月ごとに<a href="/calendar">年内入試カレンダー</a>にまとめています。</p>
+</section>
+
+<section class="ch" id="c6"><p class="no"><b>06</b>PREPARE</p><h2>何を、準備するか。</h2>
+<p class="lead">推薦は「調査書を主な資料に」する入試です。高3の秋に急にどうにかできる部分は多くありません。</p>
+<h3>評定と、校内選考</h3>
+<p>大学は、評定平均などを出願の条件にできます。指定校制では、高校の中で推薦される人に選ばれることが最初の関門です。調査書には成績の欄だけでなく、ほかの記載も活用するとされています。→ <a href="/giho/hyotei">評定平均をザクザク稼ぐ方法</a></p>
+<h3>志望理由書・活動報告書</h3>
+<p>実施要項は、総合型選抜と学校推薦型選抜で、本人が書く資料をプレゼンテーションなどで積極的に活用するよう大学に求めています。→ <a href="/gokui/shibou">志望理由書の極意</a>、<a href="/column/kaibou">落ちた志望理由書を、解剖する。</a></p>
+<h3>面接と小論文</h3>
+<p>面接は原則として必ず行われ、学力を見る方法として小論文や口頭試問を使う大学も多くあります。→ <a href="/giho/kincho">面接前の緊張をほぐす、科学的な方法</a>、<a href="/giho/logic">ロジカルシンキング</a></p>
+
+<div class="th"><h3>あわせて読む</h3><ul class="shelf">
+${card('/sogo')}${card('/calendar')}${card('/giho/hyotei')}${card('/gokui/shibou')}${card('/gakubu/')}${card('/column/oya')}
+</ul></div>
+</section>
+
+<section class="ch" id="faq"><p class="no"><b>Q</b>FAQ</p><h2>よくある質問</h2><div class="faq">
+${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+</div></section>
+
+<section class="srcs" aria-labelledby="src-h"><h2 id="src-h">出典</h2><ul>
+<li><a href="https://www.mext.go.jp/content/20260529-mxt_daigakuc02--000010813_1.pdf" target="_blank" rel="noopener">令和９年度大学入学者選抜実施要項（文部科学省、2026年5月27日）</a></li>
+<li><a href="https://www.mext.go.jp/b_menu/houdou/2020/1414952_00001.html" target="_blank" rel="noopener">令和８年度国公私立大学・短期大学入学者選抜実施状況の概要（文部科学省）</a></li>
+</ul></section>
+`;
+  out['suisen.html'] = h + foot('学校推薦型選抜とは');
 }
 
 for (const [f, html] of Object.entries(out)) fs.writeFileSync(path.join(ROOT, f), html);

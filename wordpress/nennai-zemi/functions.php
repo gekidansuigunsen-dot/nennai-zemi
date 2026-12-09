@@ -43,6 +43,7 @@ require NZ_DIR . '/inc/types.php';
 require NZ_DIR . '/inc/router.php';
 require NZ_DIR . '/inc/api.php';
 require NZ_DIR . '/inc/import.php';
+require NZ_DIR . '/inc/deploy.php';
 
 add_action('after_setup_theme', function () {
 	add_theme_support('title-tag');

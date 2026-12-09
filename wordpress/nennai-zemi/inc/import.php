@@ -8,8 +8,16 @@ add_action('admin_menu', function () {
 	add_menu_page('サイトの取り込み', 'サイトの取り込み', 'manage_options', 'nz-import', 'nz_import_page', 'dashicons-download', 80);
 });
 
+/* 取り込みデータの置き場所。テーマに入っている data/ と、自動公開（inc/deploy.php）が GitHub から取ってきた
+   wp-content/nz-data/ のうち、新しく置かれたほうを使う（Macでテーマを入れ直したときも、自動公開のあとも正しく動く） */
+function nz_data_path($name) {
+	$t = NZ_DIR . '/data/' . $name . '.json';
+	$d = WP_CONTENT_DIR . '/nz-data/' . $name . '.json';
+	if (is_file($d) && (!is_file($t) || filemtime($d) >= filemtime($t))) return $d;
+	return $t;
+}
 function nz_data($name) {
-	$f = NZ_DIR . '/data/' . $name . '.json';
+	$f = nz_data_path($name);
 	return is_file($f) ? json_decode(file_get_contents($f), true) : null;
 }
 
@@ -38,6 +46,7 @@ function nz_import_page() {
 	<p>/stats を開くときの合言葉です。管理画面にログインしていれば、合言葉なしでも見られます。</p>
 	<form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="nz_key"><?php wp_nonce_field('nz_key'); ?>
 	<input type="password" name="key" autocomplete="new-password"> <button class="button">保存</button> <?php echo get_option('nz_keyhash') ? '（設定済み）' : ''; ?></form>
+	<?php if (function_exists('nz_deploy_admin_section')) nz_deploy_admin_section(); ?>
 	</div>
 	<script>
 	(function(){
@@ -101,11 +110,11 @@ add_action('wp_ajax_nz_import_pages', function () {
 	wp_send_json_success($r);
 });
 
-function nz_import_pages() {
-	$data = nz_data('pages');
+function nz_import_pages($data = null) {
+	if ($data === null) $data = nz_data('pages');
 	kses_remove_filters();
 	global $wpdb;
-	$made = 0; $upd = 0;
+	$made = 0; $upd = 0; $new = array();
 	foreach ($data['pages'] as $p) {
 		$id = (int) $wpdb->get_var($wpdb->prepare("SELECT m.post_id FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = 'nz_path' AND m.meta_value = %s AND p.post_type = %s AND p.post_status NOT IN ('trash','auto-draft') LIMIT 1", $p['path'], $p['type']));
 		$slug = trim(preg_replace('#[^a-z0-9]+#', '-', strtolower($p['path'])), '-');
@@ -115,7 +124,7 @@ function nz_import_pages() {
 			'post_content' => "<!-- wp:html -->\n" . $p['body'] . "\n<!-- /wp:html -->",
 			'comment_status' => 'closed', 'ping_status' => 'closed',
 		);
-		if ($id) { $arr['ID'] = $id; $upd++; } else { $made++; }
+		if ($id) { $arr['ID'] = $id; $upd++; } else { $made++; $new[] = $p['path']; }
 		$id = wp_insert_post(wp_slash($arr), true);
 		if (is_wp_error($id)) continue;
 		$meta = array(
@@ -147,6 +156,7 @@ function nz_import_pages() {
 	update_option('nz_fac_old', isset($data['fac']) ? $data['fac'] : array());
 	delete_transient('nz_pathmap');
 	delete_transient('nz_catalog');
+	$GLOBALS['nz_import_result'] = array('made' => $made, 'updated' => $upd, 'trashed' => $gone, 'new' => $new);
 	return sprintf('完了。新しく %d 本、上書き %d 本、なくなったページ %d 本はゴミ箱へ。', $made, $upd, $gone);
 }
 
@@ -154,18 +164,21 @@ function nz_import_pages() {
 add_action('wp_ajax_nz_import_static', function () {
 	if (!current_user_can('manage_options') || !check_ajax_referer('nz_import', '_wpnonce', false)) wp_send_json_error('権限がありません');
 	@set_time_limit(90);
-	$st = nz_data('static');
+	wp_send_json_success(nz_import_static_chunk(nz_data('static'), max(0, (int) ($_POST['from'] ?? 0))));
+});
+
+/* ファイルを from 番目から、15秒か6MBぶん置く。最後まで行ったら .htaccess を書く */
+function nz_import_static_chunk($st, $i) {
 	$files = $st['files'];
 	$total = count($files);
-	$i = max(0, (int) ($_POST['from'] ?? 0));
-	$t0 = microtime(true); $bytes = 0; $err = 0;
+	$t0 = microtime(true); $bytes = 0; $err = 0; $bad = array();
 	while ($i < $total && microtime(true) - $t0 < 15 && $bytes < 6e6) {
 		$f = $files[$i][0]; $size = (int) $files[$i][1]; $sum = isset($files[$i][2]) ? $files[$i][2] : '';
 		$dest = NZ_STATIC_DIR . '/' . $f;
 		$same = is_file($dest) && filesize($dest) === $size && (!$sum || substr(sha1_file($dest), 0, 12) === $sum);
 		if (!$same) {
 			$body = nz_fetch_static($st, $f);
-			if ($body === null) { $err++; }
+			if ($body === null) { $err++; $bad[] = $f; }
 			else {
 				wp_mkdir_p(dirname($dest));
 				file_put_contents($dest, $body);
@@ -181,8 +194,8 @@ add_action('wp_ajax_nz_import_static', function () {
 		nz_patch_static();
 		$msg = nz_write_htaccess();
 	}
-	wp_send_json_success(array('next' => $i, 'total' => $total, 'err' => $err, 'msg' => $msg));
-});
+	return array('next' => $i, 'total' => $total, 'err' => $err, 'bad' => $bad, 'msg' => $msg);
+}
 
 function nz_fetch_static($st, $f) {
 	/* 試験用：wp-config.php に NZ_STATIC_SRC（リポジトリのフォルダ）があれば、そこから写す */

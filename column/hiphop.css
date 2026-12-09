@@ -249,3 +249,7 @@ h1,h2,h3,.mc{font-family:var(--mc);font-feature-settings:"palt" 1;letter-spacing
 .final .k{font:700 16px/1.5 var(--mc);letter-spacing:0;color:var(--or)}
 .trk i{font-family:var(--mc);font-size:15px;letter-spacing:.02em}
 .rec .jk.none b{font:700 18px/1.3 var(--mc);color:#fff}
+/* v5: サービスの色 */
+.rec .sv a{border:0}
+.rec .sv a:first-child{background:#1ed760;color:#000}
+.rec .sv a:last-child{background:#fa243c;color:#fff}

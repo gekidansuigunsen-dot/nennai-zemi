@@ -76,24 +76,19 @@
     if(by[p]){img=cover(p);t=p==='/shindan'?by[p].t:head(p);m=sub||(NZ_CAT[by[p].c]+'・'+by[p].m);}
     else if(DG[p]){img=DG[p][0];t=DG[p][1];m=sub||DG[p][2];}else return '';
     return '<a class="hs-c" href="'+p+'"><img src="'+img+'" alt="" width="960" height="504" loading="lazy"><b>'+t+'</b><small>'+m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></a>';}
-  var PUR=[['はじめて','年内入試って何？から',['/sogo','/calendar','/giho/hyotei','/gakubu/','/column/juku']],
-    ['志望理由書','書く前と、書いたあとに',['/gokui/shibou','/column/kaibou','/giho/logic','/column/ai','/giho/dokusho','/column/gutai-chusho']],
-    ['面接','話す・見せる・緊張しない',['/giho/kincho','/giho/interview','/giho/presentation','/giho/fukugan','/jiji/ai']],
-    ['学部選び','まだ決めきれない人へ',['/shindan','/gakubu/','/gakubu/keizai','/gakubu/shinri','/gakubu/kokusai','/gakubu/hou']],
-    ['志望校別','大学ごとの攻略',['/hondana/','/sfc','/daigaku/keio-hou-fit','/daigaku/waseda-sils-ao','/daigaku/meiji-sougou','/daigaku/aoyama-jiko']],
-    ['保護者','おうちの方へ',['/column/oya','/column/juku','/calendar','/column/beikoku-ao','/column/atarashii']]];
-  var hch=document.getElementById('hchips'),hrow=document.getElementById('hrow'),hp=0;
-  function hsel(i){hp=i;[].forEach.call(hch.children,function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i?'true':'false');});
-    hrow.innerHTML=PUR[i][2].map(function(p){return hc(p);}).join('');hrow.scrollLeft=0;}
-  if(hch){hch.innerHTML=PUR.map(function(x){return '<button type="button" role="tab">'+x[0]+'</button>';}).join('');
-    [].forEach.call(hch.children,function(b,i){b.addEventListener('click',function(){hsel(i);});});hsel(0);}
+  // 01 診断：1問目をその場で（押すと /shindan?q1=番号 で2問目から続く。問いは shindan.html の Q[0] と同じ）
+  var HQ1=['ニュースで、つい手が止まるのは？',['物価が上がった、円安が進んだ','新しいお店やサービスが、急に流行っている','事件の裁判。「なぜやったのか」も気になる','海外の選挙や戦争']];
+  var hq=document.getElementById('hq1');
+  if(hq){hq.textContent=HQ1[0];document.getElementById('hq1o').innerHTML=HQ1[1].map(function(o,i){return '<li><a href="/shindan?q1='+i+'"><span class="k">'+'abcd'[i]+'</span><span>'+o+'</span></a></li>';}).join('');}
+  // 03 教養の扉：先頭を大きく、残りを横の棚に（カレンダーは道具なので除く）
+  var hcol=document.getElementById('hcol');
+  if(hcol){var CL=NZ.filter(function(x){return x.c==='column'&&x.p!=='/calendar';}).map(function(x){return x.p;});
+    var big=CL.indexOf('/column/kodo')>=0?'/column/kodo':CL[0];CL=[big].concat(CL.filter(function(p){return p!==big;}));hcol.innerHTML='<a class="hx-big" href="'+big+'"><img src="'+cover(big)+'" alt="" width="960" height="504" loading="lazy"><b>'+head(big)+'</b><small>'+by[big].h+'</small></a><div class="hs-row">'+CL.slice(1).map(function(p){return hc(p,by[p].m);}).join('')+'</div>';}
   // 学部：診断を先頭に、公開中の学部の表紙
   var hfac=document.getElementById('hfac');
-  if(hfac)hfac.innerHTML=hc('/shindan','迷ったら、まず16問')+FAC.map(function(x){return hc(x.p,x.m);}).join('');
+  if(hfac)hfac.innerHTML=FAC.map(function(x){return hc(x.p,x.m);}).join('');
   var hdai=document.getElementById('hdai');
   if(hdai)hdai.innerHTML=Object.keys(DG).filter(function(p){return /^\/(daigaku|sfc)/.test(p);}).map(function(p){return hc(p,DG[p][2].replace(/^大学別・/,''));}).join('');
-  var hnew=document.getElementById('hnew');
-  if(hnew)hnew.innerHTML=NW.slice(0,8).map(function(j){return hc(j[0],(by[j[0]]?NZ_CAT[by[j[0]].c]+'・':'')+j[1]);}).join('');
   // 今日の言葉：辞典（重要度3の言葉）から日替わりで1語。「もう1語」で引き直せる
   var hw=document.getElementById('hwb'),hwi=-1,hwT=0;
   function hwDraw(i){var w=KW[i],g=(window.KG&&KG[w[2]])?KG[w[2]][1]:'';hwi=i;

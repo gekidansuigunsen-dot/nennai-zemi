@@ -546,3 +546,40 @@ a.hs-gift{display:block;padding:0;overflow:hidden;color:var(--ink);text-decorati
   .hg-t{padding:32px 40px}
   .hg-t b{font-size:1.5rem}
 }
+
+/* ===== ホームの目玉4つ（診断・辞典・教養の扉・学部別）を大きな面で縦に積む（2026-12-10） ===== */
+.hm-sec.hx{padding-top:40px;padding-bottom:30px;margin-top:28px}
+.hx-n{display:flex;align-items:baseline;gap:10px;margin:0 22px 14px;font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--ink-2)}
+.hm-sec.hx:not(.hs) .hx-n{margin-left:0;margin-right:0}
+.hx-n i{font-family:var(--f-lat);font-style:italic;font-weight:400;font-size:2.4rem;line-height:1;color:var(--ink);letter-spacing:0}
+.pane[data-tab="home"] .hm-sec.hx h2{font-size:clamp(1.6rem,7vw,2.1rem);line-height:1.55;letter-spacing:.08em;margin-bottom:14px}
+.pane[data-tab="home"] .hm-sec.hx h2 small{font-size:.7rem;line-height:1.6}
+.hx-s{margin:0 0 22px;font-size:.84rem;line-height:1.95;color:var(--ink-2)}
+.hx.hs .hx-s{margin-left:22px;margin-right:22px}
+.hx-q{padding:22px 18px 10px;border-radius:16px;background:rgba(20,23,31,.04)}
+.hx-qn{margin:0;font-family:var(--f-lat);font-size:.9rem;letter-spacing:.1em;color:#6b7280}
+.hx-qq{margin:6px 0 16px;font-family:var(--f-min);font-size:1.12rem;font-weight:600;line-height:1.7;letter-spacing:.04em}
+.hx-opts{list-style:none;margin:0;padding:0}
+.hx-opts li{margin:0 0 10px}
+.hx-opts a{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;background:#fff;border:1px solid rgba(20,23,31,.12);color:var(--ink);text-decoration:none;font-size:.86rem;font-weight:600;line-height:1.55}
+.hx-opts .k{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-family:var(--f-lat);font-size:.9rem;font-weight:500}
+.hx-opts a:active{background:#ffe45c}
+.hx-big{display:block;margin:0 22px;color:var(--ink);text-decoration:none}
+.hx-big img{display:block;width:100%;height:auto;aspect-ratio:960/504;object-fit:cover;border-radius:10px}
+.hx-big b{display:block;margin-top:12px;font-size:1.02rem;font-weight:700;line-height:1.6}
+.hx-big small{display:block;margin-top:6px;font-size:.74rem;line-height:1.8;color:#6b7280}
+#hcol .hs-row{margin-top:10px}
+@media (min-width:1024px){
+  .hm-sec.hx{padding-top:56px;padding-bottom:40px}
+  .hx-n,.hx.hs .hx-s,.hx-big{margin-left:40px;margin-right:40px}
+  .pane[data-tab="home"] .hm-sec.hx h2{font-size:2.4rem}
+  .hx-s{font-size:.92rem;max-width:640px}
+  #hx1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 48px;align-items:start}
+  #hx1>.hx-n,#hx1>h2,#hx1>.hx-s{grid-column:1}
+  #hx1>.hx-q{grid-column:2;grid-row:1/5}
+  #hx1>.more{grid-column:1}
+  #hcol{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin:0 40px}
+  #hcol .hx-big{margin:0}
+  #hcol .hs-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;overflow:visible;padding:0;margin:0}
+  #hcol .hs-row .hs-c:nth-child(n+5){display:none}
+}

@@ -56,3 +56,4 @@
 .nz-theme .nz-t-more button{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;white-space:nowrap}
 .nz-theme .nz-t-more button:not(:last-of-type)::after{content:"／";display:inline-block;margin:0 .45em;opacity:.4;font-weight:400}
 .nz-theme .nz-t-more button[aria-pressed=true]{font-weight:800;text-decoration:none}
+.nz-next a.nz-line[href="/soudan"]{background:#16130f}

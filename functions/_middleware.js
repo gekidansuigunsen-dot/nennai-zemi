@@ -1,7 +1,27 @@
-// 旧アドレス（nennai-zemi.pages.dev）と www 付きから、正式ドメイン nennainyushi.com へ 301 で転送する。
-// ブランチのプレビュー（xxx.nennai-zemi.pages.dev）は転送しない。
+// 1) 旧アドレス（nennai-zemi.pages.dev）と www 付きから、正式ドメイン nennainyushi.com へ 301 で転送する。
+//    ブランチのプレビュー（xxx.nennai-zemi.pages.dev）は転送しない。
+// 2) 学部ページの旧URL（/hou など）を /gakubu/hou へ 301 で転送する。
+// 3) トップの各タブ（/kiji /asobu /tokuten /shindan-annai）は、トップの index.html を
+//    タブごとのタイトル・説明・canonical に書きかえて返す（中身はトップと同じアプリ）。
 const CANONICAL = 'nennainyushi.com';
 const FROM = new Set(['nennai-zemi.pages.dev', 'www.nennainyushi.com']);
+const SITE = '年内入試攻略まるごとゼミ';
+const FAC = new Set(['hou', 'keizai', 'keiei', 'shakai', 'shinri', 'kyoiku', 'kokusai', 'fukushi', 'ds', 'design', 'hoiku', 'kango', 'kenchiku', 'yakugaku']);
+const TABS = {
+  '/kiji': ['記事一覧（志望理由書・小論文・面接・時事・教養の扉）', '志望理由書の極意、思考の武器庫（ロジカルシンキング・評定平均・読書法）、時事解説、教養の扉まで。総合型選抜・学校推薦型選抜の対策記事の一覧です。'],
+  '/asobu': ['遊ぶ（学部別の攻略法・キーワード辞典）', '25学部の総合型選抜の攻略法と、895語の総合型選抜キーワード辞典。分野ごとの言葉の地図で、志望学部の世界をのぞけます。'],
+  '/tokuten': ['無料特典（攻略の手引き・要約の極意・Zoom相談）', '志望校・志望学部・受験方式に合わせた「攻略の手引き」、小論文「要約の極意」、40分の無料Zoom相談。LINEから無料で受け取れます。'],
+  '/shindan-annai': ['診断（学部診断）', '16問で、あなたにぴったりの学部がわかる学部診断。総合型選抜の志望学部選びに。']
+};
+
+class SetAttr {
+  constructor(attr, value) { this.attr = attr; this.value = value; }
+  element(el) { el.setAttribute(this.attr, this.value); }
+}
+class SetText {
+  constructor(value) { this.value = value; }
+  element(el) { el.setInnerContent(this.value); }
+}
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
@@ -11,6 +31,37 @@ export async function onRequest(context) {
     url.protocol = 'https:';
     url.port = '';
     return Response.redirect(url.toString(), 301);
+  }
+  const path = url.pathname;
+  // 学部ページの旧URL
+  const m = path.match(/^\/([a-z]+)(?:\.html|\/)?$/);
+  if (m && FAC.has(m[1])) {
+    url.pathname = '/gakubu/' + m[1];
+    return Response.redirect(url.toString(), 301);
+  }
+  // /gakubu/ は学部別の対策の柱のページ（gakubu/index.html）。末尾のスラッシュなしは付きへそろえる
+  if (path === '/gakubu' || path === '/gakubu/index.html') {
+    url.pathname = '/gakubu/';
+    return Response.redirect(url.toString(), 301);
+  }
+  // トップの各タブ
+  const tp = path.replace(/\/$/, '');
+  if (TABS[tp]) {
+    if (path !== tp) { url.pathname = tp; return Response.redirect(url.toString(), 301); }
+    const res = await context.env.ASSETS.fetch(new URL('/', url));
+    const [name, desc] = TABS[tp];
+    const title = name + '｜' + SITE;
+    const href = 'https://' + CANONICAL + tp;
+    return new HTMLRewriter()
+      .on('title', new SetText(title))
+      .on('meta[property="og:title"]', new SetAttr('content', title))
+      .on('meta[name="twitter:title"]', new SetAttr('content', title))
+      .on('meta[name="description"]', new SetAttr('content', desc))
+      .on('meta[property="og:description"]', new SetAttr('content', desc))
+      .on('meta[name="twitter:description"]', new SetAttr('content', desc))
+      .on('link[rel="canonical"]', new SetAttr('href', href))
+      .on('meta[property="og:url"]', new SetAttr('content', href))
+      .transform(res);
   }
   return context.next();
 }

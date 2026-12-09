@@ -135,11 +135,11 @@
   if(tile){var c0=S3[d0%S3.length],nb=KW[c0][4].filter(function(j){return KW[j][0].length<=6;}).slice(0,4),TP=[[50,49],[30,15],[70,27],[29,79],[70,86]];
     if(nb.length<3)nb=pick(4,3);var all=[c0].concat(nb);
     tile.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+all.slice(1).map(function(_,k){return '<line x1="50" y1="50" x2="'+TP[k+1][0]+'" y2="'+TP[k+1][1]+'"/>';}).join('')+'</svg>'+all.map(function(i,k){return '<i'+(k?'':' class="c"')+' style="left:'+TP[k][0]+'%;top:'+TP[k][1]+'%">'+esc(KW[i][0])+'</i>';}).join('');
-    var tk=document.getElementById('kdtilek');if(window.NZ){var fs=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan';}),cv=document.querySelectorAll('#pt-fac img');if(fs.length>=3)for(var q=0;q<cv.length;q++){cv[q].src='/og/cover/'+fs[(d0+q*5)%fs.length].p.slice(1)+'.jpg';}}
+    var tk=document.getElementById('kdtilek');if(window.NZ){var fs=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan';}),cv=document.querySelectorAll('#pt-fac img');if(fs.length>=3)for(var q=0;q<cv.length;q++){cv[q].src='/og/cover/'+fs[(d0+q*5)%fs.length].th+'.jpg';}}
     if(tk)tk.textContent=KW.length+'語・'+G.length+'分野';
 }
   document.addEventListener('click',function(e){var b=e.target.closest('[data-scroll]');if(!b)return;var x=document.querySelector(b.getAttribute('data-scroll'));if(x)x.scrollIntoView({behavior:'smooth',block:'start'});});
-  /* コラムなどから /?kw=言葉#gakubu で来たら、その言葉の地図をひらく */
+  /* コラムなどから /asobu?kw=言葉 で来たら、その言葉の地図をひらく */
   var kq=(location.search.match(/[?&]kw=([^&]+)/)||[])[1];
   if(kq){try{kq=decodeURIComponent(kq.replace(/\+/g,' '));}catch(e){}var ki=-1;KW.forEach(function(w,i){if(w[0]===kq)ki=i;});if(ki>=0)open(null,ki);}
 })();

@@ -27,7 +27,7 @@ a{color:inherit}
 
 /* 色の塊（メッシュグラデーション＋粒子）。表紙と各章の扉に使う */
 .orb{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;color:#fff;background:var(--b)}
-.orb::before{content:"";position:absolute;inset:-35%;z-index:-2;background:radial-gradient(circle at 28% 32%,var(--c1) 0,transparent 34%),radial-gradient(circle at 74% 44%,var(--c2) 0,transparent 36%),radial-gradient(circle at 42% 78%,var(--c3) 0,transparent 32%),radial-gradient(circle at 86% 88%,var(--c1) 0,transparent 26%);animation:drift 16s ease-in-out infinite alternate}
+.orb::before{content:"";position:absolute;inset:-35%;z-index:-2;background:radial-gradient(circle at 28% 32%,var(--c1) 0,transparent 34%),radial-gradient(circle at 74% 44%,var(--c2) 0,transparent 36%),radial-gradient(circle at 42% 78%,var(--c3) 0,transparent 32%),radial-gradient(circle at 86% 88%,var(--c1) 0,transparent 26%);animation:none}
 .orb::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grainL),var(--grain);background-size:180px 180px;opacity:.85;pointer-events:none}
 @keyframes drift{0%{transform:translate(0,0) rotate(0) scale(1)}50%{transform:translate(4%,-3%) rotate(8deg) scale(1.06)}100%{transform:translate(-4%,3%) rotate(-6deg) scale(1)}}
 .orb .ring{position:absolute;border:1px solid rgba(255,255,255,.55);border-radius:50%;pointer-events:none}

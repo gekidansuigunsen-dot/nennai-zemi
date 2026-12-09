@@ -11,6 +11,7 @@
     profile:{m:[0,.4,.7,60],n:[0,1,1,8]},            /* プロフィール：櫛でひいたような横の波 */
     tokuten:{m:[0,1.5,1.1,34],n:[.5,.75,0,5]}};      /* 特典：丸く巻き込む渦 */
   for(var key in PM){if(PAL[key]){PAL[key].m=PM[key].m;PAL[key].n=PM[key].n;}}
+  var READ=/^\/(?:(?:gokui|giho|jiji|column|gakubu|daigaku)\/[^\/]+|calendar|sogo|sfc)\/?$/.test(location.pathname.replace(/\.html$/,''));
   var curM=PM.top.m.slice(),curN=PM.top.n.slice();
   var ids=['top','gokui','gakubu','tokuten','jiji','profile','soudan'];
   var els=ids.map(function(i){return document.getElementById(i);});
@@ -47,6 +48,8 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
     rv.forEach(function(el){var sib=el.parentNode?[].indexOf.call(el.parentNode.children,el):0;el.style.setProperty('--d',(Math.min(sib,5)*90)+'ms');el.classList.add('rv');io.observe(el);});
   }
+  /* 墨流しの描画は、記事や画像が先に表示されるよう、ページの読み込みが終わってから（遅くとも2.2秒後に）始める */
+  var started=false;function go(){if(started)return;started=true;
   var c=document.getElementById('sumi');var gl=c&&c.getContext('webgl',{antialias:false});
   if(!gl){addEventListener('scroll',function(){accent(pick());},{passive:true});accent(pick());return;}
   var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
@@ -93,7 +96,8 @@
   var scale=Math.min(0.75,1.5/(window.devicePixelRatio||1)+0.25);
   var flat=new Float32Array(15);
   function size(){var w=Math.max(1,Math.round(innerWidth*scale)),hh=Math.max(1,Math.round(innerHeight*scale));if(c.width!==w||c.height!==hh){c.width=w;c.height=hh;gl.viewport(0,0,w,hh);}}
-  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;var t0=performance.now();
+  /* 読む記事（極意・技法・時事・コラム・学部・大学別など）は、考えるじゃまにならないよう模様を止めて静止画にする（章ごとの色の切り替えだけ残す） */
+  var still=READ||matchMedia('(prefers-reduced-motion: reduce)').matches;var t0=performance.now();
   /* スクロール位置は少し遅れて追いかけ（粘り）、速さは液体をかき混ぜる力になる */
   var lastY=scrollY,lastT=performance.now(),sy=scrollY/innerHeight,sv=0,tt=8;
   function frame(now){
@@ -112,6 +116,8 @@
   requestAnimationFrame(frame);
   if(still){addEventListener('scroll',function(){requestAnimationFrame(frame);},{passive:true});}
   addEventListener('resize',function(){size();if(still)requestAnimationFrame(frame);});
+  }
+  if(document.readyState==='complete')go();else{addEventListener('load',function(){setTimeout(go,0);});setTimeout(go,2200);}
 })();
 
 /* スマホのハンバーガーメニュー */

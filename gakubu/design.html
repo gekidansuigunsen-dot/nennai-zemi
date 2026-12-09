@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デザイン学部の総合型選抜対策｜志望理由書と面接で何を語るか｜年内入試攻略まるごとゼミ</title>
+<meta name="description" content="総合型選抜でデザイン学部・デザイン工学部・芸術学部デザイン学科を志望する受験生のための入門冊子。エレベーターの「開」ボタンの問いから入るデザインの考え方、デザインを考える5つの道具、175年のデザイン史、分野マップ、読んでおきたい12冊、実技と講評とAIの現実、面接で聞かれる7つの問いまで。">
+<link rel="canonical" href="https://nennainyushi.com/gakubu/design">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"></noscript>
+<style>
+:root{
+  --blue:#c13d1d;
+  --blue-d:#8a2a12;
+  --ink:#121212;
+  --cream:#fbefe6;
+  --paper:#fffaf6;
+  --yellow:#ffd54a;
+  --red:#2a5ea8;
+  --w:520px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:#2b0e07;
+  color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+  font-weight:500;
+  line-height:1.9;
+  letter-spacing:.06em;
+  font-feature-settings:"palt";
+}
+.page{max-width:var(--w);margin:0 auto;background:var(--paper);overflow:hidden;position:relative}
+svg{display:block}
+.num{font-family:"Abril Fatface",Georgia,serif;letter-spacing:.02em;font-weight:400}
+.hand{font-family:"Yusei Magic","Zen Kaku Gothic New",sans-serif;letter-spacing:.04em}
+mark{background:linear-gradient(transparent 55%,var(--yellow) 55%);color:inherit;padding:0 .1em}
+.blue mark,.ink mark,.end mark,.chap mark{background:none;color:var(--yellow)}
+.ink .who svg{background:var(--cream);border-radius:14px;padding:4px 4px 0}
+
+/* progress */
+.home{display:block;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:8px 16px;text-decoration:none;letter-spacing:.1em}
+.home:hover{color:var(--yellow)}
+.bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--yellow);z-index:50}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.pop{transform:scale(.86)}
+.js .rv.pop.in{transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* cover */
+.cover{background:var(--blue);color:#fff;padding:64px 28px 120px;clip-path:polygon(0 0,100% 0,100% 100%,0 91%);text-align:center;position:relative}
+.cover .series{display:inline-block;border:1.5px solid #fff;border-radius:99px;padding:2px 16px;font-size:12px;font-weight:700;letter-spacing:.14em}
+.faces{display:flex;justify-content:center;gap:10px;margin:44px 0 28px}
+.faces svg{width:23%;max-width:104px;height:auto}
+.cover h1{font-size:clamp(30px,8.4vw,42px);font-weight:900;line-height:1.45;letter-spacing:.08em}
+.cover h1 span{color:var(--yellow)}
+.cover .sub{margin-top:22px;font-size:14px;font-weight:700;letter-spacing:.12em}
+.cover .vol{margin-top:30px;font-size:22px}
+.cover .vol small{display:block;font-size:13px;margin-top:2px;opacity:.9}
+.kanshu{display:inline-block;margin-top:22px;background:var(--yellow);color:var(--ink);font-size:13px;font-weight:900;padding:2px 18px;letter-spacing:.12em}
+.scroll{margin:34px auto 0;width:22px;height:36px;border:2px solid #fff;border-radius:12px;position:relative}
+.scroll:after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;background:var(--yellow);border-radius:2px;animation:sc 1.6s infinite}
+@keyframes sc{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.scroll:after{animation:none}}
+
+/* sections */
+.sec{padding:64px 28px}
+.blue{background:var(--blue);color:#fff}
+.ink{background:var(--ink);color:#fff}
+.cream{background:var(--cream)}
+.slant-t{clip-path:polygon(0 0,100% 44px,100% 100%,0 100%);padding-top:108px;margin-top:-44px}
+.center{text-align:center}
+p+p{margin-top:1.3em}
+.lead{font-size:17px;font-weight:700;line-height:2.1}
+.big{font-size:clamp(25px,7vw,34px);font-weight:900;line-height:1.6;letter-spacing:.08em}
+.mid{font-size:20px;font-weight:900;line-height:1.75}
+.note{font-size:12px;opacity:.8;line-height:1.7}
+.sp{height:44px}.sp-s{height:24px}
+
+/* index */
+.index{padding:56px 28px 64px}
+.index h2{font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.index a{display:flex;align-items:baseline;gap:14px;padding:15px 4px;border-bottom:1px solid var(--ink);color:inherit;text-decoration:none;font-weight:700;font-size:17px}
+.index a .num{font-size:15px;color:var(--blue);min-width:86px}
+.index a:after{content:"↓";margin-left:auto;color:var(--blue)}
+.index a:hover,.index a:focus-visible{background:var(--yellow);outline:none}
+
+/* chapter head */
+.chap{background:var(--blue);color:#fff;padding:120px 28px 64px;margin-top:-1px;clip-path:polygon(0 44px,100% 0,100% 100%,0 100%);text-align:center}
+.chap.ink{background:var(--ink)}
+.chap .lbl{font-size:22px}
+.chap .ttl{background:var(--cream);color:var(--ink);margin:16px auto 0;padding:34px 16px;font-size:clamp(24px,6.6vw,32px);font-weight:900;letter-spacing:.1em;line-height:1.5;border-top:6px solid var(--yellow)}
+.chap .desc{margin-top:22px;font-size:14px;font-weight:700}
+
+/* talk */
+.talk{display:flex;align-items:flex-end;gap:12px;margin:26px 0}
+.talk.r{flex-direction:row-reverse}
+.talk .who{flex:0 0 84px;text-align:center;font-size:11px;font-weight:700;line-height:1.4}
+.talk .who svg{width:84px;height:auto;margin-bottom:2px}
+.bub{position:relative;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px;font-size:16px;line-height:1.7;margin-bottom:26px;flex:1}
+.bub:after{content:"";position:absolute;bottom:14px;left:-11px;width:18px;height:18px;background:#fff;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg)}
+.talk.r .bub:after{left:auto;right:-11px;border:0;border-right:2.5px solid var(--ink);border-top:2.5px solid var(--ink)}
+.bub.y{background:var(--yellow)}.bub.y:after{background:var(--yellow)}
+
+/* cards */
+.card{background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:6px;padding:22px 20px;box-shadow:6px 6px 0 var(--ink)}
+.blue .card,.ink .card{box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.card h3{font-size:19px;font-weight:900;line-height:1.5}
+.card+.card{margin-top:22px}
+.tag{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:1px 10px;letter-spacing:.1em;margin-bottom:8px}
+.tag.y{background:var(--yellow);color:var(--ink)}
+.tag.b{background:var(--blue)}
+
+/* definition */
+.def{border:3px solid #fff;padding:30px 18px;text-align:center;position:relative;margin-top:36px}
+.def .cap{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--yellow);color:var(--ink);font-size:13px;font-weight:900;padding:1px 16px;white-space:nowrap}
+
+/* vs */
+.vs .row{display:grid;grid-template-columns:84px 1fr;border-top:2px solid var(--ink)}
+.vs .row:last-child{border-bottom:2px solid var(--ink)}
+.vs .k{font-weight:900;font-size:17px;padding:16px 0;display:flex;align-items:center}
+.vs .v{padding:16px 0 16px 14px;font-size:14px;line-height:1.75;border-left:1px dashed var(--ink)}
+.vs .v b{display:block;font-size:15px}
+.vs .row.me{background:var(--yellow);margin:0 -12px;padding:0 12px}
+
+/* tools */
+.tool{position:relative;padding:26px 0 26px 66px;border-bottom:1px dashed rgba(255,255,255,.6)}
+.tool:last-of-type{border-bottom:0}
+.tool .n{position:absolute;left:0;top:24px;width:50px;height:50px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-size:26px;font-weight:900;letter-spacing:0}
+.tool h3{font-size:22px;font-weight:900;line-height:1.4}
+.tool .one{font-size:14px;font-weight:700;color:var(--yellow);margin:2px 0 8px}
+.tool p{font-size:15px;line-height:1.85}
+.tool .ex{margin-top:12px;background:rgba(255,255,255,.12);border-left:4px solid var(--yellow);padding:10px 14px;font-size:14px;line-height:1.75}
+
+/* timeline */
+.tl{position:relative;margin-left:8px;padding-left:28px;border-left:5px dotted var(--blue)}
+.tl .it{position:relative;padding-bottom:46px}
+.tl .it:last-child{padding-bottom:6px}
+.tl .it:before{content:"";position:absolute;left:-41px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--cream)}
+.tl .yr{font-size:30px;line-height:1.2;color:var(--ink)}
+.tl .yr small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;font-weight:700;margin-left:2px}
+.tl h3{font-size:19px;font-weight:900;color:var(--blue);line-height:1.5;margin:6px 0 4px}
+.tl p{font-size:15px;line-height:1.85}
+.tl .q{clear:both;display:inline-block;margin-top:10px;background:#fff;border:2px solid var(--ink);padding:4px 12px;font-size:14px;font-weight:700;line-height:1.6}
+.fig{float:right;width:112px;height:auto;margin:-6px 0 6px 10px}
+.bust{float:right;width:64px;margin:-4px 0 4px 10px}
+
+/* map */
+.base{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.base div{background:var(--yellow);color:var(--ink);text-align:center;padding:14px 4px;font-weight:900;font-size:16px;line-height:1.4;border:2.5px solid var(--ink)}
+.base small{display:block;font-size:11px;font-weight:700;margin-top:4px;line-height:1.5}
+.map{margin-top:10px}
+.map .m{display:grid;grid-template-columns:1fr 20px 128px;align-items:center;gap:6px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.5);font-size:14.5px;line-height:1.65}
+.map .m i{font-style:normal;color:var(--yellow);font-weight:900;text-align:center}
+.map .m b{background:#fff;color:var(--blue);text-align:center;padding:5px 2px;font-size:13.5px;font-weight:900;line-height:1.4}
+
+/* books */
+.theme{display:flex;align-items:center;gap:10px;margin:44px 0 18px;font-weight:900;font-size:18px}
+.theme:first-of-type{margin-top:8px}
+.theme:before,.theme:after{content:"";flex:1;height:2px;background:var(--ink)}
+.book{display:grid;grid-template-columns:64px 1fr;gap:16px;background:#fff;border:2.5px solid var(--ink);padding:18px 16px;box-shadow:5px 5px 0 var(--blue)}
+.book{color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+a.book:hover,a.book:focus-visible{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--blue);outline:none}
+.js a.book.rv.in:hover{transform:translate(-2px,-2px)}
+.amz{display:inline-block;margin-top:10px;background:var(--ink);color:#fff;font-size:12px;font-weight:900;padding:3px 14px;border-radius:99px;letter-spacing:.08em}
+.book+.book{margin-top:20px}
+.spine{background:var(--blue);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:900;letter-spacing:0;min-height:96px;border:2.5px solid var(--ink);border-left-width:7px}
+.spine.y{background:var(--yellow);color:var(--ink)}
+.spine.r{background:var(--red)}
+.spine.k{background:var(--ink)}
+.book h3{font-size:16.5px;font-weight:900;line-height:1.5}
+.book .au{font-size:12px;font-weight:700;opacity:.75;line-height:1.5;margin-top:2px}
+.book .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:11px;font-weight:700}
+.book .meta span{border:1.5px solid var(--ink);padding:0 8px;border-radius:99px;line-height:1.8}
+.book .meta .st{background:var(--ink);color:var(--yellow);letter-spacing:.1em}
+.book p{font-size:13.5px;line-height:1.75}
+.book .ask{margin-top:8px;background:var(--cream);padding:8px 10px;font-size:13px;font-weight:700;line-height:1.65}
+.book .ask:before{content:"立てられる問い";display:block;font-size:10px;color:var(--blue);letter-spacing:.14em}
+
+/* steps */
+.step{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;padding:22px 0;border-bottom:2px solid var(--ink)}
+.step .n{font-size:44px;line-height:1;color:var(--blue)}
+.step h3{font-size:18px;font-weight:900;line-height:1.5}
+.step p{font-size:14.5px;line-height:1.8;margin-top:4px}
+.ba{margin-top:30px}
+.ba .x,.ba .o{padding:18px 16px 18px;border:2.5px solid var(--ink);font-size:14.5px;line-height:1.85;position:relative;background:#fff}
+.ba .x{color:#555}
+.ba .o{background:var(--yellow);margin-top:34px}
+.ba .x:before,.ba .o:before{position:absolute;top:-14px;left:12px;font-size:12px;font-weight:900;padding:0 12px;color:#fff;letter-spacing:.1em}
+.ba .x:before{content:"✕ 感想文で終わる例";background:#777}
+.ba .o:before{content:"◎ 問いに変換した例";background:var(--blue)}
+.ba .arrow{text-align:center;font-size:26px;font-weight:900;line-height:1;margin-top:12px;color:var(--blue)}
+
+/* list */
+.todo li{list-style:none;position:relative;padding:12px 0 12px 34px;border-bottom:1px dashed rgba(255,255,255,.55);font-size:15px;line-height:1.75}
+.todo li:before{content:"";position:absolute;left:2px;top:17px;width:18px;height:18px;border:2.5px solid var(--yellow);border-radius:3px}
+.todo li b{color:var(--yellow)}
+.cream .todo li,.paper .todo li{border-color:var(--ink)}
+.cream .todo li:before{border-color:var(--blue)}
+
+/* interview */
+.iq{background:#fff;color:var(--ink);border:2.5px solid var(--ink);padding:18px 16px 16px 60px;position:relative}
+.iq+.iq{margin-top:16px}
+.iq .n{position:absolute;left:14px;top:14px;font-size:30px;font-weight:900;color:var(--blue);line-height:1.2;letter-spacing:0}
+.iq h3{font-size:16.5px;font-weight:900;line-height:1.55}
+.iq p{font-size:13.5px;line-height:1.75;margin-top:6px;color:#333}
+.iq p:before{content:"考えるヒント｜";font-weight:900;color:var(--blue)}
+
+/* vertical statement */
+.vert{writing-mode:vertical-rl;margin:0 auto;font-size:21px;font-weight:900;line-height:2.1;letter-spacing:.16em;height:15em;text-align:left}
+.vert .hl{color:var(--yellow)}
+
+/* ending */
+.end{background:var(--blue);color:#fff;padding:120px 28px 72px;clip-path:polygon(0 44px,100% 0,100% 100%,0 100%);margin-top:-1px;text-align:center}
+footer{background:var(--ink);color:#fff;text-align:center;padding:28px 20px;font-size:11px;letter-spacing:.12em;line-height:1.9}
+footer a{color:var(--yellow)}
+.top{display:inline-block;margin-top:40px;color:#fff;border:2px solid #fff;padding:6px 26px;border-radius:99px;font-weight:700;font-size:13px;text-decoration:none}
+.top:hover,.top:focus-visible{background:#fff;color:var(--blue);outline:none}
+.case{background:#fff;border:2.5px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--blue);overflow:hidden}
+.case-h{background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:8px 16px;letter-spacing:.1em}
+.case-h span{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:900;padding:0 10px;margin-right:10px;border-radius:99px;letter-spacing:.14em}
+.case dl{display:grid;grid-template-columns:52px 1fr;gap:8px 10px;padding:16px 16px 4px;font-size:14.5px;line-height:1.7}
+.case dt{font-weight:900;color:var(--blue);font-size:13px;padding-top:1px}
+.case-q{margin:12px 16px 18px;padding-top:14px;border-top:2px dashed var(--ink);text-align:center;font-size:21px;font-weight:900;line-height:1.6;letter-spacing:.06em}
+.reads{margin:28px 0;background:#fff;border-left:8px solid var(--yellow);border-radius:0 14px 14px 0;padding:18px 16px}
+.reads .rh{font-size:13px;font-weight:900;color:var(--blue);letter-spacing:.08em}
+.reads ul{list-style:none;margin-top:8px}
+.reads li{position:relative;padding:8px 0 8px 22px;border-bottom:1px dashed rgba(0,0,0,.25);font-size:14.5px;line-height:1.75}
+.reads li:before{content:"";position:absolute;left:2px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.reads .rf{margin-top:12px;font-size:14.5px;line-height:1.85}
+/* デザイン学部編：トンボ（トリムマーク）の模様 */
+.cover,.chap:not(.ink),.end{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.13' stroke-width='1.2'%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3Cpath d='M20 8v24M8 20h24'/%3E%3Cpath d='M48 52h14v14M74 52h-6M62 74v-6'/%3E%3Crect x='46' y='10' width='22' height='22' rx='11'/%3E%3Cpath d='M10 50l14 18H10z'/%3E%3C/g%3E%3C/svg%3E");background-size:80px 80px}
+.mol{display:block;width:72%;max-width:280px;height:auto;margin:18px auto 4px}
+.mol *{stroke:#fff}
+.mol text{fill:#fff;stroke:none}
+.photo{position:relative;margin:28px 0 0;background:#3a1a10;aspect-ratio:3/2;overflow:hidden;border:2.5px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink)}
+.blue .photo,.ink .photo{box-shadow:6px 6px 0 rgba(0,0,0,.3)}
+.photo.tall{aspect-ratio:4/5}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo figcaption{position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;text-shadow:0 0 3px #000;letter-spacing:.04em;z-index:2}
+.toggle{display:flex;margin:12px auto 0;border:2.5px solid var(--ink);border-radius:99px;overflow:hidden;width:max-content;max-width:100%;background:#fff}
+.toggle button{font:inherit;font-size:13.5px;font-weight:900;padding:8px 16px;background:transparent;border:0;color:var(--ink);cursor:pointer;line-height:1.4}
+.toggle button+button{border-left:2.5px solid var(--ink)}
+.toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.zu .c-g{transition:opacity .5s}
+.js .zu.off .c-g{opacity:0}
+.ink .zu figcaption{color:#fff;opacity:.85}.ink .zu figcaption span{color:#bbb}
+.card .tag{border-radius:99px}
+.case dd{overflow-wrap:anywhere}
+.ci{display:block;width:70%;max-width:250px;height:auto;margin:0 auto 10px;background:var(--cream);border:2.5px solid var(--ink);border-radius:50% 50% 18px 18px;padding:10px 10px 4px;box-shadow:5px 5px 0 rgba(0,0,0,.25)}
+.chap .ttl{border-top:0;border-left:12px solid var(--yellow);border-radius:0 18px 18px 0;position:relative}
+.chap .ttl:after{content:"";position:absolute;right:14px;top:12px;width:16px;height:16px;border-radius:50%;background:var(--blue);opacity:.25}
+.card,.book,.iq,.ba .x,.ba .o{border-radius:14px}
+.base div{border-radius:12px}
+.map .m b{border-radius:99px;padding:6px 4px}
+.cover h1 span{font-size:.86em;white-space:nowrap;letter-spacing:.02em}
+.zu{margin:18px 0 0}
+.zu svg{display:block;width:100%;height:auto;border:2.5px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);background:#fff}
+.zu figcaption{font-size:12.5px;line-height:1.7;margin-top:16px;color:#444}
+.zu figcaption span{display:block;font-size:11px;color:#777;margin-top:2px}
+.blue .zu svg{box-shadow:6px 6px 0 rgba(0,0,0,.3)}
+.blue .zu figcaption{color:#fff;opacity:.9}
+.tp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tp div{background:#fff;color:var(--ink);border-radius:12px;padding:10px 10px;font-size:13px;line-height:1.6;letter-spacing:0}
+.tp b{display:block;color:var(--blue);font-size:14px;white-space:nowrap}
+.pulse .big{margin-top:10px}
+.pulse p.after{margin-top:16px;font-size:16px;font-weight:700;line-height:2}
+.skyline{display:block;width:84%;max-width:320px;margin:18px auto 26px}
+.js .zu.off .c-g{opacity:.13}.js .zu:not(.off) .c-a{opacity:.13}.zu .c-a{transition:opacity .5s}.vs .v a{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--blue-d);text-decoration:underline;text-underline-offset:3px}span.r a{font-size:.7em;vertical-align:super;line-height:0;margin-left:1px;color:var(--blue-d);text-decoration:none;font-weight:900}.blue span.r a,.ink span.r a,.chap span.r a{color:var(--yellow)}.zu figcaption span.r{display:inline}
+.srcs{background:var(--paper);padding:36px 24px 30px;font-size:12.5px;line-height:1.75;border-top:6px solid var(--ink)}
+.srcs h2{font-size:17px;font-weight:900;letter-spacing:.12em;margin-bottom:10px}
+.srcs ul{padding-left:1.2em}
+.srcs li{margin-bottom:6px;overflow-wrap:anywhere}
+.srcs a{color:var(--blue);margin-left:.4em}
+.srcs p{margin-top:10px;color:#555;font-size:11.5px}
+
+.cover .panel{display:block;width:58%;max-width:220px;height:auto;margin:22px auto 2px}
+.zu .lab{font-size:12px;font-weight:900}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="デザイン学部の総合型選抜対策｜志望理由書と面接で何を語るか｜年内入試攻略まるごとゼミ">
+<meta property="og:description" content="総合型選抜でデザイン学部・デザイン工学部・芸術学部デザイン学科を志望する受験生のための入門冊子。エレベーターの「開」ボタンの問いから入るデザインの考え方、デザインを考える5つの道具、175年のデザイン史、分野マップ、読んでおきたい12冊、実技と講評とAIの現実、面接で聞かれる7つの問いまで。">
+<meta property="og:site_name" content="年内入試攻略まるごとゼミ">
+<meta property="og:url" content="https://nennainyushi.com/gakubu/design">
+<meta property="og:image" content="https://nennainyushi.com/og/share/design.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="デザイン学部の総合型選抜対策｜なぜ、ここで人は迷うんだろう？｜年内入試攻略まるごとゼミ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nennainyushi.com/og/share/design.jpg">
+<link rel="stylesheet" href="/sheet.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "デザイン学部の総合型選抜対策｜志望理由書と面接で何を語るか", "description": "総合型選抜でデザイン学部・デザイン工学部・芸術学部デザイン学科を志望する受験生のための入門冊子。エレベーターの「開」ボタンの問いから入るデザインの考え方、デザインを考える5つの道具、175年のデザイン史、分野マップ、読んでおきたい12冊、実技と講評とAIの現実、面接で聞かれる7つの問いまで。", "image": "https://nennainyushi.com/og/share/design.jpg", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://nennainyushi.com/about#person", "name": "総合型選抜9年選手", "url": "https://nennainyushi.com/about", "description": "総合型選抜専門塾のトップ講師として8年勤務。1,000人以上の授業を行い、合格をサポート。", "sameAs": ["https://note.com/sougougataao", "https://x.com/ningentoha0724", "https://www.threads.com/@sougougatao"]}, "publisher": {"@type": "Organization", "@id": "https://nennainyushi.com/#org", "name": "年内入試攻略まるごとゼミ", "url": "https://nennainyushi.com/", "logo": "https://nennainyushi.com/favicon.png", "founder": {"@id": "https://nennainyushi.com/about#person"}}, "mainEntityOfPage": "https://nennainyushi.com/gakubu/design"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1,"name": "トップ", "item": "https://nennainyushi.com/"}, {"@type": "ListItem", "position": 2,"name": "学部別の対策", "item": "https://nennainyushi.com/gakubu/"}, {"@type": "ListItem", "position": 3,"name": "デザイン学部の総合型選抜対策｜志望理由書と面接で何を語るか"}]}]}</script>
+<style>.sitelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.4em;margin:1.2em auto 0;padding:0;font-size:.8rem;letter-spacing:.08em;line-height:1.8}.sitelinks a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>
+<link rel="stylesheet" href="/next.css?v=2">
+<link rel="stylesheet" href="/nzh.css?v=3">
+</head>
+<body>
+<header class="nzh"><div class="nzh-in"><a class="nzh-b" href="/"><b>年内入試攻略<i>まるごとゼミ</i></b><small>総合型選抜9年選手運営</small></a></div></header>
+<canvas id="sumi" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+<div class="bar" id="bar"></div>
+
+<!-- character symbols (all original, fictional) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 受験生 ケイ -->
+    <symbol id="c-kei" viewBox="0 0 120 132">
+      <path d="M22 132c2-20 16-28 38-28s36 8 38 28z" fill="#fff" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 108l10 10 10-10" fill="none" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 90v16q10 8 20 0V90" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="29" cy="64" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="91" cy="64" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M30 58c0-26 12-40 30-40s30 14 30 40c0 22-12 40-30 40S30 80 30 58z" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M27 56C22 26 40 8 62 10c22 2 36 18 31 46-3-10-8-17-15-22-4 6-10 9-16 10 2-3 3-6 3-9-8 8-22 12-32 12-3 3-5 6-6 9z" fill="#121212"/>
+      <path d="M42 56q6-4 12-1M66 55q6-3 12 1" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="48" cy="65" r="3.2" fill="#121212"/><circle cx="72" cy="65" r="3.2" fill="#121212"/>
+      <path d="M59 68q-3 7 1 9" fill="none" stroke="#121212" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M51 84q9 6 18 0" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <!-- 受験生 ミオ -->
+    <symbol id="c-mio" viewBox="0 0 120 132">
+      <path d="M22 132c2-20 16-28 38-28s36 8 38 28z" fill="#fff" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M24 50C22 22 40 8 60 8s38 14 36 42c-1 18 2 34 4 44H20c2-10 5-26 4-44z" fill="#121212"/>
+      <path d="M50 90v16q10 8 20 0V90" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M31 58c0-24 12-36 29-36s29 12 29 36c0 22-12 40-29 40S31 80 31 58z" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M30 56c2-22 12-34 30-36 18 2 28 14 30 36-10-4-18-12-22-22-8 12-24 20-38 22z" fill="#121212"/>
+      <path d="M42 62q6-5 12 0M66 62q6-5 12 0" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="48" cy="68" r="3" fill="#121212"/><circle cx="72" cy="68" r="3" fill="#121212"/>
+      <path d="M53 84q7 5 14 0" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="40" cy="78" r="4" fill="none" stroke="#121212" stroke-width="1.5" stroke-dasharray="2 2"/>
+      <circle cx="80" cy="78" r="4" fill="none" stroke="#121212" stroke-width="1.5" stroke-dasharray="2 2"/>
+    </symbol>
+    <!-- 先生 -->
+    <symbol id="c-sensei" viewBox="0 0 120 132">
+      <path d="M20 132c2-20 16-28 40-28s38 8 40 28z" fill="#121212" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M48 104l12 16 12-16z" fill="#fff" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 90v14q10 8 20 0V90" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="29" cy="64" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="91" cy="64" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M30 58c0-26 12-40 30-40s30 14 30 40c0 24-12 40-30 40S30 82 30 58z" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M28 50C24 24 42 10 60 10c20 0 36 12 32 40-4-12-12-20-26-22-14-2-28 2-38 22z" fill="#121212"/>
+      <rect x="36" y="56" width="20" height="16" rx="5" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <rect x="64" y="56" width="20" height="16" rx="5" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M56 62h8M36 62l-6-2M84 62l6-2" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="46" cy="64" r="2.6" fill="#121212"/><circle cx="74" cy="64" r="2.6" fill="#121212"/>
+      <path d="M48 82q12 9 24 0" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 76q-2 6 2 10M80 76q2 6-2 10" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <!-- 面接官 -->
+    <symbol id="c-mensetsu" viewBox="0 0 120 132">
+      <path d="M20 132c2-20 16-28 40-28s38 8 40 28z" fill="#fff" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M56 106h8l3 22h-14z" fill="#121212"/>
+      <path d="M50 90v14q10 8 20 0V90" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="29" cy="66" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <ellipse cx="91" cy="66" rx="5" ry="8" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M30 56c0-26 12-40 30-40s30 14 30 40c0 26-12 42-30 42S30 82 30 56z" fill="#fff" stroke="#121212" stroke-width="3"/>
+      <path d="M29 58c-4-14 0-28 8-34-2 10-3 22-2 30zM91 58c4-14 0-28-8-34 2 10 3 22 2 30z" fill="#121212"/>
+      <path d="M44 22q16-8 32 0" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round"/>
+      <path d="M38 52l16 3M82 52l-16 3" fill="none" stroke="#121212" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="47" cy="64" r="8" fill="#fff" stroke="#121212" stroke-width="2.5"/>
+      <circle cx="73" cy="64" r="8" fill="#fff" stroke="#121212" stroke-width="2.5"/>
+      <path d="M55 64h10" stroke="#121212" stroke-width="2.5"/>
+      <circle cx="47" cy="65" r="2.4" fill="#121212"/><circle cx="73" cy="65" r="2.4" fill="#121212"/>
+      <path d="M50 86h20" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 78q4 4 2 10M80 78q-4 4-2 10" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+<symbol id="t-gear" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="var(--yellow)" stroke="#121212" stroke-width="2.5"/><g stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="13" fill="#fff"/><circle cx="32" cy="32" r="5" fill="var(--blue)"/><path d="M32 13v6M32 45v6M13 32h6M45 32h6M18.6 18.6l4.2 4.2M41.2 41.2l4.2 4.2M45.4 18.6l-4.2 4.2M22.8 41.2l-4.2 4.2" fill="none"/></g></symbol><symbol id="t-leaf" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="var(--yellow)" stroke="#121212" stroke-width="2.5"/><g stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 46C18 26 30 16 48 16c0 20-10 30-30 30z" fill="#fff"/><path d="M18 46l20-20M28 36h-6M34 30v-6" fill="none"/></g></symbol><symbol id="t-shapes" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="var(--yellow)" stroke="#121212" stroke-width="2.5"/><g stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="24" r="8" fill="var(--blue)"/><path d="M40 16l10 16H30z" fill="#fff"/><rect x="24" y="36" width="16" height="14" fill="#fff"/></g></symbol><symbol id="t-metro" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="var(--yellow)" stroke="#121212" stroke-width="2.5"/><g stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 24h18l10 10h12M12 40h40M32 14v36" fill="none"/><circle cx="30" cy="24" r="3.5" fill="#fff"/><circle cx="32" cy="40" r="3.5" fill="#fff"/><circle cx="52" cy="34" r="3.5" fill="#fff"/></g></symbol><symbol id="t-g" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="var(--yellow)" stroke="#121212" stroke-width="2.5"/><g stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="16" fill="#fff"/><path d="M40 26a10 10 0 1 0 2 8H33" fill="none" stroke="var(--blue)" stroke-width="4"/></g></symbol><symbol id="t-picto" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="var(--yellow)" stroke="#121212" stroke-width="2.5"/><g stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="16" r="5" fill="#121212"/><path d="M32 22v14M22 28l10-4 10 4M32 36l-8 14M32 36l8 14" fill="none" stroke-width="4"/></g></symbol><symbol id="t-exit" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="var(--yellow)" stroke="#121212" stroke-width="2.5"/><g stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="16" width="36" height="32" fill="#2e9e5b"/><circle cx="26" cy="22" r="3" fill="#fff" stroke="none"/><path d="M26 26l-3 9 6 3-2 8M23 35l-5 4M26 28l6 3M29 38l5 6" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M38 20h8v24h-8" fill="none" stroke="#fff" stroke-width="2.2"/></g></symbol><symbol id="t-ud" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="var(--yellow)" stroke="#121212" stroke-width="2.5"/><g stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="20" r="4" fill="#121212"/><path d="M24 25v12h10l4 10" fill="none"/><circle cx="26" cy="42" r="8" fill="none"/><circle cx="44" cy="18" r="4" fill="#121212"/><path d="M44 23v14M44 37l-4 11M44 37l4 11M38 29h12" fill="none"/></g></symbol><symbol id="t-chart" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="var(--yellow)" stroke="#121212" stroke-width="2.5"/><g stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 48h36" fill="none"/><rect x="17" y="34" width="7" height="14" fill="#fff"/><rect x="28" y="26" width="7" height="22" fill="#fff"/><rect x="39" y="16" width="7" height="32" fill="var(--blue)"/></g></symbol><symbol id="t-screen" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="var(--yellow)" stroke="#121212" stroke-width="2.5"/><g stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="16" width="40" height="26" rx="3" fill="#fff"/><path d="M26 50h12M32 42v8" fill="none"/><circle cx="24" cy="29" r="4" fill="var(--blue)"/><path d="M32 26h12M32 32h8" fill="none"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="page" id="top">
+<header class="cover"><span class="series">総合型選抜｜学部別・学問入門</span>
+<figure class="nzc"><img src="/img/gakubu/design.jpg" width="960" height="720" alt="" decoding="async" fetchpriority="high"></figure>
+<h1>なぜ、ここで<br><span>人は迷う</span><br>んだろう？</h1>
+<svg class="panel" aria-hidden="true" viewBox="0 0 220 132"><rect x="40" y="6" width="140" height="120" rx="14" fill="none" stroke="#fff" stroke-width="3"/><g fill="none" stroke="#fff" stroke-width="2.6"><circle cx="82" cy="36" r="13"/><circle cx="138" cy="36" r="13"/></g><g fill="#fff" font-family="Abril Fatface,serif" font-size="15" text-anchor="middle"><text x="82" y="41.5">1</text><text x="138" y="41.5">2</text></g><circle cx="82" cy="88" r="20" fill="var(--yellow)" stroke="#121212" stroke-width="2.6"/><circle cx="138" cy="88" r="20" fill="none" stroke="#fff" stroke-width="2.6"/><g fill="#121212" stroke="#121212" stroke-width="2" stroke-linejoin="round"><path d="M82 80.35v15.299999999999999" fill="none"/><path d="M78.6 82.05L70.1 88L78.6 93.95z"/><path d="M85.4 82.05L93.9 88L85.4 93.95z"/></g><g fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M138 80.35v15.299999999999999" fill="none"/><path d="M126.1 82.05L134.6 88L126.1 93.95z"/><path d="M149.9 82.05L141.4 88L149.9 93.95z"/></g><path d="M16 66h16M188 66h16M24 58v16M196 58v16" stroke="#fff" stroke-width="1.6" opacity=".55"/></svg>
+<p class="sub">デザイン系の学部を志望する君が<br>出願前に知っておきたいこと</p>
+<p class="vol num">Design<small>デザイン学部編</small></p>
+<p class="kanshu">監修｜総合型選抜9年選手</p>
+<div class="scroll" aria-hidden="true"></div></header>
+<!-- 40分無料Zoom面談の申込み（リード文の前） -->
+<link rel="stylesheet" href="/lc.css?v=2">
+<aside class="nz-lc zm" aria-label="無料Zoom面談"><span class="nz-lc-top"><span class="nz-lc-av" aria-hidden="true"><img src="/favicon.png" width="64" height="64" alt="" loading="lazy" decoding="async"><i>ZOOM</i><b>40<small>分</small></b></span><span><span class="nz-lc-k">無料・1対1</span><b class="nz-lc-h"><span>9年選手に、</span><span><mark>直接相談</mark>できる。</span></b><span class="nz-lc-s">デザイン系学部で何を書くか、どの大学・どの方式で行くか。40分のZoomで一緒に考えます。</span></span></span><a class="nz-lc-btn cal" href="/soudan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zM5 9h14v10H5V9z"/></svg>空いている日時を見て予約する</a></aside>
+<section class="nzsum" aria-labelledby="nzsum-h">
+  <p class="nzsum-k">SUMMARY</p>
+  <h2 id="nzsum-h">3分でわかる要点</h2>
+  <dl>
+    <dt><span>01</span>よくある失敗</dt><dd>「絵を描くのが好き」「センスを磨きたい」だけで書くこと。</dd>
+    <dt><span>02</span>ひとことで言うと</dt><dd>人と、モノや情報やしくみの関係を見つめ、試しながら形にする学び。</dd>
+    <dt><span>03</span>大学の先生が見ているのは</dt><dd>君が「使う人の側から困りごとを見つけ、形で解く」という見方に気づいているか。</dd>
+  </dl>
+  <p class="nzsum-line">この学部で何を書くか、どの大学・どの方式で行くか迷っているなら、9年選手と1対1の<a href="/soudan">40分無料Zoom面談をカレンダーから予約できます</a>。</p>
+</section>
+<nav class="index" aria-label="目次"><h2 class="num">Index</h2>
+<a href="#c1"><span class="num">Chapter 1</span>その「開」ボタン、押せる？</a>
+<a href="#c2"><span class="num">Chapter 2</span>デザインを考える「5つの道具」</a>
+<a href="#c3"><span class="num">Chapter 3</span>175年を3分で</a>
+<a href="#c4"><span class="num">Chapter 4</span>形？情報？しくみ？君の関心はどの分野？</a>
+<a href="#c5"><span class="num">Chapter 5</span>読んでおきたい12冊</a>
+<a href="#c6"><span class="num">Chapter 6</span>読んだ本を志望理由書に変える</a>
+<a href="#c7"><span class="num">Chapter 7</span>実技と講評とAIの話</a>
+<a href="#c8"><span class="num">Chapter 8</span>面接で聞かれる7つの問い</a></nav>
+
+<section class="chap" id="c1">
+<svg class="ci rv pop" viewBox="0 0 200 120" aria-hidden="true"><path d="M20 100q80-26 160 0v8H20z" fill="var(--yellow)" stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="62" y="14" width="76" height="86" rx="10" fill="#fff"/><circle cx="84" cy="58" r="15" fill="var(--yellow)"/><circle cx="116" cy="58" r="15" fill="#fff"/><g fill="#121212" stroke-width="1.6"><path d="M84 51.25v13.5" fill="none"/><path d="M81.0 52.75L73.5 58L81.0 63.25z"/><path d="M87.0 52.75L94.5 58L87.0 63.25z"/><path d="M116 51.25v13.5" fill="none"/><path d="M105.5 52.75L113.0 58L105.5 63.25z"/><path d="M126.5 52.75L119.0 58L126.5 63.25z"/></g></g></svg>
+<div class="lbl num">Chapter 1</div><h2 class="ttl rv">その「開」ボタン、<br>押せる？</h2><p class="desc">まず、この問いに<br>答えてみてほしい。</p></section>
+<section class="sec cream">
+<div class="case rv"><div class="case-h"><span>CASE</span>駅ビルのエレベーターで</div><dl><dt>時刻</dt><dd>朝8時。通勤と通学の人で混んでいる</dd><dt>場面</dt><dd>扉が閉まりかけたとき、ベビーカーを押した人が走ってくるのが見えた。君はボタンのいちばん近くに立っている</dd><dt>目の前</dt><dd>同じ形、同じ大きさの丸いボタンが2つ。片方に◀|▶、もう片方に▶|◀</dd></dl><p class="case-q">君は1秒で、<br>迷わず「開」を押せる？</p></div>
+<div class="sp-s"></div>
+<div class="talk rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-mio"/></svg>受験生 ミオ</div><div class="bub hand">……前に押し間違えて、閉めちゃったことがあります。私がそそっかしいだけなんですけど。</div></div><div class="talk r rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-mensetsu"/></svg>面接官</div><div class="bub hand">本当に、あなたのせいでしょうか。毎日、何万人もが同じボタンの前で一瞬迷っているとしたら、悪いのはだれだと思いますか？</div></div><div class="talk rv"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-mio"/></svg>受験生 ミオ</div><div class="bub hand">え、ボタンのせい……？</div></div>
+<figure class="photo rv"><img src="/img/design/button.jpg" width="1000" height="667" alt="エレベーターの金属のボタン。階数の数字と点字が並んでいる" loading="lazy" decoding="async"><figcaption>Photo: Jason Dent / Unsplash</figcaption></figure>
+<p class="rv">デザイン系の学部の志望理由書でいちばん多いのが、「絵を描くのが好き」「おしゃれなものが好き」「センスを磨きたい」という言葉だけで組み立てた文章だ。でもデザインを学ぶ人は、形を整える前に、まず<b>人がどこで迷っているか</b>を見る。</p>
+<div class="reads rv"><p class="rh">デザインを学ぶ人の頭の中では、たとえばこう考えている</p><ul><li>押し間違えた人を責める前に、<b>なぜ間違えたのか</b>を考える。</li><li>◀|▶は「扉が左右に開く」様子を表した記号だ。でも、あせっている1秒で、<b>矢印の向きを読み解ける人</b>はどれだけいるだろう。</li><li>2つのボタンは、形も大きさも色も同じで、すぐ隣に並んでいる。押すための手がかりが、<b>記号しかない</b>。</li><li>色を変える？ 文字を添える？ 「開」だけ大きくする？ 少し離す？ どれが効くかは、<b>試作して、人に押してもらって</b>確かめる。</li><li>目の見えにくい人、車いすの人、小さな子ども、日本語を読めない人にも押せるか。<b>だれが使うのか</b>を考える。</li></ul><p class="rf">認知科学者のドナルド・ノーマンは、押すのか引くのか分からないドアや、使い方の分からない機械をたくさん例に挙げ、人がうまく使えないのは多くの場合、人ではなくデザインの問題だと論じた。<span class="r"><a href="#s1">1</a></span>1つのボタンの裏にも、人の目と手と心をめぐる問いが詰まっている。</p></div>
+<figure class="zu off rv" id="fig-curve"><svg viewBox="0 0 340 262" role="img" aria-label="エレベーターの開閉ボタンの2つの例。左は、同じ形と大きさの丸いボタンが2つ並び、矢印の記号だけで開と閉を区別している。右は、開のボタンを大きく黄色にして「開」の文字と点字を添え、閉のボタンと間をあけている" font-family="Zen Kaku Gothic New,sans-serif"><g class="c-a"><text x="90" y="24" text-anchor="middle" font-size="14" font-weight="900" fill="#121212">A　記号だけ</text><rect x="30" y="38" width="120" height="170" rx="12" fill="#e7e9eb" stroke="#121212" stroke-width="2.5"/><g fill="#fff" stroke="#121212" stroke-width="2.5"><circle cx="66" cy="78" r="17"/><circle cx="114" cy="78" r="17"/><circle cx="66" cy="124" r="17"/><circle cx="114" cy="124" r="17"/><circle cx="66" cy="172" r="21"/><circle cx="114" cy="172" r="21"/></g><g font-size="14" font-weight="900" text-anchor="middle" fill="#121212"><text x="66" y="83">1</text><text x="114" y="83">2</text><text x="66" y="129">3</text><text x="114" y="129">4</text></g><g fill="#121212" stroke="#121212" stroke-width="2" stroke-linejoin="round"><path d="M66 163.9v16.2" fill="none"/><path d="M62.4 165.7L53.4 172L62.4 178.3z"/><path d="M69.6 165.7L78.6 172L69.6 178.3z"/><path d="M114 163.9v16.2" fill="none"/><path d="M101.4 165.7L110.4 172L101.4 178.3z"/><path d="M126.6 165.7L117.6 172L126.6 178.3z"/></g><text x="90" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#121212">形も大きさも同じ。</text><text x="90" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#121212">手がかりは矢印の向きだけ</text></g><g class="c-g"><text x="250" y="24" text-anchor="middle" font-size="14" font-weight="900" fill="#121212">B　手がかりを足す</text><rect x="190" y="38" width="120" height="170" rx="12" fill="#e7e9eb" stroke="#121212" stroke-width="2.5"/><g fill="#fff" stroke="#121212" stroke-width="2.5"><circle cx="226" cy="78" r="17"/><circle cx="274" cy="78" r="17"/><circle cx="226" cy="124" r="17"/><circle cx="274" cy="124" r="17"/></g><g font-size="14" font-weight="900" text-anchor="middle" fill="#121212"><text x="226" y="83">1</text><text x="274" y="83">2</text><text x="226" y="129">3</text><text x="274" y="129">4</text></g><rect x="202" y="152" width="58" height="46" rx="10" fill="var(--yellow)" stroke="#121212" stroke-width="3"/><g fill="#121212" stroke="#121212" stroke-width="2" stroke-linejoin="round"><path d="M231 159.7v12.6" fill="none"/><path d="M228.2 161.1L221.2 166L228.2 170.9z"/><path d="M233.8 161.1L240.8 166L233.8 170.9z"/></g><text x="231" y="192" text-anchor="middle" font-size="14" font-weight="900" fill="#121212">開</text><circle cx="286" cy="175" r="14" fill="#fff" stroke="#121212" stroke-width="2"/><g fill="#121212" stroke="#121212" stroke-width="1.6" stroke-linejoin="round"><path d="M286 167.05v9.9" fill="none"/><path d="M278.3 168.15L283.8 172L278.3 175.85z"/><path d="M293.7 168.15L288.2 172L293.7 175.85z"/></g><text x="286" y="187" text-anchor="middle" font-size="9" font-weight="900" fill="#121212">閉</text><g fill="#121212"><circle cx="208" cy="204" r="1.6"/><circle cx="212" cy="204" r="1.6"/><circle cx="208" cy="200" r="1.6"/></g><text x="250" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#121212">大きさ・色・文字・点字・</text><text x="250" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#121212">間隔で「開」を見分ける</text></g></svg><div class="toggle" role="group" aria-label="ボタンの例を切りかえる"><button type="button" data-v="off" aria-pressed="true">A 記号だけ</button><button type="button" data-v="on" aria-pressed="false">B 手がかりを足す</button></div><figcaption>同じ2つのボタンでも、手がかりの足し方で迷いやすさが変わる。Bは改善案の一例で、正解ではない。本当に効くかは、人に押してもらって確かめる。<span>図：オリジナル</span></figcaption></figure>
+<p class="rv">大学の先生が知りたいのは、君がこの<b>「使う人の側から困りごとを見つけ、形で解く」</b>というデザインの見方に、気づいているかどうかだ。</p></section>
+<section class="sec blue"><p class="center lead rv">では、デザイン学とは何か。</p>
+<div class="def rv pop"><span class="cap">ひとことで言うと</span><p class="big">人と、モノや<br>情報やしくみの<br>関係を見つめ、<br>試しながら<br><mark>形にする学び</mark></p></div><div class="sp"></div>
+<p class="rv">デザイン学は、描く・つくるといった造形の力に、人間工学や認知心理学、情報技術、そして社会や文化の研究を組み合わせた学問だ。対象は、椅子やスマホのような「モノ」だけではない。ポスターや駅の案内のような「情報」、アプリの画面や操作の「体験」、病院の受付や地域の困りごとを解く「しくみ」まで広がっている。</p>
+<p class="rv">「絵が得意だから」は入口でしかない。<mark>だれの、どんな困りごとを、どんな形で解きたいか</mark>まで言えると、話が一気に深くなる。</p>
+<p class="rv">「自分にはセンスがない」と心配する人もいる。でも大学で学ぶのは、ひらめきが降りてくるのを待つ方法ではない。<mark>よく見て、たくさん案を出し、試して、直す</mark>という、手順のある考え方だ。</p></section>
+<section class="sec"><p class="mid center rv">同じ「エレベーターのボタン」<br>を見ても、<br>問いがこれだけ違う。</p><div class="sp-s"></div>
+<div class="vs rv">
+<div class="row me"><div class="k">デザイン学</div><div class="v"><b>使う人が1秒で迷わない形と表示は何か</b>記号、色、大きさ、間隔、点字。試作して、押してもらって確かめる。</div></div>
+<div class="row"><div class="k">建築学</div><div class="v"><b>エレベーターを建物のどこに置くか</b>人の流れ、待つ場所、火事のときの逃げ道。<a href="/gakubu/kenchiku">建築の見方は、建築学部編で →</a></div></div>
+<div class="row"><div class="k">心理学</div><div class="v"><b>人はなぜ、とっさに記号を読み違えるのか</b>注意や判断のしくみを、実験で確かめる。<a href="/gakubu/shinri">心理学の見方は、心理学部編で →</a></div></div></div>
+<p class="note rv" style="margin-top:16px">※デザインを学べる学部や学科の名前はさまざまだ。芸術学部や美術大学のデザイン学科、デザイン学部、デザイン工学部、工学部のデザイン系学科、情報系学部のメディアデザインなど。同じ「デザイン」でも、美術寄りで実技を重くみる学校と、工学寄りで数学や情報を重くみる学校がある。入試にデッサンなどの実技があるかも、大学と方式でまったく違う。志望校の募集要項とカリキュラムは、必ず自分で確認しよう。</p>
+<div class="talk r rv" style="margin-top:36px"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">「おしゃれなものが好き」を「この人がここで迷っているから、こう変えたい」に言い換えられたら、志望理由書は変わるよ。</div></div></section>
+
+<section class="chap" id="c2">
+<svg class="ci rv pop" viewBox="0 0 200 120" aria-hidden="true"><path d="M20 100q80-26 160 0v8H20z" fill="var(--yellow)" stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M54 92l76-62 12 14-76 62-16 4z" fill="#fff"/><path d="M130 30l12 14" fill="none"/><rect x="104" y="72" width="56" height="16" transform="rotate(-20 132 80)" fill="var(--blue)"/><path d="M114 82l3 8M124 78l3 8M134 75l3 8M144 71l3 8" fill="none" stroke="#fff" stroke-width="2"/></g></svg>
+<div class="lbl num">Chapter 2</div><h2 class="ttl rv">デザインを考える<br>「5つの道具」</h2><p class="desc">この5つで身の回りを見ると、<br>志望理由書の語彙が変わる。</p></section>
+<section class="sec cream" style="padding-top:28px"><p class="lead center rv">デザインの仕事は、ひらめき一発ではない。<br>広げて、絞って、また広げて、絞る。</p>
+<figure class="zu rv"><svg viewBox="0 0 340 250" role="img" aria-label="ダブルダイヤモンドの図。ひし形が2つ並ぶ。1つ目は問題を探る段階で、見つける（広げる）と決める（絞る）。2つ目は答えを探る段階で、生み出す（広げる）と届ける（絞る）。最後から最初へ、くり返しの矢印が戻る" font-family="Zen Kaku Gothic New,sans-serif"><g font-size="13" font-weight="900" text-anchor="middle" fill="#121212"><text x="90" y="22">問題を探る</text><text x="250" y="22">答えを探る</text></g><path d="M14 110L90 40V180z" fill="var(--yellow)" stroke="#121212" stroke-width="2.5" stroke-linejoin="round"/><path d="M90 40L166 110L90 180z" fill="#fff" stroke="#121212" stroke-width="2.5" stroke-linejoin="round"/><path d="M174 110L250 40V180z" fill="var(--yellow)" stroke="#121212" stroke-width="2.5" stroke-linejoin="round"/><path d="M250 40L326 110L250 180z" fill="#fff" stroke="#121212" stroke-width="2.5" stroke-linejoin="round"/><g font-size="12" font-weight="900" text-anchor="middle" fill="#121212"><text x="60" y="108">見つける</text><text x="118" y="108">決める</text><text x="220" y="108">生み出す</text><text x="278" y="108">届ける</text></g><g font-size="9.5" font-weight="700" text-anchor="middle" fill="#555"><text x="62" y="123">Discover</text><text x="118" y="123">Define</text><text x="222" y="123">Develop</text><text x="278" y="123">Deliver</text></g><g font-size="11" font-weight="700" text-anchor="middle" fill="var(--blue)"><text x="52" y="200">広げる</text><text x="128" y="200">絞る</text><text x="212" y="200">広げる</text><text x="288" y="200">絞る</text></g><path d="M318 214q0 22-20 22H42q-20 0-20-20" fill="none" stroke="#121212" stroke-width="2" stroke-dasharray="5 4"/><path d="M16 222l6-8 6 8" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="170" y="231" text-anchor="middle" font-size="11" font-weight="700" fill="#121212">試して、だめなら戻る</text></svg><figcaption>英国デザインカウンシルが2004年から紹介している「ダブルダイヤモンド」をもとに作図。まず問題を広く探って「何を解くか」を決め、次に答えを広く出して絞りこむ。実際の仕事では、何度も行ったり来たりする。<span class="r"><a href="#s2">2</a></span><span>図：オリジナル</span></figcaption></figure></section>
+<section class="sec blue" style="padding-top:20px">
+<div class="tool rv"><span class="n">①</span><h3>観察</h3><p class="one">「困った」は、現場で見つける</p><p>人に聞くだけでは分からないことが多い。人は、自分がどこで迷っているかに気づいていないからだ。券売機の前で何秒止まるか。指がどこで宙に浮くか。デザインは、観察のノートから始まる。</p><p class="ex">コンビニのセルフレジで、人がいちばん手を止めるのはどの画面だろう。</p></div>
+<div class="tool rv"><span class="n">②</span><h3>ユーザー</h3><p class="one">「自分」ではなく「使う人」を中心に</p><p>日本産業規格（JIS Z 8530）は「人間中心設計」の原則として、使う人と、その人の作業や環境をはっきり理解すること、つくる過程の全体で使う人に関わってもらうこと、使う人の評価にもとづいて決めること、そしてくり返すことを挙げている。<span class="r"><a href="#s3">3</a></span>自分が「かっこいい」と思うかより先に、使う人がどうなるかを考える。</p><p class="ex">スマホを持っていない祖父母が、病院の予約をするとしたら。</p></div>
+<div class="tool rv"><span class="n">③</span><h3>試作</h3><p class="one">頭の中より、手の中で考える</p><p>紙と段ボールとペンで、まず形にする。下手でいい。人に触ってもらうと、自分では気づかなかった問題がすぐに見つかる。失敗を、早く、安く、たくさんしておくのが試作の役目だ。</p><p class="ex">アプリのアイデアを、紙1枚で友だちに試してもらうには。</p></div>
+<div class="tool rv"><span class="n">④</span><h3>シグニファイア</h3><p class="one">形が、使い方を語る</p><p>平たい板がついたドアは押す。取っ手がついたドアは引く。説明がなくても、形が使い方を伝えてくれる。ノーマンは、こうした手がかりを「シグニファイア」と呼んだ。<span class="r"><a href="#s1">1</a></span>「押」と書いた紙が貼られたドアは、形が使い方を語れていない証拠かもしれない（下の図）。</p><p class="ex">君の学校で、「押」「引」の貼り紙があるドアはどこだろう。</p></div>
+<div class="tool rv"><span class="n">⑤</span><h3>ユニバーサルデザイン</h3><p class="one">はじめから、できるだけ多くの人に</p><p>障害のある人のために後から付け足すのではなく、最初から、年齢や体や能力の違う多くの人が使えるように考える。米国ノースカロライナ州立大学のユニバーサルデザインセンターは、1997年にその考え方を7つの原則にまとめた（下の図）。<span class="r"><a href="#s4">4</a></span></p><p class="ex">シャンプーのボトルの横についたギザギザは、だれのためにあるのだろう。</p></div>
+<figure class="zu rv"><svg viewBox="0 0 340 214" role="img" aria-label="3つのドア。平たい板がついたドアは押す。取っ手がついたドアは引く。取っ手なのに押と書いた貼り紙があるドアは、迷う" font-family="Zen Kaku Gothic New,sans-serif"><rect x="14" y="14" width="96" height="150" fill="#fff" stroke="#121212" stroke-width="2.5"/><rect x="66" y="78" width="34" height="18" rx="3" fill="var(--yellow)" stroke="#121212" stroke-width="2.2"/><text x="62" y="132" text-anchor="middle" font-size="22" fill="#121212">→</text><text x="62" y="186" text-anchor="middle" font-size="12.5" font-weight="900" fill="#121212">平たい板</text><text x="62" y="204" text-anchor="middle" font-size="12.5" font-weight="900" fill="#121212">→ 押す</text><rect x="122" y="14" width="96" height="150" fill="#fff" stroke="#121212" stroke-width="2.5"/><path d="M198 64v44" stroke="#121212" stroke-width="5" stroke-linecap="round"/><path d="M198 66h-7M198 106h-7" stroke="#121212" stroke-width="3" stroke-linecap="round"/><text x="170" y="132" text-anchor="middle" font-size="22" fill="#121212">←</text><text x="170" y="186" text-anchor="middle" font-size="12.5" font-weight="900" fill="#121212">取っ手</text><text x="170" y="204" text-anchor="middle" font-size="12.5" font-weight="900" fill="#121212">→ 引く</text><rect x="230" y="14" width="96" height="150" fill="#fff" stroke="#121212" stroke-width="2.5"/><path d="M306 64v44" stroke="#121212" stroke-width="5" stroke-linecap="round"/><path d="M306 66h-7M306 106h-7" stroke="#121212" stroke-width="3" stroke-linecap="round"/><rect x="250" y="34" width="34" height="34" fill="var(--cream)" stroke="#121212" stroke-width="1.6" transform="rotate(-6 267 51)"/><text x="267" y="59" text-anchor="middle" font-size="20" font-weight="900" fill="var(--blue)" transform="rotate(-6 267 51)">押</text><text x="278" y="132" text-anchor="middle" font-size="22" font-weight="900" fill="var(--blue)">？</text><text x="278" y="186" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--blue)">取っ手に「押」</text><text x="278" y="204" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--blue)">→ 迷う</text></svg><figcaption>形が使い方を伝えているか。取っ手に「押」と貼るのは、形と使い方が食い違っているときによく起きる。<span class="r"><a href="#s1">1</a></span><span>図：オリジナル</span></figcaption></figure>
+<figure class="zu rv"><svg viewBox="0 0 340 346" role="img" aria-label="ユニバーサルデザインの7原則。1 公平に使える、2 使い方を選べる、3 簡単で直感的、4 情報が伝わる、5 間違えても安全、6 少ない力で使える、7 使いやすい大きさと広さ" font-family="Zen Kaku Gothic New,sans-serif"><rect x="12" y="12" width="154" height="72" rx="12" fill="#fff" stroke="#121212" stroke-width="2.2"/><circle cx="34" cy="36" r="13" fill="var(--yellow)" stroke="#121212" stroke-width="2"/><text x="34" y="41" text-anchor="middle" font-size="15" font-weight="900" fill="#121212">1</text><text x="54" y="41" font-size="13.5" font-weight="900" fill="#121212">公平に使える</text><text x="26" y="68" font-size="11" font-weight="700" fill="#555">だれでも同じように</text><rect x="174" y="12" width="154" height="72" rx="12" fill="#fff" stroke="#121212" stroke-width="2.2"/><circle cx="196" cy="36" r="13" fill="var(--yellow)" stroke="#121212" stroke-width="2"/><text x="196" y="41" text-anchor="middle" font-size="15" font-weight="900" fill="#121212">2</text><text x="216" y="41" font-size="13.5" font-weight="900" fill="#121212">使い方を選べる</text><text x="188" y="68" font-size="11" font-weight="700" fill="#555">右利きでも左利きでも</text><rect x="12" y="94" width="154" height="72" rx="12" fill="#fff" stroke="#121212" stroke-width="2.2"/><circle cx="34" cy="118" r="13" fill="var(--yellow)" stroke="#121212" stroke-width="2"/><text x="34" y="123" text-anchor="middle" font-size="15" font-weight="900" fill="#121212">3</text><text x="54" y="123" font-size="13.5" font-weight="900" fill="#121212">簡単で直感的</text><text x="26" y="150" font-size="11" font-weight="700" fill="#555">説明がなくても分かる</text><rect x="174" y="94" width="154" height="72" rx="12" fill="#fff" stroke="#121212" stroke-width="2.2"/><circle cx="196" cy="118" r="13" fill="var(--yellow)" stroke="#121212" stroke-width="2"/><text x="196" y="123" text-anchor="middle" font-size="15" font-weight="900" fill="#121212">4</text><text x="216" y="123" font-size="13.5" font-weight="900" fill="#121212">情報が伝わる</text><text x="188" y="150" font-size="11" font-weight="700" fill="#555">目でも耳でも手でも</text><rect x="12" y="176" width="154" height="72" rx="12" fill="#fff" stroke="#121212" stroke-width="2.2"/><circle cx="34" cy="200" r="13" fill="var(--yellow)" stroke="#121212" stroke-width="2"/><text x="34" y="205" text-anchor="middle" font-size="15" font-weight="900" fill="#121212">5</text><text x="54" y="205" font-size="13.5" font-weight="900" fill="#121212">間違えても安全</text><text x="26" y="232" font-size="11" font-weight="700" fill="#555">失敗が大事にならない</text><rect x="174" y="176" width="154" height="72" rx="12" fill="#fff" stroke="#121212" stroke-width="2.2"/><circle cx="196" cy="200" r="13" fill="var(--yellow)" stroke="#121212" stroke-width="2"/><text x="196" y="205" text-anchor="middle" font-size="15" font-weight="900" fill="#121212">6</text><text x="216" y="205" font-size="13.5" font-weight="900" fill="#121212">少しの力で</text><text x="188" y="232" font-size="11" font-weight="700" fill="#555">弱い力でも楽な姿勢で</text><rect x="12" y="258" width="154" height="72" rx="12" fill="#fff" stroke="#121212" stroke-width="2.2"/><circle cx="34" cy="282" r="13" fill="var(--yellow)" stroke="#121212" stroke-width="2"/><text x="34" y="287" text-anchor="middle" font-size="15" font-weight="900" fill="#121212">7</text><text x="54" y="287" font-size="13.5" font-weight="900" fill="#121212">大きさと広さ</text><text x="26" y="314" font-size="11" font-weight="700" fill="#555">体格や車いすでも使える</text><rect x="174" y="258" width="154" height="72" rx="12" fill="var(--blue)"/><g fill="#fff" font-weight="900"><text x="186" y="286" font-size="22" font-family="Abril Fatface,serif">1997</text><text x="186" y="304" font-size="10">ノースカロライナ州立大学</text><text x="186" y="319" font-size="10">UDセンターがまとめた</text></g></svg><figcaption>ユニバーサルデザインの7原則。日本語の言い回しと下の説明は、わかりやすく言い換えたもの。<span class="r"><a href="#s4">4</a></span><span>図：オリジナル</span></figcaption></figure>
+<figure class="photo rv"><img src="/img/design/door.jpg" width="1000" height="667" alt="白いドアについた銀色のレバー式の取っ手と、長くのびた影" loading="lazy" decoding="async"><figcaption>Photo: Vidar Nordli-Mathisen / Unsplash</figcaption></figure></section>
+<section class="sec ink center pulse"><p class="big rv">「なぜ、ここで<br>人は<br><mark>迷うんだろう？</mark>」</p><p class="after rv">と問えた瞬間、<br>君の「好き」は<br>デザインの学びになる。</p></section>
+
+<section class="chap" id="c3">
+<svg class="ci rv pop" viewBox="0 0 200 120" aria-hidden="true"><path d="M20 100q80-26 160 0v8H20z" fill="var(--yellow)" stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M78 14h44M78 98h44" fill="none"/><path d="M82 14c0 24 36 30 36 42s-36 18-36 42h36c0-24-36-30-36-42s36-18 36-42z" fill="#fff"/><path d="M90 92q10-14 20 0z" fill="var(--blue)"/></g></svg>
+<div class="lbl num">Chapter 3</div><h2 class="ttl rv">175年を3分で</h2><p class="desc">機械がモノを大量につくり始めた日から、<br>画面のデザインが守られるようになった日まで。</p></section>
+<section class="sec cream"><div class="tl">
+<div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#t-gear"/></svg><div class="yr num">1851<small>年</small></div><h3>ロンドン万国博覧会</h3><p>機械で大量につくられた品物が、世界中から集められた。一方で、飾りばかりが多く使いにくい品も目立ち、「機械の時代の美しさとは何か」が問われ始めた。</p><span class="q">問い｜大量につくることと、良いものをつくることは両立するか？</span></div>
+<div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#t-leaf"/></svg><div class="yr num">1861<small>年</small></div><h3>モリス、暮らしの道具を美しく</h3><p>イギリスのウィリアム・モリスが仲間と装飾の会社を始めた。手仕事を見直し、壁紙や家具など日々の道具を美しくしようとした。この流れは「アーツ・アンド・クラフツ運動」と呼ばれる。</p><span class="q">問い｜手でつくったものは、機械でつくったものより良いのか？</span></div>
+<div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#t-shapes"/></svg><div class="yr num">1919<small>年</small></div><h3>バウハウスが開校</h3><p>ドイツのワイマールに、造形の学校バウハウスが生まれた。美術と工芸と技術を一つにし、工場で量産できる無駄のない形を探った。1933年に閉じるが、その教え方は世界のデザイン教育の手本になった。</p><span class="q">問い｜「美しい」と「使いやすい」は、同じものか？</span></div>
+<div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#t-metro"/></svg><div class="yr num">1933<small>年</small></div><h3>ロンドン地下鉄の路線図</h3><p>地下鉄の電気製図工だったハリー・ベックが、実際の距離や地形を捨て、駅のつながりだけを電気の回路図のように描いた路線図を発表した。<span class="r"><a href="#s5">5</a></span></p><span class="q">問い｜正確な地図と、分かりやすい地図は、どちらが役に立つ？</span></div>
+<div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#t-g"/></svg><div class="yr num">1957<small>年</small></div><h3>Gマーク制度が始まる</h3><p>当時の通商産業省が、輸出をふやすために「グッドデザイン商品選定制度」（Gマーク制度）をつくった。いまのグッドデザイン賞のルーツだ。<span class="r"><a href="#s6">6</a></span></p><span class="q">問い｜「良いデザイン」は、だれが、どう決めるのか？</span></div>
+<div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#t-picto"/></svg><div class="yr num">1964<small>年</small></div><h3>東京オリンピックのピクトグラム</h3><p>言葉の通じない海外の人にも分かるよう、競技や施設を絵文字で示した。オリンピックの競技を表すピクトグラムが体系的につくられたのは、世界で初めてとされる。<span class="r"><a href="#s7">7</a></span></p><span class="q">問い｜言葉を使わずに、どこまで伝えられるか？</span></div>
+<div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#t-exit"/></svg><div class="yr num">1982<small>年</small></div><h3>緑の「走る人」の非常口マーク</h3><p>公募で集まった3,337点の案から生まれたマークを、1月に消防庁が採用した。1987年には、非常口を示す国際規格（ISO 6309）の図記号として承認された。<span class="r"><a href="#s8">8</a></span></p><span class="q">問い｜煙の中でも、一瞬で分かる形とは？</span></div>
+<div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#t-ud"/></svg><div class="yr num">1997<small>年</small></div><h3>ユニバーサルデザインの7原則</h3><p>建築家ロン・メイスら、デザインや建築の研究者たちが、ノースカロライナ州立大学のセンターで7つの原則をまとめた。<span class="r"><a href="#s4">4</a></span></p><span class="q">問い｜「みんなのため」は、本当に全員のためになっているか？</span></div>
+<div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#t-chart"/></svg><div class="yr num">2018<small>年</small></div><h3>「デザイン経営」宣言</h3><p>経済産業省と特許庁の研究会が、デザインを企業の価値を高める大切な経営資源と位置づけ、ブランドとイノベーションの力を高めるために使うよう呼びかけた。<span class="r"><a href="#s9">9</a></span></p><span class="q">問い｜デザインは見た目の仕上げか、経営そのものか？</span></div>
+<div class="it rv"><svg class="bust" aria-hidden="true" viewBox="0 0 64 64"><use href="#t-screen"/></svg><div class="yr num">2020<small>年</small></div><h3>画面や建物のデザインも守られる</h3><p>意匠法が改正され、4月から、物に表示されない画面の画像、建物、内装のデザインも、意匠として登録できるようになった。<span class="r"><a href="#s10">10</a></span></p><span class="q">問い｜形のないデザインは、どう守ればいいのか？</span></div>
+</div><div class="sp"></div>
+<figure class="photo rv"><img src="/img/design/sticky.jpg" width="1000" height="667" alt="壁に貼られた黄色とオレンジの付せん。デザインの話し合いのあと" loading="lazy" decoding="async"><figcaption>Photo: Will H McMahan / Unsplash</figcaption></figure>
+<div class="sp-s"></div><p class="mid center rv">流れをひとことで言えば、<br><mark>「モノの形を整える」から<br>「人の体験やしくみまで<br>設計する」へ。</mark></p><div class="talk r rv" style="margin-top:30px"><div class="who"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">新しい製品やアプリを見たら、この年表のどの問いの続きなのかを考えてみよう。</div></div></section>
+
+<section class="chap" id="c4">
+<svg class="ci rv pop" viewBox="0 0 200 120" aria-hidden="true"><path d="M20 100q80-26 160 0v8H20z" fill="var(--yellow)" stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M100 20c-18 0-30 12-30 28 0 22 30 52 30 52s30-30 30-52c0-16-12-28-30-28z" fill="#fff"/><circle cx="100" cy="48" r="11" fill="var(--blue)"/></g></svg>
+<div class="lbl num">Chapter 4</div><h2 class="ttl rv">形？情報？しくみ？<br>君の関心はどの分野？</h2><p class="desc">まずデザインの広がりを確かめて、<br>それから自分の居場所を探そう。</p></section>
+<section class="sec blue" style="padding-top:24px"><p class="lead center rv">デザインの対象は、<br>手で触れるモノから、<br>目に見えないしくみへ広がってきた。</p>
+<figure class="zu rv"><svg viewBox="0 0 340 332" role="img" aria-label="デザインの対象の広がり。内側から、モノ（プロダクト）、情報（グラフィック・サイン）、体験（UI・UX）、しくみ（サービス・ソーシャル）が入れ子になっている" font-family="Zen Kaku Gothic New,sans-serif"><rect x="10" y="10" width="320" height="312" rx="14" fill="#fff" stroke="#121212" stroke-width="2.3"/><text x="24" y="38" font-size="17" font-weight="900" fill="#121212">しくみ</text><text x="86" y="37" font-size="11.5" font-weight="900" fill="var(--blue)">サービス・ソーシャル</text><text x="24" y="60" font-size="11.5" font-weight="700" fill="#444">病院の受付、行政の手続き、地域の困りごと</text><rect x="26" y="86" width="288" height="220" rx="14" fill="var(--cream)" stroke="#121212" stroke-width="2.3"/><text x="40" y="114" font-size="17" font-weight="900" fill="#121212">体験</text><text x="84" y="113" font-size="11.5" font-weight="900" fill="var(--blue)">UI・UX</text><text x="40" y="136" font-size="11.5" font-weight="700" fill="#444">アプリやWebの画面、ゲーム、操作のしやすさ</text><rect x="42" y="162" width="256" height="144" rx="14" fill="#fff" stroke="#121212" stroke-width="2.3"/><text x="56" y="190" font-size="17" font-weight="900" fill="#121212">情報</text><text x="100" y="189" font-size="11.5" font-weight="900" fill="var(--blue)">グラフィック・サイン</text><text x="56" y="212" font-size="11.5" font-weight="700" fill="#444">ポスター、本、標識、駅の案内</text><rect x="58" y="238" width="224" height="68" rx="14" fill="var(--yellow)" stroke="#121212" stroke-width="2.3"/><text x="72" y="266" font-size="17" font-weight="900" fill="#121212">モノ</text><text x="116" y="265" font-size="11.5" font-weight="900" fill="var(--blue)">プロダクト</text><text x="72" y="288" font-size="11.5" font-weight="700" fill="#444">椅子、家電、文房具</text></svg><figcaption>デザインの対象の広がり（おおまかな整理）。外側ほど新しく広がった領域だが、内側がなくなったわけではない。分け方は大学によって違う。<span>図：オリジナル</span></figcaption></figure>
+<div class="sp"></div><p class="lead center rv">学ぶ中身は、学部で変わる。</p><div class="sp-s"></div>
+<div class="card rv"><span class="tag y">美術・芸術系</span><h3>芸術学部・美術大学のデザイン学科</h3><p>描く、つくる、表現する力を重くみる。実技の授業が多く、入試にデッサンや作品の提出を課すところもある。<b>手を動かすのが好きな人</b>に向く。</p></div>
+<div class="card rv"><span class="tag">工学・情報系</span><h3>デザイン工学部・工学部のデザイン系学科</h3><p>人間工学、材料、構造、プログラミングなどを学び、<b>実際につくれる、使えるデザイン</b>を考える。数学や物理、情報が必要になることが多い。</p></div>
+<div class="card rv"><span class="tag b">名前だけでは分からない</span><h3>情報系・総合系の学部のデザイン</h3><p>情報学部や人間科学系、総合政策系の学部でも、メディアデザインやサービスデザインを学べるところがある。<b>名前が似ていても中身が違う</b>ので、科目表で必ず確かめよう。</p></div>
+<div class="sp"></div><p class="lead center rv">全員が学ぶ3つの土台。</p><div class="sp-s"></div>
+<div class="base rv"><div>観察と<br>リサーチ<small>見る・聞く・<br>調べる</small></div><div>造形と<br>表現<small>描く・つくる・<br>色と形</small></div><div>情報と<br>技術<small>CAD・3D・<br>プログラム</small></div></div>
+<div class="sp"></div><p class="lead center rv">その上に、テーマ別の分野が広がる。</p><div class="map">
+<div class="m rv"><span>椅子、家電、文房具など、手で使うモノ</span><i>→</i><b>プロダクト<br>デザイン</b></div>
+<div class="m rv"><span>ポスター、本、ロゴ、文字の組み方</span><i>→</i><b>グラフィック<br>デザイン</b></div>
+<div class="m rv"><span>駅や病院の案内表示、地図、図解</span><i>→</i><b>サイン・<br>情報デザイン</b></div>
+<div class="m rv"><span>アプリやWebの画面、操作のしやすさ</span><i>→</i><b>UI・UX<br>デザイン</b></div>
+<div class="m rv"><span>触ると反応する作品、人と機械のやりとり</span><i>→</i><b>インタラクション<br>デザイン</b></div>
+<div class="m rv"><span>部屋、お店、展示の空間</span><i>→</i><b>空間・<br>インテリア</b></div>
+<div class="m rv"><span>服、布、身につけるもの</span><i>→</i><b>ファッション<br>テキスタイル</b></div>
+<div class="m rv"><span>映像、アニメーション、ゲーム</span><i>→</i><b>映像・<br>メディア</b></div>
+<div class="m rv"><span>お年寄りや障害のある人も使えるか</span><i>→</i><b>ユニバーサル<br>デザイン</b></div>
+<div class="m rv"><span>病院の待ち時間、地域の困りごと</span><i>→</i><b>サービス・<br>ソーシャル</b></div>
+</div>
+<figure class="photo rv"><img src="/img/design/sketch.jpg" width="1000" height="667" alt="ノートの方眼紙に、アプリの画面の流れを手描きしている手元。横にキーボードとマウス" loading="lazy" decoding="async"><figcaption>Photo: Kelly Sikkema / Unsplash</figcaption></figure>
+<div class="talk rv" style="margin-top:30px"><div class="who" style="color:#fff"><svg viewBox="0 0 120 132"><use href="#c-kei"/></svg>受験生 ケイ</div><div class="bub hand">デザインの学部って、みんなデザイナーになるんだと思ってました。</div></div><div class="talk r rv"><div class="who" style="color:#fff"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">メーカーのデザイン部門、デザイン事務所、Webやアプリの会社、広告、ゲーム、役所や病院でサービスを考える人、大学院で研究を続ける人。肩書きが「デザイナー」でなくても、使う人の側から考える力はどこでも求められる。どの分野の問いが気になるかで、志望校の選び方も変わってくるよ。</div></div></section>
+
+<section class="chap" id="c5">
+<svg class="ci rv pop" viewBox="0 0 200 120" aria-hidden="true"><path d="M20 100q80-26 160 0v8H20z" fill="var(--yellow)" stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="56" y="70" width="88" height="16" fill="#fff"/><rect x="62" y="54" width="80" height="16" fill="var(--blue)"/><rect x="58" y="38" width="84" height="16" fill="#fff"/><path d="M140 34l10-12 4 26z" fill="var(--yellow)"/></g></svg>
+<div class="lbl num">Chapter 5</div><h2 class="ttl rv">読んでおきたい<br>12冊</h2><p class="desc">全部読まなくていい。<br>関心に近い2冊を、深く。</p></section>
+<section class="sec cream" style="padding-top:28px"><p class="note center rv">カードをタップするとAmazonの検索結果が開きます。難易度は★が多いほど歯ごたえあり。読了時間は高校生が読む場合のおおよその目安。</p>
+<div class="theme rv">最初の一冊</div>
+<a class="book rv" href="https://www.amazon.co.jp/s?k=%E5%B1%B1%E4%B8%AD%E4%BF%8A%E6%B2%BB%20%E3%81%A0%E3%82%8C%E3%81%A7%E3%82%82%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3&tag=yamakado02-22" target="_blank" rel="noopener"><div class="spine ">①</div><div><h3>だれでもデザイン 未来をつくる教室</h3><p class="au">山中俊治（朝日出版社）</p><div class="meta"><span class="st">★☆☆</span><span>約3時間</span></div><p>工業デザイナーが中学生や高校生に向けて開いた講義をまとめた本。線を引く、よく見る、試しにつくる。手を動かしながら、デザインの考え方の入口に立てる。</p><p class="ask">デザインは、才能のある人だけのものか。</p><span class="amz">Amazonで見る →</span></div></a>
+<a class="book rv" href="https://www.amazon.co.jp/s?k=%E6%B0%B4%E9%87%8E%E5%AD%A6%20%E3%82%BB%E3%83%B3%E3%82%B9%E3%81%AF%E7%9F%A5%E8%AD%98%E3%81%8B%E3%82%89%E3%81%AF%E3%81%98%E3%81%BE%E3%82%8B&tag=yamakado02-22" target="_blank" rel="noopener"><div class="spine y">②</div><div><h3>センスは知識からはじまる</h3><p class="au">水野学（朝日新聞出版）</p><div class="meta"><span class="st">★☆☆</span><span>約2時間</span></div><p>センスは生まれつきの才能ではなく、知識を積み重ねた先にある、と言い切る。表紙の「センスの勉強じゃない」にいちばん近い一冊。</p><p class="ask">「センスがいい」とは、何を知っていることなのか。</p><span class="amz">Amazonで見る →</span></div></a>
+<a class="book rv" href="https://www.amazon.co.jp/s?k=%E3%83%8E%E3%83%BC%E3%83%9E%E3%83%B3%20%E8%AA%B0%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%20%E5%A2%97%E8%A3%9C%E3%83%BB%E6%94%B9%E8%A8%82%E7%89%88&tag=yamakado02-22" target="_blank" rel="noopener"><div class="spine r">③</div><div><h3>誰のためのデザイン？ 増補・改訂版</h3><p class="au">D・A・ノーマン（岡本明ほか 訳）（新曜社）</p><div class="meta"><span class="st">★★★</span><span>約8時間</span></div><p>使い方の分からないドアやスイッチを例に、人はなぜ間違えるのか、モノは使い方をどう伝えるべきかを論じる。Chapter 1と2の土台になる本。</p><p class="ask">使い方を間違えたとき、悪いのは人か、モノか。</p><span class="amz">Amazonで見る →</span></div></a>
+<a class="book rv" href="https://www.amazon.co.jp/s?k=%E3%83%8E%E3%83%B3%E3%83%87%E3%82%B6%E3%82%A4%E3%83%8A%E3%83%BC%E3%82%BA%E3%83%BB%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%83%96%E3%83%83%E3%82%AF&tag=yamakado02-22" target="_blank" rel="noopener"><div class="spine k">④</div><div><h3>ノンデザイナーズ・デザインブック</h3><p class="au">ロビン・ウィリアムズ（マイナビ出版）</p><div class="meta"><span class="st">★☆☆</span><span>約3時間</span></div><p>近づける、そろえる、くり返す、差をつける。レイアウトの基本を、直す前と直した後の作例で見せる。ポートフォリオやプレゼン資料にもすぐ効く。</p><p class="ask">文字の並べ方だけで、伝わり方はどこまで変わるか。</p><span class="amz">Amazonで見る →</span></div></a>
+<div class="theme rv">デザインの考え方へ</div>
+<a class="book rv" href="https://www.amazon.co.jp/s?k=%E5%8E%9F%E7%A0%94%E5%93%89%20%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%81%AE%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3&tag=yamakado02-22" target="_blank" rel="noopener"><div class="spine ">⑤</div><div><h3>デザインのデザイン</h3><p class="au">原研哉（岩波書店）</p><div class="meta"><span class="st">★★☆</span><span>約4時間</span></div><p>日本のグラフィックデザイナーが、日用品や展覧会の仕事を通して、デザインとは何かを問い直す。「新しいものをつくる」だけがデザインではない、と気づかされる。</p><p class="ask">見慣れたものを、もう一度新しく見るにはどうすればいいか。</p><span class="amz">Amazonで見る →</span></div></a>
+<a class="book rv" href="https://www.amazon.co.jp/s?k=%E3%83%A0%E3%83%8A%E3%83%BC%E3%83%AA%20%E3%83%A2%E3%83%8E%E3%81%8B%E3%82%89%E3%83%A2%E3%83%8E%E3%81%8C%E7%94%9F%E3%81%BE%E3%82%8C%E3%82%8B&tag=yamakado02-22" target="_blank" rel="noopener"><div class="spine y">⑥</div><div><h3>モノからモノが生まれる</h3><p class="au">ブルーノ・ムナーリ（萱野有美 訳）（みすず書房）</p><div class="meta"><span class="st">★★☆</span><span>約4時間</span></div><p>イタリアのデザイナーが、問題を小さく分けて順番に解いていく方法を、料理のレシピのように示す。デザインは「ひらめき」ではなく「方法」だと分かる。</p><p class="ask">デザインの手順は、どこまで方法にできるのか。</p><span class="amz">Amazonで見る →</span></div></a>
+<a class="book rv" href="https://www.amazon.co.jp/s?k=%E6%B7%B1%E6%BE%A4%E7%9B%B4%E4%BA%BA%20%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%81%AE%E8%BC%AA%E9%83%AD&tag=yamakado02-22" target="_blank" rel="noopener"><div class="spine r">⑦</div><div><h3>デザインの輪郭</h3><p class="au">深澤直人（TOTO出版）</p><div class="meta"><span class="st">★★☆</span><span>約3時間</span></div><p>人が意識せずにしているふるまいに、形を合わせる。プロダクトデザイナーが自分の考え方を短い文章でつづる。Chapter 2の「観察」をさらに深くしてくれる。</p><p class="ask">人は、意識しないまま何をしているのか。</p><span class="amz">Amazonで見る →</span></div></a>
+<a class="book rv" href="https://www.amazon.co.jp/s?k=%E6%9F%B3%E5%AE%97%E7%90%86%20%E3%82%A8%E3%83%83%E3%82%BB%E3%82%A4%20%E5%B9%B3%E5%87%A1%E7%A4%BE%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%83%BC&tag=yamakado02-22" target="_blank" rel="noopener"><div class="spine k">⑧</div><div><h3>柳宗理 エッセイ</h3><p class="au">柳宗理（平凡社ライブラリー）</p><div class="meta"><span class="st">★★☆</span><span>約4時間</span></div><p>やかんや椅子など、長く使われ続ける道具をつくったデザイナーの随筆。使う人の手から考える姿勢と、流行を追うことへの疑いが語られる。</p><p class="ask">何十年も使われる道具と、すぐ捨てられる道具の違いは何か。</p><span class="amz">Amazonで見る →</span></div></a>
+<div class="theme rv">社会とデザイン</div>
+<a class="book rv" href="https://www.amazon.co.jp/s?k=%E3%83%91%E3%83%91%E3%83%8D%E3%83%83%E3%82%AF%20%E7%94%9F%E3%81%8D%E3%81%AE%E3%81%B3%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AE%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3&tag=yamakado02-22" target="_blank" rel="noopener"><div class="spine ">⑨</div><div><h3>生きのびるためのデザイン</h3><p class="au">ヴィクター・パパネック（阿部公正 訳）（晶文社）</p><div class="meta"><span class="st">★★★</span><span>約7時間</span></div><p>買わせるためだけのデザインを厳しく批判し、貧困や障害など、本当に困っている人のためのデザインを訴えた古典。50年前の本なのに、いまの問いとして読める。</p><p class="ask">デザイナーは、だれのために働くべきか。</p><span class="amz">Amazonで見る →</span></div></a>
+<a class="book rv" href="https://www.amazon.co.jp/s?k=%E3%83%86%E3%82%A3%E3%83%A0%E3%83%BB%E3%83%96%E3%83%A9%E3%82%A6%E3%83%B3%20%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E6%80%9D%E8%80%83%E3%81%8C%E4%B8%96%E7%95%8C%E3%82%92%E5%A4%89%E3%81%88%E3%82%8B&tag=yamakado02-22" target="_blank" rel="noopener"><div class="spine y">⑩</div><div><h3>デザイン思考が世界を変える</h3><p class="au">ティム・ブラウン（千葉敏生 訳）（ハヤカワ文庫NF）</p><div class="meta"><span class="st">★★☆</span><span>約5時間</span></div><p>デザイン会社IDEOの経営者が、デザインの考え方を企業や病院、社会の問題に広げる方法を語る。Chapter 2の「試作」の実例が多い。</p><p class="ask">「デザイン思考」は、デザイナーでない人にも使えるか。</p><span class="amz">Amazonで見る →</span></div></a>
+<a class="book rv" href="https://www.amazon.co.jp/s?k=%E9%A0%88%E6%B0%B8%E5%89%9B%E5%8F%B8%20%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%81%AE%E7%9F%A5%E6%81%B5&tag=yamakado02-22" target="_blank" rel="noopener"><div class="spine r">⑪</div><div><h3>デザインの知恵 情報デザインから社会のかたちづくりへ</h3><p class="au">須永剛司（フィルムアート社）</p><div class="meta"><span class="st">★★★</span><span>約6時間</span></div><p>情報デザインの研究者が、人がともに生きる「しくみ」をデザインするとはどういうことかを、授業や実践から考える。Chapter 4の「しくみ」の分野に関心がある人に。</p><p class="ask">しくみをデザインするとき、使う人はどう参加できるか。</p><span class="amz">Amazonで見る →</span></div></a>
+<a class="book rv" href="https://www.amazon.co.jp/s?k=%E6%9F%8F%E6%9C%A8%E5%8D%9A%20%E6%97%A5%E7%94%A8%E5%93%81%E3%81%AE%E6%96%87%E5%8C%96%E8%AA%8C&tag=yamakado02-22" target="_blank" rel="noopener"><div class="spine k">⑫</div><div><h3>日用品の文化誌</h3><p class="au">柏木博（岩波新書）</p><div class="meta"><span class="st">★★☆</span><span>約3時間</span></div><p>クリップ、電球、ファスナー。身近な日用品がどう生まれ、暮らしをどう変えたかをたどる。デザインの歴史を、モノの側から読める。</p><p class="ask">当たり前の道具は、どうやって当たり前になったのか。</p><span class="amz">Amazonで見る →</span></div></a></section>
+
+<section class="chap" id="c6">
+<svg class="ci rv pop" viewBox="0 0 200 120" aria-hidden="true"><path d="M20 100q80-26 160 0v8H20z" fill="var(--yellow)" stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M100 16l22 40-22 44-22-44z" fill="#fff"/><path d="M100 56v44" fill="none"/><circle cx="100" cy="56" r="6" fill="var(--blue)"/></g></svg>
+<div class="lbl num">Chapter 6</div><h2 class="ttl rv">読んだ本を<br>志望理由書に変える</h2><p class="desc">「勉強になった」で終わらせない、<br>3つのステップ。</p></section>
+<section class="sec" style="padding-top:20px">
+<div class="step rv"><div class="n num">1</div><div><h3>著者の主張を、一文で言う</h3><p>「この本は〇〇だと主張している」。印象に残った写真や作品をなぞるのではなく、主張を取り出す。一文にできなければ、まだ読めていない。</p></div></div>
+<div class="step rv"><div class="n num">2</div><div><h3>自分の経験とぶつける</h3><p>その主張は、君が毎日使っている道具や、通学路の案内表示、学校の掲示物に当てはまるか。当てはまらない場面こそが宝物になる。</p></div></div>
+<div class="step rv"><div class="n num">3</div><div><h3>大学で確かめたい問いにする</h3><p>「では〇〇の場合はどうなのか」。答えがまだ出ていない問いを立て、Chapter 4の分野と志望校の演習やゼミにつなげる。</p></div></div>
+<p class="note rv" style="margin-top:22px">※下の文章は型を示すための創作例。本の主張は要約で、引用ではない。そのまま使わず、必ず自分の経験で書こう。</p>
+<div class="ba"><div class="x rv">『誰のためのデザイン？』を読んで、使いやすさの大切さを知りました。私は人を笑顔にするデザイナーになりたいと思い、デザイン学部を志望しました。</div>
+<div class="arrow rv" aria-hidden="true">↓</div>
+<div class="o rv">ドナルド・ノーマン『誰のためのデザイン？』は、人が道具の使い方を間違えるのは、多くの場合、人ではなくデザインの問題だと主張する。私は図書委員として、返却ポストの「返却」と「リクエスト」の投入口を入れ間違える生徒が多いことに気づき、貼り紙を3回作り直した。それでも、入れ間違いは半分ほどにしか減らなかった。では、文字を読まなくても一瞬で正しい口を選べる形とは、どんな形なのだろうか。貴学のプロダクトデザインの演習で、試作と使う人による評価をくり返しながら、その答えを確かめたい。</div></div>
+<div class="sp"></div><p class="mid center rv">型はこれだけ。<br><mark>主張 → 衝突 → 問い</mark></p></section>
+
+<section class="chap ink" id="c7">
+<svg class="ci rv pop" viewBox="0 0 200 120" aria-hidden="true"><path d="M20 100q80-26 160 0v8H20z" fill="var(--yellow)" stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="56" y="24" width="88" height="56" rx="6" fill="#fff"/><path d="M44 92h112l-8-12H52z" fill="#fff"/><path d="M76 52l14 10 22-24" fill="none" stroke="var(--blue)" stroke-width="5"/></g></svg>
+<div class="lbl num">Chapter 7</div><h2 class="ttl rv">実技と講評と<br>AIの話</h2><p class="desc">入学前に知っておきたい、<br>ちょっと耳の痛い現実。</p></section>
+<section class="sec ink" style="padding-top:20px"><div class="talk rv"><div class="who" style="color:#fff"><svg viewBox="0 0 120 132"><use href="#c-kei"/></svg>受験生 ケイ</div><div class="bub hand">デザインの学部って、好きな絵を描いていればいいんですよね！</div></div><div class="talk r rv"><div class="who" style="color:#fff"><svg viewBox="0 0 120 132"><use href="#c-sensei"/></svg>先生</div><div class="bub y hand">描く時間はたくさんある。でも、締め切りと、人に見せて直される毎日が待っているんだ。</div></div><div class="sp-s"></div>
+<p class="rv"><b>入試に、実技があるかもしれない。</b>美術・芸術系のデザイン学科では、デッサンや平面の構成などの実技を課すところが多い。総合型選抜でも、作品をまとめたポートフォリオ、その場で考えて描くワークショップ、作品のプレゼンなどを組み合わせる学校がある。工学系では実技がなく、数学や理科を重くみる場合もある。方式によって準備がまるで違うので、高2のうちに募集要項を読もう（ここまでの傾向は、指導の経験からの目安）。</p>
+<p class="rv"><b>講評が、毎週のようにある。</b>多くのデザイン系学科では、つくったものを先生や仲間の前で発表し、批評を受ける「講評会」がある。徹夜で仕上げた作品が、5分で厳しく言われることもある。でも、それが「直す力」を育てる。作品は自分の分身ではなく、人のための試作だと割り切れるかがカギだ。</p>
+<figure class="zu rv"><svg viewBox="0 0 340 372" role="img" aria-label="デザイン系学科の4年間のおおまかな流れの例。1年は基礎、2年は専門の演習、3年はプロジェクト、4年は卒業制作。毎週、課題、制作、講評、直す、をくり返す" font-family="Zen Kaku Gothic New,sans-serif"><rect x="10" y="10" width="320" height="46" rx="10" fill="var(--cream)" stroke="#121212" stroke-width="2"/><text x="24" y="39" font-size="16" font-weight="900" fill="var(--blue)" font-family="Abril Fatface,serif">1</text><text x="40" y="39" font-size="11" font-weight="900" fill="var(--blue)">年</text><text x="64" y="30" font-size="13.5" font-weight="900" fill="#121212">基礎</text><text x="64" y="47" font-size="11" font-weight="700" fill="#444">デッサン、色、立体、情報の基礎</text><rect x="10" y="66" width="320" height="46" rx="10" fill="var(--cream)" stroke="#121212" stroke-width="2"/><text x="24" y="95" font-size="16" font-weight="900" fill="var(--blue)" font-family="Abril Fatface,serif">2</text><text x="40" y="95" font-size="11" font-weight="900" fill="var(--blue)">年</text><text x="64" y="86" font-size="13.5" font-weight="900" fill="#121212">専門の演習</text><text x="64" y="103" font-size="11" font-weight="700" fill="#444">分野を選んで、課題をくり返す</text><rect x="10" y="122" width="320" height="46" rx="10" fill="var(--cream)" stroke="#121212" stroke-width="2"/><text x="24" y="151" font-size="16" font-weight="900" fill="var(--blue)" font-family="Abril Fatface,serif">3</text><text x="40" y="151" font-size="11" font-weight="900" fill="var(--blue)">年</text><text x="64" y="142" font-size="13.5" font-weight="900" fill="#121212">プロジェクト</text><text x="64" y="159" font-size="11" font-weight="700" fill="#444">企業や地域と組む演習、インターン</text><rect x="10" y="178" width="320" height="46" rx="10" fill="var(--yellow)" stroke="#121212" stroke-width="2"/><text x="24" y="207" font-size="16" font-weight="900" fill="var(--blue)" font-family="Abril Fatface,serif">4</text><text x="40" y="207" font-size="11" font-weight="900" fill="var(--blue)">年</text><text x="64" y="198" font-size="13.5" font-weight="900" fill="#121212">卒業制作・研究</text><text x="64" y="215" font-size="11" font-weight="700" fill="#444">1年かけて作品や研究をまとめ、展示する</text><text x="170" y="250" text-anchor="middle" font-size="12.5" font-weight="900" fill="#121212">毎週のように、これをくり返す</text><circle cx="170" cy="310" r="40" fill="none" stroke="#121212" stroke-width="2" stroke-dasharray="5 4"/><rect x="142" y="258" width="56" height="24" rx="12" fill="#fff" stroke="#121212" stroke-width="2"/><text x="170" y="274" text-anchor="middle" font-size="12.5" font-weight="900" fill="#121212">課題</text><rect x="220" y="298" width="56" height="24" rx="12" fill="#fff" stroke="#121212" stroke-width="2"/><text x="248" y="314" text-anchor="middle" font-size="12.5" font-weight="900" fill="#121212">制作</text><rect x="142" y="338" width="56" height="24" rx="12" fill="var(--yellow)" stroke="#121212" stroke-width="2"/><text x="170" y="354" text-anchor="middle" font-size="12.5" font-weight="900" fill="#121212">講評</text><rect x="64" y="298" width="56" height="24" rx="12" fill="#fff" stroke="#121212" stroke-width="2"/><text x="92" y="314" text-anchor="middle" font-size="12.5" font-weight="900" fill="#121212">直す</text></svg><figcaption>デザイン系学科の4年間の流れ（おおまかな例）。分野を選ぶ時期や、卒業制作か卒業研究かは、大学によって大きく違う。<span>図：オリジナル</span></figcaption></figure>
+<p class="rv" style="margin-top:28px"><b>道具に、お金がかかる。</b>ノートパソコン、画像やCADのソフト、画材、模型の材料、印刷代。何がどれだけ必要かは学科によって違うので、入学前に大学の案内で確かめよう。</p>
+<p class="rv"><b>「デザイナー」の席は、多くない。</b>厚生労働省の職業情報サイトjobtagによると、グラフィックデザイナーの有効求人倍率は2025年度で<mark>0.14倍</mark>。仕事を探す人1人に対して、求人が0.14件という計算だ。<span class="r"><a href="#s11">11</a></span>同じ年度の職業計は1.10倍だった。<span class="r"><a href="#s12">12</a></span>美術系の学生が多いのに求人は少ない、という現実は知っておこう。逆に言えば、「デザイナー」という肩書きにこだわらず、メーカーや役所や病院で「使う人の側から考える人」になる道は広い。</p>
+<figure class="zu rv"><svg viewBox="0 0 340 176" role="img" aria-label="有効求人倍率の比較。グラフィックデザイナー0.14倍、職業計1.10倍。2025年度" font-family="Zen Kaku Gothic New,sans-serif"><path d="M20.0 30V128" stroke="#bbb" stroke-width="1" /><text x="20.0" y="144" text-anchor="middle" font-size="10" fill="#777">0</text><path d="M128.3 30V128" stroke="#bbb" stroke-width="1" stroke-dasharray="3 3"/><text x="128.3" y="144" text-anchor="middle" font-size="10" fill="#777">0.5</text><path d="M236.7 30V128" stroke="#bbb" stroke-width="1" stroke-dasharray="3 3"/><text x="236.7" y="144" text-anchor="middle" font-size="10" fill="#777">1.0</text><text x="236.7" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#777">求人と求職が同じ</text><text x="20" y="42" font-size="12" font-weight="900" fill="#121212">グラフィックデザイナー</text><rect x="20" y="48" width="30.3" height="18" fill="var(--blue)"/><text x="56.3" y="63" font-size="15" font-weight="900" fill="#121212">0.14倍</text><text x="20" y="88" font-size="12" font-weight="900" fill="#121212">職業計（すべての仕事）</text><rect x="20" y="94" width="238.3" height="18" fill="#9a9a9a"/><text x="264.3" y="109" font-size="15" font-weight="900" fill="#121212">1.10倍</text><text x="20" y="166" font-size="10.5" font-weight="700" fill="#555">1倍より小さいと、仕事を探す人より求人が少ない</text></svg><figcaption>有効求人倍率（2025年度）。グラフィックデザイナーはjobtag、職業計は労働政策研究・研修機構の「職業別にみた有効求人倍率」から。どちらもパートを含む常用の値。<span class="r"><a href="#s11">11</a></span><span class="r"><a href="#s12">12</a></span><span>図：オリジナル</span></figcaption></figure>
+<p class="rv" style="margin-top:28px"><b>AIが、画像を描く時代。</b>文化庁の考え方では、AIに簡単な指示を出しただけで生成された画像は、著作物と認められないことがあるとされる。一方で、人が創作的に関わった部分は著作物になりうる。<span class="r"><a href="#s13">13</a></span>「上手に描ける」だけの価値は揺らいでいる。だからこそ、だれの何を解くのかを決め、AIを道具の一つとして使いこなし、人に確かめて直せる人が求められていく（後半は指導の経験からの見方）。</p>
+<figure class="photo rv"><img src="/img/design/swatch.jpg" width="1000" height="667" alt="扇のように広げた色見本帳。色の帯が虹のように並んでいる" loading="lazy" decoding="async"><figcaption>Photo: Mika Baumeister / Unsplash</figcaption></figure>
+<div class="sp-s"></div><p class="lead rv">いまからできること</p><ul class="todo"><li class="rv">志望校の入試に、<b>実技やポートフォリオ</b>があるかを募集要項で確かめる。</li><li class="rv">スマホのメモでいいので、街で見つけた<b>「使いにくい」「迷う」</b>を週に3つ記録する。</li><li class="rv">その中から1つ選び、どこを変えれば使いやすくなるか、<b>ラフスケッチ</b>を描いてみる。うまくなくていい。</li><li class="rv">オープンキャンパスで、学生の<b>作品展示や講評会</b>を見る。</li><li class="rv">グッドデザイン賞の受賞作をWebで眺め、<b>なぜ選ばれたのか</b>を自分の言葉で言ってみる。</li></ul></section>
+
+<section class="chap" id="c8">
+<svg class="ci rv pop" viewBox="0 0 200 120" aria-hidden="true"><path d="M20 100q80-26 160 0v8H20z" fill="var(--yellow)" stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M44 30h70v40H74l-14 12V70H44z" fill="#fff"/><path d="M92 50h64v36h-14v12l-14-12H92z" fill="var(--blue)"/><path d="M58 46h40M58 56h28" fill="none"/></g></svg>
+<div class="lbl num">Chapter 8</div><h2 class="ttl rv">面接で聞かれる<br>7つの問い</h2><p class="desc">答えを暗記するのではなく、<br>考えた跡を持っていこう。</p></section>
+<section class="sec blue" style="padding-top:24px">
+<div class="iq rv"><span class="n">①</span><h3>なぜ美術や建築ではなく、デザインなのですか？</h3><p>Chapter 1の表に戻る。自分を表現することより、使う人の困りごとを形で解くことに関心がある理由を、経験から語る。</p></div>
+<div class="iq rv"><span class="n">②</span><h3>あなたにとって「良いデザイン」とは何ですか？ 例をひとつ挙げてください。</h3><p>見た目だけでなく、だれのどんな困りごとを解いているかで説明する。身の回りのモノを1つ、実物か写真で用意しておく。</p></div>
+<div class="iq rv"><span class="n">③</span><h3>最近、使いにくいと感じたモノやサービスはありますか？ どう変えますか？</h3><p>Chapter 1のボタンのように、観察 → 原因 → 改善案 → どう確かめるか、の順で話す。</p></div>
+<div class="iq rv"><span class="n">④</span><h3>ポートフォリオの中で、いちばん苦労した作品について説明してください。</h3><p>完成品の自慢ではなく、試作と失敗と、直した跡を話す。没にした案も持っていくと強い。</p></div>
+<div class="iq rv"><span class="n">⑤</span><h3>センスに自信はありますか？</h3><p>「ない」と答えてもいい。そのうえで、観察と試作と知識で補う方法を話す。Chapter 5の②がヒントになる。</p></div>
+<div class="iq rv"><span class="n">⑥</span><h3>生成AIの時代に、デザイナーは必要だと思いますか？</h3><p>Chapter 7。AIにできることと、人が担うこと（問いを立てる、人に確かめる、責任を持つ）を分けて考える。</p></div>
+<div class="iq rv"><span class="n">⑦</span><h3>なぜ本学なのですか？</h3><p>美術系か工学系か、どの分野の演習があるか、企業や地域との授業、工房や3Dプリンターなどの設備、卒業制作。パンフレットの言葉ではなく、自分の問いと結びつけて。</p></div></section>
+<section class="sec cream"><p class="mid center rv">出願前の<br>最終チェックリスト</p><div class="sp-s"></div><ul class="todo">
+<li class="rv">エレベーターのボタンの問いに、自分の言葉で答えられる</li>
+<li class="rv">「なぜ美術でも建築でもなく、デザインか」を30秒で説明できる</li>
+<li class="rv">5つの道具のうち、ひとつで身近なモノを説明できる</li>
+<li class="rv">志望校が美術系か工学系か、入試に実技やポートフォリオがあるかを確かめた</li>
+<li class="rv">自分の関心が、Chapter 4のどの分野に近いかを言える</li>
+<li class="rv">本を1冊、「主張 → 衝突 → 問い」で語れる</li>
+<li class="rv">「使いにくい」「迷う」の記録を、10個以上ためた</li>
+<li class="rv">自分の作品を、試作と失敗の跡も含めて説明できる</li></ul></section>
+<section class="end"><div class="faces" aria-hidden="true" style="margin-top:0"><svg viewBox="0 0 120 132"><use href="#c-mio"/></svg><svg viewBox="0 0 120 132"><use href="#c-kei"/></svg></div>
+<p class="big rv">デザインは、<br>美術室の中だけ<br>じゃない。</p><div class="sp-s"></div>
+<p class="lead rv">エレベーターのボタンにも、<br>駅の乗りかえの案内にも、<br>おばあちゃんが開けられない<br>薬の袋にも、<br>デザインの問いはひそんでいる。<br>「なぜ、ここで人は<br>迷うんだろう」<br>と思えたら、君はもう、<br><mark>デザインの学びの入り口に立っている。</mark></p>
+<a class="top" href="#top">↑ 最初に戻る</a></section>
+<section class="srcs"><h2>出典・参考</h2><ul>
+<li id="s1">D・A・ノーマン『誰のためのデザイン？ 増補・改訂版 認知科学者のデザイン原論』岡本明ほか訳、新曜社、2015年（国立国会図書館サーチ）<a href="https://ndlsearch.ndl.go.jp/books/R100000002-I026313338" target="_blank" rel="noopener">ndlsearch.ndl.go.jp</a></li>
+<li id="s2">Design Council “History of the Double Diamond”<a href="https://www.designcouncil.org.uk/our-resources/the-double-diamond/history-of-the-double-diamond/" target="_blank" rel="noopener">designcouncil.org.uk</a></li>
+<li id="s3">日本産業規格 JIS Z 8530:2019「人間工学－インタラクティブシステムの人間中心設計」（ISO 9241-210:2010 対応）目次<a href="https://webdesk.jsa.or.jp/preview/pre_jis_z_08530_000_000_2019_j_ed10_ch.pdf" target="_blank" rel="noopener">jsa.or.jp</a></li>
+<li id="s4">The Center for Universal Design, NC State University “The Principles of Universal Design” Version 2.0（1997）<a href="https://ergo.human.cornell.edu/univdesign/principles.html" target="_blank" rel="noopener">ergo.human.cornell.edu</a></li>
+<li id="s5">Transport for London “Harry Beck’s Tube map”<a href="https://tfl.gov.uk/corporate/about-tfl/culture-and-heritage/art-and-design/harry-becks-tube-map" target="_blank" rel="noopener">tfl.gov.uk</a></li>
+<li id="s6">政府広報オンライン「グッドデザイン賞」（Highlighting Japan 2017年8月号）<a href="https://www.gov-online.go.jp/eng/publicity/book/hlj/html/201708/201708_03_jp.html" target="_blank" rel="noopener">gov-online.go.jp</a></li>
+<li id="s7">スポーツ庁（文部科学省）オリンピック・パラリンピック教育の資料（1964年東京大会のピクトグラム）<a href="https://www.mext.go.jp/sports/content/20220331-spt_oripara-000018028_18-1.pdf" target="_blank" rel="noopener">mext.go.jp</a></li>
+<li id="s8">日本照明工業会「誘導灯の歴史」（非常口ピクトグラムの公募・消防庁の採用・ISO 6309）<a href="https://jlma.or.jp/anzen/pdf/rekisi_yudou.pdf" target="_blank" rel="noopener">jlma.or.jp</a></li>
+<li id="s9">経済産業省・特許庁 産業競争力とデザインを考える研究会「『デザイン経営』宣言」2018年5月23日<a href="https://www.meti.go.jp/shingikai/economy/kodo_design/pdf/001_s01_00.pdf" target="_blank" rel="noopener">meti.go.jp</a></li>
+<li id="s10">特許庁「令和元年意匠法改正特設サイト」（保護対象の拡充、2020年4月1日施行）<a href="https://www.jpo.go.jp/system/design/gaiyo/seidogaiyo/isyou_kaisei_2019.html" target="_blank" rel="noopener">jpo.go.jp</a></li>
+<li id="s11">厚生労働省 職業情報提供サイト（jobtag）「グラフィックデザイナー」（有効求人倍率 令和7年度）<a href="https://shigoto.mhlw.go.jp/User/Occupation/Detail/334" target="_blank" rel="noopener">shigoto.mhlw.go.jp</a></li>
+<li id="s12">労働政策研究・研修機構「職業別にみた有効求人倍率、平均求人賃金」（2025年度、職業計）<a href="https://www.jil.go.jp/kokunai/blt/backnumber/2026/07/toukei_01.html" target="_blank" rel="noopener">jil.go.jp</a></li>
+<li id="s13">文化審議会著作権分科会法制度小委員会「AIと著作権に関する考え方について」2024年3月15日<a href="https://www.bunka.go.jp/seisaku/bunkashingikai/chosakuken/pdf/94037901_01.pdf" target="_blank" rel="noopener">bunka.go.jp</a></li>
+</ul><p>2026年12月8日時点の情報です。制度や数字は変わることがあるため、最新の公式情報と志望校の募集要項をご確認ください。年表のうち出典番号のない項目は、デザイン史の一般的な記述にもとづきます。写真はUnsplashのもので、人の顔が写らないものを選んでいます。</p></section>
+<style>
+.ofac{background:var(--cream,#f6f1e4);color:var(--ink,#121212);padding:40px 20px 44px;border-top:6px solid var(--ink,#121212)}
+.ofac .oh{margin:0 0 4px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.3em}
+.ofac h2{margin:0 0 20px;text-align:center;font-size:22px;font-weight:900;letter-spacing:.12em}
+.ofac ul{list-style:none;margin:0 auto;padding:0;max-width:520px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ofac li a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:52px;box-sizing:border-box;padding:10px 14px;background:#fff;border:2px solid var(--ink,#121212);color:inherit;text-decoration:none;font-weight:700;font-size:14px;line-height:1.4;letter-spacing:.04em;word-break:keep-all;transition:background .15s,color .15s}
+.ofac li a span{flex:none}
+@media (max-width:420px){.ofac li a{font-size:13px;padding:10px 10px;letter-spacing:0}}
+.ofac li a:hover,.ofac li a:active{background:var(--ink,#121212);color:#fff}
+.ofac .all{display:block;width:max-content;max-width:100%;margin:22px auto 0;font-size:13px;font-weight:700;color:inherit;letter-spacing:.08em}
+</style>
+<nav class="nz-next" aria-label="次に読む記事"><p class="nz-h">NEXT</p><p class="nz-hh">次に読むなら</p><a class="nz-c" href="/gakubu/kenchiku"><small>学部別・約12分</small><b>建築学部</b><span>モノより大きな「空間」と「建物」を設計したいなら、こちら。</span><i aria-hidden="true">→</i></a><a class="nz-c" href="/giho/logic"><small>考具・約17分</small><b>ロジカルシンキング</b><span>「なぜ迷うのか」を分解する。観察したことを、筋道立てて説明する技法。</span><i aria-hidden="true">→</i></a><a class="nz-c" href="/shindan"><small>学部選び・16問</small><b>あなたにぴったり学部診断</b><span>ほかの学部とも迷っているなら。16問で向いている学部が分かる。</span><i aria-hidden="true">→</i></a><a class="nz-line" href="/soudan"><small>9年選手と1対1・40分・無料</small>Zoom面談をカレンダーで予約する →</a></nav>
+<nav class="ofac" aria-label="ほかの学部"><p class="oh">OTHER FACULTIES</p><h2>ほかの学部も読む</h2><ul><li><a href="/gakubu/keizai">経済学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/keiei">経営学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/hou">法学部 法学科<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/shakai">社会学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/shinri">心理学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/kyoiku">教育学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/kokusai">国際系学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/fukushi">社会福祉学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/ds">データサイエンス<wbr>学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/kenchiku">建築学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/kango">看護学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/yakugaku">薬学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/hoiku">こども・保育<wbr>学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/bun">文学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/kanko">観光学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/gaikokugo">外国語学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/seiji">政治経済学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/seisaku">総合政策学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/media">メディア学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/kankyo">環境学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/eiyo">栄養学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/sports">スポーツ<wbr>科学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/riko">理工学部<span aria-hidden="true">→</span></a></li><li><a href="/gakubu/nogaku">農学部<span aria-hidden="true">→</span></a></li></ul><a class="all" href="/asobu">学部別の攻略法の一覧へ →</a></nav>
+
+
+<aside class="nzp" aria-label="このテーマをまとめて読む"><p class="nzp-k">学部別の対策をまとめて読む</p><a class="nzp-p" href="/gakubu/"><b>学部別の総合型選抜対策</b><small>学部ごとに、志望理由書と面接で何を語るか</small></a><ul><li><a href="/gakubu/bun">文学部</a></li><li><a href="/gakubu/kanko">観光学部</a></li><li><a href="/gakubu/gaikokugo">外国語学部</a></li><li><a href="/shindan">あなたにぴったり学部診断</a></li><li><a href="/kw/">総合型選抜キーワード辞典</a></li></ul></aside>
+<aside class="nza" aria-label="執筆者"><p class="nza-k">執筆者</p><div class="nza-in"><img src="/favicon.png" alt="" width="56" height="56" loading="lazy"><div><b>総合型選抜9年選手</b><small>年内入試攻略まるごとゼミ 運営</small><p class="nza-d">執筆日 <time datetime="2026-12-08">2026年12月8日</time><span>更新日 <time datetime="2026-12-08">2026年12月8日</time></span></p><p>総合型選抜専門塾のトップ講師として8年勤務。1,000人以上の授業を行い、合格をサポートしてきた。総合型選抜がAO入試と呼ばれていた時代からの老害。</p><a href="/about">プロフィールを見る →</a></div></div></aside>
+<footer>総合型選抜｜学部別・学問入門　デザイン学部編<br>監修｜総合型選抜9年選手<br>掲載書籍の版・価格は書店等で最新の情報をご確認ください。<br>登場する人物イラストはすべて架空のキャラクターです。<nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/asobu">学部別の攻略法</a><a href="/kiji?c=giho">思考の武器庫</a><a href="/tebiki">攻略の手引き</a></nav><div class="nzf"><small>© 2026 年内入試攻略まるごとゼミ</small><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">お問い合わせ</a></div></footer>
+</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(el){io.observe(el);});
+  }else{els.forEach(function(el){el.classList.add('in');});}
+  var bar=document.getElementById('bar');
+  function prog(){var h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(h>0?(window.scrollY/h*100):0)+'%';}
+  window.addEventListener('scroll',prog,{passive:true});prog();
+  var fig=document.getElementById('fig-curve');
+  if(fig){[].forEach.call(fig.querySelectorAll('.toggle button'),function(b){b.addEventListener('click',function(){
+    var on=b.getAttribute('data-v')==='on';fig.classList.toggle('off',!on);
+    [].forEach.call(fig.querySelectorAll('.toggle button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});});}
+})();
+</script>
+<script src="/script.js?v=4"></script>
+<script src="/t.js" defer></script>
+<script src="/next.js?v=c13" defer></script>
+<script src="/tabbar.js?v=3" defer></script>
+<script src="/kw/data.js?v=3" defer></script><script src="/kw/inline.js?v=3" defer></script>
+</body>
+</html>
+

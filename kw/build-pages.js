@@ -27,14 +27,16 @@ const indexable = i => KW[i][1] === 3 || !!artOf[i];
 const B = 'https://nennainyushi.com';
 const SITE = '年内入試攻略まるごとゼミ';
 // 分野の番号 → [URLの名前, 表示名]。小さい分野はまとめる
-const SLUG = { 0: 'manabi', 1: 'shakai', 2: 'business', 3: 'kokusai', 4: 'shinri', 5: 'keizai', 6: 'seiji', 7: 'jinbun', 8: 'kankyo', 9: 'shukyo', 10: 'iryo', 11: 'fukushi', 12: 'geijutsu', 13: 'media', 14: 'tetsugaku', 15: 'joho', 16: 'horitsu', 17: 'kyoiku', 18: 'machi', 19: 'machi' };
+const SLUGK = { '学び': 'manabi', '入試': 'nyushi', '社会': 'shakai', 'ビジネス': 'business', '国際': 'kokusai', '心理': 'shinri', '経済': 'keizai', '政治': 'seiji', '人文': 'jinbun', '環境': 'kankyo', '神学': 'shukyo', '医': 'iryo', '福祉': 'fukushi', '芸術': 'geijutsu', 'メディア': 'media', '哲学': 'tetsugaku', '情報': 'joho', '法': 'horitsu', '教育': 'kyoiku', '政策': 'machi', '観光': 'machi', '言語': 'gengo', '食': 'shoku', 'スポーツ': 'sports', '理工': 'riko' };
+const SLUG = {}; KG.forEach((g, i) => { SLUG[i] = SLUGK[g[0]]; if (!SLUG[i]) throw new Error('分野のURL名がない: ' + g[0]); });
 const NAME = { machi: 'まちづくり・観光' };
 const FAC = { // 分野 → 学部ページ（KG の3列目に無いものも足す）
   shakai: ['/gakubu/shakai', '社会学部'], business: ['/gakubu/keiei', '経営学部'], kokusai: ['/gakubu/kokusai', '国際系学部'], shinri: ['/gakubu/shinri', '心理学部'],
   keizai: ['/gakubu/keizai', '経済学部'], seiji: ['/gakubu/hou', '法学部'], iryo: ['/gakubu/kango', '看護学部'], fukushi: ['/gakubu/fukushi', '社会福祉学部'],
   joho: ['/gakubu/ds', 'データサイエンス学部'], horitsu: ['/gakubu/hou', '法学部'], kyoiku: ['/gakubu/kyoiku', '教育学部'], geijutsu: ['/gakubu/design', 'デザイン学部'], machi: ['/gakubu/kenchiku', '建築学部'],
+  nyushi: ['/sogo', '総合型選抜とは'], gengo: ['/gakubu/gaikokugo', '外国語学部'], shoku: ['/gakubu/eiyo', '栄養学部'], sports: ['/gakubu/sports', 'スポーツ科学部'], riko: ['/gakubu/riko', '理工学部'],
 };
-const ORDER = ['manabi', 'shakai', 'business', 'kokusai', 'shinri', 'keizai', 'seiji', 'horitsu', 'kyoiku', 'iryo', 'fukushi', 'joho', 'media', 'kankyo', 'jinbun', 'tetsugaku', 'shukyo', 'geijutsu', 'machi'];
+const ORDER = ['manabi', 'nyushi', 'shakai', 'business', 'kokusai', 'shinri', 'keizai', 'seiji', 'horitsu', 'kyoiku', 'iryo', 'fukushi', 'joho', 'media', 'kankyo', 'jinbun', 'tetsugaku', 'shukyo', 'geijutsu', 'machi', 'gengo', 'shoku', 'sports', 'riko'];
 
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const groups = {};

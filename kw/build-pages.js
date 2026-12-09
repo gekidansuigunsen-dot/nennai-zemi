@@ -232,7 +232,7 @@ KW.forEach((w, i) => {
   const same = g.words.filter(x => x !== i && rel.indexOf(x) < 0 && KW[x][1] === 3).slice(0, 8);
   const arts = artOf[i] || [];
   const title = `${w[0]}とは？意味をひと言で｜総合型選抜キーワード辞典（${g.name}）｜${SITE}`;
-  const desc = `${w[0]}とは、${w[3]}${rel.length ? 'つながる言葉は' + rel.slice(0, 3).map(x => KW[x][0]).join('、') + 'など。' : ''}総合型選抜の小論文・面接で使える言葉を、9年選手が整理した辞典です。`;
+  const desc = `${w[0]}とは、${w[3]}${rel.length ? 'つながる言葉は' + rel.slice(0, 3).map(x => KW[x][0]).join('、') + 'など。' : ''}総合型選抜の小論文・面接で使える言葉を、総合型選抜9年選手が整理した辞典です。`;
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'DefinedTerm', '@id': B + url + '#term', name: w[0], description: w[3], url: B + url, inLanguage: 'ja',
       inDefinedTermSet: { '@type': 'DefinedTermSet', name: g.name + 'のキーワード', url: B + '/kw/' + s } },

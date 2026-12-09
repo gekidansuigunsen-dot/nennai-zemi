@@ -620,11 +620,11 @@ a.hs-gift{display:block;padding:0;overflow:hidden;color:var(--ink);text-decorati
 .look-b .tl{gap:56px}
 .look-b .tile{background:rgba(255,255,255,.94);color:var(--ink);text-align:left;border-radius:26px;overflow:hidden}
 .look-b .tile::before,.look-b .tile::after{content:none}
-.look-b .t-head{position:relative;overflow:hidden;isolation:isolate;margin:12px;padding:34px 22px 30px;border-radius:20px;background:var(--b);color:#fff;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
+.look-b .t-head{position:relative;overflow:hidden;isolation:isolate;margin:12px;padding:34px 22px 30px;border-radius:20px;background:var(--b);color:#fff;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end}
 .look-b .t-head::before{content:"";position:absolute;inset:-40%;z-index:-2;background:radial-gradient(circle at 22% 24%,var(--x1) 0,transparent 30%),radial-gradient(circle at 80% 30%,var(--x2) 0,transparent 34%),radial-gradient(circle at 30% 80%,var(--x3) 0,transparent 30%),radial-gradient(circle at 78% 82%,var(--x4) 0,transparent 28%),radial-gradient(circle at 52% 52%,var(--x5) 0,transparent 46%);animation:tkDrift 18s ease-in-out infinite alternate}
 .look-b .t-head::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--gl),var(--gd);background-size:180px 180px}
 .look-b .t-k{justify-content:flex-start;position:absolute;top:22px;left:22px;right:22px}
-.look-b .t-k i{position:absolute;right:-6px;top:-18px;font-size:7.5rem;line-height:1;opacity:.95}
+.look-b .t-k i{position:absolute;right:-4px;top:-14px;font-size:5.2rem;line-height:1;opacity:.95}
 .look-b .tile h2{font-family:"Noto Sans JP","Hiragino Sans",sans-serif;font-weight:900;font-size:clamp(2rem,9vw,2.6rem);line-height:1.3;letter-spacing:.02em}
 .look-b .tile .t-s{margin-left:0;color:rgba(255,255,255,.92)}
 .look-b .t-body{padding:8px 22px 30px}

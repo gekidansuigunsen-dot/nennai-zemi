@@ -46,3 +46,16 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
 })();
+
+/* 2026-12-10 目次などのページ内リンク：同じ # をもう一度押すとブラウザは動かないので、自分でその見出しへ動かす */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented) return;
+    var id = decodeURIComponent(a.getAttribute('href').slice(1)); if (!id) return;
+    var t = document.getElementById(id); if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { history.replaceState(null, '', '#' + id); } catch (er) {}
+  });
+})();

@@ -122,9 +122,19 @@
     feed.innerHTML=(cur==='jiji'?'<a class="js-top" href="/jiji/">時事解説のまとめページへ<span>なんのための時事か・語り方の3つの作法 →</span></a>':'')+LIST.map(function(p,i){return item(p,false,i);}).join('')+SOON.filter(function(x){return cur==='all'||x[0]===cur;}).map(function(x){return '<div class="fi soon" aria-disabled="true"><span class="sc"><i>COMING SOON</i><b>'+x[1]+'</b></span><span class="hl"><span class="nw sn">近日公開</span>'+x[1]+'</span><span class="mt">'+NZ_CAT[x[0]]+'・'+x[2]+'</span></div>';}).join('');
     var J=window.NZ_JB;if(J&&cur==='all'){var cs=feed.querySelectorAll('.fi');var at=cs[3]||null;feed.insertBefore(J,at);J.hidden=false;}
     // 新着記事の棚は、時事の棚からさらに記事3本あと（7本目の前）。最初の画面と時事の棚の位置は変えない
-    // note：チップではなく、一覧のいちばん上の黒い棚（新着を表紙つきで横に並べる）
-    if(cur==='all')noteShelf();
-    var N=window.NZ_NB;if(N&&cur==='all'){var cs2=feed.querySelectorAll('.fi');var at2=cs2[6]||null;feed.insertBefore(N,at2);N.hidden=false;}}
+    var N=window.NZ_NB;if(N&&cur==='all'){var cs2=feed.querySelectorAll('.fi');var at2=cs2[6]||null;feed.insertBefore(N,at2);N.hidden=false;}
+    // note：チップではなく、一覧のいちばん下の黒い棚（最初の画面は自サイトの記事を優先。2026-12-10 RYOの指示で先頭から移動）
+    if(cur==='all'){noteShelf();colShelf();}}
+  // 教養の扉：記事タブのいちばん上に、ホームの教養の扉タイルと同じ色の面で横に並べる（2026-12-10 RYOの指示）
+  var CLB=null;
+  function colShelf(){
+    if(!CLB){var ps=NW.map(function(j){return j[0];}).filter(function(p){return by[p]&&by[p].c==='column';});
+      NZ.forEach(function(x){if(x.c==='column'&&ps.indexOf(x.p)<0)ps.push(x.p);});
+      CLB=document.createElement('section');CLB.className='tile c3 cl-shelf';CLB.setAttribute('aria-labelledby','clsh');
+      CLB.innerHTML='<a class="cl-hd" href="/kiji?c=column" data-tab-link="column"><p class="t-k">教養の扉</p><h2 id="clsh">受験の外側から、<br>考える力を。</h2><p class="t-s">面接の「その先」で効いてくる読み物。</p></a>'+
+        '<div class="nt-row">'+ps.slice(0,8).map(function(p,i){return '<a class="nt-c" href="'+p+'"><img src="'+cover(p)+'" alt="" width="960" height="504" loading="'+(i<2?'eager':'lazy')+'"><b>'+esc(by[p].t)+'</b><small>'+esc(by[p].m||'')+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></a>';}).join('')+
+        '<a class="nt-c nt-more" href="/kiji?c=column" data-tab-link="column"><span>教養の扉を<br>すべて見る</span></a></div>';}
+    feed.insertBefore(CLB,feed.firstChild);}
   // note：運営者のnoteの記事（/api/note がRSSから返す。押すとnoteが開く）
   var NOTE=null,NOTE_URL='https://note.com/sougougataao';
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -137,7 +147,7 @@
   function noteShelf(){
     if(!NTB){NTB=document.createElement('section');NTB.className='nt-shelf';NTB.setAttribute('aria-labelledby','ntsh');
       NTB.innerHTML='<a class="nt-hd" href="'+NOTE_URL+'" target="_blank" rel="noopener"><span class="nt-lg" id="ntsh">note</span><span class="nt-tx"><b>運営者のnote</b><small>志望理由書・面接・総合型選抜のこと、ここでも書いています</small></span><span class="nt-go">フォロー ↗</span></a><div class="nt-row" id="ntrow"><span class="nt-ld">noteの新着を読み込んでいます…</span></div>';}
-    feed.insertBefore(NTB,feed.firstChild);
+    feed.appendChild(NTB);
     if(NOTE===null){if(!noteShelf.f){noteShelf.f=1;fetch('/api/note').then(function(r){return r.ok?r.json():{items:[]};}).catch(function(){return {items:[]};}).then(function(d){NOTE=d.items||[];fillNote();});}}else fillNote();}
   function fillNote(){var row=NTB&&NTB.querySelector('#ntrow');if(!row)return;
     if(!NOTE.length){row.innerHTML='<a class="nt-c nt-more" href="'+NOTE_URL+'" target="_blank" rel="noopener"><span>noteで<br>記事を読む ↗</span></a>';return;}

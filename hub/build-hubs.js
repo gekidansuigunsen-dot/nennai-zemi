@@ -30,7 +30,7 @@ const EXTRA = {
   '/gakubu/': { t: '学部別の総合型選抜対策', h: '学部ごとに、志望理由書と面接で何を語るか。', img: '/og/cover/hou.jpg' },
 };
 // 大学別のページ（daigaku/*.html）は自動で拾う：題名は h1、ひと言は .yr、表紙は手引きの表紙
-const DAIGAKU = fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html')).sort().map(f => {
+const DAIGAKU_ALL = fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html')).sort().map(f => {
   const s = fs.readFileSync(path.join(ROOT, 'daigaku', f), 'utf8');
   const strip = t => t.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
   const h1 = (s.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || f;
@@ -41,6 +41,9 @@ const DAIGAKU = fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWit
   EXTRA[p] = { t, h, img, fit: 'contain' };
   return p;
 });
+// 学校推薦型選抜のページ（*-suisen）は /suisen の棚へ、それ以外は /sogo の棚へ
+const SUISEN_D = DAIGAKU_ALL.filter(p => p.endsWith('-suisen'));
+const DAIGAKU = DAIGAKU_ALL.filter(p => !p.endsWith('-suisen'));
 const card = (p, opt = {}) => {
   const x = EXTRA[p] || by[p];
   if (!x) return '';
@@ -74,7 +77,7 @@ const head = ({ url, title, desc, og, ld, theme }) => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
-<link rel="stylesheet" href="/daigaku/daigaku.css?v=d5">
+<link rel="stylesheet" href="/daigaku/daigaku.css?v=d6">
 <link rel="stylesheet" href="/hub/hub.css?v=1">
 <link rel="stylesheet" href="/nzh.css?v=3">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -329,7 +332,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', '@id': B + url + '#article', headline: '学校推薦型選抜とは？公募制・指定校制の違い、総合型との違い、国公立の推薦を公式資料で解説', description: desc, url: B + url, mainEntityOfPage: B + url, inLanguage: 'ja', image: B + '/og/share/suisen.jpg', datePublished: PUBLISHED_S, dateModified: PUBLISHED_S, author: AUTHOR, publisher: PUB,
       about: { '@type': 'Thing', name: '学校推薦型選抜' },
-      hasPart: ['/sogo', '/calendar', '/giho/hyotei', '/gokui/shibou'].map(p => ({ '@type': 'WebPage', url: B + p })) },
+      hasPart: ['/sogo', '/calendar', '/giho/hyotei', '/gokui/shibou', ...SUISEN_D].map(p => ({ '@type': 'WebPage', url: B + p })) },
     { '@type': 'FAQPage', '@id': B + url + '#faq', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     crumbLd([['トップ', '/'], ['学校推薦型選抜とは']]) ] };
   let h = head({ url, title, desc, og: '/og/share/suisen.jpg', ld, theme: '#5a2a6e' });
@@ -431,6 +434,10 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 <p>実施要項は、総合型選抜と学校推薦型選抜で、本人が書く資料をプレゼンテーションなどで積極的に活用するよう大学に求めています。→ <a href="/gokui/shibou">志望理由書の極意</a>、<a href="/column/kaibou">落ちた志望理由書を、解剖する。</a></p>
 <h3>面接と小論文</h3>
 <p>面接は原則として必ず行われ、学力を見る方法として小論文や口頭試問を使う大学も多くあります。→ <a href="/giho/kincho">面接前の緊張をほぐす、科学的な方法</a>、<a href="/giho/logic">ロジカルシンキング</a></p>
+
+${SUISEN_D.length ? `<div class="th"><h3>国公立大学の学校推薦型選抜</h3><ul class="shelf">
+${SUISEN_D.map(p => card(p)).join('')}
+</ul></div>` : ''}
 
 <div class="th"><h3>あわせて読む</h3><ul class="shelf">
 ${card('/sogo')}${card('/calendar')}${card('/giho/hyotei')}${card('/gokui/shibou')}${card('/gakubu/')}${card('/column/oya')}

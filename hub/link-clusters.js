@@ -13,6 +13,7 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 const PIL = {
   sogo: ['/sogo', '総合型選抜とは', '仕組み・日程・学校推薦型との違いと、テーマ別の記事'],
+  suisen: ['/suisen', '学校推薦型選抜とは', '公募制・指定校制、総合型との違い、国公立の推薦'],
   shibou: ['/gokui/shibou', '志望理由書の極意', '志望理由書のまとめ'],
   gakubu: ['/gakubu/', '学部別の総合型選抜対策', '学部ごとに、志望理由書と面接で何を語るか'],
   jiji: ['/jiji/', '時事のまとめ', 'なんのための時事か。語り方の3つの作法'],
@@ -34,7 +35,8 @@ const CL = [
   { pil: 'sogo', label: '学問のコラム', pages: ['/column/kodo', '/column/atarashii'], crumb: ['コラム', '/kiji?c=column'] },
   { pil: 'jiji', label: '時事', pages: ['/jiji/ai', '/jiji/kodomo', '/jiji/jinko', '/jiji/gender', '/jiji/kiko', '/jiji/sensou'], more: ['/kw/'] },
   { pil: 'gakubu', label: '学部別の対策', pages: window.NZ.filter(x => x.c === 'gakubu' && x.p.startsWith('/gakubu/')).map(x => x.p), crumb: ['学部別の対策', '/gakubu/'], few: true, more: ['/shindan', '/kw/'] },
-  { pil: 'sogo', label: '大学別の対策', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/hondana/'] },
+  { pil: 'sogo', label: '大学別の対策', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html') && !f.endsWith('-suisen.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/hondana/'] },
+  { pil: 'suisen', label: '国公立大学の学校推薦型選抜', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('-suisen.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/hondana/'] },
   // 柱どうし：志望理由書の極意と時事のまとめは、総合型選抜とはにつなぐ
   { pil: 'sogo', label: '総合型選抜の全体', pages: ['/gokui/shibou'], crumb: ['総合型選抜とは', '/sogo'], kids: ['/column/kaibou', '/column/gutai-chusho', '/column/ai'] },
   { pil: 'sogo', label: '総合型選抜の全体', pages: ['/jiji/'], kids: ['/kw/'] },

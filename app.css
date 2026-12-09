@@ -656,3 +656,33 @@ a.hs-gift{display:block;padding:0;overflow:hidden;color:var(--ink);text-decorati
   .t-fac .t-body{padding:48px 56px 48px 24px}
   .look-b .t-fac{display:block}
 }
+
+/* ===== 目玉タイルの絵（ピクトグラム）と「押せる」しるし（2026-12-10） ===== */
+a.t-head{display:block;color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.pg{display:block;width:min(52vw,210px);height:auto;margin:0 auto 22px;filter:drop-shadow(0 10px 22px rgba(10,0,40,.22));overflow:visible}
+.t-go{display:grid;place-items:center;width:52px;height:52px;margin:22px auto 0;border-radius:50%;background:#fff;box-shadow:0 8px 20px -6px rgba(0,0,0,.35);animation:tgo 2.4s ease-in-out infinite}
+.t-go svg{width:24px;height:24px;fill:none;stroke:var(--b);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@keyframes tgo{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+a.t-head:active .t-go{transform:scale(.92)}
+a.t-head:hover .pg{transform:translateY(-4px)}
+.pg{transition:transform .3s}
+/* 絵の小さな動き */
+.pg-think{animation:pgThink 3.6s ease-in-out infinite;transform-origin:150px 60px}
+@keyframes pgThink{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pg-lens{animation:pgLens 5s ease-in-out infinite}
+@keyframes pgLens{0%,100%{transform:translate(0,0)}50%{transform:translate(-62px,-10px)}}
+.pg-door{transform-origin:62px 80px;animation:pgDoor 4.5s ease-in-out infinite}
+@keyframes pgDoor{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.72)}}
+.pg-light{animation:pgLight 4.5s ease-in-out infinite}
+@keyframes pgLight{0%,100%{opacity:.28}50%{opacity:.5}}
+.pg-gate{animation:pgLight 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.pg *,.t-go{animation:none!important}}
+@media (min-width:1024px){
+  .pg{width:220px}
+  .t-big .pg,.t-fac .pg{margin-left:0}
+  .t-big .t-go,.t-fac .t-go{margin-left:0}
+}
+/* 案B（紙面）：絵は色の面の中で右上に */
+.look-b .pg{position:absolute;right:14px;top:46px;width:120px;margin:0;opacity:.95}
+.look-b .t-k i{display:none}
+.look-b .t-go{margin:18px 0 0}

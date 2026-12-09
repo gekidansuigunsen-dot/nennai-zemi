@@ -237,3 +237,9 @@ h1,h2,h3,.mc{font-family:var(--mc);font-feature-settings:"palt" 1;letter-spacing
 }
 @media (max-width:480px){.index em{display:none}.index a{grid-template-columns:40px 1fr}}
 @media (prefers-reduced-motion:reduce){.photo canvas{display:none}}
+/* v3: 章ごとに複数の名盤 */
+.sec .rec{margin-top:30px}
+.sec .rec + p{margin-top:16px}
+.rec .jk.none{display:flex;flex-direction:column;justify-content:space-between;padding:12px;color:#fff;text-decoration:none;box-sizing:border-box}
+.rec .jk.none b{font:400 22px/1 var(--dp);letter-spacing:.04em;color:var(--or)}
+.rec .jk.none i{font:500 11px/1.4 var(--mono);font-style:normal;letter-spacing:.08em;color:#bdbcb6;overflow-wrap:anywhere}

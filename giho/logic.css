@@ -34,7 +34,7 @@ b,strong{font-weight:700}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 .mesh::before{content:"";position:absolute;inset:-20%;z-index:-2;pointer-events:none;
   background:radial-gradient(40% 35% at 50% 50%,rgba(210,236,200,.35),transparent 70%);
-  animation:drift 22s ease-in-out infinite alternate}
+  animation:none}
 @keyframes drift{from{transform:translate(-18%,-10%)}to{transform:translate(16%,14%)}}
 @media (prefers-reduced-motion:reduce){.mesh::before{animation:none}}
 

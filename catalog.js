@@ -57,7 +57,7 @@ window.NZ_TG = {
   seido: '法律・政治・制度', kankyo: '環境・まち・暮らし', tayou: 'ジェンダー・多様性', ai: 'AI・データ・テクノロジー',
   kaku: '志望理由書・書く力', kangaeru: '考える力', hanasu: '面接・話す力', junbi: '入試の準備・計画'
 };
-window.NZ_CAT = { gokui: '極意', giho: '考具', jiji: '時事', column: 'コラム', gakubu: '学部', tebiki: '手引き' };
+window.NZ_CAT = { gokui: '極意', giho: '考具', jiji: '時事', column: '教養の扉', gakubu: '学部', tebiki: '手引き' };
 window.NZ_LINE = 'https://lin.ee/QtevyPN';
 /* この端末で読んだページ（next.js が記録） */
 window.NZ_SEEN = (function () { try { return JSON.parse(localStorage.getItem('nz_seen') || '[]'); } catch (e) { return []; } })();

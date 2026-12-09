@@ -1,0 +1,163 @@
+/* 教養の扉「政府はいらない、と言っていた人たち。」テック・リバタリアン入門
+   資料室の綴じ込み：生成りの紙 × 墨 × リンクの青（初期のウェブでリンクに使われた青）一色。
+   青は面（表紙のメッシュ、図の面、年表の印）にだけ使い、文字の飾りには使わない。
+   見出しは明朝、日付と出典番号だけ等幅。箱で囲まず、罫線と余白で組む。 */
+:root{
+  --paper:#f3f1ea;--paper2:#e9e6dc;--ink:#15171b;--sub:#5c5e64;--rule:#cfcbbf;
+  --blue:#2338e6;--blue2:#7f8cff;--pale:#dfe3fb;--gray:#9c9a93;
+  --mc:"Noto Serif JP","Hiragino Mincho ProN",serif;
+  --jp:"Noto Sans JP",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--jp);font-size:16px;line-height:1.95;-webkit-text-size-adjust:100%}
+.page{background:var(--paper);max-width:780px}
+img{max-width:100%;display:block}
+a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;background:var(--blue)}
+h1,h2,h3,h4,.mc{font-family:var(--mc);font-feature-settings:"palt" 1;letter-spacing:.01em}
+
+/* 表紙：上半分だけ粒子入りのメッシュ。その上に「資料」を一枚 */
+.cover{border-bottom:2px solid var(--ink)}
+.face{position:relative;padding:22px 20px 26px;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(60% 70% at 12% 18%,#5d6bff 0%,transparent 62%),
+    radial-gradient(55% 60% at 88% 30%,#a9b6ff 0%,transparent 60%),
+    radial-gradient(70% 80% at 70% 100%,#0f1a9c 0%,transparent 65%),
+    radial-gradient(50% 60% at 20% 95%,#c9d2ff 0%,transparent 60%),
+    #2338e6}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.42;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.face>*{position:relative;z-index:1}
+.issue{display:flex;justify-content:space-between;gap:12px;font:500 11px/1.5 var(--mono);letter-spacing:.08em;border-bottom:1px solid rgba(255,255,255,.55);padding-bottom:8px}
+.slip{margin:26px 0 0;background:var(--paper);color:var(--ink);padding:16px 16px 14px;transform:rotate(-1.2deg);box-shadow:0 14px 30px -14px rgba(5,10,60,.6)}
+.slip .k{display:flex;justify-content:space-between;gap:8px;font:500 10.5px/1.5 var(--mono);color:var(--sub);border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:10px}
+.slip .en{margin:0;font:500 13px/1.7 var(--mono);letter-spacing:-.01em}
+.slip .ja{margin:10px 0 0;font-family:var(--mc);font-weight:700;font-size:15.5px;line-height:1.8}
+.slip .by{margin:8px 0 0;font-size:12px;color:var(--sub);text-align:right}
+.ttl{padding:26px 20px 24px}
+.ttl h1{margin:0;font-weight:900;font-size:clamp(34px,10.2vw,64px);line-height:1.18;letter-spacing:-.01em}
+.ttl h1 span{display:block}
+.ttl h1 small{display:block;font-family:var(--jp);font-weight:700;font-size:13px;letter-spacing:.18em;margin-bottom:14px;color:var(--blue)}
+.ttl .sub{margin:16px 0 0;font-family:var(--mc);font-weight:700;font-size:17px;line-height:1.75}
+
+.dekwrap{padding:24px 20px 8px}
+.dek{margin:0 0 1em;font-family:var(--mc);font-size:16.5px;line-height:2;font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin:16px 0 0;font:500 11.5px/1.6 var(--mono);color:var(--sub)}
+.meta span::before{content:"— ";color:var(--gray)}
+
+/* 目次 */
+.index{margin:22px 20px 6px;border-top:2px solid var(--ink)}
+.index h2{margin:10px 0 2px;font-size:13px;font-weight:700;letter-spacing:.12em}
+.index ol{list-style:none;margin:0;padding:0}
+.index a{display:grid;grid-template-columns:3.4em 1fr;gap:0 8px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.index .n{font:500 12px/1.4 var(--mono);color:var(--sub)}
+.index b{font-family:var(--mc);font-size:16px;line-height:1.5}
+.index small{grid-column:2;font:500 11.5px/1.5 var(--mono);color:var(--sub)}
+
+/* 年表 */
+.nenpyo{margin:26px 20px 8px}
+.nenpyo h2{margin:0;font-size:13px;letter-spacing:.12em;border-top:2px solid var(--ink);padding-top:10px}
+.nenpyo p.cap{margin:4px 0 8px;font-size:12.5px;color:var(--sub);line-height:1.7}
+.nenpyo ol{list-style:none;margin:0;padding:0}
+.nenpyo li{display:grid;grid-template-columns:3.4em 1fr;gap:0 10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.65}
+.nenpyo li time{font:700 13px/1.65 var(--mono)}
+.nenpyo li.k time{color:var(--blue)}
+.nenpyo li span{min-width:0}
+
+/* 章 */
+.sec{padding:10px 20px 18px}
+.chap{margin:34px 0 0;border-top:2px solid var(--ink);padding-top:10px}
+.chap .no{display:flex;justify-content:space-between;gap:10px;font:500 12px/1.5 var(--mono);color:var(--sub)}
+.chap h2{margin:12px 0 0;font-weight:900;font-size:clamp(25px,7vw,36px);line-height:1.35}
+.sec p{margin:1em 0}
+.sec h3{margin:2em 0 .4em;font-size:19px;font-weight:700;line-height:1.5}
+.sec strong{font-weight:700}
+.sec .note{font-size:13.5px;color:var(--sub);line-height:1.8}
+
+/* 資料（一次資料の引用）：箱にせず、上下の罫線だけ */
+.doc{margin:26px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 0 14px}
+.doc .k{display:flex;justify-content:space-between;gap:8px;font:500 11px/1.5 var(--mono);color:var(--sub)}
+.doc .en{margin:10px 0 0;font:500 13.5px/1.7 var(--mono);color:var(--ink);word-break:break-word}
+.doc .ja{margin:8px 0 0;font-family:var(--mc);font-weight:700;font-size:17px;line-height:1.75}
+.doc .by{margin:6px 0 0;font-size:12.5px;color:var(--sub)}
+
+/* 写真（スクロールでグリッチ。写真だけ） */
+.photo{position:relative;margin:28px -20px 0;background:#111}
+.photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.photo canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}
+.photo.on canvas{opacity:1}
+.pcap{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:var(--sub)}
+
+/* 図 */
+.fig{margin:28px 0 8px}
+.fig .fl{display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--ink);padding-top:8px}
+.fig .fl b{font:700 12px/1.4 var(--mono);color:var(--blue);white-space:nowrap}
+.fig .fl h4{margin:0;font-size:16px;line-height:1.5}
+.fig svg{display:block;width:100%;height:auto;margin-top:10px}
+.fig figcaption{margin-top:6px;font-size:12.5px;line-height:1.7;color:var(--sub)}
+svg text{font-family:"Noto Sans JP",system-ui,sans-serif}
+svg .m{font-family:"IBM Plex Mono",ui-monospace,monospace}
+svg .s{font-family:"Noto Serif JP",serif;font-weight:700}
+
+/* ノーラン・チャートの簡易テスト */
+.quiz{margin:24px 0 8px;border-top:1px solid var(--ink);padding-top:10px}
+.quiz .fl{display:flex;gap:10px;align-items:baseline}
+.quiz .fl b{font:700 12px/1.4 var(--mono);color:var(--blue);white-space:nowrap}
+.quiz .fl h4{margin:0;font-size:16px;line-height:1.5}
+.quiz ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:q}
+.quiz li{counter-increment:q;padding:10px 0;border-bottom:1px solid var(--rule)}
+.quiz li p{margin:0;font-size:15px;line-height:1.7}
+.quiz li p::before{content:counter(q) "．";font:700 13px var(--mono);color:var(--sub)}
+.quiz .bt{display:flex;gap:8px;margin-top:8px}
+.quiz button{appearance:none;flex:1;min-width:0;border:1px solid var(--ink);background:transparent;color:var(--ink);font:700 13.5px/1 var(--jp);padding:11px 6px;border-radius:0;cursor:pointer}
+.quiz button[aria-pressed=true]{background:var(--ink);color:#fff}
+.quiz .res{margin:14px 0 0;font-size:14.5px;line-height:1.8;min-height:3.6em}
+.quiz .res b{font-family:var(--mc)}
+#nolan .dot{transition:transform .4s cubic-bezier(.3,.7,.3,1)}
+
+/* 二つの見方（並べない。順に読む） */
+.view{margin:22px 0;padding:0 0 0 0}
+.view h3{margin:0 0 .2em;padding-top:10px;border-top:1px solid var(--ink)}
+.view p:first-of-type{margin-top:.4em}
+
+/* 考えてみよう */
+.ask>ol{margin:10px 0 0;padding:0;list-style:none;counter-reset:a}
+.ask>ol>li{counter-increment:a;padding:12px 0;border-bottom:1px solid var(--rule)}
+.ask>ol>li b{display:block;font-family:var(--mc);font-size:17px;line-height:1.6}
+.ask>ol>li b::before{content:"問" counter(a) "　";color:var(--blue);font-family:var(--mono);font-size:13px}
+.ask>ol>li span{display:block;margin-top:4px;font-size:14px;line-height:1.8;color:var(--sub)}
+.gk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;font-size:14px}
+
+/* 本 */
+.books{list-style:none;margin:10px 0 0;padding:0}
+.books li{padding:14px 0;border-bottom:1px solid var(--rule)}
+.books b{font-family:var(--mc);font-size:17px}
+.books small{display:block;color:var(--sub);font-size:12.5px}
+.books p{margin:6px 0 0;font-size:14.5px;line-height:1.85}
+.books a{font-size:13.5px}
+
+.cta{padding:30px 20px 34px;text-align:center;background:var(--paper2)}
+.cta h2{font-family:var(--mc);font-weight:900;font-size:21px;line-height:1.5;margin:0 0 10px}
+.cta p{font-size:14.5px;margin:0}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:14px 22px;margin-top:14px}
+.btn.line{background:#06c755;color:#fff}
+.btn.ghost{border:1px solid var(--ink);color:var(--ink);background:#fff}
+.sources{padding:28px 20px 22px;font-size:13px;line-height:1.75}
+.sources h2{font-size:14px;margin:0 0 10px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.sources ol{padding-left:1.4em;margin:0 0 12px}
+.sources li{margin-bottom:6px;word-break:break-word}
+.sources p{color:var(--sub);font-size:12px;margin:0 0 8px}
+.backs{padding:22px;text-align:center;background:var(--paper2)}
+.end{padding:26px 20px 40px;text-align:center;font-size:12px;color:var(--sub);line-height:1.9;background:var(--paper)}
+.end b{display:block;font-size:14px;color:var(--ink)}
+.totop{display:inline-block;margin-top:8px;color:var(--ink)}
+.sitelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:10px}
+
+@media (min-width:721px){
+  .face{padding:30px 48px 36px}
+  .slip{max-width:560px;padding:20px 22px 16px}
+  .ttl,.dekwrap,.sec,.sources{padding-left:48px;padding-right:48px}
+  .index,.nenpyo{margin-left:48px;margin-right:48px}
+  .photo{margin-left:-48px;margin-right:-48px}
+}

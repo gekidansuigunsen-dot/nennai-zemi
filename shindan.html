@@ -423,6 +423,9 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
   })();
   var r=(location.search.match(/[?&]r=([a-z]+)/)||[])[1];
   if(r&&F[r])show(r,null,false);
+  // トップの「1問目」から来たとき（/shindan?q1=番号）：1問目は答えた状態で2問目から
+  var q1=(location.search.match(/[?&]q1=(\d)/)||[])[1];
+  if(!r&&q1!=null&&Q[0][1][+q1]){ans=[];ans[0]=+q1;cur=1;try{history.replaceState(null,'','/shindan');}catch(e){}ask();toTop();}
 })();
 </script>
 <script src="/script.js?v=4"></script>

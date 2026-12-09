@@ -158,7 +158,7 @@ img{max-width:100%}
 .tbk h2.t1{display:block;margin:0 0 18px;padding:0;border:0;font-family:var(--f-min);font-size:1.5rem;letter-spacing:.1em}
 .tbk .lb{font-family:var(--f-lat);font-size:.72rem;letter-spacing:.3em;color:var(--accent);margin:0 0 6px}
 .tabbar button{white-space:nowrap;letter-spacing:0}
-#chips{gap:6px;padding-left:12px;padding-right:12px}#chips button{padding:9px 12px;font-size:.78rem}
+#chips{gap:6px;padding-left:12px;padding-right:12px}#chips button{padding:9px 10px;font-size:.78rem}
 .fi.soon{cursor:default}
 .fi.soon .sc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:1200/630;border-radius:10px;border:1px dashed rgba(20,23,31,.25);background:repeating-linear-gradient(135deg,rgba(255,255,255,.7) 0 10px,rgba(230,236,242,.7) 10px 20px);color:#6b7280;text-align:center}
 .fi.soon .sc i{font-family:var(--f-lat);font-style:normal;font-size:.8rem;letter-spacing:.3em}
@@ -487,3 +487,203 @@ body{font-size:16px}
 .nt-c{flex-basis:calc((100% - 60px) / 4)}
 .nt-more{flex-basis:14%}
 }
+
+/* ===== ホーム：周遊の作り直し（2026-12-09）大きな明朝の見出し＋黄色マーカー、中身が見える横の棚 ===== */
+.pane[data-tab="home"] .hm-sec h2{font-size:1.32rem;letter-spacing:.1em;margin-bottom:16px}
+.pane[data-tab="home"] .hm-sec h2 mark{background:linear-gradient(transparent 62%,#ffe45c 62%);color:inherit;padding:0 .08em}
+.pane[data-tab="home"] .hm-sec h2 small{margin-top:8px}
+.hs{padding-left:0;padding-right:0;overflow:hidden}
+.hs>h2,.hs>.more,.hs>#hwb{margin-left:22px;margin-right:22px}
+.hs-chips{display:flex;gap:8px;overflow-x:auto;padding:0 22px 4px;scrollbar-width:none}
+.hs-chips::-webkit-scrollbar{display:none}
+.hs-chips button{flex:none;padding:8px 14px;border-radius:999px;border:1px solid rgba(20,23,31,.16);background:#fff;font:inherit;font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--ink);cursor:pointer}
+.hs-chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.hs-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;padding:14px 22px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hs-row::-webkit-scrollbar{display:none}
+.hs-c{flex:0 0 66%;min-width:0;scroll-snap-align:start;color:var(--ink);text-decoration:none;line-height:1.5}
+.hs-c img{display:block;width:100%;height:auto;aspect-ratio:960/504;object-fit:cover;border-radius:8px;background:#e9edf2}
+.hs-c b{display:block;margin-top:9px;font-size:.88rem;font-weight:700;line-height:1.55;letter-spacing:.02em}
+.hs-c b .wb{display:inline-block}
+.hs-c small{display:block;margin-top:3px;font-size:.68rem;color:#6b7280;line-height:1.6}
+.hs-c:active{opacity:.75}
+.hs-fac .hs-c{flex-basis:44%}
+.hs>.more{margin-top:16px}
+#hsel .hs-row{min-height:230px}
+/* 今日の言葉 */
+#hwb{min-height:200px}
+.hw-wait{margin:0;font-size:.8rem;color:#6b7280}
+.hw-w{display:block;color:var(--ink);text-decoration:none}
+.hw-g{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.08em;color:#6b7280;border:1px solid rgba(20,23,31,.2);border-radius:999px;padding:2px 10px}
+.hw-w b{display:block;margin-top:14px;font-family:var(--f-min);font-size:clamp(1.9rem,8.4vw,2.6rem);font-weight:600;line-height:1.3;letter-spacing:.06em}
+.hw-w b mark{background:linear-gradient(transparent 64%,#ffe45c 64%);color:inherit}
+.hw-d{display:block;margin-top:14px;font-family:var(--f-min);font-size:.95rem;line-height:2;color:var(--ink-2)}
+.hw-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0}
+.hw-r span{font-size:.68rem;font-weight:700;color:#6b7280;letter-spacing:.06em;margin-right:2px}
+.hw-r a{padding:5px 12px;border-radius:999px;background:rgba(20,23,31,.06);font-size:.78rem;font-weight:600;color:var(--ink);text-decoration:none}
+.hw-b{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(20,23,31,.1)}
+.hw-b button{padding:9px 18px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;font-size:.8rem;font-weight:700;letter-spacing:.06em;cursor:pointer}
+.hw-b a{font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+/* 無料特典の1枚 */
+a.hs-gift{display:block;padding:0;overflow:hidden;color:var(--ink);text-decoration:none}
+.hs-gift img{display:block;width:100%;height:auto;aspect-ratio:640/336;object-fit:cover}
+.hg-t{display:block;padding:20px 22px 22px}
+.hg-t small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.12em;color:#d6403a}
+.hg-t b{display:block;margin-top:8px;font-family:var(--f-min);font-size:1.22rem;font-weight:600;line-height:1.7;letter-spacing:.06em}
+.hg-t>span{display:block;margin-top:10px;font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.04em}
+@media (min-width:600px){.hs-c{flex-basis:40%}.hs-fac .hs-c{flex-basis:28%}}
+@media (min-width:1024px){
+  .pane[data-tab="home"] .hm-sec h2{font-size:1.6rem}
+  .hs{padding-left:0!important;padding-right:0!important}
+  .hs>h2,.hs>.more,.hs>#hwb{margin-left:40px;margin-right:40px}
+  .hs-chips{padding:0 40px 4px;flex-wrap:wrap}
+  .hs-row{padding:18px 40px 6px;scroll-padding:0 40px;gap:20px}
+  .hs-c{flex-basis:calc((100% - 40px)/3)}
+  .hs-fac .hs-c{flex-basis:calc((100% - 60px)/4)}
+  .hs-c b{font-size:.95rem}
+  #hwb{max-width:760px}
+  a.hs-gift{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+  .hs-gift img{height:100%}
+  .hg-t{padding:32px 40px}
+  .hg-t b{font-size:1.5rem}
+}
+
+
+
+/* ===== ホームの目玉4つ（2026-12-10）
+   案A（既定）：タイルの面そのものを表紙に。粒子感のあるグラデーションの面＋白い大きな明朝、中身は「物」として置く
+   案B（body.look-b）：紙面。巨大な章番号の色の面＋黒文字・細い罫線、カードなし ===== */
+.tl{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:22px 12px 0}
+.tile{--gl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--gd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 .2 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");position:relative;overflow:hidden;isolation:isolate;border-radius:26px;color:#fff;background:var(--b);text-align:center}
+.tile::before{content:"";position:absolute;inset:-40%;z-index:-2;background:radial-gradient(circle at 22% 24%,var(--x1) 0,transparent 30%),radial-gradient(circle at 80% 30%,var(--x2) 0,transparent 34%),radial-gradient(circle at 30% 80%,var(--x3) 0,transparent 30%),radial-gradient(circle at 78% 82%,var(--x4) 0,transparent 28%),radial-gradient(circle at 52% 52%,var(--x5) 0,transparent 46%);animation:tkDrift 18s ease-in-out infinite alternate}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--gl),var(--gd);background-size:180px 180px;pointer-events:none}
+.c1{--b:#3b2a8f;--x1:#ff6a5c;--x2:#8a5cff;--x3:#ff9e6b;--x4:#ff8fb8;--x5:#5a3df0}
+.c2{--b:#0f2b55;--x1:#1aa6c9;--x2:#2d4fd6;--x3:#0e6c7a;--x4:#6fd3e0;--x5:#13306e}
+.c3{--b:#7a2f2a;--x1:#f2a541;--x2:#d9484d;--x3:#f5c27a;--x4:#a8326e;--x5:#c4562c}
+.c4{--b:#124a3a;--x1:#2ec08f;--x2:#1d7fd8;--x3:#c8e35a;--x4:#178a7d;--x5:#0f5f6e}
+.t-head{padding:48px 24px 0}
+.t-k{display:flex;justify-content:center;align-items:baseline;gap:10px;margin:0;font-size:.8rem;font-weight:700;letter-spacing:.22em;color:rgba(255,255,255,.92)}
+.t-k i{font-family:var(--f-lat);font-style:italic;font-weight:400;font-size:1.5rem;letter-spacing:0}
+.tile h2{margin:14px 0 0;font-family:var(--f-min);font-size:clamp(2rem,9.4vw,2.7rem);font-weight:600;line-height:1.4;letter-spacing:.06em;color:#fff;text-shadow:0 2px 18px rgba(20,10,60,.25)}
+.tile .t-s{margin:14px auto 0;max-width:21em;font-size:.84rem;line-height:1.9;color:rgba(255,255,255,.9)}
+.t-body{padding:26px 20px 30px}
+.t-bt{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.t-bt a{display:inline-block;padding:12px 22px;border-radius:999px;font-size:.86rem;font-weight:700;letter-spacing:.06em;text-decoration:none}
+.t-bt .b1{background:#fff;color:#14171f}
+.t-bt .b2{border:1px solid rgba(255,255,255,.8);color:#fff}
+/* 診断：1問目を白いガラスの札で */
+.hx-q{max-width:520px;margin:0 auto;text-align:left}
+.hx-qn{margin:0;font-size:.74rem;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.85);text-align:center}
+.hx-qq{margin:8px 0 16px;font-family:var(--f-min);font-size:1.14rem;font-weight:600;line-height:1.7;letter-spacing:.04em;text-align:center}
+.hx-opts{list-style:none;margin:0;padding:0}
+.hx-opts li{margin:0 0 10px}
+.hx-opts a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:.88rem;font-weight:600;line-height:1.55}
+.hx-opts .k{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#3b2a8f;font-family:var(--f-lat);font-size:.95rem;font-weight:500}
+.hx-opts a:hover,.hx-opts a:active{background:rgba(255,255,255,.34)}
+/* 辞典：今日の言葉を、面いっぱいの白い文字で */
+.t-word #hwb{min-height:260px}
+.t-word .hw-wait{margin:0;color:rgba(255,255,255,.8);font-size:.8rem}
+.t-word .hw-w{display:block;color:#fff;text-decoration:none}
+.t-word .hw-g{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.1em;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:3px 12px;color:#fff}
+.t-word .hw-w b{display:block;margin-top:16px;font-family:var(--f-min);font-size:clamp(2.6rem,13vw,3.8rem);font-weight:600;line-height:1.2;letter-spacing:.04em;text-shadow:0 2px 24px rgba(0,10,40,.3)}
+.t-word .hw-w b mark{background:none;color:inherit}
+.t-word .hw-d{display:block;max-width:24em;margin:18px auto 0;font-family:var(--f-min);font-size:.95rem;line-height:2;color:rgba(255,255,255,.92)}
+.t-word .hw-r{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:20px 0 0}
+.t-word .hw-r span{font-size:.68rem;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.75)}
+.t-word .hw-r a{padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);font-size:.8rem;font-weight:600;color:#fff;text-decoration:none}
+.t-word .hw-b{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:24px;padding:0;border:0}
+.t-word .hw-b button{padding:12px 22px;border-radius:999px;border:0;background:#fff;color:#0f2b55;font:inherit;font-size:.86rem;font-weight:700;letter-spacing:.06em;cursor:pointer}
+.t-word .hw-b a{font-size:.84rem;font-weight:700;color:#fff;letter-spacing:.06em}
+/* 表紙を扇に重ねた「物」 */
+.t-fan{position:relative;height:clamp(190px,58vw,300px);max-width:560px;margin:4px auto 0}
+.t-fan a{position:absolute;left:50%;top:50%;width:58%;transform:translate(-50%,-50%) translate(calc((var(--i) - 1) * 30%),calc(var(--i) * 0%)) rotate(calc((var(--i) - 1) * 8deg)) scale(.86);transition:transform .3s}
+.t-fan a:nth-child(2){z-index:2;width:70%;transform:translate(-50%,-50%)}
+.t-fan img{display:block;width:100%;height:auto;aspect-ratio:960/504;object-fit:cover;border-radius:8px;box-shadow:0 18px 40px -10px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.25)}
+.t-fan a:nth-child(2):hover{transform:translate(-50%,-54%)}
+/* 学部の名前を、そのまま押せる札に */
+.t-names{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:560px;margin:22px auto 0}
+.t-names a{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.42);font-size:.8rem;font-weight:600;color:#fff;text-decoration:none;letter-spacing:.04em}
+.t-names a.all{background:#fff;color:#124a3a;border-color:#fff}
+@media (min-width:600px){.tl{grid-template-columns:1fr 1fr}.t-big{grid-column:1/-1}}
+@media (min-width:1024px){
+  .tl{margin:28px 0 0;gap:20px}
+  .t-head{padding:64px 44px 0}
+  .t-body{padding:30px 40px 44px}
+  .tile h2{font-size:2.6rem}
+  .t-big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;text-align:left}
+  .t-big .t-head{padding:64px 0 64px 64px}.t-big .t-k{justify-content:flex-start}.t-big .t-s{margin-left:0}
+  .t-big h2{font-size:3.2rem}
+  .t-big .t-body{padding:56px 56px 56px 40px}
+  .t-fan{height:240px}
+}
+
+/* ----- 案B：紙面（白い紙に黒文字・細い罫線。見出しだけ色の面に巨大な章番号） ----- */
+.look-b .tl{gap:56px}
+.look-b .tile{background:rgba(255,255,255,.94);color:var(--ink);text-align:left;border-radius:26px;overflow:hidden}
+.look-b .tile::before,.look-b .tile::after{content:none}
+.look-b .t-head{position:relative;overflow:hidden;isolation:isolate;margin:12px;padding:34px 22px 30px;border-radius:20px;background:var(--b);color:#fff;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end}
+.look-b .t-head::before{content:"";position:absolute;inset:-40%;z-index:-2;background:radial-gradient(circle at 22% 24%,var(--x1) 0,transparent 30%),radial-gradient(circle at 80% 30%,var(--x2) 0,transparent 34%),radial-gradient(circle at 30% 80%,var(--x3) 0,transparent 30%),radial-gradient(circle at 78% 82%,var(--x4) 0,transparent 28%),radial-gradient(circle at 52% 52%,var(--x5) 0,transparent 46%);animation:tkDrift 18s ease-in-out infinite alternate}
+.look-b .t-head::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--gl),var(--gd);background-size:180px 180px}
+.look-b .t-k{justify-content:flex-start;position:absolute;top:22px;left:22px;right:22px}
+.look-b .t-k i{position:absolute;right:-4px;top:-14px;font-size:5.2rem;line-height:1;opacity:.95}
+.look-b .tile h2{font-family:"Noto Sans JP","Hiragino Sans",sans-serif;font-weight:900;font-size:clamp(2rem,9vw,2.6rem);line-height:1.3;letter-spacing:.02em}
+.look-b .tile .t-s{margin-left:0;color:rgba(255,255,255,.92)}
+.look-b .t-body{padding:8px 22px 30px}
+.look-b .hx-qn{color:#6b7280;text-align:left}.look-b .hx-qq{text-align:left;color:var(--ink)}
+.look-b .hx-opts a{background:none;border:0;border-top:1px solid rgba(20,23,31,.14);border-radius:0;color:var(--ink);padding:16px 2px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.look-b .hx-opts li{margin:0}
+.look-b .hx-opts .k{background:var(--ink);color:#fff}
+.look-b .hx-opts a:hover{background:#ffe45c}
+.look-b .t-bt{justify-content:flex-start}
+.look-b .t-bt .b1{background:var(--ink);color:#fff}.look-b .t-bt .b2{border-color:var(--ink);color:var(--ink)}
+.look-b .t-word .hw-w,.look-b .t-word .hw-d{color:var(--ink);text-align:left;margin-left:0}
+.look-b .t-word .hw-g{color:var(--ink);border-color:rgba(20,23,31,.3)}
+.look-b .t-word .hw-w b{text-shadow:none}
+.look-b .t-word .hw-w b mark{background:linear-gradient(transparent 64%,#ffe45c 64%)}
+.look-b .t-word .hw-r,.look-b .t-word .hw-b{justify-content:flex-start}
+.look-b .t-word .hw-r span{color:#6b7280}.look-b .t-word .hw-r a{background:rgba(20,23,31,.06);border:0;color:var(--ink)}
+.look-b .t-word .hw-b{padding-top:18px;border-top:1px solid rgba(20,23,31,.12)}
+.look-b .t-word .hw-b button{background:var(--ink);color:#fff}.look-b .t-word .hw-b a{color:var(--accent)}
+.look-b .t-word .hw-wait{color:#6b7280}
+.look-b .t-fan{margin-top:24px}
+.look-b .t-names{justify-content:flex-start;gap:0;border-top:1px solid rgba(20,23,31,.14)}
+.look-b .t-names a{padding:12px 14px 12px 0;margin-right:14px;border:0;background:none;border-radius:0;color:var(--ink);font-family:var(--f-min);font-size:.92rem}
+.look-b .t-names a.all{background:none;color:var(--accent)}
+@media (min-width:1024px){.look-b .t-head{min-height:360px;padding:40px 36px}.look-b .t-big .t-head{padding:40px 36px;margin:16px}.look-b .t-big .t-k{justify-content:flex-start}.look-b .t-k i{font-size:10rem}}
+@media (min-width:600px){.t-fac{grid-column:1/-1}}
+@media (min-width:1024px){
+  .t-fac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;text-align:left}
+  .t-fac .t-head{padding:64px 0 64px 64px}.t-fac .t-k{justify-content:flex-start}.t-fac .t-s{margin-left:0}
+  .t-fac .t-body{padding:48px 56px 48px 24px}
+  .look-b .t-fac{display:block}
+}
+
+/* ===== 目玉タイルの絵（ピクトグラム）と「押せる」しるし（2026-12-10） ===== */
+a.t-head{display:block;color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.pg{display:block;width:min(52vw,210px);height:auto;margin:0 auto 22px;filter:drop-shadow(0 10px 22px rgba(10,0,40,.22));overflow:visible}
+.t-go{display:grid;place-items:center;width:52px;height:52px;margin:22px auto 0;border-radius:50%;background:#fff;box-shadow:0 8px 20px -6px rgba(0,0,0,.35);animation:tgo 2.4s ease-in-out infinite}
+.t-go svg{width:24px;height:24px;fill:none;stroke:var(--b);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@keyframes tgo{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+a.t-head:active .t-go{transform:scale(.92)}
+a.t-head:hover .pg{transform:translateY(-4px)}
+.pg{transition:transform .3s}
+/* 絵の小さな動き */
+.pg-think{animation:pgThink 3.6s ease-in-out infinite;transform-origin:150px 60px}
+@keyframes pgThink{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pg-lens{animation:pgLens 5s ease-in-out infinite}
+@keyframes pgLens{0%,100%{transform:translate(0,0)}50%{transform:translate(-62px,-10px)}}
+.pg-door{transform-origin:62px 80px;animation:pgDoor 4.5s ease-in-out infinite}
+@keyframes pgDoor{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.72)}}
+.pg-light{animation:pgLight 4.5s ease-in-out infinite}
+@keyframes pgLight{0%,100%{opacity:.28}50%{opacity:.5}}
+.pg-gate{animation:pgLight 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.pg *,.t-go{animation:none!important}}
+@media (min-width:1024px){
+  .pg{width:220px}
+  .t-big .pg,.t-fac .pg{margin-left:0}
+  .t-big .t-go,.t-fac .t-go{margin-left:0}
+}
+/* 案B（紙面）：絵は色の面の中で右上に */
+.look-b .pg{position:absolute;right:14px;top:46px;width:120px;margin:0;opacity:.95}
+.look-b .t-k i{display:none}
+.look-b .t-go{margin:18px 0 0}
+.hm-sec + .tl{margin-top:40px}

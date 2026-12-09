@@ -146,7 +146,7 @@
     if (window.NZ) themes(cur);
     else {
       var sc = document.createElement('script');
-      sc.src = '/catalog.js?v=c12';
+      sc.src = '/catalog.js?v=c13';
       sc.onload = function () { themes(cur); };
       document.head.appendChild(sc);
     }

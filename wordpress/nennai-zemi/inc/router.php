@@ -182,7 +182,7 @@ function nz_catalog_js() {
 	if ($src && preg_match('/window\.NZ = \[.*?\n\];/s', $src)) {
 		$js = preg_replace_callback('/window\.NZ = \[.*?\n\];/s', function () use ($nz) { return $nz; }, $src, 1);
 	} else {
-		$js = $nz . "\nwindow.NZ_CAT = " . wp_json_encode(array('gokui' => '極意', 'giho' => '考具', 'jiji' => '時事', 'column' => 'コラム', 'gakubu' => '学部', 'tebiki' => '手引き'), $flags) . ";\nwindow.NZ_TG = " . wp_json_encode(nz_tags(), $flags) . ";\nwindow.NZ_LINE = '" . NZ_LINE . "';\nwindow.NZ_SEEN = (function () { try { return JSON.parse(localStorage.getItem('nz_seen') || '[]'); } catch (e) { return []; } })();";
+		$js = $nz . "\nwindow.NZ_CAT = " . wp_json_encode(array('gokui' => '極意', 'giho' => '考具', 'jiji' => '時事', 'column' => '教養の扉', 'gakubu' => '学部', 'tebiki' => '手引き'), $flags) . ";\nwindow.NZ_TG = " . wp_json_encode(nz_tags(), $flags) . ";\nwindow.NZ_LINE = '" . NZ_LINE . "';\nwindow.NZ_SEEN = (function () { try { return JSON.parse(localStorage.getItem('nz_seen') || '[]'); } catch (e) { return []; } })();";
 	}
 	$js .= "\nwindow.NZ_F = " . wp_json_encode((object) $d['F'], $flags) . ';';
 	header('Content-Type: application/javascript; charset=utf-8');

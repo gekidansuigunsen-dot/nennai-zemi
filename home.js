@@ -3,7 +3,7 @@
   var by={};NZ.forEach(function(x){by[x.p]=x;});
   // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
   var F={
-    '/column/hiphop':['column-hiphop','コラム「教養としての、ヒップホップ」',1],
+    '/column/hiphop':['column-hiphop','コラム「名盤でたどる、教養としてのヒップホップ」',1],
     '/column/kodo':['column-kodo','行動経済学入門「黒真珠の値段は、だれが決めた？」',1],
     '/column/atarashii':['column-atarashii','コラム「新しい教育」',1],
     '/gakubu/gaikokugo':['gaikokugo','学部別「外国語学部って何するところ？」',1],

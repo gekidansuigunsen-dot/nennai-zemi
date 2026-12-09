@@ -1,0 +1,102 @@
+# main に入った記事を、本番の WordPress (nennainyushi.com) に自動で取りこませる。
+# 1) wp-deploy ブランチ（main ＋ wordpress/ のテーマ）に main を取りこみ、取り込みデータを作り直して push
+# 2) WordPress の入口（テーマの inc/deploy.php）を呼んで、ファイル → ページの順に取りこませる
+# 3) 本番のURLが開けるか確かめる
+# 必要な設定: リポジトリの Secrets に NZ_DEPLOY_KEY（WordPress 管理画面「サイトの取り込み」の 5. で作る合言葉）
+name: WordPressに公開
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      allow_delete:
+        description: main から消えたページを、本番でもゴミ箱に入れて進める
+        type: boolean
+        default: false
+      force_theme:
+        description: 本番のテーマが手で入れ直されていても、上書きする
+        type: boolean
+        default: false
+      theme_branch:
+        description: テーマ（wordpress/）の変更が入ったブランチを取りこむ（空なら main だけ）
+        type: string
+        default: ''
+
+concurrency:
+  group: wp-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SEED: claude/project-thread-o21t98  # wp-deploy ブランチがまだないときの起点
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: wp-deploy ブランチに main を取りこむ
+        id: merge
+        run: |
+          set -e
+          git config user.name "nennai-zemi deploy"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin wp-deploy >/dev/null; then
+            git fetch origin wp-deploy main
+            git checkout -B wp-deploy origin/wp-deploy
+          else
+            git fetch origin "$SEED" main
+            git checkout -B wp-deploy "origin/$SEED"
+          fi
+          OLD=$(git rev-parse HEAD)
+          git merge --no-edit origin/main -m "Merge main into wp-deploy"
+          if [ -n "${{ inputs.theme_branch }}" ]; then
+            git fetch origin "${{ inputs.theme_branch }}"
+            if ! git merge --no-edit FETCH_HEAD -m "Merge ${{ inputs.theme_branch }} into wp-deploy"; then
+              # 作り直すデータ（data/ と zip）のぶつかりだけなら、こちらを取って続ける
+              BAD=$(git diff --name-only --diff-filter=U | grep -v -E '^wordpress/(nennai-zemi/data/|dist/)' || true)
+              if [ -n "$BAD" ]; then echo "::error::テーマのブランチとぶつかりました: $BAD"; exit 1; fi
+              git checkout --ours -- wordpress/nennai-zemi/data wordpress/dist 2>/dev/null || true
+              git add -A wordpress/nennai-zemi/data wordpress/dist
+              git commit --no-edit
+            fi
+          fi
+          # 変わったページ（あとで本番で開けるか確かめる）
+          CHECK=$(git diff --name-only "$OLD" HEAD -- '*.html' ':!wordpress' | python3 -c '
+          import sys
+          out = []
+          for f in sys.stdin.read().split():
+              if f == "index.html": out.append("/")
+              elif f.endswith("/index.html"): out.append("/" + f[:-10])
+              else: out.append("/" + f[:-5])
+          print(" ".join(out[:30]))')
+          echo "check=$CHECK" >> "$GITHUB_OUTPUT"
+
+      - name: テーマのPHPに書き間違いがないか
+        run: find wordpress/nennai-zemi -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: 取り込みデータを作り直して push
+        id: build
+        run: |
+          set -e
+          python3 wordpress/build.py
+          cd wordpress && rm -f dist/nennai-zemi.zip && zip -qr -X dist/nennai-zemi.zip nennai-zemi && cd ..
+          git add -A wordpress
+          git diff --cached --quiet || git commit -m "WordPress: rebuild with main $(git rev-parse --short origin/main)"
+          git push origin wp-deploy
+          echo "ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: WordPress に取りこませて、本番で開けるか確かめる
+        env:
+          NZ_DEPLOY_KEY: ${{ secrets.NZ_DEPLOY_KEY }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.allow_delete }}" = "true" ]; then ARGS="$ARGS --allow-delete"; fi
+          if [ "${{ inputs.force_theme }}" = "true" ]; then ARGS="$ARGS --force-theme"; fi
+          python3 .github/scripts/wp_deploy.py "${{ steps.build.outputs.ref }}" $ARGS --check ${{ steps.merge.outputs.check }}

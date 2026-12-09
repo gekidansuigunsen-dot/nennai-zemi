@@ -52,7 +52,7 @@ img,svg{max-width:100%;display:block}
 .snav a.on{background:#fff;color:#14171d}
 
 /* 表紙：メッシュの面 */
-.cover{position:relative;background:var(--m-year);color:#fff;padding:40px 20px 30px;overflow:hidden;background-size:140% 140%;animation:drift 26s ease-in-out infinite alternate}
+.cover{position:relative;background:var(--m-year);color:#fff;padding:40px 20px 30px;overflow:hidden;background-size:140% 140%;animation:none}
 .cover::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.55;mix-blend-mode:overlay;pointer-events:none}
 .cover>*{position:relative;z-index:1}
 @keyframes drift{from{background-position:0% 0%}to{background-position:100% 100%}}
@@ -652,7 +652,7 @@ footer.end a{color:#fff}
   var g0=load('nz_cal_grade',0);if(g0)pick(g0);
 })();
 </script>
-<script src="/script.js?v=3"></script>
+<script src="/script.js?v=4"></script>
 <script src="/t.js" defer></script>
 <script>
 /* スクロールと連動するグリッチ（写真だけ。文字や図解にはかけない） */

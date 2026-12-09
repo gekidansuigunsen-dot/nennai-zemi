@@ -72,7 +72,7 @@ img,svg{max-width:100%;display:block}
 .credit{font-size:11px;color:var(--sub);padding:6px 20px 0;line-height:1.6}
 
 /* メッシュの面 */
-.mesh{position:relative;background:var(--mesh);background-size:150% 150%;color:#fff;overflow:hidden;animation:drift 30s ease-in-out infinite alternate}
+.mesh{position:relative;background:var(--mesh);background-size:150% 150%;color:#fff;overflow:hidden;animation:none}
 .mesh::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.55;mix-blend-mode:overlay;pointer-events:none}
 .mesh>*{position:relative;z-index:1}
 @keyframes drift{from{background-position:0% 0%}to{background-position:100% 100%}}
@@ -690,7 +690,7 @@ footer.end a{color:#fff}
   }
 })();
 </script>
-<script src="/script.js?v=3"></script>
+<script src="/script.js?v=4"></script>
 <script src="/t.js" defer></script>
 <script>
 /* スクロールと連動するグリッチ（写真だけ。文字や図解にはかけない） */

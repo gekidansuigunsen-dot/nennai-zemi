@@ -386,7 +386,7 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
     h+='<h1 class="sr">'+esc(f.n)+'：'+esc(f.t)+'</h1>';
     h+='<div class="share"><span>結果をシェア</span><a href="https://x.com/intent/post?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(url)+'" target="_blank" rel="noopener">X</a><a href="https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url)+'" target="_blank" rel="noopener">LINE</a><button type="button" id="copy">コピー</button></div>';
     h+='<p>'+esc(f.d)+'</p>';
-    h+='<div class="akapen"><span class="who">9年選手の赤ペン</span><p>'+f.a+'</p></div>';
+    h+='<div class="akapen"><span class="who">総合型選抜9年選手の赤ペン</span><p>'+f.a+'</p></div>';
     /* 結果のあとに押してほしいボタンは、ひとつだけ */
     h+='<p class="lead-cta">ただし、'+esc(f.y)+'出願の前に知っておいてほしいことを、1本にまとめました。</p>';
     h+='<div class="nzr nz-next"><a class="main" href="'+f.u+'"><small>学部別の攻略法・約'+f.m+'分</small><b>'+esc(f.n)+'の総合型選抜対策を読む</b><span>攻略ページへ →</span></a></div>';
@@ -410,7 +410,7 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
       }
     }
     /* 学部・大学系は Zoom 面談へ */
-    h+='<a class="zm" href="/soudan"><small>無料・40分・Zoom</small><b>'+(order?esc(F[order[0].k].n)+'と'+esc(F[order[1].k].n)+'、どっちにする？':'この学部で本当にいい？')+'</b><span>迷ったら、9年選手と40分話してみる →</span></a>';
+    h+='<a class="zm" href="/soudan"><small>無料・40分・Zoom</small><b>'+(order?esc(F[order[0].k].n)+'と'+esc(F[order[1].k].n)+'、どっちにする？':'この学部で本当にいい？')+'</b><span>迷ったら、総合型選抜9年選手と40分話してみる →</span></a>';
     /* 25タイプ図鑑：全部の学部へ */
     var K=Object.keys(F),P={};if(order)order.forEach(function(o,i){P[o.k]=i;});
     h+='<h2><span class="n">'+(order?(mine&&seeds&&seeds.length?'04':'03'):'01')+'</span>25タイプ図鑑</h2><p class="cap">ほかのタイプも、のぞいてみてください。押すと、その学部の攻略ページへ。</p><ul class="zk">';

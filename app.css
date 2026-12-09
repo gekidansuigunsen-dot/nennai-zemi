@@ -547,39 +547,55 @@ a.hs-gift{display:block;padding:0;overflow:hidden;color:var(--ink);text-decorati
   .hg-t b{font-size:1.5rem}
 }
 
-/* ===== ホームの目玉4つ（診断・辞典・教養の扉・学部別）を大きな面で縦に積む（2026-12-10） ===== */
-.hm-sec.hx{padding-top:40px;padding-bottom:30px;margin-top:28px}
-.hx-n{display:flex;align-items:baseline;gap:10px;margin:0 22px 14px;font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--ink-2)}
-.hm-sec.hx:not(.hs) .hx-n{margin-left:0;margin-right:0}
-.hx-n i{font-family:var(--f-lat);font-style:italic;font-weight:400;font-size:2.4rem;line-height:1;color:var(--ink);letter-spacing:0}
-.pane[data-tab="home"] .hm-sec.hx h2{font-size:clamp(1.6rem,7vw,2.1rem);line-height:1.55;letter-spacing:.08em;margin-bottom:14px}
-.pane[data-tab="home"] .hm-sec.hx h2 small{font-size:.7rem;line-height:1.6}
-.hx-s{margin:0 0 22px;font-size:.84rem;line-height:1.95;color:var(--ink-2)}
-.hx.hs .hx-s{margin-left:22px;margin-right:22px}
+
+/* ===== ホームの目玉：Appleのトップのようなタイル（2026-12-10）。大きな面1枚＋2列のタイル、文字は中央、絵は下 ===== */
+.tl{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:22px 12px 0}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;overflow:hidden;padding:46px 22px 0;border-radius:22px;background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px -18px rgba(20,40,80,.35);text-align:center;color:var(--ink);text-decoration:none}
+.tile .t-k{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.2em;color:#d6403a}
+.tile h2{margin:10px 0 0;font-family:var(--f-min);font-size:clamp(1.65rem,7.4vw,2.2rem);font-weight:600;line-height:1.45;letter-spacing:.06em}
+.tile .t-s{margin:12px auto 0;max-width:22em;font-size:.84rem;line-height:1.85;color:var(--ink-2)}
+.t-bt{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.t-bt .b1,.t-bt .b2{display:inline-block;padding:10px 20px;border-radius:999px;font-size:.84rem;font-weight:700;letter-spacing:.06em;text-decoration:none}
+.t-bt .b1{background:var(--ink);color:#fff}
+.t-bt .b2{border:1px solid var(--ink);color:var(--ink)}
+.tile img{display:block}
+.t-img,.tile>img{display:block;width:calc(100% + 44px);margin:30px -22px 0}
+.t-img img{width:100%;height:auto;aspect-ratio:960/504;object-fit:cover}
+.tile>img{height:auto;aspect-ratio:960/504;object-fit:cover}
+.t-big{padding-bottom:26px}
+.t-big .hx-q{width:100%;max-width:520px;margin-top:28px;text-align:left}
 .hx-q{padding:22px 18px 10px;border-radius:16px;background:rgba(20,23,31,.04)}
 .hx-qn{margin:0;font-family:var(--f-lat);font-size:.9rem;letter-spacing:.1em;color:#6b7280}
-.hx-qq{margin:6px 0 16px;font-family:var(--f-min);font-size:1.12rem;font-weight:600;line-height:1.7;letter-spacing:.04em}
+.hx-qq{margin:6px 0 16px;font-family:var(--f-min);font-size:1.08rem;font-weight:600;line-height:1.7;letter-spacing:.04em}
 .hx-opts{list-style:none;margin:0;padding:0}
 .hx-opts li{margin:0 0 10px}
 .hx-opts a{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;background:#fff;border:1px solid rgba(20,23,31,.12);color:var(--ink);text-decoration:none;font-size:.86rem;font-weight:600;line-height:1.55}
 .hx-opts .k{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-family:var(--f-lat);font-size:.9rem;font-weight:500}
-.hx-opts a:active{background:#ffe45c}
-.hx-big{display:block;margin:0 22px;color:var(--ink);text-decoration:none}
-.hx-big img{display:block;width:100%;height:auto;aspect-ratio:960/504;object-fit:cover;border-radius:10px}
-.hx-big b{display:block;margin-top:12px;font-size:1.02rem;font-weight:700;line-height:1.6}
-.hx-big small{display:block;margin-top:6px;font-size:.74rem;line-height:1.8;color:#6b7280}
-#hcol .hs-row{margin-top:10px}
+.hx-opts a:active,.hx-opts a:hover{background:#ffe45c}
+.t-word{padding-bottom:30px}
+.t-word .t-s{font-size:.72rem}
+.t-word #hwb{width:100%;min-height:250px;margin-top:22px}
+.t-word .hw-g{margin:0 auto}
+.t-word .hw-w b{font-size:clamp(2rem,9vw,2.7rem)}
+.t-word .hw-r{justify-content:center}
+.t-word .hw-b{justify-content:center;gap:22px}
+.t-mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:calc(100% + 44px);margin:30px -22px 0}
+.t-mosaic img{width:100%;height:auto;aspect-ratio:960/504;object-fit:cover}
+.tile .t-bt span{cursor:pointer}
+@media (min-width:600px){.tl{grid-template-columns:1fr 1fr}.t-big{grid-column:1/-1}}
 @media (min-width:1024px){
-  .hm-sec.hx{padding-top:56px;padding-bottom:40px}
-  .hx-n,.hx.hs .hx-s,.hx-big{margin-left:40px;margin-right:40px}
-  .pane[data-tab="home"] .hm-sec.hx h2{font-size:2.4rem}
-  .hx-s{font-size:.92rem;max-width:640px}
-  #hx1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 48px;align-items:start}
-  #hx1>.hx-n,#hx1>h2,#hx1>.hx-s{grid-column:1}
-  #hx1>.hx-q{grid-column:2;grid-row:1/5}
-  #hx1>.more{grid-column:1}
-  #hcol{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin:0 40px}
-  #hcol .hx-big{margin:0}
-  #hcol .hs-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;overflow:visible;padding:0;margin:0}
-  #hcol .hs-row .hs-c:nth-child(n+5){display:none}
+  .tl{margin:28px 0 0;gap:20px}
+  .tile{padding:60px 40px 0;border-radius:24px}
+  .t-img,.tile>img,.t-mosaic{width:calc(100% + 80px);margin:36px -40px 0}
+  .tile h2{font-size:2.3rem}
+  .t-big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:center;text-align:left;padding:60px 56px}
+  .t-big>.t-k,.t-big>h2,.t-big>.t-s,.t-big>.t-bt{grid-column:1;margin-left:0}
+  .t-big .t-bt{justify-content:flex-start}
+  .t-big h2{font-size:2.8rem}
+  .t-big .hx-q{grid-column:2;grid-row:1/5;margin:0}
 }
+.t-img,.tile>img,.t-mosaic{max-width:none;margin-top:auto!important;padding-top:0}
+.tile>.t-bt+.t-img,.tile>.t-bt+img,.tile>.t-bt+.t-mosaic{margin-top:30px}
+.tile>.t-bt{margin-bottom:30px}
+.t-big>.t-bt,.t-word .t-bt{margin-bottom:0}
+@media (min-width:600px){.t-dai{grid-column:1/-1}.t-dai>img{width:100%!important;max-width:560px;margin:0 auto!important;border-radius:14px 14px 0 0}}

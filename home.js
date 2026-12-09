@@ -80,13 +80,11 @@
   var HQ1=['ニュースで、つい手が止まるのは？',['物価が上がった、円安が進んだ','新しいお店やサービスが、急に流行っている','事件の裁判。「なぜやったのか」も気になる','海外の選挙や戦争']];
   var hq=document.getElementById('hq1');
   if(hq){hq.textContent=HQ1[0];document.getElementById('hq1o').innerHTML=HQ1[1].map(function(o,i){return '<li><a href="/shindan?q1='+i+'"><span class="k">'+'abcd'[i]+'</span><span>'+o+'</span></a></li>';}).join('');}
-  // 03 教養の扉：先頭を大きく、残りを横の棚に（カレンダーは道具なので除く）
-  var hcol=document.getElementById('hcol');
-  if(hcol){var CL=NZ.filter(function(x){return x.c==='column'&&x.p!=='/calendar';}).map(function(x){return x.p;});
-    var big=CL.indexOf('/column/kodo')>=0?'/column/kodo':CL[0];CL=[big].concat(CL.filter(function(p){return p!==big;}));hcol.innerHTML='<a class="hx-big" href="'+big+'"><img src="'+cover(big)+'" alt="" width="960" height="504" loading="lazy"><b>'+head(big)+'</b><small>'+by[big].h+'</small></a><div class="hs-row">'+CL.slice(1).map(function(p){return hc(p,by[p].m);}).join('')+'</div>';}
+  // 教養の扉のタイル：行動経済学入門の表紙を大きく
+  var hcol=document.getElementById('hcol');if(hcol&&by['/column/kodo'])hcol.innerHTML='<img src="'+cover('/column/kodo')+'" alt="" width="960" height="504" loading="lazy">';
   // 学部：診断を先頭に、公開中の学部の表紙
   var hfac=document.getElementById('hfac');
-  if(hfac)hfac.innerHTML=FAC.map(function(x){return hc(x.p,x.m);}).join('');
+  if(hfac)hfac.innerHTML=FAC.slice(0,6).map(function(x){return '<a href="'+x.p+'"><img src="'+cover(x.p)+'" alt="'+x.t.split(' ')[0]+'" width="960" height="504" loading="lazy"></a>';}).join('');
   var hdai=document.getElementById('hdai');
   if(hdai)hdai.innerHTML=Object.keys(DG).filter(function(p){return /^\/(daigaku|sfc)/.test(p);}).map(function(p){return hc(p,DG[p][2].replace(/^大学別・/,''));}).join('');
   // 今日の言葉：辞典（重要度3の言葉）から日替わりで1語。「もう1語」で引き直せる

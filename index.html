@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap"></noscript>
 <link rel="stylesheet" href="style.css?v=3">
-<link rel="stylesheet" href="/app.css?v=hm3">
+<link rel="stylesheet" href="/app.css?v=hm4">
 <link rel="stylesheet" href="/kw/dict.css?v=11">
 <meta property="og:site_name" content="年内入試攻略まるごとゼミ">
 <meta property="og:url" content="https://nennainyushi.com/">
@@ -42,16 +42,17 @@
       <p class="catch"><span>年内入試に関する</span><span>アレやコレ、</span><br><em>ここに全部あります。</em></p>
       <p class="ld"><span>総合型選抜・公募推薦など、</span><span>年内入試の</span><span>ポータルサイトです。</span></p>
     </div>
-    <div class="hm-sec hx" id="hx1"><p class="hx-n"><i>01</i>診断</p><h2><mark>あなたは、</mark><br><mark>何学部タイプ？</mark></h2><p class="hx-s">16問・約3分。25の学部から、あなたに近い学部が分かります。まずは1問目だけ、ここで。</p>
-      <div class="hx-q"><p class="hx-qn">Q1 / 16</p><p class="hx-qq" id="hq1"></p><ul class="hx-opts" id="hq1o"></ul></div>
-      <a class="more" href="/shindan">診断のページで、はじめから　→</a></div>
-    <div class="hm-sec hx hs hw" id="hword"><p class="hx-n"><i>02</i>辞典</p><h2><mark>今日の言葉</mark><small id="hwd"></small></h2><div id="hwb"><p class="hw-wait">辞典から1語、えらんでいます…</p></div></div>
-    <div class="hm-sec hx hs" id="hx3"><p class="hx-n"><i>03</i>教養の扉</p><h2><mark>受験の外側から、</mark><br><mark>考える力をつける。</mark></h2><p class="hx-s">行動経済学、新しい教育、生成AI、親の赤ペン。志望理由書や面接の「その先」で効いてくる読み物です。</p><div id="hcol"></div><a class="more" href="/kiji?c=column" data-tab-link="column">教養の扉をすべて見る　→</a></div>
-    <div class="hm-sec hx hs" id="hx4"><p class="hx-n"><i>04</i>学部別</p><h2><mark>〇〇学部って、</mark><br><mark>何するところ？</mark></h2><p class="hx-s">学ぶ中身・読んでおきたい本・面接で聞かれること。25学部ぶん、学部ごとにまとめました。</p><div class="hs-row hs-fac" id="hfac"></div><a class="more" href="/gakubu/">25学部をすべて見る　→</a></div>
+    <div class="tl">
+      <section class="tile t-big" id="hx1"><p class="t-k">診断</p><h2>あなたは、何学部タイプ？</h2><p class="t-s">16問・約3分。25の学部から、あなたに近い学部が分かる。</p><p class="t-bt"><a class="b1" href="/shindan">診断する</a><a class="b2" href="/shindan-annai" data-tab-link="shindan">ほかの診断も</a></p>
+        <div class="hx-q"><p class="hx-qn">Q1 / 16</p><p class="hx-qq" id="hq1"></p><ul class="hx-opts" id="hq1o"></ul></div></section>
+      <section class="tile t-word" id="hword"><p class="t-k">辞典</p><h2>今日の言葉</h2><p class="t-s" id="hwd">総合型選抜キーワード辞典 895語から</p><div id="hwb"><p class="hw-wait">辞典から1語、えらんでいます…</p></div></section>
+      <section class="tile t-col"><p class="t-k">教養の扉</p><h2>受験の外側から、<br>考える力を。</h2><p class="t-s">行動経済学、新しい教育、生成AI。面接の「その先」で効いてくる読み物。</p><p class="t-bt"><a class="b1" href="/column/kodo">読む</a><a class="b2" href="/kiji?c=column" data-tab-link="column">すべて見る</a></p><a class="t-img" href="/column/kodo" id="hcol"></a></section>
+      <section class="tile t-fac"><p class="t-k">学部別</p><h2>〇〇学部って、<br>何するところ？</h2><p class="t-s">学ぶ中身・読む本・面接で聞かれること。25学部ぶん。</p><p class="t-bt"><a class="b1" href="/gakubu/">学部を選ぶ</a><a class="b2" href="/shindan">迷ったら診断</a></p><div class="t-mosaic" id="hfac"></div></section>
+      <a class="tile t-gift" href="/tokuten" data-tab-link="tokuten"><p class="t-k">無料特典</p><h2>志望校だけの<br>「攻略の手引き」。</h2><p class="t-s">大学・学部・方式に合わせて、1冊つくって渡します。</p><p class="t-bt"><span class="b1">受け取る</span></p><img src="/og/thumb/hondana.jpg" alt="" width="640" height="336" loading="lazy"></a>
+      <a class="tile t-dai" href="/kiji?c=daigaku" data-tab-link="daigaku"><p class="t-k">大学別</p><h2>志望校から、<br>攻略を探す。</h2><p class="t-s">慶應FIT、早稲田SILS、SFC、明治、ICU…大学×学部×方式ごとに。</p><p class="t-bt"><span class="b1">大学を探す</span></p><img src="/og/thumb/daigaku-keio-hou-fit.jpg" alt="" width="640" height="336" loading="lazy"></a>
+    </div>
     <div class="hm-sec" id="cont" hidden></div>
     <div class="hm-sec"><h2><mark>いま読まれている記事</mark></h2><div class="rk2" id="rank"></div><a class="more" href="/kiji" data-tab-link="read">記事をすべて見る　→</a></div>
-    <div class="hm-sec hs"><h2><mark>志望校から探す</mark><small>大学×学部×方式ごとの攻略ページ</small></h2><div class="hs-row" id="hdai"></div><a class="more" href="/kiji?c=daigaku" data-tab-link="daigaku">大学別をすべて見る　→</a></div>
-    <a class="hm-sec hs-gift" href="/tokuten" data-tab-link="tokuten"><img src="/og/thumb/hondana.jpg" alt="" width="640" height="336" loading="lazy"><span class="hg-t"><small>無料特典</small><b>あなたの志望校だけの<br>「攻略の手引き」を1冊。</b><span>大学・学部・方式に合わせて作ります　→</span></span></a>
     <div class="hm-sec hm-me" id="profile"><h2>プロフィール</h2><img src="/favicon.png" alt="" width="72" height="72"><b>総合型選抜9年選手</b><p class="q">「総合型選抜がAO入試と<br>呼ばれていた時代からの老害。」</p>
       <dl class="pf"><div><dt>経歴</dt><dd>総合型選抜専門塾のトップ講師として8年勤務</dd></div><div><dt>実績</dt><dd>1,000人以上の授業を行い、合格をサポート</dd></div><div><dt>専門</dt><dd>年内入試全般</dd></div></dl>
       <div class="sns"><a href="https://x.com/ningentoha0724" target="_blank" rel="noopener">X</a><a href="https://www.threads.com/@sougougatao" target="_blank" rel="noopener">Threads</a><a href="https://note.com/sougougataao" target="_blank" rel="noopener">note</a></div>
@@ -267,7 +268,7 @@
 </aside>
 
 <script src="/catalog.js?v=c10"></script>
-<script src="/home.js?v=hm3"></script>
+<script src="/home.js?v=hm4"></script>
 <script src="/script.js?v=4"></script>
 <script src="/line.js"></script>
 <script src="/t.js?v=3" defer></script>

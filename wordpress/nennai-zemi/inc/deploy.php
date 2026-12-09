@@ -2,7 +2,7 @@
 /* 自動公開：GitHub Actions（.github/workflows/wp-deploy.yml）から呼ばれて、取り込みを自分で実行する入口。
    MacのChromeで管理画面を開かなくても、main に入った記事が本番に出る。
 
-   POST /wp-json/nz/v1/deploy  ヘッダー X-NZ-Key: <合言葉>  本文 JSON {"step": ..., "ref": ...}
+   POST /nz-deploy（または /wp-json/nz/v1/deploy）  ヘッダー X-NZ-Key: <合言葉>  本文 JSON {"step": ..., "ref": ...}
      status   … 今の状態（テーマのコードの指紋、最後に公開した版）
      prepare  … GitHub の wp-deploy ブランチの先頭（ref）から取り込みデータを取ってきて確かめる。消えるページを数える
      theme    … テーマのコードを、その ref の wordpress/dist/nennai-zemi.zip で入れ直す
@@ -27,6 +27,31 @@ add_action('rest_api_init', function () {
 		'permission_callback' => 'nz_deploy_auth',
 	));
 });
+
+/* 同じ入口を /nz-deploy でも受ける。スターサーバーの「国外IPアクセス制限」は /wp-json/ を海外から閉じていて、
+   GitHub Actions（海外）からは届かないため。守りは下の合言葉と、間違いが続いたときのしめ出し */
+add_action('init', function () {
+	$path = parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH);
+	if (rtrim((string) $path, '/') !== '/nz-deploy') return;
+	nocache_headers();
+	header('X-Robots-Tag: noindex');
+	if ($_SERVER['REQUEST_METHOD'] !== 'POST') { status_header(405); exit; }
+	$req = new WP_REST_Request('POST', '/nz/v1/deploy');
+	$req->set_header('content-type', 'application/json');
+	$req->set_header('x-nz-key', isset($_SERVER['HTTP_X_NZ_KEY']) ? (string) $_SERVER['HTTP_X_NZ_KEY'] : '');
+	$req->set_body((string) file_get_contents('php://input'));
+	$ok = nz_deploy_auth($req);
+	if (is_wp_error($ok)) {
+		$d = $ok->get_error_data();
+		$res = new WP_REST_Response(array('code' => $ok->get_error_code(), 'message' => $ok->get_error_message()), isset($d['status']) ? $d['status'] : 403);
+	} else {
+		$res = nz_deploy_handle($req);
+	}
+	status_header($res->get_status());
+	header('Content-Type: application/json; charset=utf-8');
+	echo wp_json_encode($res->get_data(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+	exit;
+}, 0);
 
 function nz_deploy_auth(WP_REST_Request $req) {
 	$hash = (string) get_option('nz_deploy_keyhash', '');
@@ -89,7 +114,6 @@ function nz_deploy_handle(WP_REST_Request $req) {
 		update_option('nz_deploy_ref', $ref, false);
 		update_option('nz_deploy_at', time(), false);
 		delete_option('nz_deploy_prepared');
-		delete_transient('nz_deploy_lock');
 		return nz_deploy_ok(array('msg' => $msg) + $res);
 	}
 	return nz_deploy_err('step が違います');
@@ -142,8 +166,7 @@ function nz_deploy_raw($ref, $path) {
 }
 
 function nz_deploy_prepare($ref) {
-	$lock = get_transient('nz_deploy_lock');
-	if ($lock && $lock !== $ref) return nz_deploy_err('別の版の公開が進行中です（' . substr($lock, 0, 7) . '）', 409);
+	/* 同時に2つ走らないことは、GitHub Actions 側の concurrency で守る */
 	$head = nz_deploy_branch_head();
 	if (!$head) return nz_deploy_err('GitHub のブランチを確かめられませんでした', 502);
 	if ($head !== $ref) return nz_deploy_err('ref が wp-deploy ブランチの先頭ではありません', 409, array('head' => $head));
@@ -174,7 +197,6 @@ function nz_deploy_prepare($ref) {
 	foreach ($got as $n => $b) {
 		if (@file_put_contents("$dir/$n.json", $b) === false) return nz_deploy_err('データを保存できませんでした', 500);
 	}
-	set_transient('nz_deploy_lock', $ref, 20 * MINUTE_IN_SECONDS);
 	update_option('nz_deploy_prepared', $ref, false);
 	update_option('nz_deploy_plan', array('gone' => $gone, 'new' => $new), false);
 	$st = $data['static'];
@@ -185,7 +207,11 @@ function nz_deploy_prepare($ref) {
 /* テーマを入れ直す。だれかが手で入れたテーマ（指紋が前回と違う）は、force がない限り上書きしない */
 function nz_deploy_theme($ref, $expect, $force) {
 	$cur = nz_theme_code_hash();
-	if ($expect && $cur === $expect) return nz_deploy_ok(array('msg' => '同じコードなので入れ直しません', 'code' => $cur, 'skipped' => true));
+	if ($expect && $cur === $expect) {
+		/* 管理画面から同じコードを入れた場合も、これを次の比べる基準にする */
+		update_option('nz_deploy_code', $cur, false);
+		return nz_deploy_ok(array('msg' => '同じコードなので入れ直しません', 'code' => $cur, 'skipped' => true));
+	}
 	$base = (string) get_option('nz_deploy_code', '');
 	if (!$force && $base !== $cur) {
 		return nz_deploy_err('本番のテーマが手で入れ直されています。上書きせずに止めました', 409, array('code' => $cur, 'baseline' => $base));

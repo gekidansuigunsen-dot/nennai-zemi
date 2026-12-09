@@ -20,7 +20,7 @@
 ## 自動公開（MacなしでOK、2026-12 から）
 - main に push されると `.github/workflows/wp-deploy.yml`（Actions「WordPressに公開」）が動く。
   `wp-deploy` ブランチに main を取りこみ、`build.py` と zip を作り直して push し、WordPress の入口
-  `POST /wp-json/nz/v1/deploy`（`inc/deploy.php`）を呼ぶ。順番は prepare → theme（コードが変わったときだけ）→ static → pages → 本番URLの確認。
+  `POST /nz-deploy`（`inc/deploy.php`。スターサーバーの国外IP制限で /wp-json/ は海外から届かないため）を呼ぶ。順番は prepare → theme（コードが変わったときだけ）→ static → pages → 本番URLの確認。
 - 合言葉は管理画面「サイトの取り込み」の 5. で作り、GitHub の Secrets `NZ_DEPLOY_KEY` に貼る。WordPress 側はハッシュだけ持つ。
 - 入口が受けつけるのは `wp-deploy` ブランチの今の先頭だけ。消えるページがあれば止まる（Actions を手で実行し allow_delete にチェックで進む）。
 - 本番のテーマが手で入れ直されていたら、テーマは上書きせずに止まる（force_theme で上書き）。

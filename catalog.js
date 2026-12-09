@@ -16,6 +16,7 @@ window.NZ = [
   { p: '/jiji/sensou', t: '世界の4つの火種を、地図で', h: '中東・イラン・ロシア・台湾。いまの世界を地図5枚で読む。', m: '約16分', c: 'jiji', th: 'jiji-sensou', q: '地図の上では細い線。でも、世界の「のど元」。', tg: 'sekai,seido' },
   { p: '/giho/presentation', t: 'プレゼンの技法', h: '読み上げるだけのプレゼンをやめる。結論は最初と最後に。', m: '約6分', c: 'giho', th: 'giho-presentation', q: '読み上げるだけのプレゼンを、やめる。', tg: 'hanasu,kangaeru' },
   { p: '/giho/kincho', t: '面接前の緊張をほぐす、科学的な方法', h: '緊張は消さなくていい。本番の力に変える4つの方法。', m: '約8分', c: 'giho', th: 'giho-kincho', q: '緊張は、消さなくていい。', tg: 'hanasu,kokoro' },
+  { p: '/column/hiphop', t: '教養としての、ヒップホップ', h: '日本語ラップ入門。KOHH、千葉雄喜、舐達麻。一冊の本を地図に、起源・リアル・フロウ・フッド・ビートを8つのトラックで。', m: '約16分', c: 'column', th: 'column-hiphop', q: '引き裂かれた場所から、自分の言葉をつくる。', tg: 'kangaeru,kaku' },
   { p: '/column/kodo', t: '黒真珠の値段は、だれが決めた？', h: '行動経済学入門。黒真珠、iPhoneの値下げ、カーネマン、ナッジ。7つの実験に答えながら読む。', m: '約18分', c: 'column', th: 'column-kodo', q: '人はズレる。だから、仕組みで備える。', tg: 'keizai,kangaeru' },
   { p: '/column/atarashii', t: '新しい教育', h: '通信制31万人、学校に行かない選択、フリースクール、シュタイナー、変わる学校と入試。6つの話で。', m: '約19分', c: 'column', th: 'column-atarashii', q: '「学校に行く」だけが、学びじゃなくなった。', tg: 'kokoro,kodomo' },
   { p: '/column/ai', t: '総合型に生成AIは、どこまで使っていいのか。', h: '志望理由書や面接準備で、生成AIはどこまで使っていいのか。文科省と6大学の公表文を原文で整理。', m: '約12分', c: 'column', th: 'column-ai', q: 'AIには問わせる。書くのは、あなた。', tg: 'ai,kaku' },

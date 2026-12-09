@@ -8,7 +8,7 @@ WordPress 側の入口はテーマの inc/deploy.php。手順は prepare → (th
 """
 import hashlib, json, os, sys, time, urllib.error, urllib.request
 
-SITES = ['https://nennainyushi.com', 'https://ss907831.stars.ne.jp']  # 2つめは Cloudflare を通らない元のサーバー
+SITES = ['https://nennainyushi.com']
 THEME = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'wordpress', 'nennai-zemi')
 UA = 'nennai-zemi-deploy/1 (GitHub Actions)'
 
@@ -51,7 +51,7 @@ class Site:
         self.base = None
 
     def call(self, body, base=None, timeout=110):
-        req = urllib.request.Request((base or self.base) + '/wp-json/nz/v1/deploy', data=json.dumps(body).encode(), method='POST',
+        req = urllib.request.Request((base or self.base) + '/nz-deploy', data=json.dumps(body).encode(), method='POST',
                                      headers={'Content-Type': 'application/json', 'X-NZ-Key': self.key, 'User-Agent': UA})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -125,7 +125,10 @@ def main():
 
     # 2) テーマのコード
     want = code_hash(THEME)
-    if st['code'] != want:
+    if st['code'] == want:
+        s.call({'step': 'theme', 'ref': ref, 'code': want})  # 同じコード：入れ直さず、比べる基準だけそろえる
+        log('テーマ: 同じコードなので入れ直しません')
+    else:
         code, t = s.call({'step': 'theme', 'ref': ref, 'code': want, 'force': force_theme}, timeout=110)
         if not t.get('ok'):
             fail('テーマの入れ直しで止まりました：' + t.get('error', '') +
@@ -138,8 +141,6 @@ def main():
         code, p = s.call({'step': 'prepare', 'ref': ref})
         if not p.get('ok'):
             fail('テーマを入れ直したあとの準備で止まりました：' + p.get('error', ''), p)
-    else:
-        log('テーマ: 同じコードなので入れ直しません')
 
     # 3) ファイル
     i, total, bad = p['static_done'], p['files'], []

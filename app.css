@@ -714,3 +714,12 @@ a.t-head:hover .pg{transform:translateY(-4px)}
 .cl-shelf .nt-c{flex-basis:calc((100% - 60px)/3.4)}
 .cl-shelf .nt-more{flex-basis:14%}
 }
+
+/* 記事タブ：いちばん上の「人気・特集記事」（ホームのランキングと同じ並び。この下に教養の扉の棚） */
+.pp-sec{padding:22px 4px 6px}
+#feed .pp-sec{grid-column:1/-1}
+.pp-sec h2{margin:0 0 16px;font-family:var(--f-min);font-size:1.32rem;font-weight:600;letter-spacing:.1em}
+.pp-sec h2 mark{background:linear-gradient(transparent 62%,#ffe45c 62%);color:inherit;padding:0 .08em}
+.pp-sec h2 small{display:block;margin-top:8px;font-size:.68rem;font-weight:500;letter-spacing:.06em;color:#6b7280}
+.pp-sec + .cl-shelf{margin-top:14px}
+@media (min-width:1024px){.pp-sec{padding:0 0 18px}.pp-sec h2{font-size:1.6rem;margin-bottom:28px}.pp-sec + .cl-shelf{margin-top:20px}}

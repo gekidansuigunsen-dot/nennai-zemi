@@ -70,6 +70,37 @@
   var NW=[['/column/juku','2026/12/09'],['/gakubu/gaikokugo','2026/12/09'],['/gakubu/seiji','2026/12/09'],['/gakubu/seisaku','2026/12/09'],['/gakubu/media','2026/12/09'],['/gakubu/kankyo','2026/12/09'],['/gakubu/eiyo','2026/12/09'],['/gakubu/sports','2026/12/09'],['/gakubu/riko','2026/12/09'],['/gakubu/nogaku','2026/12/09'],['/gakubu/bun','2026/12/09'],['/gakubu/kanko','2026/12/09'],['/gakubu/design','2026/12/08'],['/gakubu/hoiku','2026/12/07'],['/gakubu/yakugaku','2026/12/07'],['/jiji/kodomo','2026/12/07'],['/jiji/gender','2026/12/06'],['/jiji/jinko','2026/12/06'],['/column/ai','2026/12/06'],['/giho/logic','2026/12/05']];
   var nrow=document.getElementById('nrow');
   if(nrow)nrow.innerHTML=NW.filter(function(j){return by[j[0]];}).map(function(j){var p=j[0];return '<a class="js-c" href="'+p+'"><img src="'+cover(p)+'" alt="" width="960" height="504" loading="lazy"><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+j[1]+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></a>';}).join('');
+  // ホーム（2026-12-09 周遊の作り直し）：目的から読む・今日の言葉・学部・志望校・新着を、中身が見える横の棚で
+  var DG={};[].forEach.call(document.querySelectorAll('#dgl a'),function(a){var im=a.querySelector('img'),hl=a.querySelector('.hl');var mt=a.querySelector('.mt');DG[a.getAttribute('href')]=[im?im.getAttribute('src'):'',hl?hl.textContent:'',mt?mt.textContent.replace(/^まずはここから・/,''):'大学別'];});
+  function hc(p,sub){var img,t,m;
+    if(by[p]){img=cover(p);t=p==='/shindan'?by[p].t:head(p);m=sub||(NZ_CAT[by[p].c]+'・'+by[p].m);}
+    else if(DG[p]){img=DG[p][0];t=DG[p][1];m=sub||DG[p][2];}else return '';
+    return '<a class="hs-c" href="'+p+'"><img src="'+img+'" alt="" width="960" height="504" loading="lazy"><b>'+t+'</b><small>'+m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></a>';}
+  // 01 診断：1問目をその場で（押すと /shindan?q1=番号 で2問目から続く。問いは shindan.html の Q[0] と同じ）
+  var HQ1=['ニュースで、つい手が止まるのは？',['物価が上がった、円安が進んだ','新しいお店やサービスが、急に流行っている','事件の裁判。「なぜやったのか」も気になる','海外の選挙や戦争']];
+  var hq=document.getElementById('hq1');
+  if(hq){hq.textContent=HQ1[0];document.getElementById('hq1o').innerHTML=HQ1[1].map(function(o,i){return '<li><a href="/shindan?q1='+i+'"><span class="k">'+'abcd'[i]+'</span><span>'+o+'</span></a></li>';}).join('');}
+  // 教養の扉・学部別のタイル：表紙を「物」として扇に重ねる
+  function fan(ps){return ps.filter(function(p){return by[p];}).map(function(p,i){return '<a href="'+p+'" style="--i:'+i+'"><img src="'+cover(p)+'" alt="'+by[p].t+'" width="960" height="504" loading="lazy"></a>';}).join('');}
+  var hcol=document.getElementById('hcol');if(hcol)hcol.innerHTML=fan(['/column/ai','/column/kodo','/column/atarashii']);
+  var hfac=document.getElementById('hfac');if(hfac)hfac.innerHTML=fan(['/gakubu/hou','/gakubu/keizai','/gakubu/shinri']);
+  var hfn=document.getElementById('hfacn');if(hfn)hfn.innerHTML=FAC.map(function(x){return '<a href="'+x.p+'">'+x.t.split(' ')[0].replace(/学部$/,'')+'</a>';}).join('')+'<a class="all" href="/gakubu/">すべて →</a>';
+  // 見た目の案（?look=b で紙面の案）
+  if(/[?&]look=b/.test(location.search))document.body.classList.add('look-b');
+  var hdai=document.getElementById('hdai');
+  if(hdai)hdai.innerHTML=Object.keys(DG).filter(function(p){return /^\/(daigaku|sfc)/.test(p);}).map(function(p){return hc(p,DG[p][2].replace(/^大学別・/,''));}).join('');
+  // 今日の言葉：辞典（重要度3の言葉）から日替わりで1語。「もう1語」で引き直せる
+  var hw=document.getElementById('hwb'),hwi=-1,hwT=0;
+  function hwDraw(i){var w=KW[i],g=(window.KG&&KG[w[2]])?KG[w[2]][1]:'';hwi=i;
+    var rel=(w[4]||[]).slice(0,4).filter(function(j){return KW[j];}).map(function(j){return '<a href="/kw/t/'+(j+1)+'">'+KW[j][0]+'</a>';}).join('');
+    hw.innerHTML='<a class="hw-w" href="/kw/t/'+(i+1)+'"><span class="hw-g">'+g+'</span><b><mark>'+w[0]+'</mark></b><span class="hw-d">'+w[3]+'</span></a>'+
+      (rel?'<p class="hw-r"><span>つながる言葉</span>'+rel+'</p>':'')+'<div class="hw-b"><button type="button" id="hwn">もう1語</button><a href="/asobu" data-tab-link="jiten">895語の辞典へ　→</a></div>';
+    document.getElementById('hwn').addEventListener('click',function(){var c=[];KW.forEach(function(x,j){if(x[1]===3&&j!==hwi)c.push(j);});hwDraw(c[Math.floor(Math.random()*c.length)]);});}
+  function hwInit(){if(!window.KW||!KW.length)return false;var c=[];KW.forEach(function(x,j){if(x[1]===3)c.push(j);});
+    var d=Math.floor((Date.now()+9*36e5)/864e5),dt=new Date(d*864e5);document.getElementById('hwd').textContent=(dt.getUTCMonth()+1)+'月'+dt.getUTCDate()+'日の1語・総合型選抜キーワード辞典より';
+    hwDraw(c[d%c.length]);return true;}
+  if(hw){var hwStart=function(){loadKw();if(hwT)return;hwT=setInterval(function(){if(hwInit()){clearInterval(hwT);}},200);};
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();hwStart();}},{rootMargin:'600px 0px'});io.observe(hw);}else setTimeout(hwStart,0);}
   // 記事：1列の大きな表紙のフィード＋絞り込み
   // 近日公開の予告（押せないカード）
   var SOON=[['gokui','小論文の極意','段落の組み立て方、時間内に書き切る練習、学部ごとの頻出テーマ'],['gokui','面接の極意','想定質問と答えの軸、深掘り質問への返し方、オンライン面接の注意点']];

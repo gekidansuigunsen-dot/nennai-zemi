@@ -161,13 +161,19 @@ h1,h2,h3,.mc{font-family:var(--mc);font-feature-settings:"palt" 1;letter-spacing
 .warn{margin:26px 0 6px;padding:14px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-size:14px;line-height:1.85}
 .warn b{display:block;font:700 11px/1.4 var(--mono);letter-spacing:.16em;margin-bottom:4px}
 
-/* 聴く順番 */
+/* 聴く順番（ジャケット＋配信リンク） */
 .listen{list-style:none;margin:24px 0 6px;padding:0;border-top:3px solid var(--ink)}
-.listen li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--rule)}
-.listen li>i{font:400 26px/1 var(--dp);font-style:normal;color:var(--orD)}
+.listen li{display:grid;grid-template-columns:112px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:start}
+.listen .jk{position:relative;display:block;width:112px;aspect-ratio:1/1;background:var(--night)}
+.listen .jk img{width:100%;height:100%;object-fit:cover}
+.listen .jk i{position:absolute;left:0;bottom:0;background:var(--or);color:var(--ink);font:400 20px/1 var(--dp);font-style:normal;padding:5px 8px 3px}
 .listen b{display:block;font-size:15.5px;line-height:1.5}
 .listen small{display:block;font:500 11px/1.5 var(--mono);color:var(--sub);margin-top:2px}
 .listen p{margin:6px 0 0!important;font-size:14px;line-height:1.8}
+.listen .sv{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.listen .sv a{display:inline-block;text-decoration:none;font:700 12px/1 var(--mono);letter-spacing:.06em;padding:9px 11px;border:1px solid var(--ink);color:var(--ink);background:transparent}
+.listen .sv a:first-child{background:var(--ink);color:#fff}
+@media (max-width:380px){.listen li{grid-template-columns:92px 1fr}.listen .jk{width:92px}}
 
 /* 本 */
 .book{margin:22px 0 6px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:16px 0}

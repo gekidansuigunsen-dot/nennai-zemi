@@ -16,7 +16,8 @@ function nz_data($name) {
 function nz_import_page() {
 	$pages = nz_data('pages');
 	$static = nz_data('static');
-	$done = (int) get_option('nz_static_done', 0);
+	/* 前回の続きから再開するのは、同じ版のファイル一覧のときだけ（新しい版では最初から確かめる） */
+	$done = get_option('nz_static_ref') === $static['ref'] ? (int) get_option('nz_static_done', 0) : 0;
 	$nonce = wp_create_nonce('nz_import');
 	?>
 	<div class="wrap">
@@ -174,6 +175,7 @@ add_action('wp_ajax_nz_import_static', function () {
 		$i++;
 	}
 	update_option('nz_static_done', $i, false);
+	update_option('nz_static_ref', $st['ref'], false);
 	$msg = '';
 	if ($i >= $total) {
 		nz_patch_static();

@@ -59,7 +59,8 @@
 
   // ホーム：人気1位を大きく、続いて新着、人気の残り
   var NEWS=Object.keys(F).filter(function(p){return F[p][2];});
-  function rank(list){document.getElementById('rank').innerHTML=list.filter(function(p){return by[p];}).slice(0,5).map(function(p,i){return '<a href="'+p+'"><span class="n">'+(i+1)+'</span><img src="'+cover(p)+'" alt="" width="960" height="504" loading="'+(i<2?'eager':'lazy')+'"'+(i<1?' fetchpriority="high"':'')+'><span><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+by[p].m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}).join('');}
+  function rank(list){var h=rkHtml(list);document.getElementById('rank').innerHTML=h;var pr=document.getElementById('pprk');if(pr)pr.innerHTML=h;}
+  function rkHtml(list){return list.filter(function(p){return by[p];}).slice(0,5).map(function(p,i){return '<a href="'+p+'"><span class="n">'+(i+1)+'</span><img src="'+cover(p)+'" alt="" width="960" height="504" loading="'+(i<2?'eager':'lazy')+'"'+(i<1?' fetchpriority="high"':'')+'><span><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+by[p].m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}).join('');}
   rank(POP);
   // 直近7日の実数で並べ替え（取れなければ上の並びのまま）
   if(window.fetch)fetch('/api/popular').then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.paths)return;var l=d.paths.filter(function(p){return by[p]&&p!=='/shindan'&&p!=='/hondana/';});if(l.length>=5){POP=l.slice(0,5);rank(POP);}}).catch(function(){});
@@ -124,7 +125,13 @@
     // 新着記事の棚は、時事の棚からさらに記事3本あと（7本目の前）。最初の画面と時事の棚の位置は変えない
     var N=window.NZ_NB;if(N&&cur==='all'){var cs2=feed.querySelectorAll('.fi');var at2=cs2[6]||null;feed.insertBefore(N,at2);N.hidden=false;}
     // note：チップではなく、一覧のいちばん下の黒い棚（最初の画面は自サイトの記事を優先。2026-12-10 RYOの指示で先頭から移動）
-    if(cur==='all'){noteShelf();colShelf();}}
+    if(cur==='all'){noteShelf();colShelf();popShelf();}}
+  // 記事タブのいちばん上：自サイトの「人気・特集記事」（ホームの「いま読まれている記事」と同じ順。2026-12-10 RYOの指示で最優先に）
+  var PPB=null;
+  function popShelf(){
+    if(!PPB){PPB=document.createElement('section');PPB.className='pp-sec';PPB.setAttribute('aria-labelledby','ppsh');
+      PPB.innerHTML='<h2 id="ppsh"><mark>人気・特集記事</mark><small>いま、いちばん読まれている記事から</small></h2><div class="rk2" id="pprk">'+rkHtml(POP)+'</div>';}
+    feed.insertBefore(PPB,feed.firstChild);}
   // 教養の扉：記事タブのいちばん上に、ホームの教養の扉タイルと同じ色の面で横に並べる（2026-12-10 RYOの指示）
   var CLB=null;
   function colShelf(){

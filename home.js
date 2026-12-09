@@ -4,7 +4,7 @@
   // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
   var F={
     '/column/kodo':['column-kodo','行動経済学入門「黒真珠の値段は、だれが決めた？」',1],
-    '/column/atarashii':['column-atarashii','コラム「新しい教育」',1],
+    '/column/atarashii':['column-atarashii','新しい教育',1],
     '/gakubu/gaikokugo':['gaikokugo','学部別「外国語学部って何するところ？」',1],
     '/gakubu/seiji':['seiji','学部別「政治経済学部って何するところ？」',1],
     '/gakubu/seisaku':['seisaku','学部別「総合政策学部って何するところ？」',1],
@@ -35,7 +35,7 @@
     '/column/juku':['column-juku','総合型選抜の塾は、行くべき？',1],
     '/column/oya':['column-oya','保護者向け「親の赤ペンを、やめる。」',1],
     '/column/gutai-chusho':['column-gutai-chusho','『具体⇄抽象トレーニング』の読み方',1],
-    '/column/beikoku-ao':['column-beikoku-ao','コラム「日本の10年先を行くアメリカのAO指導」',1],
+    '/column/beikoku-ao':['column-beikoku-ao','日本の10年先を行くアメリカのAO指導',1],
     '/giho/fukugan':['giho-fukugan','『知的複眼思考法』の読み方',1],
     '/jiji/ai':['jiji','時事解説「AIについて詳しくなろう」',0],
     '/giho/interview':['giho-interview','インタビューの技法',0],
@@ -109,7 +109,7 @@
   // 記事：1列の大きな表紙のフィード＋絞り込み
   // 近日公開の予告（押せないカード）
   var SOON=[['gokui','小論文の極意','段落の組み立て方、時間内に書き切る練習、学部ごとの頻出テーマ'],['gokui','面接の極意','想定質問と答えの軸、深掘り質問への返し方、オンライン面接の注意点']];
-  var C=[['all','すべて'],['gokui','極意'],['giho','考具'],['jiji','時事'],['column','コラム'],['daigaku','大学別']],cur='all';
+  var C=[['all','すべて'],['gokui','極意'],['giho','考具'],['jiji','時事'],['column','教養の扉'],['daigaku','大学別']],cur='all';
   var chips=document.getElementById('chips'),feed=document.getElementById('feed');
   chips.innerHTML=C.map(function(c){return '<button data-c="'+c[0]+'">'+c[1]+'</button>';}).join('');
   function render(){[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.getAttribute('data-c')===cur);});
@@ -184,7 +184,7 @@
     scrollTo(0,0);
     if(o==='profile'){var pf=document.getElementById('profile');if(pf)setTimeout(function(){pf.scrollIntoView({behavior:'smooth',block:'start'});},60);}}
   // タブごとのページ名（functions/_middleware.js の TABS と同じにする）
-  var TT={read:'記事一覧（志望理由書・小論文・面接・時事・コラム）',gakubu:'遊ぶ（学部別の攻略法・キーワード辞典）',tokuten:'無料特典（攻略の手引き・要約の極意・Zoom相談）',shindan:'診断（学部診断）'};
+  var TT={read:'記事一覧（志望理由書・小論文・面接・時事・教養の扉）',gakubu:'遊ぶ（学部別の攻略法・キーワード辞典）',tokuten:'無料特典（攻略の手引き・要約の極意・Zoom相談）',shindan:'診断（学部診断）'};
   var HT='年内入試攻略まるごとゼミ｜総合型選抜・学校推薦型選抜の対策を9年選手が解説';
   // 今のURLからタブを決める（古い /#gakubu などのリンクは、新しいURLに書きかえる）
   function fromUrl(first){var h=location.hash.slice(1),seg=location.pathname.replace(/\/+$/,'').split('/').pop()||'home',c=(location.search.match(/[?&]c=(gokui|giho|jiji|column|daigaku)/)||[])[1];

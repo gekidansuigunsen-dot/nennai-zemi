@@ -181,7 +181,7 @@
     if(o==='profile'){var pf=document.getElementById('profile');if(pf)setTimeout(function(){pf.scrollIntoView({behavior:'smooth',block:'start'});},60);}}
   // タブごとのページ名（functions/_middleware.js の TABS と同じにする）
   var TT={read:'記事一覧（志望理由書・小論文・面接・時事・教養の扉）',gakubu:'遊ぶ（学部別の攻略法・キーワード辞典）',tokuten:'無料特典（攻略の手引き・要約の極意・Zoom相談）',shindan:'診断（学部診断）'};
-  var HT='年内入試攻略まるごとゼミ｜総合型選抜・学校推薦型選抜の対策を9年選手が解説';
+  var HT='年内入試攻略まるごとゼミ｜総合型選抜・学校推薦型選抜の対策を総合型選抜9年選手が解説';
   // 今のURLからタブを決める（古い /#gakubu などのリンクは、新しいURLに書きかえる）
   function fromUrl(first){var h=location.hash.slice(1),seg=location.pathname.replace(/\/+$/,'').split('/').pop()||'home',c=(location.search.match(/[?&]c=(gokui|giho|jiji|column|daigaku)/)||[])[1];
     if(seg==='index.html'||seg==='index')seg='home';

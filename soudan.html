@@ -113,9 +113,36 @@ mark{background:linear-gradient(transparent 60%,var(--mk) 60%);color:inherit}
 .bk .st{padding-bottom:22px}
 .bk h2{font-family:var(--min);font-weight:800;font-size:clamp(1.6rem,7.4vw,2rem);line-height:1.45;letter-spacing:.02em;margin-top:10px}
 .bk .s{margin-top:10px;font-size:.9rem;line-height:1.8}
-.cal{margin:16px -12px 0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}
-.cal iframe{display:block;width:100%;height:1560px;border:0}
-@media (min-width:720px){.cal{margin:16px 0 0}.cal iframe{height:940px}}
+.cal{margin:16px -12px 0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(0,0,0,.6);color:var(--ink);padding:18px 16px 20px}
+@media (min-width:720px){.cal{margin:16px 0 0;padding:22px 24px 24px}}
+.bk-st{font-size:.9rem;color:var(--sub);text-align:center;padding:30px 6px}
+.bk-h{display:flex;align-items:center;gap:8px;font-weight:900;font-size:.95rem;margin:4px 0 10px}
+.bk-h b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:.75rem}
+.bk-days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:0 -4px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.bk-days button{flex:none;scroll-snap-align:start;width:58px;padding:7px 0 8px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit;color:var(--ink);line-height:1.2;cursor:pointer;text-align:center}
+.bk-days small{display:block;font-size:.66rem;color:var(--sub)}
+.bk-days b{display:block;font-family:var(--lat);font-size:1.6rem;font-weight:500;line-height:1.1}
+.bk-days span{display:block;font-size:.72rem;font-weight:700}
+.bk-days button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.bk-days button[aria-selected=true] small{color:rgba(255,255,255,.75)}
+.bk-times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bk-times button{padding:12px 0;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font:inherit;font-weight:700;font-size:1rem;color:var(--ink);cursor:pointer}
+.bk-times button:active{background:#ffd640}
+.bk-back{display:block;margin-bottom:6px;border:0;background:none;font:inherit;font-size:.82rem;color:var(--sub);padding:0;cursor:pointer}
+.bk-pick{margin:4px 0 6px;font-family:var(--min);font-weight:800;font-size:1.2rem;line-height:1.5;background:linear-gradient(transparent 62%,var(--mk) 62%);display:inline-block}
+#bk-s2 label{display:block;margin-top:14px;font-weight:700;font-size:.88rem}
+#bk-s2 label em,#bk-s2 label i{font-style:normal;font-size:.68rem;font-weight:700;margin-left:6px;padding:1px 7px;border-radius:999px;vertical-align:1px}
+#bk-s2 label em{background:var(--acc);color:#fff}
+#bk-s2 label i{background:#eee8dc;color:var(--sub)}
+#bk-s2 input,#bk-s2 select,#bk-s2 textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfaf6;font:inherit;font-size:16px;color:var(--ink);font-weight:400}
+#bk-s2 .bk-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.bk-err{margin-top:12px;color:#c0362b;font-size:.85rem;font-weight:700;min-height:1em}
+.bk-go{display:block;width:100%;margin-top:10px;padding:15px 0;border:0;border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-weight:900;font-size:1.02rem;letter-spacing:.06em;cursor:pointer}
+.bk-go:disabled{opacity:.6}
+.bk-done{text-align:center;font-size:.9rem;line-height:1.85}
+.bk-ok{font-family:var(--min);font-weight:800;font-size:1.5rem;margin-bottom:6px}
+.bk-done .bk-pick{display:inline-block;margin-bottom:12px}
+.bk-line{display:block;margin-top:14px;padding:13px 0;border-radius:14px;background:#06c755;color:#fff;text-decoration:none;font-weight:900}
 .cal-fb{margin-top:10px;font-size:.8rem;text-align:center;color:rgba(255,255,255,.92)}
 .cal-fb a{color:#fff;font-weight:700}
 .ps{margin-top:12px;font-size:.8rem;color:var(--sub);line-height:1.75}
@@ -216,23 +243,97 @@ footer .sitelinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
     <div class="st">
       <p class="k">BOOK A FREE SESSION</p>
       <h2 id="hb">空いている日時を、<br>ひとつ選ぶ。</h2>
-      <p class="s">日にちを押すと、その日の空き時間が出ます。変更・キャンセルは確認メールからできます。</p>
-      <div class="cal">
-        <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0PBOscjCcoMomD7EUbDl748b3xH8mk0arAdVKiUOkiQov3uP1gePwwITlr_pmBHs-8i9ElUNZx?gv=true" title="40分無料相談の予約カレンダー" loading="lazy"></iframe>
+      <p class="s">日にちを選んで、空いている時間を押すだけ。40分・無料です。</p>
+      <div class="cal" id="bk" data-api="https://script.google.com/macros/s/AKfycbyO_ut-AS9LapNjNczEmqaqr9ciGn3e0l-k2xpSDJxaTBSus6mBISev6vJ4eR9oyDcxpA/exec">
+        <p class="bk-st" id="bk-st">空き時間を読み込んでいます…</p>
+        <div class="bk-step" id="bk-s1" hidden>
+          <p class="bk-h"><b>1</b>日にちを選ぶ</p>
+          <div class="bk-days" id="bk-days" role="tablist" aria-label="日にち"></div>
+          <p class="bk-h"><b>2</b>時間を選ぶ</p>
+          <div class="bk-times" id="bk-times"></div>
+        </div>
+        <form class="bk-step" id="bk-s2" hidden novalidate>
+          <button type="button" class="bk-back" id="bk-back">← 日時を選び直す</button>
+          <p class="bk-pick" id="bk-pick"></p>
+          <label>お名前<em>必須</em><input name="name" required maxlength="40" autocomplete="name" placeholder="ニックネームでもOK"></label>
+          <label>メールアドレス<em>必須</em><input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="確認メールとZoomのURLが届きます"></label>
+          <label>学年<em>必須</em><select name="grade" required><option value="">選んでください</option><option>中学生</option><option>高校1年</option><option>高校2年</option><option>高校3年</option><option>既卒</option><option>保護者</option><option>その他</option></select></label>
+          <label>志望校・学部<i>任意</i><input name="school" maxlength="120" placeholder="決まっていなければ空白でOK"></label>
+          <label>相談したいこと<i>任意</i><textarea name="topic" rows="3" maxlength="400" placeholder="決まっていなければ空白でOK"></textarea></label>
+          <label>LINEの名前<i>任意</i><input name="line" maxlength="60" placeholder="LINEで連絡がほしい人だけ"></label>
+          <input class="bk-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="bk-err" id="bk-err" role="alert"></p>
+          <button type="submit" class="bk-go" id="bk-go">この日時で予約する</button>
+        </form>
+        <div class="bk-step bk-done" id="bk-s3" hidden>
+          <p class="bk-ok">予約できました</p>
+          <p class="bk-pick" id="bk-pick2"></p>
+          <p>入力したメールアドレスに、Googleカレンダーの招待メールが届きます。当日はそのメールにあるZoomのURLから入ってください。見つからないときは迷惑メールも確認してください。</p>
+          <a class="bk-line" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">当日の連絡用に、公式LINEも追加しておく ↗</a>
+        </div>
       </div>
-      <p class="cal-fb">カレンダーが表示されないときは<a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0PBOscjCcoMomD7EUbDl748b3xH8mk0arAdVKiUOkiQov3uP1gePwwITlr_pmBHs-8i9ElUNZx" target="_blank" rel="noopener">こちらから予約</a></p>
+      <p class="cal-fb">うまく表示されないときは<a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">公式LINE</a>から希望の日時を送ってください</p>
     </div>
-    <p class="ps">予約にはGoogleカレンダーの予約ページを使います。入力された内容は、相談の日程調整と実施のためだけに使います（<a href="/privacy">プライバシーポリシー</a>）。</p>
+    <p class="ps">入力された内容は、相談の日程調整と実施のためだけに使います（<a href="/privacy">プライバシーポリシー</a>）。</p>
   </section>
+<script>
+(function(){
+  var box=document.getElementById('bk');if(!box)return;
+  var API=box.getAttribute('data-api'),W='月火水木金土日',sel={};
+  var $=function(id){return document.getElementById(id)};
+  function fmt(d){var p=d.split('-');return (+p[1])+'月'+(+p[2])+'日';}
+  function end(t){var m=+t.slice(0,2)*60+ +t.slice(3)+40;return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);}
+  function fail(){$('bk-st').hidden=false;$('bk-st').innerHTML='空き時間を読み込めませんでした。少し待ってから開き直すか、下の公式LINEから希望の日時を送ってください。';}
+  function load(){
+    $('bk-st').hidden=false;$('bk-st').textContent='空き時間を読み込んでいます…';$('bk-s1').hidden=true;
+    fetch(API,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.ok)return fail();
+      var days=j.days.filter(function(d){return d.times.length});
+      if(!days.length){$('bk-st').textContent='いま空いている枠がありません。数日後にもう一度見てください。';return;}
+      var dz=$('bk-days');dz.innerHTML='';
+      days.forEach(function(d,i){
+        var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');
+        var p=d.date.split('-');b.innerHTML='<small>'+(+p[1])+'月</small><b>'+(+p[2])+'</b><span>'+W[d.dow-1]+'</span>';
+        b.onclick=function(){pick(d,b)};dz.appendChild(b);if(!i)pick(d,b);
+      });
+      $('bk-st').hidden=true;$('bk-s1').hidden=false;
+    }).catch(fail);
+  }
+  function pick(d,b){
+    [].forEach.call($('bk-days').children,function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+    var tz=$('bk-times');tz.innerHTML='';
+    d.times.forEach(function(t){var x=document.createElement('button');x.type='button';x.textContent=t;x.onclick=function(){choose(d,t)};tz.appendChild(x);});
+  }
+  function choose(d,t){
+    sel={date:d.date,time:t};var s=fmt(d.date)+'（'+W[d.dow-1]+'）'+t+'〜'+end(t);
+    $('bk-pick').textContent=s;$('bk-pick2').textContent=s;$('bk-err').textContent='';
+    $('bk-s1').hidden=true;$('bk-s2').hidden=false;box.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('bk-back').onclick=function(){$('bk-s2').hidden=true;$('bk-s1').hidden=false;};
+  $('bk-s2').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target,v={};
+    ['name','email','grade','school','topic','line','website'].forEach(function(k){v[k]=(f.elements[k].value||'').trim()});
+    if(!v.name||!v.grade||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)){$('bk-err').textContent='お名前・メールアドレス・学年を入れてください。';return;}
+    v.date=sel.date;v.time=sel.time;var go=$('bk-go');go.disabled=true;go.textContent='予約しています…';
+    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(v)}).then(function(r){return r.json()}).then(function(j){
+      go.disabled=false;go.textContent='この日時で予約する';
+      if(j&&j.ok){$('bk-s2').hidden=true;$('bk-s3').hidden=false;box.scrollIntoView({behavior:'smooth',block:'start'});try{window.nzTrack&&nzTrack('soudan_booked')}catch(_){}return;}
+      var m={taken:'その時間は、いま埋まってしまいました。別の時間を選んでください。',limit:'このメールアドレスでは、すでに予約が入っています。変更は公式LINEからご連絡ください。',input:'入力を確かめてください。'}[j&&j.error]||'予約できませんでした。少し待ってからもう一度押してください。';
+      $('bk-err').textContent=m;if(j&&j.error==='taken'){$('bk-s2').hidden=true;load();}
+    }).catch(function(){go.disabled=false;go.textContent='この日時で予約する';$('bk-err').textContent='通信できませんでした。もう一度押してください。';});
+  });
+  load();
+})();
+</script>
 
   <section class="sec" id="faq">
     <p class="no">05 — FAQ</p>
     <h2>よくある質問</h2>
     <div class="faq">
       <details><summary>本当に無料ですか。</summary><p>無料です。40分の相談に料金はかかりません。</p></details>
-      <details><summary>志望校が決まっていなくても大丈夫ですか。</summary><p>大丈夫です。決まっていない人ほど、40分で候補を出すところから一緒にやります。</p></details>
+      <details><summary>志望校が決まっていなくても大丈夫ですか。</summary><p>大丈夫です。予約のときの志望校・相談内容の欄は、空白のままで予約できます。決まっていない人ほど、40分で候補を出すところから一緒にやります。</p></details>
       <details><summary>土日や、14時より前の時間はありますか。</summary><p>いまは平日の14時〜22時だけです。カレンダーに出ていない時間は、予定が入っている時間です。</p></details>
-      <details><summary>日時の変更やキャンセルはできますか。</summary><p>できます。予約後に届く確認メールの中から変更・キャンセルしてください。</p></details>
+      <details><summary>日時の変更やキャンセルはできますか。</summary><p>できます。届いた招待メールに返信するか、<a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">公式LINE</a>から連絡してください。</p></details>
       <details><summary>確認メールが届きません。</summary><p>迷惑メールのフォルダを確認してください。それでも見つからないときは、<a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">公式LINE</a>から連絡してください。</p></details>
       <details><summary>当日、うまく入れないときは。</summary><p><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">公式LINE</a>から連絡してください。</p></details>
     </div>

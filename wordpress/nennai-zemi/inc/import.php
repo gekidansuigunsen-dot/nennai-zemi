@@ -58,6 +58,9 @@ add_action('admin_post_nz_key', function () {
 	if (!current_user_can('manage_options') || !check_admin_referer('nz_key')) wp_die('no');
 	$k = isset($_POST['key']) ? (string) wp_unslash($_POST['key']) : '';
 	if ($k !== '') update_option('nz_keyhash', hash('sha256', $k), false);
+	/* 前のサイト（Cloudflare）の合言葉をそのまま使うため、ハッシュ値を直接入れることもできる */
+	$h = isset($_POST['keyhash']) ? strtolower(trim((string) wp_unslash($_POST['keyhash']))) : '';
+	if (preg_match('/^[0-9a-f]{64}$/', $h)) update_option('nz_keyhash', $h, false);
 	wp_safe_redirect(admin_url('admin.php?page=nz-import'));
 	exit;
 });

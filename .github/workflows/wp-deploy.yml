@@ -55,7 +55,15 @@ jobs:
             git checkout -B wp-deploy "origin/$SEED"
           fi
           OLD=$(git rev-parse HEAD)
-          git merge --no-edit origin/main -m "Merge main into wp-deploy"
+          if ! git merge --no-edit origin/main -m "Merge main into wp-deploy"; then
+            # wordpress/ の外は main が正しいので、ぶつかったら main 側を取る（wordpress/ のぶつかりは止める）
+            BAD=$(git diff --name-only --diff-filter=U | grep '^wordpress/' || true)
+            if [ -n "$BAD" ]; then echo "::error::main とぶつかりました: $BAD"; exit 1; fi
+            for f in $(git diff --name-only --diff-filter=U); do
+              if git cat-file -e "origin/main:$f" 2>/dev/null; then git checkout origin/main -- "$f"; else git rm -q -f -- "$f"; fi
+            done
+            git commit --no-edit
+          fi
           if [ -n "${{ inputs.theme_branch }}" ]; then
             git fetch origin "${{ inputs.theme_branch }}"
             if ! git merge --no-edit FETCH_HEAD -m "Merge ${{ inputs.theme_branch }} into wp-deploy"; then

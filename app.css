@@ -728,6 +728,20 @@ a.t-head:hover .pg{transform:translateY(-4px)}
 .fd .jj-shelf+.fi{border-top:0}
 @media (min-width:1024px){.fd .jj-shelf{margin:8px 0;border:0;border-radius:26px}}
 
+/* 記事タブの分類：丸いボタン→文字だけの横並びタブ（選んでいるものは濃い文字＋下線。NewsPicksの上部を手本に。2026-12-10 RYO） */
+#chips{gap:0;margin:8px 12px 0;padding:0 6px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:18px 18px 0 0;border-bottom:1px solid rgba(20,23,31,.1)}
+#chips button{position:relative;padding:15px 12px 13px;border-radius:0;background:transparent;box-shadow:none;font-family:var(--f-min);font-size:.95rem;font-weight:600;letter-spacing:.06em;color:#8a8f98;cursor:pointer}
+#chips button.on{background:transparent;color:var(--ink)}
+#chips button.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;border-radius:2px;background:var(--ink)}
+.pane[data-tab="read"] .fd{margin-top:0;border-radius:0 0 18px 18px}
+@media (max-width:389px){#chips button{padding-left:9px;padding-right:9px;font-size:.9rem}}
+@media (min-width:1024px){
+#chips{margin:0;padding:0 24px;border-radius:24px 24px 0 0}
+#chips button{padding:20px 18px 18px;font-size:1.02rem}
+#chips button.on::after{left:14px;right:14px}
+.pane[data-tab="read"] .fd{border-radius:0 0 24px 24px}
+}
+
 /* 「いま読まれている記事」の横に記事の総数（2026-12-10）。見出しの右下に、さりげなく */
 .hm-rkh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:16px}
 .pane[data-tab="home"] .hm-rkh h2{margin-bottom:0;white-space:nowrap;min-width:0}

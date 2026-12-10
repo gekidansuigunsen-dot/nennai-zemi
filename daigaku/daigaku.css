@@ -220,3 +220,22 @@ footer{max-width:620px;margin:0 auto;padding:0 20px 24px;font-size:.78rem;color:
 }
 .el-k i.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0}
 .el-k{position:relative}
+
+/* 出願資格をiPhoneの1画面に収める（RYO 2026-12-11「タイルを1ページ内に」）：小さく、2列に詰め、補足は2行まで（押すと全文） */
+@media (max-width:759px){
+.el{margin-top:36px;padding-top:16px}
+.el h2{font-size:1.3rem}
+.el-l{margin-top:4px;font-size:.74rem;line-height:1.6}
+.el-l .lg{margin-top:4px;gap:4px 12px}.el-l .lg b{font-size:.68rem}.el-l .lg b::before{width:11px;height:11px;border-radius:3px}
+.el-g{margin:12px 0 0;font-size:.86rem;padding-left:8px;border-left-width:3px}
+.el-g+.el-t{margin-top:6px}
+.el-t{margin-top:10px;gap:6px;grid-auto-flow:row dense}
+.el-t li{padding:8px 10px 8px 12px;border-radius:10px;line-height:1.4}
+.el-t .rq{box-shadow:inset 3px 0 0 var(--c1)}
+.el-k{font-size:.64rem;gap:4px}.el-k svg{width:13px;height:13px}.el-k i{font-size:.56rem;padding:0 5px}
+.el-v{margin-top:2px;font-size:.9rem;line-height:1.35}
+.el-t .ck .el-v{font-size:.84rem}
+.el-n{margin-top:2px;font-size:.64rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.el-t li.op .el-n{display:block;-webkit-line-clamp:unset}
+.el-f{margin-top:8px;font-size:.66rem;line-height:1.6}
+}

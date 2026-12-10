@@ -189,7 +189,7 @@ b.k{font-weight:700;background:linear-gradient(transparent 62%,var(--y2) 62%)}
 .qs{list-style:none;margin:14px 0 0;padding:0;counter-reset:qq;border-top:1px solid var(--ink)}
 .qs li{counter-increment:qq;display:grid;grid-template-columns:2.2em 1fr;gap:0 10px;padding:12px 0;border-bottom:1px solid var(--rule);font-family:var(--mc);font-weight:700;font-size:16px;line-height:1.7}
 .qs li::before{content:counter(qq);font:800 20px/1.3 var(--num)}
-.qs li small{display:block;font-family:var(--jp);font-weight:400;font-size:13px;line-height:1.75;color:var(--sub);margin-top:4px}
+.qs li small{display:block;grid-column:2;font-family:var(--jp);font-weight:400;font-size:13px;line-height:1.75;color:var(--sub);margin-top:4px}
 
 /* 本 */
 .books{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--ink)}

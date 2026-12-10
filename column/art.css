@@ -227,3 +227,7 @@ b.k{font-weight:700;background:linear-gradient(transparent 62%,var(--y2) 62%)}
 @media (max-width:520px){
   .quiz .btns,.quiz .ans{margin-left:0}
 }
+.silk.por{margin:24px auto 8px;max-width:330px}
+.silk.por figcaption{padding:8px 0 0}
+.silk .cr{display:block;margin-top:3px;font-size:11px;color:var(--sub)}
+.silk .cr a{color:inherit}

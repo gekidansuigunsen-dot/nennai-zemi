@@ -78,6 +78,7 @@
   <!-- 学部 -->
   <section class="pane" data-tab="gakubu" data-title="遊ぶ">
     <div class="fd"><!-- 「遊ぶ」タブの入口。遊べるものが増えたら .play-g に1枚足す -->
+      <!-- 大学をさがす（目玉。/daigaku/find.js が描く、データは /daigaku/list.js） --><div id="dgf-home" style="min-height:380px;border-radius:24px;background:#14193a;margin:0 0 22px"></div>
       <div class="play-g">
         <button type="button" class="play-t" data-scroll="#gakubu-dict"><span class="im kd-st" id="kdtile"></span><span class="k" id="kdtilek">言葉の地図</span><b>キーワード辞典</b><small>言葉をたどって、となりの分野へ</small></button>
         <button type="button" class="play-t" data-scroll="#facn"><span class="im kd-st pt-art" id="pt-fac" style="--gA:#ffd36b;--gB:#ff7a59;--gC:#7ad6a8;--gD:#ff9ab8;--gBase:#e0644a"><span class="pt-cv"><img loading="lazy" src="/og/cover/keizai.jpg" alt=""><img loading="lazy" src="/og/cover/shinri.jpg" alt=""><img loading="lazy" src="/og/cover/kango.jpg" alt=""></span></span><span class="k">学部ごとに</span><b>学部別の攻略法</b><small>学ぶ中身・読む本・面接で聞かれること</small></button>
@@ -276,5 +277,6 @@
 <script src="/script.js?v=4"></script>
 <script src="/line.js"></script>
 <script src="/t.js?v=3" defer></script>
+<!--dgf--><script src="/daigaku/list.js?v=87a7bc3" defer></script><script src="/daigaku/find.js?v=c4d161a" defer></script><!--/dgf-->
 </body>
 </html>

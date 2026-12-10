@@ -1,6 +1,6 @@
 /* 大学をさがす（/daigaku/ の各ページの下）。データは /daigaku/list.js（window.NZ_DG）。nav.oth を置き換える。 */
 (function () {
-  var D = window.NZ_DG, nav = document.querySelector('nav.oth');
+  var D = window.NZ_DG, home = document.getElementById('dgf-home'), nav = home || document.querySelector('nav.oth');
   if (!D || !nav) return;
   var here = (location.pathname.match(/daigaku\/([^/.?#]+)/) || [])[1] || '';
   var LINE = 'https://lin.ee/QtevyPN';
@@ -39,6 +39,18 @@
   '.dgf-0{background:#fff;color:#111;border-radius:16px;padding:16px;margin-top:4px;font-size:.9rem;line-height:1.7}' +
   '.dgf-0 a{display:inline-block;margin-top:8px;background:#06c755;color:#fff;border-radius:999px;padding:9px 16px;text-decoration:none;font-weight:700}' +
   '.dgf-bk{display:block;margin-top:14px;color:#fff;font-size:.85rem;opacity:.85}' +
+  '.dgf.home{margin:0 0 22px;padding:24px 18px 20px;border-radius:24px;--c1:#14193a;--c2:#ff7a59;--c3:#3fc6d0;--c4:#ffd166;box-shadow:0 18px 40px -18px rgba(20,25,58,.55)}' +
+  '.dgf.home:before{width:260px;height:260px;right:-70px;top:-90px;opacity:.7}' +
+  '.dgf.home .dgf-g{position:absolute;inset:0;z-index:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")}' +
+  '.dgf.home .kk{display:flex;align-items:center;gap:8px}.dgf.home .kk em{font-style:normal;letter-spacing:.06em;font-family:inherit;font-size:.7rem;font-weight:700;background:var(--c4);color:#111;border-radius:999px;padding:2px 9px}' +
+  '.dgf.home h2{font-size:1.9rem;line-height:1.3;margin:6px 0 6px;letter-spacing:.02em}' +
+  '.dgf.home h2 span{background:linear-gradient(transparent 62%,rgba(255,209,102,.85) 62%);padding:0 2px}' +
+  '.dgf.home .dgf-ld{font-size:.88rem;line-height:1.7;opacity:.85;margin:0 0 16px}' +
+  '.dgf-gr{display:flex;gap:8px;overflow-x:auto;margin:12px -18px 0;padding:0 18px 2px;scrollbar-width:none}.dgf-gr::-webkit-scrollbar{display:none}' +
+  '.dgf-gr span{flex:none;font-size:.74rem;opacity:.7;align-self:center}' +
+  '.dgf-gr button{flex:none;border:0;background:var(--c4);color:#111;border-radius:10px;padding:7px 12px;font-size:.84rem;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}' +
+  '.dgf.home .dgf-bk{display:none}' +
+  '@media(min-width:900px){.dgf.home h2{font-size:2.3rem}.dgf-gr{margin:12px 0 0;padding:0;flex-wrap:wrap}}' +
   '@media(min-width:900px){.dgf{padding:34px 30px 28px}.dgf-ch{margin:14px 0 0;padding:0 0 4px;flex-wrap:wrap}.dgf-l{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -64,11 +76,16 @@
   }
   var chip = 'all', open = false;
   var sec = document.createElement('section');
-  sec.className = 'dgf'; sec.setAttribute('aria-label', '大学をさがす');
-  sec.innerHTML = '<p class="kk">FIND A UNIVERSITY</p><h2>大学をさがす</h2>' +
+  sec.className = 'dgf' + (home ? ' home' : ''); sec.setAttribute('aria-label', '大学をさがす');
+  if (home) sec.id = 'dgf-home';
+  var GR = ['早慶', 'GMARCH', '関関同立', '日東駒専', '産近甲龍', '大東亜帝国'];
+  sec.innerHTML = (home ? '<i class="dgf-g" aria-hidden="true"></i><p class="kk">FIND A UNIVERSITY<em>NEW</em></p><h2>志望校の入試を、<br><span>' + D.map(function (d) { return d.u; }).filter(function (u, i, a) { return a.indexOf(u) === i; }).length + '大学</span>から。</h2>' +
+      '<p class="dgf-ld">評定・英検・併願できるか。大学の要項で確かめた出願資格を、大学名ひとつで。</p>'
+    : '<p class="kk">FIND A UNIVERSITY</p><h2>大学をさがす</h2>') +
     '<div class="dgf-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
     '<input type="search" enterkeyhint="search" autocomplete="off" placeholder="大学名・学部・入試でさがす" aria-label="大学名・学部・入試でさがす">' +
     '<button type="button" class="dgf-x" aria-label="入力を消す" hidden>×</button></div>' +
+    (home ? '<div class="dgf-gr" role="group" aria-label="大学群でさがす"><span>大学群で</span>' + GR.map(function (g) { return '<button type="button" data-q="' + g + '">' + g + '</button>'; }).join('') + '</div>' : '') +
     '<div class="dgf-ch" role="group" aria-label="しぼりこみ">' + CH.map(function (c) {
       var n = D.filter(function (d) { return okC(d, c[0]); }).length;
       return '<button type="button" data-c="' + c[0] + '" aria-pressed="' + (c[0] === 'all') + '">' + c[1] + '<b>' + n + '</b></button>';
@@ -96,17 +113,21 @@
       });
     });
     x.hidden = !raw;
-    var lim = (!toks.length && chip === 'all' && !open) ? 8 : 999;
+    var lim = (!toks.length && chip === 'all' && !open) ? (home ? 3 : 8) : (home && !open ? 6 : 999);
     ul.innerHTML = hit.slice(0, lim).map(row).join('');
     more.hidden = hit.length <= lim; more.textContent = 'あと' + (hit.length - lim) + '件を見る';
     n.textContent = toks.length || chip !== 'all' ? hit.length + '件' + (raw ? '（「' + raw + '」）' : '') : '大学・入試のページ ' + D.length + '件（検索の多い順）';
     zero.hidden = !!hit.length;
     if (!hit.length) zero.innerHTML = '<b>「' + esc(raw || '') + '」</b>のページは、まだありません。<br>志望校・学部・入試に合わせた「攻略の手引き」なら、どの大学でも無料で作ってお渡しします。<br><a href="' + LINE + '" target="_blank" rel="noopener">LINEで手引きをもらう</a>';
   }
-  inp.addEventListener('input', draw);
+  inp.addEventListener('input', function () { open = false; draw(); });
   inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') inp.blur(); });
   x.addEventListener('click', function () { inp.value = ''; draw(); inp.focus(); });
   more.addEventListener('click', function () { open = true; draw(); });
+  if (home) sec.querySelector('.dgf-gr').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    inp.value = b.getAttribute('data-q'); open = false; draw();
+  });
   sec.querySelector('.dgf-ch').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     chip = b.getAttribute('data-c');

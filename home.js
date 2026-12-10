@@ -25,7 +25,7 @@
     '/gakubu/hoiku':['hoiku','学部別「こども・保育学部って何するところ？」',1],
     '/gakubu/yakugaku':['yakugaku','学部別「薬学部って何するところ？」',1],
     '/gakubu/shingaku':['shingaku','学部別「神学部って何するところ？」',1],
-    '/jiji/senkyo':['jiji-senkyo','時事解説「選挙制度編」',1],
+    '/jiji/senkyo':['column-senkyo','1票の重さは、住所で変わる',1],
     '/jiji/kodomo':['jiji-kodomo2','時事解説「子どもの貧困編」',1],
     '/jiji/jinko':['jiji-jinko2','時事解説「人口減少・少子化編」',1],
     '/jiji/kiko':['jiji-kiko','時事解説「気候の今をデータで知ろう」',1],
@@ -71,7 +71,7 @@
     if(L&&by[L.p]&&L.d>=10&&L.d<90){var c=document.getElementById('cont');c.innerHTML='<h2>前回の続きから<small>'+L.d+'%まで読みました</small></h2>'+item(L.p,true,9);c.hidden=false;}}catch(e){}
 
   // 記事：上の「ゼロから時事」の棚（見出しで /jiji/、表紙カードを横に並べる。新しい時事はここの先頭に足す）
-  var JJ=[['/jiji/senkyo','2026/12/10'],['/jiji/kodomo','2026/12/07'],['/jiji/gender','2026/12/06'],['/jiji/jinko','2026/12/06'],['/jiji/kiko','2026/12/03'],['/jiji/sensou','2026/11/29'],['/jiji/ai','2026/11/26']];
+  var JJ=[['/jiji/kodomo','2026/12/07'],['/jiji/gender','2026/12/06'],['/jiji/jinko','2026/12/06'],['/jiji/kiko','2026/12/03'],['/jiji/sensou','2026/11/29'],['/jiji/ai','2026/11/26']];
   var jrow=document.getElementById('jrow');
   if(jrow)jrow.innerHTML=JJ.filter(function(j){return by[j[0]];}).map(function(j){var p=j[0];return '<a class="nt-c" href="'+p+'"><img src="'+cover(p)+'" alt="" width="960" height="504" loading="lazy"><b>'+head(p).replace(/^時事解説「(.*)」$/,'$1')+'</b><small>'+by[p].m+'・'+j[1]+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></a>';}).join('')+'<a class="nt-c nt-more" href="/jiji/"><span>時事解説を<br>すべて見る</span></a>';
   // 記事：「新着記事」の棚（トップのカタログ catalog.js に載った日＝公開日。新しい記事はここの先頭に足す）
@@ -90,7 +90,7 @@
   if(hq){hq.textContent=HQ1[0];document.getElementById('hq1o').innerHTML=HQ1[1].map(function(o,i){return '<li><a href="/shindan?q1='+i+'"><span class="k">'+'abcd'[i]+'</span><span>'+o+'</span></a></li>';}).join('');}
   // 教養の扉・学部別のタイル：表紙を「物」として扇に重ねる
   function fan(ps){return ps.filter(function(p){return by[p];}).map(function(p,i){return '<a href="'+p+'" style="--i:'+i+'"><img src="'+cover(p)+'" alt="'+by[p].t+'" width="960" height="504" loading="lazy"></a>';}).join('');}
-  var hcol=document.getElementById('hcol');if(hcol)hcol.innerHTML=fan(['/column/russia','/column/genome','/column/hattatsu']);
+  var hcol=document.getElementById('hcol');if(hcol)hcol.innerHTML=fan(['/column/russia','/jiji/senkyo','/column/genome']);
   var hfac=document.getElementById('hfac');if(hfac)hfac.innerHTML=fan(['/gakubu/hou','/gakubu/keizai','/gakubu/shinri']);
   var hfn=document.getElementById('hfacn');if(hfn)hfn.innerHTML=FAC.map(function(x){return '<a href="'+x.p+'">'+x.t.split(' ')[0].replace(/学部$/,'')+'</a>';}).join('')+'<a class="all" href="/gakubu/">すべて →</a>';
   // 見た目の案（?look=b で紙面の案）

@@ -1,0 +1,233 @@
+/* 教養の扉「マルセル・デュシャンの開いた扉」現代アート入門
+   展示室の図録：美術館の白い壁の紙 × 墨 × シルクスクリーンの黄、一色。
+   作品の写真は載せない。各部屋は「壁のキャプション」と所蔵館へのリンクで見せる。
+   写真は黄と墨の2版刷り（網点）に落とし、スクロールに合わせて黄の版がずれる。文字にはかけない。
+   箱で囲まず、罫線と余白で組む。 */
+:root{
+  --wall:#f3f1ec;--wall2:#e9e6de;--ink:#161514;--sub:#5d5a54;--rule:#d5d1c6;
+  --y:#f2c300;--y2:#f8e27a;--gray:#9b978e;
+  --mc:"Noto Serif JP","Hiragino Mincho ProN",serif;
+  --jp:"Noto Sans JP",system-ui,sans-serif;
+  --num:"Archivo","Noto Sans JP",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--jp);font-size:16px;line-height:1.95;-webkit-text-size-adjust:100%}
+.page{background:var(--wall);max-width:780px}
+img{max-width:100%;display:block}
+a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;background:var(--y)}
+h1,h2,h3,h4,.mc{font-family:var(--mc);font-feature-settings:"palt" 1;letter-spacing:.01em}
+
+/* 表紙：古い木の扉に、のぞき穴が2つ */
+.cover{background:var(--ink);color:var(--wall)}
+.cover .issue{display:flex;justify-content:space-between;gap:12px;padding:14px 20px 10px;font:500 11px/1.5 var(--jp);letter-spacing:.08em;color:#c9c5bb;border-bottom:1px solid rgba(243,241,236,.25)}
+.cover .silk{margin:0}
+.cover .silk figcaption{color:#bdb9af;padding-top:10px}
+.cover .ttl{padding:22px 20px 26px}
+.cover h1{margin:0;font-weight:900;font-size:clamp(34px,10.4vw,64px);line-height:1.18;letter-spacing:-.01em}
+.cover h1 span{display:block}
+.cover h1 small{display:block;font-family:var(--jp);font-weight:700;font-size:13px;letter-spacing:.18em;margin-bottom:14px;color:var(--y)}
+.cover .sub{margin:16px 0 0;font-family:var(--mc);font-weight:700;font-size:16.5px;line-height:1.8}
+.cover .cap{margin:14px 0 0;font-size:12.5px;line-height:1.75;color:#bdb9af}
+
+.dekwrap{padding:24px 20px 8px}
+.dek{margin:0 0 1em;font-family:var(--mc);font-size:16.5px;line-height:2;font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin:16px 0 0;font:500 12px/1.6 var(--jp);color:var(--sub)}
+.meta span::before{content:"― ";color:var(--gray)}
+
+.promise{margin:22px 20px 4px;padding:12px 0 14px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.promise h2{margin:0 0 4px;font-size:15px;font-weight:700}
+.promise p{margin:.4em 0 0;font-size:14px;line-height:1.85}
+
+/* 館内案内（目次） */
+.index{margin:28px 20px 8px}
+.index h2{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--sub)}
+.index ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.index li{border-bottom:1px solid var(--rule)}
+.index a{display:grid;grid-template-columns:3.6em 1fr;gap:0 10px;align-items:baseline;padding:9px 0;text-decoration:none}
+.index .n{font:700 12px/1.4 var(--jp);color:var(--sub)}
+.index b{font-family:var(--mc);font-weight:700;font-size:15.5px;line-height:1.55;font-feature-settings:"palt" 1}
+.index b small{display:block;font-family:var(--jp);font-weight:400;font-size:12.5px;color:var(--sub)}
+
+/* 年表 */
+.tl{margin:30px 20px 0}
+.tl h2{margin:0 0 4px;font-size:18px;font-weight:900}
+.tl>p{margin:0 0 10px;font-size:13.5px;color:var(--sub)}
+.tl ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:3.4em 1fr;gap:0 12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.7}
+.tl li b{font:800 17px/1.4 var(--num);letter-spacing:-.01em}
+.tl li.now b{background:var(--y);padding:0 .15em;justify-self:start}
+
+/* 展示室 */
+.room{padding:8px 20px 10px}
+.rh{margin:46px 0 18px;padding-top:14px;border-top:10px solid var(--y)}
+.rh .rn{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;font:700 12.5px/1.4 var(--jp);letter-spacing:.12em;color:var(--sub)}
+.rh .rn .yr{font:700 14px/1.4 var(--num);letter-spacing:.02em;color:var(--ink)}
+.rh h2{margin:8px 0 0;font-weight:900;font-size:clamp(30px,8.6vw,50px);line-height:1.18;letter-spacing:-.01em}
+.rh .rs{margin:10px 0 0;font-family:var(--mc);font-weight:700;font-size:17px;line-height:1.6}
+.room h3{margin:34px 0 10px;font-size:19px;font-weight:900;line-height:1.5}
+.room p{margin:0 0 1.05em}
+.room p.lead{font-family:var(--mc);font-size:16.5px;font-weight:500;line-height:2}
+.note{font-size:13.5px;line-height:1.85;color:var(--sub)}
+b.k{font-weight:700;background:linear-gradient(transparent 62%,var(--y2) 62%)}
+
+/* 壁のキャプション */
+.wl{margin:22px 0 22px;padding:10px 0 2px;border-top:1px solid var(--ink);max-width:420px;font-size:13px;line-height:1.75}
+.wl .wk{margin:0 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--sub)}
+.wl dl{margin:0}
+.wl dt{font-family:var(--mc);font-weight:700;font-size:16px;line-height:1.5;font-feature-settings:"palt" 1;margin-top:8px}
+.wl dt:first-child{margin-top:0}
+.wl dd{margin:0;color:#3b3934}
+.wl dd a{font-weight:700}
+
+/* 引用 */
+.q{margin:22px 0;padding:12px 0 2px;border-top:1px solid var(--rule)}
+.q p{margin:0;font-family:var(--mc);font-size:17px;font-weight:700;line-height:1.8}
+.q cite{display:block;margin-top:6px;font-style:normal;font-size:12.5px;color:var(--sub);line-height:1.7}
+
+/* 2版刷りの写真 */
+.silk{position:relative;margin:26px -20px 6px}
+.silk .pl{position:relative;background:var(--wall)}
+.silk img{width:100%;height:auto;mix-blend-mode:multiply}
+.silk canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
+.silk.on canvas{opacity:1}
+.silk figcaption{padding:8px 20px 0;font-size:12px;line-height:1.7;color:var(--sub)}
+
+/* 図 */
+.fig{margin:28px 0 26px;padding:14px 0 14px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.fig .fk{margin:0 0 10px}
+.fig .fk b{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--sub)}
+.fig .fk span{display:block;font-family:var(--mc);font-weight:900;font-size:17px;line-height:1.5;font-feature-settings:"palt" 1}
+.fig figcaption{margin:12px 0 0;font-size:12.5px;line-height:1.75;color:var(--sub)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.btns button,.bt{appearance:none;border:1px solid var(--ink);background:transparent;color:var(--ink);font:700 13px/1.2 var(--jp);padding:10px 12px;border-radius:2px;cursor:pointer;text-align:left}
+.btns button[aria-pressed="true"],.bt[aria-pressed="true"]{background:var(--y);border-color:var(--ink)}
+.res{margin:12px 0 0;font-size:14.5px;line-height:1.85;min-height:3.7em}
+
+/* 図1：選ぶ */
+.pick{display:grid;grid-template-columns:1fr;gap:12px}
+.plinth{position:relative;min-height:140px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:16px 10px 0}
+.plinth .obj{font-family:var(--mc);font-weight:900;font-size:30px;line-height:1.3;text-align:center;transition:transform .35s}
+.plinth .obj small{display:block;font-family:var(--jp);font-weight:500;font-size:12px;color:var(--sub);margin-top:2px}
+.plinth .base{width:62%;height:16px;margin-top:10px;border:1px solid var(--ink);border-bottom:0;opacity:0;transition:opacity .3s}
+.plinth .floor{width:100%;border-top:1px solid var(--ink)}
+.plinth .sig{position:absolute;right:8px;top:10px;font:700 13px/1 var(--num);letter-spacing:.06em;opacity:0;transition:opacity .3s}
+.plinth.s-flip .obj{transform:rotate(-90deg)}
+.plinth.s-base .base,.plinth.s-sign .sig{opacity:1}
+.pick .btns button{flex:1 1 46%}
+
+/* 図2：見分けのつかない2つの箱 */
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.boxes svg{width:100%;height:auto;display:block}
+.boxes p{margin:6px 0 0;font-size:13px;font-weight:700;text-align:center}
+.unseen{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--rule)}
+.unseen li{padding:7px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.7;display:none}
+.unseen.show li{display:block}
+.unseen li b{font-family:var(--mc)}
+
+/* 図3：7000本 */
+#oaks{width:100%;height:auto;display:block;aspect-ratio:7/4;background:var(--wall)}
+.oakbar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px}
+.oakbar .yr{font:800 26px/1 var(--num)}
+.oakbar .ct{font:700 14px/1.4 var(--jp)}
+
+/* 図4：何倍になったか */
+.mult{margin:8px 0 0;padding:0;list-style:none}
+.mult li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.mult .lb{font-size:14px;font-weight:700;line-height:1.5}
+.mult .lb small{display:block;font-weight:400;font-size:12.5px;color:var(--sub)}
+.mult .track{position:relative;height:18px;margin-top:6px}
+.mult .track::before{content:"";position:absolute;left:0;right:0;top:8px;border-top:1px dotted var(--gray)}
+.mult .bar{position:absolute;left:0;top:4px;height:10px;background:var(--y);border:1px solid var(--ink)}
+.mult .bar.rng{background:repeating-linear-gradient(90deg,var(--y) 0 4px,var(--wall) 4px 6px)}
+.mult .x{position:absolute;top:-3px;transform:translateX(6px);font:800 14px/1 var(--num);white-space:nowrap}
+.axis{position:relative;height:20px;margin-top:6px;font:700 11px/1 var(--num);color:var(--sub)}
+.axis span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.axis span:first-child{transform:none}
+.axis span:last-child{transform:translateX(-100%)}
+
+/* 図5：平らにする */
+.flat{position:relative;height:250px;margin-top:6px}
+.flat .lyr{position:absolute;left:0;width:58%;padding:9px 10px;border:1px solid var(--ink);background:var(--wall);font-size:13.5px;font-weight:700;line-height:1.35;transition:top .25s,left .25s,width .25s}
+.flat .lyr small{display:block;font-weight:400;font-size:11.5px;color:var(--sub)}
+.flat .lyr.l1{background:var(--y)}
+.flat input{width:100%;margin:12px 0 0;accent-color:var(--ink)}
+.flatlab{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--sub)}
+
+/* 図6：額のなかのシュレッダー */
+.frame{position:relative;width:72%;max-width:300px;margin:6px auto 0;border:14px solid var(--ink);background:var(--wall);aspect-ratio:3/4}
+.frame .cv{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;text-align:center;font-family:var(--mc);font-weight:700;font-size:14px;color:var(--sub);padding:18% 10px 10px;background:var(--wall2)}
+.frame .strips{position:absolute;left:0;right:0;bottom:0;height:0;display:flex;overflow:visible}
+.frame .strips i{flex:1;height:0;background:var(--wall2);border-left:1px solid var(--rule);transition:height 1.6s cubic-bezier(.3,.1,.3,1),transform 1.6s}
+.frame.cut .cv{clip-path:inset(0 0 52% 0)}
+.frame.cut .strips{height:0}
+.frame.cut .strips i{height:150px}
+.frame.cut .strips i:nth-child(odd){transform:translateY(4px)}
+.frame .mech{position:absolute;left:-14px;right:-14px;bottom:-14px;height:14px;background:var(--ink)}
+.shredwrap{padding-bottom:150px;position:relative}
+.shredwrap .frame{z-index:1}
+
+/* 最後の部屋：これはアート？ */
+.quiz{list-style:none;margin:16px 0 0;padding:0;counter-reset:q;border-top:1px solid var(--ink)}
+.quiz>li{counter-increment:q;padding:14px 0 14px;border-bottom:1px solid var(--rule)}
+.quiz .qt{display:grid;grid-template-columns:2.2em 1fr;gap:0 10px}
+.quiz .qt::before{content:counter(q);font:800 22px/1.2 var(--num)}
+.quiz .qt b{font-family:var(--mc);font-size:16px;line-height:1.65;font-feature-settings:"palt" 1}
+.quiz .qt small{display:block;font-size:12.5px;color:var(--sub);line-height:1.7}
+.quiz .btns{margin-left:calc(2.2em + 10px)}
+.quiz .ans{display:none;margin:10px 0 0 calc(2.2em + 10px);font-size:13.5px;line-height:1.8;padding-top:8px;border-top:1px dotted var(--gray)}
+.quiz li.done .ans{display:block}
+.score{margin:16px 0 0;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.score .row{display:flex;gap:3px;margin:0 0 10px}
+.score .row span{flex:1;height:14px;border:1px solid var(--ink);background:transparent}
+.score .row span.a{background:var(--y)}
+.score .row span.n{background:var(--ink)}
+.score .row span.m{background:repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 5px)}
+.score p{margin:0;font-size:14.5px;line-height:1.85}
+
+/* 問い */
+.qs{list-style:none;margin:14px 0 0;padding:0;counter-reset:qq;border-top:1px solid var(--ink)}
+.qs li{counter-increment:qq;display:grid;grid-template-columns:2.2em 1fr;gap:0 10px;padding:12px 0;border-bottom:1px solid var(--rule);font-family:var(--mc);font-weight:700;font-size:16px;line-height:1.7}
+.qs li::before{content:counter(qq);font:800 20px/1.3 var(--num)}
+.qs li small{display:block;grid-column:2;font-family:var(--jp);font-weight:400;font-size:13px;line-height:1.75;color:var(--sub);margin-top:4px}
+
+/* 本 */
+.books{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--ink)}
+.books li{padding:12px 0 14px;border-bottom:1px solid var(--rule)}
+.books b{display:block;font-family:var(--mc);font-size:16.5px;line-height:1.6;font-feature-settings:"palt" 1}
+.books small{display:block;font-size:12.5px;color:var(--sub);margin:2px 0 6px}
+.books p{margin:0 0 8px;font-size:14.5px;line-height:1.85}
+.books a.am{display:inline-block;font-size:13px;font-weight:700;padding:7px 10px;border:1px solid var(--ink);border-radius:2px;text-decoration:none}
+
+/* 出典 */
+.sources{padding:34px 20px 20px;font-size:13px;line-height:1.8}
+.sources h2{margin:0 0 8px;font-size:16px;padding-top:10px;border-top:2px solid var(--ink)}
+.sources ol{margin:0;padding-left:1.4em}
+.sources li{margin:0 0 6px;overflow-wrap:anywhere}
+.sources>p{color:var(--sub);margin:14px 0 0}
+.backs{padding:6px 20px 24px}
+.btn.ghost{display:inline-block;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--ink)}
+
+.close{margin:36px 20px 0;padding:18px 0 4px;border-top:2px solid var(--ink)}
+.close p{margin:0 0 1em}
+
+.end{padding:28px 20px 30px;font-size:13px;line-height:1.9;border-top:1px solid var(--rule)}
+.end b{display:block;font-family:var(--mc);font-size:15px}
+.end .sitelinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0}
+
+@media (min-width:721px){
+  .cover .issue,.cover .ttl,.dekwrap,.room,.sources,.backs,.end{padding-left:48px;padding-right:48px}
+  .promise,.index,.close,.tl{margin-left:48px;margin-right:48px}
+  .silk{margin-left:-48px;margin-right:-48px}
+  .silk figcaption{padding-left:48px;padding-right:48px}
+  .pick{grid-template-columns:1fr 1fr;align-items:end}
+  body{font-size:16.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:520px){
+  .quiz .btns,.quiz .ans{margin-left:0}
+}
+.silk.por{margin:24px auto 8px;max-width:330px}
+.silk.por figcaption{padding:8px 0 0}
+.silk .cr{display:block;margin-top:3px;font-size:11px;color:var(--sub)}
+.silk .cr a{color:inherit}

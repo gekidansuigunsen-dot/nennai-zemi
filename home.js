@@ -114,6 +114,7 @@
   var chips=document.getElementById('chips'),feed=document.getElementById('feed');
   chips.innerHTML=C.map(function(c){return '<button data-c="'+c[0]+'">'+c[1]+'</button>';}).join('');
   function render(){[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.getAttribute('data-c')===cur);});
+    var ctr=function(){var on=chips.querySelector('.on');if(on&&chips.scrollWidth>chips.clientWidth)chips.scrollLeft=Math.max(0,on.offsetLeft-(chips.clientWidth-on.offsetWidth)/2);};ctr();setTimeout(ctr,60);
     var jb=document.getElementById('jb');if(jb){jb.hidden=true;if(jb.parentNode)jb.parentNode.removeChild(jb);}window.NZ_JB=window.NZ_JB||jb;
     var nb=document.getElementById('nb');if(nb){nb.hidden=true;if(nb.parentNode)nb.parentNode.removeChild(nb);}window.NZ_NB=window.NZ_NB||nb;
     if(cur==='note'){renderNote();return;}

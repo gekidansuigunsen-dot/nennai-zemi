@@ -9,6 +9,7 @@ window.NZ = [
   { p: '/giho/fukugan', t: '知的複眼思考法', h: '「ひとつの正解」を探す頭を、やめる。問いを立てる考え方。', m: '約17分', c: 'column', th: 'giho-fukugan', q: '「ひとつの正解」を探す頭を、やめる。', tg: 'kangaeru,hanasu' },
   { p: '/giho/interview', t: 'インタビューの技法', h: '調べればわかることは聞かない。探究や活動実績に効く聞き方。', m: '約7分', c: 'giho', th: 'giho-interview', q: '調べればわかることは、聞かない。', tg: 'hanasu,kangaeru' },
   { p: '/jiji/ai', t: 'AIのニュースが止まらない', h: 'リーマン予想の証明からAI楽曲の削除まで。11月の6本を図解で。', m: '約11分', c: 'jiji', th: 'jiji', q: 'AIのニュースが、止まらない。', tg: 'ai,seido' },
+  { p: '/jiji/senkyo', t: '1票の重さは、住所で変わる', h: '格差2.10倍、参院は3.13倍で違憲状態、得票49%で議席86%、定数31削減。選挙のしくみを図解で。', m: '約18分', c: 'jiji', th: 'jiji-senkyo', q: '1票の重さは、住所で変わる。', tg: 'seido,kangaeru' },
   { p: '/jiji/kodomo', t: '子どもの貧困は、見えにくい', h: '9人に1人、自殺538人、不登校35.9万人、ヤングケアラー。6本を図解で。', m: '約16分', c: 'jiji', th: 'jiji-kodomo2', q: '子どもの貧困は、見えにくい。', tg: 'kodomo,kokoro,seido' },
   { p: '/jiji/jinko', t: '人口減少は、もう始まっている', h: '赤ちゃん67万人、5年で309万人減。人口のニュース6本を図解で。', m: '約15分', c: 'jiji', th: 'jiji-jinko2', q: '人口減少は、もう始まっている。', tg: 'kodomo,keizai,kankyo' },
   { p: '/jiji/gender', t: 'ジェンダーは、全員の話', h: '名字・給料・結婚・女子枠。6つのニュースを、数字と図で読む。', m: '約14分', c: 'jiji', th: 'jiji-gender', q: 'ジェンダーは、全員の話。', tg: 'tayou,seido,keizai' },

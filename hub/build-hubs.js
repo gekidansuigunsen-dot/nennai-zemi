@@ -92,7 +92,7 @@ const foot = name => `${author}
 <script src="/t.js?v=2" defer></script>
 <script src="/tabbar.js?v=4" defer></script>
 <script src="/kw/data.js?v=4" defer></script>
-<script src="/kw/cols.js?v=13" defer></script>
+<script src="/kw/cols.js?v=14" defer></script>
 <script src="/kw/colink.js?v=6" defer></script>
 <script src="/kw/inline.js?v=3" defer></script>
 </body>

@@ -53,12 +53,12 @@
   '.dgf-gr{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 0}' +
   '.dgf.home .dgf-gr button,.dgf.home .dgf-ch button{flex:none;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.42);font:inherit;font-size:.8rem;font-weight:600;color:#fff;letter-spacing:.04em;cursor:pointer}' +
   '.dgf.home .dgf-gr button[aria-pressed=true],.dgf.home .dgf-ch button[aria-pressed=true]{background:#fff;color:var(--b);border-color:#fff}' +
-  '.dgf.home .dgf-ch{margin:16px 0 0;padding:0 0 2px;flex-wrap:wrap;justify-content:center}.dgf.home .dgf-ch b{opacity:.7}' +
+  '.dgf.home .dgf-ch{margin:10px 0 0;padding:0 0 2px;flex-wrap:wrap;justify-content:center;gap:8px}.dgf.home .dgf-ch b{opacity:.7}.dgf.home .dgf-ch button{border-style:dashed}.dgf.home .dgf-ch button[aria-pressed=true]{border-style:solid}' +
   '.dgf-ex>p,.dgf.home .dgf-n{margin:24px 0 10px;font-size:.74rem;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.85);text-align:center;opacity:1}' +
   '.dgf-rw,.dgf.home .dgf-l a{display:block;margin:0 0 10px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-decoration:none;line-height:1.5}' +
   '.dgf-rw:hover,.dgf-rw:active,.dgf.home .dgf-l a:hover{background:rgba(255,255,255,.3)}' +
   '.dgf.home .dgf-l{gap:0}.dgf.home .dgf-l li{list-style:none}' +
-  '.dgf.home .dgf-ic,.dgf.home .dgf-l a>i,.dgf.home .dgf-ch{display:none!important}' +
+  '.dgf.home .dgf-ic,.dgf.home .dgf-l a>i,.dgf.home .dgf-ch button[data-c=all],.dgf.home .dgf-ch button[data-c=関東],.dgf.home .dgf-ch button[data-c=中部],.dgf.home .dgf-ch button[data-c=関西],.dgf.home .dgf-ch button[data-c=そのほか],.t-dgp-b .dgf-ch{display:none!important}' +
   '.dgf-rw b,.dgf.home .dgf-u{display:block;font-family:var(--f-min,serif);font-size:1.08rem;font-weight:600;letter-spacing:.04em}' +
   '.dgf-rw small,.dgf.home .dgf-m{display:block;font-size:.74rem;color:rgba(255,255,255,.85);opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
   '.dgf-tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}' +
@@ -71,7 +71,7 @@
   '.dgf.home .dgf-0{background:rgba(255,255,255,.94);color:#222}' +
   '.dgf.home .dgf-bk{display:none}' +
   '.dgf-all{display:block;margin:18px auto 0;padding:12px 22px;border:0;border-radius:999px;background:#fff;color:#14171f;font:inherit;font-size:.86rem;font-weight:700;letter-spacing:.06em;cursor:pointer}' +
-  '.dgf.home:not(.q) .dgf-ch,.dgf.home:not(.q) .dgf-n,.dgf.home:not(.q) .dgf-l,.dgf.home:not(.q) .dgf-more{display:none}.dgf.home.q .dgf-ex,.dgf.home.q .dgf-all{display:none}' +
+  '.dgf.home:not(.q) .dgf-n,.dgf.home:not(.q) .dgf-l,.dgf.home:not(.q) .dgf-more{display:none}.dgf.home.q .dgf-ex,.dgf.home.q .dgf-all{display:none}' +
   '.t-dg .pg-lens{animation:pgDg 5s ease-in-out infinite}@keyframes pgDg{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,-44px)}}' +
   '.pt-dg-w{grid-column:1/-1}.pt-dg-w .im{aspect-ratio:2/1}' +
   '.pt-sr{position:absolute;left:7%;right:7%;top:12%;bottom:12%;display:flex;flex-direction:column;gap:2.2cqw;padding:3.4cqw 3.6cqw;border-radius:3.4cqw;background:rgba(255,255,255,.94);color:#3a1028;box-shadow:0 3cqw 6cqw -2cqw rgba(60,0,30,.5);text-align:left}' +
@@ -179,11 +179,11 @@
     '<input type="search" enterkeyhint="search" autocomplete="off" placeholder="大学名・学部・入試でさがす" aria-label="大学名・学部・入試でさがす">' +
     '<button type="button" class="dgf-x" aria-label="入力を消す" hidden>×</button></div>' +
     (home ? '<div class="dgf-gr" role="group" aria-label="大学群でさがす">' + GR.map(function (g) { return '<button type="button" data-q="' + g + '">' + g + '</button>'; }).join('') + '</div>' : '') +
-    (home ? '<div class="dgf-ex"><p>たとえば、こんなふうに</p>' + EX + '</div>' : '') +
     '<div class="dgf-ch" role="group" aria-label="しぼりこみ">' + CH.map(function (c) {
       var n = D.filter(function (d) { return okC(d, c[0]); }).length;
       return '<button type="button" data-c="' + c[0] + '" aria-pressed="' + (c[0] === 'all') + '">' + c[1] + '<b>' + n + '</b></button>';
     }).join('') + '</div>' +
+    (home ? '<div class="dgf-ex"><p>たとえば、こんなふうに</p>' + EX + '</div>' : '') +
     '<p class="dgf-n" aria-live="polite"></p><ul class="dgf-l"></ul><button type="button" class="dgf-more" hidden></button>' +
     (home ? '<button type="button" class="dgf-all">すべての大学・入試を見る（' + D.length + '件）</button>' : '') +
     '<div class="dgf-0" hidden></div><a class="dgf-bk" href="/hondana/">攻略の手引き 本棚（大学・学部ごとの手引き）を見る →</a>';
@@ -229,8 +229,8 @@
   });
   sec.querySelector('.dgf-ch').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    chip = b.getAttribute('data-c');
-    sec.querySelectorAll('.dgf-ch button').forEach(function (z) { z.setAttribute('aria-pressed', z === b); });
+    chip = (home && chip === b.getAttribute('data-c')) ? 'all' : b.getAttribute('data-c');
+    sec.querySelectorAll('.dgf-ch button').forEach(function (z) { z.setAttribute('aria-pressed', z.getAttribute('data-c') === chip); });
     draw();
   });
   draw();

@@ -2,7 +2,7 @@
 新しいページを足したあとに `python3 .github/scripts/pwa_head.py` を実行すれば、足りないページに入る。"""
 import os, re, subprocess, sys
 
-LINE = ('<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">'
+LINE = ('<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/img/pwa/apple-touch-icon.png">'
         '<meta name="apple-mobile-web-app-title" content="まるごとゼミ"><meta name="apple-mobile-web-app-capable" content="yes">'
         '<meta name="mobile-web-app-capable" content="yes">'
         '<script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script>')

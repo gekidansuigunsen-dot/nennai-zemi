@@ -151,7 +151,8 @@ h1{font-size:24px;font-weight:600;letter-spacing:.08em;margin:2px 0 2px}
       <ul class="rows" id="topTabs"></ul>
       <h3>ホームの「いま読まれている記事」</h3>
       <ul class="rows" id="navPop"></ul>
-      <h3>ホームの「あなたは、いまどれ？」</h3>
+      <h3>ホームのタイル・大学検索などから開かれたページ</h3>
+      <p class="cap" style="margin:-4px 0 8px;font-size:.8rem;opacity:.7">診断・辞典・教養の扉・学部別のタイル、大学をさがす、INDEXの1行から押された先です。12月10日より前は、前のホームの「あなたは、いまどれ？」の数も含みます。</p>
       <ul class="rows" id="navGuide"></ul>
       <h3>記事タブの一覧から開かれた記事</h3>
       <ul class="rows" id="navFeed"></ul>
@@ -338,7 +339,7 @@ h1{font-size:24px;font-weight:600;letter-spacing:.08em;margin:2px 0 2px}
     (d.tabs || []).forEach(function(x){ TB[x.target] = x; });
     var tl = order.filter(function(k){ return TB[k]; }).map(function(k){ return {name: TAB[k], v: TB[k].visits, n: TB[k].n}; });
     rows($('topTabs'), tl, tl.length ? Math.max.apply(null, tl.map(function(r){return r.v})) : 0, function(r){ return '<b>' + fmtN(r.v) + '</b> 人（' + fmtN(r.n) + '回）'; });
-    navList2(['guide'], 'navGuide', function(r){ var h = (r.target.match(/#.*/) || [''])[0]; return GUIDE[h] || pageName(r.target); });
+    navList2(['guide'], 'navGuide', function(r){ var h = (r.target.match(/#.*/) || [''])[0]; var NG = {'/#jiten':'キーワード辞典（遊ぶタブ）','/#column':'教養の扉（記事の一覧）','/#daigaku':'大学別（記事の一覧）'}; return NG[r.target] || GUIDE[h] || pageName(r.target); });
 
     var kw = d.kw || {zero: [], top: []};
     var kz = kw.zero.map(function(x){ return {name: x.q, v: x.c}; });

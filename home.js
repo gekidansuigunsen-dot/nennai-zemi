@@ -187,9 +187,12 @@
     +'<a class="fsoon-end" href="/shindan"><i>NEXT</i><b>あなたの学部は、どれ？</b><span>16問で、25の学部系統から向いている学部がわかります</span><u>学部診断へ →</u></a>';
   // 学部タブ：最初の FOLD 枚だけ見せて、残りは折りたたむ（下に辞典を置くため）
   var FOLD=8;
-  var fg=FAC.map(function(f){var r=seen.indexOf(f.p)>=0;return '<a href="'+f.p+'"><img src="/og/cover/'+f.th+'.jpg" alt="" width="960" height="504" loading="lazy"><b>'+f.t+'</b><small>'+f.m+(r?'・読んだ':'')+'</small></a>';}).join('');
+  // 学部診断をした人には、その人の1〜3位の学部を先頭に（shindan.html が nz_shindan に覚える。2026-12-11 RYO「全部やって」）
+  var SD=[];try{SD=JSON.parse(localStorage.getItem('nz_shindan')||'[]')||[];}catch(e){}
+  var FA=FAC.slice();if(SD.length){FA.sort(function(a,b){var x=SD.indexOf(a.p),y=SD.indexOf(b.p);return (x<0?99:x)-(y<0?99:y);});}
+  var fg=FA.map(function(f){var r=seen.indexOf(f.p)>=0,sd=SD.indexOf(f.p);return '<a href="'+f.p+'"><img src="/og/cover/'+f.th+'.jpg" alt="" width="960" height="504" loading="lazy"><b>'+f.t+'</b><small>'+(sd>=0?'診断'+(sd+1)+'位・':'')+f.m+(r?'・読んだ':'')+'</small></a>';}).join('');
   var fac=document.getElementById('fac');fac.innerHTML=fg+fs;fac.classList.add('fold');document.getElementById('fac2').innerHTML=fh;
-  var rest=FAC.slice(FOLD),fb=document.getElementById('ffold');
+  var rest=FA.slice(FOLD),fb=document.getElementById('ffold');
   if(fb){var lab='<span class="ff-th">'+rest.slice(0,3).map(function(f){return '<img src="/og/cover/'+f.th+'.jpg" alt="" width="960" height="504" loading="lazy">';}).join('')+'</span><span class="ff-t"><b>あと'+rest.length+'学部を見る</b><small>'+rest.map(function(f){return f.t.split(' ')[0].replace(/学部$/,'');}).slice(0,3).join('・')+' など'+(FSOON.length?'＋準備中'+FSOON.length+'学部':'')+'</small></span><span class="ff-a" aria-hidden="true">▼</span>';
     fb.innerHTML=lab;fb.setAttribute('aria-expanded','false');
     fb.addEventListener('click',function(){var open=fac.classList.toggle('fold')===false;fb.setAttribute('aria-expanded',open?'true':'false');fb.classList.toggle('open',open);

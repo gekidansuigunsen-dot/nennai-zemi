@@ -95,16 +95,32 @@ p{overflow-wrap:anywhere}
 .buy a.un{background:#000;color:#fff}
 .buy small{flex-basis:100%;font-size:11.5px;color:var(--sub);line-height:1.6}
 
+/* 本の表紙（Amazonの商品画像）。紙の上に置いた本のように、白い縁と細い影 */
+.wk-h .mid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:end}
+a.cv{display:block;width:84px;line-height:0;background:#fff;padding:3px;box-shadow:0 1px 0 rgba(23,24,27,.25),0 6px 14px -8px rgba(23,24,27,.45);transform:rotate(1.2deg);margin:14px 2px 0 0}
+a.cv img{width:100%;height:auto;display:block}
+a.cv.none{display:none}
+.books li.hb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:start}
+.books li.hb a.cv{margin:4px 0 0;transform:rotate(-1deg)}
+.books li.hb a.cv.none+div{grid-column:1/-1}
+
 /* 図：書かれた年と物語の年 */
 .fig{margin:26px 0 8px;padding:16px 0 4px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
 .fig .ft{margin:0 0 4px;font:700 15px/1.6 var(--mc);font-feature-settings:"palt" 1}
 .fig .fs{margin:0 0 10px;font-size:13px;line-height:1.75;color:var(--sub)}
-.fig svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto}
-.fig .key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 8px;font-size:12.5px;line-height:1.6}
-.fig .key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.fig .key i.a{background:var(--ink)}
-.fig .key i.b{background:var(--paper);border:2px solid var(--ink)}
-.fig .key i.c{background:var(--red)}
+.slip{list-style:none;margin:12px 0 10px;padding:0 14px 6px;background:var(--card);border-top:2px solid var(--red)}
+.slip li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:0 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--blue)}
+.slip li.hd{padding:8px 0 6px;font:700 11.5px/1.4 var(--jp);color:var(--sub);letter-spacing:.08em;border-bottom:1px solid var(--ink)}
+.slip .st{text-align:center}
+.slip .st b{display:inline-block;font:700 19px/1.15 var(--tw);letter-spacing:.02em;padding:5px 8px 4px;color:var(--ink)}
+.slip li.p .st b{color:var(--red);border:2px solid var(--red);border-radius:5px;transform:rotate(-5deg);opacity:.9;mix-blend-mode:multiply;font-size:16px;padding:4px 6px 3px}
+@media(min-width:721px){.slip li{grid-template-columns:7em minmax(0,1fr);gap:0 20px}.slip .wt a{font-size:18px}.slip .st b{font-size:21px}.slip li.p .st b{font-size:19px}}
+.slip li.p:nth-child(odd) .st b{transform:rotate(3deg)}
+.slip .wt a{font:700 15.5px/1.45 var(--mc);font-feature-settings:"palt" 1;text-decoration:none;border-bottom:1px solid var(--rule)}
+.slip .wt small{display:block;margin-top:3px;font-size:12.5px;line-height:1.6;color:var(--sub)}
+.slip li.now{display:block;position:relative;padding:14px 0;border-bottom:0;text-align:center}
+.slip li.now::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--red)}
+.slip li.now span{position:relative;background:var(--card);padding:0 10px;font:700 13px/1 var(--tw);color:var(--red);letter-spacing:.04em}
 
 /* 学部から選ぶ */
 .pick .tabs{display:flex;flex-wrap:wrap;gap:0 18px;margin:6px 0 0;padding:0;border-bottom:1px solid var(--rule)}
@@ -165,6 +181,7 @@ p{overflow-wrap:anywhere}
   .wk .wk-b{grid-column:1;grid-row:2}
   .wk.nop .wk-b{grid-column:1/-1}
   .wk-h{padding:18px 22px 50px}
+  a.cv{width:112px}
 }
 @media (max-width:360px){
   .cover .ttl{margin-left:12px;margin-right:12px;padding-left:14px;padding-right:14px}

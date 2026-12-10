@@ -1,7 +1,7 @@
 /* 大学をさがす（/daigaku/ の各ページの下）。データは /daigaku/list.js（window.NZ_DG）。nav.oth を置き換える。 */
 (function () {
-  var D = window.NZ_DG, nav = document.querySelector('nav.oth');
-  if (!D || !nav) return;
+  var D = window.NZ_DG, homes = [].slice.call(document.querySelectorAll('.dgf-mount')), oth = document.querySelector('nav.oth');
+  if (!D || (!homes.length && !oth)) return;
   var here = (location.pathname.match(/daigaku\/([^/.?#]+)/) || [])[1] || '';
   var LINE = 'https://lin.ee/QtevyPN';
   var css = '' +
@@ -39,6 +39,47 @@
   '.dgf-0{background:#fff;color:#111;border-radius:16px;padding:16px;margin-top:4px;font-size:.9rem;line-height:1.7}' +
   '.dgf-0 a{display:inline-block;margin-top:8px;background:#06c755;color:#fff;border-radius:999px;padding:9px 16px;text-decoration:none;font-weight:700}' +
   '.dgf-bk{display:block;margin-top:14px;color:#fff;font-size:.85rem;opacity:.85}' +
+  /* ホーム・遊ぶ：サイトの目玉タイル（.tile）と同じ面に載せる */
+  '.c5{--b:#7d1d4c;--x1:#ff4f8b;--x2:#ffb14a;--x3:#ff8fc4;--x4:#7a5cff;--x5:#e0306a}' +
+  '.t-dg .t-head{padding-bottom:0}' +
+  '.dgf.home{margin:0;padding:0;background:none;color:#fff;border-radius:0;overflow:visible;text-align:left;max-width:560px;margin:0 auto}' +
+  '.dgf.home:before,.dgf.home:after{display:none}' +
+  '.dgf.home .dgf-box{background:#fff;border-radius:999px;box-shadow:0 10px 26px -8px rgba(40,0,30,.45);padding:0 8px 0 18px}' +
+  '.dgf.home .dgf-box svg{color:var(--b)}' +
+  '.dgf.home .dgf-box input{padding:15px 0}' +
+  '.dgf-gr{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 0}' +
+  '.dgf.home .dgf-gr button,.dgf.home .dgf-ch button{flex:none;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.42);font:inherit;font-size:.8rem;font-weight:600;color:#fff;letter-spacing:.04em;cursor:pointer}' +
+  '.dgf.home .dgf-gr button[aria-pressed=true],.dgf.home .dgf-ch button[aria-pressed=true]{background:#fff;color:var(--b);border-color:#fff}' +
+  '.dgf.home .dgf-ch{margin:16px 0 0;padding:0 0 2px;flex-wrap:wrap;justify-content:center}.dgf.home .dgf-ch b{opacity:.7}' +
+  '.dgf-ex>p,.dgf.home .dgf-n{margin:24px 0 10px;font-size:.74rem;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.85);text-align:center;opacity:1}' +
+  '.dgf-rw,.dgf.home .dgf-l a{display:block;margin:0 0 10px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-decoration:none;line-height:1.5}' +
+  '.dgf-rw:hover,.dgf-rw:active,.dgf.home .dgf-l a:hover{background:rgba(255,255,255,.3)}' +
+  '.dgf.home .dgf-l{gap:0}.dgf.home .dgf-l li{list-style:none}' +
+  '.dgf.home .dgf-ic,.dgf.home .dgf-l a>i,.dgf.home .dgf-ch{display:none!important}' +
+  '.dgf-rw b,.dgf.home .dgf-u{display:block;font-family:var(--f-min,serif);font-size:1.08rem;font-weight:600;letter-spacing:.04em}' +
+  '.dgf-rw small,.dgf.home .dgf-m{display:block;font-size:.74rem;color:rgba(255,255,255,.85);opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+  '.dgf-tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}' +
+  '.dgf-tg span{font-size:.74rem;line-height:1.3;padding:5px 10px;border-radius:999px;background:#fff;color:var(--b);font-weight:700}' +
+  '.dgf-tg span i{font-style:normal;font-weight:500;opacity:.7;margin-right:5px}' +
+  '.dgf-tg span.no{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}' +
+  '.dgf-tg span.ck{background:none;color:rgba(255,255,255,.85);border:1px dashed rgba(255,255,255,.6)}' +
+  '.dgf.home .dgf-p{margin-top:8px}.dgf.home .dgf-p em{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}.dgf.home .dgf-p em.rq,.dgf.home .dgf-p em.no{background:#fff;color:var(--b);border-color:#fff}' +
+  '.dgf.home .dgf-more{border:1px solid rgba(255,255,255,.8);color:#fff;margin-top:4px;font-weight:700}' +
+  '.dgf.home .dgf-0{background:rgba(255,255,255,.94);color:#222}' +
+  '.dgf.home .dgf-bk{display:none}' +
+  '.dgf-all{display:block;margin:18px auto 0;padding:12px 22px;border:0;border-radius:999px;background:#fff;color:#14171f;font:inherit;font-size:.86rem;font-weight:700;letter-spacing:.06em;cursor:pointer}' +
+  '.dgf.home:not(.q) .dgf-ch,.dgf.home:not(.q) .dgf-n,.dgf.home:not(.q) .dgf-l,.dgf.home:not(.q) .dgf-more{display:none}.dgf.home.q .dgf-ex,.dgf.home.q .dgf-all{display:none}' +
+  '.t-dg .pg-lens{animation:pgDg 5s ease-in-out infinite}@keyframes pgDg{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,-44px)}}' +
+  '.pt-dg-w{grid-column:1/-1}.pt-dg-w .im{aspect-ratio:2/1}' +
+  '.pt-sr{position:absolute;left:7%;right:7%;top:12%;bottom:12%;display:flex;flex-direction:column;gap:2.2cqw;padding:3.4cqw 3.6cqw;border-radius:3.4cqw;background:rgba(255,255,255,.94);color:#3a1028;box-shadow:0 3cqw 6cqw -2cqw rgba(60,0,30,.5);text-align:left}' +
+  '.pt-sq{display:flex;align-items:center;gap:1.6cqw;padding:1.6cqw 2.6cqw;border-radius:99px;background:#f4eef1;font-size:3.2cqw;font-weight:700}.pt-sq svg{width:3.4cqw;height:3.4cqw;flex:none}.pt-sq em{font-style:normal;border-right:.4cqw solid #7d1d4c;padding-right:.4cqw;animation:ptCar 1s step-end infinite}' +
+  '@keyframes ptCar{50%{border-color:transparent}}' +
+  '.pt-sl{display:flex;align-items:center;gap:1.4cqw;flex-wrap:nowrap;overflow:hidden;padding:1.2cqw 0;border-top:1px solid #eee}' +
+  '.pt-sl b{font-family:var(--f-min,serif);font-size:3.4cqw;font-weight:600;flex:none;margin-right:1cqw}' +
+  '.pt-sl span{flex:none;font-size:2.5cqw;padding:.6cqw 1.8cqw;border-radius:99px;background:#7d1d4c;color:#fff;font-weight:700}.pt-sl span.no{background:#eee;color:#777}' +
+  '.t-dgw[hidden]{display:none}.t-dgw{margin:0 0 30px}' +
+  '@media(min-width:1024px){.pt-dg-w{grid-column:span 2}}' +
+  '.dgf.home{padding:0!important}.dgf.home .dgf-l{grid-template-columns:minmax(0,1fr)!important}' +
   '@media(min-width:900px){.dgf{padding:34px 30px 28px}.dgf-ch{margin:14px 0 0;padding:0 0 4px;flex-wrap:wrap}.dgf-l{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -62,24 +103,59 @@
     if (c === 'heigan') return d.p.some(function (p) { return p[1].indexOf('併願できる') === 0; });
     return d.r === c;
   }
+  var PAL = [['#ffd36b','#ff7a59','#e0644a'],['#5cf0ff','#a05cff','#2338b0'],['#7ad6a8','#3fc6d0','#1f7a6b'],['#ff9ab8','#ffd36b','#c2456e'],['#9fc5ff','#5c7aff','#24306b'],['#ffe28a','#7ad6a8','#3d7a3a']];
+  function make(nav, home) {
   var chip = 'all', open = false;
   var sec = document.createElement('section');
-  sec.className = 'dgf'; sec.setAttribute('aria-label', '大学をさがす');
-  sec.innerHTML = '<p class="kk">FIND A UNIVERSITY</p><h2>大学をさがす</h2>' +
+  sec.className = 'dgf' + (home ? ' home' : ''); sec.setAttribute('aria-label', '大学をさがす');
+  var GR = ['早慶', 'GMARCH', '関関同立', '日東駒専', '産近甲龍', '大東亜帝国'];
+  var U = [], UI = {};
+  D.forEach(function (d) { if (!(d.u in UI)) { UI[d.u] = U.length; U.push(d); } });
+  function pal(u) { return PAL[(UI[u] || 0) % PAL.length]; }
+  var LB = { '評定': '評定平均', '英語': '英語資格', '併願': '併願・専願', '推薦': '校長の推薦', '卒業': '卒業年', '共テ': '共通テスト', '活動': '活動実績', 'その他': 'そのほか' };
+  // 例カード：数字や英検が見える大学を手で選ぶ（ないときは自動）
+  var EXS = ['keio-sougou', 'aiu-sougou', 'icu-sougou', 'waseda-sougou', 'tokai-suisen', 'konan-koubo', 'tsuru-suisen', 'aichi-shukutoku-sougou'];
+  var EX = EXS.map(function (sl) { return D.filter(function (d) { return d.s === sl && d.e && d.e.length; })[0]; }).filter(Boolean);
+  if (EX.length < 3) EX = U.filter(function (d) { return d.e && d.e.length && d.e[1].length >= 3; }).slice(0, 8);
+  function tags(d) {
+    if (!d.e || !d.e.length) return d.p.map(function (p) { return '<span class="' + (p[0] === 'rq' || p[0] === 'no' ? 'on' : 'no') + '">' + esc(p[1]) + '</span>'; }).join('');
+    return d.e[1].map(function (t) { return '<span class="' + t[2] + '"><i>' + esc(LB[t[0]] || t[0]) + '</i>' + esc(t[1]) + '</span>'; }).join('');
+  }
+  EX = EX.slice(0, 3).map(function (d) {
+    return '<a class="dgf-rw" href="/daigaku/' + d.s + '"><b>' + esc(d.u) + '</b><small>' + esc(d.e[0] || d.m) + '</small><span class="dgf-tg">' + tags(d) + '</span></a>';
+  }).join('');
+  var wrap = sec;
+  if (home) {
+    wrap = document.createElement('section');
+    wrap.className = 'tile c5 t-big t-dg'; wrap.setAttribute('aria-label', '大学をさがす');
+    wrap.innerHTML = '<div class="t-head"><svg class="pg" viewBox="0 0 200 160" aria-hidden="true">' +
+      '<rect x="30" y="10" width="120" height="140" rx="10" fill="#fff" opacity=".92"/>' +
+      '<rect x="46" y="28" width="56" height="9" rx="4.5" fill="var(--b)" opacity=".45"/>' +
+      '<g fill="var(--b)"><rect x="46" y="54" width="88" height="18" rx="9" opacity=".22"/><rect x="46" y="82" width="88" height="18" rx="9" opacity=".22"/><rect x="46" y="110" width="88" height="18" rx="9" opacity=".22"/></g>' +
+      '<g fill="#fff"><rect x="50" y="58" width="30" height="10" rx="5"/><rect x="50" y="86" width="30" height="10" rx="5"/><rect x="50" y="114" width="30" height="10" rx="5"/></g>' +
+      '<g class="pg-lens"><circle cx="148" cy="104" r="28" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="10"/><path d="M168 124l22 22" stroke="#fff" stroke-width="14" stroke-linecap="round"/><text x="148" y="116" text-anchor="middle" font-family="Shippori Mincho,serif" font-size="32" font-weight="600" fill="#fff">大</text></g></svg>' +
+      '<p class="t-k">' + (nav.closest('#dgw') ? '' : '<i>01</i>') + '大学別</p><h2>志望校の、<br>出願資格は？</h2><p class="t-s">評定平均・英検・併願できるか。' + U.length + '大学・' + D.length + 'の入試を、大学の要項から。</p></div><div class="t-body"></div>';
+    wrap.querySelector('.t-body').appendChild(sec);
+  }
+  sec.innerHTML = (home ? '' : '<p class="kk">FIND A UNIVERSITY</p><h2>大学をさがす</h2>') +
     '<div class="dgf-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
     '<input type="search" enterkeyhint="search" autocomplete="off" placeholder="大学名・学部・入試でさがす" aria-label="大学名・学部・入試でさがす">' +
     '<button type="button" class="dgf-x" aria-label="入力を消す" hidden>×</button></div>' +
+    (home ? '<div class="dgf-gr" role="group" aria-label="大学群でさがす">' + GR.map(function (g) { return '<button type="button" data-q="' + g + '">' + g + '</button>'; }).join('') + '</div>' : '') +
+    (home ? '<div class="dgf-ex"><p>たとえば、こんなふうに</p>' + EX + '</div>' : '') +
     '<div class="dgf-ch" role="group" aria-label="しぼりこみ">' + CH.map(function (c) {
       var n = D.filter(function (d) { return okC(d, c[0]); }).length;
       return '<button type="button" data-c="' + c[0] + '" aria-pressed="' + (c[0] === 'all') + '">' + c[1] + '<b>' + n + '</b></button>';
     }).join('') + '</div>' +
     '<p class="dgf-n" aria-live="polite"></p><ul class="dgf-l"></ul><button type="button" class="dgf-more" hidden></button>' +
+    (home ? '<button type="button" class="dgf-all">すべての大学・入試を見る（' + D.length + '件）</button>' : '') +
     '<div class="dgf-0" hidden></div><a class="dgf-bk" href="/hondana/">攻略の手引き 本棚（大学・学部ごとの手引き）を見る →</a>';
-  nav.replaceWith(sec);
+  nav.replaceWith(wrap);
   var inp = sec.querySelector('input'), x = sec.querySelector('.dgf-x'), ul = sec.querySelector('.dgf-l'),
     n = sec.querySelector('.dgf-n'), more = sec.querySelector('.dgf-more'), zero = sec.querySelector('.dgf-0');
   function row(d) {
-    var ic = '<span class="dgf-ic' + (d.t === 'suisen' ? ' s' : '') + '" aria-hidden="true">' + esc(d.u.charAt(0)) + '</span>';
+    if (home) return '<li><a href="/daigaku/' + d.s + '"><span class="dgf-u">' + esc(d.u) + '</span><span class="dgf-m">' + esc(d.m) + '</span><span class="dgf-tg">' + tags(d) + '</span></a></li>';
+    var ic = '<span class="dgf-ic' + (d.t === 'suisen' ? ' s' : '') + '" aria-hidden="true"' + (home ? ' style="--ic:' + pal(d.u)[2] + '"' : '') + '>' + esc(d.u.charAt(0)) + '</span>';
     var pp = d.p.map(function (p) { return '<em class="' + p[0] + '">' + esc(p[1]) + '</em>'; }).join('') + '<em>' + esc(d.r) + '</em>';
     var tx = '<span class="dgf-tx"><span class="dgf-u">' + esc(d.u) + '</span><span class="dgf-m">' + esc(d.m) + '</span><span class="dgf-p">' + pp + '</span></span>';
     if (d.s === here) return '<li><span class="dgf-me">' + ic + tx + '<i>このページ</i></span></li>';
@@ -96,17 +172,24 @@
       });
     });
     x.hidden = !raw;
-    var lim = (!toks.length && chip === 'all' && !open) ? 8 : 999;
+    if (home) { sec.classList.toggle('q', !!toks.length || chip !== 'all' || open);
+      sec.querySelectorAll('.dgf-gr button').forEach(function (z) { z.setAttribute('aria-pressed', z.getAttribute('data-q') === raw); }); }
+    var lim = (!toks.length && chip === 'all' && !open) ? 8 : (home && !open ? 6 : 999);
     ul.innerHTML = hit.slice(0, lim).map(row).join('');
     more.hidden = hit.length <= lim; more.textContent = 'あと' + (hit.length - lim) + '件を見る';
     n.textContent = toks.length || chip !== 'all' ? hit.length + '件' + (raw ? '（「' + raw + '」）' : '') : '大学・入試のページ ' + D.length + '件（検索の多い順）';
     zero.hidden = !!hit.length;
     if (!hit.length) zero.innerHTML = '<b>「' + esc(raw || '') + '」</b>のページは、まだありません。<br>志望校・学部・入試に合わせた「攻略の手引き」なら、どの大学でも無料で作ってお渡しします。<br><a href="' + LINE + '" target="_blank" rel="noopener">LINEで手引きをもらう</a>';
   }
-  inp.addEventListener('input', draw);
+  inp.addEventListener('input', function () { open = false; draw(); });
   inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') inp.blur(); });
   x.addEventListener('click', function () { inp.value = ''; draw(); inp.focus(); });
   more.addEventListener('click', function () { open = true; draw(); });
+  if (home) sec.querySelector('.dgf-all').addEventListener('click', function () { open = true; draw(); });
+  if (home) sec.querySelector('.dgf-gr').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    inp.value = b.getAttribute('data-q'); open = false; draw();
+  });
   sec.querySelector('.dgf-ch').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     chip = b.getAttribute('data-c');
@@ -114,4 +197,15 @@
     draw();
   });
   draw();
+  }
+  var dgk = document.getElementById('dgk');
+  if (dgk) { var uu = {}; D.forEach(function (d) { uu[d.u] = 1; }); dgk.textContent = Object.keys(uu).length + '大学・' + D.length + 'の入試'; }
+  homes.forEach(function (m) { make(m, true); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-dgopen]'); if (!b) return;
+    var w = document.getElementById(b.getAttribute('data-dgopen')); if (!w) return;
+    w.hidden = false; w.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var i = w.querySelector('input'); if (i) setTimeout(function () { i.focus({ preventScroll: true }); }, 400);
+  });
+  if (oth) make(oth, false);
 })();

@@ -3,7 +3,7 @@
   var by={};NZ.forEach(function(x){by[x.p]=x;});
   // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
   var F={
-    '/column/genome':['column-genome','ゲノム編集で「頭のいい子」をつくっていいのか',1],
+    '/column/genome':['column-genome2','ゲノム編集で「頭のいい子」をつくっていいのか',1],
     '/column/hattatsu':['column-hattatsu','発達障害ってなに？',1],
     '/column/libertarian':['column-libertarian2','テック・リバタリアンってなに？',1],
     '/column/hiphop':['column-hiphop','教養の扉「教養としての、ヒップホップ」',1],

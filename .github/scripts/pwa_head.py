@@ -7,7 +7,7 @@ LINE = ('<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon"
         '<meta name="mobile-web-app-capable" content="yes">'
         '<script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script>')
 MARK = 'rel="manifest"'
-SKIP = {'google18011945f0613de2.html'}
+SKIP = {'google18011945f0613de2.html', 'offline.html'}
 
 root = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip()
 files = subprocess.check_output(['git', 'ls-files', '*.html'], cwd=root, text=True).split()

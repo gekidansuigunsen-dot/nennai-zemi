@@ -82,6 +82,32 @@
   '.t-dgw[hidden]{display:none}.t-dgw{margin:40px 0 10px}' +
   '@media(min-width:1024px){.pt-dg-w{grid-column:1/-1}.pt-dg-w .im{aspect-ratio:3/1}}' +
   '.dgf.home{padding:0!important}.dgf.home .dgf-l{grid-template-columns:minmax(0,1fr)!important}' +
+  /* 大学別ページの下：ページの明るい地に合わせる（出願資格と同じ線・明朝・淡い色。暗い箱と頭文字はやめた 2026-12-11） */
+  '.dgf:not(.home){margin-top:44px;padding:22px 0 0;background:none;color:var(--ink,#14171d);border-radius:0;border-top:2px solid var(--ink,#14171d);overflow:visible}' +
+  '.dgf:not(.home):before,.dgf:not(.home):after{display:none}' +
+  '.dgf:not(.home) .kk{font-size:.95rem;color:var(--sub,#5b616b);opacity:1}' +
+  '.dgf:not(.home) h2{font-weight:800;font-size:1.5rem;margin:2px 0 14px}' +
+  '.dgf:not(.home) .dgf-box{background:#fff;border:1px solid var(--line,#dedad0);box-shadow:none}' +
+  '.dgf:not(.home) .dgf-box:focus-within{border-color:var(--ink,#14171d)}' +
+  '.dgf:not(.home) .dgf-ch{margin:12px 0 0;padding:0 0 4px}' +
+  '.dgf:not(.home) .dgf-ch button{border:1px solid var(--line,#dedad0);background:#fff;color:var(--ink,#14171d);padding:6px 12px;font-size:.8rem}' +
+  '.dgf:not(.home) .dgf-ch button[aria-pressed=true]{background:var(--ink,#14171d);color:#fff;border-color:var(--ink,#14171d)}' +
+  '.dgf:not(.home) .dgf-n{color:var(--sub,#5b616b);opacity:1;margin:14px 0 0;font-size:.76rem}' +
+  '.dgf:not(.home) .dgf-l{gap:0;border-top:1px solid var(--line,#dedad0);margin-top:8px}' +
+  '.dgf:not(.home) .dgf-l a,.dgf:not(.home) .dgf-l .dgf-me{background:none;color:var(--ink,#14171d);border-radius:0;border-bottom:1px solid var(--line,#dedad0);padding:13px 2px}' +
+  '.dgf:not(.home) .dgf-l a:hover{background:none}.dgf:not(.home) .dgf-l a:hover .dgf-u{text-decoration:underline;text-underline-offset:3px}' +
+  '.dgf:not(.home) .dgf-l .dgf-me{opacity:.45}' +
+  '.dgf:not(.home) .dgf-ic{display:none}' +
+  '.dgf:not(.home) .dgf-u{font-family:var(--min,serif);font-weight:800;font-size:1.02rem}' +
+  '.dgf:not(.home) .dgf-m{color:var(--sub,#5b616b);opacity:1;font-size:.76rem}' +
+  '.dgf:not(.home) .dgf-p{gap:5px;margin-top:6px}' +
+  '.dgf:not(.home) .dgf-p em{border-radius:6px;background:#f1f0eb;color:var(--sub,#5b616b);font-size:.68rem;padding:2px 8px}' +
+  '.dgf:not(.home) .dgf-p em.rq{background:color-mix(in srgb,var(--c2,#ffb04a) 16%,#fff);box-shadow:inset 3px 0 0 var(--c1,#1d2440);color:var(--ink,#14171d);padding-left:10px}' +
+  '.dgf:not(.home) .dgf-l i{color:var(--sub,#5b616b);opacity:1}' +
+  '.dgf:not(.home) .dgf-more{border-color:var(--ink,#14171d);color:var(--ink,#14171d);background:#fff}' +
+  '.dgf:not(.home) .dgf-0{background:#fff;border:1px solid var(--line,#dedad0)}' +
+  '.dgf:not(.home) .dgf-bk{color:var(--ink,#14171d);opacity:1;text-underline-offset:3px}' +
+  '@media(min-width:900px){.dgf:not(.home){padding:26px 0 0}.dgf:not(.home) .dgf-l{column-gap:28px}}' +
   '@media(min-width:900px){.dgf{padding:34px 30px 28px}.dgf-ch{margin:14px 0 0;padding:0 0 4px;flex-wrap:wrap}.dgf-l{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 

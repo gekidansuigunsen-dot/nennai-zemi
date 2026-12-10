@@ -1,5 +1,7 @@
 /* 大学をさがす（/daigaku/ の各ページの下）。データは /daigaku/list.js（window.NZ_DG）。nav.oth を置き換える。 */
 (function () {
+  // 出願資格のタイル：スマホでは補足を2行にたたむので、押すと全文（daigaku.css d8）
+  document.addEventListener('click', function (e) { var li = e.target.closest('.el-t li'); if (li) li.classList.toggle('op'); });
   var D = window.NZ_DG, homes = [].slice.call(document.querySelectorAll('.dgf-mount')), oth = document.querySelector('nav.oth');
   if (!D || (!homes.length && !oth)) return;
   var here = (location.pathname.match(/daigaku\/([^/.?#]+)/) || [])[1] || '';

@@ -188,3 +188,5 @@ a.cv.none{display:none}
   .ch,.dekwrap{padding-left:16px;padding-right:16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+a.cv.mv img{height:auto}

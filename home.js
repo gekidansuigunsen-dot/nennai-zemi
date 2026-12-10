@@ -5,7 +5,7 @@
   var F={
     '/column/genome':['column-genome2','ゲノム編集で「頭のいい子」をつくっていいのか',1],
     '/column/hattatsu':['column-hattatsu','発達障害ってなに？',1],
-    '/column/libertarian':['column-libertarian2','テック・リバタリアンってなに？',1],
+    '/column/libertarian':['column-libertarian3','テック・リバタリアンってなに？',1],
     '/column/hiphop':['column-hiphop','教養の扉「教養としての、ヒップホップ」',1],
     '/column/kodo':['column-kodo','行動経済学入門「黒真珠の値段は、だれが決めた？」',1],
     '/column/atarashii':['column-atarashii','新しい教育',1],

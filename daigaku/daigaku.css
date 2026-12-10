@@ -239,3 +239,5 @@ footer{max-width:620px;margin:0 auto;padding:0 20px 24px;font-size:.78rem;color:
 .el-t li.op .el-n{display:block;-webkit-line-clamp:unset}
 .el-f{margin-top:8px;font-size:.66rem;line-height:1.6}
 }
+/* 表：見出し列（tbody th）が長いと中身の列が画面の外へ押し出されていた（2026-12-11 RYO「変だよ」）。スマホでは見出し列を折り返す */
+@media (max-width:640px){tbody th{white-space:normal;min-width:5em;max-width:9.5em}tbody td{min-width:6.5em}}

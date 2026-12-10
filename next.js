@@ -51,6 +51,15 @@
     if (!cands.length) return;
 
     var targets = [0.12, 0.4, 0.7], used = [], k = 0;
+    // Threadsから直接来る記事は、1枚目を目次のすぐ上（2〜3画面目）へ。多くの人が4画面目より前で帰るため（2026-12-11 RYO「全部やって」）
+    var EARLY = ['/column/hattatsu', '/column/kaibou', '/column/oya', '/gokui/shibou'];
+    var idx = document.querySelector('.page .index');
+    if (EARLY.indexOf(location.pathname.replace(/\.html$/, '')) >= 0 && idx && items.length) {
+      var iy = (idx.getBoundingClientRect().top + scrollY) / H;
+      var ib = { el: idx, f: iy };
+      cands.forEach(function (c) { if (Math.abs(c.f - iy) < 0.08) used.push(c); });
+      used.push(ib); targets = [0.4, 0.7]; idx.parentElement.insertBefore(midBox(items[k++], 0.1), idx);
+    }
     targets.forEach(function (t) {
       if (k >= items.length) return;
       var best = null;
@@ -62,18 +71,20 @@
       });
       if (!best) return;
       used.push(best);
-      var a = items[k++];
-      var box = document.createElement('aside');
-      box.className = 'nz-mid';
-      box.setAttribute('aria-label', 'あわせて読む');
-      var src = thumb(a.getAttribute('href'));
-      box.innerHTML = '<a href="' + a.getAttribute('href') + '">' + (src ? '<img src="' + src + '" alt="" loading="lazy" width="480" height="252">' : '') + '<small>' + (t < 0.2 ? 'この記事とセットで読む' : 'あわせて読む') + '</small><b></b><span></span><i aria-hidden="true">→</i></a>';
-      var mi = box.querySelector('img'); if (mi) drop(mi);
-      box.querySelector('b').textContent = (a.querySelector('b') || a).textContent;
-      var s = a.querySelector('span');
-      if (s) box.querySelector('span').textContent = s.textContent;
-      best.el.parentElement.insertBefore(box, best.el);
+      best.el.parentElement.insertBefore(midBox(items[k++], t), best.el);
     });
+    function midBox(a, t) {
+        var box = document.createElement('aside');
+        box.className = 'nz-mid';
+        box.setAttribute('aria-label', 'あわせて読む');
+        var src = thumb(a.getAttribute('href'));
+        box.innerHTML = '<a href="' + a.getAttribute('href') + '">' + (src ? '<img src="' + src + '" alt="" loading="lazy" width="480" height="252">' : '') + '<small>' + (t < 0.2 ? 'この記事とセットで読む' : 'あわせて読む') + '</small><b></b><span></span><i aria-hidden="true">→</i></a>';
+        var mi = box.querySelector('img'); if (mi) drop(mi);
+        box.querySelector('b').textContent = (a.querySelector('b') || a).textContent;
+        var s = a.querySelector('span');
+        if (s) box.querySelector('span').textContent = s.textContent;
+        return box;
+      }
   }
   // 記事の終わりの「テーマでつながる」。catalog.js の tg（テーマ）で、棚をまたいで同じテーマの記事をすすめる
   function themes(cur) {

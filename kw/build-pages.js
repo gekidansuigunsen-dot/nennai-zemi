@@ -20,7 +20,8 @@ fs.writeFileSync(idsPath, JSON.stringify(IDS, null, 0).replace(/,"/g, ',\n"') + 
 const tUrl = i => '/kw/t/' + IDS[KW[i][0]];
 const byName = {}; KW.forEach((w, i) => byName[w[0]] = i);
 const artOf = {}; // 言葉 → この言葉が出てくる記事
-KCOL.forEach(c => { const a = NZ.find(x => x.p === c.p); if (!a) return; c.w.forEach(t => { if (byName[t] != null) (artOf[byName[t]] = artOf[byName[t]] || []).push(a); }); });
+const KEXT = window.KEXT || [];
+KCOL.forEach(c => { const a = NZ.find(x => x.p === c.p) || KEXT.find(x => x.p === c.p); if (!a) return; c.w.forEach(t => { if (byName[t] != null) (artOf[byName[t]] = artOf[byName[t]] || []).push(a); }); });
 // 検索に出すページ：★★★の言葉と、記事に出てくる言葉。それ以外は説明が短いので noindex（ページはあり、リンクもたどれる）
 const indexable = i => KW[i][1] === 3 || !!artOf[i];
 

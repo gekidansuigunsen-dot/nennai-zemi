@@ -3,7 +3,7 @@
 (function(){
   if(!window.KCOL||!window.KW)return;
   var path=location.pathname.replace(/\.html$/,'').replace(/\/$/,'');
-  var c=KCOL.filter(function(x){return x.p===path;})[0];if(!c)return;
+  var c=KCOL.filter(function(x){return x.p.replace(/\/$/,'')===path;})[0];if(!c)return;
   var by={};KW.forEach(function(w){by[w[0]]=w;});
   var L=c.w.filter(function(t){return by[t];});if(!L.length)return;
   function esc(t){return String(t).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});}

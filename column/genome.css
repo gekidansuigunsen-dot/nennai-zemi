@@ -155,8 +155,8 @@ h1,h2,h3,h4,.mc{font-family:var(--mc);font-feature-settings:"palt" 1;letter-spac
 
 /* 考えてみよう */
 .qs{list-style:none;margin:14px 0 0;padding:0;counter-reset:q}
-.qs li{counter-increment:q;display:grid;grid-template-columns:1.8em 1fr;gap:0 8px;padding:12px 0;border-bottom:1px solid var(--rule);font-family:var(--mc);font-weight:700;font-size:16px;line-height:1.75;font-feature-settings:"palt" 1}
-.qs li::before{content:counter(q);color:var(--cr);font:700 18px/1.5 var(--mc)}
+.qs li{counter-increment:q;position:relative;padding:12px 0 12px 1.9em;border-bottom:1px solid var(--rule);font-family:var(--mc);font-weight:700;font-size:16px;line-height:1.75;font-feature-settings:"palt" 1}
+.qs li::before{content:counter(q);position:absolute;left:0;top:12px;color:var(--cr);font:700 18px/1.5 var(--mc)}
 .qs li small{display:block;font-family:var(--jp);font-weight:400;font-size:13px;line-height:1.75;color:var(--sub);margin-top:4px}
 
 /* 本 */

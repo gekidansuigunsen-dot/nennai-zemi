@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "年内入試攻略まるごとゼミ",
+  "short_name": "まるごとゼミ",
+  "description": "年内入試（総合型選抜・公募推薦など）に関するアレやコレ、ここに全部あります。総合型選抜9年選手が運営する年内入試のポータルサイトです。",
+  "lang": "ja",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#f6f4ee",
+  "icons": [
+    { "src": "/img/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/pwa/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

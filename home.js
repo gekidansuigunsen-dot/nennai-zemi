@@ -91,6 +91,13 @@
   var hcol=document.getElementById('hcol');if(hcol)hcol.innerHTML=fan(['/column/genome','/column/hattatsu','/column/libertarian']);
   var hfac=document.getElementById('hfac');if(hfac)hfac.innerHTML=fan(['/gakubu/hou','/gakubu/keizai','/gakubu/shinri']);
   var hfn=document.getElementById('hfacn');if(hfn)hfn.innerHTML=FAC.map(function(x){return '<a href="'+x.p+'">'+x.t.split(' ')[0].replace(/学部$/,'')+'</a>';}).join('')+'<a class="all" href="/gakubu/">すべて →</a>';
+  // 「いま読まれている記事」の見出しの横：サイトの記事の総数（2026-12-10 RYO）。手で書かず、記事を足すと自動で増える。
+  // 数えるもの＝catalog.js の記事（極意・考具・時事・教養の扉・学部。診断と手引きの本棚は除く）＋大学別・入試の基本のページ（index.html の #dgl。学部一覧の入口は除く）
+  var hcnt=document.getElementById('hcnt');
+  if(hcnt){var cp={};NZ.forEach(function(x){if(x.c!=='tebiki'&&x.p!=='/shindan')cp[x.p]=1;});Object.keys(DG).forEach(function(p){if(p!=='/gakubu/')cp[p]=1;});
+    var cn=Object.keys(cp).length,cv=(location.search.match(/[?&]cnt=([abc])/)||[])[1]||'a';
+    hcnt.className='hm-cnt cnt-'+cv;
+    hcnt.innerHTML=cv==='b'?'<i><b>'+cn+'</b>記事</i><span>ぜんぶ無料。</span>':cv==='c'?'<i><b>'+cn+'</b>記事</i><span>まだ増えます。</span>':'<span>ぜんぶで</span><i><b>'+cn+'</b>記事</i>';hcnt.hidden=false;}
   // 見た目の案（?look=b で紙面の案）
   if(/[?&]look=b/.test(location.search))document.body.classList.add('look-b');
   var hdai=document.getElementById('hdai');

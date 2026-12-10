@@ -727,3 +727,16 @@ a.t-head:hover .pg{transform:translateY(-4px)}
 .fd .jj-shelf{margin:22px 0;border:0;border-radius:26px}
 .fd .jj-shelf+.fi{border-top:0}
 @media (min-width:1024px){.fd .jj-shelf{margin:8px 0;border:0;border-radius:26px}}
+
+/* 「いま読まれている記事」の横に記事の総数（2026-12-10）。見出しの右下に、さりげなく */
+.hm-rkh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:16px}
+.pane[data-tab="home"] .hm-rkh h2{margin-bottom:0;white-space:nowrap;min-width:0}
+@media (max-width:1023px){.pane[data-tab="home"] .hm-rkh h2{font-size:clamp(1rem,5.3vw,1.32rem);letter-spacing:.06em}}
+.hm-cnt{flex:none;margin:0;display:flex;align-items:baseline;gap:3px;font-family:var(--f-min);font-size:.7rem;font-weight:600;letter-spacing:.08em;color:#3a3f4b;line-height:1.25;text-align:left;white-space:nowrap}
+.hm-cnt b{font-family:var(--f-lat);font-style:italic;font-weight:500;font-size:2.1rem;line-height:.9;letter-spacing:0;color:#d6403a;padding:0 1px}
+.hm-cnt{flex-direction:column;align-items:flex-end;gap:0}
+.hm-cnt b{font-size:2.3rem}
+.hm-cnt i+span{margin-top:3px;font-size:.62rem;letter-spacing:.02em}
+.hm-cnt i{font-style:normal;display:flex;align-items:baseline;gap:3px}
+@media (max-width:360px){.hm-cnt b{font-size:1.9rem}}
+@media (min-width:1024px){.hm-cnt{font-size:.8rem}.hm-cnt b{font-size:2.8rem}.pane[data-tab="home"] .hm-rkh{margin-bottom:28px}}

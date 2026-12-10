@@ -11,13 +11,22 @@
     var TH = { '/gokui/shibou': 'gokui-shibou', '/giho/kincho': 'giho-kincho', '/giho/dokusho': 'giho-dokusho',
       '/giho/interview': 'giho-interview', '/giho/presentation': 'giho-presentation', '/hondana/': 'hondana',
       '/shindan': 'shindan', '/gakubu/hou': 'hou', '/jiji/ai': 'jiji', '/jiji/': 'jiji-hub', '/gakubu/kokusai': 'kokusai', '/asobu': 'gakubu',
-      '/calendar': 'calendar4', '/giho/fukugan': 'giho-fukugan', '/giho/hyotei': 'giho-hyotei', '/giho/logic': 'giho-logic', '/jiji/sensou': 'jiji-sensou', '/jiji/kiko': 'jiji-kiko', '/jiji/gender': 'jiji-gender', '/jiji/jinko': 'jiji-jinko2', '/jiji/kodomo': 'jiji-kodomo2', '/column/hiphop': 'column-hiphop', '/column/kodo': 'column-kodo', '/column/atarashii': 'column-atarashii', '/gakubu/kenchiku': 'kenchiku', '/gakubu/kango': 'kango', '/gakubu/yakugaku': 'yakugaku', '/gakubu/hoiku': 'hoiku', '/gakubu/design': 'design', '/gakubu/shingaku': 'shingaku', '/gakubu/bun': 'bun', '/gakubu/kanko': 'kanko', '/gakubu/gaikokugo': 'gaikokugo', '/gakubu/seiji': 'seiji', '/gakubu/seisaku': 'seisaku', '/gakubu/media': 'media', '/gakubu/kankyo': 'kankyo', '/gakubu/eiyo': 'eiyo', '/gakubu/sports': 'sports', '/gakubu/riko': 'riko', '/gakubu/nogaku': 'nogaku', '/gakubu/keizai': 'keizai', '/column/beikoku-ao': 'column-beikoku-ao', '/column/gutai-chusho': 'column-gutai-chusho', '/column/oya': 'column-oya', '/column/juku': 'column-juku', '/column/kaibou': 'column-kaibou', '/column/ai': 'column-ai' };
-    function thumb(href) { var k = TH[href]; return k ? '/og/thumb/' + k + '.jpg' : ''; }
+      '/calendar': 'calendar4', '/giho/fukugan': 'giho-fukugan', '/giho/hyotei': 'giho-hyotei', '/giho/logic': 'giho-logic', '/jiji/sensou': 'jiji-sensou', '/jiji/kiko': 'jiji-kiko', '/jiji/gender': 'jiji-gender', '/jiji/jinko': 'jiji-jinko2', '/jiji/kodomo': 'jiji-kodomo2', '/column/hiphop': 'column-hiphop', '/column/kodo': 'column-kodo', '/column/atarashii': 'column-atarashii', '/gakubu/kenchiku': 'kenchiku', '/gakubu/kango': 'kango', '/gakubu/yakugaku': 'yakugaku', '/gakubu/hoiku': 'hoiku', '/gakubu/design': 'design', '/gakubu/shingaku': 'shingaku', '/gakubu/bun': 'bun', '/gakubu/kanko': 'kanko', '/gakubu/gaikokugo': 'gaikokugo', '/gakubu/seiji': 'seiji', '/gakubu/seisaku': 'seisaku', '/gakubu/media': 'media', '/gakubu/kankyo': 'kankyo', '/gakubu/eiyo': 'eiyo', '/gakubu/sports': 'sports', '/gakubu/riko': 'riko', '/gakubu/nogaku': 'nogaku', '/gakubu/keizai': 'keizai', '/column/beikoku-ao': 'column-beikoku-ao', '/column/gutai-chusho': 'column-gutai-chusho', '/column/oya': 'column-oya', '/column/juku': 'column-juku', '/column/kaibou': 'column-kaibou', '/column/ai': 'column-ai', '/column/hattatsu': 'column-hattatsu', '/column/genome': 'column-genome2', '/column/libertarian': 'column-libertarian3', '/gakubu/shakai': 'shakai', '/gakubu/kyoiku': 'kyoiku', '/gakubu/fukushi': 'fukushi', '/gakubu/shinri': 'shinri', '/gakubu/keiei': 'keiei', '/gakubu/shingaku': 'shingaku', '/suisen': 'suisen', '/sogo': 'sogo', '/sfc': 'sfc', '/shiteiko': 'shiteiko', '/about': 'about' };
+    // 表にないページは URL から名前を決める（/column/x → column-x、/gakubu/x → x など）。新しい記事のサムネ抜けを防ぐ
+    function thumb(href) {
+      href = (href || '').split(/[?#]/)[0].replace(/\.html$/, '');
+      var k = TH[href], m;
+      if (!k && (m = href.match(/^\/(column|daigaku|jiji|giho)\/([a-z0-9-]+)$/))) k = m[1] + '-' + m[2];
+      else if (!k && (m = href.match(/^\/gakubu\/([a-z0-9-]+)$/))) k = m[1];
+      return k ? '/og/thumb/' + k + '.jpg' : '';
+    }
+    // 画像が見つからないときは、空の枠を残さず文字だけのカードに戻す
+    function drop(im) { im.addEventListener('error', function () { var a = im.closest('a'); im.remove(); if (a) a.classList.remove('has-th'); }); }
     items.forEach(function (a) {
       var src = thumb(a.getAttribute('href'));
       if (!src || a.querySelector('img')) return;
       var im = document.createElement('img');
-      im.src = src; im.alt = ''; im.loading = 'lazy'; im.width = 480; im.height = 252;
+      drop(im); im.src = src; im.alt = ''; im.loading = 'lazy'; im.width = 480; im.height = 252;
       a.insertBefore(im, a.firstChild);
       a.classList.add('has-th');
     });
@@ -59,6 +68,7 @@
       box.setAttribute('aria-label', 'あわせて読む');
       var src = thumb(a.getAttribute('href'));
       box.innerHTML = '<a href="' + a.getAttribute('href') + '">' + (src ? '<img src="' + src + '" alt="" loading="lazy" width="480" height="252">' : '') + '<small>' + (t < 0.2 ? 'この記事とセットで読む' : 'あわせて読む') + '</small><b></b><span></span><i aria-hidden="true">→</i></a>';
+      var mi = box.querySelector('img'); if (mi) drop(mi);
       box.querySelector('b').textContent = (a.querySelector('b') || a).textContent;
       var s = a.querySelector('span');
       if (s) box.querySelector('span').textContent = s.textContent;

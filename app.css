@@ -750,7 +750,12 @@ a.t-head:hover .pg{transform:translateY(-4px)}
 .hm-cnt b{font-family:var(--f-lat);font-style:italic;font-weight:500;font-size:2.1rem;line-height:.9;letter-spacing:0;color:#d6403a;padding:0 1px}
 .hm-cnt{flex-direction:column;align-items:flex-end;gap:0}
 .hm-cnt b{font-size:2.3rem}
-.hm-cnt i+span{margin-top:3px;font-size:.62rem;letter-spacing:.02em}
+.hm-cnt i+span{margin-top:3px}
+.hm-cnt span{font-size:.62rem;letter-spacing:.02em}
+.hm-cnt .up{display:flex;align-items:center;gap:4px;margin-top:1px;color:#d6403a}
+.hm-cnt .up::before{content:"";width:5px;height:5px;border-radius:50%;background:#d6403a;animation:hmUp 1.8s ease-in-out infinite}
+@keyframes hmUp{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.hm-cnt .up::before{animation:none}}
 .hm-cnt i{font-style:normal;display:flex;align-items:baseline;gap:3px}
 @media (max-width:360px){.hm-cnt b{font-size:1.9rem}}
 @media (min-width:1024px){.hm-cnt{font-size:.8rem}.hm-cnt b{font-size:2.8rem}.pane[data-tab="home"] .hm-rkh{margin-bottom:28px}}

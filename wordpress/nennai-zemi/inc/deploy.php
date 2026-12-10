@@ -36,6 +36,9 @@ add_action('init', function () {
 	nocache_headers();
 	header('X-Robots-Tag: noindex');
 	if ($_SERVER['REQUEST_METHOD'] !== 'POST') { status_header(405); exit; }
+	/* この入口は init の優先度0で動くので、記事の種類（nz_kiji_cat など）がまだ登録されていない。
+	   登録前に wp_set_object_terms を呼ぶと黙って失敗し、新しい記事が種類なし（＝教養の扉あつかい）になるので、先に登録する */
+	if (!taxonomy_exists('nz_kiji_cat') && function_exists('nz_register_types')) nz_register_types();
 	$req = new WP_REST_Request('POST', '/nz/v1/deploy');
 	$req->set_header('content-type', 'application/json');
 	$req->set_header('x-nz-key', isset($_SERVER['HTTP_X_NZ_KEY']) ? (string) $_SERVER['HTTP_X_NZ_KEY'] : '');

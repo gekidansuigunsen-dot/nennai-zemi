@@ -24,10 +24,10 @@
   function norm(s){return String(s).normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96);}).replace(/[\s・＝=＆&（）()「」『』、。\-ー]/g,'');}
   var NT=KW.map(function(w){return norm(w[0]);});
   /* 記事とのつながり（/kw/cols.js）。題名・表紙・種類は catalog.js（NZ）から */
-  var ART={};(window.NZ||[]).forEach(function(a){ART[a.p]=a;});var CAT=window.NZ_CAT||{};
+  var ART={};(window.NZ||[]).concat(window.KEXT||[]).forEach(function(a){ART[a.p]=a;});var CAT=Object.assign({daigaku:'大学別',kiso:'入試の基本'},window.NZ_CAT||{});
   var COL={};(window.KCOL||[]).forEach(function(c){if(!ART[c.p])return;c.w.forEach(function(t){(COL[t]=COL[t]||[]).push(c.p);});});
   function artCard(pth){var a=ART[pth];return '<a class="kd-col" href="'+a.p+'"><img src="/og/thumb/'+a.th+'.jpg" alt="" loading="lazy"><span><small>'+esc(CAT[a.c]||'記事')+'</small><b>'+esc(a.t)+'</b></span><i aria-hidden="true">→</i></a>';}
-  function cols(t){var L=COL[t];if(!L)return '';return '<h4>この言葉とつながる記事</h4>'+L.map(artCard).join('');}
+  function cols(t){var L=COL[t];if(!L)return '';var O={gokui:0,giho:1,column:2,jiji:3,gakubu:4,kiso:5,daigaku:6};L=L.slice().sort(function(a,b){return (O[ART[a].c]==null?9:O[ART[a].c])-(O[ART[b].c]==null?9:O[ART[b].c]);});var h='<h4>この言葉とつながる記事 <small>'+L.length+'本</small></h4>'+L.slice(0,4).map(artCard).join('');if(L.length>4)h+='<details class="kd-colm"><summary>ほかの'+(L.length-4)+'本を見る</summary>'+L.slice(4).map(artCard).join('')+'</details>';return h;}
 
   /* ---------- 入口（C 地図が表紙） ---------- */
   box.innerHTML='<section class="kd kd-c" aria-label="総合型選抜キーワード辞典">'+

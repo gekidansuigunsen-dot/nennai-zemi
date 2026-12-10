@@ -1,0 +1,173 @@
+/* 教養の扉「SF入門」
+   図書館の目録カード：生成りの紙 × 墨 × 目録カードの赤い罫 1本と、うすい青の罫。
+   作品ごとに、図書館の分類番号（日本十進分類法）を背ラベルのように添える。
+   写真は1ビットのドット（ディザ）に落とし、スクロールが速いとドットが粗くなる。文字や図にはかけない。
+   箱で囲まず、罫線と余白で組む。 */
+:root{
+  --paper:#efebe1;--card:#f6f3ea;--ink:#17181b;--sub:#5c5951;--rule:#cdc7b8;
+  --red:#c8372b;--blue:#a7bfdb;--blue2:#5b7fae;
+  --mc:"Zen Old Mincho","Noto Serif JP","Hiragino Mincho ProN",serif;
+  --jp:"Noto Sans JP",system-ui,sans-serif;
+  --tw:"Courier Prime","Noto Sans JP",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--jp);font-size:16px;line-height:1.95;-webkit-text-size-adjust:100%}
+.page{background:var(--paper);max-width:780px}
+img{max-width:100%;display:block}
+a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;background:var(--red)}
+h1,h2,h3,h4,.mc{font-family:var(--mc);font-feature-settings:"palt" 1}
+p{overflow-wrap:anywhere}
+.w{display:inline-block}
+
+/* 写真（ディザ） */
+.dz{margin:0;position:relative}
+.dz .pl{position:relative;background:var(--paper)}
+.dz .pl img{width:100%;height:auto;filter:grayscale(1) contrast(1.1)}
+.dz .pl canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
+.dz.on .pl canvas{opacity:1}
+.dz.on .pl img{visibility:hidden}
+.dz figcaption{padding:8px 0 0;font-size:12.5px;line-height:1.75;color:var(--sub)}
+.dz figcaption .cr{display:block;font-size:11px}
+.dz figcaption .cr a{color:inherit}
+
+/* 表紙 */
+.cover .issue{display:flex;justify-content:space-between;gap:12px;padding:14px 20px 10px;font:500 11px/1.5 var(--jp);letter-spacing:.08em;color:var(--sub);border-bottom:1px solid var(--ink)}
+.cover .dz figcaption{padding:8px 20px 0}
+.cover .ttl{position:relative;margin:-56px 20px 0;padding:22px 20px 92px;background:var(--card);
+  background-image:linear-gradient(var(--red),var(--red)),repeating-linear-gradient(to bottom,var(--blue) 0 1px,transparent 1px 22px);
+  background-size:100% 2px,100% 67px;background-position:0 62px,0 100%;background-repeat:no-repeat,no-repeat}
+.cover .ttl::after{content:"";position:absolute;left:50%;bottom:12px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper)}
+.cover .typ{display:flex;justify-content:space-between;gap:10px;margin:0 0 18px;font:700 13px/1.6 var(--tw);letter-spacing:.02em}
+.cover .typ span:last-child{color:var(--red)}
+.cover h1{margin:0;font-weight:900;font-size:clamp(46px,15vw,92px);line-height:1.05;letter-spacing:-.01em}
+.cover h1 small{display:block;margin-top:14px;font-weight:700;font-size:clamp(20px,5.6vw,30px);line-height:1.5;letter-spacing:.01em}
+.cover .sub{margin:16px 0 0;font:400 14px/1.8 var(--tw);color:var(--sub)}
+
+.dekwrap{padding:26px 20px 0}
+.dek{margin:0 0 1.05em;font-size:16.5px;line-height:2}
+.meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin:6px 0 0;padding:10px 0 0;border-top:1px solid var(--rule);font-size:12.5px;color:var(--sub)}
+
+/* もくじ（引き出しのラベル） */
+.index{margin:26px 20px 0;padding:12px 0 6px;border-top:2px solid var(--ink)}
+.index h2{margin:0 0 6px;font:700 14px/1.6 var(--jp);letter-spacing:.12em}
+.index ol{list-style:none;margin:0;padding:0}
+.index li{border-bottom:1px solid var(--rule)}
+.index a{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:0 10px;align-items:baseline;padding:9px 0;text-decoration:none}
+.index .c{font:700 13px/1.4 var(--tw);color:var(--red)}
+.index b{font-family:var(--mc);font-weight:700;font-size:16px;line-height:1.55;font-feature-settings:"palt" 1}
+
+/* 棚（章） */
+.ch{padding:50px 20px 6px}
+.ch-h{margin:0 0 20px;padding-top:10px;border-top:2px solid var(--ink)}
+.ch-h .c{display:block;font:700 13px/1.5 var(--tw);color:var(--red);margin:0 0 6px}
+.ch-h h2{margin:0;font-weight:900;font-size:clamp(26px,7.6vw,38px);line-height:1.3}
+.ch-h .ld{margin:12px 0 0;font-size:15px;line-height:1.95;color:var(--sub)}
+.ch p{margin:0 0 1em}
+.ch h3.sh{margin:30px 0 10px;font-size:20px;font-weight:700;line-height:1.5}
+
+/* 作品（目録カード） */
+.wk{margin:34px 0 0;padding:0 0 22px;border-bottom:1px solid var(--rule)}
+.wk:last-of-type{border-bottom:0}
+.wk-h{position:relative;padding:16px 16px 48px 16px;background:var(--card);
+  background-image:linear-gradient(var(--red),var(--red)),repeating-linear-gradient(to bottom,var(--blue) 0 1px,transparent 1px 16px);
+  background-size:100% 2px,100% 33px;background-position:0 50px,0 100%;background-repeat:no-repeat,no-repeat}
+.wk-h .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:34px}
+.wk-h .call{display:inline-flex;flex-direction:column;align-items:center;min-width:56px;padding:3px 6px;background:#fff;border:1px solid var(--ink);font:700 12px/1.35 var(--tw)}
+.wk-h .call span+span{border-top:1px solid var(--ink);width:100%;text-align:center}
+.wk-h .yrs{font:700 12.5px/1.5 var(--tw);text-align:right;color:var(--sub)}
+.wk-h .yrs b{color:var(--red);font-weight:700}
+.wk-h h3{margin:18px 0 0;font-weight:900;font-size:clamp(25px,7.2vw,36px);line-height:1.32}
+.wk-h h3 .w{display:inline-block}
+.wk-h .by{margin:8px 0 0;font-size:13px;line-height:1.75;color:var(--sub)}
+.wk-h .fit{margin:6px 0 0;font:700 12.5px/1.6 var(--tw)}
+.wk-h .fit em{font-style:normal;font-family:var(--jp);font-weight:700}
+.wk .dz{margin:0}
+.wk-b{padding:16px 0 0}
+.wk-b p{margin:0 0 1em}
+.wk-b .k{display:block;margin:0 0 2px;font:700 12px/1.5 var(--tw);color:var(--red);letter-spacing:.02em}
+.wk-b .note{font-size:13.5px;line-height:1.85;color:var(--sub);padding-left:12px;border-left:0;background:none}
+.buy{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
+.buy a{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;font:700 13px/1.2 var(--jp);text-decoration:none;border-radius:3px}
+.buy a.am{background:var(--ink);color:#fff}
+.buy a.nf{background:#e50914;color:#fff}
+.buy a.pv{background:#1a98ff;color:#fff}
+.buy a.un{background:#000;color:#fff}
+.buy small{flex-basis:100%;font-size:11.5px;color:var(--sub);line-height:1.6}
+
+/* 図：書かれた年と物語の年 */
+.fig{margin:26px 0 8px;padding:16px 0 4px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.fig .ft{margin:0 0 4px;font:700 15px/1.6 var(--mc);font-feature-settings:"palt" 1}
+.fig .fs{margin:0 0 10px;font-size:13px;line-height:1.75;color:var(--sub)}
+.fig svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto}
+.fig .key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 8px;font-size:12.5px;line-height:1.6}
+.fig .key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.fig .key i.a{background:var(--ink)}
+.fig .key i.b{background:var(--paper);border:2px solid var(--ink)}
+.fig .key i.c{background:var(--red)}
+
+/* 学部から選ぶ */
+.pick .tabs{display:flex;flex-wrap:wrap;gap:0 18px;margin:6px 0 0;padding:0;border-bottom:1px solid var(--rule)}
+.pick .tabs button{appearance:none;border:0;background:none;padding:10px 0 8px;font:700 14.5px/1.4 var(--jp);color:var(--sub);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.pick .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
+.pick ol{list-style:none;margin:0;padding:0}
+.pick li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.pick li a{font-family:var(--mc);font-weight:700;font-size:17px;line-height:1.6;font-feature-settings:"palt" 1}
+.pick li p{margin:2px 0 0;font-size:14.5px;line-height:1.85}
+
+/* もしもボックス */
+.moshi{margin:18px 0 6px;padding:18px 16px 16px;background:var(--card);border-top:2px solid var(--red)}
+.moshi label{display:block;margin:0 0 12px;font-size:13px;font-weight:700;line-height:1.6}
+.moshi input{display:block;width:100%;margin-top:4px;padding:8px 2px;font:400 16px/1.5 var(--jp);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0}
+.moshi input:focus{outline:none;border-bottom:2px solid var(--red)}
+.moshi .out{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);font:700 18px/1.85 var(--mc);font-feature-settings:"palt" 1}
+.moshi .out u{text-decoration:none;color:var(--red)}
+.moshi .ex{margin:10px 0 0;font-size:12.5px;line-height:1.75;color:var(--sub)}
+
+/* 問い */
+.qs{list-style:none;margin:14px 0 0;padding:0;counter-reset:qq;border-top:1px solid var(--ink)}
+.qs li{counter-increment:qq;display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:0 10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.qs li::before{content:counter(qq);font:700 18px/1.45 var(--tw);color:var(--red)}
+.qs li .q{grid-column:2;font-family:var(--mc);font-weight:700;font-size:16.5px;line-height:1.7;font-feature-settings:"palt" 1}
+.qs li small{grid-column:2;display:block;font-size:13px;line-height:1.75;color:var(--sub);margin-top:4px}
+
+.books{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--ink)}
+.books li{padding:12px 0 14px;border-bottom:1px solid var(--rule)}
+.books b{display:block;font-family:var(--mc);font-weight:700;font-size:16.5px;line-height:1.6;font-feature-settings:"palt" 1}
+.books small{display:block;font-size:12.5px;color:var(--sub);margin:2px 0 6px}
+.books p{margin:0 0 8px!important;font-size:14.5px;line-height:1.85}
+.books a.am{display:inline-block;font-size:13px;font-weight:700;padding:8px 12px;background:var(--ink);color:#fff;border-radius:3px;text-decoration:none}
+.also{font-size:14.5px;line-height:1.9}
+
+.close{padding:34px 20px 8px}
+.close p{margin:0 0 1em;font-family:var(--mc);font-size:17px;line-height:2;font-feature-settings:"palt" 1}
+
+.sources{padding:30px 20px 10px;font-size:12.5px;line-height:1.8}
+.sources h2{font:700 14px/1.6 var(--jp);letter-spacing:.1em;margin:0 0 8px;padding-top:10px;border-top:2px solid var(--ink)}
+.sources ol{margin:0;padding-left:1.4em}
+.sources li{margin:0 0 6px;overflow-wrap:anywhere}
+.sources p{color:var(--sub)}
+.backs{padding:6px 20px 24px}
+.btn.ghost{display:inline-block;padding:10px 14px;border:1px solid var(--ink);border-radius:3px;font-size:14px;font-weight:700;text-decoration:none}
+.end{padding:28px 20px 30px;font-size:13px;line-height:1.9;border-top:1px solid var(--rule)}
+.end b{display:block;font-family:var(--mc);font-size:15px}
+.end .sitelinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0}
+.end .totop{display:inline-block;margin-top:6px}
+
+@media (min-width:721px){
+  .cover .issue,.dekwrap,.ch,.sources,.backs,.end,.close{padding-left:48px;padding-right:48px}
+  .cover .dz figcaption{padding-left:48px;padding-right:48px}
+  .cover .ttl{margin:-90px 48px 0;padding:26px 30px 42px}
+  .index{margin-left:48px;margin-right:48px}
+  .wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 26px;align-items:start}
+  .wk-h,.wk .wide{grid-column:1/-1}
+  .wk .dz{grid-column:2;grid-row:2;margin-top:16px}
+  .wk .wk-b{grid-column:1;grid-row:2}
+  .wk.nop .wk-b{grid-column:1/-1}
+  .wk-h{padding:18px 22px 50px}
+}
+@media (max-width:360px){
+  .cover .ttl{margin-left:12px;margin-right:12px;padding-left:14px;padding-right:14px}
+  .ch,.dekwrap{padding-left:16px;padding-right:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

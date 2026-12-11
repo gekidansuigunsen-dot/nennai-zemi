@@ -1,6 +1,6 @@
 /* 「ホーム画面に追加」の案内（スマホだけ）
    - すでにホーム画面のアプリとして開いている人には出さない
-   - 2ページ目を見たあと、少したってから下に小さく出す。1回の訪問で1度だけ。閉じたら14日出さない
+   - 2ページ目を見たあと（1ページ目でも20秒読んだら）、下に小さく出す。1回の訪問で1度だけ。閉じたら14日出さない
    - iPhoneのSafari：共有→「ホーム画面に追加」の手順を出す
    - Android（Chromeなど）：「追加する」ボタンで、ブラウザの追加画面を開く
    - LINE・Instagram・Threadsなどアプリの中のブラウザ：追加できないので「Safari（ブラウザ）で開く」案内
@@ -49,8 +49,10 @@
   if (!force) {
     if (get(SS, 'nz_a2hs_shown')) return;
     var n = +(get(SS, 'nz_a2hs_pv') || 0) + 1; set(SS, 'nz_a2hs_pv', String(n));
-    if (n < 2) return; /* 2ページ目から */
   }
+  /* いつ出すか：ホーム画面のアプリで開いた人には、最初のページで4秒後（自分で追加した人なので早めに）。
+     ほかは2ページ目なら6秒後、1ページ目でも20秒読んでいたら（トップはタブを切りかえてもページが変わらないため） */
+  var wait = force ? 300 : standalone ? 4000 : n >= 2 ? 6000 : 20000;
 
   var MIN = '"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif';
   var css = '.nz-a2{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;width:min(calc(100% - 20px),460px);box-sizing:border-box;'
@@ -152,6 +154,6 @@
     setTimeout(hide, 120000);
   }
 
-  var start = function () { setTimeout(show, force ? 300 : 6000); };
+  var start = function () { setTimeout(show, wait); };
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();

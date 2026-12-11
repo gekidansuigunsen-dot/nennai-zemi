@@ -3,12 +3,12 @@
   var by={};NZ.forEach(function(x){by[x.p]=x;});
   // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
   var F={
+    '/column/handotai':['column-handotai','半導体ってなに？',1],
     '/column/heikin':['column-heikin','「平均年収」は、なぜ“ふつうの人”の年収じゃないのか',1],
     '/column/kaigo':['column-kaigo','あなたの祖父母を介護するのは、だれ？',1],
     '/column/hogen':['column-hogen','方言は、なくなってもいいのか',1],
     '/column/russia':['column-russia2','ロシアは悪者なのか？',1],
     '/column/genome':['column-genome2','ゲノム編集で「頭のいい子」をつくっていいのか',1],
-    '/column/handotai':['column-handotai','半導体ってなに？',1],
     '/column/sumaho':['column-sumaho2','スマホは危険なのか？',1],
     '/column/sf':['column-sf','SF入門　まず読みたい小説と、観たい映像',1],
     '/column/shigoto':['column-shigoto','AIに仕事を奪われるのは、だれか',1],
@@ -78,7 +78,7 @@
 
   // ホーム：人気1位を大きく、続いて新着、人気の残り
   var NEWS=Object.keys(F).filter(function(p){return F[p][2];});
-  function rank(list){var h=rkHtml(list);document.getElementById('rank').innerHTML=h;var pr=document.getElementById('pprk');if(pr)pr.innerHTML=h;}
+  function rank(list){var h=rkHtml(list);document.getElementById('rank').innerHTML=rkHtml(list.slice(0,3));var pr=document.getElementById('pprk');if(pr)pr.innerHTML=h;}
   function rkHtml(list){return list.filter(function(p){return by[p];}).slice(0,5).map(function(p,i){return '<a href="'+p+'"><span class="n">'+(i+1)+'</span><img src="'+cover(p)+'" alt="" width="960" height="504" loading="'+(i<2?'eager':'lazy')+'"'+(i<1?' fetchpriority="high"':'')+'><span><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+by[p].m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}).join('');}
   rank(POP);
   // 直近7日の実数で並べ替え（取れなければ上の並びのまま）
@@ -125,7 +125,7 @@
   function hwDraw(i){var w=KW[i],g=(window.KG&&KG[w[2]])?KG[w[2]][1]:'';hwi=i;
     var rel=(w[4]||[]).slice(0,4).filter(function(j){return KW[j];}).map(function(j){return '<a href="/kw/t/'+(j+1)+'">'+KW[j][0]+'</a>';}).join('');
     hw.innerHTML='<a class="hw-w" href="/kw/t/'+(i+1)+'"><span class="hw-g">'+g+'</span><b><mark>'+w[0]+'</mark></b><span class="hw-d">'+w[3]+'</span></a>'+
-      (rel?'<p class="hw-r"><span>つながる言葉</span>'+rel+'</p>':'')+'<div class="hw-b"><button type="button" id="hwn">もう1語</button><a href="/asobu" data-tab-link="jiten">1007語の辞典へ　→</a></div>';
+      (rel?'<p class="hw-r"><span>つながる言葉</span>'+rel+'</p>':'')+'<div class="hw-b"><button type="button" id="hwn">もう1語</button><a href="/fukameru" data-tab-link="jiten">1007語の辞典へ　→</a></div>';
     document.getElementById('hwn').addEventListener('click',function(){var c=[];KW.forEach(function(x,j){if(x[1]===3&&j!==hwi)c.push(j);});hwDraw(c[Math.floor(Math.random()*c.length)]);});}
   function hwInit(){if(!window.KW||!KW.length)return false;var c=[];KW.forEach(function(x,j){if(x[1]===3)c.push(j);});
     var d=Math.floor((Date.now()+9*36e5)/864e5),dt=new Date(d*864e5);document.getElementById('hwd').textContent=(dt.getUTCMonth()+1)+'月'+dt.getUTCDate()+'日の1語・総合型選抜キーワード辞典より';
@@ -215,34 +215,46 @@
   var ARW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
   if(fl){var nw=FNEW[0];fl.className='facn vc';fl.innerHTML='<span class="fn-big"><mark class="fn-mk"><em>'+FAC.length+'</em>学部</mark>、<br>公開中。</span>'+(FSOON.length?'<span class="fn-sub">ぼかしてある'+FSOON.length+'学部も、準備しています。</span>':'<span class="fn-sub">学部診断の25タイプ、すべてそろいました。</span>')+(nw?'<a class="fn-new" href="'+nw.p+'"><i>NEW</i>最新：'+nw.t+ARW+'</a>':'');}
 
+
+  // 段階のタブ（知る・書く・話す・深める）：中身の一覧。知るは入試の基本のページ（#dgl）と catalog の記事から
+  (function(){
+    var SH=['/sogo','/suisen','/shiteiko','/calendar','/bairitsu','/hyotei-nashi','/heigan','/eiken','/ryoho','/jisseki-nashi','/ochitara'];
+    function fill(id,ps){var el=document.getElementById(id);if(!el)return;el.innerHTML=ps.map(function(p,i){if(by[p])return item(p,i>0,i);var d=DG[p];if(!d)return '';var im='<img src="'+d[0]+'" alt="" width="960" height="504" loading="lazy">',tx='<span class="hl">'+d[1]+'</span><span class="mt">'+d[2]+'</span>';return i>0?'<a class="fi sm" href="'+p+'">'+im+'<span>'+tx+'</span></a>':'<a class="fi" href="'+p+'">'+im+tx+'</a>';}).join('');}
+    fill('sf-shiru',SH);
+    fill('sf-kaku',['/gokui/shibou'].concat(NZ.filter(function(x){return x.c==='giho'&&SH.indexOf(x.p)<0;}).map(function(x){return x.p;})));
+    fill('sf-fukameru',NZ.filter(function(x){return x.c==='column'&&x.p!=='/calendar';}).map(function(x){return x.p;}));
+  })();
   // タブの切り替え（タブごとに普通のURL：/kiji /asobu /tokuten /shindan-annai。戻るボタンで前のタブへ）
-  var tabs=['home','read','gakubu','tokuten','shindan'];
-  var PATH={home:'/',read:'/kiji',gakubu:'/asobu',tokuten:'/tokuten',shindan:'/shindan-annai'};
-  var AL={top:'home',profile:'home',gokui:'read',jiji:'read',news:'read',soudan:'tokuten',asobu:'gakubu',jiten:'gakubu',kiji:'read',giho:'read',column:'read',daigaku:'read','shindan-annai':'shindan'};
-  // キーワード辞典（143KB）は「遊ぶ」タブを開いたとき（またはページを読み終えて少したってから）に読む
+  var SCR='';
+  var tabs=['home','shiru','gakubu','kaku','fukameru','tokuten','read','shindan'];
+  var PATH={home:'/',shiru:'/shiru',gakubu:'/erabu',kaku:'/kaku',fukameru:'/fukameru',read:'/kiji',tokuten:'/tokuten',shindan:'/shindan-annai'};
+  var AL={top:'home',profile:'home',gokui:'read',jiji:'read',news:'read',soudan:'tokuten',asobu:'gakubu',erabu:'gakubu',jiten:'fukameru',kiji:'read',giho:'read',column:'read',daigaku:'read','shindan-annai':'shindan'};
+  // キーワード辞典（143KB）は「教養の扉」タブを開いたとき（またはページを読み終えて少したってから）に読む
   var kwL=false;function loadKw(){if(kwL)return;kwL=true;['/kw/data.js?v=4','/kw/cols.js?v=20','/kw/dict.js?v=14'].forEach(function(u){var e=document.createElement('script');e.src=u;e.async=false;document.body.appendChild(e);});}
   addEventListener('load',function(){setTimeout(loadKw,4000);});
   function go(t,push){var o=t,chip={gokui:'gokui',jiji:'jiji',giho:'giho',column:'column',daigaku:'daigaku'}[t];if(AL[t])t=AL[t];if(tabs.indexOf(t)<0)t='home';if(chip&&cur!==chip){cur=chip;render();}var title='';
     [].forEach.call(document.querySelectorAll('.pane'),function(p){var on=p.getAttribute('data-tab')===t;p.classList.toggle('on',on);if(on)title=p.getAttribute('data-title');});
     [].forEach.call(document.querySelectorAll('.tabbar button'),function(b){var on=b.getAttribute('data-tab')===t;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');});
-    document.getElementById('tbt').textContent=title;if(t==='gakubu')loadKw();document.body.classList.toggle('on-home',t==='home');
+    document.getElementById('tbt').textContent=title;if(t==='fukameru')loadKw();document.body.classList.toggle('on-home',t==='home');
     var u=o==='profile'?'/#profile':PATH[t]+(chip?'?c='+chip:'');
-    if(push)history.pushState(null,'',u);else if(push===0)history.replaceState(null,'',u+(t==='gakubu'?location.search:''));
+    if(push)history.pushState(null,'',u);else if(push===0)history.replaceState(null,'',u+(t==='gakubu'||t==='fukameru'?location.search:''));
     document.title=TT[t]?TT[t]+'｜年内入試攻略まるごとゼミ':HT;var cl=document.querySelector('link[rel=canonical]');if(cl)cl.href='https://nennainyushi.com'+PATH[t];
-    scrollTo(0,0);
+    scrollTo(0,0);if(SCR){var sx=SCR;SCR='';var sn=0;setTimeout(function f(){var x=document.querySelector(sx);if(x&&x.offsetHeight){x.scrollIntoView({behavior:'smooth',block:'start'});return;}if(++sn<40)setTimeout(f,100);},80);}
     if(o==='profile'){var pf=document.getElementById('profile');if(pf)setTimeout(function(){pf.scrollIntoView({behavior:'smooth',block:'start'});},60);}}
   // タブごとのページ名（functions/_middleware.js の TABS と同じにする）
-  var TT={read:'記事一覧（志望理由書・小論文・面接・時事・教養の扉）',gakubu:'遊ぶ（学部別の攻略法・キーワード辞典）',tokuten:'無料特典（攻略の手引き・要約の極意・Zoom相談）',shindan:'診断（学部診断）'};
+  var TT={shiru:'はじめて（総合型選抜のしくみ・日程・倍率・時事）',gakubu:'学部選び（学部診断・〇〇学部って何するところ？・大学をさがす）',kaku:'攻略（志望理由書・面接・考具）',fukameru:'教養の扉（読み物・キーワード辞典）',read:'記事一覧（志望理由書・小論文・面接・時事・教養の扉）',tokuten:'無料特典・相談（攻略の手引き・要約の極意・Zoom相談）',shindan:'診断（学部診断）'};
   var HT='年内入試攻略まるごとゼミ｜総合型選抜・学校推薦型選抜の対策を総合型選抜9年選手が解説';
   // 今のURLからタブを決める（古い /#gakubu などのリンクは、新しいURLに書きかえる）
   function fromUrl(first){var h=location.hash.slice(1),seg=location.pathname.replace(/\/+$/,'').split('/').pop()||'home',c=(location.search.match(/[?&]c=(gokui|giho|jiji|column|daigaku)/)||[])[1];
     if(seg==='index.html'||seg==='index')seg='home';
     if(h&&(tabs.indexOf(h)>=0||AL[h])){go(h,first?0:false);return;}
-    go(c||seg,false);}
+    if(/[?&]kw=/.test(location.search)&&(seg==='asobu'||seg==='erabu'||seg==='home'))seg='fukameru';go(c||seg,false);}
   document.getElementById('tabbar').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.getAttribute('data-tab'),true);});
-  document.addEventListener('click',function(e){var a=e.target.closest('[data-tab-link]');if(!a)return;e.preventDefault();go(a.getAttribute('data-tab-link'),true);});
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-tab-link]');if(!a)return;e.preventDefault();var h=(a.getAttribute('href')||'').split('#')[1];if(h)SCR='#'+h;go(a.getAttribute('data-tab-link'),true);});
+  // 段階の入口カードの中の小さな一覧：/erabu#dgw のような同じページ内のタブへのリンクも、タブを切り替えて目当ての場所へ
+  document.addEventListener('click',function(e){var a=e.target.closest('.st-ls a');if(!a)return;var m=(a.getAttribute('href')||'').match(/^\/(shiru|erabu|kaku|fukameru|tokuten)(?:#(.+))?$/);if(!m)return;e.preventDefault();if(m[2])SCR='#'+m[2];go(m[1],true);});
   // 特典の一覧から、同じタブの中の説明へ（タブは切り替えない）
-  document.addEventListener('click',function(e){var a=e.target.closest('.tk-list a');if(!a)return;e.preventDefault();var x=document.querySelector(a.getAttribute('href'));if(x)x.scrollIntoView({behavior:'smooth',block:'start'});});
+  document.addEventListener('click',function(e){var a=e.target.closest('.tk-list a');if(!a||a.getAttribute('href').charAt(0)!=='#')return;e.preventDefault();var x=document.querySelector(a.getAttribute('href'));if(x)x.scrollIntoView({behavior:'smooth',block:'start'});});
   addEventListener('popstate',function(){fromUrl(false);});
   fromUrl(true);
 })();

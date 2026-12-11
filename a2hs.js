@@ -5,17 +5,19 @@
    - Android（Chromeなど）：「追加する」ボタンで、ブラウザの追加画面を開く
    - LINE・Instagram・Threadsなどアプリの中のブラウザ：追加できないので「Safari（ブラウザ）で開く」案内
    - URLに ?a2hs=1 をつけると、確認用にすぐ出す
-   何も記録・送信しない（ブラウザ内に回数と閉じた日だけ残す） */
+   - 新着記事の通知：ホーム画面のアプリとして開いている人（iPhoneはここだけ届く）と、Android・PCのブラウザの人に
+     「通知を受け取る」を出す。押して許可したときだけ、通知の宛先（ブラウザが作るもの）を登録する
+   ?a2hs=push で通知の案内を確認用にすぐ出す
+   案内そのものは何も記録・送信しない（ブラウザ内に回数と閉じた日だけ残す） */
 (function () {
   if (window.__nzA2hs) return; window.__nzA2hs = 1;
   var ua = navigator.userAgent || '';
-  var force = /[?&]a2hs=1/.test(location.search);
+  var fq = (location.search.match(/[?&]a2hs=(1|push)/) || [])[1];
+  var force = !!fq;
   var standalone = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-  if (standalone) return;
   if (/^\/(stats|offline)/.test(location.pathname)) return;
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var android = /Android/.test(ua);
-  if (!ios && !android && !force) return; /* PCには出さない */
 
   var LS = window.localStorage, SS = window.sessionStorage;
   function get(s, k) { try { return s.getItem(k); } catch (e) { return null; } }
@@ -25,7 +27,19 @@
   var inapp = line || /Instagram|FBAN|FBAV|FB_IAB|Barcelona|Twitter|TikTok|musical_ly|Bytedance|MicroMessenger|KAKAOTALK|YJApp/i.test(ua)
     || (ios && !/Safari\//.test(ua)) /* iPhoneのアプリ内ブラウザは Safari の印がない */
     || (android && /; wv\)/.test(ua));
-  var mode = inapp ? 'inapp' : ios ? 'ios' : 'android';
+  var LS0 = window.localStorage;
+  function until(k) { try { return +(LS0.getItem(k) || 0); } catch (e) { return 0; } }
+  var canPush = !inapp && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
+    && Notification.permission === 'default' && (standalone || !ios);
+  var mode;
+  if (fq === 'push') mode = 'push';
+  else if (fq === '1') mode = inapp ? 'inapp' : ios ? 'ios' : 'android';
+  else if (standalone) mode = canPush && until('nz_push_until') < Date.now() ? 'push' : null;
+  else if (inapp) mode = (ios || android) && until('nz_a2hs_until') < Date.now() ? 'inapp' : null;
+  else if ((ios || android) && until('nz_a2hs_until') < Date.now()) mode = ios ? 'ios' : 'android';
+  else mode = canPush && until('nz_push_until') < Date.now() ? 'push' : null; /* PC、または追加の案内を閉じたAndroid */
+  if (!mode) return;
+  var API = location.hostname === 'nennainyushi.com' ? 'https://nennai-zemi.pages.dev/api/push/' : '/api/push/';
 
   /* Android：ブラウザが「追加できます」と知らせてきたときだけボタンを出す */
   var deferred = null;
@@ -33,7 +47,6 @@
   window.addEventListener('appinstalled', function () { set(LS, 'nz_a2hs_until', '9999999999999'); hide(); });
 
   if (!force) {
-    if (+(get(LS, 'nz_a2hs_until') || 0) > Date.now()) return;
     if (get(SS, 'nz_a2hs_shown')) return;
     var n = +(get(SS, 'nz_a2hs_pv') || 0) + 1; set(SS, 'nz_a2hs_pv', String(n));
     if (n < 2) return; /* 2ページ目から */
@@ -60,7 +73,11 @@
 
   var SHARE = '<i aria-label="共有"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></i>';
   var body;
-  if (mode === 'ios') {
+  if (mode === 'push') {
+    body = '<b>新しい記事が出たら、<mark>通知</mark>でお知らせします</b>'
+      + '<p>総合型選抜9年選手が選んだ記事だけ、ときどき届きます。設定からいつでも止められます。</p>'
+      + '<button type="button" class="go">通知を受け取る</button>';
+  } else if (mode === 'ios') {
     body = '<b>ホーム画面に追加すると、<mark>アプリ</mark>のように開けます</b>'
       + '<p>共有ボタン' + SHARE + '→「ホーム画面に追加」で完了。共有ボタンは「…」の中にあることも。</p>';
   } else if (mode === 'android') {
@@ -75,6 +92,25 @@
         : '<p>アプリの中では追加できません。右上か右下の「…」から「' + (ios ? 'Safari' : 'ブラウザ') + 'で開く」を選び、そこで追加してください。</p>');
   }
 
+  function key(s) { var p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function subscribe() {
+    return Notification.requestPermission().then(function (perm) {
+      if (perm !== 'granted') return 'denied';
+      return Promise.all([navigator.serviceWorker.register('/sw.js').then(function () { return navigator.serviceWorker.ready; }),
+        fetch(API + 'key').then(function (r) { return r.json(); })])
+        .then(function (a) {
+          var reg = a[0];
+          return reg.pushManager.getSubscription().then(function (old) {
+            return old || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key(a[1].key) });
+          });
+        })
+        .then(function (sub) {
+          return fetch(API + 'sub', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(sub.toJSON()) });
+        })
+        .then(function (r) { return r.ok ? 'ok' : 'error'; });
+    }).catch(function () { return 'error'; });
+  }
+
   var el;
   function hide() { if (el) { el.classList.remove('on'); setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 500); } }
   function show() {
@@ -86,10 +122,21 @@
       + '<button type="button" class="x" aria-label="閉じる">×</button>';
     document.body.appendChild(el);
     el.querySelector('.x').addEventListener('click', function () {
-      set(LS, 'nz_a2hs_until', String(Date.now() + 14 * 864e5)); hide();
+      set(LS, mode === 'push' ? 'nz_push_until' : 'nz_a2hs_until', String(Date.now() + (mode === 'push' ? 30 : 14) * 864e5)); hide();
     });
     var go = el.querySelector('button.go');
-    if (go) {
+    if (go && mode === 'push') {
+      go.addEventListener('click', function () {
+        go.disabled = true; go.textContent = 'お待ちください…';
+        subscribe().then(function (st) {
+          var p = el.querySelector('p');
+          if (st === 'ok') { p.textContent = '通知をオンにしました。新しい記事が出たらお知らせします。'; set(LS, 'nz_push_until', '9999999999999'); }
+          else if (st === 'denied') { p.textContent = '通知はオフのままです。あとで変えるときは、設定アプリの「通知」から。'; set(LS, 'nz_push_until', '9999999999999'); }
+          else { p.textContent = 'うまくいきませんでした。時間をおいて、もう一度ためしてください。'; }
+          go.hidden = true; setTimeout(hide, 4000);
+        });
+      });
+    } else if (go) {
       var arm = function () { if (deferred) go.hidden = false; };
       arm(); window.addEventListener('beforeinstallprompt', function () { setTimeout(arm, 0); });
       go.addEventListener('click', function () {

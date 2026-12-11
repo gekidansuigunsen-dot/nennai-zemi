@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>通知を送る</title>
+<link rel="icon" href="/favicon.png">
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/img/pwa/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="まるごとゼミ"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script><script src="/a2hs.js?v=2" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#11141b;--ink-2:#4a5160;--ink-3:#7a8190;--hair:rgba(20,23,31,.1);--f:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--g:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif}
+*{box-sizing:border-box}
+html{background:#d8f1f3}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--f);line-height:1.7;-webkit-text-size-adjust:100%;padding:calc(18px + env(safe-area-inset-top,0px)) 12px 60px;overflow-x:hidden;background:radial-gradient(ellipse at 20% 15%,#9fe3f0,transparent 60%),radial-gradient(ellipse at 80% 70%,#b9c8ff,transparent 55%),#d8f1f3;background-attachment:fixed}
+main{max-width:560px;margin:0 auto}
+h1{font-size:1.5rem;font-weight:600;margin:6px 4px 2px}
+.k{font-size:.78rem;letter-spacing:.18em;color:var(--ink-2);margin:0 4px}
+.card{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 18px 40px -18px rgba(20,50,110,.35)}
+h2{font-size:1.05rem;font-weight:600;margin:0 0 8px}
+mark{background:linear-gradient(transparent 58%,#ffe14a 58%,#ffe14a 92%,transparent 92%);color:inherit}
+.big{font-size:2rem;font-weight:600;line-height:1.2}
+.small{font-size:.82rem;color:var(--ink-2);font-family:var(--g)}
+input,textarea{width:100%;font:inherit;font-family:var(--g);font-size:16px;padding:10px 12px;border:1px solid var(--hair);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+label{display:block;font-size:.85rem;margin:10px 0 4px;color:var(--ink-2);font-family:var(--g);font-weight:700}
+button{font:inherit;font-family:var(--g);font-weight:700;font-size:15px;padding:11px 22px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:#fff}
+button:disabled{opacity:.45}
+.list{max-height:320px;overflow-y:auto;margin-top:8px;border-top:1px solid var(--hair)}
+.list a{display:block;padding:10px 4px;border-bottom:1px solid var(--hair);color:var(--ink);text-decoration:none;font-size:.95rem}
+.list a small{display:block;color:var(--ink-3);font-family:var(--g);font-size:.75rem}
+.list a.on{background:#fff7c2}
+.pv{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;background:#f4f5f7;border-radius:16px;padding:10px 12px;font-family:var(--g);margin:12px 0}
+.pv img{width:40px;height:40px;border-radius:10px}
+.pv b{display:block;font-size:.9rem}
+.pv span{font-size:.85rem;color:#333}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.log div{padding:8px 0;border-bottom:1px solid var(--hair);font-size:.9rem}
+.log small{color:var(--ink-3);font-family:var(--g)}
+.err{color:#b3261e;font-family:var(--g);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+  <p class="k">RYOさん専用</p>
+  <h1>新着記事の<mark>通知</mark>を送る</h1>
+
+  <section id="gate" class="card" hidden>
+    <h2>合言葉</h2>
+    <p class="small">アクセスのようす（/stats）と同じ合言葉です。</p>
+    <form id="gf"><input id="keyIn" type="password" autocomplete="current-password" placeholder="合言葉" aria-label="合言葉"><div class="row"><button class="main">ひらく</button></div></form>
+    <p id="gerr" class="err" hidden>合言葉がちがいます。</p>
+  </section>
+
+  <div id="app" hidden>
+    <section class="card">
+      <h2>通知を受け取っている人</h2>
+      <p class="big"><span id="nAll">-</span><small class="small"> 人</small></p>
+      <p class="small" id="nDev"></p>
+    </section>
+
+    <section class="card">
+      <h2>1. 送る記事をえらぶ</h2>
+      <input id="q" type="search" placeholder="記事の題名でさがす" aria-label="記事の題名でさがす">
+      <div class="list" id="list"></div>
+    </section>
+
+    <section class="card" id="form" hidden>
+      <h2>2. 文面をたしかめる</h2>
+      <label for="ti">見出し（60字まで）</label>
+      <input id="ti" maxlength="60">
+      <label for="bo">本文（140字まで）</label>
+      <textarea id="bo" maxlength="140"></textarea>
+      <p class="small">開く記事：<span id="ur"></span></p>
+      <div class="pv" aria-hidden="true"><img src="/img/pwa/icon-192.png" alt=""><div><b id="pvT"></b><span id="pvB"></span></div></div>
+      <div class="row"><button id="go" class="main">送る</button><button id="cancel" hidden>やめる</button></div>
+      <p class="small" id="msg"></p>
+    </section>
+
+    <section class="card log">
+      <h2>送った記録</h2>
+      <div id="log"><p class="small">まだありません。</p></div>
+    </section>
+  </div>
+</main>
+<script src="/catalog.js"></script>
+<script>
+(function () {
+  var API = location.hostname === 'nennainyushi.com' ? 'https://nennai-zemi.pages.dev/api/push/' : '/api/push/';
+  var SITE = 'https://nennainyushi.com';
+  function $(i) { return document.getElementById(i); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del: function (k) { try { localStorage.removeItem(k); } catch (e) {} } };
+  var m = location.hash.match(/k=([A-Za-z0-9]+)/);
+  if (m) { LS.set('nz_statskey', m[1]); history.replaceState(null, '', location.pathname); }
+  var key = LS.get('nz_statskey') || '';
+  var total = 0, pick = null, armed = false, resume = null;
+
+  function gate(bad) { $('app').hidden = true; $('gate').hidden = false; $('gerr').hidden = !bad; }
+  $('gf').addEventListener('submit', function (e) { e.preventDefault(); key = $('keyIn').value.trim(); if (key) { LS.set('nz_statskey', key); load(); } });
+
+  function load() {
+    if (!key) return gate(false);
+    fetch(API + 'status', { headers: { 'X-Key': key }, cache: 'no-store' }).then(function (r) {
+      if (r.status === 403) { LS.del('nz_statskey'); key = ''; throw new Error('gate'); }
+      return r.json();
+    }).then(function (d) {
+      $('gate').hidden = true; $('app').hidden = false;
+      var by = { iphone: 0, android: 0, pc: 0 }; total = 0;
+      (d.subs || []).forEach(function (x) { by[x.dev] = x.n; total += x.n; });
+      $('nAll').textContent = total;
+      $('nDev').textContent = 'iPhone ' + by.iphone + '人・Android ' + by.android + '人・パソコン ' + by.pc + '人';
+      $('go').textContent = total + '人に送る';
+      var L = d.log || [];
+      $('log').innerHTML = L.length ? L.map(function (x) {
+        var t = new Date(x.at + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
+        return '<div>' + esc(x.title) + '｜' + esc(x.body) + '<br><small>' + t + '　届いた ' + x.ok + ' / ' + x.sent + '人' + (x.gone ? '（受け取りをやめた人 ' + x.gone + '）' : '') + '</small></div>';
+      }).join('') : '<p class="small">まだありません。</p>';
+    }).catch(function (e) { if (e.message === 'gate') gate(true); else $('nDev').textContent = '読み込めませんでした。時間をおいて開き直してください。'; });
+  }
+
+  var ITEMS = (window.NZ || []).filter(function (x) { return x && x.p && x.t; });
+  function draw() {
+    var q = $('q').value.trim();
+    $('list').innerHTML = ITEMS.filter(function (x) { return !q || (x.t + ' ' + (x.h || '')).indexOf(q) >= 0; }).slice(0, 80).map(function (x) {
+      return '<a href="#" data-p="' + esc(x.p) + '"' + (pick && pick.p === x.p ? ' class="on"' : '') + '>' + esc(x.t) + '<small>' + esc(x.p) + '</small></a>';
+    }).join('') || '<p class="small">見つかりません。</p>';
+  }
+  $('q').addEventListener('input', draw);
+  $('list').addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return; e.preventDefault();
+    pick = ITEMS.filter(function (x) { return x.p === a.getAttribute('data-p'); })[0];
+    $('ti').value = '新着記事'; $('bo').value = pick.t; $('ur').textContent = SITE + pick.p;
+    $('form').hidden = false; resume = null; disarm(); pv(); draw(); $('form').scrollIntoView({ behavior: 'smooth' });
+  });
+  function pv() { $('pvT').textContent = $('ti').value; $('pvB').textContent = $('bo').value; }
+  $('ti').addEventListener('input', pv); $('bo').addEventListener('input', pv);
+  function disarm() { armed = false; $('go').textContent = total + '人に送る'; $('cancel').hidden = true; $('msg').textContent = ''; }
+  $('cancel').addEventListener('click', disarm);
+
+  $('go').addEventListener('click', function () {
+    if (!pick || !$('ti').value.trim()) return;
+    if (!armed) { armed = true; $('go').textContent = '本当に送る'; $('cancel').hidden = false; $('msg').textContent = '送ると取り消せません。もう一度押すと送ります。'; return; }
+    armed = false; $('go').disabled = true; $('cancel').hidden = true;
+    var body = resume || { title: $('ti').value.trim(), body: $('bo').value.trim(), url: SITE + pick.p, offset: 0 };
+    resume = null;
+    var ok = 0, sent = body.offset || 0;
+    (function step() {
+      $('msg').textContent = '送っています… ' + sent + ' / ' + total + '人';
+      fetch(API + 'send', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Key': key }, body: JSON.stringify(body) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) {
+          ok += d.ok; sent += d.sent; body.id = d.id; body.offset = d.next;
+          if (!d.done) return step();
+          $('msg').textContent = '送りました。届いた ' + ok + ' / ' + sent + '人'; $('go').disabled = false; $('go').textContent = total + '人に送る'; load();
+        }).catch(function () { resume = body; armed = true; $('go').textContent = '続きを送る'; $('msg').textContent = '途中で止まりました（' + sent + '人まで）。時間をおいて「続きを送る」を押すと、残りの人にだけ送ります。'; $('go').disabled = false; });
+    })();
+  });
+
+  draw(); load();
+})();
+</script>
+</body>
+</html>

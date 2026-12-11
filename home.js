@@ -235,3 +235,20 @@
   addEventListener('popstate',function(){fromUrl(false);});
   fromUrl(true);
 })();
+
+// 右上のメニュー（ハンバーガー）。開くと すりガラスの白い紙が上から降りてくる
+(function(){
+  var b=document.getElementById('mbtn'),m=document.getElementById('mnu');if(!b||!m)return;
+  function open(){m.hidden=false;requestAnimationFrame(function(){m.classList.add('on');});b.setAttribute('aria-expanded','true');document.documentElement.classList.add('mnu-lock');}
+  function close(){if(m.hidden)return;m.classList.remove('on');b.setAttribute('aria-expanded','false');document.documentElement.classList.remove('mnu-lock');setTimeout(function(){if(!m.classList.contains('on'))m.hidden=true;},220);}
+  b.addEventListener('click',open);
+  m.addEventListener('click',function(e){
+    if(e.target.closest('[data-mclose]')){close();return;}
+    var a=e.target.closest('a');if(!a)return;close();
+    var to=a.getAttribute('data-mto');if(!to)return;
+    // タブを切り替えたあと、目当ての場所まですべらせる（辞典は読み込みを少し待つ）
+    var n=0;setTimeout(function f(){var x=document.querySelector(to);if(x&&x.offsetHeight){x.scrollIntoView({behavior:"smooth",block:"start"});return;}if(++n<40)setTimeout(f,100);},80);
+  });
+  addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  addEventListener('popstate',close);
+})();

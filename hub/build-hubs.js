@@ -1182,6 +1182,7 @@ const SRC_B = [
   ['国際教養学部 入試データ（早稲田大学）', 'https://www.waseda.jp/fire/sils/applicants/data/'],
 ];
 const SRC_O = [
+  ['奈良女子大学 令和9（2027）年度 入学者選抜要項', 'http://www.nara-wu.ac.jp/nyusi/Senbatsuyoukou.pdf'],
   ['令和9年度 学生募集要項 総合型選抜・学校推薦型選抜（信州大学）', 'https://www.shinshu-u.ac.jp/ad_portal/selection/uploads/R09gakuseiboshuyoko_sougousuisen.pdf'],
   ['総合型選抜（立正大学入試サイト）', 'https://admissions.ris.ac.jp/examination/undergraduate/sogo/index.html'],
   ['2027年度 入学試験要項（武蔵野大学）', 'https://www.musashino-u.ac.jp/admission/0731_2027%E5%B9%B4%E5%BA%A6%E5%85%A5%E5%AD%A6%E8%A9%A6%E9%A8%93%E8%A6%81%E9%A0%85_%E3%83%AA%E3%83%B3%E3%82%AF%E8%A8%AD%E5%AE%9A%E6%B8%88.pdf'],
@@ -1315,6 +1316,7 @@ ${SHELF('あわせて読む', ['/heigan', '/hyotei-nashi', '/eiken', '/ochitara'
 <section class="ch" id="c2"><p class="no"><b>02</b>STILL OPEN</p><h2>12月からでも、<br>出せる入試。</h2>
 <p class="lead">2027年度入試の要項で確かめた、<mark>12月以降に出願できる総合型選抜・学校推薦型選抜</mark>の例です。</p>
 ${TBL(['大学', '入試', '出願', '試験・発表'], [
+  ['nara-wu-sougou', '奈良女子大学 理・生活環境・工学部', '学校推薦型選抜（共通テストあり）', '12月16日〜23日', '共通テスト＋面接など（学部で違う）'],
   ['shinshu-suisen', '信州大学 経法学部', '学校推薦型選抜Ⅱ（共通テストあり）', '12月17日〜22日（必着）', '合格発表 2月10日'],
   ['musashino-sougou', '武蔵野大学', '総合型選抜Ⅲ期（オンライン面接型）', '2027年1月18日〜29日', '試験 2月21日、発表 3月3日'],
   ['hyogo-suisen', '兵庫県立大学 工学部', '学校推薦型選抜（1月出願、共通テストあり）', 'ネット登録 1月18日〜22日', '面接 2月9日、発表 2月10日'],

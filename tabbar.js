@@ -1,6 +1,7 @@
 /* 記事・学部ページの下に、トップと同じタブバーを出す（押すとトップの各タブのURLへ） */
 (function () {
   var ls = document.createElement('script'); ls.src = '/line.js'; document.head.appendChild(ls);
+  var cq = document.createElement('script'); cq.src = '/bot/chat.js?v=1'; cq.defer = true; document.head.appendChild(cq); /* サイトに質問する */
   if (document.querySelector('.tabbar')) return;
   var p = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
   var cur = (p.indexOf('/gakubu/') === 0 || p.indexOf('/kw/') === 0) ? 'gakubu'

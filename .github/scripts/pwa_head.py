@@ -7,7 +7,7 @@ LINE = ('<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon"
         '<meta name="mobile-web-app-capable" content="yes">'
         '<script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script>')
 OLD = LINE  # 2026-12-10 版（案内なし）
-LINE = OLD + '<script src="/a2hs.js?v=1" defer></script>'
+LINE = OLD + '<script src="/a2hs.js?v=2" defer></script>'
 MARK = 'rel="manifest"'
 SKIP = {'google18011945f0613de2.html', 'offline.html'}
 

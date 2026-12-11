@@ -161,3 +161,5 @@
 @media (max-width:1023px){.pane[data-tab=tokuten] .tbk.lp2{margin-left:12px;margin-right:12px}}
 .lp-ph-bubble{width:116px;height:116px;font-size:.7rem}
 .lp-ph-bubble{box-sizing:border-box;padding:0;aspect-ratio:1/1;flex:none}
+
+.st-mk{background:linear-gradient(transparent 58%,#ffe14d 58%,#ffe14d 94%,transparent 94%);color:inherit;padding:0 .08em;text-shadow:0 1px 6px rgba(20,23,31,.35)}

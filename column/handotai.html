@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>半導体ってなに？｜PS5の値上げから、TSMC熊本・ラピダス・米中対立まで（工学・経済・国際関係・地域政策系の面接・小論文に）｜年内入試攻略まるごとゼミ</title>
+<meta name="description" content="2026年、PS5が1万8000円値上がりした理由は半導体にあった。トランジスタというスイッチの話から、微細化、1枚のチップが旅する国々、日本の半導体の浮き沈み、TSMC熊本とラピダス、米中の輸出規制、AIで2倍になった市場まで。2026年12月11日時点の最新動向を出典つきで。">
+<link rel="canonical" href="https://nennainyushi.com/column/handotai">
+<meta name="theme-color" content="#15171a">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/img/pwa/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="まるごとゼミ"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script><script src="/a2hs.js?v=2" defer></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="半導体ってなに？｜PS5の値上げから、TSMC熊本・ラピダス・米中対立まで（工学・経済・国際関係・地域政策系の面接・小論文に）｜年内入試攻略まるごとゼミ">
+<meta property="og:description" content="2026年、PS5が1万8000円値上がりした理由は半導体にあった。トランジスタというスイッチの話から、微細化、1枚のチップが旅する国々、日本の半導体の浮き沈み、TSMC熊本とラピダス、米中の輸出規制、AIで2倍になった市場まで。2026年12月11日時点の最新動向を出典つきで。">
+<meta property="og:site_name" content="年内入試攻略まるごとゼミ">
+<meta property="og:url" content="https://nennainyushi.com/column/handotai">
+<meta property="og:image" content="https://nennainyushi.com/og/share/column-handotai.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="半導体ってなに？｜年内入試攻略まるごとゼミ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nennainyushi.com/og/share/column-handotai.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="handotai.css?v=1">
+<link rel="stylesheet" href="/sheet.css?v=2">
+<link rel="stylesheet" href="/next.css?v=2">
+<link rel="stylesheet" href="/nzh.css?v=3">
+<link rel="stylesheet" href="/lc.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "半導体ってなに？", "description": "2026年、PS5が1万8000円値上がりした理由は半導体にあった。トランジスタというスイッチの話から、微細化、1枚のチップが旅する国々、日本の半導体の浮き沈み、TSMC熊本とラピダス、米中の輸出規制、AIで2倍になった市場まで。", "image": "https://nennainyushi.com/og/share/column-handotai.jpg", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://nennainyushi.com/about#person", "name": "総合型選抜9年選手", "url": "https://nennainyushi.com/about", "sameAs": ["https://note.com/sougougataao", "https://x.com/ningentoha0724", "https://www.threads.com/@sougougatao"]}, "publisher": {"@type": "Organization", "@id": "https://nennainyushi.com/#org", "name": "年内入試攻略まるごとゼミ", "url": "https://nennainyushi.com/", "logo": "https://nennainyushi.com/favicon.png"}, "mainEntityOfPage": "https://nennainyushi.com/column/handotai"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1,"name": "トップ", "item": "https://nennainyushi.com/"}, {"@type": "ListItem", "position": 2,"name": "教養の扉", "item": "https://nennainyushi.com/kiji?c=column"}, {"@type": "ListItem", "position": 3,"name": "半導体ってなに？", "item": "https://nennainyushi.com/column/handotai"}]}]}</script>
+</head>
+<body>
+<header class="nzh"><div class="nzh-in"><a class="nzh-b" href="/"><b>年内入試攻略<i>まるごとゼミ</i></b><small>総合型選抜9年選手運営</small></a></div></header>
+<canvas id="sumi" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress"></div>
+<div class="page" id="top">
+
+<section class="cover">
+  <div class="sheet"><span>思考の武器庫 ／ 教養の扉</span><span><b>2026.12.11</b> 時点</span></div>
+  <figure class="ph">
+    <div class="pl"><img class="base" src="img/handotai/wafer.jpg" width="1000" height="700" alt="切り分ける前のシリコンウェハー。四角いチップの区画が格子状に並び、光を受けて虹色に光っている" decoding="async"></div>
+  </figure>
+  <div class="ttl">
+    <h1>半導体って<br>なに？<small><span class="w">PS5の値上げから、</span><span class="w">TSMC熊本・ラピダス・米中対立まで</span></small></h1>
+    <dl class="spec">
+      <div><dt>読む時間</dt><dd>約18分</dd></div>
+      <div><dt>こんな人に</dt><dd>工学・理学、経済・経営、法・政治・国際関係、地域政策・環境の志望者</dd></div>
+      <div><dt>この記事の紙面</dt><dd>電子部品の仕様書（データシート）と、ウェハーの検査地図をまねて組みました</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="dekwrap">
+  <p class="dek">2026年4月2日、PS5の値段が上がりました。<span class="n">79,980</span>円だった本体が、<span class="n">97,980</span>円に。<b>1万8000円</b>の値上げです。<a class="sup" href="#src-1">1</a>秋には、アップルもiPhone 17を1万7000円値上げしています。<a class="sup" href="#src-2">2</a></p>
+  <p class="dek">大きな理由としてニュースが挙げたのが「メモリーが足りない」ということでした。メモリーは、データを覚えておくための<b>半導体</b>です。世界中で建てられているAI用のデータセンターが、メモリーをものすごい量で使いはじめたので、ゲーム機やスマホに回る分が足りなくなり、値段が上がったのです。<a class="sup" href="#src-3">3</a></p>
+  <p class="dek">半導体は、ゲーム機にも、スマホにも、車にも、炊飯器にも入っています。そして今は、国どうしが取り合い、止め合う「戦略物資」にもなりました。熊本と北海道には、国が兆円単位のお金を出す工場ができています。この記事では、半導体とは何かという入口から、2026年12月のいま何が起きているのかまでを、順番に読んでいきます。</p>
+  <p class="meta"><span>読了 約18分</span><span>2026年12月11日時点</span><span>工学・経済・国際関係・地域政策系の志望者に</span></p>
+</div>
+
+<aside class="nz-lc" aria-label="無料特典"><span class="nz-lc-top"><span class="nz-lc-fan" aria-hidden="true"><img src="/hondana/covers/waseda-sils.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"><img src="/hondana/covers/icu.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"><img src="/hondana/covers/keio-hou.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"></span><span><span class="nz-lc-k">無料特典</span><b class="nz-lc-h"><span>あなたの志望校の</span><span><mark>「攻略の手引き」</mark>を、</span><span>無料で。</span></b><span class="nz-lc-s">大学・学部・受験方式に合わせて、ひとりずつ作ります。</span></span></span><a class="nz-lc-btn" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.3-.2.9-.7 2.4-1.6 3.4 0 0 2.9-.3 5.2-2.1.8.2 1.6.3 2.4.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>LINEで受け取る<small>（無料）</small></a></aside>
+
+<nav class="index" aria-label="もくじ">
+  <h2>もくじ</h2>
+  <ol>
+    <li><a href="#s1"><span class="k">01</span><b>半導体は、電気の「スイッチ」でできている</b></a></li>
+    <li><a href="#s2"><span class="k">02</span><b>小さく、もっと小さく</b></a></li>
+    <li><a href="#s3"><span class="k">03</span><b>1枚のチップは、いくつの国を旅するか</b></a></li>
+    <li><a href="#s4"><span class="k">04</span><b>日本は、なぜ負けて、なぜまた賭けるのか</b></a></li>
+    <li><a href="#s5"><span class="k">05</span><b>熊本と千歳で、いま起きていること</b></a></li>
+    <li><a href="#s6"><span class="k">06</span><b>チップが、外交のカードになった</b></a></li>
+    <li><a href="#s7"><span class="k">07</span><b>AIが、半導体の市場を2倍にした年</b></a></li>
+    <li><a href="#s8"><span class="k">08</span><b>半導体は、工学部だけの話じゃない</b></a></li>
+  </ol>
+</nav>
+
+<!-- 01 -->
+<section class="ch" id="s1">
+  <div class="ch-h">
+    <div class="wmap" data-n="1"><svg viewBox="0 0 84 84" aria-hidden="true"></svg><p class="l"><b>01<i>/08</i></b>1947年　アメリカ・ベル研究所</p></div>
+    <h2>半導体は、電気の「スイッチ」でできている</h2>
+  </div>
+  <div class="body">
+    <p>「半導体」は、もともと材料の性質を表す言葉です。銅のように電気をよく通すものを「導体」、ガラスやゴムのように通さないものを「絶縁体」と呼びます。その<em>中間</em>にあるのが半導体で、代表はシリコン（ケイ素）。砂や石にふくまれている、ありふれた元素です。</p>
+    <p>半導体のおもしろいところは、ほんの少しほかの元素をまぜたり、電圧をかけたりするだけで、電気を「通す」と「通さない」を切り替えられることです。この性質を使った部品が<em>トランジスタ</em>。電気の力で、電気の流れをオンにしたりオフにしたりする、小さなスイッチです。</p>
+    <p>トランジスタは1947年、アメリカのベル研究所で生まれました。発明した3人、ショックレー、バーディーン、ブラッテンは、1956年にノーベル物理学賞を受けています。<a class="sup" href="#src-29">29</a></p>
+
+    <h3>オンを1、オフを0と読む</h3>
+    <p>スイッチがオンなら「1」、オフなら「0」。たったこれだけの約束で、コンピューターは数も文字も画像も扱います。8個のスイッチがあれば、0と1の並び方は256通り。コンピューターの世界では、この8個ぶんを「1バイト」と呼びます。下のスイッチを押してみてください。</p>
+
+    <div class="fig" id="f1">
+      <div class="fh"><b>図1　8個のスイッチで、文字を1つつくる</b><span>押すと切り替わる</span></div>
+      <div class="sw" id="sw"></div>
+      <div class="swout"><span>2進数 <b id="swbin">00000000</b></span><span>10進数 <b id="swdec">0</b></span><span>文字 <span class="ch1" id="swch">—</span></span></div>
+      <div class="swpre"><button type="button" data-v="65">「A」にする</button><button type="button" data-v="74">「J」にする</button><button type="button" data-v="0">ぜんぶオフ</button></div>
+      <p class="cap">英数字を数字で表す決まり（ASCII）では、65番が「A」、97番が「a」です。日本語の文字は、2〜3バイトを組み合わせて表します。</p>
+    </div>
+
+    <p>スマホのチップの中では、こうしたスイッチが何十億個も並び、1秒間に何十億回も切り替わっています。動画が再生されるのも、ゲームのキャラクターが動くのも、すべてはこの切り替えの結果です。</p>
+
+    <h3>「考える」チップと「覚える」チップ</h3>
+    <p>ニュースでは、トランジスタをたくさん並べた<em>チップ</em>のことも「半導体」と呼びます。大きく分けると、計算をする「ロジック」（パソコンのCPUや、AIの計算に使うGPU）、データを覚えておく「メモリー」（DRAMやフラッシュメモリー）、そして光や温度を感じ取るセンサーや、大きな電気を扱うパワー半導体などがあります。PS5の値上げに関わったのは、このうちのメモリーでした。</p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="ch" id="s2">
+  <div class="ch-h">
+    <div class="wmap" data-n="2"><svg viewBox="0 0 84 84" aria-hidden="true"></svg><p class="l"><b>02<i>/08</i></b>1971年から2026年まで</p></div>
+    <h2>小さく、もっと小さく</h2>
+  </div>
+  <div class="body">
+    <p>1971年、インテルが発売した世界初のマイクロプロセッサー「4004」には、トランジスタが<span class="n">2,300</span>個入っていました。回路の線の幅は10マイクロメートル（1ミリの100分の1）です。<a class="sup" href="#src-4">4</a></p>
+    <p>2024年に発表されたNVIDIAのAI向けチップ「Blackwell」には、<span class="n">2080億</span>個。<a class="sup" href="#src-5">5</a>53年で、およそ9000万倍になりました。1965年にインテル創業者のひとりゴードン・ムーアが「チップに載せられる部品の数は、一定の期間ごとに倍になっていく」と予想したことから、この流れは「ムーアの法則」と呼ばれてきました。ここ数年は「もう限界が近い」という声と「まだ続く」という声が、ずっとぶつかっています。<a class="sup" href="#src-6">6</a></p>
+
+    <div class="fig" id="f2">
+      <div class="fh"><b>図2　小さいものの、ものさし</b><span>1目盛りで10倍</span></div>
+      <input class="rsl" id="rsl" type="range" min="0" max="6" step="1" value="0" aria-label="ものさしの位置">
+      <div class="rscale" id="rscale"></div>
+      <div class="rout">
+        <div class="rbox" aria-hidden="true"><span class="obj" id="robj"></span></div>
+        <div class="rtx"><b id="rname"></b><span class="sz" id="rsize"></span><p id="rnote"></p></div>
+      </div>
+      <p class="cap">四角の一辺を、髪の毛の太さ（約0.08ミリ）としたときの大きさ。数字はおおよその値です。</p>
+    </div>
+
+    <p>ここで、ひとつ注意があります。いま「2ナノ」「3ナノ」と呼ばれているのは、<em>世代の名前</em>です。チップの中のどこかの寸法が、ちょうど2ナノメートルになっているわけではありません。昔は線の幅と名前が一致していましたが、2000年代のどこかで、名前と実際の寸法はずれていきました。それでも「数字が小さいほど新しく、性能がよい」という順番だけは、今も守られています。<a class="sup" href="#src-7">7</a></p>
+
+    <h3>回路は、光で焼き付ける</h3>
+    <p>そんなに細かい回路を、どうやってつくるのでしょうか。基本は写真と同じです。シリコンの板（ウェハー）に、光に反応する薬（レジスト）を塗り、回路の型（マスク）を通して光を当てます。光の当たったところだけが変化するので、それを洗い流すと、回路の模様が残ります。これを何十回もくり返して、立体的な回路を積み上げていきます。</p>
+    <figure class="ph">
+      <div class="pl"><img class="base" src="img/handotai/yellow.jpg" width="1000" height="667" alt="黄色い照明のクリーンルーム。白い防じん服の人が、装置の並ぶ通路の奥に立っている" loading="lazy" decoding="async"></div>
+      <figcaption>半導体工場のクリーンルーム。光に反応する薬を扱う部屋は、反応を起こしにくい黄色い光で照らされています。<small>写真：Vo Huyen／Unsplash</small></figcaption>
+    </figure>
+    <p>最先端のチップでは、波長13.5ナノメートルという特別な光「EUV（極端紫外線）」を使います。この光で回路を焼き付ける装置をつくれるのは、世界でオランダの<em>ASML</em>1社だけです。装置は細い帯のような光（スリット）を走らせながら、少しずつ模様を焼き付けていきます。この記事の写真は、スクロールすると細い帯の中だけ色が戻ります。その動きをまねしてみました。</p>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="ch" id="s3">
+  <div class="ch-h">
+    <div class="wmap" data-n="3"><svg viewBox="0 0 84 84" aria-hidden="true"></svg><p class="l"><b>03<i>/08</i></b>設計から、あなたの手もとまで</p></div>
+    <h2>1枚のチップは、いくつの国を旅するか</h2>
+  </div>
+  <div class="body">
+    <p>あなたのスマホに入っているチップは、どこの国でつくられたのでしょうか。答えは「1つの国ではない」です。設計、材料、装置、製造、組み立てが、それぞれ得意な国や会社に分かれていて、チップは完成するまでに何度も国境をこえます。</p>
+    <p>下は、AIやスマホ向けの最先端チップが、あなたのもとに届くまでの代表的な道のりです。どこか1か所を「止める」と、何が起きるか試してみてください。</p>
+
+    <div class="fig" id="f3">
+      <div class="fh"><b>図3　最先端チップの旅（代表的な例）</b><span>「止める」を押す</span></div>
+      <ol class="trip" id="trip">
+        <li data-say="設計が止まると、そもそも何をつくるかが決まりません。AI向けの設計はNVIDIA、スマホ向けはアップルやクアルコムなど、アメリカの会社が強い分野です。設計に使うソフトも、アメリカの数社がほとんどを握っています。"><span class="c">アメリカ</span><span class="d"><b>設計</b><span>どんな回路にするかを決める。設計用のソフトもアメリカ製が中心</span></span><button type="button">止める</button></li>
+        <li data-say="スマホのチップの多くは、イギリスのArmがつくった「設計図の部品」を使っています。ここが止まると、世界中のスマホの設計を一からやり直すことになります。"><span class="c">イギリス</span><span class="d"><b>設計図の部品</b><span>多くのスマホのチップが、Armの設計を土台にしている</span></span><button type="button">止める</button></li>
+        <li data-say="ウェハーやレジストなどの主な素材では、日本企業が世界の約48％をつくっています（2021年）。日本が止まると、工場はあっても材料が入ってきません。"><span class="c">日本</span><span class="d"><b>素材</b><span>シリコンウェハー、レジスト（光に反応する薬）など</span></span><button type="button">止める</button></li>
+        <li data-say="EUV露光装置をつくれるのはASMLだけです。オランダ政府はこの装置の中国への輸出を許可していないので、中国の工場は最先端のチップをつくるのが難しくなっています。"><span class="c">オランダ</span><span class="d"><b>露光装置</b><span>EUVで回路を焼き付ける装置はASMLだけ</span></span><button type="button">止める</button></li>
+        <li data-say="製造を請け負う会社（ファウンドリー）の売上の72.5％を、台湾のTSMC1社が占めています（2026年4〜6月）。ここが止まると、最先端チップは世界から消えてしまいます。"><span class="c">台湾</span><span class="d"><b>製造</b><span>ウェハーに回路をつくる。最先端はTSMCがほぼ独占</span></span><button type="button">止める</button></li>
+        <li data-say="できあがったチップは、ウェハーから切り分けられ、検査を受けて、包まれます。この工程は台湾のほか、マレーシアや中国などにも広がっています。"><span class="c">台湾・東南アジア</span><span class="d"><b>切り分け・組み立て・検査</b><span>1枚のウェハーから数百個のチップが切り出される</span></span><button type="button">止める</button></li>
+        <li data-say="チップを基板にのせて、スマホやゲーム機に組み立てる工場は、中国やベトナム、インドなどにあります。ここが止まると、部品はあっても製品になりません。"><span class="c">中国・ベトナムなど</span><span class="d"><b>製品の組み立て</b><span>スマホ、ゲーム機、パソコンの形になる</span></span><button type="button">止める</button></li>
+      </ol>
+      <p class="tripsay" id="tripsay">まだ何も止めていません。7つの工程が順番につながって、チップがあなたのもとに届いています。</p>
+      <p class="cap">会社や国の分担は、代表的な例を単純にしたものです。シェアの数字は出典8・9・10。</p>
+    </div>
+
+    <figure class="ph">
+      <div class="pl"><img class="base" src="img/handotai/port.jpg" width="1000" height="560" alt="夕暮れの港。何台ものクレーンがコンテナ船に荷物を積んでいる" loading="lazy" decoding="async"></div>
+      <figcaption>香港の港。チップや部品は、完成するまでに何度も海や空をこえて運ばれます。<small>写真：Timelab／Unsplash</small></figcaption>
+    </figure>
+
+    <p>この分業は、ふだんはとても効率よく回っています。それぞれの国が得意なことだけをやれば、全体として安く、速くつくれるからです。でも、どこか1か所が止まると、全部が止まります。2020年から2021年にかけて、コロナ禍で工場が止まったり需要が急に変わったりしたとき、車の工場が「チップが足りない」という理由で何週間も止まりました。</p>
+    <p>どの国も「自分のところで止まったら困るもの」と「相手が止めたら困るもの」を、この表の中に持っています。これが、のちの章で見る国どうしのかけ引きの土台になります。</p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="ch" id="s4">
+  <div class="ch-h">
+    <div class="wmap" data-n="4"><svg viewBox="0 0 84 84" aria-hidden="true"></svg><p class="l"><b>04<i>/08</i></b>1988年と2019年</p></div>
+    <h2>日本は、なぜ負けて、なぜまた賭けるのか</h2>
+  </div>
+  <div class="body">
+    <p>1988年、世界で売られた半導体の半分は、日本の会社がつくったものでした。それが2019年には10％まで下がります。<a class="sup" href="#src-11">11</a></p>
+
+    <div class="fig slope" id="f4">
+      <div class="fh"><b>図4　世界の半導体の売上に占める割合</b><span>1988年→2019年</span></div>
+      <svg viewBox="0 0 340 250" role="img" aria-label="日本は1988年の50.3%から2019年の10.0%へ下がった。アメリカは36.8%から50.7%へ、アジア（日本以外）は3.3%から25.2%へ上がった。">
+        <line x1="70" y1="18" x2="70" y2="226" stroke="#a9a7a0"/><line x1="270" y1="18" x2="270" y2="226" stroke="#a9a7a0"/>
+        <text x="70" y="244" text-anchor="middle" font-size="11" fill="#5b5e63">1988</text><text x="270" y="244" text-anchor="middle" font-size="11" fill="#5b5e63">2019</text>
+        <g id="slp"></g>
+      </svg>
+      <p class="cap">出典：経済産業省「半導体戦略（概略）」2021年6月（もとはOmdiaの調査）。ヨーロッパなどは図から省いています。</p>
+    </div>
+
+    <p>経済産業省は、負けた理由をいくつも挙げています。アメリカとの貿易摩擦（1986年の日米半導体協定など）で、得意だったメモリーが押さえこまれたこと。パソコンの時代になって、計算をするロジックのチップに乗りおくれたこと。「設計だけする会社」と「製造だけ請け負う会社」に分かれていく世界の流れに、自社で全部やる日本の会社がついていけなかったこと。そして、バブル崩壊のあとに投資をしぼったあいだに、韓国や台湾が国の支援を受けて大きな工場を建てていったことです。<a class="sup" href="#src-11">11</a></p>
+    <p>ちなみに、TSMCは1987年に「製造だけを請け負う会社」としてできました。それまで誰もやっていなかった商売です。日本が負けていく時期と、TSMCが育っていく時期は、ちょうど重なっています。</p>
+
+    <h3>それでも、残ったものがある</h3>
+    <p>チップそのものでは負けても、チップをつくるための<em>素材と装置</em>では、日本の会社は今も強いままです。</p>
+    <div class="mats" aria-label="世界のシェア（2021年）">
+      <div class="mat jp"><span>主な素材</span><span class="bar"><i style="width:48%"></i></span><span class="v">約48%</span></div>
+      <div class="mat jp"><span>製造装置</span><span class="bar"><i style="width:31%"></i></span><span class="v">約31%</span></div>
+    </div>
+    <p class="note">日本企業の世界シェア（2021年、Omdiaの調査を経済産業省がまとめたもの）。素材はウェハー、レジスト、研磨剤、マスクなど。装置ではアメリカが約35％で1位です。<a class="sup" href="#src-9">9</a></p>
+    <p>ただし経済産業省は、露光装置のような大きな市場の装置では日本のシェアが低く、2021年から2023年にかけて全体のシェアも縮んでいると書いています。<a class="sup" href="#src-12">12</a>「素材と装置があるから安心」とは、言えなくなってきています。</p>
+    <p>そこで国は、2024年11月に「2030年度までの7年間で、AIと半導体に10兆円以上を支援する」と決めました。補助金などが約6兆円、出資や借金の保証が4兆円以上。この呼び水で、10年間に官民あわせて50兆円をこえる国内投資を引き出す、という計画です。<a class="sup" href="#src-12">12</a>その大きな行き先が、次の章の2つの町です。</p>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="ch" id="s5">
+  <div class="ch-h">
+    <div class="wmap" data-n="5"><svg viewBox="0 0 84 84" aria-hidden="true"></svg><p class="l"><b>05<i>/08</i></b>熊本県菊陽町／北海道千歳市</p></div>
+    <h2>熊本と千歳で、いま起きていること</h2>
+  </div>
+  <div class="body">
+    <p>同じ「国が支える半導体工場」でも、熊本と北海道では、考え方がまったくちがいます。熊本は<em>世界一の会社を呼んでくる</em>作戦。北海道は<em>日本の会社を一からつくる</em>作戦です。</p>
+
+    <div class="towns">
+      <div class="town">
+        <h4>熊本県菊陽町　JASM（TSMCの日本の工場）</h4>
+        <p class="who">TSMCが中心となって設立。第1工場はすでに動いている</p>
+        <dl>
+          <div><dt>第1工場</dt><dd>22・28ナノと40ナノ世代など。車や家電、カメラのセンサーに使う「最先端ではないが、ないと困る」チップ。国の助成は最大4760億円<a class="sup" href="#src-13">13</a></dd></div>
+          <div><dt>第2工場</dt><dd>2026年10月16日、計画が<s>6ナノ</s>から<em>3ナノ世代</em>に変更され、国が認定。2028年中の生産開始を目指す。最大の助成額は6451.5億円（もとの計画では7320億円）<a class="sup" href="#src-14">14</a></dd></div>
+          <div><dt>地元の声</dt><dd>工場は1日に約1.2万トンの地下水をくみ上げる計画で、循環利用などの対策も示された。<a class="sup" href="#src-15">15</a>地元紙は、渋滞、農地の減少、地下水への不安をくり返し取り上げている<a class="sup" href="#src-16">16</a></dd></div>
+        </dl>
+      </div>
+      <div class="town">
+        <h4>北海道千歳市　ラピダス</h4>
+        <p class="who">2022年に、トヨタやソニーなど日本の8社が出資して生まれた会社</p>
+        <dl>
+          <div><dt>目標</dt><dd>2ナノ世代のチップを、TSMCに追いつく形で日本でつくる。標準的な製品は2027年度後半に量産を始める予定</dd></div>
+          <div><dt>2026年12月</dt><dd>データセンター向けなどの高性能な製品の量産は、<em>2028年度以降</em>にずれこむ見通しと報じられた（12月3日）<a class="sup" href="#src-17">17</a><a class="sup" href="#src-18">18</a></dd></div>
+          <div><dt>国の支援</dt><dd>研究開発への支援は総額約2兆3540億円（2026年4月時点）。それとは別に国が約1000億円を出資。民間32社の出資は約1676億円<a class="sup" href="#src-19">19</a></dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <figure class="ph">
+      <div class="pl"><img class="base" src="img/handotai/yotei.jpg" width="1000" height="700" alt="夕日に染まる雪の羊蹄山と、手前の白樺の林" loading="lazy" decoding="async"></div>
+      <figcaption>北海道の羊蹄山。ラピダスの工場がある千歳の周りでは、関連する会社の進出も続いています。<small>写真：Masa Miyamoto／Unsplash</small></figcaption>
+    </figure>
+
+    <h3>税金で1つの会社を支えるのは、正しいのか</h3>
+    <p>ラピダスには、すでに兆円単位の税金が入っています。これには、はっきり賛否があります。</p>
+    <p>賛成する側は、こう考えます。最先端のチップを自分の国でつくれないと、いざというときに止められる側になってしまう。アメリカもヨーロッパも、自国の工場に何兆円も出している。日本だけが出さなければ、工場はよその国に行ってしまう、と。</p>
+    <p>反対や慎重な側は、こう考えます。ラピダスはまだ量産の実績がなく、お客さんも少ない。世界一のTSMCに数年おくれで追いかけても、追いつくころにはTSMCはもっと先にいる。失敗したら、そのお金は戻ってこない。同じ額を、教育や研究、ほかの産業に回すべきではないか、と。</p>
+    <p>12月3日の「高性能品は2028年度以降」という報道は、どちらの側にとっても材料になります。おくれは技術の難しさのあらわれだと見ることもできるし、お客さんの注文に合わせて計画を練り直している証拠だと見ることもできるからです。</p>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="ch" id="s6">
+  <div class="ch-h">
+    <div class="wmap" data-n="6"><svg viewBox="0 0 84 84" aria-hidden="true"></svg><p class="l"><b>06<i>/08</i></b>ワシントン／北京／台北</p></div>
+    <h2>チップが、外交のカードになった</h2>
+  </div>
+  <div class="body">
+    <p>最先端のAIは、最先端のチップがないとつくれません。そしてAIは、経済だけでなく軍事にも使えます。だからアメリカは、中国に最先端のチップと、それをつくる装置が渡らないようにしてきました。中国は、チップの材料になる鉱物で対抗します。ここ数年の動きを並べると、こうなります。</p>
+
+    <div class="tlk"><span><i class="us"></i>アメリカとその仲間の動き</span><span><i class="cn"></i>中国の動き</span><span><i></i>そのほか</span></div>
+    <ol class="tl">
+      <li class="us"><span class="dt">2022年10月</span><b>アメリカ、中国向けの先端チップと製造装置の輸出を規制</b><p>ここから規制は何度も強められていく。<a class="sup" href="#src-23">23</a></p></li>
+      <li class="us"><span class="dt">2023年7月23日</span><b>日本も、先端半導体の製造装置など23品目を輸出管理の対象に</b><p>オランダも同じ年に装置の輸出を絞った。<a class="sup" href="#src-20">20</a></p></li>
+      <li class="cn"><span class="dt">2024年12月</span><b>中国、アメリカ向けのガリウム・ゲルマニウム・アンチモンの輸出を禁止</b><p>どれもチップや電子部品の材料になる鉱物。<a class="sup" href="#src-21">21</a></p></li>
+      <li><span class="dt">2025年10月30日</span><b>米中の首脳が「休戦」で合意</b><p>中国は鉱物の規制を2026年11月27日まで止めることにした。<a class="sup" href="#src-21">21</a></p></li>
+      <li class="us"><span class="dt">2025年12月</span><b>トランプ大統領、NVIDIAのAIチップ「H200」の中国向け販売を認める</b><p>条件は、売上の25％をアメリカ政府に納めること。<a class="sup" href="#src-22">22</a></p></li>
+      <li class="cn"><span class="dt">2026年1月〜8月</span><b>こんどは中国側が受け入れをしぶる</b><p>自国のチップメーカーを育てるため。8月になって、少しずつ届きはじめたと報じられた。<a class="sup" href="#src-22">22</a></p></li>
+      <li class="cn"><span class="dt">2026年11月24日</span><b>中国、鉱物の規制の停止を2027年1月27日まで延長</b><p>休戦は、まだ「延長」でつないでいる状態。<a class="sup" href="#src-21">21</a></p></li>
+      <li class="us"><span class="dt">2026年12月</span><b>東南アジア経由の「借りて使う」にも規制、密輸の起訴も</b><p>中国の会社が、シンガポールやマレーシアのデータセンターにあるチップを借りて使う道をふさぐ新しいルール。12月8日には、NVIDIAのチップを中国に流したとして企業の幹部が起訴された。<a class="sup" href="#src-23">23</a><a class="sup" href="#src-24">24</a></p></li>
+    </ol>
+
+    <figure class="ph">
+      <div class="pl"><img class="base" src="img/handotai/taipei.jpg" width="1000" height="667" alt="夜の台北。ライトアップされた台北101と、周りのビルの明かり" loading="lazy" decoding="async"></div>
+      <figcaption>夜の台北。最先端チップの製造が台湾に集まっていることは、世界にとって強みでもあり、弱みでもあります。<small>写真：Ethan Lin／Unsplash</small></figcaption>
+    </figure>
+
+    <p>規制は効いているのでしょうか。オランダのASMLの売上に占める中国の割合は、2025年7〜9月の42％から、2026年7〜9月には23％まで下がりました。<a class="sup" href="#src-10">10</a>一方で、中国は自国のチップづくりに力を入れ、抜け道を探す動きも止まりません。</p>
+    <p>台湾に最先端の工場が集まっていることを、「シリコンの盾」と呼ぶ人もいます。世界中が台湾のチップに頼っているから、台湾は簡単には攻められない、という考え方です。反対に、だからこそ台湾が危うくなったときの影響が大きすぎる、と考える人もいます。TSMCがアメリカのアリゾナや日本の熊本に工場を建てているのは、その心配への答えのひとつです。</p>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="ch" id="s7">
+  <div class="ch-h">
+    <div class="wmap" data-n="7"><svg viewBox="0 0 84 84" aria-hidden="true"></svg><p class="l"><b>07<i>/08</i></b>2025年から2027年へ</p></div>
+    <h2>AIが、半導体の市場を2倍にした年</h2>
+  </div>
+  <div class="body">
+    <p>ここで、PS5の話にもどります。2026年12月1日、世界の半導体の売上を集計している団体WSTSが、おどろくような予測を出しました。2026年の世界の半導体の売上は<em>1.8兆ドル</em>。前の年から<em>127％</em>増えて、2倍以上になる、というのです。<a class="sup" href="#src-25">25</a></p>
+
+    <div class="fig" id="f5">
+      <div class="fh"><b>図5　世界の半導体の売上</b><span>兆ドル</span></div>
+      <div class="mk5" id="mk5"></div>
+      <div class="mk5x"><span>2025年</span><span>2026年（予測）</span><span>2027年（予測）</span></div>
+      <div class="lg"><span><i style="background:var(--cu)"></i>メモリー</span><span><i style="background:var(--ink)"></i>それ以外（ロジックなど）</span><span><i style="background:repeating-linear-gradient(135deg,#15171a 0 2px,transparent 2px 6px);border:1px solid #15171a"></i>増加率からの逆算</span></div>
+      <p class="cap">WSTS 2026年秋の予測（12月1日発表）から作図。メモリーは2026年に約345％増えて1兆ドルをこえ、2027年は1.5兆ドルをこえる見込み。2025年の値は、発表された増加率から逆算したおおよその値です。</p>
+    </div>
+
+    <p>伸びのほとんどは、メモリーです。AIは、計算するGPUのすぐ横に、大量の高速なメモリーを必要とします。メモリーをつくる会社がAI向けを優先したので、ゲーム機やスマホ、パソコン向けのメモリーが足りなくなりました。PS5の値上げは、その波がわたしたちの手もとまで届いた例です。増産の効果が出るのは、早くても2027年後半だと見られています。<a class="sup" href="#src-2">2</a></p>
+    <figure class="ph">
+      <div class="pl"><img class="base" src="img/handotai/dc.jpg" width="1000" height="600" alt="データセンターの中。黒いサーバーの棚が何列も並んでいる" loading="lazy" decoding="async"></div>
+      <figcaption>データセンター。AIの計算は、こうした建物に並ぶ何万個ものチップで行われています。<small>写真：imgix／Unsplash</small></figcaption>
+    </figure>
+    <p>計算をするチップでも、同じことが起きています。TSMCの2026年7〜9月の売上のうち、7ナノ世代より新しいチップが79％を占め、いちばん新しい2ナノ世代も、出荷が始まってすぐに8％まで増えました。<a class="sup" href="#src-26">26</a>AI向けチップの設計で先頭を走るNVIDIAの会社の価値（時価総額）は、2026年10月に約5.8兆ドルに達しています。<a class="sup" href="#src-27">27</a>日本の国の1年の予算（一般会計）を、何倍も上回る金額です。</p>
+    <p>ただし、これはあくまで予測です。AIへの投資が思ったほどもうからないとわかれば、買う量は一気に減るかもしれません。半導体はもともと「好景気と不景気を何年かごとにくり返す」業界として知られています。いまの勢いが続くのか、どこかで止まるのか。それを見きわめようとしているのが、2026年の世界です。AIが仕事をどう変えるかについては、<a href="/column/shigoto">「AIに仕事を奪われるのは、だれか」</a>で詳しく読めます。</p>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="ch" id="s8">
+  <div class="ch-h">
+    <div class="wmap" data-n="8"><svg viewBox="0 0 84 84" aria-hidden="true"></svg><p class="l"><b>08<i>/08</i></b>2027年の春、あなたの進路</p></div>
+    <h2>半導体は、工学部だけの話じゃない</h2>
+  </div>
+  <div class="body">
+    <p>ここまで読んで、「半導体は理系の話」と思ったかもしれません。でも、この記事に出てきた問題の半分以上は、文系の学部で扱うテーマです。</p>
+    <dl class="fac">
+      <div><dt>工学・理学</dt><dd>トランジスタの仕組み、新しい材料、微細化の限界、省エネのチップ。熊本大学は2024年4月、工学部に「半導体デバイス工学課程」を新しくつくりました。<a class="sup" href="#src-28">28</a></dd></div>
+      <div><dt>経済・経営</dt><dd>好景気と不景気の波、1社が7割を占める市場、補助金は経済を強くするのか。PS5の値上げを、需要と供給で説明できますか。</dd></div>
+      <div><dt>法・政治・国際関係</dt><dd>輸出規制と自由貿易、安全保障、台湾をめぐる問題。日本は、アメリカと中国のあいだでどう動くべきか。</dd></div>
+      <div><dt>地域政策・環境</dt><dd>熊本の地下水と渋滞、住宅、外国から来た社員の家族と学校。工場が来た町は、10年後にどうなっているか。</dd></div>
+      <div><dt>教育・社会</dt><dd>半導体の技術者が足りないと言われるなか、高校や高専、大学はどんな人を育てるのか。</dd></div>
+    </dl>
+
+    <h3>面接・小論文で考えておきたい問い</h3>
+    <ol class="qs">
+      <li><b>国が、1つの会社に兆円単位の税金を出すことに賛成ですか。</b><p>賛成でも反対でも、「どんな条件なら」を一緒に言えると強くなります。たとえば、何年までに何をできなければ打ち切る、という条件です。</p></li>
+      <li><b>あなたの町に、大きな半導体工場が来ることになったら。</b><p>得られるもの（仕事、税収、人口）と、失うかもしれないもの（地下水、農地、静かな暮らし）を、熊本の例を使って比べてみましょう。</p></li>
+      <li><b>安全保障のためなら、自由な貿易を止めてもよいのでしょうか。</b><p>止める側の理由と、止められる側の言い分。そして、その間にいる日本やオランダの立場から考えてみてください。</p></li>
+      <li><b>「最先端ではない」チップをつくることには、どんな価値がありますか。</b><p>熊本の第1工場がつくるのは22〜40ナノ世代です。車のチップ不足のとき、足りなかったのはどんなチップだったのかを調べると、答えが見えてきます。</p></li>
+      <li><b>AIのためのチップと電気を、どこまで増やしていいと思いますか。</b><p>便利さ、電気の使用量、ゲーム機やスマホの値段。だれが得をして、だれが負担しているのかを分けて考えましょう。</p></li>
+    </ol>
+
+    <div class="books">
+      <div class="book">
+        <a class="cv" href="https://www.amazon.co.jp/dp/447811546X?tag=yamakado02-22" target="_blank" rel="noopener sponsored" aria-label="『半導体戦争』をAmazonで見る"><img src="https://m.media-amazon.com/images/P/447811546X.09.LZZZZZZZ.jpg" width="104" height="152" alt="『半導体戦争』の表紙" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'"></a>
+        <div>
+          <h3>『半導体戦争』</h3>
+          <p class="by">クリス・ミラー著、千葉敏生訳／ダイヤモンド社、2023年</p>
+          <p>トランジスタの発明から、日本の黄金時代、TSMCの誕生、米中対立までを、人物のドラマとして描いた本。552ページと厚いですが、章が短く、小説のように読めます。この記事の3章から6章の話を、もっと深く知りたい人に。</p>
+          <a class="am" href="https://www.amazon.co.jp/dp/447811546X?tag=yamakado02-22" target="_blank" rel="noopener sponsored">Amazonで見る</a>
+        </div>
+      </div>
+      <div class="book">
+        <a class="cv" href="https://www.amazon.co.jp/dp/429611896X?tag=yamakado02-22" target="_blank" rel="noopener sponsored" aria-label="『2030 半導体の地政学』をAmazonで見る"><img src="https://m.media-amazon.com/images/P/429611896X.09.LZZZZZZZ.jpg" width="104" height="152" alt="『2030 半導体の地政学（増補版）』の表紙" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'"></a>
+        <div>
+          <h3>『2030 半導体の地政学（増補版）』</h3>
+          <p class="by">太田泰彦著／日本経済新聞出版、2024年</p>
+          <p>日本経済新聞の記者が、アメリカ、中国、台湾、ヨーロッパ、そして日本の動きを、取材をもとに解説した本。日本の素材や装置の会社がどんな立場にいるのかもよくわかります。国際関係や経済の学部を考えている人に。</p>
+          <a class="am" href="https://www.amazon.co.jp/dp/429611896X?tag=yamakado02-22" target="_blank" rel="noopener sponsored">Amazonで見る</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="close">
+      <p>次にゲーム機やスマホの値段を見たとき、その数字の向こうに、オランダの露光装置や、台湾の工場や、熊本の地下水が見えたら、この記事を読んだかいがあります。</p>
+      <p>あなたなら、上の5つの問いのどれから考えますか。</p>
+    </div>
+  </div>
+</section>
+
+<section class="src" id="src">
+  <h2>出典</h2>
+  <ol>
+    <li id="src-1">GIGAZINE「PS5・PS5 Pro・PlayStation Portalが値上げ」2026年3月30日（4月2日から実施） <a href="https://gigazine.net/news/20260330-playstation-5-prices-hike/" target="_blank" rel="noopener">gigazine.net</a></li>
+    <li id="src-2">Business Insider Japan「半導体メモリー高騰とスマホ値上げ」2026年10月9日 <a href="https://www.businessinsider.jp/article/2610-semiconductor-memory-and-smartphone-price-surge/" target="_blank" rel="noopener">businessinsider.jp</a></li>
+    <li id="src-3">@IT「『安価なメモリ』の時代は終焉へ。AI需要が招く世界的なメモリ、ストレージ不足」2026年1月6日 <a href="https://atmarkit.itmedia.co.jp/ait/articles/2601/06/news020.html" target="_blank" rel="noopener">atmarkit.itmedia.co.jp</a></li>
+    <li id="src-4">Intel, “The Story of the Intel 4004” <a href="https://www.intel.com/content/www/us/en/history/museum-story-of-intel-4004.html" target="_blank" rel="noopener">intel.com</a></li>
+    <li id="src-5">NVIDIA, “NVIDIA Blackwell Architecture” <a href="https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/" target="_blank" rel="noopener">nvidia.com</a></li>
+    <li id="src-6">IEEE Spectrum, “The Status of Moore’s Law: It’s Complicated” <a href="https://spectrum.ieee.org/amp/the-status-of-moores-law-its-complicated-2650270098" target="_blank" rel="noopener">spectrum.ieee.org</a></li>
+    <li id="src-7">IEEE Spectrum, “A Better Way to Measure Progress in Semiconductors” <a href="https://spectrum.ieee.org/a-better-way-to-measure-progress-in-semiconductors" target="_blank" rel="noopener">spectrum.ieee.org</a></li>
+    <li id="src-8">TrendForce「2026年4〜6月期 ファウンドリー売上上位10社」2026年9月9日（TSMC 72.5％） <a href="https://www.trendforce.com/presscenter/news/20260909-13225.html" target="_blank" rel="noopener">trendforce.com</a></li>
+    <li id="src-9">経済産業省ジャーナル「半導体・デジタル」2024年3月（Omdiaの2021年の調査、素材約48％・装置約31％） <a href="https://journal.meti.go.jp/wp-content/uploads/2024/03/semiconductors_and_digital_p22.pdf" target="_blank" rel="noopener">journal.meti.go.jp</a></li>
+    <li id="src-10">Tech Wire Asia「ASMLの中国向け売上、2026年7〜9月期」2026年10月15日 <a href="https://techwireasia.com/2026/10/asml-china-sales-q3-2026/" target="_blank" rel="noopener">techwireasia.com</a></li>
+    <li id="src-11">経済産業省「半導体戦略（概略）」2021年6月 <a href="https://www.meti.go.jp/policy/mono_info_service/joho/conference/semicon_digital/20210603008-4.pdf" target="_blank" rel="noopener">meti.go.jp</a></li>
+    <li id="src-12">経済産業省「半導体・デジタル産業戦略の今後の方向性」2025年12月23日 <a href="https://www.meti.go.jp/policy/mono_info_service/joho/conference/semicon_digital/0014/handeji14-3.pdf" target="_blank" rel="noopener">meti.go.jp</a></li>
+    <li id="src-13">経済産業省 商務情報政策局 情報産業課「資料1」2026年2月（熊本の工場への助成の認定額） <a href="https://www.kansai.meti.go.jp/3jisedai/semicon/260210/1.pdf" target="_blank" rel="noopener">kansai.meti.go.jp</a></li>
+    <li id="src-14">EE Times Japan「TSMC熊本第2工場の3nm生産計画、経産省が認定」2026年10月19日 <a href="https://eetimes.itmedia.co.jp/ee/spv/2610/19/news041.html" target="_blank" rel="noopener">eetimes.itmedia.co.jp</a></li>
+    <li id="src-15">熊本日日新聞「TSMC、菊陽町進出で『水』大丈夫？ 1日1.2万トン採取」2022年7月19日 <a href="https://kumanichi.com/articles/730090" target="_blank" rel="noopener">kumanichi.com</a></li>
+    <li id="src-16">熊本日日新聞「TSMCインパクト・第2工場期待と課題（下）渋滞、農地、地下水…環境維持へ高まる不安」 <a href="https://kumanichi.com/articles/1320602" target="_blank" rel="noopener">kumanichi.com</a></li>
+    <li id="src-17">熊本日日新聞（共同通信）「ラピダス、高性能半導体量産は28年度以降」2026年12月3日 <a href="https://kumanichi.com/articles/2064717" target="_blank" rel="noopener">kumanichi.com</a></li>
+    <li id="src-18">NHK「ラピダス 量産計画の見直しを検討」2026年12月3日 <a href="https://news.web.nhk/newsweb/na/nd-20261203de85689" target="_blank" rel="noopener">news.web.nhk</a></li>
+    <li id="src-19">EE Times Japan「経産省、Rapidusに6315億円追加支援 支援額は総額2兆3540億円に」2026年4月13日 <a href="https://eetimes.itmedia.co.jp/ee/spv/2604/13/news082_2.html" target="_blank" rel="noopener">eetimes.itmedia.co.jp</a></li>
+    <li id="src-20">経済産業省「輸出貿易管理令別表第一及び外国為替令別表の規定に基づき貨物又は技術を定める省令の一部を改正する省令の概要」2023年5月23日 <a href="https://www.meti.go.jp/policy/anpo/law_document/shourei/20230523_gaiyo.pdf" target="_blank" rel="noopener">meti.go.jp</a></li>
+    <li id="src-21">S&amp;P Global「中国、米国向け鉱物の輸出禁止の停止を2027年1月まで延長」2026年11月24日 <a href="https://www.spglobal.com/energy/en/news-research/latest-news/metals/112426-china-extends-pause-on-us-minerals-ban-to-january-2027" target="_blank" rel="noopener">spglobal.com</a></li>
+    <li id="src-22">Business Standard「中国、NVIDIA H200の限定的な輸入を認める」2026年8月19日 <a href="https://business-standard.com/world-news/china-allows-limited-nvidia-h200-shipments-why-is-beijing-easing-curbs-126081900438_1.html" target="_blank" rel="noopener">business-standard.com</a></li>
+    <li id="src-23">ABC News（オーストラリア）「中国はどうやって米国のNVIDIA規制を迂回しているか」2026年12月4日 <a href="https://www.abc.net.au/news/2026-12-04/china-ai-nvidia-compute-power-us-chip-export-controls/107457862" target="_blank" rel="noopener">abc.net.au</a></li>
+    <li id="src-24">Al Jazeera「米政府、NVIDIAのAIチップを中国に流した幹部を起訴」2026年12月8日 <a href="https://www.aljazeera.com/news/2026/12/8/us-government-accuses-executive-of-diverting-nvidia-ai-chips-to-china" target="_blank" rel="noopener">aljazeera.com</a></li>
+    <li id="src-25">WSTS 2026年秋の予測（Semicon Insider「世界の半導体市場は2026年に2倍以上の1.8兆ドルへ」2026年12月1日） <a href="https://www.semiconinsider.com/2026/12/01/global-semiconductor-market-more-than-doubles-to-usd-1-8-trillion-in-2026-projected-to-reach-usd-26-trillion-in-2027/" target="_blank" rel="noopener">semiconinsider.com</a></li>
+    <li id="src-26">TrendForce「TSMC 2026年7〜9月期決算、2ナノの売上比率は8％に」2026年10月15日 <a href="https://www.trendforce.com/news/2026/10/15/news-tsmc-3q26-net-profit-surges-68-7-to-record-nt763b-eps-hits-nt29-43-2nm-sales-share-climbs-to-8/" target="_blank" rel="noopener">trendforce.com</a></li>
+    <li id="src-27">Crypto Briefing「NVIDIAの時価総額、6兆ドルに迫る」2026年10月6日 <a href="https://cryptobriefing.com/nvidia-approaches-6-trillion-market-cap-as-stock-hits-record-high/" target="_blank" rel="noopener">cryptobriefing.com</a></li>
+    <li id="src-28">熊本大学工学部 半導体デバイス工学課程 <a href="https://www.eng.kumamoto-u.ac.jp/sdp/page/index/index.html?p=qa" target="_blank" rel="noopener">eng.kumamoto-u.ac.jp</a></li>
+    <li id="src-29">The Nobel Prize in Physics 1956 <a href="https://www.nobelprize.org/prizes/physics/1956/summary/" target="_blank" rel="noopener">nobelprize.org</a></li>
+  </ol>
+  <p class="pc">写真：Laura Ockel（表紙のウェハー）、Vo Huyen、Timelab、Masa Miyamoto、Ethan Lin、imgix、L N／Unsplash。図はすべてこの記事のために作成。数字は2026年12月11日時点で確認したものです。</p>
+</section>
+
+<aside class="nz-lc" aria-label="無料特典"><span class="nz-lc-top"><span class="nz-lc-fan" aria-hidden="true"><img src="/hondana/covers/waseda-sils.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"><img src="/hondana/covers/icu.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"><img src="/hondana/covers/keio-hou.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"></span><span><span class="nz-lc-k">無料特典</span><b class="nz-lc-h"><span>あなたの志望校の</span><span><mark>「攻略の手引き」</mark>を、</span><span>無料で。</span></b><span class="nz-lc-s">大学・学部・受験方式に合わせて、ひとりずつ作ります。</span></span></span><a class="nz-lc-btn" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.3-.2.9-.7 2.4-1.6 3.4 0 0 2.9-.3 5.2-2.1.8.2 1.6.3 2.4.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>LINEで受け取る<small>（無料）</small></a></aside>
+
+<nav class="nz-next" aria-label="次に読む記事"><p class="nz-h">NEXT</p><p class="nz-hh">次に読むなら</p><a class="nz-c" href="/column/shigoto"><small>教養の扉・約20分</small><b>AIに仕事を奪われるのは、だれか</b><span>1811年の職人たちから、生成AIと新卒の雇用、人手不足の日本まで。</span><i aria-hidden="true">→</i></a><a class="nz-c" href="/column/libertarian"><small>教養の扉・約18分</small><b>テック・リバタリアンってなに？</b><span>政府はいらない、と言っていた人たち。シリコンバレーと政治のいま。</span><i aria-hidden="true">→</i></a><a class="nz-c" href="/column/russia"><small>教養の扉・約18分</small><b>ロシアは悪者なのか？</b><span>ニュースの見出しの向こうにある歴史と、それぞれの言い分。</span><i aria-hidden="true">→</i></a></nav>
+<aside class="nzp" aria-label="このテーマをまとめて読む"><p class="nzp-k">教養の扉をまとめて読む</p><a class="nzp-p" href="/sogo"><b>総合型選抜とは</b><small>仕組み・日程・学校推薦型との違いと、テーマ別の記事</small></a><ul><li><a href="/column/heikin">「平均年収」は、なぜ“ふつうの人”の年収じゃないのか</a></li><li><a href="/column/kaigo">あなたの祖父母を介護するのは、だれ？</a></li><li><a href="/column/hogen">方言は、なくなってもいいのか</a></li><li><a href="/column/sumaho">スマホは危険なのか？</a></li><li><a href="/column/sf">SF入門　まず読みたい小説と、観たい映像</a></li><li><a href="/column/shigoto">AIに仕事を奪われるのは、だれか</a></li><li><a href="/column/art">現代アートってなに？</a></li><li><a href="/column/russia">ロシアは悪者なのか？</a></li><li><a href="/jiji/senkyo">1票の重さは、住所で変わる</a></li><li><a href="/column/genome">ゲノム編集で「頭のいい子」をつくっていいのか</a></li><li><a href="/column/hattatsu">発達障害ってなに？</a></li><li><a href="/column/libertarian">テック・リバタリアンってなに？</a></li><li><a href="/column/hiphop">教養としての、ヒップホップ</a></li><li><a href="/column/kodo">黒真珠の値段は、だれが決めた？</a></li><li><a href="/column/atarashii">新しい教育</a></li></ul></aside>
+<aside class="nza" aria-label="執筆者"><p class="nza-k">執筆者</p><div class="nza-in"><img src="/favicon.png" alt="" width="56" height="56" loading="lazy"><div><b>総合型選抜9年選手</b><small>年内入試攻略まるごとゼミ 運営</small><p class="nza-d">執筆日 <time datetime="2026-12-11">2026年12月11日</time><span>更新日 <time datetime="2026-12-11">2026年12月11日</time></span></p><p>総合型選抜専門塾のトップ講師として8年勤務。1,000人以上の授業を行い、合格をサポートしてきた。総合型選抜がAO入試と呼ばれていた時代からの老害。</p><a href="/about">プロフィールを見る →</a></div></div></aside>
+<footer class="end"><b>年内入試攻略まるごとゼミ</b>総合型選抜9年選手運営<br><a class="totop" href="#top">↑ 最初にもどる</a><nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/asobu">学部別の攻略法</a><a href="/kiji?c=giho">思考の武器庫</a><a href="/tebiki">攻略の手引き</a></nav><div class="nzf"><small>© 2026 年内入試攻略まるごとゼミ</small><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">お問い合わせ</a></div></footer>
+</div>
+
+<script>
+(function(){
+  var pr=document.getElementById('progress');
+  function prog(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;pr.style.width=(m>0?h.scrollTop/m*100:0)+'%';}
+  addEventListener('scroll',prog,{passive:true});prog();
+
+  // ウェハーの検査地図：読み進めた章の区画が銅で埋まる
+  var NS='http://www.w3.org/2000/svg',dies=[];
+  for(var y=4;y<80;y+=8)for(var x=4;x<80;x+=8){var cx=x+3.5,cy=y+3.5;if(Math.pow(cx-42,2)+Math.pow(cy-42,2)<34*34)dies.push([x,y]);}
+  [].forEach.call(document.querySelectorAll('.wmap'),function(w){
+    var n=+w.getAttribute('data-n'),svg=w.querySelector('svg'),k=Math.round(dies.length*n/8),k0=Math.round(dies.length*(n-1)/8);
+    var s='<circle cx="42" cy="42" r="40" fill="none" stroke="#15171a" stroke-width="1"/><path d="M36 82h12" stroke="#ebeae5" stroke-width="3"/>';
+    dies.forEach(function(d,i){var f=i<k0?'#15171a':(i<k?'#b5652b':'none');var st=i<k?'none':'#a9a7a0';s+='<rect x="'+d[0]+'" y="'+d[1]+'" width="7" height="7" fill="'+f+'" stroke="'+st+'" stroke-width=".6"/>';});
+    svg.innerHTML=s;
+  });
+
+  // 図1 8個のスイッチ
+  var sw=document.getElementById('sw'),bits=[0,0,0,0,0,0,0,0],h='';
+  for(var i=0;i<8;i++)h+='<button type="button" aria-pressed="false" aria-label="'+(128>>i)+'の位のスイッチ"><span class="g"></span><span class="v">0</span><span class="p">'+(128>>i)+'</span></button>';
+  sw.innerHTML=h;var bs=sw.querySelectorAll('button');
+  function draw(){var v=0;bits.forEach(function(b,i){v+=b*(128>>i);bs[i].setAttribute('aria-pressed',b?'true':'false');bs[i].querySelector('.v').textContent=b;});
+    document.getElementById('swbin').textContent=bits.join('');document.getElementById('swdec').textContent=v;
+    document.getElementById('swch').textContent=(v>=33&&v<=126)?String.fromCharCode(v):(v===32?'空白':'—');}
+  [].forEach.call(bs,function(b,i){b.addEventListener('click',function(){bits[i]=bits[i]?0:1;draw();});});
+  [].forEach.call(document.querySelectorAll('.swpre button'),function(b){b.addEventListener('click',function(){var v=+b.getAttribute('data-v');for(var i=0;i<8;i++)bits[i]=(v>>(7-i))&1;draw();});});
+  draw();
+
+  // 図2 ものさし（1nm〜100µm の対数目盛り）
+  var R=[
+    ['髪の毛の太さ',80000,'約80マイクロメートル','この四角いっぱいの大きさです。'],
+    ['4004の回路の線の幅（1971年）',10000,'10マイクロメートル','髪の毛の約8分の1。半世紀前は、まだ目で追えそうな太さでした。'],
+    ['赤血球',7500,'約7.5マイクロメートル','血液の中を流れる細胞。4004の線とほぼ同じくらいです。'],
+    ['大腸菌',2000,'約2マイクロメートル','顕微鏡でやっと見える細菌。髪の毛の約40分の1。'],
+    ['ウイルス（新型コロナ）',100,'約100ナノメートル','ふつうの光の顕微鏡では見えません。髪の毛の約800分の1。'],
+    ['「2ナノ世代」（2025年〜）',2,'名前は2ナノメートル','髪の毛の4万分の1という名前。実際のどこかの寸法がこの大きさというわけではありません。'],
+    ['DNAのらせんの太さ',2,'約2ナノメートル','遺伝子をになう分子の太さ。原子が10個ほど並ぶ幅です。']
+  ];
+  var rs=document.getElementById('rscale'),sl=document.getElementById('rsl'),t='';
+  function pos(nm){return Math.log(nm)/Math.LN10/5*100;}
+  [['1nm',1],['10nm',10],['100nm',100],['1µm',1000],['10µm',10000],['100µm',100000]].forEach(function(a){var p=pos(a[1]);t+='<i style="left:'+p+'%;height:14px"></i><span style="left:'+p+'%">'+a[0]+'</span>';});
+  t+='<b class="mk" id="mk"></b>';rs.innerHTML=t;
+  var obj=document.getElementById('robj');
+  function rset(){var r=R[+sl.value];document.getElementById('mk').style.left=pos(r[1])+'%';
+    document.getElementById('rname').textContent=r[0];document.getElementById('rsize').textContent=r[2];document.getElementById('rnote').textContent=r[3];
+    var px=Math.max(r[1]/80000*110,0);obj.style.width=obj.style.height=(px<1?1:px)+'px';obj.style.borderRadius=r[1]===80000?'0':'50%';obj.style.opacity=px<1?(px<.05?0:.6):1;}
+  sl.addEventListener('input',rset);rset();
+
+  // 図3 チップの旅：止める
+  var lis=document.querySelectorAll('#trip li'),say=document.getElementById('tripsay');
+  [].forEach.call(lis,function(li){li.querySelector('button').addEventListener('click',function(){
+    var off=li.classList.toggle('off');this.textContent=off?'動かす':'止める';
+    var n=document.querySelectorAll('#trip li.off').length;
+    if(!n){say.innerHTML='まだ何も止めていません。7つの工程が順番につながって、チップがあなたのもとに届いています。';return;}
+    say.innerHTML=(off?li.getAttribute('data-say'):'')+(off?' ':'')+'<b>いま止まっている工程：'+n+'つ。</b>どれか1つでも止まれば、最後の製品は届きません。';
+  });});
+
+  // 図4 スロープ
+  var S=[['日本',50.3,10.0,'#b5652b',1],['アメリカ',36.8,50.7,'#15171a',0],['アジア（日本以外）',3.3,25.2,'#4f6070',0]];
+  function yy(v){return 226-v/55*208;}
+  var g='';S.forEach(function(s){var w=s[4]?2.6:1.4;
+    g+='<line x1="70" y1="'+yy(s[1])+'" x2="270" y2="'+yy(s[2])+'" stroke="'+s[3]+'" stroke-width="'+w+'"/>';
+    g+='<circle cx="70" cy="'+yy(s[1])+'" r="3.2" fill="'+s[3]+'"/><circle cx="270" cy="'+yy(s[2])+'" r="3.2" fill="'+s[3]+'"/>';
+    g+='<text x="62" y="'+(yy(s[1])+4)+'" text-anchor="end" font-size="12" fill="'+s[3]+'" font-weight="500">'+s[1].toFixed(1)+'%</text>';
+    g+='<text x="278" y="'+(yy(s[2])+4)+'" font-size="12" fill="'+s[3]+'" font-weight="500">'+s[2].toFixed(1)+'%</text>';
+  });
+  g+='<text x="150" y="'+(yy(30.15)-8)+'" font-size="11.5" fill="#b5652b" font-family="Noto Sans JP" font-weight="700" text-anchor="middle" transform="rotate(-26 150 '+(yy(30.15)-8)+')">日本</text>';
+  g+='<text x="182" y="'+(yy(46)-6)+'" font-size="11" fill="#15171a" font-family="Noto Sans JP" text-anchor="middle" transform="rotate(-8 182 '+(yy(46)-6)+')">アメリカ</text>';
+  g+='<text x="196" y="'+(yy(19.5)+14)+'" font-size="11" fill="#4f6070" font-family="Noto Sans JP" text-anchor="middle" transform="rotate(-13 196 '+(yy(19.5)+14)+')">アジア（日本以外）</text>';
+  document.getElementById('slp').innerHTML=g;
+
+  // 図5 市場の棒（兆ドル）
+  var M=[[0.23,0.56,'約0.79',1],[1.0,0.8,'1.8',0],[1.5,1.1,'2.6',0]],mk=document.getElementById('mk5'),hh='';
+  M.forEach(function(m){var es=m[3]?' es':'';hh+='<div class="col"><p class="tv">'+m[2]+'<small>兆ドル</small></p><div class="st"><i class="me'+es+'" style="height:'+(m[0]/2.6*150)+'px"></i><i class="ot'+es+'" style="height:'+(m[1]/2.6*150)+'px"></i></div></div>';});
+  mk.innerHTML=hh;
+
+  // 写真：露光のスリット。スクロールに合わせて、細い帯の中だけ元の色にもどる
+  var phs=[].slice.call(document.querySelectorAll('.ph'));
+  phs.forEach(function(f){var pl=f.querySelector('.pl'),im=pl.querySelector('img');
+    var c=document.createElement('img');c.className='lit';c.alt='';c.setAttribute('aria-hidden','true');c.loading='lazy';c.decoding='async';c.src=im.getAttribute('src');c.width=im.width;c.height=im.height;pl.appendChild(c);
+    var a=document.createElement('i');a.className='slit';var b=document.createElement('i');b.className='slit b';pl.appendChild(a);pl.appendChild(b);f._c=c;f._a=a;f._b=b;});
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,tk=false;
+  function exp(){tk=false;var vh=innerHeight;
+    phs.forEach(function(f){var r=f.querySelector('.pl').getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;
+      var p=rm?.45:Math.min(1,Math.max(0,(vh*0.9-r.top)/(vh*0.9+r.height*0.2)));var top=p*92,bw=8;
+      f._c.style.clipPath='inset('+top+'% 0 '+(100-top-bw)+'% 0)';f._a.style.top=top+'%';f._b.style.top=(top+bw)+'%';});}
+  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(exp);}},{passive:true});
+  addEventListener('resize',exp);exp();
+})();
+</script>
+<script src="/next.js?v=c35" defer></script>
+<script src="/tabbar.js?v=4" defer></script>
+<script src="/kw/data.js?v=4" defer></script><script src="/kw/cols.js?v=20" defer></script><script src="/kw/colink.js?v=6" defer></script><script src="/kw/inline.js?v=3" defer></script>
+<script src="/script.js?v=4"></script>
+<script src="/t.js" defer></script>
+</body>
+</html>

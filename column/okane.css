@@ -1,0 +1,200 @@
+/* 教養の扉「お金は、なぜただの紙なのに使えるのか」
+   お札の紙面をそのまま記事にする。生成りの紙（お札の用紙の色）× 凹版の深緑、一色刷り。
+   写真はすべて、お札の肖像のような「彫刻の線」に置きかえる（線の太さで明暗を出す）。
+   章の頭は記番号（AA 000001 A）と、canvas で描く彩紋（ギョーシェ）の帯。
+   信用が壊れる章だけ、記番号の朱で刷る。箱で囲まず、罫線と余白で組む。 */
+:root{
+  --paper:#f2eee3;--ink:#18211d;--sub:#5b5d54;--rule:#cdc6b4;
+  --grn:#1d4b3e;--grn2:#2e6a58;--grnl:#dfe4d6;
+  --red:#963a28;--redl:#efd9cf;
+  --mc:"Shippori Mincho B1","Noto Serif JP",serif;
+  --jp:"Noto Sans JP",system-ui,sans-serif;
+  --num:"Azeret Mono","Noto Sans JP",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--jp);font-size:16px;line-height:1.95;-webkit-text-size-adjust:100%}
+.page{background:var(--paper);max-width:780px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3{font-family:var(--mc);font-feature-settings:"palt" 1}
+p{overflow-wrap:anywhere}
+.w{display:inline-block}
+.sn{font-family:var(--num);letter-spacing:.06em}
+canvas.gl{display:block;width:100%;height:auto}
+
+/* 表紙：お札の枠 */
+.cover{padding:14px 14px 30px}
+.cover .frame{border:1.5px solid var(--grn);outline:1px solid var(--grn);outline-offset:4px;margin:4px;position:relative}
+.cover .issue{display:flex;justify-content:space-between;gap:10px;padding:10px 14px 8px;font:500 11px/1.5 var(--jp);letter-spacing:.08em;color:var(--grn);border-bottom:1px solid var(--grn)}
+.cover .band{height:34px;border-bottom:1px solid var(--grn)}
+.cover .ph{margin:0;position:relative;border-bottom:1px solid var(--grn)}
+.cover .ph .no{position:absolute;font:500 13px/1 var(--num);letter-spacing:.12em;color:var(--red);background:var(--paper);padding:5px 7px}
+.cover .ph .no.a{left:10px;top:10px}
+.cover .ph .no.b{right:10px;bottom:10px}
+.cover .ttl{padding:22px 18px 20px;position:relative;overflow:hidden}
+.cover .ttl canvas.ros{position:absolute;right:-70px;top:-40px;width:250px;height:250px;opacity:.3;pointer-events:none}
+.cover h1{position:relative;margin:0;font-weight:800;font-size:clamp(29px,8.5vw,58px);line-height:1.28;letter-spacing:.01em;color:var(--grn)}
+.cover h1 small{display:block;font-family:var(--jp);font-weight:500;font-size:15px;line-height:1.8;letter-spacing:.04em;margin-top:14px;color:var(--ink)}
+.cover .denom{position:relative;display:flex;align-items:baseline;gap:12px;margin:18px 0 0;padding-top:12px;border-top:1px solid var(--grn);color:var(--grn)}
+.cover .denom b{font:700 clamp(30px,9vw,46px)/1 var(--mc);letter-spacing:.02em;white-space:nowrap}
+.cover .denom span{flex:1;font-size:12.5px;line-height:1.6;color:var(--sub)}
+
+.dekwrap{padding:28px 20px 0}
+.dek{margin:0 0 1.05em;font-size:16.5px;line-height:2}
+.meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin:6px 0 0;padding:10px 0 0;border-top:1px solid var(--rule);font-size:12.5px;color:var(--sub)}
+
+/* もくじ（記番号の帳簿） */
+.index{margin:28px 20px 0;padding:10px 0 4px;border-top:2px solid var(--grn);border-bottom:1px solid var(--grn)}
+.index h2{margin:0 0 4px;font:700 13px/1.6 var(--jp);letter-spacing:.14em;color:var(--grn)}
+.index ol{list-style:none;margin:0;padding:0}
+.index li{border-top:1px solid var(--rule)}
+.index li:first-child{border-top:0}
+.index a{display:grid;grid-template-columns:auto 1fr;gap:0 14px;padding:9px 0;text-decoration:none;align-items:baseline}
+.index a .sn{font-size:11.5px;color:var(--grn2)}
+.index a b{font:600 15.5px/1.6 var(--mc);font-feature-settings:"palt" 1}
+
+/* 章 */
+.ch{padding:44px 20px 6px}
+.ch .head{margin:0 0 26px}
+.ch .head .sn{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--grn2);margin:0 0 8px}
+.ch .head .sn i{font-style:normal;color:var(--red)}
+.ch h2{margin:0;font-weight:800;font-size:clamp(26px,7.2vw,38px);line-height:1.42;letter-spacing:.01em;color:var(--grn)}
+.ch .head canvas.gl{margin-top:16px;height:26px}
+.ch h3{margin:34px 0 10px;font-weight:700;font-size:20px;line-height:1.55;color:var(--ink)}
+.ch p{margin:0 0 1.1em}
+.ch p b{font-weight:700;color:var(--grn)}
+.ch.red h2,.ch.red .head .sn{color:var(--red)}
+.ch.red p b{color:var(--red)}
+
+/* 写真（彫刻線） */
+.ph{margin:26px -20px 26px}
+.ph img{width:100%;height:auto}
+.ph figcaption{padding:8px 20px 0;font-size:12px;line-height:1.7;color:var(--sub)}
+.ph figcaption .sn{color:var(--grn2);font-size:11px;margin-right:8px}
+
+/* 引用 */
+.pq{margin:28px 0;padding:18px 0 16px;border-top:1px solid var(--grn);border-bottom:1px solid var(--grn)}
+.pq p{margin:0;font:600 clamp(19px,5.4vw,24px)/1.75 var(--mc);font-feature-settings:"palt" 1;color:var(--grn)}
+.pq cite{display:block;margin-top:10px;font:400 12.5px/1.7 var(--jp);font-style:normal;color:var(--sub)}
+
+/* 注（地の文より一段小さく） */
+.note{font-size:13px;line-height:1.85;color:var(--sub)}
+
+/* 問い（クイズ） */
+.quiz{margin:26px 0;padding:16px 0 14px;border-top:2px solid var(--grn);border-bottom:1px solid var(--grn)}
+.quiz .k{margin:0 0 4px;font:500 11px/1.5 var(--num);letter-spacing:.12em;color:var(--grn2)}
+.quiz .q{margin:0 0 12px;font:700 18px/1.6 var(--mc);font-feature-settings:"palt" 1}
+.quiz .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quiz button{font:500 16px/1.3 var(--num);padding:13px 8px;border:1px solid var(--grn);background:transparent;color:var(--grn);border-radius:2px;cursor:pointer}
+.quiz button[aria-pressed=true]{background:var(--grn);color:var(--paper)}
+.quiz button.ok{outline:2px solid var(--red);outline-offset:2px}
+.quiz .ans{margin:12px 0 0;font-size:15px;line-height:1.9;min-height:1.9em}
+.quiz .ans b{color:var(--red)}
+
+/* 物々交換の村 */
+.barter{margin:26px 0;padding:16px 0 14px;border-top:2px solid var(--grn);border-bottom:1px solid var(--grn)}
+.barter .k{margin:0 0 4px;font:500 11px/1.5 var(--num);letter-spacing:.12em;color:var(--grn2)}
+.barter .q{margin:0 0 6px;font:700 18px/1.6 var(--mc);font-feature-settings:"palt" 1}
+.barter .hold{margin:0 0 12px;font-size:14.5px}
+.barter .hold b{font:700 17px/1 var(--mc);color:var(--red);margin:0 3px}
+.barter .vil{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--rule)}
+.barter .vil button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;padding:11px 2px;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.barter .vil button b{font:700 16px/1.5 var(--mc)}
+.barter .vil button span{font-size:13px;color:var(--sub);grid-column:1}
+.barter .vil button i{grid-row:1/3;grid-column:2;align-self:center;font:500 12px/1 var(--num);font-style:normal;color:var(--grn);border:1px solid var(--grn);padding:7px 9px;border-radius:2px}
+.barter .vil button.done{opacity:.45}
+.barter .log{margin:12px 0 0;font-size:14.5px;line-height:1.85;min-height:1.85em}
+.barter .log b{color:var(--red)}
+.barter .reset{margin-top:8px;font:500 12.5px/1 var(--jp);background:none;border:0;color:var(--grn);text-decoration:underline;text-underline-offset:3px;padding:6px 0;cursor:pointer}
+
+/* 台帳（ヤップ島） */
+.ledger{margin:24px 0;border-top:2px solid var(--grn);border-bottom:1px solid var(--grn)}
+.ledger .k{margin:8px 0 4px;font:500 11px/1.5 var(--num);letter-spacing:.12em;color:var(--grn2)}
+.ledger table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}
+.ledger td,.ledger th{padding:8px 6px 8px 0;border-top:1px solid var(--rule);vertical-align:top;text-align:left}
+.ledger th{font:500 11px/1.5 var(--jp);letter-spacing:.06em;color:var(--sub);border-top:0}
+.ledger td.n{font-family:var(--num);font-size:12px;color:var(--grn2);white-space:nowrap}
+.ledger tr.sea td{color:var(--grn)}
+.ledger p{margin:6px 0 10px;font-size:12px;color:var(--sub)}
+
+/* 年表 */
+.yr{list-style:none;margin:24px 0;padding:0;border-top:2px solid var(--grn)}
+.yr li{display:grid;grid-template-columns:4.4em 1fr;gap:0 12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.yr li .sn{font-size:14px;color:var(--grn);padding-top:2px}
+.yr li p{margin:0;font-size:15px;line-height:1.8}
+.yr li.cut{border-bottom:1.5px solid var(--red)}
+.yr li.cut .sn{color:var(--red)}
+
+/* 銀行の帳簿（信用創造） */
+.bank{margin:26px 0;padding:16px 0 12px;border-top:2px solid var(--grn);border-bottom:1px solid var(--grn)}
+.bank .k{margin:0 0 4px;font:500 11px/1.5 var(--num);letter-spacing:.12em;color:var(--grn2)}
+.bank .q{margin:0 0 10px;font:700 18px/1.6 var(--mc);font-feature-settings:"palt" 1}
+.bank .rr{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;align-items:center;font-size:13px;color:var(--sub)}
+.bank .rr button{font:500 14px/1 var(--num);padding:10px 11px;border:1px solid var(--grn);background:transparent;color:var(--grn);border-radius:2px;cursor:pointer}
+.bank .rr button[aria-pressed=true]{background:var(--grn);color:var(--paper)}
+.bank table{width:100%;border-collapse:collapse;font-size:13.5px}
+.bank td,.bank th{padding:7px 4px 7px 0;border-top:1px solid var(--rule);text-align:right;font-family:var(--num);white-space:nowrap}
+.bank th{font:500 11px/1.4 var(--jp);color:var(--sub);border-top:0}
+.bank td:first-child,.bank th:first-child{text-align:left;font-family:var(--jp)}
+.bank .sum{margin:12px 0 0;font-size:15px;line-height:1.85}
+.bank .sum b{font:700 22px/1 var(--num);color:var(--red);margin:0 2px}
+
+/* 物価の計算 */
+.infl{margin:26px 0;padding:16px 0 14px;border-top:2px solid var(--red);border-bottom:1px solid var(--red)}
+.infl .k{margin:0 0 4px;font:500 11px/1.5 var(--num);letter-spacing:.12em;color:var(--red)}
+.infl .q{margin:0 0 10px;font:700 18px/1.6 var(--mc);font-feature-settings:"palt" 1}
+.infl .rt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.infl .rt button{font:500 13.5px/1.3 var(--jp);padding:9px 10px;border:1px solid var(--red);background:transparent;color:var(--red);border-radius:2px;cursor:pointer}
+.infl .rt button[aria-pressed=true]{background:var(--red);color:var(--paper)}
+.infl label{display:block;font-size:13.5px;color:var(--sub)}
+.infl input[type=range]{width:100%;accent-color:var(--red);margin:6px 0 10px}
+.infl .out{margin:0;font-size:15.5px;line-height:1.9}
+.infl .out b{font:700 26px/1.2 var(--num);color:var(--red);letter-spacing:-.01em}
+
+/* 本 */
+.books{list-style:none;margin:20px 0 0;padding:0;border-top:2px solid var(--grn)}
+.books li{display:grid;grid-template-columns:auto 1fr;gap:0 16px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.books li.nocv{grid-template-columns:1fr}
+a.cv{display:block;width:88px;line-height:0;background:#fff;padding:3px;box-shadow:0 1px 0 rgba(24,33,29,.25),0 6px 14px -8px rgba(24,33,29,.45);margin-top:4px}
+a.cv img{width:100%;height:auto}
+a.cv.none{display:none}
+.books h3{margin:0 0 2px;font-size:18px;line-height:1.5}
+.books .by{margin:0 0 8px;font-size:12.5px;color:var(--sub)}
+.books p{margin:0 0 8px;font-size:15px;line-height:1.85}
+.books .buy{font-size:13.5px;color:var(--grn);font-weight:500}
+
+/* 問い */
+.qs{list-style:none;margin:20px 0 0;padding:0;counter-reset:q}
+.qs li{counter-increment:q;padding:16px 0 14px;border-top:1px solid var(--rule);display:grid;grid-template-columns:2.4em 1fr;gap:0 8px}
+.qs li::before{content:counter(q,decimal-leading-zero);font:500 13px/1.9 var(--num);color:var(--grn2)}
+.qs li b{display:block;font:700 17px/1.65 var(--mc);font-feature-settings:"palt" 1;margin-bottom:4px}
+.qs li span{font-size:14.5px;line-height:1.85;color:var(--sub)}
+.qs li small{display:block;margin-top:4px;font-size:12px;color:var(--grn2)}
+
+/* おわりに */
+.coda{padding:40px 20px 10px}
+.coda p{margin:0 0 1.1em}
+.coda .last{font:600 19px/1.8 var(--mc);color:var(--grn);font-feature-settings:"palt" 1}
+
+/* 出典 */
+.sources{padding:26px 20px 10px;border-top:1px solid var(--rule);margin-top:26px}
+.sources h2{margin:0 0 10px;font:700 15px/1.5 var(--jp);letter-spacing:.06em;color:var(--grn)}
+.sources ol{margin:0;padding-left:1.4em;font-size:12.5px;line-height:1.8;color:var(--sub)}
+.sources li{margin:0 0 6px}
+.sources p{font-size:12px;line-height:1.8;color:var(--sub)}
+.backs{padding:6px 20px 20px}
+.btn.ghost{display:inline-block;padding:10px 0;font-size:14px;color:var(--grn);font-weight:500}
+
+@media (min-width:700px){
+  .cover{padding:22px 22px 36px}
+  .cover .ttl{padding:30px 28px 26px}
+  .cover .ttl canvas.ros{width:330px;height:330px;right:-60px;top:-60px}
+  .dekwrap,.ch,.coda,.sources,.backs{padding-left:44px;padding-right:44px}
+  .index{margin-left:44px;margin-right:44px}
+  .ph{margin-left:-44px;margin-right:-44px}
+  .ph figcaption{padding-left:44px;padding-right:44px}
+  .quiz .opts{grid-template-columns:repeat(4,1fr)}
+  a.cv{width:110px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.ch.red .ph figcaption .sn{color:var(--red)}

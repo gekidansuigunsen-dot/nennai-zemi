@@ -24,23 +24,27 @@ button{font:inherit;font-size:13px;margin-top:14px;padding:8px 16px;border:1px s
   <div class="mark" id="mark">✓</div>
   <h1 id="h">このブラウザは数えません</h1>
   <p id="p">このブラウザでサイトを見ても、アクセス数や「いま見ている人」には入りません。</p>
-  <p>ほかのブラウザやアプリで見るときは、そこでもこのページを一度開いてください。</p>
+  <p>ほかのブラウザやアプリで見るときは、そこでもこのページを一度開いてください。ホーム画面に追加したアプリでは、いちばん下の「プライバシーポリシー」から来られます。</p>
   <button id="undo" type="button">やっぱり数える</button>
 </div>
 <script>
 (function(){
-  var ok = true;
-  try { localStorage.setItem('nz_notrack','1'); ok = localStorage.getItem('nz_notrack') === '1'; } catch (e) { ok = false; }
+  var ok = true, before = false;
+  try { before = localStorage.getItem('nz_notrack') === '1'; localStorage.setItem('nz_notrack','1'); ok = localStorage.getItem('nz_notrack') === '1'; } catch (e) { ok = false; }
+  var $ = function (id) { return document.getElementById(id); };
   if (!ok) {
-    document.getElementById('mark').textContent = '!';
-    document.getElementById('h').textContent = 'このブラウザでは設定できませんでした';
-    document.getElementById('p').textContent = 'プライベートブラウズなど、記録が残らない設定になっているようです。';
+    $('mark').textContent = '!';
+    $('h').textContent = 'このブラウザでは設定できませんでした';
+    $('p').textContent = 'プライベートブラウズなど、記録が残らない設定になっているようです。';
+  } else if (before) {
+    $('h').textContent = 'このブラウザはもう数えていません';
+    $('p').textContent = '前に設定した目印が残っています。このブラウザでサイトを見ても、アクセス数や「いま見ている人」には入りません。';
   }
-  document.getElementById('undo').addEventListener('click', function(){
+  $('undo').addEventListener('click', function(){
     try { localStorage.removeItem('nz_notrack'); } catch (e) {}
-    document.getElementById('mark').textContent = '–';
-    document.getElementById('h').textContent = 'このブラウザも数えるように戻しました';
-    document.getElementById('p').textContent = 'もう一度数えないようにするときは、このページを開き直してください。';
+    $('mark').textContent = '–';
+    $('h').textContent = 'このブラウザも数えるように戻しました';
+    $('p').textContent = 'もう一度数えないようにするときは、このページを開き直してください。';
     this.hidden = true;
   });
 })();

@@ -234,7 +234,7 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
   var days = 7;
 
   var NAMES = {
-    '/':'トップ（ホーム）', '/kiji':'トップ 記事タブ', '/asobu':'トップ 遊ぶタブ', '/tokuten':'トップ 無料特典タブ', '/shindan-annai':'トップ 診断タブ', '/kw/':'キーワード辞典 一覧', '/shindan':'学部診断', '/about':'運営者情報', '/privacy':'プライバシーポリシー', '/tebiki':'攻略の手引きとは', '/hondana/':'攻略の手引きの本棚', '/hondana':'攻略の手引きの本棚', '/gokui/shibou':'志望理由書の極意',
+    '/':'トップ（ホーム）', '/shiru':'トップ はじめてタブ', '/erabu':'トップ 学部選びタブ', '/kaku':'トップ 攻略タブ', '/fukameru':'トップ 教養の扉タブ', '/kiji':'トップ 記事の一覧', '/asobu':'トップ 学部選びタブ（旧URL /asobu）', '/tokuten':'トップ 無料特典・相談タブ', '/shindan-annai':'トップ 診断', '/kw/':'キーワード辞典 一覧', '/shindan':'学部診断', '/about':'運営者情報', '/privacy':'プライバシーポリシー', '/tebiki':'攻略の手引きとは', '/hondana/':'攻略の手引きの本棚', '/hondana':'攻略の手引きの本棚', '/gokui/shibou':'志望理由書の極意',
     '/jiji/':'時事 一覧（ゼロから時事）', '/jiji':'時事 一覧（ゼロから時事）', '/jiji/ai':'時事 AI編', '/jiji/sensou':'時事 戦争編', '/jiji/kiko':'時事 気候編', '/jiji/gender':'時事 ジェンダー編', '/jiji/jinko':'時事 人口減少編', '/jiji/kodomo':'時事 子どもの貧困編', '/jiji/senkyo':'教養の扉 選挙制度', '/calendar':'年内入試カレンダー',
     '/gakubu/hou':'法学部', '/gakubu/keiei':'経営学部', '/gakubu/keizai':'経済学部', '/gakubu/kyoiku':'教育学部',
     '/gakubu/shakai':'社会学部', '/gakubu/shinri':'心理学部', '/gakubu/ds':'データサイエンス学部', '/gakubu/fukushi':'社会福祉学部',
@@ -243,7 +243,7 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
   };
   var TITLES = {};
   var GUIDE = {'#read':'何から始めればいいか分からない','#gokui':'何から始めればいいか分からない','#shindan':'学部で迷っている','#gakubu':'学部で迷っている','#tokuten':'志望校はもう決まっている','#soudan':'プロに直接相談したい'};
-  var TAB = {home:'ホーム', read:'記事', gakubu:'遊ぶ（学部別攻略法・辞典）', tokuten:'無料特典', shindan:'診断', profile:'プロフィール'};
+  var TAB = {home:'ホーム', shiru:'はじめて', gakubu:'学部選び', kaku:'攻略', fukameru:'教養の扉', read:'記事の一覧', tokuten:'無料特典・相談', shindan:'診断', profile:'プロフィール', erabu:'学部選び', asobu:'学部選び'};
   function pageName(p){
     var path = typeof p === 'string' ? p : p.path;
     if (NAMES[path]) return NAMES[path];
@@ -345,12 +345,12 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
     navList2(['pop','rank'], 'navPop', function(r){ return pageName(r.target); });
     navList2(['feed'], 'navFeed', function(r){ return pageName(r.target); });
     navList2(['fac'], 'navFac', function(r){ return pageName(r.target); });
-    navList2(['tabbar'], 'navBar', function(r){ var h = (r.target.match(/#(.*)/) || ['',''])[1]; return pageName(r.path) + ' → ' + (TAB[h] || 'トップ'); });
-    var order = ['home','read','gakubu','tokuten','shindan'], TB = {};
+    navList2(['tabbar'], 'navBar', function(r){ var h = (r.target.match(/#(.*)/) || ['',''])[1]; var tp = (r.target.match(/^\/(shiru|erabu|kaku|fukameru|tokuten|kiji|asobu)\b/) || ['',''])[1]; return pageName(r.path) + ' → ' + (TAB[h] || TAB[{erabu:'gakubu',kiji:'read'}[tp] || tp] || 'トップ'); });
+    var order = ['home','shiru','gakubu','kaku','fukameru','tokuten','read','shindan'], TB = {};
     (d.tabs || []).forEach(function(x){ TB[x.target] = x; });
     var tl = order.filter(function(k){ return TB[k]; }).map(function(k){ return {name: TAB[k], v: TB[k].visits, n: TB[k].n}; });
     rows($('topTabs'), tl, tl.length ? Math.max.apply(null, tl.map(function(r){return r.v})) : 0, function(r){ return '<b>' + fmtN(r.v) + '</b> 人（' + fmtN(r.n) + '回）'; });
-    navList2(['guide'], 'navGuide', function(r){ var h = (r.target.match(/#.*/) || [''])[0]; var NG = {'/#jiten':'キーワード辞典（遊ぶタブ）','/#column':'教養の扉（記事の一覧）','/#daigaku':'大学別（記事の一覧）'}; return NG[r.target] || GUIDE[h] || pageName(r.target); });
+    navList2(['guide'], 'navGuide', function(r){ var h = (r.target.match(/#.*/) || [''])[0]; var NG = {'/#jiten':'キーワード辞典（教養の扉タブ）','/#column':'教養の扉（記事の一覧）','/#daigaku':'大学別（記事の一覧）'}; return NG[r.target] || GUIDE[h] || pageName(r.target); });
 
     var kw = d.kw || {zero: [], top: []};
     var kz = kw.zero.map(function(x){ return {name: x.q, v: x.c}; });
@@ -423,8 +423,8 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
 
   // いま見ている人：押すと、訪問ごとに見ているページとたどったページを出す（直近5分だけを読む）
   var liveT = null;
-  var TABS = {home:'ホーム', read:'記事', gakubu:'遊ぶ', tokuten:'無料特典', shindan:'診断', profile:'プロフィール'};
-  var APP = {'/':1, '/kiji':1, '/asobu':1, '/tokuten':1, '/shindan-annai':1};
+  var TABS = {home:'ホーム', shiru:'はじめて', gakubu:'学部選び', kaku:'攻略', fukameru:'教養の扉', read:'記事の一覧', tokuten:'無料特典・相談', shindan:'診断', profile:'プロフィール'};
+  var APP = {'/':1, '/shiru':1, '/erabu':1, '/kaku':1, '/fukameru':1, '/kiji':1, '/asobu':1, '/tokuten':1, '/shindan-annai':1};
   function ago(ms){ var s = Math.max(0, Math.round(ms/1000)); return s < 60 ? 'たった今' : Math.floor(s/60) + '分前'; }
   function shortRef(h){ return h ? refName(h).replace(/（[^）]*）$/, '') + 'から' : '直接・不明'; }
   function trailOf(v){

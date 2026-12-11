@@ -14,7 +14,7 @@
     ['shiru', 'はじめて', '<circle cx="12" cy="10" r="6"/><path d="M9.5 19h5M10 22h4M12 4V2"/>'],
     ['gakubu', '学部選び', '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'],
     ['kaku', '攻略', '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/>'],
-    ['fukameru', '教養', '<path d="M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5V20"/>'],
+    ['fukameru', '教養の扉', '<path d="M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5V20"/>'],
     ['tokuten', '無料特典・相談', '<path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7C10 3 6 3 7 6c.5 1 5 1 5 1zm0 0c2-4 6-4 5-1-.5 1-5 1-5 1z"/>']
   ];
   var css = '.nz-tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;width:min(calc(100% - 20px),460px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;border-radius:999px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px -8px rgba(20,40,80,.35),inset 0 1px 0 rgba(255,255,255,.9);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;transition:transform .3s ease,opacity .3s ease}'
@@ -37,7 +37,7 @@
   if (f && !document.querySelector('.nzst')) {
     var r = document.createElement('nav'); r.className = 'nzst'; r.setAttribute('aria-label', '5つの段階');
     r.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;margin:30px auto 0;padding:0 18px;font:600 13px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif;letter-spacing:.04em';
-    r.innerHTML = [['/shiru', 'はじめて'], ['/erabu', '学部選び'], ['/kaku', '攻略'], ['/fukameru', '教養'], ['/tokuten', '無料特典・相談']].map(function (x, i) { return (i ? '<span style="margin:0 .5em;opacity:.45">／</span>' : '') + '<a href="' + x[0] + '" style="color:inherit">' + x[1] + '</a>'; }).join('');
+    r.innerHTML = [['/shiru', 'はじめて'], ['/erabu', '学部選び'], ['/kaku', '攻略'], ['/fukameru', '教養の扉'], ['/tokuten', '無料特典・相談']].map(function (x, i) { return (i ? '<span style="margin:0 .5em;opacity:.45">／</span>' : '') + '<a href="' + x[0] + '" style="color:inherit">' + x[1] + '</a>'; }).join('');
     f.parentNode.insertBefore(r, f);
   }
 })();

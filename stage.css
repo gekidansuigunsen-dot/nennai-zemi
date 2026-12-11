@@ -53,3 +53,5 @@
   .st-t .t-head{padding-top:42px}
   .hm-cta .bigbtn{max-width:420px;margin:0 auto 8px}
 }
+/* 「無料特典・相談」は7文字。せまいiPhoneでも1行に収める */
+@media (max-width:389px){.tabbar button{letter-spacing:-.04em}}

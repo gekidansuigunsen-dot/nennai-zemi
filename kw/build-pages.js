@@ -159,7 +159,7 @@ ORDER.forEach((s, gi) => {
   const n = g.words.length;
   const top3 = g.words.slice(0, 4).map(i => KW[i][0]);
   const url = '/kw/' + s;
-  const title = `${g.name}のキーワード${n}語｜総合型選抜・小論文・面接で使う言葉｜${SITE}`;
+  const title = `${g.name}キーワード${n}語一覧｜総合型選抜・小論文・面接で使う言葉｜${SITE}`;
   const desc = `総合型選抜の小論文・面接・志望理由書で使える${g.name}の言葉${n}語を、ひと言の説明とつながる言葉で整理。${top3.join('、')}など。総合型選抜9年選手が作ったキーワード辞典。`;
   const fac = FAC[s];
   const ld = { '@context': 'https://schema.org', '@graph': [

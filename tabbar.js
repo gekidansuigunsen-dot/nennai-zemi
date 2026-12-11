@@ -3,17 +3,19 @@
   var ls = document.createElement('script'); ls.src = '/line.js'; document.head.appendChild(ls);
   if (document.querySelector('.tabbar')) return;
   var p = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
-  var cur = (p.indexOf('/gakubu/') === 0 || p.indexOf('/kw/') === 0) ? 'gakubu'
-    : (p === '/shindan' || p.indexOf('/kekka/') === 0) ? 'shindan'
-    : (p === '/tebiki' || p.indexOf('/hondana') === 0) ? 'tokuten'
-    : (p === '/about' || p === '/privacy') ? '' : 'read';
-  var PATH = { home: '/', read: '/kiji', gakubu: '/asobu', tokuten: '/tokuten', shindan: '/shindan-annai' };
+  // 受験生の5つの段階（知る・選ぶ・書く・話す・深める・もらう・相談する）。トップの下タブ・メニュー・フッターと同じ順・同じ名前
+  var cur = (p.indexOf('/gakubu/') === 0 || p === '/shindan' || p.indexOf('/kekka/') === 0 || p.indexOf('/daigaku/') === 0 || p === '/sfc') ? 'gakubu'
+    : (p.indexOf('/kw/') === 0 || p.indexOf('/column/') === 0) ? 'fukameru'
+    : (p.indexOf('/gokui/') === 0 || p.indexOf('/giho/') === 0) ? 'kaku'
+    : (p === '/tebiki' || p.indexOf('/hondana') === 0 || p === '/soudan') ? 'tokuten'
+    : (p === '/about' || p === '/privacy') ? '' : 'shiru';
+  var PATH = { shiru: '/shiru', gakubu: '/erabu', kaku: '/kaku', fukameru: '/fukameru', tokuten: '/tokuten' };
   var T = [
-    ['home', 'ホーム', '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'],
-    ['read', '記事', '<path d="M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5V20"/>'],
-    ['gakubu', '遊ぶ', '<path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" stroke-width="2.6"/>'],
-    ['tokuten', '無料特典', '<path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7C10 3 6 3 7 6c.5 1 5 1 5 1zm0 0c2-4 6-4 5-1-.5 1-5 1-5 1z"/>'],
-    ['shindan', '診断', '<path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/>']
+    ['shiru', '知る', '<circle cx="12" cy="10" r="6"/><path d="M9.5 19h5M10 22h4M12 4V2"/>'],
+    ['gakubu', '選ぶ', '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'],
+    ['kaku', '書く・話す', '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/>'],
+    ['fukameru', '深める', '<path d="M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5V20"/>'],
+    ['tokuten', 'もらう・相談', '<path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7C10 3 6 3 7 6c.5 1 5 1 5 1zm0 0c2-4 6-4 5-1-.5 1-5 1-5 1z"/>']
   ];
   var css = '.nz-tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;width:min(calc(100% - 20px),460px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;border-radius:999px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px -8px rgba(20,40,80,.35),inset 0 1px 0 rgba(255,255,255,.9);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;transition:transform .3s ease,opacity .3s ease}'
     + '.nz-tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:0;white-space:nowrap;line-height:1.3;color:#2a2f3a;text-decoration:none;-webkit-tap-highlight-color:transparent}'
@@ -29,6 +31,14 @@
     return '<a href="' + PATH[t[0]] + '"' + (t[0] === cur ? ' class="on" aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + t[2] + '</svg>' + t[1] + '</a>';
   }).join('');
   document.body.appendChild(nav);
+  // フッターにも同じ5つを（.nzf のすぐ上）
+  var f = document.querySelector('.nzf');
+  if (f && !document.querySelector('.nzst')) {
+    var r = document.createElement('nav'); r.className = 'nzst'; r.setAttribute('aria-label', '5つの段階');
+    r.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;margin:30px auto 0;padding:0 18px;font:600 13px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif;letter-spacing:.04em';
+    r.innerHTML = [['/shiru', '知る'], ['/erabu', '選ぶ'], ['/kaku', '書く・話す'], ['/fukameru', '深める'], ['/tokuten', 'もらう・相談する']].map(function (x, i) { return (i ? '<span style="margin:0 .5em;opacity:.45">／</span>' : '') + '<a href="' + x[0] + '" style="color:inherit">' + x[1] + '</a>'; }).join('');
+    f.parentNode.insertBefore(r, f);
+  }
 })();
 
 /* iPhoneで小さすぎる文字（12px未満）を12.5pxに引き上げる（図の中の文字は除く） */

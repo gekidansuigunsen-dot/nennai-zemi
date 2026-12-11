@@ -1,0 +1,55 @@
+/* 受験生の5つの段階（知る・選ぶ・書く・話す・深める・もらう・相談する）で切ったトップ（2026-12-12 試作）
+   部品は既存のまま：粒子グラデのタイル（.tile c1〜c4）・明朝の見出し・白いすりガラスの紙 */
+
+/* ① ヒーロー：コピーの下に LINE の CTA を1つだけ */
+.hm-cta{grid-column:1/-1;margin:2px 0 0;padding-top:18px;border-top:1px solid rgba(20,23,31,.1);text-align:center}
+.hm-cta .bigbtn{margin:0 0 8px;font-size:.98rem;letter-spacing:.08em}
+.hm-cta small{display:block;font-size:.7rem;letter-spacing:.04em;color:var(--ink-2)}
+
+/* ② いま、どの段階？ */
+.hm-stq{padding-bottom:22px}
+.hm-stq h2{margin-bottom:10px}
+.hm-stq p{margin:0;font-size:.8rem;line-height:1.9;color:var(--ink-2)}
+.st-tl{margin-top:14px}
+.st-t .t-head{display:block;padding:34px 22px 0;color:#fff;text-decoration:none}
+.st-t .pg{width:min(36vw,150px);margin-bottom:16px}
+.st-t h2{font-size:clamp(1.7rem,7.6vw,2.3rem)}
+.st-t .t-go{width:46px;height:46px;margin-top:18px}
+.st-ls{list-style:none;max-width:460px;margin:0 auto;padding:22px 18px 26px;text-align:left}
+.st-ls li{margin:0 0 8px}
+.st-ls li:last-child{margin:0}
+.st-ls a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:.86rem;font-weight:600;line-height:1.55;letter-spacing:.02em}
+.st-ls a::after{content:"";flex:none;width:7px;height:7px;border-top:1.6px solid #fff;border-right:1.6px solid #fff;transform:rotate(45deg)}
+.st-ls a:hover,.st-ls a:active{background:rgba(255,255,255,.32)}
+.pg-pen{animation:pgPen 3.2s ease-in-out infinite;transform-origin:100px 140px}
+@keyframes pgPen{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg) translate(-4px,2px)}}
+
+/* ③ いま読まれている記事は3本 */
+
+/* ④ 運営者と、無料特典 */
+.hm-gk{display:flex;justify-content:center;align-items:baseline;gap:10px;margin:30px 0 0;padding-top:24px;border-top:1px solid rgba(20,23,31,.1);font-family:var(--f-min);font-size:1rem;font-weight:600;letter-spacing:.12em;color:var(--ink)}
+.hm-gk span{font-family:var(--f-lat);font-style:italic;font-weight:400;font-size:1.4rem;color:#5a3df0}
+.hm-me .hm-gl{margin:14px 0 18px}
+.hm-me .hm-gl b{font-size:.94rem}
+.hm-me .bigbtn.ln{margin:0 0 4px}
+
+/* 段階のタブの見出し（同じ粒子グラデの面を小さく） */
+.st-hd{margin:14px 12px 12px;padding:34px 22px 30px}
+.st-hd h2{font-size:clamp(1.6rem,7.2vw,2.2rem)}
+.st-fd .fi:first-child{border-top:0}
+.st-jj{margin:10px -14px 0}
+.st-jj .tile{margin:0}
+.st-dict{margin-top:24px;padding-top:6px;border-top:1px solid rgba(20,23,31,.1)}
+
+/* メニューとフッター：同じ5つを同じ順・同じ名前で */
+.mnu-i b i{font-family:var(--f-lat);font-style:italic;font-weight:400;font-size:1.1rem;margin-right:10px;color:#5a3df0}
+.nzst{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;max-width:1080px;margin:36px auto 0;padding:0 18px;font:600 13px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif;letter-spacing:.04em}
+.nzst a{color:inherit}
+.nzst a+a::before{content:"／";margin:0 .5em;opacity:.45}
+
+@media (min-width:600px){.st-tl{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){
+  .st-hd{margin:0 0 20px;padding:48px 40px 42px}
+  .st-t .t-head{padding-top:42px}
+  .hm-cta .bigbtn{max-width:420px;margin:0 auto 8px}
+}

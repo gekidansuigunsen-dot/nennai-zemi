@@ -1,4 +1,4 @@
-/* キーワード辞典（kw/data.js）から、検索エンジンが読める静的ページを作る。
+/* キーワードマップ（kw/data.js）から、検索エンジンが読める静的ページを作る。
    出力：kw/index.html（分野の一覧）と kw/<分野>.html（分野ごとの言葉と説明）。
    data.js を直したら、リポジトリの一番上で  node kw/build-pages.js  を実行し、できたHTMLも一緒にコミットする。
    sitemap.xml の /kw/ の行もこのスクリプトが書きかえる。 */
@@ -160,16 +160,16 @@ ORDER.forEach((s, gi) => {
   const top3 = g.words.slice(0, 4).map(i => KW[i][0]);
   const url = '/kw/' + s;
   const title = `${g.name}キーワード${n}語一覧｜総合型選抜・小論文・面接で使う言葉｜${SITE}`;
-  const desc = `総合型選抜の小論文・面接・志望理由書で使える${g.name}の言葉${n}語を、ひと言の説明とつながる言葉で整理。${top3.join('、')}など。総合型選抜9年選手が作ったキーワード辞典。`;
+  const desc = `総合型選抜の小論文・面接・志望理由書で使える${g.name}の言葉${n}語を、ひと言の説明とつながる言葉で整理。${top3.join('、')}など。総合型選抜9年選手が作ったキーワードマップ。`;
   const fac = FAC[s];
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'DefinedTermSet', '@id': B + url + '#set', name: `${g.name}のキーワード`, url: B + url, inLanguage: 'ja', description: desc, author: AUTHOR, publisher: PUB, dateModified: today,
       hasDefinedTerm: g.words.map(i => ({ '@type': 'DefinedTerm', name: KW[i][0], description: KW[i][3], url: B + url + '#' + anchor(i) })) },
-    crumbLd([['トップ', '/'], ['キーワード辞典', '/kw/'], [g.name]]) ] };
+    crumbLd([['トップ', '/'], ['キーワードマップ', '/kw/'], [g.name]]) ] };
   let h = head({ url, title, desc, og: 'kw/' + s, ld });
-  h += `<p class="crumb"><a href="/">トップ</a> ／ <a href="/kw/">キーワード辞典</a> ／ ${esc(g.name)}</p>
+  h += `<p class="crumb"><a href="/">トップ</a> ／ <a href="/kw/">キーワードマップ</a> ／ ${esc(g.name)}</p>
 <p class="kick">KEYWORDS</p>
-<h1>${esc(g.name)}のキーワード${n}語<small>総合型選抜キーワード辞典</small></h1>
+<h1>${esc(g.name)}のキーワード${n}語<small>総合型選抜キーワードマップ</small></h1>
 <p class="lead">小論文や面接で${esc(g.name)}の話題が出たときに、知っておくと話が深くなる言葉を集めました。★が多いほど、総合型選抜でよく出る大事な言葉です。気になった言葉は「つながる言葉」から、となりの言葉へたどれます。</p>
 <div class="btns"><a class="btn" href="${mapHref(KW[g.words[0]][0])}">言葉の地図で遊ぶ →</a><a class="btn ghost" href="/kw/">分野の一覧へ</a></div>
 <div class="terms">
@@ -194,16 +194,16 @@ ORDER.forEach((s, gi) => {
 {
   const url = '/kw/';
   const N = KW.length;
-  const title = `総合型選抜キーワード辞典｜小論文・面接・志望理由書で使える${N}語｜${SITE}`;
-  const desc = `総合型選抜・学校推薦型選抜の小論文、面接、志望理由書で使える言葉${N}語を、社会学・経済学・心理学・国際・教育など${ORDER.length}の分野に分けて、ひと言の説明つきで整理したキーワード辞典。`;
+  const title = `総合型選抜キーワードマップ｜小論文・面接・志望理由書で使える${N}語｜${SITE}`;
+  const desc = `総合型選抜・学校推薦型選抜の小論文、面接、志望理由書で使える言葉${N}語を、社会学・経済学・心理学・国際・教育など${ORDER.length}の分野に分けて、ひと言の説明つきで整理したキーワードマップ。`;
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'CollectionPage', '@id': B + url, name: '総合型選抜キーワード辞典', url: B + url, inLanguage: 'ja', description: desc, author: AUTHOR, publisher: PUB, dateModified: today,
+    { '@type': 'CollectionPage', '@id': B + url, name: '総合型選抜キーワードマップ', url: B + url, inLanguage: 'ja', description: desc, author: AUTHOR, publisher: PUB, dateModified: today,
       hasPart: ORDER.map(s => ({ '@type': 'DefinedTermSet', name: groups[s].name + 'のキーワード', url: B + '/kw/' + s })) },
-    crumbLd([['トップ', '/'], ['キーワード辞典']]) ] };
+    crumbLd([['トップ', '/'], ['キーワードマップ']]) ] };
   let h = head({ url, title, desc, og: 'kw/index', ld });
-  h += `<p class="crumb"><a href="/">トップ</a> ／ キーワード辞典</p>
-<p class="kick">KEYWORD DICTIONARY</p>
-<h1>総合型選抜キーワード辞典<small>小論文・面接・志望理由書で使える${N}語</small></h1>
+  h += `<p class="crumb"><a href="/">トップ</a> ／ キーワードマップ</p>
+<p class="kick">KEYWORD MAP</p>
+<h1>総合型選抜キーワードマップ<small>小論文・面接・志望理由書で使える${N}語</small></h1>
 <p class="lead">小論文のテーマ、面接で聞かれる時事、志望理由書で書きたい学問の話。そこで使える言葉を、${ORDER.length}の分野に分けて${N}語集めました。どれも、ひと言で言える短い説明つきです。</p>
 <p class="note">言葉を知っているだけでは合格しません。大事なのは、その言葉で自分の経験や問いを説明できることです。まず★★★の言葉から、自分の体験とつなげて読んでみてください。</p>
 <div class="btns"><a class="btn" href="/asobu">言葉の地図・4択で遊ぶ →</a><a class="btn ghost" href="/shindan">学部診断をする</a></div>
@@ -235,16 +235,16 @@ KW.forEach((w, i) => {
   const rel = w[4].filter(x => KW[x]).slice(0, 8);
   const same = g.words.filter(x => x !== i && rel.indexOf(x) < 0 && KW[x][1] === 3).slice(0, 8);
   const arts = artOf[i] || [];
-  const title = `${w[0]}とは？意味をひと言で｜総合型選抜キーワード辞典（${g.name}）｜${SITE}`;
-  const desc = `${w[0]}とは、${w[3]}${rel.length ? 'つながる言葉は' + rel.slice(0, 3).map(x => KW[x][0]).join('、') + 'など。' : ''}総合型選抜の小論文・面接で使える言葉を、総合型選抜9年選手が整理した辞典です。`;
+  const title = `${w[0]}とは？意味をひと言で｜総合型選抜キーワードマップ（${g.name}）｜${SITE}`;
+  const desc = `${w[0]}とは、${w[3]}${rel.length ? 'つながる言葉は' + rel.slice(0, 3).map(x => KW[x][0]).join('、') + 'など。' : ''}総合型選抜の小論文・面接で使える言葉を、総合型選抜9年選手が整理したキーワードマップです。`;
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'DefinedTerm', '@id': B + url + '#term', name: w[0], description: w[3], url: B + url, inLanguage: 'ja',
       inDefinedTermSet: { '@type': 'DefinedTermSet', name: g.name + 'のキーワード', url: B + '/kw/' + s } },
-    crumbLd([['トップ', '/'], ['キーワード辞典', '/kw/'], [g.name, '/kw/' + s], [w[0]]]) ] };
+    crumbLd([['トップ', '/'], ['キーワードマップ', '/kw/'], [g.name, '/kw/' + s], [w[0]]]) ] };
   let h = head({ url, title, desc, og: 'kw/' + s, ld, noindex: !indexable(i) });
-  h += `<p class="crumb"><a href="/">トップ</a> ／ <a href="/kw/">キーワード辞典</a> ／ <a href="/kw/${s}">${esc(g.name)}</a> ／ ${esc(w[0])}</p>
+  h += `<p class="crumb"><a href="/">トップ</a> ／ <a href="/kw/">キーワードマップ</a> ／ <a href="/kw/${s}">${esc(g.name)}</a> ／ ${esc(w[0])}</p>
 <p class="kick">${esc(g.name)}のキーワード</p>
-<h1>${esc(w[0])}とは<small>総合型選抜キーワード辞典</small></h1>
+<h1>${esc(w[0])}とは<small>総合型選抜キーワードマップ</small></h1>
 <div class="def"><p>${esc(w[3])}</p></div>
 <p class="lv"><span class="s" aria-label="重要度${w[1]}">${stars(w[1])}</span>${LV[w[1]]}</p>
 `;

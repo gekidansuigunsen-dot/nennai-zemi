@@ -1,4 +1,4 @@
-/* 「遊ぶ」タブ（もとの学部別攻略法タブ）の #gakubu-dict に「総合型選抜キーワード辞典」を描く。
+/* 「遊ぶ」タブ（もとの学部別攻略法タブ）の #gakubu-dict に「総合型選抜キーワードマップ」を描く。
    データは /kw/data.js（KG=分野、KW=言葉。つながりは言葉の番号）。言葉や分野を足すときは data.js を作り直す。
    入口はRYOさんが選んだ「C 地図が表紙」：分野タブ＋浮かぶ言葉の地図＋その分野の言葉ぜんぶ＋検索。
    言葉を押すと「言葉の地図」が全画面で開き、となりの言葉・となりの分野へたどれる。 */
@@ -30,8 +30,8 @@
   function cols(t){var L=COL[t];if(!L)return '';var O={gokui:0,giho:1,column:2,jiji:3,gakubu:4,kiso:5,daigaku:6};L=L.slice().sort(function(a,b){return (O[ART[a].c]==null?9:O[ART[a].c])-(O[ART[b].c]==null?9:O[ART[b].c]);});var h='<h4>この言葉とつながる記事 <small>'+L.length+'本</small></h4>'+L.slice(0,4).map(artCard).join('');if(L.length>4)h+='<details class="kd-colm"><summary>ほかの'+(L.length-4)+'本を見る</summary>'+L.slice(4).map(artCard).join('')+'</details>';return h;}
 
   /* ---------- 入口（C 地図が表紙） ---------- */
-  box.innerHTML='<section class="kd kd-c" aria-label="総合型選抜キーワード辞典">'+
-    '<div class="kd-h"><span class="en">KEYWORD DICTIONARY</span><h2>総合型選抜<br>キーワード辞典</h2><p>小論文・面接・志望理由書で出会う言葉を、分野ごとに。押すと、となりの言葉へ、となりの分野へ広がる「言葉の地図」が開きます。</p>'+
+  box.innerHTML='<section class="kd kd-c" aria-label="総合型選抜キーワードマップ">'+
+    '<div class="kd-h"><span class="en">KEYWORD MAP</span><h2>総合型選抜<br>キーワードマップ</h2><p>小論文・面接・志望理由書で出会う言葉を、分野ごとに。押すと、となりの言葉へ、となりの分野へ広がる「言葉の地図」が開きます。</p>'+
     '<div class="kd-cnt"><span><b>'+G.length+'</b>分野</span><span><b>'+KW.length+'</b>語</span><span><b>'+NE+'</b>のつながり</span></div></div>'+
     '<div class="kd-q"><input type="search" id="kdq" placeholder="言葉をさがす（例：ナッジ、SDGs）" autocomplete="off" enterkeyhint="search" aria-label="言葉をさがす"><div class="kd-res" id="kdres" hidden></div></div>'+
     '<div class="kd-cw"><div class="kd-ctabs" role="tablist">'+G.map(function(g){return '<button type="button" role="tab" data-g="'+g.i+'">'+esc(g.n)+'<small>'+g.w.length+'</small></button>';}).join('')+'</div></div>'+
@@ -120,7 +120,7 @@
     if(L.length){h+='<h5>言葉 <small>'+L.length+'語</small></h5>'+L.slice(0,5).map(wbtn).join('')+arH;
       if(L.length>5)h+=(arH?'<h5>ほかの言葉</h5>':'')+'<div class="kd-rmore" hidden>'+L.slice(5,40).map(wbtn).join('')+'</div><button type="button" class="kd-rm">ほかの'+(Math.min(L.length,40)-5)+'語も見る</button>';}
     else h+=arH;
-    if(!L.length&&!gs.length){var nr=near(s);h='<p class="kd-r0">「'+esc(raw)+'」の言葉は、まだ辞典にありません。<br>リクエストとして記録しました。'+(nr.length?'近い言葉はこちら。':'かわりに、こんな言葉から歩いてみて。')+'</p>'+(nr.length?nr:G[0].w.slice(0,3)).map(wbtn).join('')+(AR.length?'<h5>記事</h5><div class="kd-ra">'+AR.slice(0,4).map(artCard).join('')+'</div>':'');}
+    if(!L.length&&!gs.length){var nr=near(s);h='<p class="kd-r0">「'+esc(raw)+'」の言葉は、まだマップにありません。<br>リクエストとして記録しました。'+(nr.length?'近い言葉はこちら。':'かわりに、こんな言葉から歩いてみて。')+'</p>'+(nr.length?nr:G[0].w.slice(0,3)).map(wbtn).join('')+(AR.length?'<h5>記事</h5><div class="kd-ra">'+AR.slice(0,4).map(artCard).join('')+'</div>':'');}
     res.innerHTML=h;res.hidden=false;
     lt=setTimeout(function(){log(s,L.length);},1500);}
   q.addEventListener('input',run);

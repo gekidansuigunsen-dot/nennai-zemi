@@ -163,7 +163,7 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
       <h3>ホームの「いま読まれている記事」</h3>
       <ul class="rows" id="navPop"></ul>
       <h3>ホームのタイル・大学検索などから開かれたページ</h3>
-      <p class="cap" style="margin:-4px 0 8px;font-size:.8rem;opacity:.7">診断・辞典・教養の扉・学部別のタイル、大学をさがす、INDEXの1行から押された先です。12月10日より前は、前のホームの「あなたは、いまどれ？」の数も含みます。</p>
+      <p class="cap" style="margin:-4px 0 8px;font-size:.8rem;opacity:.7">診断・キーワードマップ・教養の扉・学部別のタイル、大学をさがす、INDEXの1行から押された先です。12月10日より前は、前のホームの「あなたは、いまどれ？」の数も含みます。</p>
       <ul class="rows" id="navGuide"></ul>
       <h3>記事タブの一覧から開かれた記事</h3>
       <ul class="rows" id="navFeed"></ul>
@@ -174,8 +174,8 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
     </div>
 
     <div class="card">
-      <h2>キーワード辞典の検索</h2>
-      <p class="note">学部別攻略法タブの辞典で打たれた言葉です。0件だった言葉は、辞典に足す候補です（12月8日から記録）。</p>
+      <h2>キーワードマップの検索</h2>
+      <p class="note">学部別攻略法タブのキーワードマップで打たれた言葉です。0件だった言葉は、マップに足す候補です（12月8日から記録）。</p>
       <h3>0件だった言葉</h3>
       <ul class="rows" id="kwZero"></ul>
       <h3>よく検索された言葉</h3>
@@ -234,7 +234,7 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
   var days = 7;
 
   var NAMES = {
-    '/':'トップ（ホーム）', '/shiru':'トップ はじめてタブ', '/erabu':'トップ 学部選びタブ', '/kaku':'トップ 攻略タブ', '/fukameru':'トップ 教養の扉タブ', '/kiji':'トップ 記事の一覧', '/asobu':'トップ 学部選びタブ（旧URL /asobu）', '/tokuten':'トップ 無料特典・相談タブ', '/shindan-annai':'トップ 診断', '/kw/':'キーワード辞典 一覧', '/shindan':'学部診断', '/about':'運営者情報', '/privacy':'プライバシーポリシー', '/tebiki':'攻略の手引きとは', '/hondana/':'攻略の手引きの本棚', '/hondana':'攻略の手引きの本棚', '/gokui/shibou':'志望理由書の極意',
+    '/':'トップ（ホーム）', '/shiru':'トップ はじめてタブ', '/erabu':'トップ 学部選びタブ', '/kaku':'トップ 攻略タブ', '/fukameru':'トップ 教養の扉タブ', '/kiji':'トップ 記事の一覧', '/asobu':'トップ 学部選びタブ（旧URL /asobu）', '/tokuten':'トップ 無料特典・相談タブ', '/shindan-annai':'トップ 診断', '/kw/':'キーワードマップ 一覧', '/shindan':'学部診断', '/about':'運営者情報', '/privacy':'プライバシーポリシー', '/tebiki':'攻略の手引きとは', '/hondana/':'攻略の手引きの本棚', '/hondana':'攻略の手引きの本棚', '/gokui/shibou':'志望理由書の極意',
     '/jiji/':'時事 一覧（ゼロから時事）', '/jiji':'時事 一覧（ゼロから時事）', '/jiji/ai':'時事 AI編', '/jiji/sensou':'時事 戦争編', '/jiji/kiko':'時事 気候編', '/jiji/gender':'時事 ジェンダー編', '/jiji/jinko':'時事 人口減少編', '/jiji/kodomo':'時事 子どもの貧困編', '/jiji/senkyo':'教養の扉 選挙制度', '/calendar':'年内入試カレンダー',
     '/gakubu/hou':'法学部', '/gakubu/keiei':'経営学部', '/gakubu/keizai':'経済学部', '/gakubu/kyoiku':'教育学部',
     '/gakubu/shakai':'社会学部', '/gakubu/shinri':'心理学部', '/gakubu/ds':'データサイエンス学部', '/gakubu/fukushi':'社会福祉学部',
@@ -350,7 +350,7 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
     (d.tabs || []).forEach(function(x){ TB[x.target] = x; });
     var tl = order.filter(function(k){ return TB[k]; }).map(function(k){ return {name: TAB[k], v: TB[k].visits, n: TB[k].n}; });
     rows($('topTabs'), tl, tl.length ? Math.max.apply(null, tl.map(function(r){return r.v})) : 0, function(r){ return '<b>' + fmtN(r.v) + '</b> 人（' + fmtN(r.n) + '回）'; });
-    navList2(['guide'], 'navGuide', function(r){ var h = (r.target.match(/#.*/) || [''])[0]; var NG = {'/#jiten':'キーワード辞典（教養の扉タブ）','/#column':'教養の扉（記事の一覧）','/#daigaku':'大学別（記事の一覧）'}; return NG[r.target] || GUIDE[h] || pageName(r.target); });
+    navList2(['guide'], 'navGuide', function(r){ var h = (r.target.match(/#.*/) || [''])[0]; var NG = {'/#jiten':'キーワードマップ（教養の扉タブ）','/#column':'教養の扉（記事の一覧）','/#daigaku':'大学別（記事の一覧）'}; return NG[r.target] || GUIDE[h] || pageName(r.target); });
 
     var kw = d.kw || {zero: [], top: []};
     var kz = kw.zero.map(function(x){ return {name: x.q, v: x.c}; });

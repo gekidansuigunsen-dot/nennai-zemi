@@ -56,3 +56,13 @@
 .nzp li a:hover{text-decoration:underline!important;text-underline-offset:3px}
 .nzp+.nza{margin-top:24px}
 @media (max-width:480px){.nzp{margin-top:48px;padding:26px 22px 22px}.nzp .nzp-p b{font-size:18px}}
+/* ページの移り変わり（対応ブラウザだけ。iPhoneのSafari 18.2〜）：白く切れずに、ふわっと入れ替わる */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:nzVtOut .22s ease both}
+::view-transition-new(root){animation:nzVtIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nzVtOut{to{opacity:0}}
+@keyframes nzVtIn{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+/* 押したときに少し沈む（カード・ボタン） */
+.nz-next a,.nz-mid a,.nzp a,.nza a,.nzh a{-webkit-tap-highlight-color:transparent}
+.nz-next a:active,.nz-mid a:active,.nzp .nzp-p:active{transform:scale(.985);transition:transform .12s}

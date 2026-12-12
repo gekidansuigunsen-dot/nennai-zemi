@@ -72,10 +72,12 @@
   function cover(p){return F[p]?'/og/cover/'+F[p][0]+'.jpg':(by[p].c==='gakubu'?'/og/cover/'+by[p].th+'.jpg':'/og/thumb/'+by[p].th+'.jpg');}
   function head(p){if(F[p])return F[p][1];var it=by[p];return it.c==='gakubu'?'<span class="wb">'+it.t.split(' ')[0]+'って</span><span class="wb">何するところ？</span>':it.t;}
   function meta(p){var it=by[p],r=POP.indexOf(p);return '<span class="mt">'+(r>=0?'<b>いま'+(r+1)+'位</b>・':'')+NZ_CAT[it.c]+'・'+it.m+(seen.indexOf(p)>=0?'<span class="rd">読んだ</span>':'')+'</span>';}
-  function item(p,small,i){var nw=F[p]&&F[p][2]?'<span class="nw">NEW</span>':'';
+  // 新着：赤いNEWバッジはやめ、いちばん新しい3本（公開から5日以内）だけ小さく「新着」（日付は下の NW の棚と同じ）
+  function isNew(p){if(typeof NW==='undefined'||!NW)return false;for(var k=0;k<3&&k<NW.length;k++)if(NW[k][0]===p){return (Date.now()-new Date(NW[k][1]).getTime())<5*864e5;}return false;}
+  function item(p,small,i){var nw=isNew(p)?'<span class="nw2">新着</span>':'';
     var img='<img src="'+cover(p)+'" alt="" width="960" height="504" loading="'+(i<2&&/^\/kiji/.test(location.pathname)?'eager':'lazy')+'">';
     return small?'<a class="fi sm" href="'+p+'">'+img+'<span><span class="hl">'+nw+head(p)+'</span>'+meta(p)+'</span></a>'
-                :'<a class="fi" href="'+p+'">'+img+'<span class="hl">'+nw+head(p)+'</span>'+meta(p)+'</a>';}
+                :'<a class="fi" href="'+p+'">'+img+'<span class="hl">'+nw+head(p)+'</span>'+(by[p]&&by[p].h&&!/^\/kiji/.test(location.pathname)?'<span class="ds">'+by[p].h+'</span>':'')+meta(p)+'</a>';}
 
   // ホーム：人気1位を大きく、続いて新着、人気の残り
   var NEWS=Object.keys(F).filter(function(p){return F[p][2];});
@@ -214,13 +216,13 @@
   // 公開数：大きな明朝の見出し「14学部、公開中。」＋最新の学部への1行（FNEW の先頭。学部を公開したら先頭に足す）
   var fl=document.getElementById('facn'),FNEW=['/gakubu/shingaku','/gakubu/gaikokugo','/gakubu/seiji','/gakubu/seisaku','/gakubu/media','/gakubu/kankyo','/gakubu/eiyo','/gakubu/sports','/gakubu/riko','/gakubu/nogaku','/gakubu/bun','/gakubu/kanko','/gakubu/design','/gakubu/hoiku','/gakubu/yakugaku'].map(function(p){return by[p];}).filter(Boolean);
   var ARW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
-  if(fl){var nw=FNEW[0];fl.className='facn vc';fl.innerHTML='<span class="fn-big"><mark class="fn-mk"><em>'+FAC.length+'</em>学部</mark>、<br>公開中。</span>'+(FSOON.length?'<span class="fn-sub">ぼかしてある'+FSOON.length+'学部も、準備しています。</span>':'<span class="fn-sub">学部診断の25タイプ、すべてそろいました。</span>')+(nw?'<a class="fn-new" href="'+nw.p+'"><i>NEW</i>最新：'+nw.t+ARW+'</a>':'');}
+  if(fl){var nw=FNEW[0];fl.className='facn vc';fl.innerHTML='<span class="fn-big"><mark class="fn-mk"><em>'+FAC.length+'</em>学部</mark>、<br>公開中。</span>'+(FSOON.length?'<span class="fn-sub">ぼかしてある'+FSOON.length+'学部も、準備しています。</span>':'<span class="fn-sub">学部診断の25タイプ、すべてそろいました。</span>')+(nw?'<a class="fn-new" href="'+nw.p+'">最新：'+nw.t+ARW+'</a>':'');}
 
 
   // 段階のタブ（知る・書く・話す・深める）：中身の一覧。知るは入試の基本のページ（#dgl）と catalog の記事から
   (function(){
     var SH=['/sogo','/suisen','/shiteiko','/calendar','/bairitsu','/hyotei-nashi','/heigan','/eiken','/ryoho','/jisseki-nashi','/ochitara'];
-    function fill(id,ps){var el=document.getElementById(id);if(!el)return;el.innerHTML=ps.map(function(p,i){if(by[p])return item(p,i>0,i);var d=DG[p];if(!d)return '';var im='<img src="'+d[0]+'" alt="" width="960" height="504" loading="lazy">',tx='<span class="hl">'+d[1]+'</span><span class="mt">'+d[2]+'</span>';return i>0?'<a class="fi sm" href="'+p+'">'+im+'<span>'+tx+'</span></a>':'<a class="fi" href="'+p+'">'+im+tx+'</a>';}).join('');}
+    function fill(id,ps){var el=document.getElementById(id);if(!el)return;el.classList.add('rh');el.innerHTML=ps.map(function(p,i){if(by[p])return item(p,i%7!==0,i);var d=DG[p];if(!d)return '';var im='<img src="'+d[0]+'" alt="" width="960" height="504" loading="lazy">',tx='<span class="hl">'+d[1]+'</span><span class="mt">'+d[2]+'</span>';return i%7!==0?'<a class="fi sm" href="'+p+'">'+im+'<span>'+tx+'</span></a>':'<a class="fi" href="'+p+'">'+im+tx+'</a>';}).join('');}
     fill('sf-shiru',SH);
     fill('sf-kaku',['/gokui/shibou'].concat(NZ.filter(function(x){return x.c==='giho'&&SH.indexOf(x.p)<0;}).map(function(x){return x.p;})));
     fill('sf-fukameru',NZ.filter(function(x){return x.c==='column'&&x.p!=='/calendar';}).map(function(x){return x.p;}));

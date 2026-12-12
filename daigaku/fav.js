@@ -14,7 +14,7 @@
   var el = document.getElementById('elig');
   if (here && el) {
     var st = document.createElement('style');
-    st.textContent = '.fv-b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:18px 0 0;padding:13px 18px;border-radius:999px;border:1.5px solid var(--ink,#14171d);background:#fff;color:var(--ink,#14171d);font:inherit;font-size:.92rem;font-weight:700;letter-spacing:.06em;cursor:pointer}' +
+    st.textContent = '.fv-box{margin:16px 0 6px}.fv-b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0;padding:13px 18px;border-radius:999px;border:1.5px solid var(--ink,#14171d);background:#fff;color:var(--ink,#14171d);font:inherit;font-size:.92rem;font-weight:700;letter-spacing:.06em;cursor:pointer}' +
       '.fv-b svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}' +
       '.fv-b[aria-pressed=true]{background:var(--ink,#14171d);color:#fff}.fv-b[aria-pressed=true] svg{fill:#ffd23f;stroke:#ffd23f}' +
       '.fv-n{margin:8px 0 0;font-size:.76rem;line-height:1.7;color:var(--sub,#5b616b);text-align:center}.fv-n a{color:inherit}';
@@ -32,7 +32,11 @@
       if (i >= 0) v.splice(i, 1); else v.unshift(here);
       save(v.slice(0, 12)); draw();
     });
-    draw(); el.appendChild(b); el.appendChild(n);
+    // 目に入る場所：ページの最初の大きな表紙（section.st）のすぐ下。ない時は出願資格の下
+    var hero = document.querySelector('main section.st, body section.st'), box = document.createElement('div');
+    box.className = 'fv-box'; box.appendChild(b); box.appendChild(n);
+    draw();
+    if (hero && hero.parentNode) hero.parentNode.insertBefore(box, hero.nextSibling); else el.appendChild(box);
   }
 
   /* 2) ホームのタイル */

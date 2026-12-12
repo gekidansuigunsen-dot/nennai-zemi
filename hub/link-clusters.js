@@ -18,7 +18,7 @@ const PIL = {
   gakubu: ['/gakubu/', '学部別の総合型選抜対策', '学部ごとに、志望理由書と面接で何を語るか'],
   jiji: ['/jiji/', '時事のまとめ', 'なんのための時事か。語り方の3つの作法'],
 };
-const NAME = { '/kw/': '総合型選抜キーワード辞典', '/jiji/': '時事のまとめ', '/sogo': '総合型選抜とは', '/gakubu/': '学部別の対策' };
+const NAME = { '/kw/': '総合型選抜キーワードマップ', '/jiji/': '時事のまとめ', '/sogo': '総合型選抜とは', '/gakubu/': '学部別の対策' };
 for (const f of fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html'))) {
   const h1 = (fs.readFileSync(path.join(ROOT, 'daigaku', f), 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '';
   NAME['/daigaku/' + f.replace(/\.html$/, '')] = h1.replace(/<span class="t">[\s\S]*?<\/span>/, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();

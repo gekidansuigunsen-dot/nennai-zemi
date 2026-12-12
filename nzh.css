@@ -66,3 +66,46 @@
 /* 押したときに少し沈む（カード・ボタン） */
 .nz-next a,.nz-mid a,.nzp a,.nza a,.nzh a{-webkit-tap-highlight-color:transparent}
 .nz-next a:active,.nz-mid a:active,.nzp .nzp-p:active{transform:scale(.985);transition:transform .12s}
+
+/* ===== UIの仕上げ 第2弾（2026-12-12）：記事の上と終わりを、トップと同じ明朝・すりガラス・細い罫線にそろえる ===== */
+/* サイト名の帯：トップのロゴと同じ明朝に */
+.nzh-b b{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;font-size:15.5px;letter-spacing:.1em}
+.nzh-b small{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500;letter-spacing:.14em}
+/* 読んだところまでの細い線（対応ブラウザだけ。iPhoneは iOS 26〜） */
+@supports (animation-timeline:scroll()){
+  .nzh::after{content:"";position:fixed;left:0;top:0;z-index:60;width:100%;height:2px;background:linear-gradient(90deg,#5a3df0,#1aa6c9 40%,#2ec08f 70%,#ffe14d);transform-origin:0 50%;transform:scaleX(0);animation:nzProg linear both;animation-timeline:scroll(root);pointer-events:none}
+  @keyframes nzProg{to{transform:scaleX(1)}}
+}
+/* 「3分でわかる要点」の上の英語ラベルは見出しと重なるので外す */
+.nzsum-k{display:none}
+.nzsum h2{margin-top:0}
+/* 次に読むなら：影つきの白い箱 → すりガラスの紙＋明朝＋細い罫線 */
+.nz-next{max-width:640px;margin:56px auto 28px;padding:30px 22px 14px;border-radius:22px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(20,23,31,.08);box-shadow:none}
+.nz-next .nz-h{display:none}
+.nz-next .nz-hh{display:inline;margin:0;font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-size:1.35rem;font-weight:600;letter-spacing:.1em;background:linear-gradient(transparent 62%,#ffe14d 62%)}
+.nz-next .nz-hh+a,.nz-next .nz-hh+*{margin-top:16px}
+.nz-next a.nz-c{padding:16px 0;border-top:1px solid rgba(20,23,31,.1)}
+.nz-next a.nz-c b{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-size:1.02rem;font-weight:600;letter-spacing:.04em;line-height:1.55}
+.nz-next a.nz-c small{color:#6b7280;letter-spacing:.08em}
+.nz-next a.nz-c span{color:#4b5160;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nz-next a.nz-c i,.nz-mid i{width:auto;height:auto;border-radius:0;background:none;color:#14171f;font-size:1rem;opacity:.55}
+.nz-next a.nz-c.has-th{grid-template-columns:104px minmax(0,1fr) auto}
+.nz-next a.nz-c.has-th img{width:104px;border-radius:6px;box-shadow:0 8px 16px -10px rgba(20,23,31,.5)}
+.nz-next .nz-line{border-radius:999px;padding:15px 12px;margin:14px 0 12px;box-shadow:0 10px 22px -12px rgba(6,199,85,.8)}
+/* あわせて読む（記事の途中）：左の青い太線をやめ、明朝の題名に */
+.nz-mid a{border-left:1px solid rgba(20,23,31,.1);border-radius:18px;padding:16px;box-shadow:0 16px 30px -22px rgba(20,23,31,.5);background:rgba(255,255,255,.94)}
+.nz-mid small{color:#14171f;letter-spacing:.14em;font-weight:700}
+.nz-mid small::before{content:"";display:inline-block;width:14px;height:1px;margin-right:8px;vertical-align:.3em;background:currentColor}
+.nz-mid b{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-size:1.04rem;font-weight:600;letter-spacing:.04em}
+.nz-mid a img{border-radius:10px}
+/* テーマをまとめて読む：20本並ぶ壁をやめ、6本＋柱のページへ */
+.nzp{border-radius:22px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:rgba(20,23,31,.08)}
+.nzp-k{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif!important;letter-spacing:.18em!important}
+.nzp li:nth-child(n+7){display:none!important}
+.nzp ul::after{content:"ほかの記事は、上のまとめのページから";display:block;margin-top:10px;font-size:11.5px;letter-spacing:.06em;color:rgba(20,23,31,.5)}
+.nzp li a{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500;letter-spacing:.03em}
+/* 執筆者：同じ紙の質感に */
+.nza{border-radius:22px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:rgba(20,23,31,.08)}
+.nza-k{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif!important;letter-spacing:.24em!important}
+.nza p:not(.nza-k):not(.nza-d){font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+.nza a:active{transform:scale(.97)}

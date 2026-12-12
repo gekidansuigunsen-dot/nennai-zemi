@@ -12,7 +12,7 @@
 
   var css = '' +
   '.t-ck .t-body{padding-top:22px}' +
-  '.ck{max-width:560px;margin:0 auto;text-align:left}' +
+  '.ck-w{max-width:560px;margin:0 auto;text-align:left}' +
   '.ck-q{display:flex;align-items:center;gap:12px;margin:0 0 12px}' +
   '.ck-q>span:first-child{flex:none;width:4.6em;font-size:.74rem;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.9)}' +
   '.ck-sel{position:relative;flex:1;min-width:0}' +
@@ -85,7 +85,7 @@
       '<g class="pg-ok"><circle cx="67" cy="93" r="13" fill="var(--b)"/><path d="M60 93l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>' +
       '<g class="pg-ok"><circle cx="67" cy="129" r="13" fill="var(--b)"/><path d="M60 129l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>' +
       '<p class="t-k">出願チェック</p><h2>その成績で、<br>どこに出せる？</h2><p class="t-s">評定平均と英検を選ぶだけ。' + Object.keys(U).length + '大学・' + D.length + 'の入試の出願資格と、照らし合わせます。</p></div>' +
-      '<div class="t-body"><div class="ck">' +
+      '<div class="t-body"><div class="ck-w">' +
       '<label class="ck-q"><span>評定平均</span><span class="ck-sel"><select aria-label="評定平均">' + opts + '</select></span></label>' +
       '<div class="ck-q"><span>英検</span><div class="ck-ev" role="group" aria-label="英検">' + EL.map(function (l, i) { return '<button type="button" data-e="' + i + '">' + l + '</button>'; }).join('') + '</div></div>' +
       '<p class="ck-nt">GTEC・TEAP・IELTSなどは、英検の同じくらいの級で。</p>' +

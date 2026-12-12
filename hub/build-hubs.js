@@ -81,7 +81,7 @@ const head = ({ url, title, desc, og, ld, theme }) => `<!DOCTYPE html>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
 <link rel="stylesheet" href="/daigaku/daigaku.css?v=d9">
 <link rel="stylesheet" href="/hub/hub.css?v=1">
-<link rel="stylesheet" href="/nzh.css?v=4">
+<link rel="stylesheet" href="/nzh.css?v=5">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 `;

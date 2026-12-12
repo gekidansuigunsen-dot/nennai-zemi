@@ -93,7 +93,7 @@ const foot = (name, P, M) => `${P ? authorOf(P, M || P) : author}
 <script src="/t.js?v=app2" defer></script>
 <script src="/tabbar.js?v=8st" defer></script>
 <script src="/kw/data.js?v=4" defer></script>
-<script src="/kw/cols.js?v=22" defer></script>
+<script src="/kw/cols.js?v=24" defer></script>
 <script src="/kw/colink.js?v=8" defer></script>
 <script src="/kw/inline.js?v=5" defer></script>
 </body>

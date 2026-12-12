@@ -19,10 +19,14 @@ function nz_api_install() {
   sec int NOT NULL DEFAULT 0,
   depth int NOT NULL DEFAULT 0,
   title varchar(120) NOT NULL DEFAULT '',
+  md char(1) NOT NULL DEFAULT '',
+  en tinyint NOT NULL DEFAULT 0,
+  rv tinyint NOT NULL DEFAULT 0,
   PRIMARY KEY  (id),
   KEY day (day),
   KEY sid (sid),
-  KEY last (last)
+  KEY last (last),
+  KEY md (md)
 ) $c;");
 	dbDelta("CREATE TABLE {$wpdb->prefix}nz_clicks (
   n bigint NOT NULL AUTO_INCREMENT,
@@ -44,9 +48,9 @@ function nz_api_install() {
   PRIMARY KEY  (n),
   KEY day (day)
 ) $c;");
-	update_option('nz_api_v', '2');
+	update_option('nz_api_v', '3');
 }
-add_action('init', function () { if (get_option('nz_api_v') !== '2') nz_api_install(); });
+add_action('init', function () { if (get_option('nz_api_v') !== '3') nz_api_install(); });
 
 function nz_jst_day($ms) { return gmdate('Y-m-d', (int) floor($ms / 1000) + 9 * 3600); }
 function nz_now_ms() { return (int) floor(microtime(true) * 1000); }
@@ -89,11 +93,14 @@ function nz_api_hit() {
 		$ref = substr(preg_replace('/[^a-z0-9.\-]/', '', strtolower((string) ($b['r'] ?? ''))), 0, 100);
 		$dev = ($b['d'] ?? '') === 'm' ? 'm' : 'd';
 		$title = mb_substr(trim(preg_replace('/\s+/u', ' ', (string) ($b['ti'] ?? ''))), 0, 120);
-		$wpdb->query($wpdb->prepare("INSERT IGNORE INTO $V (id, ts, last, day, path, sid, ref, dev, sec, title) VALUES (%s, %d, %d, %s, %s, %s, %s, %s, 0, %s)", $b['id'], $now, $now, $day, nz_clean_path($b['p'] ?? '/'), $b['sid'], $ref, $dev, $title));
+		// md: ホーム画面のアプリから開いた 'a'、アプリで初めて開いた 'A'。en: 訪問の最初のページ。rv: この端末で前にも来たことがある
+		$md = in_array(($b['m'] ?? ''), array('a', 'A'), true) ? $b['m'] : '';
+		$en = !empty($b['e']) ? 1 : 0; $rv = !empty($b['b']) ? 1 : 0;
+		$wpdb->query($wpdb->prepare("INSERT IGNORE INTO $V (id, ts, last, day, path, sid, ref, dev, sec, title, md, en, rv) VALUES (%s, %d, %d, %s, %s, %s, %s, %s, 0, %s, %s, %d, %d)", $b['id'], $now, $now, $day, nz_clean_path($b['p'] ?? '/'), $b['sid'], $ref, $dev, $title, $md, $en, $rv));
 	} elseif ($t === 'c') {
 		if (!preg_match($ID, (string) ($b['sid'] ?? ''))) return;
 		$kind = (string) ($b['k'] ?? '');
-		if (!in_array($kind, array('line', 'zoom', 'next', 'mid', 'pop', 'guide', 'rank', 'feed', 'fac', 'tabbar', 'tab'), true)) return;
+		if (!in_array($kind, array('line', 'zoom', 'next', 'mid', 'pop', 'guide', 'rank', 'feed', 'fac', 'tabbar', 'tab', 'inst'), true)) return;
 		$target = substr((string) ($b['g'] ?? ''), 0, 200);
 		if ($target !== '' && $target[0] === '/') {
 			$parts = explode('#', $target, 2);
@@ -191,6 +198,10 @@ function nz_api_stats() {
 		'goalPages' => $num($g("SELECT path, CASE WHEN path = '/' THEN target ELSE '' END spot, SUM(kind = 'line') line, SUM(kind = 'zoom') zoom FROM $C WHERE day >= %s AND kind IN ('line','zoom') GROUP BY path, spot ORDER BY COUNT(*) DESC LIMIT 30", $since)),
 		'navs' => $num($g("SELECT kind, path, target, COUNT(*) n FROM $C WHERE day >= %s AND kind IN ('next','mid','pop','guide','rank','feed','fac','tabbar') GROUP BY kind, path, target ORDER BY n DESC LIMIT 120", $since)),
 		'depth' => $num($g("SELECT COUNT(*) visits, COALESCE(AVG(c),0) avgpages, COALESCE(SUM(c >= 2),0) multi FROM (SELECT sid, COUNT(*) c FROM $V WHERE day >= %s GROUP BY sid) s", $since))[0],
+		// ホーム画面のアプリ・ブクマなど直接の再訪（12月12日から記録）
+		'app' => $num($g("SELECT COUNT(DISTINCT CASE WHEN md IN ('a','A') THEN sid END) appvisits, COALESCE(SUM(md = 'A'),0) appnew, COALESCE(SUM(en = 1),0) entries, COALESCE(SUM(en = 1 AND md = '' AND ref = '' AND rv = 1),0) direct, COALESCE(SUM(en = 1 AND rv = 1),0) back, MIN(CASE WHEN en = 1 THEN day END) since FROM $V WHERE day >= %s", $since))[0]
+			+ array('inst' => (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $C WHERE day >= %s AND kind = 'inst'", $since)),
+				'appall' => (int) $wpdb->get_var("SELECT COUNT(*) FROM $V WHERE md = 'A'")),
 		'tabs' => $num($g("SELECT target, COUNT(*) n, COUNT(DISTINCT sid) visits FROM $C WHERE day >= %s AND kind = 'tab' GROUP BY target", $since)),
 		'kw' => array(
 			'zero' => $num($g("SELECT q, COUNT(*) c FROM $Q WHERE day >= %s AND hits = 0 GROUP BY q ORDER BY c DESC LIMIT 40", $since)),

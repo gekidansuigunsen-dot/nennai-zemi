@@ -1,5 +1,6 @@
 /* アクセス計測（Cookieなし・個人を特定する情報なし）
    記録するもの：見たページ（URLと見出し）、来た元のサイト名、スマホかPCか、画面に表示していた秒数、
+   ホーム画面のアプリから開いたか、この端末で前にも来たことがあるか（端末に残すのは番号ではなく「来た」印だけ）、
    LINE・相談ボタンや「次に読むなら」などサイト内の案内リンクを押したこと、トップで開いたタブ。
    タブごとのランダムな番号はタブを閉じると消える。 */
 (function () {
@@ -15,8 +16,19 @@
     for (var i = 0; i < a.length; i++) s += (a[i] % 36).toString(36);
     return s;
   }
-  var sid;
-  try { sid = sessionStorage.getItem('nz_sid'); if (!sid) { sid = rid(); sessionStorage.setItem('nz_sid', sid); } } catch (e) { sid = rid(); }
+  var sid, entry = 0;
+  try { sid = sessionStorage.getItem('nz_sid'); if (!sid) { sid = rid(); entry = 1; sessionStorage.setItem('nz_sid', sid); } } catch (e) { sid = rid(); entry = 1; }
+  // ホーム画面のアプリ（PWA）から開いたか。アプリで初めて開いたときは 'A'（端末に「開いたことがある」印だけ残す）
+  var mode = '';
+  try {
+    if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true) {
+      mode = 'a';
+      if (localStorage.getItem('nz_app') !== '1') { mode = 'A'; localStorage.setItem('nz_app', '1'); }
+    }
+  } catch (e) {}
+  // この端末（このブラウザ）で前にも来たことがあるか。番号ではなく「来たことがある」印だけ
+  var back = 0;
+  try { back = localStorage.getItem('nz_seen') === '1' ? 1 : 0; if (!back) localStorage.setItem('nz_seen', '1'); } catch (e) {}
   var id = rid(), ref = '';
   try { if (document.referrer) { var r = new URL(document.referrer); if (r.host !== location.host) ref = r.hostname; } } catch (e) {}
   var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'm' : 'd';
@@ -27,7 +39,10 @@
     if (beacon && navigator.sendBeacon) { try { if (navigator.sendBeacon(URL_, body)) return; } catch (e) {} }
     try { fetch(URL_, { method: 'POST', body: body, keepalive: true }).catch(function () {}); } catch (e) {}
   }
-  send({ t: 'v', id: id, sid: sid, p: location.pathname, r: ref, d: dev, ti: document.title });
+  send({ t: 'v', id: id, sid: sid, p: location.pathname, r: ref, d: dev, ti: document.title, m: mode, e: entry, b: back });
+
+  // Android などで「アプリをインストール」が済んだとき
+  addEventListener('appinstalled', function () { send({ t: 'c', id: id, sid: sid, p: location.pathname, k: 'inst', g: '' }, true); });
 
   // LINE・Zoom相談ボタンと、サイト内の案内リンクのクリック
   var TOPTAB = function (el) { var pn = el.closest('.pane'); return pn ? pn.getAttribute('data-tab') : ''; };

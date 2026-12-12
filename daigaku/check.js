@@ -61,6 +61,7 @@
     if (r.v !== 'ok' && d.a && h >= d.a[0] - 1e-9 && e >= d.a[1]) r = { v: 'ok', why: [] };
     return r;
   }
+  window.NZ_CKJ = judge; // 志望校の見くらべ（fav.js）でも使う
   function req(d) { var H = d.h, E = d.e; return (H[0] === 'm' ? H[1] : H[0] === 'r' ? H[2] : 0) * 10 + (E[0] === 'm' ? E[1] : E[0] === 'r' ? E[2] : E[0] === 's' ? 1 : 0); }
   function tag(t, c) { return t ? '<span class="' + c + '"><i>' + esc(t[0] === '評定' ? '評定平均' : t[0] === '英語' ? '英語資格' : t[0]) + '</i>' + esc(t[1]) + '</span>' : ''; }
   function card(d, j) {

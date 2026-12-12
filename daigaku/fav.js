@@ -6,6 +6,24 @@
   var KEY = 'nz_fav';
   function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.filter(function (x) { return typeof x === 'string'; }) : []; } catch (e) { return []; } }
   function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  // 一緒に登録された大学の組み合わせを匿名で数える（「大学をさがす」の併願しやすい順に混ぜる）。
+  // 大学を足したときに、新しくできた組み合わせ（大学ページの名前の2つ組）だけを送る。端末を見分ける番号は送らない。
+  // 同じ組み合わせを二度送らないよう、送った組み合わせはこの端末（nz_fpr）にだけ残す。
+  // 「自分の端末を数えない」(nz_notrack) の端末・手元・プレビューでは送らない。
+  function share(v, add) {
+    try {
+      if (!add || localStorage.getItem('nz_notrack') === '1' || /^(localhost|127\.)|\.pages\.dev$/.test(location.hostname)) return;
+      var sent = []; try { sent = JSON.parse(localStorage.getItem('nz_fpr') || '[]'); } catch (e) {}
+      if (!Array.isArray(sent)) sent = [];
+      var pr = v.filter(function (x) { return x !== add; }).map(function (x) { return x < add ? x + '|' + add : add + '|' + x; })
+        .filter(function (k) { return sent.indexOf(k) < 0; });
+      if (!pr.length) return;
+      localStorage.setItem('nz_fpr', JSON.stringify(sent.concat(pr).slice(-200)));
+      var body = JSON.stringify({ s: pr.slice(0, 11) }), url = 'https://nennai-zemi.pages.dev/api/heigan';
+      if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }));
+      else fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'cors' });
+    } catch (e) {}
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg>';
 
@@ -30,7 +48,7 @@
     b.addEventListener('click', function () {
       var v = load(), i = v.indexOf(here);
       if (i >= 0) v.splice(i, 1); else v.unshift(here);
-      save(v.slice(0, 12)); draw();
+      save(v.slice(0, 12)); if (i < 0) share(v.slice(0, 12), here); draw();
     });
     // 目に入る場所：ページの最初の大きな表紙（section.st）のすぐ下。ない時は出願資格の下
     var hero = document.querySelector('main section.st, body section.st'), box = document.createElement('div');

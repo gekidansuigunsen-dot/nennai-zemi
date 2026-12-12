@@ -143,6 +143,18 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
     </div>
 
     <div class="card">
+      <h2>アプリ・ブクマで来てくれる人</h2>
+      <p class="note" id="aNote">12月12日から記録しています。ブクマした数そのものはブラウザの仕組み上わからないので、前にも来たことがある端末が、検索やSNSを通らずに直接開いた訪問を「ブクマなどから」として数えています（URLの直接入力や履歴から開いた分もふくむ目安です）。</p>
+      <div class="tiles in">
+        <div class="tile"><div class="k">アプリから開いた</div><div class="v" id="aVisits">–</div><div class="n">訪問の回数</div></div>
+        <div class="tile"><div class="k">アプリを入れた端末</div><div class="v" id="aNew">–</div><div class="n" id="aNewN">この期間にアプリで初めて開いた</div></div>
+        <div class="tile"><div class="k">ブクマなどから直接</div><div class="v" id="aDirect">–</div><div class="n">訪問の回数</div></div>
+        <div class="tile"><div class="k">前にも来た人</div><div class="v" id="aBack">–</div><div class="n" id="aBackN">訪問の回数</div></div>
+      </div>
+      <p class="rate" id="aRate"></p>
+    </div>
+
+    <div class="card">
       <h2>サイト内の周遊</h2>
       <p class="note">1回の訪問で、いくつのページを見たか。</p>
       <div class="tiles in">
@@ -325,6 +337,18 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
     rows($('goalPages'), gp, gp.length ? Math.max.apply(null, gp.map(function(r){return r.v})) : 0, function(r){
       return [r.l ? 'LINE <b>' + fmtN(r.l) + '</b>' : '', r.z ? '相談 <b>' + fmtN(r.z) + '</b>' : ''].filter(Boolean).join(' ・ ');
     });
+
+    var ap = d.app || null;
+    if (ap) {
+      $('aVisits').innerHTML = fmtN(ap.appvisits) + '<small>人</small>';
+      $('aNew').innerHTML = fmtN(ap.appnew) + '<small>台</small>';
+      $('aNewN').textContent = 'この期間（累計 ' + fmtN(ap.appall) + '台）';
+      $('aDirect').innerHTML = fmtN(ap.direct) + '<small>人</small>';
+      $('aBack').innerHTML = fmtN(ap.back) + '<small>人</small>';
+      $('aRate').textContent = ap.entries ? '記録した訪問のうち、前にも来たことがある人：約' + (Math.round(ap.back / ap.entries * 1000) / 10) + '%（12月12日より前に来ていた人も、最初の1回は「はじめて」に数えます）' : '';
+    } else {
+      $('aNote').textContent = 'まだ数え始めていません（サーバー側の準備が整うと出ます）。';
+    }
 
     var dp = d.depth || {};
     $('dAvg').innerHTML = dp.visits ? (Math.round(dp.avgpages * 10) / 10) + '<small>ページ</small>' : '–';

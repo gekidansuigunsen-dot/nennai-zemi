@@ -1,4 +1,4 @@
-/* 記事・学部ページの本文に出てくるキーワード辞典の言葉を、押せるようにする。
+/* 記事・学部ページの本文に出てくるキーワードマップの言葉を、押せるようにする。
    押すと下から説明が出て、そのまま辞典の「言葉の地図」（/fukameru?kw=言葉）へ進める。
    読みやすさのため：1ページで同じ言葉は最初の1回だけ、1段落に2語まで、1ページ18語まで。見出し・リンク・ボタン・図の注記などは対象外。
    データは /kw/data.js。この順で読み込む：data.js → inline.js（defer）。 */
@@ -30,7 +30,7 @@
         if(!okEdge(t,s.charAt(m.index-1),s.charAt(m.index+t.length)))continue;
         used[t]=1;count++;per++;
         var after=tn.splitText(m.index);after.nodeValue=after.nodeValue.slice(t.length);
-        var b=document.createElement('button');b.type='button';b.className='kwi';b.textContent=t;b.setAttribute('aria-label',t+'（キーワード辞典で見る）');
+        var b=document.createElement('button');b.type='button';b.className='kwi';b.textContent=t;b.setAttribute('aria-label',t+'（キーワードマップで見る）');
         tn.parentNode.insertBefore(b,after);
         // 残りの文で続ける
         tn=after;s=tn.nodeValue;RE.lastIndex=0;if(per>=PER||count>=MAX)break;}
@@ -52,14 +52,14 @@
     '#kwi-sheet .nx a{padding:5px 11px;border-radius:999px;border:1px solid rgba(20,23,31,.16);font-size:.84rem;color:#14171f;text-decoration:none}'+
     '#kwi-sheet .go{display:block;margin:14px 0 0;padding:12px;border-radius:999px;background:#14171f;color:#fff;text-align:center;font-family:system-ui,sans-serif;font-size:.84rem;font-weight:700;letter-spacing:.06em;text-decoration:none}';
   document.head.appendChild(st);
-  var sh=document.createElement('div');sh.id='kwi-sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','キーワード辞典');
+  var sh=document.createElement('div');sh.id='kwi-sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','キーワードマップ');
   document.body.appendChild(sh);
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function href(t){return '/fukameru?kw='+encodeURIComponent(t);}
   function show(t){var w=KW[by[t]];
     sh.innerHTML='<div class="in"><div class="tp">KEYWORD<i>'+esc(KG[w[2]][1])+'</i><button type="button" class="x" aria-label="閉じる">×</button></div><h3>'+esc(w[0])+'</h3><p>'+esc(w[3])+'</p>'+
       (w[4].length?'<div class="nx"><span>つながる言葉</span>'+w[4].slice(0,4).map(function(x){return '<a href="'+href(KW[x][0])+'">'+esc(KW[x][0])+'</a>';}).join('')+'</div>':'')+
-      '<a class="go" href="'+href(w[0])+'">キーワード辞典の地図でひらく →</a></div>';
+      '<a class="go" href="'+href(w[0])+'">キーワードマップでひらく →</a></div>';
     sh.classList.add('on');sh.querySelector('.x').onclick=hide;}
   function hide(){sh.classList.remove('on');}
   document.addEventListener('click',function(e){var b=e.target.closest('.kwi');if(b){e.preventDefault();show(b.textContent);return;}if(sh.classList.contains('on')&&!e.target.closest('#kwi-sheet'))hide();});

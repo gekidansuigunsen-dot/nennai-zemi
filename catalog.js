@@ -24,6 +24,8 @@ window.NZ = [
   { p: '/jiji/sensou', t: '世界の4つの火種を、地図で', h: '中東・イラン・ロシア・台湾。いまの世界を地図5枚で読む。', m: '約16分', c: 'jiji', th: 'jiji-sensou', q: '地図の上では細い線。でも、世界の「のど元」。', tg: 'sekai,seido' },
   { p: '/giho/presentation', t: 'プレゼンの技法', h: '読み上げるだけのプレゼンをやめる。結論は最初と最後に。', m: '約6分', c: 'giho', th: 'giho-presentation', q: '読み上げるだけのプレゼンを、やめる。', tg: 'hanasu,kangaeru' },
   { p: '/giho/kincho', t: '面接前の緊張をほぐす、科学的な方法', h: '緊張は消さなくていい。本番の力に変える4つの方法。', m: '約8分', c: 'giho', th: 'giho-kincho', q: '緊張は、消さなくていい。', tg: 'hanasu,kokoro' },
+  { p: '/column/seiyo', t: '西洋美術の歴史　古代ギリシャから印象派まで', h: 'ミロのヴィーナスからモネまで、名画21点を「だれが絵にお金を出したか」でたどる。教会、王、商人、そして写真の登場が、絵の描き方をどう変えたのか。', m: '約22分', c: 'column', th: 'column-seiyo', q: 'その絵は、だれのために描かれたのか', tg: 'kangaeru,sekai' },
+  { p: '/column/kpop', t: 'K-POPは、なぜ世界で売れたのか', h: '東方神起、TWICE、BTS、BLACKPINKの売り方を、マーケティングの4つの問いで読む。「国が育てた」は半分だけ本当という話も、韓国政府の統計で確かめる。', m: '約25分', c: 'column', th: 'column-kpop', q: 'K-POPは、国が育てた？', tg: 'sekai,keizai' },
   { p: '/column/heikin', t: '「平均年収」は、なぜ“ふつうの人”の年収じゃないのか', h: '日本の世帯の61.5％は、平均所得より下にいる。教室に大金持ちが1人入ってきたら平均はどうなるかを試し、国の統計で平均値と中央値の違いを確かめる。ニュースの数字を読む3つの問いつき。', m: '約10分', c: 'column', th: 'column-heikin', q: 'あなたの家は、平均より上？', tg: 'keizai,kangaeru' },
   { p: '/column/kaigo', t: 'あなたの祖父母を介護するのは、だれ？', h: '2040年度に介護職員は約272万人必要に。高齢化の数字、家族の介護と離職、海外から介護の仕事に来る人の4つの道、2027年に始まる育成就労まで。だれがどう支えるかを考える。', m: '約10分', c: 'column', th: 'column-kaigo', q: '272万人、どこから？', tg: 'seido,tayou,sekai' },
   { p: '/column/hogen', t: '方言は、なくなってもいいのか', h: 'ユネスコが「消滅の危機」とした日本の8つの言語。「なおす」の意味当てから、方言札の時代、いまの人の考え、ことばが消えると何が消えるのかまで。', m: '約9分', c: 'column', th: 'column-hogen', q: '「なおしといて」で、何をする？', tg: 'tayou,kangaeru' },
@@ -82,4 +84,4 @@ window.NZ_TG = {
 window.NZ_CAT = { gokui: '極意', giho: '考具', jiji: '時事', column: '教養の扉', gakubu: '学部', tebiki: '手引き' };
 window.NZ_LINE = 'https://lin.ee/QtevyPN';
 /* この端末で読んだページ（next.js が記録） */
-window.NZ_SEEN = (function () { try { return JSON.parse(localStorage.getItem('nz_seen') || '[]'); } catch (e) { return []; } })();
+window.NZ_SEEN = (function () { try { var a = JSON.parse(localStorage.getItem('nz_seen') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } })();

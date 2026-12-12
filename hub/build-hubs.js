@@ -89,11 +89,11 @@ const authorOf = (P = PUBLISHED, M = MODIFIED) => `<aside class="nza" aria-label
 const author = authorOf();
 const foot = (name, P, M) => `${P ? authorOf(P, M || P) : author}
 </main>
-<footer>${esc(name)}<br>監修｜総合型選抜9年選手<nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/kiji">記事</a><a href="/asobu">遊ぶ</a><a href="/tokuten">無料特典</a></nav><div class="nzf"><small>© 2026 年内入試攻略まるごとゼミ</small><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">お問い合わせ</a></div></footer>
-<script src="/t.js?v=app1" defer></script>
+<footer>${esc(name)}<br>監修｜総合型選抜9年選手<nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/shiru">はじめて</a><a href="/erabu">学部選び</a><a href="/kaku">攻略</a><a href="/fukameru">教養の扉</a><a href="/tokuten">無料特典・相談</a></nav><div class="nzf"><small>© 2026 年内入試攻略まるごとゼミ</small><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">お問い合わせ</a></div></footer>
+<script src="/t.js?v=app2" defer></script>
 <script src="/tabbar.js?v=8st" defer></script>
 <script src="/kw/data.js?v=4" defer></script>
-<script src="/kw/cols.js?v=19" defer></script>
+<script src="/kw/cols.js?v=22" defer></script>
 <script src="/kw/colink.js?v=8" defer></script>
 <script src="/kw/inline.js?v=5" defer></script>
 </body>

@@ -18,26 +18,33 @@ const PIL = {
   gakubu: ['/gakubu/', '学部別の総合型選抜対策', '学部ごとに、志望理由書と面接で何を語るか'],
   jiji: ['/jiji/', '時事のまとめ', 'なんのための時事か。語り方の3つの作法'],
 };
-const NAME = { '/kw/': '総合型選抜キーワード辞典', '/jiji/': '時事のまとめ', '/sogo': '総合型選抜とは', '/gakubu/': '学部別の対策' };
+const NAME = { '/kw/': '総合型選抜キーワードマップ', '/jiji/': '時事のまとめ', '/sogo': '総合型選抜とは', '/gakubu/': '学部別の対策' };
 for (const f of fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html'))) {
   const h1 = (fs.readFileSync(path.join(ROOT, 'daigaku', f), 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '';
   NAME['/daigaku/' + f.replace(/\.html$/, '')] = h1.replace(/<span class="t">[\s\S]*?<\/span>/, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 NAME['/hondana/'] = '攻略の手引き 本棚';
 NAME['/shiteiko'] = '指定校推薦と公募推薦の違い';
+NAME['/hyotei-nashi'] = '評定がなくても受けられる総合型選抜';
+NAME['/heigan'] = '併願できる総合型選抜';
+NAME['/eiken'] = '総合型選抜の英検の基準一覧';
+NAME['/ryoho'] = '総合型と推薦は、両方受けられる？';
+NAME['/jisseki-nashi'] = '活動実績がない人の総合型選抜';
+NAME['/bairitsu'] = '総合型選抜の倍率一覧';
+NAME['/ochitara'] = '総合型選抜に落ちたら、次にやること';
 const title = p => NAME[p] || (by[p] && by[p].t) || p;
 
 // クラスター：柱、記事、パンくずの親（[名前, URL]）
 const CL = [
   { pil: 'shibou', label: '志望理由書', pages: ['/column/kaibou', '/column/gutai-chusho', '/column/ai'], crumb: ['志望理由書の極意', '/gokui/shibou'] },
-  { pil: 'sogo', label: '総合型選抜の準備', pages: ['/calendar', '/giho/hyotei', '/column/oya', '/column/juku', '/column/beikoku-ao'], crumb: ['総合型選抜とは', '/sogo'] },
-  { pil: 'sogo', label: '面接・話す力', pages: ['/giho/kincho', '/giho/presentation', '/giho/interview'] },
+  { pil: 'sogo', label: '総合型選抜の準備', pages: ['/calendar', '/giho/hyotei', '/hyotei-nashi', '/heigan', '/eiken', '/ryoho', '/jisseki-nashi', '/bairitsu', '/ochitara', '/column/oya', '/column/juku', '/column/beikoku-ao'], crumb: ['総合型選抜とは', '/sogo'] },
+  { pil: 'sogo', label: '面接・話す力', pages: ['/giho/gd', '/giho/kincho', '/giho/presentation', '/giho/interview'] },
   { pil: 'sogo', label: '小論文・考える力', pages: ['/giho/logic', '/giho/dokusho', '/giho/fukugan'] },
-  { pil: 'sogo', label: '教養の扉', pages: ['/column/sumaho', '/column/sf', '/column/shigoto', '/column/art', '/column/russia', '/jiji/senkyo', '/column/genome', '/column/hattatsu', '/column/libertarian', '/column/hiphop', '/column/kodo', '/column/atarashii'], crumb: ['教養の扉', '/kiji?c=column'] },
+  { pil: 'sogo', label: '教養の扉', pages: ['/column/heikin', '/column/kaigo', '/column/hogen', '/column/sumaho', '/column/sf', '/column/shigoto', '/column/art', '/column/russia', '/jiji/senkyo', '/column/genome', '/column/hattatsu', '/column/libertarian', '/column/hiphop', '/column/kodo', '/column/atarashii'], crumb: ['教養の扉', '/kiji?c=column'] },
   { pil: 'jiji', label: '時事', pages: ['/jiji/ai', '/jiji/kodomo', '/jiji/jinko', '/jiji/gender', '/jiji/kiko', '/jiji/sensou'], more: ['/kw/'] },
   { pil: 'gakubu', label: '学部別の対策', pages: window.NZ.filter(x => x.c === 'gakubu' && x.p.startsWith('/gakubu/')).map(x => x.p), crumb: ['学部別の対策', '/gakubu/'], few: true, more: ['/shindan', '/kw/'] },
-  { pil: 'sogo', label: '大学別の対策', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html') && !f.endsWith('-suisen.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/hondana/'] },
-  { pil: 'suisen', label: '国公立大学の学校推薦型選抜', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('-suisen.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/shiteiko', '/hondana/'] },
+  { pil: 'sogo', label: '大学別の対策', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html') && !f.endsWith('-suisen.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/hondana/'], nosib: true },
+  { pil: 'suisen', label: '国公立大学の学校推薦型選抜', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('-suisen.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/shiteiko', '/hondana/'], nosib: true },
   // 柱どうし：志望理由書の極意と時事のまとめは、総合型選抜とはにつなぐ
   { pil: 'sogo', label: '総合型選抜の全体', pages: ['/gokui/shibou'], crumb: ['総合型選抜とは', '/sogo'], kids: ['/column/kaibou', '/column/gutai-chusho', '/column/ai'] },
   { pil: 'sogo', label: '総合型選抜の全体', pages: ['/jiji/'], kids: ['/kw/'] },
@@ -54,6 +61,7 @@ for (const c of CL) {
     // 兄弟（同じクラスターのほかの記事）。学部は多いので数を絞る
     let sib = c.kids || c.pages.filter(x => x !== p);
     if (c.few) { const i = c.pages.indexOf(p); sib = [1, 2, 3].map(k => c.pages[(i + k) % c.pages.length]).filter(x => x !== p); }
+    if (c.nosib) sib = [];  // 大学別：ほかの大学はページ下の大学名タイルで出すので、文字の一覧は出さない（RYO 2026-12-11）
     sib = sib.concat(c.more || []);
     const box = `<aside class="nzp" aria-label="このテーマをまとめて読む"><p class="nzp-k">${esc(c.label)}をまとめて読む</p><a class="nzp-p" href="${pu}"><b>${esc(pt)}</b><small>${esc(ph)}</small></a><ul>${sib.map(x => `<li><a href="${x}">${esc(title(x))}</a></li>`).join('')}</ul></aside>\n`;
     s = s.replace(/<aside class="nzp"[\s\S]*?<\/aside>\n?/, '');

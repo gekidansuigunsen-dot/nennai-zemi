@@ -3,16 +3,19 @@
   var by={};NZ.forEach(function(x){by[x.p]=x;});
   // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
   var F={
-    '/column/russia':['column-russia','ロシアは悪者なのか？',1],
+    '/column/heikin':['column-heikin','「平均年収」は、なぜ“ふつうの人”の年収じゃないのか',1],
+    '/column/kaigo':['column-kaigo','あなたの祖父母を介護するのは、だれ？',1],
+    '/column/hogen':['column-hogen','方言は、なくなってもいいのか',1],
+    '/column/russia':['column-russia2','ロシアは悪者なのか？',1],
     '/column/genome':['column-genome2','ゲノム編集で「頭のいい子」をつくっていいのか',1],
-    '/column/sumaho':['column-sumaho','スマホは危険なのか？',1],
+    '/column/sumaho':['column-sumaho2','スマホは危険なのか？',1],
     '/column/sf':['column-sf','SF入門　まず読みたい小説と、観たい映像',1],
     '/column/shigoto':['column-shigoto','AIに仕事を奪われるのは、だれか',1],
     '/column/art':['column-art','現代アートってなに？',1],
-    '/column/hattatsu':['column-hattatsu','発達障害ってなに？',1],
+    '/column/hattatsu':['column-hattatsu2','発達障害ってなに？',1],
     '/column/libertarian':['column-libertarian3','テック・リバタリアンってなに？',1],
     '/column/hiphop':['column-hiphop','教養の扉「教養としての、ヒップホップ」',1],
-    '/column/kodo':['column-kodo','行動経済学入門「黒真珠の値段は、だれが決めた？」',1],
+    '/column/kodo':['column-kodo2','行動経済学入門「黒真珠の値段は、だれが決めた？」',1],
     '/column/atarashii':['column-atarashii','新しい教育',1],
     '/gakubu/gaikokugo':['gaikokugo','学部別「外国語学部って何するところ？」',1],
     '/gakubu/seiji':['seiji','学部別「政治経済学部って何するところ？」',1],
@@ -30,13 +33,21 @@
     '/gakubu/yakugaku':['yakugaku','学部別「薬学部って何するところ？」',1],
     '/gakubu/shingaku':['shingaku','学部別「神学部って何するところ？」',1],
     '/jiji/senkyo':['column-senkyo','1票の重さは、住所で変わる',1],
-    '/jiji/kodomo':['jiji-kodomo2','時事解説「子どもの貧困編」',1],
+    '/jiji/kodomo':['jiji-kodomo3','時事解説「子どもの貧困編」',1],
     '/jiji/jinko':['jiji-jinko2','時事解説「人口減少・少子化編」',1],
     '/jiji/kiko':['jiji-kiko','時事解説「気候の今をデータで知ろう」',1],
     '/calendar':['calendar4','年内入試カレンダー',1],
     '/jiji/gender':['jiji-gender','時事解説「ジェンダー・多様性」',1],
     '/gokui/shibou':['gokui-shibou','志望理由書の極意',0],
     '/column/ai':['column-ai','総合型に生成AIは、どこまで使っていいのか。',1],
+    '/ochitara':['ochitara','総合型選抜に落ちたら、次にやること',1],
+    '/bairitsu':['bairitsu','総合型選抜の倍率一覧',1],
+    '/jisseki-nashi':['jisseki-nashi','活動実績がない人の総合型選抜',1],
+    '/ryoho':['ryoho','総合型と推薦は、両方受けられる？',1],
+    '/eiken':['eiken','総合型選抜の英検の基準一覧',1],
+    '/heigan':['heigan','併願できる総合型選抜',1],
+    '/hyotei-nashi':['hyotei-nashi','評定がなくても受けられる総合型選抜',1],
+    '/giho/gd':['giho-gd','グループディスカッションの立ち回り方',1],
     '/giho/logic':['giho-logic','ロジカルシンキング',1],
     '/giho/hyotei':['giho-hyotei','評定平均をザクザク稼ぐ方法',1],
     '/jiji/sensou':['jiji-sensou','時事解説「今世界で起きてる戦争を知ろう」',1],
@@ -48,7 +59,7 @@
     '/column/gutai-chusho':['column-gutai-chusho','『具体⇄抽象トレーニング』の読み方',1],
     '/column/beikoku-ao':['column-beikoku-ao','日本の10年先を行くアメリカのAO指導',1],
     '/giho/fukugan':['giho-fukugan','『知的複眼思考法』の読み方',1],
-    '/jiji/ai':['jiji','時事解説「AIについて詳しくなろう」',0],
+    '/jiji/ai':['jiji-ai','時事解説「AIについて詳しくなろう」',0],
     '/giho/interview':['giho-interview','インタビューの技法',0],
     '/giho/presentation':['giho-presentation','プレゼンの技法',0]
   };
@@ -66,7 +77,7 @@
 
   // ホーム：人気1位を大きく、続いて新着、人気の残り
   var NEWS=Object.keys(F).filter(function(p){return F[p][2];});
-  function rank(list){var h=rkHtml(list);document.getElementById('rank').innerHTML=h;var pr=document.getElementById('pprk');if(pr)pr.innerHTML=h;}
+  function rank(list){var h=rkHtml(list);document.getElementById('rank').innerHTML=rkHtml(list.slice(0,3));var pr=document.getElementById('pprk');if(pr)pr.innerHTML=h;}
   function rkHtml(list){return list.filter(function(p){return by[p];}).slice(0,5).map(function(p,i){return '<a href="'+p+'"><span class="n">'+(i+1)+'</span><img src="'+cover(p)+'" alt="" width="960" height="504" loading="'+(i<2?'eager':'lazy')+'"'+(i<1?' fetchpriority="high"':'')+'><span><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+by[p].m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}).join('');}
   rank(POP);
   // 直近7日の実数で並べ替え（取れなければ上の並びのまま）
@@ -79,7 +90,7 @@
   var jrow=document.getElementById('jrow');
   if(jrow)jrow.innerHTML=JJ.filter(function(j){return by[j[0]];}).map(function(j){var p=j[0];return '<a class="nt-c" href="'+p+'"><img src="'+cover(p)+'" alt="" width="960" height="504" loading="lazy"><b>'+head(p).replace(/^時事解説「(.*)」$/,'$1')+'</b><small>'+by[p].m+'・'+j[1]+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></a>';}).join('')+'<a class="nt-c nt-more" href="/jiji/"><span>時事解説を<br>すべて見る</span></a>';
   // 記事：「新着記事」の棚（トップのカタログ catalog.js に載った日＝公開日。新しい記事はここの先頭に足す）
-  var NW=[['/column/sumaho','2026/12/11'],['/column/sf','2026/12/10'],['/column/shigoto','2026/12/10'],['/column/art','2026/12/10'],['/column/russia','2026/12/10'],['/jiji/senkyo','2026/12/10'],['/column/genome','2026/12/10'],['/column/hattatsu','2026/12/10'],['/column/libertarian','2026/12/10'],['/gakubu/shingaku','2026/12/10'],['/column/hiphop','2026/12/09'],['/column/juku','2026/12/09'],['/gakubu/gaikokugo','2026/12/09'],['/gakubu/seiji','2026/12/09'],['/gakubu/seisaku','2026/12/09'],['/gakubu/media','2026/12/09'],['/gakubu/kankyo','2026/12/09'],['/gakubu/eiyo','2026/12/09'],['/gakubu/sports','2026/12/09'],['/gakubu/riko','2026/12/09'],['/gakubu/nogaku','2026/12/09'],['/gakubu/bun','2026/12/09'],['/gakubu/kanko','2026/12/09'],['/gakubu/design','2026/12/08'],['/gakubu/hoiku','2026/12/07'],['/gakubu/yakugaku','2026/12/07'],['/jiji/kodomo','2026/12/07'],['/jiji/gender','2026/12/06'],['/jiji/jinko','2026/12/06'],['/column/ai','2026/12/06'],['/giho/logic','2026/12/05']];
+  var NW=[['/ochitara','2026/12/11'],['/bairitsu','2026/12/11'],['/column/heikin','2026/12/11'],['/column/kaigo','2026/12/11'],['/column/hogen','2026/12/11'],['/jisseki-nashi','2026/12/11'],['/ryoho','2026/12/11'],['/eiken','2026/12/11'],['/heigan','2026/12/11'],['/hyotei-nashi','2026/12/11'],['/giho/gd','2026/12/11'],['/column/sumaho','2026/12/11'],['/column/sf','2026/12/10'],['/column/shigoto','2026/12/10'],['/column/art','2026/12/10'],['/column/russia','2026/12/10'],['/jiji/senkyo','2026/12/10'],['/column/genome','2026/12/10'],['/column/hattatsu','2026/12/10'],['/column/libertarian','2026/12/10'],['/gakubu/shingaku','2026/12/10'],['/column/hiphop','2026/12/09'],['/column/juku','2026/12/09'],['/gakubu/gaikokugo','2026/12/09'],['/gakubu/seiji','2026/12/09'],['/gakubu/seisaku','2026/12/09'],['/gakubu/media','2026/12/09'],['/gakubu/kankyo','2026/12/09'],['/gakubu/eiyo','2026/12/09'],['/gakubu/sports','2026/12/09'],['/gakubu/riko','2026/12/09'],['/gakubu/nogaku','2026/12/09'],['/gakubu/bun','2026/12/09'],['/gakubu/kanko','2026/12/09'],['/gakubu/design','2026/12/08'],['/gakubu/hoiku','2026/12/07'],['/gakubu/yakugaku','2026/12/07'],['/jiji/kodomo','2026/12/07'],['/jiji/gender','2026/12/06'],['/jiji/jinko','2026/12/06'],['/column/ai','2026/12/06'],['/giho/logic','2026/12/05']];
   var nrow=document.getElementById('nrow');
   if(nrow)nrow.innerHTML=NW.filter(function(j){return by[j[0]];}).map(function(j){var p=j[0];return '<a class="js-c" href="'+p+'"><img src="'+cover(p)+'" alt="" width="960" height="504" loading="lazy"><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+j[1]+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></a>';}).join('');
   // ホーム（2026-12-09 周遊の作り直し）：目的から読む・今日の言葉・学部・志望校・新着を、中身が見える横の棚で
@@ -94,7 +105,7 @@
   if(hq){hq.textContent=HQ1[0];document.getElementById('hq1o').innerHTML=HQ1[1].map(function(o,i){return '<li><a href="/shindan?q1='+i+'"><span class="k">'+'abcd'[i]+'</span><span>'+o+'</span></a></li>';}).join('');}
   // 教養の扉・学部別のタイル：表紙を「物」として扇に重ねる
   function fan(ps){return ps.filter(function(p){return by[p];}).map(function(p,i){return '<a href="'+p+'" style="--i:'+i+'"><img src="'+cover(p)+'" alt="'+by[p].t+'" width="960" height="504" loading="lazy"></a>';}).join('');}
-  var hcol=document.getElementById('hcol');if(hcol)hcol.innerHTML=fan(['/column/sumaho','/column/sf','/column/shigoto']);
+  var hcol=document.getElementById('hcol');if(hcol)hcol.innerHTML=fan(['/column/heikin','/column/kaigo','/column/hogen']);
   var hfac=document.getElementById('hfac');if(hfac)hfac.innerHTML=fan(['/gakubu/hou','/gakubu/keizai','/gakubu/shinri']);
   var hfn=document.getElementById('hfacn');if(hfn)hfn.innerHTML=FAC.map(function(x){return '<a href="'+x.p+'">'+x.t.split(' ')[0].replace(/学部$/,'')+'</a>';}).join('')+'<a class="all" href="/gakubu/">すべて →</a>';
   // 「いま読まれている記事」の見出しの横：サイトの記事の総数（2026-12-10 RYO）。手で書かず、記事を足すと自動で増える。
@@ -113,10 +124,10 @@
   function hwDraw(i){var w=KW[i],g=(window.KG&&KG[w[2]])?KG[w[2]][1]:'';hwi=i;
     var rel=(w[4]||[]).slice(0,4).filter(function(j){return KW[j];}).map(function(j){return '<a href="/kw/t/'+(j+1)+'">'+KW[j][0]+'</a>';}).join('');
     hw.innerHTML='<a class="hw-w" href="/kw/t/'+(i+1)+'"><span class="hw-g">'+g+'</span><b><mark>'+w[0]+'</mark></b><span class="hw-d">'+w[3]+'</span></a>'+
-      (rel?'<p class="hw-r"><span>つながる言葉</span>'+rel+'</p>':'')+'<div class="hw-b"><button type="button" id="hwn">もう1語</button><a href="/asobu" data-tab-link="jiten">1007語の辞典へ　→</a></div>';
+      (rel?'<p class="hw-r"><span>つながる言葉</span>'+rel+'</p>':'')+'<div class="hw-b"><button type="button" id="hwn">もう1語</button><a href="/fukameru" data-tab-link="jiten">1007語のマップへ　→</a></div>';
     document.getElementById('hwn').addEventListener('click',function(){var c=[];KW.forEach(function(x,j){if(x[1]===3&&j!==hwi)c.push(j);});hwDraw(c[Math.floor(Math.random()*c.length)]);});}
   function hwInit(){if(!window.KW||!KW.length)return false;var c=[];KW.forEach(function(x,j){if(x[1]===3)c.push(j);});
-    var d=Math.floor((Date.now()+9*36e5)/864e5),dt=new Date(d*864e5);document.getElementById('hwd').textContent=(dt.getUTCMonth()+1)+'月'+dt.getUTCDate()+'日の1語・総合型選抜キーワード辞典より';
+    var d=Math.floor((Date.now()+9*36e5)/864e5),dt=new Date(d*864e5);document.getElementById('hwd').textContent=(dt.getUTCMonth()+1)+'月'+dt.getUTCDate()+'日の1語・総合型選抜キーワードマップより';
     hwDraw(c[d%c.length]);return true;}
   if(hw){var hwStart=function(){loadKw();if(hwT)return;hwT=setInterval(function(){if(hwInit()){clearInterval(hwT);}},200);};
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();hwStart();}},{rootMargin:'600px 0px'});io.observe(hw);}else setTimeout(hwStart,0);}
@@ -187,9 +198,12 @@
     +'<a class="fsoon-end" href="/shindan"><i>NEXT</i><b>あなたの学部は、どれ？</b><span>16問で、25の学部系統から向いている学部がわかります</span><u>学部診断へ →</u></a>';
   // 学部タブ：最初の FOLD 枚だけ見せて、残りは折りたたむ（下に辞典を置くため）
   var FOLD=8;
-  var fg=FAC.map(function(f){var r=seen.indexOf(f.p)>=0;return '<a href="'+f.p+'"><img src="/og/cover/'+f.th+'.jpg" alt="" width="960" height="504" loading="lazy"><b>'+f.t+'</b><small>'+f.m+(r?'・読んだ':'')+'</small></a>';}).join('');
+  // 学部診断をした人には、その人の1〜3位の学部を先頭に（shindan.html が nz_shindan に覚える。2026-12-11 RYO「全部やって」）
+  var SD=[];try{SD=JSON.parse(localStorage.getItem('nz_shindan')||'[]')||[];}catch(e){}
+  var FA=FAC.slice();if(SD.length){FA.sort(function(a,b){var x=SD.indexOf(a.p),y=SD.indexOf(b.p);return (x<0?99:x)-(y<0?99:y);});}
+  var fg=FA.map(function(f){var r=seen.indexOf(f.p)>=0,sd=SD.indexOf(f.p);return '<a href="'+f.p+'"><img src="/og/cover/'+f.th+'.jpg" alt="" width="960" height="504" loading="lazy"><b>'+f.t+'</b><small>'+(sd>=0?'診断'+(sd+1)+'位・':'')+f.m+(r?'・読んだ':'')+'</small></a>';}).join('');
   var fac=document.getElementById('fac');fac.innerHTML=fg+fs;fac.classList.add('fold');document.getElementById('fac2').innerHTML=fh;
-  var rest=FAC.slice(FOLD),fb=document.getElementById('ffold');
+  var rest=FA.slice(FOLD),fb=document.getElementById('ffold');
   if(fb){var lab='<span class="ff-th">'+rest.slice(0,3).map(function(f){return '<img src="/og/cover/'+f.th+'.jpg" alt="" width="960" height="504" loading="lazy">';}).join('')+'</span><span class="ff-t"><b>あと'+rest.length+'学部を見る</b><small>'+rest.map(function(f){return f.t.split(' ')[0].replace(/学部$/,'');}).slice(0,3).join('・')+' など'+(FSOON.length?'＋準備中'+FSOON.length+'学部':'')+'</small></span><span class="ff-a" aria-hidden="true">▼</span>';
     fb.innerHTML=lab;fb.setAttribute('aria-expanded','false');
     fb.addEventListener('click',function(){var open=fac.classList.toggle('fold')===false;fb.setAttribute('aria-expanded',open?'true':'false');fb.classList.toggle('open',open);
@@ -200,34 +214,63 @@
   var ARW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
   if(fl){var nw=FNEW[0];fl.className='facn vc';fl.innerHTML='<span class="fn-big"><mark class="fn-mk"><em>'+FAC.length+'</em>学部</mark>、<br>公開中。</span>'+(FSOON.length?'<span class="fn-sub">ぼかしてある'+FSOON.length+'学部も、準備しています。</span>':'<span class="fn-sub">学部診断の25タイプ、すべてそろいました。</span>')+(nw?'<a class="fn-new" href="'+nw.p+'"><i>NEW</i>最新：'+nw.t+ARW+'</a>':'');}
 
+
+  // 段階のタブ（知る・書く・話す・深める）：中身の一覧。知るは入試の基本のページ（#dgl）と catalog の記事から
+  (function(){
+    var SH=['/sogo','/suisen','/shiteiko','/calendar','/bairitsu','/hyotei-nashi','/heigan','/eiken','/ryoho','/jisseki-nashi','/ochitara'];
+    function fill(id,ps){var el=document.getElementById(id);if(!el)return;el.innerHTML=ps.map(function(p,i){if(by[p])return item(p,i>0,i);var d=DG[p];if(!d)return '';var im='<img src="'+d[0]+'" alt="" width="960" height="504" loading="lazy">',tx='<span class="hl">'+d[1]+'</span><span class="mt">'+d[2]+'</span>';return i>0?'<a class="fi sm" href="'+p+'">'+im+'<span>'+tx+'</span></a>':'<a class="fi" href="'+p+'">'+im+tx+'</a>';}).join('');}
+    fill('sf-shiru',SH);
+    fill('sf-kaku',['/gokui/shibou'].concat(NZ.filter(function(x){return x.c==='giho'&&SH.indexOf(x.p)<0;}).map(function(x){return x.p;})));
+    fill('sf-fukameru',NZ.filter(function(x){return x.c==='column'&&x.p!=='/calendar';}).map(function(x){return x.p;}));
+  })();
   // タブの切り替え（タブごとに普通のURL：/kiji /asobu /tokuten /shindan-annai。戻るボタンで前のタブへ）
-  var tabs=['home','read','gakubu','tokuten','shindan'];
-  var PATH={home:'/',read:'/kiji',gakubu:'/asobu',tokuten:'/tokuten',shindan:'/shindan-annai'};
-  var AL={top:'home',profile:'home',gokui:'read',jiji:'read',news:'read',soudan:'tokuten',asobu:'gakubu',jiten:'gakubu',kiji:'read',giho:'read',column:'read',daigaku:'read','shindan-annai':'shindan'};
-  // キーワード辞典（143KB）は「遊ぶ」タブを開いたとき（またはページを読み終えて少したってから）に読む
-  var kwL=false;function loadKw(){if(kwL)return;kwL=true;['/kw/data.js?v=4','/kw/cols.js?v=14','/kw/dict.js?v=14'].forEach(function(u){var e=document.createElement('script');e.src=u;e.async=false;document.body.appendChild(e);});}
+  var SCR='';
+  var tabs=['home','shiru','gakubu','kaku','fukameru','tokuten','read','shindan'];
+  var PATH={home:'/',shiru:'/shiru',gakubu:'/erabu',kaku:'/kaku',fukameru:'/fukameru',read:'/kiji',tokuten:'/tokuten',shindan:'/shindan-annai'};
+  var AL={top:'home',profile:'home',gokui:'read',jiji:'read',news:'read',soudan:'tokuten',asobu:'gakubu',erabu:'gakubu',jiten:'fukameru',kiji:'read',giho:'read',column:'read',daigaku:'read','shindan-annai':'shindan'};
+  // キーワードマップ（143KB）は「教養の扉」タブを開いたとき（またはページを読み終えて少したってから）に読む
+  var kwL=false;function loadKw(){if(kwL)return;kwL=true;['/kw/data.js?v=4','/kw/cols.js?v=19','/kw/dict.js?v=15'].forEach(function(u){var e=document.createElement('script');e.src=u;e.async=false;document.body.appendChild(e);});}
   addEventListener('load',function(){setTimeout(loadKw,4000);});
   function go(t,push){var o=t,chip={gokui:'gokui',jiji:'jiji',giho:'giho',column:'column',daigaku:'daigaku'}[t];if(AL[t])t=AL[t];if(tabs.indexOf(t)<0)t='home';if(chip&&cur!==chip){cur=chip;render();}var title='';
     [].forEach.call(document.querySelectorAll('.pane'),function(p){var on=p.getAttribute('data-tab')===t;p.classList.toggle('on',on);if(on)title=p.getAttribute('data-title');});
     [].forEach.call(document.querySelectorAll('.tabbar button'),function(b){var on=b.getAttribute('data-tab')===t;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');});
-    document.getElementById('tbt').textContent=title;if(t==='gakubu')loadKw();document.body.classList.toggle('on-home',t==='home');
+    document.getElementById('tbt').textContent=title;if(t==='fukameru')loadKw();document.body.classList.toggle('on-home',t==='home');
     var u=o==='profile'?'/#profile':PATH[t]+(chip?'?c='+chip:'');
-    if(push)history.pushState(null,'',u);else if(push===0)history.replaceState(null,'',u+(t==='gakubu'?location.search:''));
+    if(push)history.pushState(null,'',u);else if(push===0)history.replaceState(null,'',u+(t==='gakubu'||t==='fukameru'?location.search:''));
     document.title=TT[t]?TT[t]+'｜年内入試攻略まるごとゼミ':HT;var cl=document.querySelector('link[rel=canonical]');if(cl)cl.href='https://nennainyushi.com'+PATH[t];
-    scrollTo(0,0);
+    scrollTo(0,0);if(SCR){var sx=SCR;SCR='';var sn=0;setTimeout(function f(){var x=document.querySelector(sx);if(x&&x.offsetHeight){x.scrollIntoView({behavior:'smooth',block:'start'});return;}if(++sn<40)setTimeout(f,100);},80);}
     if(o==='profile'){var pf=document.getElementById('profile');if(pf)setTimeout(function(){pf.scrollIntoView({behavior:'smooth',block:'start'});},60);}}
   // タブごとのページ名（functions/_middleware.js の TABS と同じにする）
-  var TT={read:'記事一覧（志望理由書・小論文・面接・時事・教養の扉）',gakubu:'遊ぶ（学部別の攻略法・キーワード辞典）',tokuten:'無料特典（攻略の手引き・要約の極意・Zoom相談）',shindan:'診断（学部診断）'};
+  var TT={shiru:'はじめて（総合型選抜のしくみ・日程・倍率・時事）',gakubu:'学部選び（学部診断・〇〇学部って何するところ？・大学をさがす）',kaku:'攻略（志望理由書・面接・考具）',fukameru:'教養の扉（読み物・キーワードマップ）',read:'記事一覧（志望理由書・小論文・面接・時事・教養の扉）',tokuten:'無料特典・相談（攻略の手引き・要約の極意・Zoom相談）',shindan:'診断（学部診断）'};
   var HT='年内入試攻略まるごとゼミ｜総合型選抜・学校推薦型選抜の対策を総合型選抜9年選手が解説';
   // 今のURLからタブを決める（古い /#gakubu などのリンクは、新しいURLに書きかえる）
   function fromUrl(first){var h=location.hash.slice(1),seg=location.pathname.replace(/\/+$/,'').split('/').pop()||'home',c=(location.search.match(/[?&]c=(gokui|giho|jiji|column|daigaku)/)||[])[1];
     if(seg==='index.html'||seg==='index')seg='home';
     if(h&&(tabs.indexOf(h)>=0||AL[h])){go(h,first?0:false);return;}
-    go(c||seg,false);}
+    if(/[?&]kw=/.test(location.search)&&(seg==='asobu'||seg==='erabu'||seg==='home'))seg='fukameru';go(c||seg,false);}
   document.getElementById('tabbar').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.getAttribute('data-tab'),true);});
-  document.addEventListener('click',function(e){var a=e.target.closest('[data-tab-link]');if(!a)return;e.preventDefault();go(a.getAttribute('data-tab-link'),true);});
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-tab-link]');if(!a)return;e.preventDefault();var h=(a.getAttribute('href')||'').split('#')[1];if(h)SCR='#'+h;go(a.getAttribute('data-tab-link'),true);});
+  // 段階の入口カードの中の小さな一覧：/erabu#dgw のような同じページ内のタブへのリンクも、タブを切り替えて目当ての場所へ
+  document.addEventListener('click',function(e){var a=e.target.closest('.st-ls a');if(!a)return;var m=(a.getAttribute('href')||'').match(/^\/(shiru|erabu|kaku|fukameru|tokuten)(?:#(.+))?$/);if(!m)return;e.preventDefault();if(m[2])SCR='#'+m[2];go(m[1],true);});
   // 特典の一覧から、同じタブの中の説明へ（タブは切り替えない）
-  document.addEventListener('click',function(e){var a=e.target.closest('.tk-list a');if(!a)return;e.preventDefault();var x=document.querySelector(a.getAttribute('href'));if(x)x.scrollIntoView({behavior:'smooth',block:'start'});});
+  document.addEventListener('click',function(e){var a=e.target.closest('.tk-list a');if(!a||a.getAttribute('href').charAt(0)!=='#')return;e.preventDefault();var x=document.querySelector(a.getAttribute('href'));if(x)x.scrollIntoView({behavior:'smooth',block:'start'});});
   addEventListener('popstate',function(){fromUrl(false);});
   fromUrl(true);
+})();
+
+// 右上のメニュー（ハンバーガー）。開くと すりガラスの白い紙が上から降りてくる
+(function(){
+  var b=document.getElementById('mbtn'),m=document.getElementById('mnu');if(!b||!m)return;
+  function open(){m.hidden=false;requestAnimationFrame(function(){m.classList.add('on');});b.setAttribute('aria-expanded','true');document.documentElement.classList.add('mnu-lock');}
+  function close(){if(m.hidden)return;m.classList.remove('on');b.setAttribute('aria-expanded','false');document.documentElement.classList.remove('mnu-lock');setTimeout(function(){if(!m.classList.contains('on'))m.hidden=true;},220);}
+  b.addEventListener('click',open);
+  m.addEventListener('click',function(e){
+    if(e.target.closest('[data-mclose]')){close();return;}
+    var a=e.target.closest('a');if(!a)return;close();
+    var to=a.getAttribute('data-mto');if(!to)return;
+    // タブを切り替えたあと、目当ての場所まですべらせる（辞典は読み込みを少し待つ）
+    var n=0;setTimeout(function f(){var x=document.querySelector(to);if(x&&x.offsetHeight){x.scrollIntoView({behavior:"smooth",block:"start"});return;}if(++n<40)setTimeout(f,100);},80);
+  });
+  addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  addEventListener('popstate',close);
 })();

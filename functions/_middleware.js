@@ -8,9 +8,13 @@ const FROM = new Set(['nennai-zemi.pages.dev', 'www.nennainyushi.com']);
 const SITE = '年内入試攻略まるごとゼミ';
 const FAC = new Set(['hou', 'keizai', 'keiei', 'shakai', 'shinri', 'kyoiku', 'kokusai', 'fukushi', 'ds', 'design', 'hoiku', 'kango', 'kenchiku', 'yakugaku']);
 const TABS = {
+  '/shiru': ['はじめて（総合型選抜のしくみ・日程・倍率・時事）', '総合型選抜・学校推薦型選抜のしくみ、年内入試の日程、倍率、出願の条件、面接で聞かれる時事。受験生がまず知っておくことをまとめました。'],
+  '/erabu': ['学部選び（学部診断・〇〇学部って何するところ？・大学をさがす）', '16問の学部診断、26学部の総合型選抜の攻略法、60大学の出願資格。志望学部と志望校を選ぶための入口です。'],
+  '/kaku': ['攻略（志望理由書・面接・考具）', '志望理由書の極意、面接・グループディスカッション・ロジカルシンキング・読書法。書類と面接で伝えるための技術です。'],
+  '/fukameru': ['教養の扉（読み物・キーワード辞典）', '教養の扉の読み物と、1007語の総合型選抜キーワード辞典。面接の「その先」で効いてくる考える力を深めます。'],
   '/kiji': ['記事一覧（志望理由書・小論文・面接・時事・教養の扉）', '志望理由書の極意、思考の武器庫（ロジカルシンキング・評定平均・読書法）、時事解説、教養の扉まで。総合型選抜・学校推薦型選抜の対策記事の一覧です。'],
-  '/asobu': ['遊ぶ（学部別の攻略法・キーワード辞典）', '26学部の総合型選抜の攻略法と、895語の総合型選抜キーワード辞典。分野ごとの言葉の地図で、志望学部の世界をのぞけます。'],
-  '/tokuten': ['無料特典（攻略の手引き・要約の極意・Zoom相談）', '志望校・志望学部・受験方式に合わせた「攻略の手引き」、小論文「要約の極意」、40分の無料Zoom相談。LINEから無料で受け取れます。'],
+  '/asobu': ['学部選び（学部診断・〇〇学部って何するところ？・大学をさがす）', '16問の学部診断、26学部の総合型選抜の攻略法、60大学の出願資格。志望学部と志望校を選ぶための入口です。'],
+  '/tokuten': ['無料特典・相談（攻略の手引き・要約の極意・Zoom相談）', '志望校・志望学部・受験方式に合わせた「攻略の手引き」、小論文「要約の極意」、40分の無料Zoom相談。LINEから無料で受け取れます。'],
   '/shindan-annai': ['診断（学部診断）', '16問で、あなたにぴったりの学部がわかる学部診断。総合型選抜の志望学部選びに。']
 };
 
@@ -26,7 +30,8 @@ class SetText {
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   // Search Console の所有権確認ファイルは旧アドレスでもそのまま返す
-  if (FROM.has(url.hostname) && !url.pathname.startsWith('/google18011945f0613de2')) {
+  // 新着記事の通知の受け口（/api/push/）は、本番の WordPress から旧アドレスで呼ぶので転送しない
+  if (FROM.has(url.hostname) && !url.pathname.startsWith('/google18011945f0613de2') && !url.pathname.startsWith('/api/push/')) {
     url.hostname = CANONICAL;
     url.protocol = 'https:';
     url.port = '';

@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://nennainyushi.com/shindan">
 <meta name="theme-color" content="#cfe8f2">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/img/pwa/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="まるごとゼミ"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script>
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/img/pwa/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="まるごとゼミ"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script><script src="/a2hs.js?v=3" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Klee+One:wght@600&family=Murecho:wght@800;900&family=Space+Mono:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Klee+One:wght@600&family=Murecho:wght@800;900&family=Space+Mono:wght@700&display=swap"></noscript>
@@ -378,20 +378,22 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
     /* 一致度：1位はこの学部向きの答えの割合、2位以下は1位との差をそのまま縮めて出す */
     var pc={};
     if(order){var t=order[0],tp=Math.round(100*t.raw/MAX[t.k]);order.forEach(function(o){pc[o.k]=Math.max(1,Math.round(tp*o.v/t.v));});}
+    /* 自分の結果の1〜3位を覚えておく（「遊ぶ」の学部一覧をこの順に並べるため。端末の中だけ） */
+    if(mine&&order){try{localStorage.setItem('nz_shindan',JSON.stringify(order.slice(0,3).map(function(o){return F[o.k].u;})));}catch(e){}}
     var url=location.origin+'/kekka/'+k,txt='あなたにぴったり学部診断、わたしは「'+f.n+'」タイプでした。'+(order?'（一致度'+pc[k]+'%）':'')+f.t+'。あなたは？';
     var h='<div class="fade">';
     if(!mine)h+='<p class="friend">これは、シェアされた診断結果です。あなたの結果は、下の「自分も診断する」から出せます。</p>';
     h+='<p class="res-k">'+(mine?'あなたにいちばん近いのは':'この人にいちばん近いのは')+'</p>';
     h+='<figure class="card"><img src="/og/shindan/'+k+'.jpg?v=2" width="1200" height="630" alt="'+esc(f.n+'　'+f.t)+'"></figure>';
     if(order)h+='<p class="pct"><span>一致度</span><b data-n="'+pc[k]+'">'+pc[k]+'</b><i>%</i><small>25学部中 1位</small></p>';
+    /* 1位の学部の攻略ページへのカード：結果の絵と一致度のすぐ下（2026-12-11 RYO「全部やって」。前は赤ペンのあと） */
+    h+='<p class="lead-cta">'+esc(f.y)+'出願の前に知っておいてほしいことを、1本にまとめました。</p>';
+    h+='<div class="nzr nz-next"><a class="main" href="'+f.u+'"><small>学部別の攻略法・約'+f.m+'分</small><b>'+esc(f.n)+'の総合型選抜対策を読む</b><span>攻略ページへ →</span></a></div>';
+    if(DG[k]){h+='<p class="dg"><span>大学別の攻略ページ</span>';DG[k].forEach(function(d){h+='<a href="'+d[0]+'">'+esc(d[1])+' →</a>';});h+='</p>';}
     h+='<h1 class="sr">'+esc(f.n)+'：'+esc(f.t)+'</h1>';
     h+='<div class="share"><span>結果をシェア</span><a href="https://x.com/intent/post?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(url)+'" target="_blank" rel="noopener">X</a><a href="https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url)+'" target="_blank" rel="noopener">LINE</a><button type="button" id="copy">コピー</button></div>';
     h+='<p>'+esc(f.d)+'</p>';
     h+='<div class="akapen"><span class="who">総合型選抜9年選手の赤ペン</span><p>'+f.a+'</p></div>';
-    /* 結果のあとに押してほしいボタンは、ひとつだけ */
-    h+='<p class="lead-cta">ただし、'+esc(f.y)+'出願の前に知っておいてほしいことを、1本にまとめました。</p>';
-    h+='<div class="nzr nz-next"><a class="main" href="'+f.u+'"><small>学部別の攻略法・約'+f.m+'分</small><b>'+esc(f.n)+'の総合型選抜対策を読む</b><span>攻略ページへ →</span></a></div>';
-    if(DG[k]){h+='<p class="dg"><span>大学別の攻略ページ</span>';DG[k].forEach(function(d){h+='<a href="'+d[0]+'">'+esc(d[1])+' →</a>';});h+='</p>';}
     if(order){
       h+='<h2><span class="n">01</span>あなたの相性ランキング</h2><ol class="rk">';
       order.slice(0,3).forEach(function(o,i){var g=F[o.k];
@@ -507,7 +509,7 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
 })();
 </script>
 <script src="/script.js?v=4"></script>
-<script src="/t.js" defer></script>
-<script src="/tabbar.js?v=4" defer></script>
+<script src="/t.js?v=app1" defer></script>
+<script src="/tabbar.js?v=8st" defer></script>
 </body>
 </html>

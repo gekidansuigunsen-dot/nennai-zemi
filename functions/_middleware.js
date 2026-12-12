@@ -30,8 +30,8 @@ class SetText {
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   // Search Console の所有権確認ファイルは旧アドレスでもそのまま返す
-  // 新着記事の通知の受け口（/api/push/）は、本番の WordPress から旧アドレスで呼ぶので転送しない
-  if (FROM.has(url.hostname) && !url.pathname.startsWith('/google18011945f0613de2') && !url.pathname.startsWith('/api/push/')) {
+  // 新着記事の通知（/api/push/）と志望校の組み合わせ（/api/heigan）の受け口は、本番の WordPress から旧アドレスで呼ぶので転送しない
+  if (FROM.has(url.hostname) && !url.pathname.startsWith('/google18011945f0613de2') && !url.pathname.startsWith('/api/push/') && url.pathname !== '/api/heigan') {
     url.hostname = CANONICAL;
     url.protocol = 'https:';
     url.port = '';

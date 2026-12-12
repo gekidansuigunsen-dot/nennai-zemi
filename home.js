@@ -66,7 +66,7 @@
   };
   var POP=['/gokui/shibou','/gakubu/keizai','/giho/dokusho','/jiji/ai','/giho/hyotei'];
   var FAC=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan';});
-  var seen=NZ_SEEN||[];
+  var seen=Array.isArray(window.NZ_SEEN)?NZ_SEEN:[];
   [].forEach.call(document.querySelectorAll('[data-line]'),function(a){a.href=NZ_LINE;a.target='_blank';a.rel='noopener';});
   function cover(p){return F[p]?'/og/cover/'+F[p][0]+'.jpg':(by[p].c==='gakubu'?'/og/cover/'+by[p].th+'.jpg':'/og/thumb/'+by[p].th+'.jpg');}
   function head(p){if(F[p])return F[p][1];var it=by[p];return it.c==='gakubu'?'<span class="wb">'+it.t.split(' ')[0]+'って</span><span class="wb">何するところ？</span>':it.t;}

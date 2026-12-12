@@ -28,7 +28,13 @@
   } catch (e) {}
   // この端末（このブラウザ）で前にも来たことがあるか。番号ではなく「来たことがある」印だけ
   var back = 0;
-  try { back = localStorage.getItem('nz_seen') === '1' ? 1 : 0; if (!back) localStorage.setItem('nz_seen', '1'); } catch (e) {}
+  // 印は nz_back に置く（nz_seen は「読んだ記事の一覧」で、ここで '1' を書くとホームが空になる事故になった：2026-12-12）
+  try {
+    var LSs = localStorage.getItem('nz_seen');
+    back = (localStorage.getItem('nz_back') === '1' || LSs !== null) ? 1 : 0;
+    if (LSs === '1') localStorage.removeItem('nz_seen');
+    localStorage.setItem('nz_back', '1');
+  } catch (e) {}
   var id = rid(), ref = '';
   try { if (document.referrer) { var r = new URL(document.referrer); if (r.host !== location.host) ref = r.hostname; } } catch (e) {}
   var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'm' : 'd';

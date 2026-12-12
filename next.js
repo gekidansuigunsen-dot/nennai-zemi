@@ -167,7 +167,7 @@
     if (window.NZ) themes(cur);
     else {
       var sc = document.createElement('script');
-      sc.src = '/catalog.js?v=c35kp';
+      sc.src = '/catalog.js?v=c36fx';
       sc.onload = function () { themes(cur); };
       document.head.appendChild(sc);
     }
@@ -182,6 +182,7 @@
     try {
       localStorage.setItem('nz_last', JSON.stringify({ p: path, d: depth, ts: Date.now() }));
       var seen = JSON.parse(localStorage.getItem('nz_seen') || '[]');
+      if (!Array.isArray(seen)) seen = [];
       if (seen.indexOf(path) < 0) { seen.push(path); localStorage.setItem('nz_seen', JSON.stringify(seen.slice(-60))); }
     } catch (e) {}
   }

@@ -1,0 +1,41 @@
+/* 総合型選抜の塾の比較：oya.css + juku.css の上に足す分だけ。箱で囲まず、罫線と余白で見せる */
+.jh-rule{margin:22px 0 0;padding:0;list-style:none;border-top:2px solid var(--rule)}
+.jh-rule li{position:relative;padding:13px 0 13px 2.2em;border-bottom:1px solid var(--hair);font-size:14.5px;line-height:1.8}
+.jh-rule li::before{content:attr(data-n);position:absolute;left:0;top:13px;font-family:var(--mc);font-weight:900;color:var(--shu);font-size:15px;line-height:1.75}
+.jh-rule li b{display:block;font-size:15.5px;line-height:1.6}
+
+/* 選び方の軸 */
+.jh-ax{margin:30px 0 0}
+.jh-ax h3{margin:0;padding:0 0 8px;border-bottom:2px solid var(--rule);font-family:var(--mc);font-weight:900;font-size:20px;line-height:1.5;display:flex;gap:12px;align-items:baseline}
+.jh-ax h3 span{font-size:28px;line-height:1;color:var(--shu)}
+.jh-ax dl{margin:0}
+.jh-ax dt{padding:12px 0 0;font-weight:700;font-size:15.5px;line-height:1.6}
+.jh-ax dd{margin:0;padding:2px 0 12px;border-bottom:1px solid var(--hair);font-size:14.5px;line-height:1.8;color:var(--ink)}
+.jh-ax dd small{display:block;color:var(--sub);font-size:13px;line-height:1.7;margin-top:2px}
+
+/* 早見（横にあふれない、行ごとの一覧） */
+.jh-quick{margin:26px 0 0;border-top:2px solid var(--rule)}
+.jh-quick a{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:13px 0;border-bottom:1px solid var(--hair);text-decoration:none;color:var(--ink)}
+.jh-quick b{font-family:var(--mc);font-weight:900;font-size:17px;line-height:1.45}
+.jh-quick i{font-style:normal;color:var(--shu);font-weight:700;align-self:center}
+.jh-quick span{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 6px}
+.jh-quick em{font-style:normal;font-size:12px;line-height:1.5;padding:2px 8px;border:1px solid var(--hair);border-radius:999px;background:#fff;color:var(--ink)}
+
+/* 塾ごとの記録 */
+.jh-s{margin:44px 0 0;scroll-margin-top:16px}
+.jh-s:first-of-type{margin-top:30px}
+.jh-s .nm{margin:0;padding:12px 0 0;border-top:2px solid var(--rule);font-family:var(--mc);font-weight:900;font-size:24px;line-height:1.35}
+.jh-s .kn{display:block;margin:4px 0 0;font-size:12.5px;color:var(--sub);letter-spacing:.04em;line-height:1.6}
+.jh-s .fit{margin:14px 0 0;padding:12px 14px;background:var(--shu3);font-size:14.5px;line-height:1.8}
+.jh-s .fit b{display:block;font-size:12px;letter-spacing:.12em;color:var(--shu);margin-bottom:2px}
+.jh-s dl{margin:10px 0 0}
+.jh-s dt{padding:12px 0 0;font-size:12px;letter-spacing:.12em;color:var(--sub);font-weight:700}
+.jh-s dd{margin:0;padding:2px 0 12px;border-bottom:1px solid var(--hair);font-size:14.5px;line-height:1.85;overflow-wrap:anywhere}
+.jh-s dd ul{margin:0;padding:0 0 0 1.1em}
+.jh-s dd li{margin:2px 0}
+.jh-s .src{margin:12px 0 0;font-size:12px;line-height:1.75;color:var(--sub);overflow-wrap:anywhere}
+.jh-s .src a{color:var(--sub)}
+.jh-s .go{display:inline-block;margin:12px 0 0;font-size:14px;font-weight:700}
+
+.jh-note{margin:28px 0 0;font-size:13px;line-height:1.8;color:var(--sub)}
+@media (min-width:900px){.jh-ax{display:grid;grid-template-columns:200px 1fr;gap:28px}.jh-ax h3{border-bottom:0;border-top:2px solid var(--rule);padding-top:10px}.jh-ax dl{border-top:2px solid var(--rule)}}

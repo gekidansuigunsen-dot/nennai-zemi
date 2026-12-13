@@ -44,6 +44,7 @@ window.NZ = [
   { p: '/column/ai', t: '総合型に生成AIは、どこまで使っていいのか。', h: '志望理由書や面接準備で、生成AIはどこまで使っていいのか。文科省と6大学の公表文を原文で整理。', m: '約12分', c: 'column', th: 'column-ai', q: 'AIには問わせる。書くのは、あなた。', tg: 'ai,kaku' },
   { p: '/column/kaibou', t: '落ちた志望理由書を、解剖する。', h: '型どおりの志望理由書を一文ずつ開く。読み手の手が止まる7か所と、嘘を足さない書き直し。', m: '約12分', c: 'column', th: 'column-kaibou', q: '嘘を足さずに、材料を掘る。', tg: 'kaku,kangaeru' },
   { p: '/column/juku', t: '総合型選抜の塾は行くべき？契約前に聞く7つの質問', h: '専門塾で8年教えた総合型選抜9年選手が、塾でよく起きる16のことと、契約前に聞く7つの質問をまとめた。塾の名前もランキングも出さない。', m: '約8分', c: 'column', th: 'column-juku', q: '塾に入る前に、7つ聞く。', tg: 'junbi,kodomo' },
+  { p: '/column/juku-hikaku', t: '総合型選抜の塾を比較｜公式サイトの事実だけで、順位なし', h: 'アガルート・AOI・洋々・Loohcs志塾・早稲田塾の料金、指導の形、オンライン、校舎を、各塾の公式サイトの記述だけで並べた。選び方の4つの軸つき。', m: '約8分', c: 'column', th: 'column-juku-hikaku', q: '塾は、軸で選ぶ。', tg: 'junbi,kodomo' },
   { p: '/column/oya', t: '親の「赤ペン」を、やめる。', h: '保護者向け。年内入試で親がやっていいこと・やってはいけないこと。声かけの言い換えと時期別チェックリスト。', m: '約13分', c: 'column', th: 'column-oya', q: '親の「赤ペン」を、やめる。', tg: 'junbi,kodomo' },
   { p: '/column/gutai-chusho', t: '「具体⇄抽象」トレーニングの読み方', h: '「もっと具体的に」だけでは、届かない。具体と抽象を往復する7つの移動。', m: '約15分', c: 'column', th: 'column-gutai-chusho', q: '「もっと具体的に」だけでは、届かない。', tg: 'kangaeru,kaku' },
   { p: '/column/beikoku-ao', t: '米国AO指導に学ぶこと', h: '日本の総合型選抜は10年遅れている。米国の受験指導から見えること。', m: '約12分', c: 'column', th: 'column-beikoku-ao', q: '日本の総合型選抜は、10年遅れている。', tg: 'junbi,sekai' },

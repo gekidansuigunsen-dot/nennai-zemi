@@ -128,6 +128,30 @@
   });
   var CH = [['all', 'すべて'], ['sougou', '総合型選抜'], ['suisen', '学校推薦型'], ['nohyo', '評定の条件なし'], ['heigan', '併願できる'],
     ['関東', '関東'], ['中部', '中部'], ['関西', '関西'], ['そのほか', 'そのほか']];
+  var BY = {}; D.forEach(function (d) { BY[d.s] = d; });
+  var TIER = { '早慶上智ICU': 1, '旧帝': 1, 'GMARCH': 2, '関関同立': 2, '成成明学獨國武': 3, '日東駒専': 4, '産近甲龍': 4, '大東亜帝国': 5 };
+  function grp(d) { var m = d.k.match(/早慶上智ICU|旧帝|GMARCH|関関同立|成成明学獨國武|日東駒専|産近甲龍|大東亜帝国/); return m ? m[0] : ''; }
+  function hyo(d) { // 出願資格の評定：数字（なし=0、読めない=null）
+    var t = (d.e && d.e[1] || []).filter(function (x) { return x[0] === '評定'; })[0];
+    if (!t) return null; if (/^なし/.test(t[1])) return 0;
+    var m = t[1].match(/[1-5]\.\d/); return m ? +m[0] : null;
+  }
+  function tier(d) { var g = grp(d); if (g) return TIER[g]; var h = hyo(d); return h == null || h === 0 ? null : h >= 4 ? 2 : h >= 3.5 ? 3 : 4; }
+  function canH(d) { return d.p.some(function (p) { return p[1].indexOf('併願できる') === 0; }); }
+  function near(a, b) {
+    var s = 0;
+    if (a.u === b.u) s += 6;
+    if (canH(b)) s += 4;
+    var ga = grp(a), gb = grp(b), ta = tier(a), tb = tier(b);
+    if (ga && ga === gb) s += 4; else if (ta && tb) s += ta === tb ? 2 : Math.abs(ta - tb) === 1 ? 1 : 0;
+    if (a.r === b.r) s += 2;
+    if (a.t === b.t) s += 1;
+    var ha = hyo(a), hb = hyo(b);
+    if (ha != null && hb != null) s += ha === 0 && hb === 0 ? 1 : Math.abs(ha - hb) <= .3 ? 1.5 : Math.abs(ha - hb) <= .6 ? .5 : 0;
+    var hg = window.NZ_HG || {}, n = hg[a.s < b.s ? a.s + '|' + b.s : b.s + '|' + a.s] || 0;
+    if (n >= 2) s += 2 * Math.log(1 + n) / Math.LN2; // 一緒に志望校に登録された数（2組以上から）
+    return s;
+  }
   function okC(d, c) {
     if (c === 'all') return true;
     if (c === 'sougou' || c === 'suisen') return d.t === c;
@@ -198,6 +222,34 @@
     if (d.s === here) return '<li><span class="dgf-me">' + ic + tx + '<i>このページ</i></span></li>';
     return '<li><a href="/daigaku/' + d.s + '">' + ic + tx + '<i aria-hidden="true">→</i></a></li>';
   }
+  // 併願しやすい順（RYO 2026-12-12「併用で」）：条件の近さ（併願できるか・大学群・地域・評定）＋志望校の登録で一緒に選ばれた数（/api/heigan）
+  function base() {
+    if (page) return here ? [here] : [];
+    var f = []; try { f = JSON.parse(localStorage.getItem('nz_fav') || '[]'); } catch (e) {}
+    return Array.isArray(f) ? f.filter(function (s) { return BY[s]; }) : [];
+  }
+  function order(list) {
+    var bs = base(); if (!bs.length) return list;
+    var sc = {}, idx = {};
+    D.forEach(function (d, i) { idx[d.s] = i; });
+    list.forEach(function (d) {
+      if (bs.indexOf(d.s) >= 0) { sc[d.s] = page ? 1e9 : -1e9; return; }
+      var t = 0; bs.forEach(function (b) { t += near(BY[b], d); }); sc[d.s] = t / bs.length;
+    });
+    return list.slice().sort(function (a, b) { return (sc[b.s] - sc[a.s]) || (idx[a.s] - idx[b.s]); });
+  }
+  function olabel() {
+    var bs = base(); if (!bs.length) return '検索の多い順';
+    if (page) return BY[here].u + 'と併願しやすい順';
+    var us = []; bs.forEach(function (s) { if (us.indexOf(BY[s].u) < 0) us.push(BY[s].u); });
+    return 'あなたの志望校（' + us[0] + (us.length > 1 ? 'ほか' : '') + '）と併願しやすい順';
+  }
+  if (!window.NZ_HG && !/^(localhost|127\.)/.test(location.hostname)) {
+    window.NZ_HG = {}; fetch(location.hostname === 'nennainyushi.com' ? 'https://nennai-zemi.pages.dev/api/heigan' : '/api/heigan').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+      if (j && j.p) { window.NZ_HG = j.p; document.dispatchEvent(new Event('nz-hg')); }
+    }).catch(function () {});
+  }
+  document.addEventListener('nz-hg', function () { draw(); });
   function draw() {
     var raw = inp.value.trim();
     var toks = inp.value.normalize('NFKC').split(/[\s　]+/).map(nz).filter(Boolean);
@@ -212,9 +264,10 @@
     if (home) { sec.classList.toggle('q', !!page || !!toks.length || chip !== 'all' || open);
       sec.querySelectorAll('.dgf-gr button').forEach(function (z) { z.setAttribute('aria-pressed', z.getAttribute('data-q') === raw); }); }
     var lim = page ? (open ? 999 : 12) : (!toks.length && chip === 'all' && !open) ? 8 : (home && !open ? 6 : 999);
+    hit = order(hit);
     ul.innerHTML = hit.slice(0, lim).map(row).join('');
     more.hidden = hit.length <= lim; more.textContent = 'あと' + (hit.length - lim) + '件を見る';
-    n.textContent = toks.length || chip !== 'all' ? hit.length + '件' + (raw ? '（「' + raw + '」）' : '') : '大学・入試のページ ' + D.length + '件（検索の多い順）';
+    n.textContent = toks.length || chip !== 'all' ? hit.length + '件' + (raw ? '（「' + raw + '」）' : '') : '大学・入試のページ ' + D.length + '件（' + olabel() + '）';
     zero.hidden = !!hit.length;
     if (!hit.length) zero.innerHTML = '<b>「' + esc(raw || '') + '」</b>のページは、まだありません。<br>志望校・学部・入試に合わせた「攻略の手引き」なら、どの大学でも無料で作ってお渡しします。<br><a href="' + LINE + '" target="_blank" rel="noopener">LINEで手引きをもらう</a>';
   }

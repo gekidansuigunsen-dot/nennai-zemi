@@ -73,3 +73,37 @@ a.t-head:active .st-fan{transform:scale(.97);transition:transform .12s}
 @keyframes nzVtOut{to{opacity:0}}
 @keyframes nzVtIn{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* 学部選びタブ：学部診断をいちばん上の大きいカードに。1問目をその場で答えられる（2026-12-13 RYO「診断のカードがないよね？」） */
+.pane[data-tab="gakubu"] .st-hd{padding:26px 22px 22px}
+.pane[data-tab="gakubu"] .st-hd h2{font-size:clamp(1.45rem,6.4vw,2rem)}
+.pane[data-tab="gakubu"] .st-hd .t-s{display:none}
+.sd-g{display:block;margin:4px 0 30px}
+.sd-hero{display:block;margin:0 0 22px;padding:26px 18px 20px;border-radius:24px;text-align:left}
+.sd-top{display:block;color:#fff;text-decoration:none}
+.sd-k{display:block;font-size:.72rem;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.85)}
+.sd-hero h3{margin:6px 0 4px;font-family:var(--f-min);font-size:clamp(1.9rem,8.6vw,2.4rem);font-weight:600;letter-spacing:.1em;color:#fff;line-height:1.3}
+.sd-s{display:block;font-size:.8rem;line-height:1.8;color:rgba(255,255,255,.9)}
+.sd-q{margin-top:18px;padding:18px 16px 14px;border-radius:18px;background:rgba(255,255,255,.95);color:#1e2140;box-shadow:0 18px 34px -20px rgba(10,0,60,.6)}
+.sd-qn{display:flex;align-items:center;gap:10px;margin:0;font-family:"Cormorant Garamond",var(--f-min);font-size:1.4rem;font-weight:500;line-height:1;color:#3b2a8f}
+.sd-qn em{font-style:normal;font-size:.9rem;color:#8a90b0}
+.sd-bar{flex:1;height:4px;border-radius:9px;background:#e3e6f5;overflow:hidden}
+.sd-bar i{display:block;width:6.25%;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff6a5c,#8a5cff)}
+.sd-qt{margin:12px 0 12px;font-family:var(--f-min);font-size:1.08rem;font-weight:600;line-height:1.55;letter-spacing:.03em}
+.sd-op{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sd-op a{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;border:1px solid #d5d9ee;background:#fff;color:#1e2140;text-decoration:none;font-size:.86rem;font-weight:600;line-height:1.5;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .2s,border-color .2s}
+.sd-op a:hover,.sd-op a:active{background:#f3f0ff;border-color:#8a5cff}
+.sd-op a:active{transform:scale(.98)}
+.sd-op .k{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#efeefb;color:#3b2a8f;font-family:"Cormorant Garamond",serif;font-size:.95rem;font-style:italic}
+.sd-go{margin:10px 0 0;text-align:center;font-size:.68rem;letter-spacing:.08em;color:#8a90b0}
+/* 〇〇学部って、何するところ？：診断の下に横長で */
+.sd-g>.play-t{display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:14px;align-items:start;width:100%}
+.sd-g>.play-t .im{grid-row:1/4;margin:0}
+.sd-g>.play-t .k{margin-top:6px}
+.sd-g>.play-t b{font-size:1.05rem}
+.sd-g>.play-t small{font-size:.72rem}
+@media (min-width:1024px){
+  .sd-g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+  .sd-hero{margin:0;padding:36px 32px 28px}
+  .sd-g>.play-t{display:flex}
+}

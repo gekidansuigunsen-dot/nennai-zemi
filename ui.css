@@ -73,3 +73,81 @@ a.t-head:active .st-fan{transform:scale(.97);transition:transform .12s}
 @keyframes nzVtOut{to{opacity:0}}
 @keyframes nzVtIn{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* 学部選びタブ：学部診断をいちばん上の大きいカードに。1問目をその場で答えられる（2026-12-13 RYO「診断のカードがないよね？」） */
+.pane[data-tab="gakubu"] .st-hd{padding:26px 22px 22px}
+.pane[data-tab="gakubu"] .st-hd h2{font-size:clamp(1.45rem,6.4vw,2rem)}
+.pane[data-tab="gakubu"] .st-hd .t-s{display:none}
+.sd-g{display:block;margin:4px 0 30px}
+/* 〇〇学部って、何するところ？：診断の下に横長で */
+.sd-g>.play-t{display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:14px;align-items:start;width:100%}
+.sd-g>.play-t .im{grid-row:1/4;margin:0}
+.sd-g>.play-t .k{margin-top:6px}
+.sd-g>.play-t b{font-size:1.05rem}
+.sd-g>.play-t small{font-size:.72rem}
+@media (min-width:1024px){
+  .sd-g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+  .sd-g>.play-t{display:flex}
+}
+.sdx{--grainL:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--grainD:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 .2 0 0 0 .42 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");position:relative;overflow:hidden;isolation:isolate;border-radius:24px;color:#fff;background:#4a2fb0;display:grid;box-shadow:0 30px 60px -30px rgba(40,20,110,.55)}
+.sdx::before{content:"";position:absolute;inset:-40%;z-index:-3;background:radial-gradient(circle at 24% 22%,#ff6a5c 0,transparent 30%),radial-gradient(circle at 82% 26%,#8a5cff 0,transparent 34%),radial-gradient(circle at 26% 82%,#19b5a6 0,transparent 28%),radial-gradient(circle at 80% 84%,#ff8fb8 0,transparent 28%),radial-gradient(circle at 52% 52%,#5a3df0 0,transparent 46%);animation:sdxDrift 16s ease-in-out infinite alternate}
+.sdx::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(26,12,70,.42) 100%),var(--grainL),var(--grainD);background-size:auto,180px 180px,180px 180px;pointer-events:none}
+@keyframes sdxDrift{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(6%,-5%) rotate(14deg)}}
+.sdx .hd{padding:20px 22px 0}
+.sdx .tx{position:relative;padding:14px 22px 22px}
+.sdx .demo{position:relative;margin:12px 14px 0;padding:12px 14px 4px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sdx .demo .hud{display:flex;align-items:baseline;gap:6px;font-family:"Space Mono",ui-monospace,monospace;line-height:1}
+.sdx .demo .qn{font-size:1.5rem;font-weight:700;letter-spacing:.02em}
+.sdx .demo .of{font-size:.78rem;opacity:.75}
+.sdx .demo .st{margin-left:auto;font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.18em;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.2)}
+.sdx .demo .st.scan{background:#fff;color:#3b1f9e}
+.sdx .demo .pb{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin:10px 0 10px;overflow:hidden}
+.sdx .demo .pb b{display:block;height:100%;width:6%;background:#fff;border-radius:4px;transition:width .35s ease}
+.sdx .demo .qa{min-height:3.9em;transition:opacity .25s}
+.sdx .demo .qa.out{opacity:0}
+.sdx .demo .dq{margin:0!important;font-size:.84rem;font-weight:700;line-height:1.6!important;letter-spacing:.04em}
+.sdx .demo .da{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0!important;padding:4px 12px 4px 5px;border-radius:999px;background:#1d1450;font-size:.76rem;font-weight:700;line-height:1.5!important;max-width:100%}
+.sdx .demo .da span{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#ff5f8f;font-size:.62rem}
+.sdx .demo .da em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sdx .demo .rw{position:relative}
+.sdx .radar{display:block;width:100%;max-width:min(290px,72vw);margin:0 auto;overflow:visible}
+.sdx .radar text{fill:#fff;font-size:11px;font-weight:700;font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif;letter-spacing:.02em;opacity:.85;transition:opacity .3s}
+.sdx .radar text.hi{opacity:1;fill:#fff;font-size:14px}
+.sdx .demo .res{position:absolute;left:50%;bottom:6%;width:72%;transform:translate(-50%,16px) scale(.92);opacity:0;transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1.2);text-align:center;pointer-events:none}
+.sdx .demo .res.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.sdx .demo .res small{display:inline-block;margin:0 0 6px;padding:2px 10px;border-radius:999px;background:#1d1450;font-size:.7rem;font-weight:700;letter-spacing:.14em}
+.sdx .demo .res img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 16px 34px -10px rgba(20,8,70,.7)}
+.sdx .k{margin:0 0 2px;font-family:"Cormorant Garamond",serif;font-size:.78rem;letter-spacing:.3em;line-height:1.6;color:rgba(255,255,255,.92)}
+.sdx .k span{display:block;font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.2em}
+.sdx .ttl{font-family:"Murecho","Hiragino Sans","Yu Gothic",system-ui,sans-serif;font-weight:900;font-size:clamp(2rem,10.2vw,4.4rem);line-height:1.18;white-space:nowrap;letter-spacing:.01em;margin:6px 0 0;color:#fff;text-shadow:0 4px 30px rgba(30,10,80,.35)}
+.sdx .sub{font-size:.84rem;line-height:1.85;margin:14px 0 0;text-align:center;font-weight:700;letter-spacing:.06em;text-shadow:0 1px 12px rgba(30,10,80,.4)}
+.sdx .go{width:100%;background:#fff;border-color:#fff;color:#1d1450;font-weight:800;font-size:1.02rem;letter-spacing:.16em;padding:18px 20px;box-shadow:0 12px 30px -10px rgba(20,8,70,.6);animation:sdxPulse 2.8s ease-in-out infinite}
+.sdx .go span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1d1450;color:#fff;font-size:.9rem;letter-spacing:0}
+.sdx .go:hover{background:#fff;border-color:#fff;transform:translateY(-1px)}
+@keyframes sdxPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+/* 学部選びタブの診断カード＝/shindan の開始画面と同じ見た目（RYO 2026-12-13「カードはこっちのが良くない？」）。上は shindan.html の写しを .sdx に閉じたもの */
+.sdx{grid-template-columns:minmax(0,1fr);margin:0 0 22px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.sdx .hd{padding:16px 18px 0}
+.sdx .ttl{display:block;font-size:clamp(1.7rem,8.4vw,2.4rem)}
+.sdx .demo{margin:12px 12px 0;padding:10px 12px 2px}
+.sdx .demo .qa{min-height:3.6em}
+.sdx .radar{max-width:min(206px,54vw)}
+.sdx .tx{padding:12px 18px 18px}
+.sdx .go{display:flex;justify-content:center;align-items:center;gap:14px;padding:15px 20px;border-radius:999px;border:1px solid #fff;text-decoration:none}
+.sdx .m{margin:10px 0 0;text-align:center;font-size:.72rem;letter-spacing:.22em;color:rgba(255,255,255,.9);line-height:1.6}
+.sdx:active .go{transform:scale(.97)}
+@media (min-width:860px){
+  .sd-g .sdx{margin:0;padding:0}
+  .sdx .hd{padding:30px 30px 0}
+  .sdx .tx{padding:18px 30px 28px}
+  .sdx .demo{grid-column:auto;grid-row:auto;margin:16px 24px 0;padding:14px 16px 4px}
+  .sdx .ttl{font-size:clamp(2.2rem,3.2vw,2.9rem)}
+  .sdx .m{text-align:left}
+  .sdx .radar{max-width:300px}
+  .sdx .go{width:auto;display:inline-flex;padding:16px 34px}
+}
+@media (max-width:859px){
+  /* スマホは「はじめる」を1画面目に。デモはその下にのぞかせる */
+  .sdx .tx{order:2;padding:14px 18px 4px}
+  .sdx .demo{order:3;margin-bottom:14px}
+}

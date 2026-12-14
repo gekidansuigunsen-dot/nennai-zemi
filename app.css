@@ -788,4 +788,4 @@ html.mnu-lock,html.mnu-lock body{overflow:hidden}
 @media (min-width:1024px){.mnu{display:none}}
 /* 表示速度（CLS）：フォントが入れ替わっても1画面目が動かないように。縦書きの題字は字数ぶんの高さに固定、キャッチは狭い画面では最初から3行に */
 .hm-title .vt .a,.hm-title .vt .b{height:6.84em}
-@media (max-width:420px){.hm-title .catch span{display:block}}
+@media (max-width:420px){.hm-title .catch span{display:block}.hm-title .catch br{display:none}}

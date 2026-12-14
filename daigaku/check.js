@@ -85,7 +85,7 @@
       '<g stroke="#fff" stroke-width="0"><g class="pg-ok"><circle cx="67" cy="57" r="13" fill="var(--b)"/><path d="M60 57l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>' +
       '<g class="pg-ok"><circle cx="67" cy="93" r="13" fill="var(--b)"/><path d="M60 93l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>' +
       '<g class="pg-ok"><circle cx="67" cy="129" r="13" fill="var(--b)"/><path d="M60 129l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>' +
-      '<p class="t-k">出願チェック</p><h2>その成績で、<br>どこに出せる？</h2><p class="t-s">評定平均と英検を選ぶだけ。' + Object.keys(U).length + '大学・' + D.length + 'の入試の出願資格と、照らし合わせます。</p></div>' +
+      '<p class="t-k">出願チェック</p><h2>評定と英検から、<br>出せる大学を探す</h2><p class="t-s">評定平均と英検を選ぶだけ。' + Object.keys(U).length + '大学・' + D.length + 'の入試の出願資格と、照らし合わせます。</p></div>' +
       '<div class="t-body"><div class="ck-w">' +
       '<label class="ck-q"><span>評定平均</span><span class="ck-sel"><select aria-label="評定平均">' + opts + '</select></span></label>' +
       '<div class="ck-q"><span>英検</span><div class="ck-ev" role="group" aria-label="英検">' + EL.map(function (l, i) { return '<button type="button" data-e="' + i + '">' + l + '</button>'; }).join('') + '</div></div>' +

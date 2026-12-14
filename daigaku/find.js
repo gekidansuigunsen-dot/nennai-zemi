@@ -190,7 +190,7 @@
       '<g fill="var(--b)"><rect x="46" y="54" width="88" height="18" rx="9" opacity=".22"/><rect x="46" y="82" width="88" height="18" rx="9" opacity=".22"/><rect x="46" y="110" width="88" height="18" rx="9" opacity=".22"/></g>' +
       '<g fill="#fff"><rect x="50" y="58" width="30" height="10" rx="5"/><rect x="50" y="86" width="30" height="10" rx="5"/><rect x="50" y="114" width="30" height="10" rx="5"/></g>' +
       '<g class="pg-lens"><circle cx="148" cy="104" r="28" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="10"/><path d="M168 124l22 22" stroke="#fff" stroke-width="14" stroke-linecap="round"/><text x="148" y="116" text-anchor="middle" font-family="Shippori Mincho,serif" font-size="32" font-weight="600" fill="#fff">大</text></g></svg>' +
-      '<p class="t-k">' + (nav.closest('.tl') ? '<i>01</i>' : '') + '大学別</p><h2>志望校の、<br>出願資格は？</h2><p class="t-s">評定平均・英検・併願できるか。' + U.length + '大学・' + D.length + 'の入試を、大学の要項から。</p></div><div class="t-body"></div>';
+      '<p class="t-k">' + (nav.closest('.tl') ? '<i>01</i>' : '') + '大学別</p><h2>志望校の<br>出願資格を調べる</h2><p class="t-s">評定平均・英検・併願できるか。' + U.length + '大学・' + D.length + 'の入試を、大学の要項から。</p></div><div class="t-body"></div>';
     wrap.querySelector('.t-body').appendChild(sec);
     // 大学別ページの下：絵・見出し・説明は外し、大学名のタイルだけ（RYO 2026-12-11「大学名のタイルだけあれば」）
     if (page) {

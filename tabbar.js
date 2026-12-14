@@ -27,6 +27,8 @@
     // PC：下の浮きタブを、左下の縦の柱にする（記事の本文の左の余白に置く）
     + '@media (min-width:1280px){.nz-tabbar{left:20px;bottom:20px;transform:none;width:92px;grid-template-columns:minmax(0,1fr);gap:4px;padding:8px;border-radius:28px}.nz-tabbar a{padding:10px 2px 8px;border-radius:20px;font-size:10.5px}.nz-tabbar a:hover{background:rgba(20,23,31,.06)}body{padding-bottom:0}}';
   css += '@media (max-width:389px){.nz-tabbar a{letter-spacing:-.04em}}';
+  // アイコンをやめて文字だけ。いま開いているタブに黄色マーカー（AIっぽさを減らす第1弾）
+  css += '.nz-tabbar svg{display:none}.nz-tabbar a{justify-content:center;padding:15px 0;font-family:"Shippori Mincho",serif;font-size:10px;font-weight:600;letter-spacing:-.04em}.nz-tabbar a.on{background:none;text-decoration:underline;text-decoration-color:#ffe45c;text-decoration-thickness:.55em;text-underline-offset:-.3em;text-decoration-skip-ink:none}@media (max-width:389px){.nz-tabbar a{font-size:9px}}@media (min-width:1280px){.nz-tabbar a{padding:16px 2px;font-size:12px;white-space:normal}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var nav = document.createElement('nav');
   nav.className = 'nz-tabbar'; nav.setAttribute('aria-label', 'メインメニュー');

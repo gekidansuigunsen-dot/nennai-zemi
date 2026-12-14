@@ -155,3 +155,29 @@ a.t-head:active .st-fan{transform:scale(.97);transition:transform .12s}
   .sdx .tx{order:2;padding:14px 18px 4px}
   .sdx .demo{order:3;margin-bottom:14px}
 }
+
+/* ===== AIっぽさを減らす 第1弾（2026-12-14） ===== */
+/* 1. 段階のカードとタブの見出し：色の面をやめ、マーブルの上の白いすりガラスの紙に。色は表紙の扇だけ */
+.st-t,.st-hd{background:rgba(255,255,255,.9);color:var(--ink,#14171f);text-align:left;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.st-t::before,.st-t::after,.st-hd::before,.st-hd::after{content:none}
+.st-t .t-head{color:var(--ink,#14171f)}
+.st-t .t-k,.st-hd .t-k{justify-content:flex-start;color:#6b6f78;letter-spacing:.12em;font-weight:500}
+.st-t .t-k i,.st-hd .t-k i{display:none}
+.st-t h2,.st-hd h2{color:#14171f;text-shadow:none;letter-spacing:.03em;line-height:1.5}
+.st-t h2{font-size:clamp(1.55rem,6.8vw,2rem)}
+.st-hd h2{font-size:clamp(1.45rem,6.4vw,1.9rem)}
+.st-t h2 mark,.st-hd h2 mark{background:linear-gradient(transparent 62%,#ffe45c 62%);color:inherit}
+.st-t .t-s,.st-hd .t-s{margin-left:0;color:#3a3f4a;font-family:var(--f-min)}
+.st-t .t-go{display:none}
+.st-t .st-ls a{color:#14171f;border-color:rgba(20,23,31,.12)}
+.st-t .st-ls2 li+li{border-top-color:rgba(20,23,31,.12)}
+.st-t .st-ls2 a:hover,.st-t .st-ls2 a:active{background:rgba(20,23,31,.05)}
+.st-t .st-ls small{color:#6b6f78}
+.st-t .st-ls span b{color:#14171f}
+@media (min-width:1024px){.st-tl{grid-template-columns:repeat(3,minmax(0,1fr))}.st-tl .st-t:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:24px}.st-tl .st-t:first-child .t-head{padding:44px 0 44px 44px}.st-tl .st-t:first-child .st-ls2{padding:44px 44px 44px 0}}
+/* 6. 下のタブ：アイコンをやめて明朝の文字だけ、開いているタブに黄色マーカー */
+.tabbar button svg{display:none}
+.tabbar button{justify-content:center;padding:15px 0;font-family:var(--f-min);font-size:.6rem;font-weight:600;letter-spacing:-.04em;white-space:nowrap}
+.tabbar button.on{background:none;text-decoration:underline;text-decoration-color:#ffe45c;text-decoration-thickness:.55em;text-underline-offset:-.3em;text-decoration-skip-ink:none}
+@media (min-width:1024px){.pcs .tabbar button{padding:12px 14px;font-size:.95rem;letter-spacing:.06em}}
+@media (max-width:389px){.tabbar button{font-size:.56rem}}

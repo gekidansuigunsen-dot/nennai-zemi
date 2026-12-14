@@ -147,3 +147,22 @@
   if (document.readyState === 'complete') setTimeout(later, 1500);
   else addEventListener('load', function () { setTimeout(later, 1500); });
 })();
+
+/* Microsoft Clarity（プロジェクト「年内入試攻略まるごとゼミ」、ID zt1djil24a）
+   ヒートマップと画面の動きの記録。GA4と同じく、ページを読み終えて少したってから読む。
+   本番の nennainyushi.com だけで動かし、プレビュー・/stats・計測オフ（/stats/me/ で設定）の端末では読まない。 */
+(function () {
+  try { if (localStorage.getItem('nz_notrack') === '1') return; } catch (e) {}
+  if (location.hostname !== 'nennainyushi.com') return;
+  if (/^\/stats(\/|$)/.test(location.pathname)) return;
+  var ID = 'zt1djil24a';
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  function load() {
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.clarity.ms/tag/' + ID;
+    document.head.appendChild(s);
+  }
+  function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 1) })(load, { timeout: 3000 }); }
+  if (document.readyState === 'complete') setTimeout(later, 2000);
+  else addEventListener('load', function () { setTimeout(later, 2000); });
+})();

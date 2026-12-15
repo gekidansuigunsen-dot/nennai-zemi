@@ -3,6 +3,8 @@
   var ls = document.createElement('script'); ls.src = '/line.js'; document.head.appendChild(ls);
   // 期間限定（2027年3月1日まで）：今年度の受験生への授業の案内。外すときはこの1行を消す
   var kk = document.createElement('script'); kk.src = '/kk.js?v=3'; document.head.appendChild(kk);
+  // 読む人のための6つの動き（章のしおり・読み終わりの次の記事・要点5枚・表紙が広がる）。トップは index.html から読む
+  var nx = document.createElement('script'); nx.src = '/nzx.js?v=x1'; nx.async = true; document.head.appendChild(nx);
   if (document.querySelector('.tabbar')) return;
   var p = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
   // 受験生の5つの段階（知る・選ぶ・書く・話す・深める・もらう・相談する）。トップの下タブ・メニュー・フッターと同じ順・同じ名前

@@ -824,7 +824,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 const TBL = (cols, rows) => `<div class="tw"><table class="stk"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>
 ${rows.map(([s, n, ...c]) => `<tr><th>${s ? `<a href="/daigaku/${s}">${n}</a>` : n}</th>${c.map((v, i) => v ? `<td data-l="${cols[i + 1]}">${v}</td>` : '<td data-l=""></td>').join('')}</tr>`).join('\n')}
 </tbody></table></div>`;
-const PAGE4 = ({ url, H, card, desc, kicker, sub, theme, colors, crumb, lead, sum, toc, body, FAQ, gift, src, about, date = '2026-12-11' }) => {
+const PAGE4 = ({ url, H, card, desc, kicker, sub, theme, colors, crumb, lead, sum, toc, body, FAQ, gift, src, about, note, date = '2026-12-11' }) => {
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', '@id': B + url + '#article', headline: H, description: desc, url: B + url, mainEntityOfPage: B + url, inLanguage: 'ja', image: B + '/og/share/' + url.slice(1) + '.jpg', datePublished: date, dateModified: date, author: AUTHOR, publisher: PUB,
       about: about.map(n => ({ '@type': 'Thing', name: n })), isPartOf: { '@type': 'WebPage', url: B + '/sogo' } },
@@ -859,7 +859,7 @@ ${FAQS(FAQ)}
 
 ${GIFT(gift)}
 
-${SRCS(src)}
+${SRCS(src, note)}
 `;
   out[url.slice(1) + '.html'] = h + foot(card, date);
 };
@@ -1411,6 +1411,73 @@ ${TBL(['大学', 'しくみ（2027年度）'], [
 ${SHELF('あわせて読む', ['/ryoho', '/bairitsu', '/heigan', '/suisen', '/calendar'])}
 </section>`,
     FAQ, gift: '立正 経済学部 総合型', src: SRC_O });
+}
+
+/* ================= /shakaijin 社会人入試 ================= */
+{
+  const SRC_S = [
+    ['慶應義塾大学 通信教育課程 2027年度 正科生学生募集要項', 'https://www.tsushin.keio.ac.jp/assets/pdf/application/application/essentials20261117.pdf'],
+    ['慶應義塾大学 通信教育課程 出願をお考えの方へ', 'https://www.tsushin.keio.ac.jp/application/'],
+    ['慶應義塾大学 通信教育課程 学費', 'https://www.tsushin.keio.ac.jp/admissions/tuition.html'],
+    ['2027年度 社会人特別選抜 入学試験要項（東洋大学）', 'https://www.toyo.ac.jp/nyushi/content/dam/toyowebstyle/admission/admission-data/other-examinations/selected-adult_entry-exam_2027.pdf'],
+    ['社会人特別選抜（東京理科大学）', 'https://www.tus.ac.jp/admissions/university/list/society/'],
+    ['2027年度 社会人選抜 学生募集要項（岡山大学）', 'https://www.okayama-u.ac.jp/user/st/nyushika/2027/pdf/kansuruyoko/2027-035_shakai.pdf'],
+    ['社会人特別選抜（京都女子大学）', 'https://www.kyoto-wu.ac.jp/nyushi/shakai/rhnb3000000034ym-att/n0oio7000000njcj.pdf'],
+  ];
+  const FAQ = [
+    ['社会人入試は何歳から受けられますか？', '大学によって違います。2027年度は、東洋大学の夜間部が23歳以上（昼間部は22歳に達する人）、京都女子大学が満23歳以上、岡山大学が21歳以上で職歴3年以上、東京理科大学は19歳に達する人などが出願の条件です。'],
+    ['社会人入試に評定平均の基準はありますか？', '今回確かめた大学の社会人入試に、評定平均の基準点はありません。調査書（または卒業証明書）の提出を求める大学はあります。慶應義塾大学 通信教育課程は、高校卒業から5年以内の人だけ調査書の評定もあわせて見ます。'],
+    ['社会人入試の試験は何がありますか？', '多くは書類・小論文・面接です。東洋大学と岡山大学は小論文と面接、京都女子大学は小論文（適性検査）・自己推薦書・面接、東京理科大学は書類と面接（理学系の学科は口頭試問の場合あり）です。'],
+    ['働きながら大学に通う方法はありますか？', '夜間部（東洋大学のイブニングコースなど）の社会人入試か、通信教育課程があります。慶應義塾大学 通信教育課程は学力試験も面接もなく、志望理由書と書類で選考します。'],
+  ];
+  PAGE4({ url: '/shakaijin', H: '社会人入試とは｜何歳から？出願資格・試験内容・大学の例を公式の要項で解説', card: '社会人入試とは', crumb: '社会人入試とは',
+    desc: '大学の社会人入試（社会人特別選抜）の出願資格（年齢・職歴）、試験内容（書類・小論文・面接）、日程を、東洋大学・東京理科大学・岡山大学・京都女子大学の2027年度の要項で確かめて解説。働きながら学べる慶應義塾大学 通信教育課程の入り方も。',
+    kicker: '出願の条件', sub: '何歳から？試験は？大学の例で', theme: '#2a1f6c', colors: ['#2a1f6c', '#ff7a59', '#8f6bff', '#2fd1c5'],
+    about: ['社会人入試', '社会人特別選抜', '通信教育課程'],
+    lead: '社会人入試は、<b>高校を出て働いている人や、一度社会に出た人</b>のための入試です。<mark>出願の条件は年齢や職歴</mark>で、試験は書類・小論文・面接が中心。2027年度の各大学の要項で確かめた例でまとめます。',
+    sum: ['社会人入試（社会人特別選抜）は、<b>年齢や職歴</b>が出願の条件。高3生は出せない入試が多い。',
+      '年齢の条件は大学ごと。<b>東洋の夜間部は23歳以上</b>、京都女子は満23歳以上、岡山は<b>21歳以上で職歴3年以上</b>。',
+      '試験は<b>書類・小論文・面接</b>が中心。今回確かめた大学に<b>評定平均の基準点はない</b>。',
+      '募集は<b>若干名</b>が多い。2026年度の京都女子大学は志願者4名・合格者2名。',
+      '試験なしで入れる道もある。<b>慶應通信</b>は志望理由書と書類の選考だけ。'],
+    toc: [['c1', '社会人入試とは'], ['c2', '出願の条件は、年齢と職歴'], ['c3', '試験は、書類・小論文・面接'], ['c4', '働きながら学ぶ道'], ['faq', 'よくある質問']],
+    body: `<section class="ch" id="c1"><p class="no"><b>01</b>WHAT</p><h2>社会人入試とは。</h2>
+<p class="lead">社会人入試は、大学が<mark>社会人を対象に別枠で行う入試</mark>です。名前は大学ごとに違い、「社会人特別選抜」「社会人選抜」などと呼ばれます。</p>
+<p>総合型選抜や学校推薦型選抜とちがい、<b>高校を卒業見込みの人は出せない</b>ことが多く、かわりに年齢や職歴が条件になります。募集は多くが<b>若干名</b>で、一般選抜の科目試験ではなく、書類・小論文・面接で選びます。</p>
+<p>高校生向けの年内入試のしくみは → <a href="/sogo">総合型選抜とは</a></p>
+</section>
+
+<section class="ch" id="c2"><p class="no"><b>02</b>WHO</p><h2>出願の条件は、<br>年齢と職歴。</h2>
+<p class="lead">2027年度の要項で確かめた例です。<mark>何歳から出せるか、職歴が要るか</mark>は大学ごとにちがいます。</p>
+${TBL(['大学', '入試', '年齢・職歴の条件', '対象'], [
+  ['toyo-sougou', '東洋大学', '社会人特別選抜', '昼間部は2027年3月31日までに22歳、夜間部（イブニングコース）は23歳以上', '文・経済・経営・法・社会・国際の一部の学科'],
+  ['kyoto-wu-sougou', '京都女子大学', '社会人特別選抜', '2027年4月1日に満23歳以上の女性', '全学部の学科（各若干名）'],
+  ['', '岡山大学', '社会人選抜', '2027年3月31日に21歳以上で、職歴3年以上（家事に従事した期間も含む）', '法・経済・医（保健学科）・農（各若干人）'],
+  ['tus-sougou', '東京理科大学', '社会人特別選抜', '大学などに学籍のない社会人。高卒認定などの人は19歳に達すること', '要項で確認'],
+])}
+<p>岡山大学の法・経済・農学部は、<b>英語の4技能試験の成績</b>（2025年4月以降に受けたもの）も必要です。条件は年度で変わるので、出願する年度の要項で確かめてください。</p>
+</section>
+
+<section class="ch" id="c3"><p class="no"><b>03</b>EXAM</p><h2>試験は、<br>書類・小論文・面接。</h2>
+<p class="lead">社会人入試の試験は、<mark>なぜ今、大学で学ぶのか</mark>を書類・小論文・面接で問う形がほとんどです。</p>
+${TBL(['大学', '選考', 'ポイント'], [
+  ['toyo-sougou', '東洋大学', '書類・小論文・面接', '配点は学科ごと。東洋思想文化学科は面接40・小論文40・書類20'],
+  ['kyoto-wu-sougou', '京都女子大学', '自己推薦書（1200字程度）・小論文（適性検査100点）・面接', '検定料35,000円。2026年度は志願者4名・合格者2名'],
+  ['', '岡山大学', '書類・小論文・面接（学部による）', '出願11月4日〜10日、合格発表12月21日（2026年）'],
+  ['tus-sougou', '東京理科大学', '書類・面接', '数学・物理・化学科は面接で口頭試問の場合あり。検定料35,000円'],
+])}
+<p>今回確かめた大学の社会人入試に、<b>評定平均の基準点はありません</b>。そのぶん、志望理由と、これまでの仕事や経験をどう学びにつなげるかが問われます。書き方は → <a href="/gokui/shibou">志望理由書の極意</a></p>
+</section>
+
+<section class="ch" id="c4"><p class="no"><b>04</b>WORK & STUDY</p><h2>働きながら、<br>学ぶ道。</h2>
+<p class="lead">仕事を続けながら学ぶなら、<mark>夜間部の社会人入試</mark>か<mark>通信教育課程</mark>があります。</p>
+<h3>夜間部（イブニングコース）</h3>
+<p>東洋大学の夜間部（第2部・イブニングコース）の社会人特別選抜は、23歳以上で、在職している人（自営業も含む）も出願できます。</p>
+<h3>慶應義塾大学 通信教育課程</h3>
+<p>文・経済・法の3学部で、<b>学力試験も面接もなく</b>、志望理由書（720字×2と150字、うち1本は本の書評）と調査書などの書類で選びます。入学は4月と10月、2027年4月入学の出願は2027年1月13日〜2月1日、初年度の学費は230,000円です。→ <a href="/daigaku/keio-tsushin">慶應通信の入り方</a></p>
+${SHELF('あわせて読む', ['/daigaku/keio-tsushin', '/hyotei-nashi', '/jisseki-nashi', '/sogo', '/calendar'])}
+</section>`,
+    FAQ, gift: '慶應通信 経済学部', src: SRC_S, note: '各大学の事実は、それぞれの大学が公開している入学試験要項・入試サイトから書いています（2026年12月15日に確認）。年齢・職歴などの条件は年度で変わるので、出願する年度の要項で必ず確かめてください。このページは受験指導のためにまとめたもので、大学の公式の資料ではありません。' });
 }
 
 const SRC_K = [

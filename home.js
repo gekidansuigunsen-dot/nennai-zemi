@@ -4,7 +4,7 @@
   // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
   var F={
     '/column/nanmin':['column-nanmin','難民って、だれのこと？',1],
-    '/column/singularity':['column-singularity','シンギュラリティはもう来ているのか？',1],
+    '/column/singularity':['column-singularity2','シンギュラリティはもう来ているのか？',1],
     '/column/kodokushi':['column-kodokushi','ひとりで亡くなる人が、なぜ増えているのか',1],
     '/column/honyaku':['column-honyaku','翻訳アプリがあれば、英語は勉強しなくていい？',1],
     '/column/kankei-jinko':['column-kankei-jinko','住んでいなくても「町の一員」になれる？',1],

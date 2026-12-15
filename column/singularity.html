@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="singularity.css?v=3">
+<link rel="stylesheet" href="singularity.css?v=4">
 <link rel="stylesheet" href="/sheet.css?v=2">
 <link rel="stylesheet" href="/next.css?v=2">
 <link rel="stylesheet" href="/nzh.css?v=6">
@@ -40,7 +40,8 @@
   <div class="bar"><span>思考の武器庫 ／ 教養の扉</span><span><b>2026.12.16</b> 時点</span></div>
   <figure class="ph cv">
     <div class="pl"><img src="img/singularity/city.jpg" width="1000" height="750" alt="夕焼けの空の下、縦長のネオン看板がならぶ電気街のビル" decoding="async"></div>
-    <p class="sign" aria-hidden="true"><span>特</span><span>異</span><span>点</span></p>
+    <p class="sign" aria-hidden="true"><span>特</span><span>異</span><span>点</span><small>001</small></p>
+    <p class="coord" aria-hidden="true"><span>35.698°N　139.771°E</span><span>東京・秋葉原</span></p>
   </figure>
   <div class="ttl">
     <h1><span class="w">シンギュラリティは</span><br><span class="y">もう来ているのか？</span></h1>
@@ -424,16 +425,18 @@
     addEventListener('scroll',function(){var y=scrollY;v+=(y-last)*0.35;last=y;if(!raf)raf=requestAnimationFrame(tick);},{passive:true});
   })();
 
-  // 章の頭：倍々の曲線の上で、いまどこにいるか
+  // 章の頭：7つの章を目盛りのレールにして、いまの章まで塗る
   [].forEach.call(document.querySelectorAll('.plot'),function(pl){
-    var n=+pl.getAttribute('data-n'),svg=pl.querySelector('svg'),W=pl.clientWidth||340,H=80,d='';
-    for(var i=0;i<=60;i++){var t=i/60,x=W*0.02+(W*0.96)*t,y=H-6-(H-14)*(Math.pow(2,t*8)-1)/255;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
-    var tn=n/7,xn=W*0.02+(W*0.96)*tn,yn=H-6-(H-14)*(Math.pow(2,tn*8)-1)/255;
-    svg.setAttribute('viewBox','0 0 '+W+' '+H);
-    svg.innerHTML='<path d="'+d+'" fill="none" stroke="'+CY+'" stroke-width="1.6"/>'+
-      '<path d="M'+xn.toFixed(1)+' '+yn.toFixed(1)+'V'+H+'" stroke="'+PK+'" stroke-width="1" stroke-dasharray="2 3"/>'+
-      '<circle cx="'+xn.toFixed(1)+'" cy="'+yn.toFixed(1)+'" r="5" fill="'+PK+'"/>'+
-      '<text x="'+Math.min(xn+9,W-60).toFixed(1)+'" y="'+Math.max(yn+4,14).toFixed(1)+'" style="font:400 10px DM Mono,monospace;fill:'+YL+'">'+n+'/7</text>';
+    var n=+pl.getAttribute('data-n'),svg=pl.querySelector('svg'),W=pl.clientWidth||340,H=30,B=20,h='',x=W*n/7;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('height',H);
+    h+='<path d="M0 '+B+'.5H'+W+'" stroke="#454b52"/>';
+    for(var i=0;i<=70;i++){var tx=Math.min(W-.5,Math.round(W*i/70)+.5),big=i%10===0;h+='<path d="M'+tx+' '+(B-(big?9:3))+'V'+B+'" stroke="'+(tx<=x?PK:'#454b52')+'" stroke-width="1"/>';}
+    h+='<rect x="0" y="'+(B-1)+'" width="'+x.toFixed(1)+'" height="3" fill="'+PK+'"/>';
+    h+='<path d="M'+x.toFixed(1)+' '+(B-11)+'l-4 -6h8z" fill="'+PK+'"/>';
+    var lab=('0'+n).slice(-2)+'／07',lx=x>W-60?x-8:x+8,an=x>W-60?'end':'start';
+    h+='<text x="'+lx.toFixed(1)+'" y="'+(B-12)+'" text-anchor="'+an+'" style="font:400 10px DM Mono,monospace;fill:'+PK+';letter-spacing:.08em">'+lab+'</text>';
+    h+='<text x="0" y="'+(H-1)+'" style="font:400 9px DM Mono,monospace;fill:#6c726c">はじまり</text><text x="'+W+'" y="'+(H-1)+'" text-anchor="end" style="font:400 9px DM Mono,monospace;fill:#6c726c">あなたの判定</text>';
+    svg.innerHTML=h;
   });
 
   // FIG.1 素数カウンター（エラトステネスのふるいで実際に数える）

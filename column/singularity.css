@@ -197,3 +197,67 @@ b{font-weight:700}
   .taisho .r{grid-template-columns:1fr;gap:2px}
 }
 @media (prefers-reduced-motion:reduce){.ph .pl .gl{display:none}}
+
+/* ===== 仕上げの装飾（HUDの留め・目盛り・等幅の注記） ===== */
+:root{
+  --corner:linear-gradient(var(--pk),var(--pk)) left top/12px 1.5px no-repeat,linear-gradient(var(--pk),var(--pk)) left top/1.5px 12px no-repeat,
+    linear-gradient(var(--pk),var(--pk)) right top/12px 1.5px no-repeat,linear-gradient(var(--pk),var(--pk)) right top/1.5px 12px no-repeat,
+    linear-gradient(var(--pk),var(--pk)) left bottom/12px 1.5px no-repeat,linear-gradient(var(--pk),var(--pk)) left bottom/1.5px 12px no-repeat,
+    linear-gradient(var(--pk),var(--pk)) right bottom/12px 1.5px no-repeat,linear-gradient(var(--pk),var(--pk)) right bottom/1.5px 12px no-repeat;
+  --ticks:repeating-linear-gradient(90deg,var(--rule2) 0 1px,transparent 1px 8px);
+}
+/* 外枠：墨流しの代わりに、細い方眼の夜。紙面は罫で区切る */
+#sumi,.grain{display:none!important}
+html,body{background:#0b0c0e}
+body{background-image:linear-gradient(rgba(230,231,227,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(230,231,227,.035) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed}
+body>.page{box-shadow:0 0 0 1px rgba(230,231,227,.09)!important;border-radius:2px}
+
+/* 表紙：写真にHUDの留めと座標 */
+.cover .cv .pl::before{content:"";position:absolute;inset:12px;background:var(--corner);z-index:2;pointer-events:none}
+.cover .sign{top:26px;right:26px;padding:10px 8px 8px;border:1px solid var(--pk);gap:4px;align-items:center}
+.cover .sign small{display:block;margin-top:6px;padding-top:6px;border-top:1px solid rgba(200,255,46,.5);font:400 9px/1 var(--num);color:var(--pk);letter-spacing:.1em}
+.cover .coord{position:absolute;left:26px;bottom:22px;margin:0;display:flex;flex-direction:column;gap:2px;font:400 10px/1.4 var(--num);letter-spacing:.08em;color:var(--ink);z-index:3}
+.cover .coord span{background:rgba(17,19,22,.72);padding:1px 6px;width:max-content}
+.cover .ttl::before{content:"";display:block;height:7px;margin:0 0 26px;background:var(--ticks);border-bottom:1px solid var(--rule2)}
+
+/* 章の頭：目盛りのレールの上に、いまの章 */
+.ch-h{position:relative}
+.ch-h .hd{padding:16px 0 0;border-top:1px solid var(--rule2);position:relative}
+.ch-h .hd::before{content:"";position:absolute;left:0;top:-1px;width:44px;height:3px;background:var(--pk)}
+.ch-h .no{margin-top:9px;font-size:12px}
+.plot{height:auto;background:none;border:0;margin:20px 0 0}
+.plot svg{position:static;height:auto;display:block}
+
+/* 写真：番号と出どころを等幅で。四隅に留め */
+.page{counter-reset:ph}
+.body .ph{counter-increment:ph}
+.body .ph .pl::before{content:"";position:absolute;inset:8px;background:var(--corner);z-index:2;pointer-events:none;opacity:.9}
+.body .ph figcaption::before{content:"写真 " counter(ph,decimal-leading-zero);display:block;margin-bottom:4px;font:400 10.5px/1.4 var(--num);letter-spacing:.1em;color:var(--pk)}
+
+/* 図：見出しの行を罫でのばし、四隅に留め */
+.fig::after{content:"";position:absolute;inset:8px;background:var(--corner);pointer-events:none;opacity:.75}
+.fig .ft{display:flex;align-items:center;gap:10px}
+.fig .ft::after{content:"";flex:1;height:7px;background:var(--ticks);opacity:.8}
+
+/* 判定のしるし：枠をやめ、等幅の小さな印に */
+.yogen .st{border:0;padding:2px 0 0;font-size:10.5px;letter-spacing:.06em;color:var(--pk);transform:none}
+.yogen .st::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;background:var(--pk);vertical-align:0}
+.yogen .st.ma{color:var(--sub)}
+.yogen .st.ma::before{background:transparent;box-shadow:inset 0 0 0 1px var(--sub)}
+
+/* 引用：左上に等幅の「原文」 */
+.quote{position:relative}
+.quote::before{content:"原文";position:absolute;right:0;top:-9px;padding:0 0 0 8px;background:var(--bg);font:400 10px/18px var(--num);letter-spacing:.12em;color:var(--pk)}
+
+/* もくじ：右端に矢印 */
+.index li a{grid-template-columns:3.2em 1fr auto}
+.index li a::after{content:"→";font-family:var(--num);color:var(--sub);padding-top:2px}
+.index li a:hover::after{color:var(--pk)}
+
+/* 記録のリスト：時刻の頭に小さな点 */
+.logl .ts::before{content:"";display:inline-block;width:5px;height:5px;margin-right:7px;background:var(--pk);vertical-align:2px}
+
+/* 結び・出典の頭にも目盛り */
+.musubi{border-top:0}
+.musubi::before,.src::before{content:"";display:block;height:7px;margin:0 0 24px;background:var(--ticks);border-bottom:1px solid var(--rule2)}
+.src{border-top:0}

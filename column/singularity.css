@@ -261,3 +261,25 @@ body>.page{box-shadow:0 0 0 1px rgba(230,231,227,.09)!important;border-radius:2p
 .musubi{border-top:0}
 .musubi::before,.src::before{content:"";display:block;height:7px;margin:0 0 24px;background:var(--ticks);border-bottom:1px solid var(--rule2)}
 .src{border-top:0}
+
+/* 人物の写真（ID票ふう） */
+.pp{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;margin:22px 0 26px;padding:12px 0;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule);position:relative}
+.pp::before{content:"";position:absolute;left:0;top:-1px;width:28px;height:2px;background:var(--pk)}
+.pp .pf{position:relative;width:84px;height:84px}
+.pp .pf img{display:block;width:84px;height:84px;object-fit:cover}
+.pp .pf::after{content:"";position:absolute;inset:-4px;pointer-events:none;background:
+ linear-gradient(var(--pk),var(--pk)) 0 0/8px 1px no-repeat,linear-gradient(var(--pk),var(--pk)) 0 0/1px 8px no-repeat,
+ linear-gradient(var(--pk),var(--pk)) 100% 100%/8px 1px no-repeat,linear-gradient(var(--pk),var(--pk)) 100% 100%/1px 8px no-repeat}
+.pp figcaption{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pp .id{font:500 10px/1.4 var(--num);letter-spacing:.12em;color:var(--pk)}
+.pp b{font:700 16px/1.4 var(--hd),sans-serif;color:#fff}
+.pp .en{font:400 11px/1.5 var(--num);color:var(--sub)}
+.pp .ro{font-size:12.5px;line-height:1.65;color:var(--ink);margin-top:3px}
+.pps{display:grid;grid-template-columns:1fr;gap:0;margin:22px 0 26px}
+.pps .pp{margin:0}
+.pps .pp+.pp{border-top:0}
+.pps .pp+.pp::before{display:none}
+@media (min-width:720px){.pps{grid-template-columns:1fr 1fr;column-gap:20px}.pps .pp+.pp{border-top:1px solid var(--rule2)}.pps .pp+.pp::before{display:block}}
+.yogen .who{align-items:flex-start}
+.yogen .who .av{flex:none;width:34px;height:34px;object-fit:cover;outline:1px solid var(--rule2);outline-offset:2px;margin-right:2px}
+.yogen .who b{flex:1}

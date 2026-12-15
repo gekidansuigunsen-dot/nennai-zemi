@@ -1,13 +1,13 @@
 /* 教養の扉「シンギュラリティはもう来ているのか？」
-   端末の画面を、雑誌の組みで。地は墨のチャコール、文字は白、差し色はアシッドグリーン1色だけ。
-   光る効果・影・桃色は使わない。罫線と余白で組む。文字にはグリッチをかけない（写真だけ、スクロールでずれる）。 */
+   ネオンの夜の電気街。地は深い藍紫、差し色は桃 #ff3ec8 と水色 #4ff0ff。
+   写真は桃・水色のネオンに焼き、RGBずれ・データモッシュ・方眼を重ねる。文字にはグリッチをかけない。 */
 :root{
-  --bg:#111316;--bg2:#1a1d21;--scr:#111316;--ink:#e6e7e3;--sub:#969b96;--rule:#2a2e33;--rule2:#454b52;
-  --pk:#c8ff2e;--cy:#e6e7e3;--yl:#c8ff2e;
+  --bg:#130a2c;--bg2:#1c1242;--scr:#130a2c;--ink:#f1ecff;--sub:#a89cd0;--rule:#2f2460;--rule2:#4d3d8f;
+  --pk:#ff3ec8;--cy:#4ff0ff;--yl:#ff3ec8;
   --hd:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;
   --jp:"Noto Sans JP",system-ui,sans-serif;
   --num:"DM Mono","Noto Sans JP",ui-monospace,monospace;
-  --grid:linear-gradient(rgba(230,231,227,.045) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(230,231,227,.045) 1px,transparent 1px) 0 0/22px 22px;
+  --grid:linear-gradient(rgba(255,62,200,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,62,200,.07) 1px,transparent 1px) 0 0/22px 22px;
 }
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--bg);font-family:var(--jp);font-size:16px;line-height:1.95;-webkit-text-size-adjust:100%}
@@ -28,7 +28,7 @@ b{font-weight:700}
 .ph .pl{position:relative;overflow:hidden;background:var(--bg2)}
 .ph .pl img{width:100%;height:auto}
 .ph .pl .gl{position:absolute;inset:0;background-size:cover;background-position:center;mix-blend-mode:screen;opacity:0;pointer-events:none;will-change:transform,clip-path}
-.ph .pl::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(17,19,22,.18) 0 1px,transparent 1px 3px)}
+.ph .pl::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(19,10,44,.18) 0 1px,transparent 1px 3px)}
 .ph figcaption{font-size:12px;line-height:1.75;color:var(--sub);padding:10px 0 0;margin-top:0}
 .body .ph{margin:30px 0 32px}
 
@@ -114,7 +114,7 @@ b{font-weight:700}
 .gap{margin-top:12px}
 .tog{display:inline-flex;margin:12px 0 0;border:1px solid var(--rule2)}
 .tog button{font:500 12.5px/1 var(--jp);padding:9px 12px;border:0;background:transparent;color:var(--ink);cursor:pointer}
-.tog button[aria-pressed=true]{background:var(--pk);color:#111316}
+.tog button[aria-pressed=true]{background:var(--pk);color:#130a2c}
 .chart{margin-top:10px}
 
 /* 外れた予言（年の物差し） */
@@ -150,7 +150,7 @@ b{font-weight:700}
 .pin .ctl{flex-wrap:wrap;gap:10px;margin:12px 0 0}
 .pin input[type=range]{flex:1 1 200px}
 .pin .ctl button{font:500 12.5px/1 var(--jp);padding:9px 12px;border:1px solid var(--rule2);background:transparent;color:var(--ink);cursor:pointer}
-.pin .ctl button[aria-pressed=true]{background:var(--pk);color:#111316}
+.pin .ctl button[aria-pressed=true]{background:var(--pk);color:#130a2c}
 .pin .out{margin:10px 0 0;font-size:14.5px;line-height:1.85;min-height:3.6em}
 .pin .out b{font-family:var(--num);color:var(--yl);font-size:1.1em}
 
@@ -208,16 +208,16 @@ b{font-weight:700}
 }
 /* 外枠：墨流しの代わりに、細い方眼の夜。紙面は罫で区切る */
 #sumi,.grain{display:none!important}
-html,body{background:#0b0c0e}
-body{background-image:linear-gradient(rgba(230,231,227,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(230,231,227,.035) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed}
-body>.page{box-shadow:0 0 0 1px rgba(230,231,227,.09)!important;border-radius:2px}
+html,body{background:#0b0520}
+body{background-image:linear-gradient(rgba(79,240,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(79,240,255,.06) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed}
+body>.page{box-shadow:0 0 0 1px rgba(255,62,200,.22)!important;border-radius:2px}
 
 /* 表紙：写真にHUDの留めと座標 */
 .cover .cv .pl::before{content:"";position:absolute;inset:12px;background:var(--corner);z-index:2;pointer-events:none}
 .cover .sign{top:26px;right:26px;padding:10px 8px 8px;border:1px solid var(--pk);gap:4px;align-items:center}
-.cover .sign small{display:block;margin-top:6px;padding-top:6px;border-top:1px solid rgba(200,255,46,.5);font:400 9px/1 var(--num);color:var(--pk);letter-spacing:.1em}
+.cover .sign small{display:block;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,62,200,.5);font:400 9px/1 var(--num);color:var(--pk);letter-spacing:.1em}
 .cover .coord{position:absolute;left:26px;bottom:22px;margin:0;display:flex;flex-direction:column;gap:2px;font:400 10px/1.4 var(--num);letter-spacing:.08em;color:var(--ink);z-index:3}
-.cover .coord span{background:rgba(17,19,22,.72);padding:1px 6px;width:max-content}
+.cover .coord span{background:rgba(19,10,44,.72);padding:1px 6px;width:max-content}
 .cover .ttl::before{content:"";display:block;height:7px;margin:0 0 26px;background:var(--ticks);border-bottom:1px solid var(--rule2)}
 
 /* 章の頭：目盛りのレールの上に、いまの章 */
@@ -283,3 +283,14 @@ body>.page{box-shadow:0 0 0 1px rgba(230,231,227,.09)!important;border-radius:2p
 .yogen .who{align-items:flex-start}
 .yogen .who .av{flex:none;width:34px;height:34px;object-fit:cover;outline:1px solid var(--rule2);outline-offset:2px;margin-right:2px}
 .yogen .who b{flex:1}
+
+/* ネオン（2026-12-16 RYOの参考画像に合わせて） */
+html,body{background-color:#0b0520!important}
+.cover h1 .y{color:var(--pk);text-shadow:0 0 18px rgba(255,62,200,.55),2px 0 0 rgba(79,240,255,.55)}
+.cover h1 .w{text-shadow:-1px 0 0 rgba(79,240,255,.35)}
+.cover .sign{color:var(--cy)!important;border-color:var(--cy)!important;box-shadow:0 0 14px rgba(79,240,255,.45),inset 0 0 10px rgba(79,240,255,.25)}
+.hd .no{color:var(--cy);text-shadow:0 0 8px rgba(79,240,255,.6)}
+.hd h2{text-shadow:1.5px 0 0 rgba(255,62,200,.45),-1.5px 0 0 rgba(79,240,255,.35)}
+.progress{background:linear-gradient(90deg,var(--pk),var(--cy));box-shadow:0 0 10px rgba(255,62,200,.7)}
+.ph .pl{box-shadow:0 0 0 1px rgba(255,62,200,.35),0 0 24px rgba(255,62,200,.18)}
+.ph figcaption::before{color:var(--cy)}

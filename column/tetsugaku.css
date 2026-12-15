@@ -1,0 +1,205 @@
+/* 教養の扉「哲学ってなに？」
+   モチーフは「答案用紙」。フランスの学校で使う方眼罫の紙（青い細罫と赤いマージン線）に、青いインクで書く。
+   先生の赤ペンは Klee One（ペン字に近い書体）で、答案の直しにだけ使う。
+   写真と絵は青インク1色で刷ったように紙の色へ落とし、箱で囲まず罫線と余白で組む。 */
+:root{
+  --paper:#f6f4ec;--ink:#1b2a5e;--txt:#22232a;--sub:#5f6270;--rule:#d7dde8;--rule2:#b8c6dc;
+  --red:#c8413a;--blue:#3a5aa8;
+  --hd:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --pen:"Klee One","Hiragino Maru Gothic ProN",var(--hd);
+  --jp:"Noto Sans JP",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--txt);font-family:var(--jp);font-size:16px;line-height:2;-webkit-text-size-adjust:100%}
+.page{background:var(--paper);max-width:780px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--rule2)}
+a:hover{text-decoration-color:var(--ink)}
+p{overflow-wrap:anywhere}
+h1,h2,h3,h4{font-family:var(--hd);font-feature-settings:"palt" 1;font-weight:700;color:var(--ink)}
+.w{display:inline-block}
+.progress{position:fixed;left:0;top:0;height:2px;width:0;z-index:50;background:var(--red)}
+
+/* 方眼罫（細い横罫 8px ごと、太めの横罫 32px ごと、縦罫 32px ごと）と赤いマージン線 */
+.seyes{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(90deg,transparent 47px,rgba(200,65,58,.75) 47px,rgba(200,65,58,.75) 48.5px,transparent 48.5px),
+    repeating-linear-gradient(180deg,transparent 0 31px,rgba(58,90,168,.32) 31px 32px),
+    repeating-linear-gradient(180deg,transparent 0 7px,rgba(58,90,168,.13) 7px 8px),
+    repeating-linear-gradient(90deg,transparent 0 31px,rgba(58,90,168,.13) 31px 32px);
+  background-position:0 0,0 0,0 0,16px 0;
+}
+
+/* 表紙：答案用紙の1枚目。上の角は、名前を隠して折る欄 */
+.cover{position:relative;padding:0 0 26px}
+.cover .flap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1.5px solid var(--ink);background:#eef0f2;clip-path:polygon(0 0,100% 0,100% 100%,22px 100%,0 calc(100% - 22px))}
+.cover .flap div{padding:12px 16px 10px 20px;border-right:1px solid var(--rule2);font:500 11px/1.6 var(--jp);letter-spacing:.1em;color:var(--sub)}
+.cover .flap div:last-child{border-right:0}
+.cover .flap b{display:block;font:500 15px/1.6 var(--pen);color:var(--ink);letter-spacing:.02em;margin-top:2px}
+.cover .sheet{padding:30px 22px 6px 62px;min-height:420px}
+.cover .kk{font:500 13px/2 var(--jp);letter-spacing:.16em;color:var(--red);margin:0 0 8px}
+.cover h1{font-size:clamp(42px,12.5vw,72px);line-height:1.18;letter-spacing:.01em;margin:0 0 6px}
+.cover .sub{font:700 clamp(18px,5vw,23px)/1.6 var(--hd);font-feature-settings:"palt" 1;color:var(--ink);margin:6px 0 0}
+.cover .art{margin:26px 0 0 -40px;position:relative}
+.cover .art img{width:100%;height:auto}
+.cover .note{position:absolute;right:6px;bottom:-14px;max-width:62%;transform:rotate(-2deg);font:500 15px/1.6 var(--pen);color:var(--red);background:var(--paper);padding:6px 10px 6px 12px;border-left:2px solid var(--red)}
+.cap{font:400 12px/1.75 var(--jp);color:var(--sub);padding:24px 22px 0 62px;margin:0}
+
+.dekwrap{padding:30px 22px 6px}
+.dek{font-size:16px;line-height:2.05;margin:0 0 1.1em}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font:400 12px/1.6 var(--jp);letter-spacing:.04em;color:var(--sub);margin:22px 0 0;padding-top:14px;border-top:1px solid var(--rule2)}
+
+/* もくじ：問題用紙の設問一覧 */
+.index{padding:40px 22px 6px}
+.index h2{font:500 12px/1 var(--jp);letter-spacing:.24em;margin:0 0 14px;color:var(--sub)}
+.index ol{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.index li a{display:grid;grid-template-columns:52px 1fr;gap:6px;padding:11px 0;border-bottom:1px solid var(--rule);text-decoration:none;line-height:1.6}
+.index .n{font:700 14px/1.7 var(--hd);color:var(--red);letter-spacing:.04em}
+.index b{font-weight:700;font-size:15px;font-family:var(--hd);font-feature-settings:"palt" 1;color:var(--ink)}
+
+/* 章 */
+.ch{padding:66px 22px 14px}
+.ch-h{margin:0 0 26px;padding:0 0 16px;border-bottom:1.5px solid var(--ink)}
+.ch-h .no{display:inline-block;font:700 15px/1 var(--hd);letter-spacing:.12em;color:var(--red);border:1.5px solid var(--red);padding:7px 10px 6px;margin:0 0 16px}
+.ch-h h2{font-size:clamp(25px,6.8vw,33px);line-height:1.45;margin:0;letter-spacing:.01em}
+.ch p{margin:0 0 1.25em}
+.ch h3{font-size:19px;line-height:1.6;margin:2.2em 0 .7em}
+.ch .s{font-size:13px;line-height:1.85;color:var(--sub)}
+em{font-style:normal;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(200,65,58,.55);text-decoration-thickness:2px;text-underline-offset:5px}
+
+/* 写真と絵 */
+.ph{margin:30px -22px 30px}
+.ph img{width:100%;height:auto}
+.ph figcaption{font:400 12px/1.75 var(--jp);color:var(--sub);padding:9px 22px 0}
+.ph .fn{font-family:var(--hd);font-weight:700;color:var(--ink);margin-right:.6em}
+.ph.half{margin-left:0;margin-right:0;display:grid;grid-template-columns:44% 1fr;gap:16px;align-items:end}
+.ph.half figcaption{padding:0}
+
+/* 引用 */
+.cite{margin:30px 0;padding:6px 0;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule2)}
+.cite p{font-family:var(--hd);font-feature-settings:"palt" 1;font-size:19px;line-height:1.9;margin:14px 0 8px;color:var(--ink)}
+.cite small{display:block;font:400 12px/1.7 var(--jp);color:var(--sub);margin:0 0 12px}
+
+/* バカロレアの問題用紙 */
+.sujet{margin:30px -22px;padding:22px 22px 20px 62px}
+.sujet .hd{font:500 11px/1.7 var(--jp);letter-spacing:.14em;color:var(--sub);margin:0 0 6px}
+.sujet ol{list-style:none;margin:0;padding:0}
+.sujet li{padding:8px 0 10px;line-height:1.8}
+.sujet li+li{border-top:1px dashed var(--rule2)}
+.sujet .fr{display:block;font:500 15px/1.6 var(--pen);color:var(--ink)}
+.sujet .ja{display:block;font:700 18px/1.65 var(--hd);font-feature-settings:"palt" 1;color:var(--txt);margin-top:2px}
+.sujet .k{display:block;font:400 12px/1.6 var(--jp);color:var(--sub);margin-top:2px}
+
+/* 訳語の変遷：赤ペンで「希」を消す */
+.yaku{margin:30px 0;padding:18px 0 14px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule2)}
+.yaku .row{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline;padding:8px 0}
+.yaku .row+.row{border-top:1px solid var(--rule)}
+.yaku .y{font:500 12px/1.6 var(--jp);color:var(--sub);letter-spacing:.04em}
+.yaku .wd{font:700 26px/1.4 var(--hd);font-feature-settings:"palt" 1;color:var(--ink)}
+.yaku .wd small{display:block;font:400 13px/1.7 var(--jp);color:var(--sub);margin-top:2px}
+.yaku .del{position:relative;color:var(--ink)}
+.yaku .del::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:2px;background:var(--red);transform:rotate(-12deg)}
+.yaku .gr{font-family:"Noto Serif",var(--hd);font-weight:500;letter-spacing:.02em}
+.yaku .pen{display:block;font:500 14px/1.5 var(--pen);color:var(--red);margin:2px 0 0}
+
+/* 答案と赤ペン（問答） */
+.copy{margin:30px -22px 30px;padding:20px 18px 18px 62px}
+.copy .q{font:700 17px/1.7 var(--hd);font-feature-settings:"palt" 1;color:var(--ink);margin:0 0 14px}
+.copy .q small{display:block;font:400 12px/1.6 var(--jp);color:var(--sub);margin-bottom:2px;letter-spacing:.08em}
+.copy .ans{position:relative;margin:0 0 4px;font:500 17px/32px var(--pen);color:var(--ink)}
+.copy .ans .tag{position:absolute;left:-46px;top:0;width:40px;text-align:center;font:500 12px/32px var(--jp);color:var(--red)}
+.copy .ans.x{text-decoration:line-through;text-decoration-color:rgba(200,65,58,.8);text-decoration-thickness:1.5px}
+.copy .red{margin:0 0 18px;padding-left:14px;border-left:2px solid var(--red);font:500 15px/1.75 var(--pen);color:var(--red)}
+.copy .red:last-child{margin-bottom:0}
+.copy .ok{display:inline-block;font:700 15px/1 var(--pen);color:var(--red);border:1.5px solid var(--red);border-radius:50%;padding:7px 8px;margin-right:8px;transform:rotate(-8deg)}
+
+/* 思考実験の投票 */
+.exp{margin:34px 0 10px;border-top:1.5px solid var(--ink)}
+.exp .hd{display:flex;justify-content:space-between;gap:10px;padding:10px 0 0;font:500 12px/1.6 var(--jp);color:var(--sub);letter-spacing:.06em}
+.exp h3{margin:.4em 0 .5em;font-size:21px}
+.exp .set{font-size:15.5px;line-height:1.95;margin:0 0 14px}
+.exp .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}
+.exp button.o{appearance:none;-webkit-appearance:none;font:700 15px/1.5 var(--hd);font-feature-settings:"palt" 1;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:2px;padding:12px 10px;cursor:pointer;text-align:center;min-height:48px}
+.exp button.o:hover{background:rgba(58,90,168,.06)}
+.exp button.o.on{background:var(--ink);color:var(--paper)}
+.exp .res{display:none;margin:16px 0 0}
+.exp.done .res{display:block}
+.exp .res p.lab{font:500 12px/1.6 var(--jp);color:var(--sub);margin:0 0 6px;letter-spacing:.04em}
+.bar{display:grid;grid-template-columns:7.2em 1fr 3em;gap:8px;align-items:center;font-size:13.5px;line-height:1.5;padding:5px 0}
+.bar .t{color:var(--txt)}
+.bar .g{height:12px;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 8px);position:relative}
+.bar .g i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue);transition:width .6s ease}
+.bar.me .t{font-weight:700;color:var(--red)}
+.bar.me .g i{background:var(--red)}
+.bar .v{font:700 14px/1 var(--hd);text-align:right;color:var(--ink)}
+.exp .why{font-size:14.5px;line-height:1.95;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed var(--rule2)}
+.exp-sum{margin:26px 0 0;padding:14px 0 0;border-top:1px solid var(--rule2);font-size:15px;line-height:1.95}
+.exp-sum[hidden]{display:none}
+
+/* 3つのものさし */
+.lens{margin:28px 0 30px;border-top:1.5px solid var(--ink)}
+.lens .case{font:500 16px/1.9 var(--pen);color:var(--ink);padding:14px 0 12px;margin:0;border-bottom:1px solid var(--rule2)}
+.lens dl{margin:0}
+.lens .r{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.lens dt{font:700 16px/1.6 var(--hd);color:var(--ink);font-feature-settings:"palt" 1}
+.lens dt small{display:block;font:400 12px/1.6 var(--jp);color:var(--sub);margin-top:2px}
+.lens dd{margin:0;font-size:15px;line-height:1.9}
+.lens dd b{display:block;font:500 15.5px/1.75 var(--pen);color:var(--red);margin-bottom:4px}
+
+/* 道具（小論文・面接で使う） */
+.tool{margin:26px 0 30px;padding:0}
+.tool h3{margin:0 0 .5em}
+.tool .before,.tool .after{margin:0;padding:10px 0 10px 14px;border-left:2px solid var(--rule2);font-size:15px;line-height:1.9}
+.tool .after{border-left-color:var(--red)}
+.tool .before small,.tool .after small{display:block;font:500 12px/1.6 var(--jp);color:var(--sub);letter-spacing:.06em}
+.tool .after small{color:var(--red)}
+
+/* 練習の問い */
+.renshu{list-style:none;margin:24px -22px 30px;padding:18px 18px 16px 62px;counter-reset:r}
+.renshu li{counter-increment:r;position:relative;font:500 17px/32px var(--pen);color:var(--ink);padding:0 0 8px}
+.renshu li::before{content:counter(r);position:absolute;left:-40px;top:0;width:28px;text-align:center;font:500 12px/32px var(--jp);color:var(--red)}
+.renshu li small{display:block;font:400 12px/1.6 var(--jp);color:var(--sub);margin-top:-2px}
+
+/* 本 */
+.books{margin:26px 0 10px;border-top:1.5px solid var(--ink)}
+.book{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.book .cv{width:96px}
+.book .cv img{width:96px;height:auto;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.book b{display:block;font:700 17px/1.55 var(--hd);color:var(--ink);font-feature-settings:"palt" 1}
+.book .au{display:block;font-size:12.5px;line-height:1.6;color:var(--sub);margin:2px 0 6px}
+.book p{font-size:14.5px;line-height:1.9;margin:0 0 8px}
+.book .am{display:inline-block;font:700 13px/1 var(--jp);color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--red);padding:4px 0}
+
+/* 結び */
+.ending{padding:48px 22px 40px 62px;margin-top:30px}
+.ending p{font-family:var(--hd);font-feature-settings:"palt" 1;font-size:17.5px;line-height:2.05;margin:0 0 1.2em;color:var(--ink)}
+.ending p:last-child{margin:0}
+
+/* 出典 */
+.sources{padding:46px 22px 20px;font-size:13px;line-height:1.85;color:var(--sub)}
+.sources h2{font-size:18px;margin:0 0 12px}
+.sources h3{font-size:15px;margin:22px 0 8px}
+.sources ol{padding-left:1.4em;margin:0}
+.sources li{margin:0 0 8px;overflow-wrap:anywhere}
+.sources a{color:var(--txt)}
+.backs{padding:6px 22px 30px}
+.btn.ghost{display:inline-block;font:700 14px/1 var(--jp);color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);padding:13px 16px}
+
+@media (max-width:420px){
+  .cover .sheet{padding-left:58px;padding-right:18px}
+  .ph.half{grid-template-columns:1fr}
+  .lens .r{grid-template-columns:1fr;gap:4px}
+  .bar{grid-template-columns:6.4em 1fr 2.8em}
+}
+@media (min-width:700px){
+  .ch,.dekwrap,.index,.sources{padding-left:48px;padding-right:48px}
+  .ending{padding-left:88px;padding-right:48px}
+  .ph,.copy,.sujet,.renshu{margin-left:-48px;margin-right:-48px}
+  .ph figcaption{padding-left:48px;padding-right:48px}
+  .copy,.sujet,.renshu{padding-left:88px;padding-right:48px}
+  .seyes{background-position:26px 0,0 0,0 0,42px 0}
+  .cover .sheet{padding-left:88px}
+  .cap{padding-left:88px}
+  .cover .art{max-width:600px}
+}

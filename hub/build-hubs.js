@@ -93,7 +93,7 @@ const foot = (name, P, M) => `${P ? authorOf(P, M || P) : author}
 <script src="/t.js?v=app2" defer></script>
 <script src="/tabbar.js?v=9kk4ai" defer></script>
 <script src="/kw/data.js?v=4" defer></script>
-<script src="/kw/cols.js?v=26" defer></script>
+<script src="/kw/cols.js?v=27" defer></script>
 <script src="/kw/colink.js?v=8" defer></script>
 <script src="/kw/inline.js?v=5" defer></script>
 </body>
@@ -413,6 +413,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 <p class="lead">国公立大学の学校推薦型選抜には、<mark>大学入学共通テストを課すものと、課さないもの</mark>があります。</p>
 <p>実施要項は、総合型選抜と学校推薦型選抜でも共通テストを使えるとしています。共通テストを課す推薦では、合格発表が共通テストの後になり、一般選抜の試験日の前日までのなるべく早い日に発表されます。共通テストを課さない推薦は、ほかの推薦と同じく12月1日から発表できます。</p>
 <p>2026年度、国立大学の入学者のうち学校推薦型選抜で入った人は12.8%でした。私立大学（37.8%）より少なく、募集人員も学部ごとに数人から数十人のことが多いので、<b>志望校の募集要項で、共通テストの有無と科目、推薦できる人数（高校ごとの上限）を早めに確かめる</b>ことが大切です。</p>
+<p>国公立14大学の「共通テストあり・なし」と合格発表の時期は → <a href="/kyotsu-suisen">共通テストありの推薦、なしの推薦</a></p>
 </section>
 
 <section class="ch" id="c5"><p class="no"><b>05</b>SCHEDULE &amp; NUMBERS</p><h2>出願は11月1日から。<br>入学者の、3人に1人。</h2>
@@ -776,9 +777,9 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 const TBL = (cols, rows) => `<div class="tw"><table class="stk"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>
 ${rows.map(([s, n, ...c]) => `<tr><th>${s ? `<a href="/daigaku/${s}">${n}</a>` : n}</th>${c.map((v, i) => v ? `<td data-l="${cols[i + 1]}">${v}</td>` : '<td data-l=""></td>').join('')}</tr>`).join('\n')}
 </tbody></table></div>`;
-const PAGE4 = ({ url, H, card, desc, kicker, sub, theme, colors, crumb, lead, sum, toc, body, FAQ, gift, src, about }) => {
+const PAGE4 = ({ url, H, card, desc, kicker, sub, theme, colors, crumb, lead, sum, toc, body, FAQ, gift, src, about, date = '2026-12-11' }) => {
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Article', '@id': B + url + '#article', headline: H, description: desc, url: B + url, mainEntityOfPage: B + url, inLanguage: 'ja', image: B + '/og/share/' + url.slice(1) + '.jpg', datePublished: '2026-12-11', dateModified: '2026-12-11', author: AUTHOR, publisher: PUB,
+    { '@type': 'Article', '@id': B + url + '#article', headline: H, description: desc, url: B + url, mainEntityOfPage: B + url, inLanguage: 'ja', image: B + '/og/share/' + url.slice(1) + '.jpg', datePublished: date, dateModified: date, author: AUTHOR, publisher: PUB,
       about: about.map(n => ({ '@type': 'Thing', name: n })), isPartOf: { '@type': 'WebPage', url: B + '/sogo' } },
     { '@type': 'FAQPage', '@id': B + url + '#faq', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     crumbLd([['トップ', '/'], ['総合型選抜とは', '/sogo'], [card]]) ] };
@@ -813,7 +814,7 @@ ${GIFT(gift)}
 
 ${SRCS(src)}
 `;
-  out[url.slice(1) + '.html'] = h + foot(card, '2026-12-11');
+  out[url.slice(1) + '.html'] = h + foot(card, date);
 };
 const SHELF = (t, ps) => `<div class="th"><h3>${t}</h3><ul class="shelf">
 ${ps.map(p => card(p)).join('')}
@@ -1279,7 +1280,8 @@ ${TBL(['見る数字', 'わかること', '例（大学の公表した数字か�
 <p>テストで選ぶ型、書類と面接で選ぶ型、課題や探究で選ぶ型があります。自分が戦える型を選びます。</p>
 <h3>3. 回数を増やす</h3>
 <p>併願できる入試や、帝京大学のように1年に何度も出せる入試を組み合わせると、1回あたりの倍率より合格の機会が増えます。→ <a href="/heigan">併願できる総合型選抜</a></p>
-${SHELF('あわせて読む', ['/heigan', '/hyotei-nashi', '/eiken', '/ochitara', '/sogo'])}
+<p>合格率の高い入試の例と、受かりやすい入試の5つの条件は → <a href="/ukariyasui">総合型選抜で受かりやすい大学は？</a></p>
+${SHELF('あわせて読む', ['/ukariyasui', '/heigan', '/hyotei-nashi', '/eiken', '/ochitara'])}
 </section>`,
     FAQ, gift: '帝京 経済学部 総合型', src: SRC_B });
 }
@@ -1362,6 +1364,302 @@ ${TBL(['大学', 'しくみ（2027年度）'], [
 ${SHELF('あわせて読む', ['/ryoho', '/bairitsu', '/heigan', '/suisen', '/calendar'])}
 </section>`,
     FAQ, gift: '立正 経済学部 総合型', src: SRC_O });
+}
+
+const SRC_K = [
+[
+"東京学芸大学 2027年度 入学者選抜要項",
+"https://www.u-gakugei.ac.jp/nyushi/upload/2027_tgu_nyusen_colored.pdf"
+],
+[
+"東京学芸大学 2027年度 学校推薦型選抜 学生募集要項",
+"https://www.u-gakugei.ac.jp/nyushi/upload/2027_tgu_suisen_appguide.pdf"
+],
+[
+"東京学芸大学 2027年度 総合型選抜 学生募集要項",
+"https://www.u-gakugei.ac.jp/nyushi/upload/2027_tgu_sougou_appguide.pdf"
+],
+[
+"2027年度 学校推薦型選抜 学生募集要項（群馬大学）",
+"https://www.gunma-u.ac.jp/wp-content/uploads/2026/09/2027suisen.pdf"
+],
+[
+"2027年度 学校推薦型選抜 学生募集要項（兵庫県立大学）",
+"https://www.u-hyogo.ac.jp/hyogoon/s_bosyuyoukou2027.pdf"
+],
+[
+"2027年度 入学者選抜方法等（兵庫県立大学）",
+"https://www.u-hyogo.ac.jp/hyogoon/senbatu2027.pdf"
+],
+[
+"令和9年度 学校推薦型選抜 学生募集要項（茨城大学）",
+"https://www.ibaraki.ac.jp/admission/uploads/2026/09/suisen2027.pdf"
+],
+[
+"令和9年度 入学者選抜要項（茨城大学）",
+"https://www.ibaraki.ac.jp/admission/uploads/2026/08/R9senbatuyoko.pdf"
+],
+[
+"令和9年度 学校推薦型選抜 学生募集要項（京都工芸繊維大学）",
+"https://ac.web.kit.ac.jp/02/nyushi/yoko/gakubu/R09_suisen_yoko.pdf"
+],
+[
+"2026年度入試情報（京都工芸繊維大学）",
+"https://ac.web.kit.ac.jp/02/nyushi/gakubu/2026nyushijoho.pdf"
+],
+[
+"2027年度 学校推薦型選抜 学生募集要項（北九州市立大学）",
+"https://www.kitakyu-u.ac.jp/uploads/01e1d44210d3cd9c36fa2bb273c92396.pdf"
+],
+[
+"2027年度 学校推薦型選抜 推薦要件の変更（北九州市立大学、2025年12月17日）",
+"https://www.kitakyu-u.ac.jp/uploads/bfbddd931c263373b21366a8ce3acd11_2.pdf"
+],
+[
+"2026年度 入試結果（北九州市立大学）",
+"https://www.kitakyu-u.ac.jp/uploads/a3e2b81c564d9259435407810c669cba.pdf"
+],
+[
+"令和9年度 経営学部 学校推薦型選抜 学生募集要項（神戸大学）",
+"https://b.kobe-u.ac.jp/wp-jp/wp-content/uploads/files/R9_SBA_Recommendation_Procedure.pdf"
+],
+[
+"令和9年度 国際人間科学部 学校推薦型選抜（グローバル文化学科）学生募集要項（神戸大学）",
+"https://www.fgh.kobe-u.ac.jp/system/files/2026-06/admission_2027_sogosuisen.pdf"
+],
+[
+"令和9年度 システム情報学部 学校推薦型選抜（女子枠）学生募集要項",
+"https://www.csi.kobe-u.ac.jp/exam/department/2026/files/r9_yoko_gakkosuisen.pdf"
+],
+[
+"令和9年度 医学部保健学科 作業療法学専攻 学校推薦型選抜 学生募集要項（神戸大学）",
+"https://www.ams.kobe-u.ac.jp/applicant/img/R9_OT_recommendation.pdf"
+],
+[
+"2027年度「志」特別選抜 学生募集要項（神戸大学）",
+"https://www.office.kobe-u.ac.jp/stdnt-examinavi/wp-content/uploads/2026/06/2027kokorozashi_bosyuyoukou.pdf"
+],
+[
+"名古屋大学 令和9年度 学校推薦型選抜 学生募集要項",
+"https://www.nagoya-u.ac.jp/admissions/exam/upload/R9_application_guide_sui.pdf"
+],
+[
+"名古屋大学 令和9年度 入学者選抜要項",
+"https://www.nagoya-u.ac.jp/admissions/exam/upload/r9_senbatsuyoko.pdf"
+],
+[
+"令和9年度 学校推薦型選抜 学生募集要項（岡山大学）",
+"https://www.okayama-u.ac.jp/user/st/nyushika/2027/pdf/bosyuyoko/suisen2027.pdf"
+],
+[
+"大阪公立大学 2027年度 学校推薦型選抜 学生募集要項",
+"https://www.omu.ac.jp/admissions/assets/6_SR2027.pdf"
+],
+[
+"大阪公立大学 2027年度 工学部 総合型選抜 学生募集要項",
+"https://www.omu.ac.jp/admissions/assets/3_Sougou_Engineering2027.pdf"
+],
+[
+"令和9年度 学生募集要項 総合型選抜・学校推薦型選抜（信州大学）",
+"https://www.shinshu-u.ac.jp/ad_portal/selection/uploads/R09gakuseiboshuyoko_sougousuisen.pdf"
+],
+[
+"令和9年度 入学者選抜要項（信州大学）",
+"https://www.shinshu-u.ac.jp/ad_portal/selection/uploads/R09senbatsuyoukou.pdf"
+],
+[
+"令和9年度 学校推薦型選抜 学生募集要項（静岡大学）",
+"https://www.shizuoka.ac.jp/nyushi/guide/boshu/document/09_yoko_suisen_3.pdf"
+],
+[
+"東京都立大学 令和9年度 一般推薦入試 学生募集要項",
+"https://www.tmu.ac.jp/assets/files/download/entrance/guide/2026/2027_sis_bosyuuyoukou.pdf"
+],
+[
+"東京都立大学 令和9年度 入学者選抜要項",
+"https://www.tmu.ac.jp/assets/files/download/entrance/guide/2026/2027_is_sennbatsuyoukou.pdf"
+],
+[
+"東京外国語大学 2027年度 学校推薦型選抜 学生募集要項",
+"https://www.tufs.ac.jp/documents/admission/guideline/01_2027_suisen_yoko_rev.pdf"
+]
+];
+const SRC_U = [
+  ['2026年度入試結果（帝京大学）', 'https://www.teikyo-u.ac.jp/application/files/2517/8027/6619/nyushikekka_2026.pdf'],
+  ['2025年度入試結果（帝京大学）', 'https://www.teikyo-u.ac.jp/application/files/7617/4882/6534/nyushikekka_2025.pdf'],
+  ['入学試験要項2027（帝京大学・帝京大学短期大学）', 'https://www.teikyo-u.ac.jp/application/files/4017/8409/4615/01_2027.pdf'],
+  ['2026年度 入試結果（東洋大学）', 'https://www.toyo.ac.jp/nyushi/content/dam/toyowebstyle/admission/past-exam/toyo2026-nyushikekka.pdf'],
+  ['入試実績（2026年度）（国際教養大学）', 'https://web.aiu.ac.jp/wp-content/uploads/2026/09/2026_ug.pdf'],
+  ['2026年度 学生募集要項（特別選抜試験）（国際教養大学）', 'https://admission.aiu.ac.jp/wp/wp-content/uploads/2025/07/2026-Special-Selection_Boshuyoko.pdf'],
+  ['国際教養学部 入試データ（早稲田大学）', 'https://www.waseda.jp/fire/sils/applicants/data/'],
+  ['2027年度 AO入学試験要項（4月入学・国内選考）（早稲田大学）', 'https://www.waseda.jp/fire/sils/assets/uploads/2026/06/2027_SILS_ApplicationGuide_Domestic.pdf'],
+  ['総合型選抜（立正大学入試サイト）', 'https://admissions.ris.ac.jp/examination/undergraduate/sogo/index.html'],
+  ['2027年度 商学部 外国語能力特別入学試験 入学試験要項（中央大学）', 'https://www.chuo-u.ac.jp/common_d/connect/admission/2027/special/5_1.pdf'],
+];
+
+/* ================= /ukariyasui 総合型選抜で受かりやすい大学は？ ================= */
+{
+  const FAQ = [
+    ['総合型選抜で受かりやすい大学はどこですか？', 'どの大学が受かりやすいかを一つに決める公式の数字はありません。大学が公表しているのは志願者数・受験者数・合格者数です。たとえば帝京大学の2026年度の総合型選抜では、視能矯正学科は受けた人の72%、法律学科は60%が合格しました。ただし学科や年で大きく変わり、出願条件や志願者の層も違うので、数字だけで決めないことが大切です。'],
+    ['合格率とは何ですか？', '受験者（または志願者）のうち、合格した人の割合です。倍率の逆数で、倍率2倍なら合格率は50%です。このページでは、大学が受験者数を出している場合は受験者で、出していない場合は志願者で計算しています。'],
+    ['受かりやすい大学ランキングはありますか？', 'このページでは順位をつけていません。合格率は学科・年度・数え方で大きく変わり、出願条件や専願かどうかも違うので、同じ物差しで並べられないからです。'],
+    ['受かりやすい入試を探すには、どうすればいいですか？', '募集人員が大きい、評定や資格の条件がない、併願できる・1年に何度も出せる、自分の得意なもので選んでくれる、という条件を満たす入試を探します。そのうえで、学びたい学科かどうかを最後に必ず確かめます。'],
+  ];
+  const pct = (a, b) => Math.round(b / a * 100) + '%';
+  PAGE4({ url: '/ukariyasui', H: '総合型選抜で受かりやすい大学は？｜公式の合格率と、「受かりやすい入試」の5つの条件', card: '総合型選抜で受かりやすい大学は？', crumb: '受かりやすい大学は？',
+    desc: '総合型選抜で受かりやすい大学はどこか。大学が公表した入試結果から合格率の高い入試を並べ（帝京・東洋など）、募集人員・出願条件・併願・回数・選び方の「受かりやすい入試の5つの条件」と、受かりやすさで選ぶときの落とし穴をまとめました。順位はつけていません。',
+    kicker: '倍率と入試結果', sub: '公式の合格率と、「受かりやすい入試」の5つの条件', theme: '#e0457b', colors: ['#e0457b', '#ffd36b', '#4f6bff', '#8ff0d4'], date: '2026-12-15',
+    about: ['総合型選抜', '合格率', '倍率'],
+    lead: '「総合型選抜で、受かりやすい大学はどこ？」。いちばん多く検索されている問いの一つです。答えを先に言うと、<mark>どこでも受かりやすい大学はありませんが、受かりやすい入試の条件はあります</mark>。大学が公表した入試結果の数字と、要項の決まりから整理しました。順位はつけていません。',
+    sum: ['「受かりやすい大学」を決める公式の数字はない。大学が出すのは<b>志願者・受験者・合格者の人数</b>。',
+      '公式の入試結果では、<b>受けた人の半分以上が合格した学科</b>もある（帝京大学 視能矯正学科72%、法律学科60%、2026年度）。',
+      '受かりやすい入試の条件は5つ。<b>募集が大きい、条件がない、何度も出せる、得意で選ばれる、合格者が募集より多い</b>。',
+      '合格率は<b>1年で大きく動く</b>。人数の少ない学科は、1人の差で数字が変わる。',
+      '最後は<b>学びたい学科か</b>で決める。そうでないと、志望理由書が書けない。'],
+    toc: [['c1', '「受かりやすい」は、何で測る？'], ['c2', '公式の数字で見る、合格率の高い入試'], ['c3', '受かりやすい入試の、5つの条件'], ['c4', '「受かりやすさ」で選ぶときの落とし穴'], ['c5', '自分にとっての「受かりやすい」を探す'], ['faq', 'よくある質問']],
+    body: `<section class="ch" id="c1"><p class="no"><b>01</b>MEASURE</p><h2>「受かりやすい」は、<br>何で測る？</h2>
+<p class="lead">受かりやすさを表す数字は2つあります。どちらも、大学が公表した人数から計算します。</p>
+<div class="tw"><table class="vs"><thead><tr><th>数字</th><th>計算</th><th>読み方</th></tr></thead><tbody>
+<tr><td>倍率</td><td>受験者数（または志願者数）÷ 合格者数</td><td>何人に1人が受かるか。2倍なら2人に1人</td></tr>
+<tr><td>合格率</td><td>合格者数 ÷ 受験者数（または志願者数）</td><td>受けた人のうち何%が受かるか。倍率2倍なら50%</td></tr>
+</tbody></table></div>
+<p>倍率の数え方のちがいは → <a href="/bairitsu">総合型選抜の倍率一覧</a>。このページでは、より直感的な<mark>合格率</mark>で見ていきます。</p>
+</section>
+
+<section class="ch" id="c2"><p class="no"><b>02</b>DATA</p><h2>公式の数字で見る、<br>合格率の高い入試。</h2>
+<p class="lead">大学が公表した入試結果から、<mark>受けた人（または出した人）の半分以上が合格した入試</mark>の例です。順位ではなく、大学・学科の順に並べています。</p>
+${TBL(['大学', '学科・入試', '年度', '人数', '合格率'], [
+  ['teikyo-sougou', '帝京大学', '経済学部 国際経済学科（総合型）', '2026', '受験185→合格122人', pct(185, 122)],
+  ['teikyo-sougou', '帝京大学', '経済学部 地域経済学科（総合型）', '2026', '受験130→合格83人', pct(130, 83)],
+  ['teikyo-sougou', '帝京大学', '法学部 法律学科（総合型）', '2026', '受験347→合格209人', pct(347, 209)],
+  ['teikyo-sougou', '帝京大学', '法学部 政治学科（総合型）', '2026', '受験176→合格98人', pct(176, 98)],
+  ['teikyo-sougou', '帝京大学', '外国語学部 国際日本学科（総合型）', '2026', '受験62→合格39人', pct(62, 39)],
+  ['teikyo-sougou', '帝京大学', '医療技術学部 視能矯正学科（総合型）', '2026', '受験222→合格159人', pct(222, 159)],
+  ['teikyo-sougou', '帝京大学', '医療技術学部 柔道整復学科（総合型）', '2026', '受験100→合格68人', pct(100, 68)],
+  ['toyo-sougou', '東洋大学', '基礎学力テスト型 第2部（6学部）', '2026', '志願369→合格279人', pct(369, 279)],
+  ['toyo-sougou', '東洋大学', '自己推薦 福祉社会デザイン学部 人間環境デザイン学科', '2026', '志願42→合格30人', pct(42, 30)],
+  ['toyo-sougou', '東洋大学', '自己推薦 福祉社会デザイン学部 社会福祉学科', '2026', '志願78→合格42人', pct(78, 42)],
+])}
+<p class="small">帝京大学は合格者数÷受験者数、東洋大学は受験者数が公表されていないため志願者数で計算しました。年度は入学する年度で、2026年度は2025年に行われた入試です。</p>
+<p>同じ学科でも、年によって数字は動きます。帝京大学の視能矯正学科は、2025年度は倍率2.3倍（合格率およそ43%）、2026年度は1.4倍（72%）でした。<mark>去年の合格率は、今年の合格率ではありません</mark>。</p>
+</section>
+
+<section class="ch" id="c3"><p class="no"><b>03</b>5 CONDITIONS</p><h2>受かりやすい入試の、<br>5つの条件。</h2>
+<p class="lead">合格率の数字は毎年動きます。動きにくいのは、<mark>入試のしくみ</mark>のほうです。</p>
+${TBL(['条件', 'なぜ受かりやすいか', '例（要項・入試結果から）'], [
+  ['', '1. 募集が大きい', '合格者の数そのものが多い', '帝京大学 経済学科・経営学科は総合型の募集が各137名（2027年度）。東洋大学の基礎学力テスト型は2026年度に4,370人が合格'],
+  ['', '2. 評定や資格の条件がない', '出せる人が多く、評定で門前払いされない', '帝京大学は評定を出願基準にしていない（2027年度）。→ <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a>'],
+  ['', '3. 併願できる・何度も出せる', '1回の結果に賭けなくていい', '帝京大学はⅠ期・Ⅱ期・Ⅲ期の3回、立正大学の探究実践型は前期・中期・後期。→ <a href="/heigan">併願できる総合型選抜</a>'],
+  ['', '4. 自分の得意で選ばれる', '苦手なもので比べられない', 'テストで選ぶ型（東洋大学 基礎学力テスト型）、書類と面接で選ぶ型、課題や探究で選ぶ型がある'],
+  ['', '5. 合格者が募集人員より多い', '枠が見た目より広い', '国際教養大学は募集10名に合格17名、早稲田大学 国際教養学部のAOは募集100名に合格150名（2026年度）'],
+])}
+</section>
+
+<section class="ch" id="c4"><p class="no"><b>04</b>TRAPS</p><h2>「受かりやすさ」で<br>選ぶときの落とし穴。</h2>
+<p class="lead">合格率の高さだけで出願先を決めると、かえって受からなくなることがあります。</p>
+<h3>1. 学びたくない学科だと、志望理由書が書けない</h3>
+<p>総合型選抜は「なぜこの学科なのか」を書類と面接で問われる入試です。合格率で選んだ学科では、その理由が薄くなります。→ <a href="/gokui/shibou">志望理由書の極意</a></p>
+<h3>2. 合格者がいても、基準に届かなければ通らない</h3>
+<p>中央大学 商学部の英語運用能力特別入学試験では、会計学科と金融学科で2年続けて合格者が出ていません。志願者が少ない＝入りやすい、ではありません。</p>
+<h3>3. 専願の入試は、合格したら行くしかない</h3>
+<p>専願の入試に受かると、ほかの入試は受けられなくなります。「受かりやすいから」で専願に出すのは、いちばん後悔しやすい選び方です。</p>
+</section>
+
+<section class="ch" id="c5"><p class="no"><b>05</b>FOR YOU</p><h2>自分にとっての<br>「受かりやすい」を探す。</h2>
+<p class="lead">受かりやすい入試は、人によって違います。<mark>自分の強みで勝負でき、弱みが問われない入試</mark>が、その人にとっての受かりやすい入試です。</p>
+<h3>1. 学びたい学部・学科を、先に決める</h3>
+<p>決まっていなければ、学部の中身から調べます。→ <a href="/shindan">学部診断</a></p>
+<h3>2. その学科がある大学の、入試のしくみを並べる</h3>
+<p>募集人員、評定や資格の条件、専願か併願か、何で選ぶか、何回出せるかを表にします。→ <a href="/daigaku/">大学別の攻略法</a></p>
+<h3>3. 最後に、去年の数字を見る</h3>
+<p>合格率や倍率は、しくみを比べたあとの参考にします。→ <a href="/bairitsu">総合型選抜の倍率一覧</a></p>
+${SHELF('あわせて読む', ['/bairitsu', '/hyotei-nashi', '/heigan', '/ochitara', '/sogo'])}
+</section>`,
+    FAQ, gift: '帝京 経済学部 総合型', src: SRC_U });
+}
+
+/* ================= /kyotsu-suisen 共通テストありの推薦・なしの推薦 ================= */
+{
+  const FAQ = [
+    ['国公立大学の推薦に、共通テストは必要ですか？', '大学・学部によります。茨城大学・北九州市立大学・東京学芸大学・東京外国語大学の推薦は共通テストを課しません。京都工芸繊維大学の推薦はすべて課し、名古屋大学は文学部以外で課します。岡山大学や信州大学のように、課さない「Ⅰ」と課す「Ⅱ」を分けている大学もあります（2027年度）。'],
+    ['共通テストありの推薦は、いつ合格がわかりますか？', '多くは2月10日です（京都工芸繊維大学・名古屋大学・神戸大学・岡山大学Ⅱ・信州大学Ⅱ・群馬大学など、2027年度）。共通テストを課さない推薦は、12月に合格が決まるものが多くあります。'],
+    ['共通テストに出願していなくても、共通テストありの推薦に出せますか？', '出せません。共通テストを課す推薦は、共通テストを受けていることが前提です。2027年度入試の共通テストの出願期間は2026年9月15日〜10月2日、試験は2027年1月16日・17日でした。'],
+    ['共通テストなしの推薦で落ちたら、ありの推薦に出せますか？', '大学によっては出せます。岡山大学の経済学部は、推薦Ⅰで不合格になった人も推薦Ⅱに出願でき、信州大学の経法・農・繊維学部も、Ⅰで不合格なら同じ学科・コースのⅡに出願できます（2027年度）。'],
+  ];
+  PAGE4({ url: '/kyotsu-suisen', H: '共通テストありの推薦・なしの推薦｜国公立大学の学校推薦型選抜14大学の一覧と、日程・準備のちがい', card: '共通テストありの推薦、なしの推薦', crumb: '共通テストありの推薦',
+    desc: '国公立大学の学校推薦型選抜は、大学入学共通テストを課すかどうかで日程も準備も変わります。名古屋・神戸・岡山・信州・静岡・京都工芸繊維など14大学の「共通テストあり・なし」を2027年度の募集要項から一覧にし、合格発表の時期、出願の時期、点数の使われ方をまとめました。',
+    kicker: '学校推薦型選抜', sub: '国公立14大学の一覧と、日程・準備のちがい', theme: '#1f8a70', colors: ['#1f8a70', '#ffd36b', '#5a6cff', '#ff9bb8'], date: '2026-12-15',
+    about: ['学校推薦型選抜', '大学入学共通テスト', '国公立大学'],
+    lead: '国公立大学の推薦には、<b>共通テストを受けなくていい推薦</b>と、<b>共通テストの点で合否が決まる推薦</b>があります。どちらかで、<mark>合格がわかる時期も、夏から何を勉強するかも変わります</mark>。2027年度の募集要項から、14大学を一覧にしました。',
+    sum: ['国公立の推薦は<b>共通テストを課すか課さないか</b>で分かれる。同じ大学の中でも学部で違う。',
+      '共通テストなしは<b>12月</b>、ありは多くが<b>2月10日</b>に合格が決まる（2027年度）。',
+      'ありの推薦には、<b>共通テストのあと1月に出願</b>するもの（京都工芸繊維・名古屋・静岡など）と、11月に出願するもの（神戸・群馬など）がある。',
+      'ありの推薦に出すには<b>共通テストの出願</b>が必要（2027年度は2026年9月15日〜10月2日）。指定科目を受けていないと合格できない。',
+      '岡山・信州のように、<b>なしで落ちても、ありに出し直せる</b>大学がある。'],
+    toc: [['c1', 'あり・なしで、何が変わる？'], ['c2', '国公立14大学の一覧'], ['c3', 'ありの推薦の、点数の使われ方'], ['c4', 'なしで落ちても、ありがある'], ['c5', 'どちらを目指すか'], ['faq', 'よくある質問']],
+    body: `<section class="ch" id="c1"><p class="no"><b>01</b>DIFFERENCE</p><h2>あり・なしで、<br>何が変わる？</h2>
+<p class="lead">同じ「学校推薦型選抜」でも、共通テストを課すかどうかで、<mark>入試の性格がまるで違います</mark>。</p>
+<div class="tw"><table class="vs"><thead><tr><th></th><th>共通テストなし</th><th>共通テストあり</th></tr></thead><tbody>
+<tr><td>合否を決めるもの</td><td>書類・小論文・面接・口頭試問など</td><td>共通テスト＋書類（面接をする大学もある）</td></tr>
+<tr><td>合格がわかる時期</td><td>12月が多い</td><td>2月10日が多い</td></tr>
+<tr><td>出願の時期</td><td>11月</td><td>11月、または共通テストのあとの1月</td></tr>
+<tr><td>夏からの勉強</td><td>小論文・面接・志望理由書</td><td>共通テストの勉強が中心。書類も手を抜けない</td></tr>
+</tbody></table></div>
+<p>推薦そのものの仕組みは → <a href="/suisen">学校推薦型選抜とは</a></p>
+</section>
+
+<section class="ch" id="c2"><p class="no"><b>02</b>LIST</p><h2>国公立14大学の、<br>一覧。</h2>
+<p class="lead">このサイトの大学別ページで、2027年度の募集要項から確かめた内容です。</p>
+${TBL(['大学', '共通テストなし', '共通テストあり'], [
+  ['ibaraki-suisen', '茨城大学', 'すべて（5学部・293人）', '—'],
+  ['gunma-suisen', '群馬大学', '情報・理工・共同教育（数学専攻以外）。発表12月7日', '医学部、共同教育学部 数学専攻。発表2月10日'],
+  ['nagoya-suisen', '名古屋大学', '文学部。発表12月9日', 'ほかの全学部。出願1月19日〜22日、発表2月10日'],
+  ['kit-suisen', '京都工芸繊維大学', '—', 'すべて。面接なし。出願1月20日〜27日、発表2月10日'],
+  ['kobe-suisen', '神戸大学', '—（「志」特別選抜は総合型で、共通テストなし）', '確認できた経営・グローバル文化・システム情報（女子枠）・作業療法。発表2月10日'],
+  ['okayama-suisen', '岡山大学', 'Ⅰ：教育・経済・理（生物）・工・農。発表12月21日', 'Ⅱ：教育・経済・歯。発表2月10日'],
+  ['omu-suisen', '大阪公立大学', '環境社会システム・教育福祉・工学部 応用化学。発表12月4日', '経済・商・心理など。経済・心理は2月9日に合格決定'],
+  ['kitakyu-suisen', '北九州市立大学', 'すべて（453人）', '—'],
+  ['shinshu-suisen', '信州大学', 'Ⅰ：教育・経法・工・農・繊維。発表12月3日', 'Ⅱ：教育・理（数学）・医（保健）・経法・農・繊維。発表2月10日'],
+  ['shizuoka-suisen', '静岡大学', '教育学部の17人だけ', '302人。人文社会は11月出願、ほかは1月25日〜29日出願'],
+  ['gakugei-suisen', '東京学芸大学', 'すべて（推薦134名）', '—'],
+  ['tufs-suisen', '東京外国語大学', 'すべて（共通テスト免除）', '—'],
+  ['tmu-suisen', '東京都立大学', '多くの学科。発表12月14日', '人間社会学科（発表2月10日）。人文・看護などは受験が必要だが点数は使わない'],
+  ['hyogo-suisen', '兵庫県立大学', 'ほとんどの学部（11月出願）', '工学部の1月出願（ネット登録1月18日〜22日）。発表2月10日'],
+])}
+<p class="small">並びは順位ではありません。学部・学科ごとの条件（評定、1校から推薦できる人数、科目）は、各大学のページと募集要項で確かめてください。</p>
+</section>
+
+<section class="ch" id="c3"><p class="no"><b>03</b>HOW SCORED</p><h2>ありの推薦の、<br>点数の使われ方。</h2>
+<p class="lead">「共通テストあり」でも、<mark>点数の重さは大学によって大きく違います</mark>。</p>
+${TBL(['大学', '共通テストの使われ方（2027年度）'], [
+  ['kobe-suisen', '神戸大学 経営学部', '共通テスト950点＋書類100点。共通テストがほぼすべて'],
+  ['kit-suisen', '京都工芸繊維大学', '面接・小論文なし。共通テストと出願書類（志望理由書・推薦書・調査書）で判定'],
+  ['nagoya-suisen', '名古屋大学（文学部以外）', '共通テストと書類で1次、2月8日に面接などの2次'],
+  ['shinshu-suisen', '信州大学Ⅱ', '共通テストと面接・書類。指定の科目を受けていないと合格にならない'],
+  ['tmu-suisen', '東京都立大学 人文学科・看護学科など', '共通テストの受験が必要だが、点数は合否に使わない'],
+])}
+<p>出願する前に、<b>何教科何科目が必要か</b>と、<b>共通テストと書類・面接の配点</b>を要項で確かめます。共通テストに出願していなければ、ありの推薦には出せません（2027年度入試の出願は2026年9月15日〜10月2日でした）。</p>
+</section>
+
+<section class="ch" id="c4"><p class="no"><b>04</b>SECOND CHANCE</p><h2>なしで落ちても、<br>ありがある。</h2>
+<p class="lead">共通テストなしの推薦は12月、ありの推薦は2月に決まります。この時間差で、<mark>同じ大学にもう一度挑める</mark>ことがあります。</p>
+<ul class="pts">
+<li><b>岡山大学</b>：経済学部は、推薦Ⅰで不合格になった人も推薦Ⅱに出願できる（2027年度）。</li>
+<li><b>信州大学</b>：経法・農・繊維学部は、推薦Ⅰで不合格でも、同じ学科・コースの推薦Ⅱに出願できる。経法学部のⅡは出願が12月17日〜22日で、Ⅰの結果（12月3日）を見てから出せる。</li>
+</ul>
+<p>国公立の推薦は、多くが「合格したら必ず入学する」ことが出願の条件です。どの推薦に、どの順番で出すかは、本命の大学から逆算して決めます。→ <a href="/ochitara">総合型選抜に落ちたら、次にやること</a></p>
+</section>
+
+<section class="ch" id="c5"><p class="no"><b>05</b>WHICH</p><h2>どちらを、<br>目指すか。</h2>
+<p class="lead">選び方の目安です。</p>
+<h3>共通テストなしが向く人</h3>
+<p>評定の条件を満たしていて、小論文や面接、志望理由書で勝負したい人。12月に結果が出るので、そのあと一般選抜に切り替える時間もあります。→ <a href="/giho/hyotei">評定平均の上げ方</a></p>
+<h3>共通テストありが向く人</h3>
+<p>一般選抜の勉強を続けていて、共通テストで点が取れる人。推薦の書類と面接が、一般選抜にはない上乗せのチャンスになります。</p>
+<p>どちらの推薦も、高校の校内選考を通る必要があります。→ <a href="/shiteiko">指定校推薦と公募推薦の違い</a></p>
+${SHELF('あわせて読む', ['/suisen', '/shiteiko', '/ryoho', '/ochitara', '/giho/hyotei'])}
+</section>`,
+    FAQ, gift: '岡山 経済学部 学校推薦型Ⅱ', src: SRC_K });
 }
 
 for (const [f, html] of Object.entries(out)) fs.writeFileSync(path.join(ROOT, f), html);

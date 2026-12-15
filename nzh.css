@@ -109,3 +109,10 @@
 .nza-k{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif!important;letter-spacing:.24em!important}
 .nza p:not(.nza-k):not(.nza-d){font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
 .nza a:active{transform:scale(.97)}
+
+/* 表紙が広がって記事になる（2026-12-16 RYO「全部、採用」）：各ページの表紙の箱に名前をつけ、押した表紙の絵（/nzx.js が名前をつける）からここへ広がる。
+   1ページに1つだけ。表紙の中や「次に読むなら」などの .cover には付けない */
+:is(body,.page,main,main.page,.wrap,.page>main)>:is(section,header,div).cover:not(.cover .cover),main.page>section.st:first-of-type,main.wrap>section.p.hero{view-transition-name:nzcover}
+::view-transition-group(nzcover){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(nzcover),::view-transition-new(nzcover){height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

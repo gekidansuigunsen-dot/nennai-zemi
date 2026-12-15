@@ -1,0 +1,165 @@
+/* 受験生の5つの段階（知る・選ぶ・書く・話す・深める・もらう・相談する）で切ったトップ（2026-12-12 試作）
+   部品は既存のまま：粒子グラデのタイル（.tile c1〜c4）・明朝の見出し・白いすりガラスの紙 */
+
+/* ① ヒーロー：コピーの下に LINE の CTA を1つだけ */
+.hm-cta{grid-column:1/-1;margin:2px 0 0;padding-top:18px;border-top:1px solid rgba(20,23,31,.1);text-align:center}
+.hm-cta .bigbtn{margin:0 0 8px;font-size:.98rem;letter-spacing:.08em}
+.hm-cta small{display:block;font-size:.7rem;letter-spacing:.04em;color:var(--ink-2)}
+
+/* ② いま、どの段階？ */
+.hm-stq{padding-bottom:22px}
+.hm-stq h2{margin-bottom:10px}
+.hm-stq p{margin:0;font-size:.8rem;line-height:1.9;color:var(--ink-2)}
+.st-tl{margin-top:14px}
+.st-t .t-head{display:block;padding:34px 22px 0;color:#fff;text-decoration:none}
+.st-t .pg{width:min(36vw,150px);margin-bottom:16px}
+.st-t h2{font-size:clamp(1.7rem,7.6vw,2.3rem)}
+.st-t .t-go{width:46px;height:46px;margin-top:18px}
+.st-ls{list-style:none;max-width:460px;margin:0 auto;padding:22px 18px 26px;text-align:left}
+.st-ls li{margin:0 0 8px}
+.st-ls li:last-child{margin:0}
+.st-ls a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:.86rem;font-weight:600;line-height:1.55;letter-spacing:.02em}
+.st-ls a::after{content:"";flex:none;width:7px;height:7px;border-top:1.6px solid #fff;border-right:1.6px solid #fff;transform:rotate(45deg)}
+.st-ls a:hover,.st-ls a:active{background:rgba(255,255,255,.32)}
+.pg-pen{animation:pgPen 3.2s ease-in-out infinite;transform-origin:100px 140px}
+@keyframes pgPen{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg) translate(-4px,2px)}}
+
+/* ③ いま読まれている記事は3本 */
+
+/* ④ 運営者と、無料特典 */
+.hm-gk{display:flex;justify-content:center;align-items:baseline;gap:10px;margin:30px 0 0;padding-top:24px;border-top:1px solid rgba(20,23,31,.1);font-family:var(--f-min);font-size:1rem;font-weight:600;letter-spacing:.12em;color:var(--ink)}
+.hm-gk span{font-family:var(--f-lat);font-style:italic;font-weight:400;font-size:1.4rem;color:#5a3df0}
+.hm-me .hm-gl{margin:14px 0 18px}
+.hm-me .hm-gl b{font-size:.94rem}
+.hm-me .bigbtn.ln{margin:0 0 4px}
+
+/* 段階のタブの見出し（同じ粒子グラデの面を小さく） */
+.st-hd{margin:14px 12px 12px;padding:34px 22px 30px}
+.st-hd h2{font-size:clamp(1.6rem,7.2vw,2.2rem)}
+.st-fd .fi:first-child{border-top:0}
+.st-jj{margin:10px -14px 0}
+.st-jj .tile{margin:0}
+.st-dict{margin-top:24px;padding-top:6px;border-top:1px solid rgba(20,23,31,.1)}
+
+/* メニューとフッター：同じ5つを同じ順・同じ名前で */
+.mnu-i b i{font-family:var(--f-lat);font-style:italic;font-weight:400;font-size:1.1rem;margin-right:10px;color:#5a3df0}
+.nzst{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;max-width:1080px;margin:36px auto 0;padding:0 18px;font:600 13px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif;letter-spacing:.04em}
+.nzst a{color:inherit}
+.nzst a+a::before{content:"／";margin:0 .5em;opacity:.45}
+
+@media (min-width:600px){.st-tl{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){
+  .st-hd{margin:0 0 20px;padding:48px 40px 42px}
+  .st-t .t-head{padding-top:42px}
+  .hm-cta .bigbtn{max-width:420px;margin:0 auto 8px}
+}
+/* 「無料特典・相談」は7文字。せまいiPhoneでも1行に収める */
+@media (max-width:389px){.tabbar button{letter-spacing:-.04em}}
+
+/* 無料特典・相談のページ（Z会の高校生向けLPの流れを参考に：誰向け→実績→なぜ→特典→3ステップ→CTA→声→質問→CTA） */
+.tk-to{margin:0 0 12px;text-align:center;font-family:var(--f-min);font-size:.92rem;font-weight:600;letter-spacing:.08em;color:var(--ink)}
+.lp-jk{margin:28px 0 6px;padding:24px 0 4px;border-top:1px solid rgba(20,23,31,.12);text-align:center}
+.lp-jh{margin:0 0 16px;font-family:var(--f-min);font-size:.95rem;letter-spacing:.06em;color:var(--ink-2)}
+.lp-jh b{color:var(--ink)}
+.lp-num{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lp-num div{padding:4px 6px}
+.lp-num b{display:block;white-space:nowrap;font-family:var(--f-min);font-size:clamp(1.7rem,8vw,2.4rem);font-weight:600;line-height:1.2;letter-spacing:.02em;color:var(--ink)}
+.lp-num b small{font-size:.42em;margin-left:2px;letter-spacing:.06em}
+.lp-num span{display:block;margin-top:6px;font-size:.72rem;line-height:1.7;color:var(--ink-2)}
+.tbk h2.t1{display:block;border-top:0;margin-top:10px;padding-top:0;font-family:var(--f-min);font-size:clamp(1.5rem,6.6vw,2.2rem);line-height:1.6;letter-spacing:.06em}
+.tbk .lp-q{margin-top:18px;font-family:var(--f-min);font-size:1rem}
+.lp-tk .tk-item{margin:0 0 28px}
+.lp-st{margin:30px 0 0;padding:26px 0 0;border-top:1px solid rgba(20,23,31,.12)}
+.lp-sn{display:flex;align-items:baseline;gap:10px;margin:0!important;line-height:1!important}
+.lp-sn span{font-family:var(--f-lat);font-size:.8rem;letter-spacing:.3em;color:var(--accent)}
+.lp-sn b{font-family:var(--f-lat);font-weight:300;font-size:2.6rem;color:var(--accent)}
+.lp-sn i{font-style:normal;font-family:var(--f-min);font-size:1.05rem;font-weight:600;letter-spacing:.12em;color:var(--ink)}
+.tbk .lp-sh{margin:14px 0 6px;font-family:var(--f-min);font-size:1.2rem;font-weight:600;line-height:1.6;letter-spacing:.06em}
+.tbk .lp-sd{margin:0 0 4px;font-size:.88rem;color:var(--ink-2)}
+.lp-ar{height:34px;margin:18px 0 0!important;background:no-repeat center/22px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8f99' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v17M6 14l6 6 6-6'/%3E%3C/svg%3E")}
+.lp-faq details{border-top:1px solid rgba(20,23,31,.12)}
+.lp-faq details:last-child{border-bottom:1px solid rgba(20,23,31,.12)}
+.lp-faq summary{position:relative;list-style:none;padding:16px 30px 16px 0;font-family:var(--f-min);font-size:.98rem;font-weight:600;line-height:1.6;letter-spacing:.04em;cursor:pointer}
+.lp-faq summary::-webkit-details-marker{display:none}
+.lp-faq summary::before{content:"Q";margin-right:10px;font-family:var(--f-lat);font-size:1.2rem;color:var(--accent)}
+.lp-faq summary::after{content:"";position:absolute;right:6px;top:24px;width:8px;height:8px;border-right:1.6px solid #8b8f99;border-bottom:1.6px solid #8b8f99;transform:rotate(45deg);transition:transform .2s}
+.lp-faq details[open] summary::after{transform:rotate(-135deg);top:28px}
+.tbk .lp-faq p{margin:0 0 16px;font-size:.9rem;color:var(--ink-2)}
+
+/* 無料特典 v2（RYO「もっと欲しいを加速させて」）：説明より実物。紙面をそのまま、大きく、たくさん */
+.lp2 .lp-lead{margin:14px 0 0;font-size:.95rem;line-height:2;color:var(--ink-2)}
+.lp-gift{margin:56px 0 0;padding-top:26px;border-top:1px solid var(--ink)}
+.lp-no{display:flex;align-items:center;gap:10px;margin:0 0 12px!important;font-size:.86rem;font-weight:700;letter-spacing:.06em}
+.lp-no b{padding:3px 12px;border-radius:999px;background:#d6403a;color:#fff;font-size:.74rem;letter-spacing:.08em}
+.tbk .lp-h{margin:0 0 22px;font-family:var(--f-min);font-size:clamp(1.45rem,6.4vw,2rem);font-weight:600;line-height:1.6;letter-spacing:.04em}
+.lp-h mark{background:linear-gradient(transparent 60%,#ffe14d 60%);color:inherit;padding:0 2px}
+.lp-obj{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;margin:8px -4px 0;padding:10px 0 18px}
+.lp-obj img{display:block;width:100%;height:auto;border-radius:2px;box-shadow:0 22px 40px -14px rgba(20,23,31,.45),0 0 0 1px rgba(20,23,31,.08);background:#fff}
+.lp-obj img:first-child{transform:rotate(-3deg) translate(8%,4%);z-index:2;position:relative}
+.lp-obj img:nth-child(2){transform:rotate(2.5deg) translate(-6%,0)}
+.lp-obj.one{grid-template-columns:minmax(0,72%);justify-content:center}
+.lp-obj.one img{transform:rotate(-2deg)}
+.tbk .lp-cap{margin:6px 0 0;font-size:.72rem;line-height:1.8;color:var(--ink-2);text-align:center}
+.tbk .lp-t{margin:18px 0 0;font-size:.92rem;line-height:2}
+.tbk .lp-t a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.lp-strip{display:flex;gap:14px;margin:26px -22px 0;padding:6px 22px 18px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.lp-strip::-webkit-scrollbar{display:none}
+.lp-strip figure{flex:0 0 70%;margin:0;scroll-snap-align:center}
+.lp-strip img{display:block;width:100%;height:auto;border-radius:2px;background:#fff;box-shadow:0 14px 28px -12px rgba(20,23,31,.4),0 0 0 1px rgba(20,23,31,.08)}
+.lp-strip figcaption{margin-top:10px;font-family:var(--f-min);font-size:.84rem;font-weight:600;letter-spacing:.04em}
+.tbk .lp-swipe{margin:0!important;font-size:.72rem;letter-spacing:.1em;color:var(--ink-2);text-align:right}
+.tbk .lp-sub{margin:40px 0 14px;font-family:var(--f-min);font-size:1.05rem;font-weight:600;letter-spacing:.08em}
+.lp-zoom{margin:0 0 26px}
+.tbk .lp-zk{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-family:var(--f-min);font-size:.98rem;font-weight:600;line-height:1.6}
+.lp-zk span{font-family:var(--f-lat);font-weight:300;font-size:1.5rem;color:var(--accent);line-height:1}
+.lp-zoom img{display:block;width:100%;height:auto;border-radius:10px;background:#fff;box-shadow:0 18px 36px -16px rgba(20,23,31,.45),0 0 0 1px rgba(20,23,31,.1)}
+.lp-shelf{display:grid;gap:10px;margin:0 -12px;padding:4px 0 10px;overflow:hidden}
+.lp-row{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.lp-trk{display:flex;gap:8px;width:max-content;animation:lpShelf 110s linear infinite}
+.lp-trk .dup{display:flex;gap:8px}
+.lp-row.r2 .lp-trk{animation-direction:reverse;animation-duration:130s}
+.lp-row.r3 .lp-trk{animation-duration:120s}
+.lp-shelf img{display:block;width:72px;height:auto;aspect-ratio:300/425;object-fit:cover;border-radius:2px;box-shadow:0 6px 10px -6px rgba(20,23,31,.5);background:#e9e6df}
+@keyframes lpShelf{to{transform:translateX(calc(-50% - 4px))}}
+@media (min-width:700px){.lp-shelf{margin:0}.lp-shelf img{width:92px}}
+@media (prefers-reduced-motion:reduce){.lp-trk{animation:none}.lp-row{overflow-x:auto}}
+.lp-fact{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:14px 0 0;padding:14px 0 0;border-top:1px solid rgba(20,23,31,.2)}
+.lp-fact div{min-width:0}
+.lp-fact dt{font-family:var(--f-min);font-size:1.7rem;font-weight:600;line-height:1.1}
+.lp-fact dd{margin:4px 0 0;font-size:.72rem;font-weight:700;line-height:1.5}
+.lp-fact dd small{display:block;font-weight:400;font-size:.62rem;color:var(--ink-2);line-height:1.5}
+.lp2 .tk-zm{margin:6px 0 0}
+@media (min-width:1024px){.lp-strip figure{flex-basis:34%}.lp-obj{max-width:640px;margin:8px auto 0}.lp-zoom{max-width:760px}}
+/* Z会のLPのように、STEPごとに色の帯＋紙面の実物 */
+.lp-step{margin:0 0 34px}
+.lp-band{margin:0 -4px;padding:22px 20px 20px;border-radius:18px;text-align:left}
+.lp-band .t-k{justify-content:flex-start}
+.tbk .lp-band .lp-bt{margin:10px 0 0;font-family:var(--f-min);font-size:1.18rem;font-weight:600;line-height:1.7;letter-spacing:.05em;color:#fff}
+.lp-step .lp-zoom{margin:-10px 6px 0;position:relative;z-index:1}
+.lp-zoom figcaption{margin-top:10px;font-size:.76rem;line-height:1.7;color:var(--ink-2)}
+.lp-badge{position:absolute;right:-2px;top:-6px;z-index:3;display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:#fff;border:2px solid #06c755;color:#058a3d;font-size:.7rem;font-weight:800;line-height:1.45;text-align:center;letter-spacing:.02em;box-shadow:0 8px 18px -8px rgba(0,0,0,.35);transform:rotate(8deg)}
+/* スマホでいつでも読める（RYO：Z会の「スマホで読める」を自分たちの言葉で） */
+.lp-phones{margin:30px 0 4px;padding-top:26px;border-top:1px solid rgba(20,23,31,.12);text-align:center}
+.lp-ph-h{margin:0;font-family:var(--f-min);font-size:clamp(1.3rem,6vw,1.7rem);font-weight:600;line-height:1.7;letter-spacing:.05em;color:var(--ink)}
+.lp-ph-h mark{background:linear-gradient(transparent 60%,#ffe14d 60%);color:inherit}
+.lp-ph-row{position:relative;display:flex;justify-content:center;gap:14px;margin:24px 0 0;padding:6px 0 10px}
+.lp-ph{position:relative;width:40%;max-width:190px;aspect-ratio:9/19;padding:7px;border-radius:30px;background:#14171f;box-shadow:0 24px 40px -18px rgba(20,23,31,.6),inset 0 0 0 2px #3a3f4b}
+.lp-ph::before{content:"";position:absolute;left:50%;top:13px;z-index:2;width:30%;height:9px;border-radius:9px;background:#14171f;transform:translateX(-50%)}
+.lp-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:23px;background:#fff}
+.lp-ph.a{transform:rotate(-5deg) translateY(10px)}
+.lp-ph.b{transform:rotate(4deg)}
+.lp-ph-bubble{position:absolute;right:2%;bottom:-6px;z-index:3;display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:#fff;border:2px solid #06c755;color:#058a3d;font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-size:.72rem;font-weight:800;line-height:1.45;letter-spacing:0;box-shadow:0 10px 20px -8px rgba(0,0,0,.35);transform:rotate(8deg)}
+.tk .lp-ph-s{margin:22px 0 0;font-size:.8rem;line-height:1.9;color:var(--ink-2)}
+/* 2026-12-12 直し（RYO「ちょっとズレてる」）：紙面を画面の幅に合わせて全部入れる・白い紙の左右をそろえる・吹き出しを枠の中へ */
+.lp-ph .scr{display:block;height:100%;overflow:hidden;border-radius:23px;background:#fff}
+.lp-ph .scr img{width:100%;height:auto;border-radius:0;object-fit:initial}
+.lp-ph.a .scr{background:#0f2a5e}
+.lp-ph.a .scr img{margin-top:22%}
+.lp-ph.b .scr img{margin-top:14%}
+.lp-ph-row{padding-bottom:58px}
+.lp-ph-bubble{left:50%;right:auto;bottom:0;transform:translateX(-50%) rotate(-6deg)}
+@media (max-width:1023px){.pane[data-tab=tokuten] .tbk.lp2{margin-left:12px;margin-right:12px}}
+.lp-ph-bubble{width:116px;height:116px;font-size:.7rem}
+.lp-ph-bubble{box-sizing:border-box;padding:0;aspect-ratio:1/1;flex:none}
+
+.st-mk{background:linear-gradient(transparent 58%,#ffe14d 58%,#ffe14d 94%,transparent 94%);color:inherit;padding:0 .08em;text-shadow:0 1px 6px rgba(20,23,31,.35)}

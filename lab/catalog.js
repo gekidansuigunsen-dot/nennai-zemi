@@ -30,4 +30,4 @@ window.NZ = [
 window.NZ_CAT = { gokui: '極意', giho: '考具', jiji: '時事', column: 'コラム', gakubu: '学部', tebiki: '手引き' };
 window.NZ_LINE = 'https://lin.ee/QtevyPN';
 /* この端末で読んだページ（next.js が記録） */
-window.NZ_SEEN = (function () { try { return JSON.parse(localStorage.getItem('nz_seen') || '[]'); } catch (e) { return []; } })();
+window.NZ_SEEN = (function () { try { var a = JSON.parse(localStorage.getItem('nz_seen') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } })();

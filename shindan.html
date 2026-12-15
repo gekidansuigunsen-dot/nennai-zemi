@@ -8,9 +8,11 @@
 <link rel="canonical" href="https://nennainyushi.com/shindan">
 <meta name="theme-color" content="#cfe8f2">
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/img/pwa/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="まるごとゼミ"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script><script src="/a2hs.js?v=3" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Klee+One:wght@600&family=Murecho:wght@800;900&family=Space+Mono:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Klee+One:wght@600&family=Murecho:wght@800;900&family=Space+Mono:wght@700&display=swap"></noscript>
+<link rel="preload" as="font" type="font/woff2" href="/img/fonts/murecho900-sdx.woff2" crossorigin><style>/* 診断の大見出し「あなたは、何学部タイプ？」と Q01 の数字だけのフォント（Google Fonts の Murecho・Space Mono、OFL）。外部に取りに行くと1画面目が止まるので、サイトに置いた小さい版を使う。名前を分けておくと、あとから全体のフォントが届いても見出しが描き直されない */@font-face{font-family:"Murecho Sdx";font-weight:900;font-display:swap;src:url(/img/fonts/murecho900-sdx.woff2) format("woff2");unicode-range:U+2f-39,U+51,U+3001,U+3042,U+305f,U+306a,U+306f,U+3071,U+309a,U+30a4,U+30bf,U+30d5,U+30d7,U+4f55,U+5b66,U+90e8,U+ff1f}@font-face{font-family:"Space Mono Sdx";font-weight:700;font-display:swap;src:url(/img/fonts/spacemono700-sdx.woff2) format("woff2");unicode-range:U+2f-39,U+51,U+3001,U+3042,U+305f,U+306a,U+306f,U+3071,U+309a,U+30a4,U+30bf,U+30d5,U+30d7,U+4f55,U+5b66,U+90e8,U+ff1f}</style>
 <link rel="stylesheet" href="/style.css">
 <style>
 .sd-top .wrap{padding-block:20px}
@@ -41,7 +43,7 @@
 .sd-stage .hd{padding:20px 22px 0}
 .sd-stage .tx{position:relative;padding:14px 22px 22px}
 .demo{position:relative;margin:12px 14px 0;padding:12px 14px 4px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.demo .hud{display:flex;align-items:baseline;gap:6px;font-family:"Space Mono",ui-monospace,monospace;line-height:1}
+.demo .hud{display:flex;align-items:baseline;gap:6px;font-family:"Space Mono Sdx","Space Mono",ui-monospace,monospace;line-height:1}
 .demo .qn{font-size:1.5rem;font-weight:700;letter-spacing:.02em}
 .demo .of{font-size:.78rem;opacity:.75}
 .demo .st{margin-left:auto;font-family:var(--f-go);font-size:.74rem;font-weight:700;letter-spacing:.18em;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.2)}
@@ -64,11 +66,15 @@
 .demo .res img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 16px 34px -10px rgba(20,8,70,.7)}
 .sd-stage .k{margin:0 0 2px;font-family:var(--f-lat);font-size:.78rem;letter-spacing:.3em;line-height:1.6;color:rgba(255,255,255,.92)}
 .sd-stage .k span{display:block;font-family:var(--f-go);font-size:.7rem;font-weight:700;letter-spacing:.2em}
-.sd-stage h1{font-family:"Murecho",var(--f-go);font-weight:900;font-size:clamp(2rem,10.2vw,4.4rem);line-height:1.18;white-space:nowrap;letter-spacing:.01em;margin:6px 0 0;color:#fff;text-shadow:0 4px 30px rgba(30,10,80,.35)}
+.sd-stage h1{font-family:"Murecho Sdx","Murecho",var(--f-go);font-weight:900;font-size:clamp(2rem,10.2vw,4.4rem);line-height:1.18;white-space:nowrap;letter-spacing:.01em;margin:6px 0 0;color:#fff;text-shadow:0 4px 30px rgba(30,10,80,.35)}
 .sd-stage .sub{font-size:.84rem;line-height:1.85;margin:14px 0 0;text-align:center;font-weight:700;letter-spacing:.06em;text-shadow:0 1px 12px rgba(30,10,80,.4)}
 .sd-stage .go{width:100%;background:#fff;border-color:#fff;color:#1d1450;font-weight:800;font-size:1.02rem;letter-spacing:.16em;padding:18px 20px;box-shadow:0 12px 30px -10px rgba(20,8,70,.6);animation:sdPulse 2.8s ease-in-out infinite}
 .sd-stage .go span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1d1450;color:#fff;font-size:.9rem;letter-spacing:0}
 .sd-stage .go:hover{background:#fff;border-color:#fff;transform:translateY(-1px)}
+/* カーソルを合わせたら黄色に（RYO 2026-12-15）。マウスのある端末だけ、スマホは押したときの見た目のまま */
+.sd-stage .go{transition:background-color .25s,border-color .25s,box-shadow .25s,transform .25s}
+.sd-stage .go span{transition:transform .25s}
+@media (hover:hover) and (pointer:fine){.sd-stage .go:hover,.sd-stage .go:focus-visible{background:#ffe14d;border-color:#ffe14d;color:#1d1450;animation:none;transform:translateY(-2px);box-shadow:0 18px 36px -12px rgba(20,8,70,.7)}.sd-stage .go:hover span,.sd-stage .go:focus-visible span{transform:translateX(4px)}}
 @keyframes sdPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
 .sd-stage .m{margin:12px 0 0;text-align:center;font-size:.74rem;letter-spacing:.22em;color:rgba(255,255,255,.9);line-height:1.6}
 .sd-rail{margin:22px -2px 0;overflow:hidden}
@@ -115,7 +121,7 @@
 .back{margin-top:22px;background:none;border:0;padding:6px 0;font:inherit;font-size:.82rem;letter-spacing:.14em;color:var(--ink-2);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .back[hidden]{display:none}
 .fade{animation:fd .45s ease both}
-@keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fd{from{opacity:.01;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* 結果 */
 .friend{margin:0 0 22px;padding:10px 14px;border-left:3px solid var(--accent);background:rgba(255,255,255,.6);font-size:.86rem;line-height:1.85}
@@ -218,7 +224,7 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
 <meta name="twitter:image" content="https://nennainyushi.com/og/share/shindan.jpg?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"あなたにぴったり学部診断","url":"https://nennainyushi.com/shindan","description":"16の質問に直感で答えるだけ。25の学部系統の中から、あなたに近い学部を出します。","isPartOf":{"@type":"WebSite","name":"年内入試攻略まるごとゼミ","url":"https://nennainyushi.com/"},"publisher":{"@type":"Organization","@id":"https://nennainyushi.com/#org","name":"年内入試攻略まるごとゼミ","url":"https://nennainyushi.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://nennainyushi.com/"},{"@type":"ListItem","position":2,"name":"あなたにぴったり学部診断"}]}]}</script>
 <style>.sitelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.4em;margin:1.2em auto 0;padding:0;font-size:.8rem;letter-spacing:.08em;line-height:1.8}.sitelinks a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>
-<link rel="stylesheet" href="/nzh.css?v=3">
+<link rel="stylesheet" href="/nzh.css?v=6">
 </head>
 <body>
 <header class="nzh"><div class="nzh-in"><a class="nzh-b" href="/"><b>年内入試攻略<i>まるごとゼミ</i></b><small>総合型選抜9年選手運営</small></a></div></header>
@@ -230,7 +236,7 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
   <div class="wrap">
   <article class="sheet is-intro" id="app" aria-live="polite">
     <div class="fade" id="intro">
-      <p class="crumb"><a href="/">トップ</a> ／ <a href="/asobu">学部別の攻略法</a> ／ 学部診断</p>
+      <p class="crumb"><a href="/">トップ</a> ／ <a href="/erabu">学部選び</a> ／ 学部診断</p>
       <div class="sd-stage">
         <div class="hd">
           <p class="k">FACULTY CHECK<span>あなたにぴったり学部診断</span></p>
@@ -267,7 +273,7 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
 </section>
 </main>
 <aside class="nza" aria-label="執筆者"><p class="nza-k">執筆者</p><div class="nza-in"><img src="/favicon.png" alt="" width="56" height="56" loading="lazy"><div><b>総合型選抜9年選手</b><small>年内入試攻略まるごとゼミ 運営</small><p class="nza-d">執筆日 <time datetime="2026-11-29">2026年11月29日</time><span>更新日 <time datetime="2026-12-08">2026年12月8日</time></span></p><p>総合型選抜専門塾のトップ講師として8年勤務。1,000人以上の授業を行い、合格をサポートしてきた。総合型選抜がAO入試と呼ばれていた時代からの老害。</p><a href="/about">プロフィールを見る →</a></div></div></aside>
-<footer><div class="wrap"><a class="logo" href="/">年内入試攻略まるごとゼミ<small>総合型選抜9年選手運営</small></a></div><nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/asobu">学部別の攻略法</a><a href="/kiji?c=giho">思考の武器庫</a><a href="/tebiki">攻略の手引き</a></nav><div class="nzf"><small>© 2026 年内入試攻略まるごとゼミ</small><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">お問い合わせ</a></div></footer>
+<footer><div class="wrap"><a class="logo" href="/">年内入試攻略まるごとゼミ<small>総合型選抜9年選手運営</small></a></div><nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/shiru">はじめて</a><a href="/erabu">学部選び</a><a href="/kaku">攻略</a><a href="/fukameru">教養の扉</a><a href="/tokuten">無料特典・相談</a></nav><div class="nzf"><small>© 2026 年内入試攻略まるごとゼミ</small><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">お問い合わせ</a></div></footer>
 <script>
 (function(){
   var LINE='https://lin.ee/QtevyPN';
@@ -377,20 +383,22 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
     /* 一致度：1位はこの学部向きの答えの割合、2位以下は1位との差をそのまま縮めて出す */
     var pc={};
     if(order){var t=order[0],tp=Math.round(100*t.raw/MAX[t.k]);order.forEach(function(o){pc[o.k]=Math.max(1,Math.round(tp*o.v/t.v));});}
+    /* 自分の結果の1〜3位を覚えておく（「遊ぶ」の学部一覧をこの順に並べるため。端末の中だけ） */
+    if(mine&&order){try{localStorage.setItem('nz_shindan',JSON.stringify(order.slice(0,3).map(function(o){return F[o.k].u;})));}catch(e){}}
     var url=location.origin+'/kekka/'+k,txt='あなたにぴったり学部診断、わたしは「'+f.n+'」タイプでした。'+(order?'（一致度'+pc[k]+'%）':'')+f.t+'。あなたは？';
     var h='<div class="fade">';
     if(!mine)h+='<p class="friend">これは、シェアされた診断結果です。あなたの結果は、下の「自分も診断する」から出せます。</p>';
     h+='<p class="res-k">'+(mine?'あなたにいちばん近いのは':'この人にいちばん近いのは')+'</p>';
     h+='<figure class="card"><img src="/og/shindan/'+k+'.jpg?v=2" width="1200" height="630" alt="'+esc(f.n+'　'+f.t)+'"></figure>';
     if(order)h+='<p class="pct"><span>一致度</span><b data-n="'+pc[k]+'">'+pc[k]+'</b><i>%</i><small>25学部中 1位</small></p>';
+    /* 1位の学部の攻略ページへのカード：結果の絵と一致度のすぐ下（2026-12-11 RYO「全部やって」。前は赤ペンのあと） */
+    h+='<p class="lead-cta">'+esc(f.y)+'出願の前に知っておいてほしいことを、1本にまとめました。</p>';
+    h+='<div class="nzr nz-next"><a class="main" href="'+f.u+'"><small>学部別の攻略法・約'+f.m+'分</small><b>'+esc(f.n)+'の総合型選抜対策を読む</b><span>攻略ページへ →</span></a></div>';
+    if(DG[k]){h+='<p class="dg"><span>大学別の攻略ページ</span>';DG[k].forEach(function(d){h+='<a href="'+d[0]+'">'+esc(d[1])+' →</a>';});h+='</p>';}
     h+='<h1 class="sr">'+esc(f.n)+'：'+esc(f.t)+'</h1>';
     h+='<div class="share"><span>結果をシェア</span><a href="https://x.com/intent/post?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(url)+'" target="_blank" rel="noopener">X</a><a href="https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url)+'" target="_blank" rel="noopener">LINE</a><button type="button" id="copy">コピー</button></div>';
     h+='<p>'+esc(f.d)+'</p>';
     h+='<div class="akapen"><span class="who">総合型選抜9年選手の赤ペン</span><p>'+f.a+'</p></div>';
-    /* 結果のあとに押してほしいボタンは、ひとつだけ */
-    h+='<p class="lead-cta">ただし、'+esc(f.y)+'出願の前に知っておいてほしいことを、1本にまとめました。</p>';
-    h+='<div class="nzr nz-next"><a class="main" href="'+f.u+'"><small>学部別の攻略法・約'+f.m+'分</small><b>'+esc(f.n)+'の総合型選抜対策を読む</b><span>攻略ページへ →</span></a></div>';
-    if(DG[k]){h+='<p class="dg"><span>大学別の攻略ページ</span>';DG[k].forEach(function(d){h+='<a href="'+d[0]+'">'+esc(d[1])+' →</a>';});h+='</p>';}
     if(order){
       h+='<h2><span class="n">01</span>あなたの相性ランキング</h2><ol class="rk">';
       order.slice(0,3).forEach(function(o,i){var g=F[o.k];
@@ -506,7 +514,7 @@ a.main span{display:block;font-size:.82rem;letter-spacing:.1em}
 })();
 </script>
 <script src="/script.js?v=4"></script>
-<script src="/t.js" defer></script>
-<script src="/tabbar.js?v=4" defer></script>
+<script src="/t.js?v=app2" defer></script>
+<script src="/tabbar.js?v=9kk4nx" defer></script>
 </body>
 </html>

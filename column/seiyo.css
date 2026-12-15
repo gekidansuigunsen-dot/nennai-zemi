@@ -1,0 +1,166 @@
+/* 教養の扉「西洋美術の歴史」
+   モチーフは「古い美術全集の図版ページ」。生成りの紙に、墨と、壁画の下描きに使われた赤土の色（シノピア）。
+   作品は図版として大きく置き、キャプションは図録の書き方（作者《題》年　技法　所蔵）。
+   章の頭には時代のものさし。箱で囲まず、罫線と余白で組む。 */
+:root{
+  --paper:#f2ede3;--ink:#1d1a16;--sub:#6b645a;--rule:#ddd5c6;--rule2:#c5baa6;
+  --sin:#a13b25;
+  --hd:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --jp:"Noto Sans JP",system-ui,sans-serif;
+  --num:"EB Garamond","Noto Serif JP",serif;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--jp);font-size:16px;line-height:2;-webkit-text-size-adjust:100%}
+.page{background:var(--paper);max-width:780px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--rule2)}
+a:hover{text-decoration-color:var(--ink)}
+p{overflow-wrap:anywhere}
+h1,h2,h3,h4{font-family:var(--hd);font-feature-settings:"palt" 1;font-weight:700}
+.w,.nw{display:inline-block}
+.progress{position:fixed;left:0;top:0;height:2px;width:0;z-index:50;background:var(--sin)}
+b,strong{font-weight:700}
+
+/* 表紙 */
+.cover .issue{display:flex;justify-content:space-between;gap:12px;padding:16px 22px 14px;font:500 10.5px/1.5 var(--jp);letter-spacing:.14em;color:var(--sub);border-bottom:1px solid var(--rule)}
+.cover .ttl{padding:34px 22px 26px}
+.cover .kk{font:400 15px/1.4 var(--num);letter-spacing:.08em;color:var(--sin);margin:0 0 14px}
+.cover h1{font-size:clamp(40px,11.5vw,66px);line-height:1.22;letter-spacing:.02em;margin:0}
+.cover h1 small{display:block;font-family:var(--hd);font-feature-settings:"palt" 1;font-size:clamp(16px,4.4vw,20px);font-weight:500;line-height:1.75;margin-top:20px;letter-spacing:.03em}
+.cover .ph{margin:0;padding:0 14px}
+.cover .ph img{width:100%;height:auto;mix-blend-mode:multiply;filter:sepia(.18) contrast(1.04)}
+.cover figcaption,.pl figcaption{font:400 11.5px/1.75 var(--jp);color:var(--sub);padding:10px 22px 0;letter-spacing:.02em}
+.fn{font-family:var(--hd);font-weight:700;color:var(--sin);margin-right:.6em;letter-spacing:.06em}
+
+.dekwrap{padding:30px 22px 6px}
+.dek{font-size:16px;line-height:2.05;margin:0 0 1.1em}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font:400 11.5px/1.6 var(--jp);letter-spacing:.04em;color:var(--sub);margin:22px 0 0;padding-top:14px;border-top:1px solid var(--rule)}
+
+/* もくじ */
+.index{padding:40px 22px 6px}
+.index h2{font:500 12px/1 var(--jp);letter-spacing:.24em;margin:0 0 14px;color:var(--sub)}
+.index ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.index li a{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--rule);text-decoration:none;line-height:1.6}
+.index .y{font:400 15px/1.6 var(--num);color:var(--sin)}
+.index b{font-weight:600;font-size:15px;font-family:var(--hd);font-feature-settings:"palt" 1}
+
+/* 章 */
+.ch{padding:64px 22px 14px}
+.ch-h{margin:0 0 26px}
+.era{display:flex;list-style:none;margin:0 0 22px;padding:0;justify-content:space-between;gap:6px;border-top:1px solid var(--rule2)}
+.era li{flex:none;position:relative;padding-top:8px;font:400 12px/1.3 var(--jp);letter-spacing:0;color:#ab9f8a;text-align:center;white-space:nowrap}
+.era li.on{color:var(--sin);font-weight:700}
+.era li.on::before{content:"";position:absolute;left:50%;top:-4px;width:7px;height:7px;margin-left:-3.5px;background:var(--sin)}
+.ch-h .no{display:flex;align-items:baseline;gap:14px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.ch-h .no .n{font:400 32px/1 var(--num);color:var(--ink);flex:none;white-space:nowrap}
+.ch-h .no small{font:500 12px/1.5 var(--jp);letter-spacing:.06em;color:var(--sub)}
+.ch-h h2{font-size:clamp(22px,6.2vw,30px);line-height:1.5;margin:0;letter-spacing:.01em}
+.ch p{margin:0 0 1.15em}
+.ch h3{font-size:18px;line-height:1.6;margin:2.2em 0 .7em}
+
+/* 図版 */
+.pl{margin:30px -22px 30px}
+.pl img{width:100%;height:auto;background:#e6dfd2}
+.pl.tall{margin-left:0;margin-right:0}
+.pl.tall .im{max-width:min(100%,480px);margin:0 auto}
+.pl.tall figcaption{padding-left:0;padding-right:0;max-width:480px;margin:0 auto}
+.pl .im{position:relative}
+.pl .ring{position:absolute;width:20%;aspect-ratio:1;border:2px solid var(--sin);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;padding:0 22px}
+.pair img{width:100%;height:auto}
+
+/* 遠近法の線 */
+.persp .im svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.persp line{stroke:var(--sin);stroke-width:3;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.4s ease;opacity:.95}
+.persp circle{fill:var(--sin);opacity:0;transition:opacity .4s 1.2s}
+.persp.on line{stroke-dashoffset:0}
+.persp.on circle{opacity:1}
+.tg{display:block;margin:12px 22px 0;font:500 13px/1 var(--jp);letter-spacing:.06em;padding:11px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.persp.on .tg{background:var(--ink);color:var(--paper)}
+
+/* 引用・注 */
+.qt{margin:1.6em 0;padding:4px 0 4px 18px;border-left:1px solid var(--sin);font-family:var(--hd);font-size:16.5px;line-height:1.95}
+.qt cite{display:block;font:400 11.5px/1.7 var(--jp);font-style:normal;color:var(--sub);margin-top:6px}
+.note{font-size:13px;line-height:1.9;color:var(--sub)}
+
+/* 時代の約束ごと（ジャンルの順位） */
+.rank{list-style:none;margin:1.4em 0 1.6em;padding:0;border-top:1px solid var(--ink)}
+.rank li{display:grid;grid-template-columns:34px 1fr;gap:0 10px;padding:10px 0;border-bottom:1px solid var(--rule);line-height:1.7}
+.rank .r{font:400 20px/1.3 var(--num);color:var(--sin)}
+.rank b{font-family:var(--hd);font-size:16px}
+.rank span{display:block;font-size:13px;color:var(--sub)}
+.rank li:nth-child(n+2) b{font-size:15px}
+.rank li:nth-child(n+4) b{font-size:14px}
+
+/* お金を出した人の移り変わり */
+.who{padding:56px 22px 10px}
+.who h2{font-size:clamp(21px,5.8vw,27px);line-height:1.5;margin:0 0 10px}
+.who .lead{font-size:14px;color:var(--sub);line-height:1.9;margin:0 0 20px}
+.wg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) repeat(5,44px);column-gap:4px;font-size:11px;line-height:1.4}
+.wg .hd{font:500 12px/1.35 var(--jp);color:var(--sub);text-align:center;padding:0 0 8px;border-bottom:1px solid var(--ink);display:flex;align-items:flex-end;justify-content:center}
+.wg .hd:first-child{justify-content:flex-start;text-align:left}
+.wg .yr{padding:9px 6px 9px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center;min-height:58px}
+.wg .yr b{font:400 16px/1.1 var(--num);color:var(--ink)}
+.wg .yr span{font-size:11px;color:var(--sub);line-height:1.45;margin-top:2px}
+.wg .c{border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.wg .c img{width:40px;height:40px;object-fit:cover;outline:1px solid var(--paper)}
+.wg svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.wg polyline{fill:none;stroke:var(--sin);stroke-width:1.2;opacity:.75}
+.who .cap{font-size:11.5px;color:var(--sub);margin:12px 0 0;line-height:1.8}
+
+/* 日本で会う */
+.museum{list-style:none;margin:1.2em 0 1.4em;padding:0;border-top:1px solid var(--ink)}
+.museum li{padding:14px 0;border-bottom:1px solid var(--rule)}
+.museum b{font-family:var(--hd);font-size:16.5px;display:block;line-height:1.6}
+.museum small{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
+.museum p{font-size:14px;line-height:1.9;margin:4px 0 0}
+.look{counter-reset:l;list-style:none;margin:1em 0 1.4em;padding:0}
+.look li{counter-increment:l;position:relative;padding:0 0 .9em 30px;line-height:1.9}
+.look li::before{content:counter(l);position:absolute;left:0;top:-1px;font:400 20px/1.5 var(--num);color:var(--sin)}
+
+/* 問い */
+.qs{margin:0;padding:0;list-style:none;counter-reset:q;border-top:1px solid var(--ink)}
+.qs li{counter-increment:q;padding:16px 0 16px 34px;border-bottom:1px solid var(--rule);position:relative}
+.qs li::before{content:counter(q);position:absolute;left:0;top:13px;font:400 22px/1.4 var(--num);color:var(--sin)}
+.qs b{display:block;font-family:var(--hd);font-feature-settings:"palt" 1;font-size:16px;line-height:1.7;font-weight:600}
+.qs p{font-size:13.5px;line-height:1.9;margin:6px 0 0;color:var(--sub)}
+
+/* 本 */
+.books{margin:1.2em 0 0;border-top:1px solid var(--ink)}
+.book{display:grid;grid-template-columns:84px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.book .cv img{width:84px;height:auto;box-shadow:0 1px 0 var(--rule2)}
+.book h3{font-size:16.5px;margin:0 0 2px;line-height:1.55}
+.book .by{font-size:12px;color:var(--sub);margin:0 0 8px;line-height:1.6}
+.book p{font-size:13.5px;line-height:1.9;margin:0 0 8px}
+.book .am{font-size:12.5px;font-weight:600}
+
+/* 出典 */
+.sources{padding:40px 22px 10px;border-top:1px solid var(--rule);margin-top:28px}
+.sources h2{font-size:17px;margin:0 0 12px}
+.sources h3{font-size:13px;margin:18px 0 8px;font-family:var(--jp)}
+.sources ol{padding-left:1.4em;margin:0;font-size:12px;line-height:1.85;color:var(--sub)}
+.sources li{margin:0 0 .5em;overflow-wrap:anywhere}
+.sources p{font-size:11.5px;color:var(--sub);line-height:1.85}
+.backs{padding:10px 22px 28px}
+.end{padding:28px 22px 30px;font-size:13px;line-height:1.9;border-top:1px solid var(--rule);color:var(--sub)}
+.end b{display:block;font-family:var(--hd);font-size:15px;color:var(--ink)}
+.end .sitelinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0}
+.end a{color:var(--ink)}
+.btn.ghost{display:inline-block;border:1px solid var(--ink);padding:11px 18px;font-size:13.5px;font-weight:500;text-decoration:none}
+
+@media (min-width:700px){
+  .ch,.index,.dekwrap,.sources,.who,.end,.backs{padding-left:56px;padding-right:56px}
+  .cover .ttl{padding:44px 56px 30px}
+  .cover .issue{padding-left:56px;padding-right:56px}
+  .cover .ph{padding:0 56px}
+  .cover figcaption{padding-left:56px;padding-right:56px}
+  .pl{margin-left:-56px;margin-right:-56px}
+  .pl figcaption{padding-left:56px;padding-right:56px}
+  .pl.tall{margin-left:0;margin-right:0}
+  .pl.tall figcaption{padding:10px 0 0}
+  .pair{padding:0 56px}
+  .tg{margin-left:56px}
+  .wg{grid-template-columns:minmax(0,1fr) repeat(5,64px)}
+  .wg .c img{width:48px;height:48px}
+}
+@media (prefers-reduced-motion:reduce){.persp line,.persp circle{transition:none}}

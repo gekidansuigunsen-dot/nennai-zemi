@@ -1,5 +1,6 @@
 /* アクセス計測（Cookieなし・個人を特定する情報なし）
    記録するもの：見たページ（URLと見出し）、来た元のサイト名、スマホかPCか、画面に表示していた秒数、
+   ホーム画面のアプリから開いたか、この端末で前にも来たことがあるか（端末に残すのは番号ではなく「来た」印だけ）、
    LINE・相談ボタンや「次に読むなら」などサイト内の案内リンクを押したこと、トップで開いたタブ。
    タブごとのランダムな番号はタブを閉じると消える。 */
 (function () {
@@ -15,8 +16,25 @@
     for (var i = 0; i < a.length; i++) s += (a[i] % 36).toString(36);
     return s;
   }
-  var sid;
-  try { sid = sessionStorage.getItem('nz_sid'); if (!sid) { sid = rid(); sessionStorage.setItem('nz_sid', sid); } } catch (e) { sid = rid(); }
+  var sid, entry = 0;
+  try { sid = sessionStorage.getItem('nz_sid'); if (!sid) { sid = rid(); entry = 1; sessionStorage.setItem('nz_sid', sid); } } catch (e) { sid = rid(); entry = 1; }
+  // ホーム画面のアプリ（PWA）から開いたか。アプリで初めて開いたときは 'A'（端末に「開いたことがある」印だけ残す）
+  var mode = '';
+  try {
+    if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true) {
+      mode = 'a';
+      if (localStorage.getItem('nz_app') !== '1') { mode = 'A'; localStorage.setItem('nz_app', '1'); }
+    }
+  } catch (e) {}
+  // この端末（このブラウザ）で前にも来たことがあるか。番号ではなく「来たことがある」印だけ
+  var back = 0;
+  // 印は nz_back に置く（nz_seen は「読んだ記事の一覧」で、ここで '1' を書くとホームが空になる事故になった：2026-12-12）
+  try {
+    var LSs = localStorage.getItem('nz_seen');
+    back = (localStorage.getItem('nz_back') === '1' || LSs !== null) ? 1 : 0;
+    if (LSs === '1') localStorage.removeItem('nz_seen');
+    localStorage.setItem('nz_back', '1');
+  } catch (e) {}
   var id = rid(), ref = '';
   try { if (document.referrer) { var r = new URL(document.referrer); if (r.host !== location.host) ref = r.hostname; } } catch (e) {}
   var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'm' : 'd';
@@ -27,7 +45,10 @@
     if (beacon && navigator.sendBeacon) { try { if (navigator.sendBeacon(URL_, body)) return; } catch (e) {} }
     try { fetch(URL_, { method: 'POST', body: body, keepalive: true }).catch(function () {}); } catch (e) {}
   }
-  send({ t: 'v', id: id, sid: sid, p: location.pathname, r: ref, d: dev, ti: document.title });
+  send({ t: 'v', id: id, sid: sid, p: location.pathname, r: ref, d: dev, ti: document.title, m: mode, e: entry, b: back });
+
+  // Android などで「アプリをインストール」が済んだとき
+  addEventListener('appinstalled', function () { send({ t: 'c', id: id, sid: sid, p: location.pathname, k: 'inst', g: '' }, true); });
 
   // LINE・Zoom相談ボタンと、サイト内の案内リンクのクリック
   var TOPTAB = function (el) { var pn = el.closest('.pane'); return pn ? pn.getAttribute('data-tab') : ''; };
@@ -125,4 +146,23 @@
   function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 1) })(load, { timeout: 3000 }); }
   if (document.readyState === 'complete') setTimeout(later, 1500);
   else addEventListener('load', function () { setTimeout(later, 1500); });
+})();
+
+/* Microsoft Clarity（プロジェクト「年内入試攻略まるごとゼミ」、ID zt1djil24a）
+   ヒートマップと画面の動きの記録。GA4と同じく、ページを読み終えて少したってから読む。
+   本番の nennainyushi.com だけで動かし、プレビュー・/stats・計測オフ（/stats/me/ で設定）の端末では読まない。 */
+(function () {
+  try { if (localStorage.getItem('nz_notrack') === '1') return; } catch (e) {}
+  if (location.hostname !== 'nennainyushi.com') return;
+  if (/^\/stats(\/|$)/.test(location.pathname)) return;
+  var ID = 'zt1djil24a';
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  function load() {
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.clarity.ms/tag/' + ID;
+    document.head.appendChild(s);
+  }
+  function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 1) })(load, { timeout: 3000 }); }
+  if (document.readyState === 'complete') setTimeout(later, 2000);
+  else addEventListener('load', function () { setTimeout(later, 2000); });
 })();

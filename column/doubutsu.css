@@ -1,0 +1,189 @@
+/* 教養の扉「動物を食べていいのか」
+   モチーフは「線を引く」。生成りの紙に墨、線は苔色の鉛筆と、タコの絵からとった朱。
+   表紙は明治の絵手本のタコ。図版は紙に刷ったように乗せ（multiply）、写真はふちなしで置く。
+   箱で囲まず、罫線と余白で組む。 */
+:root{
+  --paper:#f0e9db;--ink:#25211c;--sub:#6c6357;--rule:#dccfb9;--rule2:#c3b398;
+  --moss:#45602f;--shu:#c25a45;
+  --hd:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --jp:"Noto Sans JP",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--jp);font-size:16px;line-height:2;-webkit-text-size-adjust:100%}
+.page{background:var(--paper);max-width:780px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--rule2)}
+a:hover{text-decoration-color:var(--ink)}
+p{overflow-wrap:anywhere}
+h1,h2,h3,h4{font-family:var(--hd);font-feature-settings:"palt" 1;font-weight:700}
+.w{display:inline-block}
+.progress{position:fixed;left:0;top:0;height:2px;width:0;z-index:50;background:var(--moss)}
+
+/* 表紙 */
+.cover .issue{display:flex;justify-content:space-between;gap:12px;padding:16px 22px 14px;font:500 12px/1.5 var(--jp);letter-spacing:.12em;color:var(--sub);border-bottom:1px solid var(--rule)}
+.cover .art{position:relative;margin:0;padding:18px 0 0}
+.cover .art img{width:100%;height:auto}
+.cover .ttl{padding:6px 22px 8px}
+.cover .kk{font:500 13px/1.6 var(--jp);letter-spacing:.16em;color:var(--moss);margin:0 0 10px}
+.cover h1{font-size:clamp(38px,11vw,64px);line-height:1.25;letter-spacing:.02em;margin:0}
+.cover h1 .q{color:var(--shu)}
+.cover .lead{font-family:var(--hd);font-feature-settings:"palt" 1;font-size:clamp(17px,4.6vw,21px);font-weight:500;line-height:1.8;margin:16px 0 0}
+.pencil{display:block;width:100%;height:14px;margin:18px 0 0;overflow:visible}
+.pencil path{fill:none;stroke:var(--moss);stroke-width:2.2;stroke-linecap:round}
+.cap{font:400 12px/1.75 var(--jp);color:var(--sub);padding:10px 22px 0;margin:0;letter-spacing:.02em}
+
+.dekwrap{padding:28px 22px 6px}
+.dek{font-size:16px;line-height:2.05;margin:0 0 1.1em}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font:400 12px/1.6 var(--jp);letter-spacing:.04em;color:var(--sub);margin:22px 0 0;padding-top:14px;border-top:1px solid var(--rule)}
+
+/* もくじ */
+.index{padding:40px 22px 6px}
+.index h2{font:500 12px/1 var(--jp);letter-spacing:.24em;margin:0 0 14px;color:var(--sub)}
+.index ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.index li a{display:grid;grid-template-columns:40px 1fr;gap:8px;padding:11px 0;border-bottom:1px solid var(--rule);text-decoration:none;line-height:1.6}
+.index .n{font:700 16px/1.6 var(--hd);color:var(--moss)}
+.index b{font-weight:700;font-size:15px;font-family:var(--hd);font-feature-settings:"palt" 1}
+
+/* 章 */
+.ch{padding:66px 22px 14px}
+.ch-h{margin:0 0 26px}
+.ch-h .no{display:block;font:700 46px/1 var(--hd);color:var(--moss);margin:0 0 16px}
+.ch-h h2{font-size:clamp(25px,6.8vw,33px);line-height:1.45;margin:0;letter-spacing:.01em}
+.ch-h .pencil{margin-top:12px;width:62%}
+.ch p{margin:0 0 1.25em}
+.ch h3{font-size:19px;line-height:1.6;margin:2.2em 0 .7em}
+.ch .s{font-size:13px;line-height:1.85;color:var(--sub)}
+em{font-style:normal;font-weight:700;background:linear-gradient(transparent 62%,rgba(194,90,69,.2) 62%)}
+
+/* 写真と図版 */
+.ph{margin:30px -22px 30px}
+.ph img{width:100%;height:auto}
+.ph figcaption{font:400 12px/1.75 var(--jp);color:var(--sub);padding:9px 22px 0}
+.ph .fn{font-family:var(--hd);font-weight:700;color:var(--moss);margin-right:.6em}
+
+/* 引用 */
+.cite{margin:30px 0;padding:6px 0 6px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.cite p{font-family:var(--hd);font-feature-settings:"palt" 1;font-size:19px;line-height:1.9;margin:14px 0 8px}
+.cite small{display:block;font:400 12px/1.7 var(--jp);color:var(--sub);margin:0 0 12px}
+
+/* 年表 */
+.nen{list-style:none;margin:26px 0 30px;padding:0;border-top:1px solid var(--ink)}
+.nen li{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.8}
+.nen .y{font:700 15px/1.8 var(--hd);color:var(--moss)}
+.nen li.now .y{color:var(--shu)}
+
+/* 線を引く（体験1） */
+.line-q{margin:30px 0 10px}
+.line-q .how{font-size:14px;line-height:1.85;color:var(--sub);margin:0 0 14px}
+.beings{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.beings li.b{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px;padding:9px 2px 8px;border-bottom:1px solid var(--rule)}
+.beings li.b b{font:700 17px/1.5 var(--hd);font-feature-settings:"palt" 1}
+.beings li.b small{font-size:12px;line-height:1.5;color:var(--sub);text-align:right}
+.beings li.gap{position:relative;height:0;transition:height .15s}
+.beings li.gap.on{height:26px}
+.beings li.gap button{position:absolute;left:0;right:0;top:-11px;height:22px;border:0;background:transparent;cursor:pointer;z-index:2;padding:0}
+.beings li.gap button:focus-visible{outline:2px solid var(--moss)}
+.beings li.gap .mk{position:absolute;left:0;right:0;top:12px;height:0;pointer-events:none}
+.beings li.gap .mk i{position:absolute;right:0;top:-11px;font:500 12px/20px var(--jp);font-style:normal;white-space:nowrap;padding:0 0 0 8px;background:var(--paper)}
+.beings li.gap .mk.me{border-top:3px solid var(--shu)}
+.beings li.gap .mk.me i{color:var(--shu);font-weight:700;left:0;right:auto;padding:0 8px 0 0}
+.beings li.gap .mk.law{border-top:1.5px dashed var(--moss)}
+.beings li.gap .mk.law i{color:var(--moss)}
+.line-tabs{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 8px}
+.line-tabs button{font:500 13.5px/1.5 var(--jp);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--rule2);padding:4px 0;cursor:pointer}
+.line-tabs button[aria-pressed="true"]{color:var(--moss);border-bottom:2px solid var(--moss);font-weight:700}
+.line-note{font-size:14px;line-height:1.9;min-height:3.8em;margin:8px 0 0}
+.line-note .me{color:var(--shu);font-weight:700}
+
+/* 点の図 */
+.dots{margin:28px 0 30px}
+.dots h4,.bars h4,.grid100 h4{font:700 16px/1.6 var(--hd);margin:0 0 4px}
+.dots .unit,.bars .unit,.grid100 .unit{font-size:12px;color:var(--sub);margin:0 0 12px;line-height:1.6}
+.dotgrid{display:flex;flex-wrap:wrap;gap:2px;padding:10px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.dotgrid i{width:6px;height:6px;border-radius:50%;background:#8f8577;flex:none}
+.dotgrid i.p{background:var(--moss)}
+.dotgrid i.c{background:var(--shu);width:10px;height:10px;margin:-2px 0}
+.dots dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0;font-size:14px;line-height:1.7}
+.dots dt{font-weight:700}
+.dots dt::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;background:#8f8577}
+.dots dt.p::before{background:var(--moss)}
+.dots dt.c::before{background:var(--shu)}
+.dots dd{margin:0}
+
+/* 棒グラフ（殺処分） */
+.bars{margin:28px 0 30px}
+.bars ol{list-style:none;margin:0;padding:6px 0 0;border-top:1px solid var(--ink)}
+.bars li{display:grid;grid-template-columns:62px 1fr 66px;align-items:center;gap:8px;font-size:12px;line-height:1.5;padding:2px 0}
+.bars li span{color:var(--sub)}
+.bars li i{display:block;height:9px;background:var(--moss);min-width:2px}
+.bars li b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.bars li.hi i{background:var(--shu)}
+.bars li.hi b{color:var(--shu);font-weight:700}
+
+/* 100マス */
+.grid100{margin:28px 0 30px}
+.g100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.g100 i{aspect-ratio:1;background:#d7cbb5}
+.g100 i.on{background:var(--moss)}
+.g100 i.half{background:linear-gradient(90deg,var(--moss) 48%,#d7cbb5 48%)}
+
+/* 3つの考え方 */
+.three{margin:28px 0 30px;border-top:1px solid var(--ink)}
+.three div{padding:14px 0 12px;border-bottom:1px solid var(--rule)}
+.three h4{font:700 17px/1.5 var(--hd);margin:0 0 4px}
+.three h4 small{font:400 12px/1.5 var(--jp);color:var(--sub);margin-left:.6em}
+.three p{font-size:14.5px;line-height:1.9;margin:0}
+
+/* 7つの場面（体験2） */
+.scenes{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--ink);counter-reset:sc}
+.scenes>li{padding:16px 0 14px;border-bottom:1px solid var(--rule);counter-increment:sc}
+.scenes>li>p{margin:0 0 10px;font:700 16.5px/1.7 var(--hd);font-feature-settings:"palt" 1}
+.scenes>li>p::before{content:counter(sc);color:var(--moss);margin-right:.7em}
+.scenes .opt{display:flex;gap:8px}
+.scenes .opt button{flex:1;font:500 14px/1 var(--jp);padding:11px 0;color:var(--ink);background:transparent;border:1px solid var(--rule2);border-radius:2px;cursor:pointer}
+.scenes .opt button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.scenes .ans{display:none;margin:12px 0 0;font-size:13.5px;line-height:1.85;color:var(--ink)}
+.scenes .ans.on{display:block}
+.scenes .ans span{display:block;padding-left:1.2em;text-indent:-1.2em}
+.scenes .ans span b{color:var(--moss)}
+.tally{margin:20px 0 0;font-size:14.5px;line-height:1.9}
+
+/* 問い */
+.qs{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--ink);counter-reset:q}
+.qs li{padding:14px 0 12px 2.2em;border-bottom:1px solid var(--rule);counter-increment:q;position:relative}
+.qs li::before{content:counter(q);position:absolute;left:0;top:13px;font:700 17px/1.5 var(--hd);color:var(--shu)}
+.qs b{font-family:var(--hd);font-feature-settings:"palt" 1;font-size:16.5px;line-height:1.7;display:block}
+.qs p{font-size:14px;line-height:1.85;color:var(--sub);margin:4px 0 0}
+
+/* 本 */
+.books{border-top:1px solid var(--ink);margin:16px 0 0}
+.book{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.book .cv img{width:96px;height:auto;box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 14px -8px rgba(40,30,10,.45)}
+.book h3{font-size:16.5px;line-height:1.6;margin:0 0 2px}
+.book .by{font-size:12px;color:var(--sub);margin:0 0 8px;line-height:1.6}
+.book p{font-size:14px;line-height:1.85;margin:0 0 8px}
+.book .am{font-size:13px;font-weight:700;color:var(--moss)}
+
+/* 結び */
+.ending{padding:56px 22px 20px}
+.ending p{margin:0 0 1.2em}
+
+/* 出典 */
+.sources{padding:40px 22px 10px;font-size:13px;line-height:1.85}
+.sources h2{font:700 18px/1.5 var(--hd);margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.sources h3{font:700 15px/1.5 var(--hd);margin:24px 0 8px}
+.sources ol{margin:0;padding-left:1.4em}
+.sources li{margin:0 0 .6em;overflow-wrap:anywhere}
+.sources p{color:var(--sub);font-size:12px}
+.backs{padding:24px 22px 10px}
+.btn.ghost{display:inline-block;font-weight:700;font-size:14px;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.end{padding:34px 22px 40px;font-size:13px;line-height:1.9;color:var(--sub)}
+.end .totop{display:inline-block;margin:10px 0}
+
+@media (min-width:721px){
+  .ch,.dekwrap,.index,.ending,.sources{padding-left:56px;padding-right:56px}
+  .ph{margin-left:-56px;margin-right:-56px}
+  .ph figcaption{padding-left:56px;padding-right:56px}
+  .cover .ttl{padding-left:56px;padding-right:56px}
+  .cap{padding-left:56px}
+}

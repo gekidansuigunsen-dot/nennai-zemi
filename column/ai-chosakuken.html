@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIが描いた絵は、だれのもの？｜生成AIと著作権の基本（法・メディア・デザイン・情報系の面接・小論文に）｜年内入試攻略まるごとゼミ</title>
+<meta name="description" content="AIに描かせた絵に、著作権はあるのか。AIが学ぶために他人の作品を使ってよいのか。日本の著作権法30条の4と文化庁の考え方、アメリカ最高裁までいった裁判、人の「創作的な関わり」とは何かを整理します。">
+<link rel="canonical" href="https://nennainyushi.com/column/ai-chosakuken">
+<meta name="theme-color" content="#3a1f2d">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/img/pwa/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="まるごとゼミ"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script><script src="/a2hs.js?v=3" defer></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="AIが描いた絵は、だれのもの？｜生成AIと著作権の基本（法・メディア・デザイン・情報系の面接・小論文に）｜年内入試攻略まるごとゼミ">
+<meta property="og:description" content="AIに描かせた絵に、著作権はあるのか。AIが学ぶために他人の作品を使ってよいのか。日本の著作権法30条の4と文化庁の考え方、アメリカ最高裁までいった裁判、人の「創作的な関わり」とは何かを整理します。">
+<meta property="og:site_name" content="年内入試攻略まるごとゼミ">
+<meta property="og:url" content="https://nennainyushi.com/column/ai-chosakuken">
+<meta property="og:image" content="https://nennainyushi.com/og/share/column-ai-chosakuken.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIが描いた絵は、だれのもの？｜年内入試攻略まるごとゼミ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nennainyushi.com/og/share/column-ai-chosakuken.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@500;700&display=swap"></noscript>
+<link rel="stylesheet" href="kotoba.css?v=1">
+<link rel="stylesheet" href="/sheet.css?v=2">
+<link rel="stylesheet" href="/next.css?v=2">
+<link rel="stylesheet" href="/nzh.css?v=6">
+<link rel="stylesheet" href="/lc.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "AIが描いた絵は、だれのもの？", "description": "AIに描かせた絵に、著作権はあるのか。AIが学ぶために他人の作品を使ってよいのか。日本の著作権法30条の4と文化庁の考え方、アメリカ最高裁までいった裁判、人の「創作的な関わり」とは何かを整理します。", "image": "https://nennainyushi.com/og/share/column-ai-chosakuken.jpg", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Person", "name": "総合型選抜9年選手", "url": "https://nennainyushi.com/about"}, "publisher": {"@type": "Organization", "name": "年内入試攻略まるごとゼミ", "url": "https://nennainyushi.com/"}, "mainEntityOfPage": "https://nennainyushi.com/column/ai-chosakuken", "inLanguage": "ja"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1,"name": "トップ", "item": "https://nennainyushi.com/"}, {"@type": "ListItem", "position": 2,"name": "教養の扉", "item": "https://nennainyushi.com/kiji?c=column"}, {"@type": "ListItem", "position": 3,"name": "AIが描いた絵は、だれのもの？", "item": "https://nennainyushi.com/column/ai-chosakuken"}]}]}</script>
+</head>
+<body style="--gA:#ff7a9c;--gB:#6a4dff;--gC:#ffd36b;--gBase:#3a1f2d;--cr:#c2355e;--pale:#f6dbe3">
+<header class="nzh"><div class="nzh-in"><a class="nzh-b" href="/"><b>年内入試攻略<i>まるごとゼミ</i></b><small>総合型選抜9年選手運営</small></a></div></header>
+<canvas id="sumi" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress"></div>
+<div class="page" id="top">
+
+<section class="cover">
+  <div class="face">
+    <div class="issue"><span>思考の武器庫 ／ 教養の扉</span><span>2026.12.16 時点</span></div>
+    <p class="big"><span class="n">2</span><span class="u">つの場面に分けると、AIと著作権はぐっとわかりやすくなる</span></p>
+    <p class="bigcap">AIが「学ぶ」場面と、AIで「つくって使う」場面。日本の文化庁は2024年3月、この2つを分けて考え方を示しました。</p>
+  </div>
+  <div class="ttl">
+    <h1><small>教養の扉</small><span>AIが描いた絵は、</span><span>だれのもの？</span></h1>
+    <p class="sub">ボタン1つで絵ができる時代。その絵の作者はAIか、あなたか、学習に使われた絵の作者か。</p>
+  </div>
+</section>
+
+<div class="dekwrap">
+  <p class="dek">ことばを入力するだけで、数秒で絵ができる。生成AIは、絵を描く人にも、見る人にも、大きな問いを投げかけています。</p>
+  <p class="dek">その絵はだれのものか。AIが学ぶために、ネットにある絵を使ってよいのか。似た絵ができたら、まねになるのか。</p>
+  <p class="dek">この記事では、日本の法律と国の考え方、海外の裁判をもとに、いまの答えと、まだ決まっていない部分を分けて整理します。</p>
+  <p class="meta"><span>読了 約10分</span><span>2026年12月16日時点</span><span>法・メディア・デザイン・情報・芸術系の志望者に</span></p>
+</div>
+
+<aside class="nz-lc" aria-label="無料特典"><span class="nz-lc-top"><span class="nz-lc-fan" aria-hidden="true"><img src="/hondana/covers/waseda-sils.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"><img src="/hondana/covers/icu.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"><img src="/hondana/covers/keio-hou.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"></span><span><span class="nz-lc-k">無料特典</span><b class="nz-lc-h"><span>あなたの志望校の</span><span><mark>「攻略の手引き」</mark>を、</span><span>無料で。</span></b><span class="nz-lc-s">大学・学部・受験方式に合わせて、ひとりずつ作ります。</span></span></span><a class="nz-lc-btn" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.3-.2.9-.7 2.4-1.6 3.4 0 0 2.9-.3 5.2-2.1.8.2 1.6.3 2.4.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>LINEで受け取る<small>（無料）</small></a></aside>
+
+<nav class="index" aria-label="目次">
+  <h2>目次</h2>
+  <ol><li><a href="#c1"><span class="n">第1章</span><b>著作権は、何を守るのか</b></a></li><li><a href="#c2"><span class="n">第2章</span><b>場面1：AIが「学ぶ」とき</b></a></li><li><a href="#c3"><span class="n">第3章</span><b>場面2：AIで「つくって使う」とき</b></a></li><li><a href="#c4"><span class="n">第4章</span><b>AIの絵に、著作権はあるのか</b></a></li><li><a href="#c5"><span class="n">第5章</span><b>まだ決まっていないこと</b></a></li><li><a href="#c6"><span class="n">終わりに</span><b>面接と小論文のための問い</b></a></li></ol>
+</nav>
+
+<section class="chap" id="c1">
+  <header><span class="no">第1章</span><h2>著作権は、何を守るのか</h2></header>
+  <p>日本の著作権法は、守る対象の<strong>著作物</strong>を「思想又は感情を創作的に表現したもの」と定めています。ここで大切なのは2つです。</p>
+  <ul>
+    <li>人の「思想や感情」が出発点であること。</li>
+    <li>守られるのは「表現」で、アイデアや画風そのものではないこと。</li>
+  </ul>
+  <p>たとえば「水彩でやわらかく描いた猫」というアイデアや作風は、だれでも使えます。守られるのは、ある人が実際に描いた、その一枚の具体的な表現です。この線引きが、AIの問題を考えるときの土台になります。</p>
+</section>
+
+<section class="chap" id="c2">
+  <header><span class="no">第2章</span><h2>場面1：AIが「学ぶ」とき</h2></header>
+  <p>生成AIは、たくさんの画像や文章を読み込んで学習します。そこには、だれかの著作物も含まれます。</p>
+  <p>日本では、2018年の法改正（2019年施行）で<strong>著作権法30条の4</strong>ができました。作品を味わうためではなく、情報を分析するために使う場合は、原則として著作者の許しなく使える、というものです。AIの学習は、多くの場合ここに当たると考えられています。</p>
+  <p>ただし、「著作権者の利益を不当に害する場合」は例外です。また、文化庁が2024年3月にまとめた「AIと著作権に関する考え方について」では、学習に使った作品の表現をそのまま出力させることを目的にした学習（特定の作家の作品だけで追加学習させる場合など）は、「分析のため」の利用とは言えず、30条の4が使えない場合があると示されました。</p>
+  <figure class="fig">
+    <div class="fk"><b>図1</b><span>AIと著作権を、2つの場面に分ける</span></div>
+    <div class="routes">
+      <div><b>学ぶ場面（開発・学習）</b><em>30条の4</em><p>分析のための利用は、原則として許しなく使える。ただし、著作権者の利益を不当に害する場合は別。</p></div>
+      <div><b>つくって使う場面（生成・利用）</b><em>ふつうの著作権</em><p>できた絵が既存の作品に似ていて、その作品をもとにしている（依拠）なら、人が描いた場合と同じく侵害になりうる。</p></div>
+    </div>
+    <figcaption>出典：文化庁「AIと著作権に関する考え方について」（2024年3月15日、文化審議会著作権分科会法制度小委員会）をもとに整理。</figcaption>
+  </figure>
+</section>
+
+<section class="chap" id="c3">
+  <header><span class="no">第3章</span><h2>場面2：AIで「つくって使う」とき</h2></header>
+  <p>AIでつくった絵を公開したり売ったりするときは、人が描いた絵と同じルールで考えます。既存の作品に<strong>似ていること（類似性）</strong>と、その作品を<strong>もとにしていること（依拠性）</strong>の両方があれば、著作権の侵害になりえます。</p>
+  <p>「AIが勝手に出したので知らなかった」と言っても、学習に元の作品が使われていれば、依拠があると考えられる場合がある、と文化庁は示しています。有名なキャラクターに似た絵ができたら、使う前に立ち止まる必要がある、ということです。</p>
+</section>
+
+<section class="chap" id="c4">
+  <header><span class="no">第4章</span><h2>AIの絵に、著作権はあるのか</h2></header>
+  <p>では反対に、AIでつくった絵そのものは、だれかの著作物になるのでしょうか。</p>
+  <p>日本の文化庁の考え方では、AIが自動でつくったものは、人の「思想又は感情」の表現ではないので、原則として著作物になりません。ただし、人が<strong>創作的な関わり</strong>をした場合は別です。短い指示を出しただけでは足りないとされる一方、何度も手を入れて選び、組み合わせ、描き足した場合などは、その人の著作物と認められる余地があります。どこからが「創作的」かは、一つずつ判断されます。</p>
+  <figure class="fig">
+    <div class="fk"><b>図2</b><span>アメリカでの流れ</span></div>
+    <ul class="tl">
+      <li><time>2023年2月</time><span>著作権局が、AIで描いた画像を使ったマンガについて、文章と構成は登録、AIの画像そのものは登録しないと判断。</span></li>
+      <li><time>2025年3月</time><span>連邦控訴裁判所が、AIだけでつくった絵に著作権を認めない判断（スティーブン・セイラー氏の訴え）。</span></li>
+      <li><time>2026年3月</time><span>連邦最高裁が、この事件の審理をしないと決定。「作者は人間」という考えが維持された。</span></li>
+    </ul>
+    <figcaption>出典：Mayer Brown「Supreme Court Denies Review in AI Authorship Case」（2026年3月）ほか。</figcaption>
+  </figure>
+</section>
+
+<section class="chap" id="c5">
+  <header><span class="no">第5章</span><h2>まだ決まっていないこと</h2></header>
+  <p>法律の線は少しずつ引かれてきましたが、議論が続いている点もたくさんあります。</p>
+  <div class="ways">
+    <div><b>描く人の仕事はどうなるか</b><p>学習は原則として許されていても、自分の絵で学んだAIが、自分の仕事を減らすことに納得できない人は多い。お金を分け合うしくみを求める声もある。</p></div>
+    <div><b>「画風」は守られないままでいいのか</b><p>法律はアイデアや作風を守らない。しかし、特定の人の画風だけをまねるAIは、その人の生活を直接おびやかしうる。</p></div>
+    <div><b>国によってルールがちがう</b><p>AIはネットで国をこえて使われる。学習のルールは国によって異なり、裁判も各国で進んでいる。</p></div>
+  </div>
+</section>
+
+<section class="chap" id="c6">
+  <header><span class="no">終わりに</span><h2>面接と小論文のための問い</h2></header>
+  <p>法学部では著作権のしくみ、デザイン・芸術系では創作とは何か、情報系ではAIの開発のあり方として、よく話題になります。</p>
+  <ol class="qs">
+    <li>AIの学習に作品を使うとき、作者の許しを必要にすべきか。<small>許しが必要な場合と不要な場合の、それぞれの得と損を比べる。</small></li>
+    <li>あなたがAIを使って作品をつくるなら、どこまで手を入れれば「自分の作品」と言えるか。</li>
+    <li>「画風」を法律で守るべきか。<small>守った場合、だれが困るかも考える。</small></li>
+  </ol>
+  <h3>もっと考えたい人へ</h3>
+  <ul class="books">
+    <li><b>『18歳の著作権入門』</b><small>福井健策著（ちくまプリマー新書、2015年）</small><p>著作物とは何か、どこまでが自由に使えるのかを、高校生向けにやさしく説明した本です。AIの問題を考える土台になります。</p></li>
+  </ul>
+</section>
+
+<div class="close">
+  <p>面接や小論文で「自分の考え」を支えるのは、こうした事実と問いです。大学・学部・入試方式に合わせた「攻略の手引き」を、LINEで無料でお送りしています。</p>
+</div>
+
+<aside class="nz-lc" aria-label="無料特典"><span class="nz-lc-top"><span class="nz-lc-fan" aria-hidden="true"><img src="/hondana/covers/waseda-sils.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"><img src="/hondana/covers/icu.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"><img src="/hondana/covers/keio-hou.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"></span><span><span class="nz-lc-k">無料特典</span><b class="nz-lc-h"><span>あなたの志望校の</span><span><mark>「攻略の手引き」</mark>を、</span><span>無料で。</span></b><span class="nz-lc-s">大学・学部・受験方式に合わせて、ひとりずつ作ります。</span></span></span><a class="nz-lc-btn" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.3-.2.9-.7 2.4-1.6 3.4 0 0 2.9-.3 5.2-2.1.8.2 1.6.3 2.4.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>LINEで受け取る<small>（無料）</small></a></aside>
+
+<nav class="nz-next" aria-label="次に読む記事"><p class="nz-h">NEXT</p><p class="nz-hh">次に読むなら</p><a class="nz-c" href="/gakubu/hou"><small>学部別</small><b>法学部 法学科</b><span>ルールを読み、ルールをつくる学部で何を問われるか。</span><i aria-hidden="true">→</i></a><a class="nz-c" href="/column/ai"><small>教養の扉</small><b>総合型に生成AIは、どこまで使っていいのか。</b><span>志望理由書とAIの線引き。</span><i aria-hidden="true">→</i></a></nav>
+
+<section class="sources">
+  <h2>参考にした資料</h2>
+  <ol><li><a href="https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html" target="_blank" rel="noopener">文化庁「AIと著作権について」</a>：「AIと著作権に関する考え方について」（2024年3月15日）、チェックリスト＆ガイダンス（2024年7月31日）</li><li><a href="https://www.mayerbrown.com/en/insights/publications/2026/03/supreme-court-denies-review-in-ai-authorship-case" target="_blank" rel="noopener">Mayer Brown "Supreme Court Denies Review in AI Authorship Case"（2026年3月）</a>：Thaler v. Perlmutter</li></ol>
+  <p>この記事は法律の考え方を紹介するもので、個別の事例への法的な助言ではありません。情報は2026年12月16日時点のものです。</p>
+</section>
+<div class="backs"><a class="btn ghost" href="/kiji?c=column">教養の扉へ戻る →</a></div>
+
+<aside class="nzp" aria-label="このテーマをまとめて読む"><p class="nzp-k">教養の扉をまとめて読む</p><a class="nzp-p" href="/sogo"><b>総合型選抜とは</b><small>仕組み・日程・学校推薦型との違いと、テーマ別の記事</small></a><ul><li><a href="/column/soukan">「相関」と「因果」を取りちがえると、ニュースはこう読み違える</a></li><li><a href="/column/taisei">薬が効かなくなる日：薬剤耐性という「静かなパンデミック」</a></li><li><a href="/column/anrakushi">安楽死を認める国、認めない国</a></li><li><a href="/column/doping">ドーピングは、なぜダメなのか</a></li><li><a href="/column/tasuketsu">多数決は、いつも正しいのか</a></li><li><a href="/column/doseikon">同性婚は、なぜ日本でまだ認められていないのか</a></li><li><a href="/column/bukatsu">部活の顧問がいなくなる日</a></li><li><a href="/column/kanko-kogai">観光客が増えると、なぜ住民は困るのか</a></li><li><a href="/column/food-loss">コンビニのおにぎりは、なぜ毎晩捨てられるのか</a></li><li><a href="/column/handotai">半導体ってなに？</a></li><li><a href="/column/doubutsu">動物を食べていいのか？　動物倫理学の入門</a></li><li><a href="/column/okane">お金は、なぜただの紙なのに使えるのか</a></li><li><a href="/column/seiyo">西洋美術の歴史　古代ギリシャから印象派まで</a></li><li><a href="/column/kpop">K-POPは、なぜ世界で売れたのか</a></li><li><a href="/column/heikin">「平均年収」は、なぜ“ふつうの人”の年収じゃないのか</a></li><li><a href="/column/kaigo">あなたの祖父母を介護するのは、だれ？</a></li><li><a href="/column/hogen">方言は、なくなってもいいのか</a></li><li><a href="/column/sumaho">スマホは危険なのか？</a></li><li><a href="/column/sf">SF入門　まず読みたい小説と、観たい映像</a></li><li><a href="/column/shigoto">AIに仕事を奪われるのは、だれか</a></li><li><a href="/column/art">現代アートってなに？</a></li><li><a href="/column/russia">ロシアは悪者なのか？</a></li><li><a href="/jiji/senkyo">1票の重さは、住所で変わる</a></li><li><a href="/column/genome">ゲノム編集で「頭のいい子」をつくっていいのか</a></li><li><a href="/column/hattatsu">発達障害ってなに？</a></li><li><a href="/column/libertarian">テック・リバタリアンってなに？</a></li><li><a href="/column/hiphop">教養としての、ヒップホップ</a></li><li><a href="/column/kodo">黒真珠の値段は、だれが決めた？</a></li><li><a href="/column/atarashii">新しい教育</a></li></ul></aside>
+<aside class="nza" aria-label="執筆者"><p class="nza-k">執筆者</p><div class="nza-in"><img src="/favicon.png" alt="" width="56" height="56" loading="lazy"><div><b>総合型選抜9年選手</b><small>年内入試攻略まるごとゼミ 運営</small><p class="nza-d">執筆日 <time datetime="2026-12-16">2026年12月16日</time><span>更新日 <time datetime="2026-12-16">2026年12月16日</time></span></p><p>総合型選抜専門塾のトップ講師として8年勤務。1,000人以上の授業を行い、合格をサポートしてきた。総合型選抜がAO入試と呼ばれていた時代からの老害。</p><a href="/about">プロフィールを見る →</a></div></div></aside>
+<footer class="end"><b>年内入試攻略まるごとゼミ</b>総合型選抜9年選手運営<br><a class="totop" href="#top">↑ 最初にもどる</a><nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/shiru">はじめて</a><a href="/erabu">学部選び</a><a href="/kaku">攻略</a><a href="/fukameru">教養の扉</a><a href="/tokuten">無料特典・相談</a></nav><div class="nzf"><small>© 2026 年内入試攻略まるごとゼミ</small><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">お問い合わせ</a></div></footer>
+</div>
+
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function p(){var h=document.documentElement,max=h.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';}
+  addEventListener('scroll',p,{passive:true});p();
+})();
+
+</script>
+<script src="/next.js?v=c48sk" defer></script>
+<script src="/tabbar.js?v=9kk4nx" defer></script>
+<script src="/kw/data.js?v=4" defer></script><script src="/kw/cols.js?v=28" defer></script><script src="/kw/colink.js?v=8" defer></script><script src="/kw/inline.js?v=5" defer></script>
+<script src="/script.js?v=4"></script>
+<script src="/t.js?v=app2" defer></script>
+</body>
+</html>
+

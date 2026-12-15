@@ -151,13 +151,36 @@ function nz_import_pages($data = null) {
 	foreach ($old as $oid) {
 		if (get_post_meta($oid, 'nz_raw', true) === '1' && !in_array(get_post_meta($oid, 'nz_path', true), $paths, true)) { wp_trash_post($oid); $gone++; }
 	}
+	$shadow = nz_unshadow_pages($paths);
 	update_option('nz_catalog_src', $data['catalog'], false);
 	update_option('nz_tabs', isset($data['tabs']) ? $data['tabs'] : array());
 	update_option('nz_fac_old', isset($data['fac']) ? $data['fac'] : array());
 	delete_transient('nz_pathmap');
 	delete_transient('nz_catalog');
-	$GLOBALS['nz_import_result'] = array('made' => $made, 'updated' => $upd, 'trashed' => $gone, 'new' => $new);
-	return sprintf('完了。新しく %d 本、上書き %d 本、なくなったページ %d 本はゴミ箱へ。', $made, $upd, $gone);
+	$GLOBALS['nz_import_result'] = array('made' => $made, 'updated' => $upd, 'trashed' => $gone, 'new' => $new, 'unshadowed' => $shadow);
+	return sprintf('完了。新しく %d 本、上書き %d 本、なくなったページ %d 本はゴミ箱へ。', $made, $upd, $gone)
+		. ($shadow ? sprintf(' 記事を隠していた古いファイル %d 個を退避。', count($shadow)) : '');
+}
+
+/* 記事として取り込んだURLと同じ名前の .html が nz-static に残っていると、.htaccess がそちらを先に出してしまい、
+   記事を何度取り込んでも本番が古いまま止まる（2026-12-13、大学別15本がファイル扱い→記事扱いに変わったときに起きた）。
+   そういうファイルは消さずに nz-static-shadowed/ へ移す（戻すときはそこから移し戻す） */
+function nz_unshadow_pages($paths) {
+	$moved = array();
+	$bak = WP_CONTENT_DIR . '/nz-static-shadowed';
+	foreach ($paths as $path) {
+		$rel = trim((string) $path, '/');
+		if ($rel === '' || strpos($rel, '..') !== false) continue;
+		foreach (array($rel . '.html', $rel . '/index.html') as $f) {
+			$src = NZ_STATIC_DIR . '/' . $f;
+			if (!is_file($src)) continue;
+			$dst = $bak . '/' . $f;
+			wp_mkdir_p(dirname($dst));
+			if (is_file($dst)) $dst .= '.' . time();
+			if (@rename($src, $dst)) $moved[] = $f;
+		}
+	}
+	return $moved;
 }
 
 /* 2) ファイル */

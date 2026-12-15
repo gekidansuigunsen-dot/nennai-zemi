@@ -108,16 +108,20 @@ const out = {};
 /* ================= /sogo 総合型選抜とは ================= */
 {
   const url = '/sogo';
-  const title = '総合型選抜とは？仕組み・日程・学校推薦型との違いを公式資料で解説｜' + SITE;
-  const desc = '総合型選抜（旧AO入試）とは何かを、文部科学省の実施要項と入学者選抜の統計から解説。評価されるもの、学校推薦型選抜との違い、2027年度入試の日程、入学者の割合、志望理由書・面接・小論文・学部選びの記事までまとめた総合型選抜の入口です。';
+  const title = '総合型選抜とは？わかりやすく解説｜仕組み・日程・実施大学・学校推薦型との違い｜' + SITE;
+  const MOD_SOGO = '2026-12-15';
+  const desc = '総合型選抜（旧AO入試）とは何かを、文部科学省の資料からわかりやすく解説。大学の95.5%（745校）が実施し、入学者の5人に1人が利用。選考の流れ、評価されるもの、学校推薦型選抜・一般選抜との違い、2027年度入試の日程、向いている人と注意点までまとめた総合型選抜の入口です。';
   const FAQ = [
     ['総合型選抜とAO入試は何が違いますか？', '総合型選抜は、AO入試が2021年度入試から名前を変えたものです。名前が変わるときに、学力の評価を必ず入れることが決まりました。いまは、志望理由書などの書類と面接に加えて、小論文や口頭試問、共通テストなどのうち少なくとも1つで学力を見ることになっています。'],
     ['総合型選抜に評定（内申点）は関係ありますか？', '大学によります。実施要項では、大学が「一定水準以上の具体的な評定の獲得」を出願の条件にできるとされています。評定の条件がない大学もあれば、全体の評定が3.5以上などの条件を付ける大学もあります。志望校の募集要項で確かめてください。'],
     ['総合型選抜と学校推薦型選抜は併願できますか？', '大学や方式によって決まりが違います。総合型選抜は自分の意志で出願でき、学校推薦型選抜は高校の校長の推薦が必要です。専願（合格したら入学する約束）の方式もあるので、出願前に募集要項の「併願」の項目を確かめてください。'],
+    ['総合型選抜をわかりやすく言うと、どんな入試ですか？', '学力テストの点数だけで決めるのではなく、志望理由書などの書類と面接で「この大学で何を学びたいのか、そのためにどんな準備をしてきたのか」を見る入試です。高校の校長の推薦はいらず、条件を満たせば自分の意志で出願できます。'],
+    ['総合型選抜を実施している大学はどれくらいありますか？', '文部科学省の調査では、2026年度入試で総合型選抜を実施した大学は745校で、大学全体の95.5%です。国立75校（92.6%）、公立83校（84.7%）、私立587校（97.7%）で、ほとんどの大学に総合型選抜があります。ただし、学部や学科によっては実施していないこともあります。'],
+    ['総合型選抜は専願ですか？', '専願（合格したら必ず入学する約束）の方式が多いものの、併願できる方式もあります。大学や方式ごとに決まりが違うので、募集要項の出願資格や「併願」の項目で確かめてください。'],
     ['総合型選抜はいつから準備すればいいですか？', '出願は早い大学で高3の9月1日から始まります。志望理由書には、高2までの活動や、学びたいことを考えたきっかけを書くことが多いので、高2の冬には志望する分野を考え始めると間に合います。月ごとの動きは年内入試カレンダーにまとめています。'],
   ];
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Article', '@id': B + url + '#article', headline: '総合型選抜とは？仕組み・日程・学校推薦型との違いを公式資料で解説', description: desc, url: B + url, mainEntityOfPage: B + url, inLanguage: 'ja', image: B + '/og.jpg', datePublished: PUBLISHED, dateModified: MODIFIED, author: AUTHOR, publisher: PUB,
+    { '@type': 'Article', '@id': B + url + '#article', headline: '総合型選抜とは？わかりやすく解説｜仕組み・日程・実施大学・学校推薦型との違い', description: desc, url: B + url, mainEntityOfPage: B + url, inLanguage: 'ja', image: B + '/og.jpg', datePublished: PUBLISHED, dateModified: MOD_SOGO, author: AUTHOR, publisher: PUB,
       about: { '@type': 'Thing', name: '総合型選抜' },
       hasPart: ['/suisen', '/gokui/shibou', '/gakubu/', '/jiji/', '/kw/', '/calendar', ...DAIGAKU].map(p => ({ '@type': 'WebPage', url: B + p })) },
     { '@type': 'FAQPage', '@id': B + url + '#faq', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
@@ -141,15 +145,18 @@ const out = {};
 <li>出願は<b>9月1日から</b>、合格発表は<b>11月1日から</b>。学校推薦型選抜より2か月早く始まります。</li>
 <li>2026年度の大学入学者のうち<b>21.0%</b>が総合型選抜でした。3年前の16.1%から増えています。</li>
 <li>学校推薦型選抜との大きな違いは、<b>高校の校長の推薦がいらず、自分の意志で出願できる</b>ことです。</li>
+<li>大学の<b>95.5%（745校）</b>が総合型選抜を実施しています。私立大学では97.7%です。</li>
 </ol></section>
 
 <nav class="toc" aria-label="目次"><p class="kk">CONTENTS</p><ol>
 <li><a href="#c1"><i>01</i><span>総合型選抜とは</span></a></li>
 <li><a href="#c2"><i>02</i><span>学校推薦型選抜・一般選抜との違い</span></a></li>
 <li><a href="#c3"><i>03</i><span>日程（2027年度入試）</span></a></li>
-<li><a href="#c4"><i>04</i><span>数字で見る総合型選抜</span></a></li>
-<li><a href="#c5"><i>05</i><span>何が評価されるのか</span></a></li>
-<li><a href="#c6"><i>06</i><span>テーマ別に読む</span></a></li>
+<li><a href="#c4"><i>04</i><span>数字で見る総合型選抜（実施大学・入学者）</span></a></li>
+<li><a href="#c5"><i>05</i><span>選考の流れ</span></a></li>
+<li><a href="#c6"><i>06</i><span>何が評価されるのか</span></a></li>
+<li><a href="#c7"><i>07</i><span>向いている人と注意点</span></a></li>
+<li><a href="#c8"><i>08</i><span>テーマ別に読む</span></a></li>
 <li><a href="#faq"><i>Q</i><span>よくある質問</span></a></li>
 </ol></nav>
 
@@ -191,8 +198,17 @@ const out = {};
 <p>実際の出願は、大学のウェブ出願の登録が8月中に始まることも多く、<mark>志望理由書は夏休みのうちに仕上がっている</mark>のが目安になります。高2の冬から合格発表までの動きは、月ごとに<a href="/calendar">年内入試カレンダー</a>にまとめています。</p>
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b>NUMBERS</p><h2>入学者の、<br>5人に1人。</h2>
-<p class="lead">文部科学省の「国公私立大学・短期大学入学者選抜実施状況の概要」から、大学の入学者に占める割合を並べました。</p>
+<section class="ch" id="c4"><p class="no"><b>04</b>NUMBERS</p><h2>大学の95%が実施。<br>入学者の、5人に1人。</h2>
+<p class="lead">文部科学省の「国公私立大学・短期大学入学者選抜実施状況の概要」から、総合型選抜を実施している大学の数と、入学者に占める割合を並べました。</p>
+<h3>総合型選抜を実施している大学（2026年度入試）</h3>
+<div class="tw"><table class="num"><thead><tr><th>設置者</th><th class=n>実施した大学</th><th class=n>全体に対する割合</th></tr></thead><tbody>
+<tr><th>国立</th><td class=n>75校</td><td class=n>92.6%</td></tr>
+<tr><th>公立</th><td class=n>83校</td><td class=n>84.7%</td></tr>
+<tr><th>私立</th><td class=n>587校</td><td class=n>97.7%</td></tr>
+<tr><th>大学全体</th><td class=n><b>745校</b></td><td class=n><b>95.5%</b></td></tr>
+</tbody></table></div>
+<p class="small">大学単位の数です。同じ大学でも、総合型選抜をしていない学部・学科があります。志望する大学の条件は<a href="/erabu#dgw">大学をさがす</a>（出願資格つき）や<a href="/erabu#ck">出願できる大学チェック</a>で調べられます。</p>
+<h3>総合型選抜で入学した人の割合</h3>
 <ul class="nums">
 <li><span class="v">21.0<small>%</small></span><p><b>2026年度、総合型選抜で入学した人の割合</b>（大学全体、136,733人）。</p></li>
 <li><span class="v">24.5<small>%</small></span><p><b>私立大学では、およそ4人に1人。</b>国立は8.1%、公立は6.5%です。</p></li>
@@ -206,7 +222,20 @@ const out = {};
 <p class="small">総合型選抜で入学した人の割合。2025年度から集計の区分が整理されたため、2024年度以前とは単純に比べられないと注記されています。</p>
 </section>
 
-<section class="ch" id="c5"><p class="no"><b>05</b>WHAT COUNTS</p><h2>見られるのは、<br>書いたこと、話したこと。</h2>
+<section class="ch" id="c5"><p class="no"><b>05</b>FLOW</p><h2>読む、書く、出す、<br>話す。</h2>
+<p class="lead">総合型選抜の選考は、大学によって段階の数も中身も違います。ここでは、多くの大学に共通する流れを並べました。</p>
+<ul class="tl">
+<li><span class="d">まず</span><span>大学の<b>アドミッション・ポリシー</b>（どんな学生を求めるかの方針）と募集要項を読み、出願資格（評定・英語の資格など）を確かめる</span></li>
+<li><span class="d">8月ごろ〜</span><span>大学によっては<b>エントリー</b>や事前面談、オープンキャンパスへの参加が出願の前に必要</span></li>
+<li class="hot"><span class="d">9月1日から</span><span><b>出願</b>。志望理由書・活動報告書・調査書などを出す</span></li>
+<li><span class="d">9〜10月</span><span><b>第1次選考</b>（書類審査）。ここで人数をしぼる大学が多い</span></li>
+<li><span class="d">10〜11月</span><span><b>第2次選考</b>。面接に加えて、小論文・口頭試問・プレゼンテーション・グループ討論など</span></li>
+<li><span class="d">11月1日から</span><span><b>合格発表</b>と入学手続き。国公立大学などでは共通テストの結果も使い、発表が2月になる方式もある</span></li>
+</ul>
+<p>実施要項は、大学が<mark>アドミッション・ポリシーにもとづいて選抜の方法を決める</mark>ことを求めています。何を書き、何を話すかの手がかりは、まずその大学の方針の中にあります。</p>
+</section>
+
+<section class="ch" id="c6"><p class="no"><b>06</b>WHAT COUNTS</p><h2>見られるのは、<br>書いたこと、話したこと。</h2>
 <p class="lead">実施要項が必ず使うとしている書類と面接、そして学力の評価。それぞれについて、このサイトのくわしい記事があります。</p>
 <h3>志望理由書・活動報告書</h3>
 <p>本人が書く書類は、総合型選抜で必ず評価に使われます。実施要項は、書類をもとにしたプレゼンテーションなどで「積極的に活用」することも大学に求めています。書いたことは、面接で深く聞かれると考えておきます。→ <a href="/gokui/shibou">志望理由書の極意</a>、<a href="/column/kaibou">落ちた志望理由書を、解剖する。</a></p>
@@ -218,7 +247,24 @@ const out = {};
 <p>大学は調査書の成績の欄だけでなく、ほかの記載も活用するとされています。また、大学は具体的な評定を出願の条件にすることができます。→ <a href="/giho/hyotei">評定平均をザクザク稼ぐ方法</a>、<a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a></p>
 </section>
 
-<section class="ch" id="c6"><p class="no"><b>06</b>READ BY THEME</p><h2>テーマ別に読む</h2>
+<section class="ch" id="c7"><p class="no"><b>07</b>FIT &amp; CAUTION</p><h2>向いている人と、<br>気をつけたいこと。</h2>
+<p class="lead">総合型選抜は、点数で一発勝負する入試ではありません。そのぶん、向き不向きと、早めに知っておきたい落とし穴があります。</p>
+<h3>向いている人</h3>
+<ul class="pts">
+<li><b>大学で学びたいことが、ぼんやりとでもある人。</b>志望理由書と面接は、その「なぜ」を深めていく作業です。</li>
+<li><b>授業や部活、探究、ボランティアなどで、自分から動いた経験がある人。</b>大きな実績でなくても、そこから何を考えたかが材料になります。</li>
+<li><b>考えたことを、書いたり話したりして伝えるのが苦にならない人。</b>苦手でも、練習で伸ばせる力です。</li>
+</ul>
+<h3>気をつけたいこと</h3>
+<ul class="pts">
+<li><b>専願が多い。</b>合格したら入学する約束の方式が多く、併願できるかは大学・方式ごとに違います。→ <a href="/heigan">併願できる総合型選抜</a></li>
+<li><b>準備に時間がかかる。</b>志望理由書は何度も書き直すのがふつうで、出願の9月までに仕上げるには夏前から動きます。→ <a href="/calendar">年内入試カレンダー</a></li>
+<li><b>一般選抜の勉強も続ける。</b>学力の評価が必ず入るうえ、不合格のときに一般選抜へ切りかえられるようにしておきます。→ <a href="/ochitara">落ちたら次にやること</a></li>
+<li><b>出願資格を早めに確かめる。</b>評定平均や英検などの条件は、あとから満たせないこともあります。→ <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a></li>
+</ul>
+</section>
+
+<section class="ch" id="c8"><p class="no"><b>08</b>READ BY THEME</p><h2>テーマ別に読む</h2>
 <p class="lead">このサイトの記事を、総合型選抜の準備で出てくるテーマごとに並べました。</p>
 
 <div class="th"><h3>志望理由書<a href="/gokui/shibou">まとめを読む →</a></h3><ul class="shelf">
@@ -257,9 +303,10 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <section class="srcs" aria-labelledby="src-h"><h2 id="src-h">出典</h2><ul>
 <li><a href="https://www.mext.go.jp/content/20260529-mxt_daigakuc02--000010813_1.pdf" target="_blank" rel="noopener">令和９年度大学入学者選抜実施要項（文部科学省、2026年5月27日）</a></li>
 <li><a href="https://www.mext.go.jp/b_menu/houdou/2020/1414952_00001.html" target="_blank" rel="noopener">令和８年度国公私立大学・短期大学入学者選抜実施状況の概要（文部科学省）</a></li>
+<li><a href="https://www.mext.go.jp/content/20261117-mxt_daigakuc02-000053351_01.pdf" target="_blank" rel="noopener">令和８年度国公私立大学入学者選抜実施状況（文部科学省、PDF）</a></li>
 </ul></section>
 `;
-  out['sogo.html'] = h + foot('総合型選抜とは');
+  out['sogo.html'] = h + foot('総合型選抜とは', PUBLISHED, MOD_SOGO);
 }
 
 /* ================= /gakubu/ 学部別の対策 ================= */

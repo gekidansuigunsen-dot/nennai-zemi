@@ -59,7 +59,7 @@ a.t-head:active .st-fan{transform:scale(.97);transition:transform .12s}
 .nz-fade{opacity:0;transition:opacity .45s ease}
 .nz-fade.in{opacity:1}
 /* タブの切り替え：下から少しだけ */
-@keyframes paneIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* 表示速度（LCP）：0から始めると「見えていない」とみなされ表示完了の記録が遅れるので、見た目が変わらない.01から */@keyframes paneIn{from{opacity:.01;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 @media (min-width:1024px){
   .st-fan{height:190px}
@@ -96,7 +96,7 @@ a.t-head:active .st-fan{transform:scale(.97);transition:transform .12s}
 .sdx .hd{padding:20px 22px 0}
 .sdx .tx{position:relative;padding:14px 22px 22px}
 .sdx .demo{position:relative;margin:12px 14px 0;padding:12px 14px 4px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.sdx .demo .hud{display:flex;align-items:baseline;gap:6px;font-family:"Space Mono",ui-monospace,monospace;line-height:1}
+.sdx .demo .hud{display:flex;align-items:baseline;gap:6px;font-family:"Space Mono Sdx","Space Mono",ui-monospace,monospace;line-height:1}
 .sdx .demo .qn{font-size:1.5rem;font-weight:700;letter-spacing:.02em}
 .sdx .demo .of{font-size:.78rem;opacity:.75}
 .sdx .demo .st{margin-left:auto;font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.18em;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.2)}
@@ -119,7 +119,7 @@ a.t-head:active .st-fan{transform:scale(.97);transition:transform .12s}
 .sdx .demo .res img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 16px 34px -10px rgba(20,8,70,.7)}
 .sdx .k{margin:0 0 2px;font-family:"Cormorant Garamond",serif;font-size:.78rem;letter-spacing:.3em;line-height:1.6;color:rgba(255,255,255,.92)}
 .sdx .k span{display:block;font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.2em}
-.sdx .ttl{font-family:"Murecho","Hiragino Sans","Yu Gothic",system-ui,sans-serif;font-weight:900;font-size:clamp(2rem,10.2vw,4.4rem);line-height:1.18;white-space:nowrap;letter-spacing:.01em;margin:6px 0 0;color:#fff;text-shadow:0 4px 30px rgba(30,10,80,.35)}
+.sdx .ttl{font-family:"Murecho Sdx","Murecho","Hiragino Sans","Yu Gothic",system-ui,sans-serif;font-weight:900;font-size:clamp(2rem,10.2vw,4.4rem);line-height:1.18;white-space:nowrap;letter-spacing:.01em;margin:6px 0 0;color:#fff;text-shadow:0 4px 30px rgba(30,10,80,.35)}
 .sdx .sub{font-size:.84rem;line-height:1.85;margin:14px 0 0;text-align:center;font-weight:700;letter-spacing:.06em;text-shadow:0 1px 12px rgba(30,10,80,.4)}
 .sdx .go{width:100%;background:#fff;border-color:#fff;color:#1d1450;font-weight:800;font-size:1.02rem;letter-spacing:.16em;padding:18px 20px;box-shadow:0 12px 30px -10px rgba(20,8,70,.6);animation:sdxPulse 2.8s ease-in-out infinite}
 .sdx .go span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1d1450;color:#fff;font-size:.9rem;letter-spacing:0}

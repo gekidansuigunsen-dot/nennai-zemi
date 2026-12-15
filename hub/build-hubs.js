@@ -1278,9 +1278,12 @@ const SRC_O = [
 <p class="lead">大学が公表している入試結果から、このサイトの大学別ページで確かめた数字を並べました。大学名の五十音順で、<mark>倍率の高さ・低さで並べた順位ではありません</mark>。</p>
 ${TBL(['大学', '入試', '年度', '人数', '倍率'], [
   ['aoyama-jiko', '青山学院大学', '自己推薦（5学科の合計）', '2026', '674→173人', '3.9倍（学科で3.4〜7.3倍）'],
+  ['ibaraki-suisen', '茨城大学', '学校推薦型選抜（全体）', '2027', '受験703→302人', '2.3倍（実質）'],
   ['iwate-sougou', '岩手大学', '学校推薦型選抜（全体）／総合型選抜Ⅱ 共同獣医学科', '2026', '受験519→242人／115→15人', '2.1倍／7.7倍（実質）'],
+  ['ehime-sougou', '愛媛大学', '総合型選抜Ⅱ／学校推薦型選抜Ⅰ（全体）', '2026', '受験355→140人／271→116人', '2.5倍／2.3倍（実質）'],
   ['okayama-suisen', '岡山大学', '学校推薦型選抜Ⅰ／Ⅱ（全体）', '2026', '受験566→242人／431→169人', '2.3倍／2.6倍（実質）'],
   ['kit-suisen', '京都工芸繊維大学', '学校推薦型選抜（全体）', '2026', '出願500→合格122人', '4.1倍'],
+  ['gunma-suisen', '群馬大学', '学校推薦型選抜（全体）', '2026', '受験681→363人', '1.9倍（実質）'],
   ['keio-hou-fit', '慶應義塾大学 法学部', 'FIT入試 A方式（法律／政治）', '2027', '280→56人／302→56人', '5.0倍／5.4倍'],
   ['keio-hou-fit', '慶應義塾大学 法学部', 'FIT入試 B方式（法律／政治）', '2027', '174→51人／166→45人', '3.4倍／3.7倍'],
   ['kobe-suisen', '神戸大学', '学校推薦型選抜（全体）', '2026', '503→124人', '4.1倍（経営4.6倍）'],
@@ -1307,7 +1310,7 @@ ${TBL(['大学', '入試', '年度', '人数', '倍率'], [
   ['waseda-sils-ao', '早稲田大学 国際教養学部', 'AO入試', '2026', '筆記受験668→合格150人', '4.5倍（実質）'],
 ])}
 <p class="small">「→」の左が志願者数（「受験」とあるものは受験者数）、右が合格者数です。倍率は、大学が倍率を発表していない場合は志願者数÷合格者数で計算し、「実質」とあるものは受験者数÷合格者数です。年度は入学する年度で、2026年度は2025年に行われた入試です。学科・学部ごとの細かい数字は、各大学のページで見られます。</p>
-<p>学科・入試ごとの倍率は、大学のページにまとめています。→ <a href="/daigaku/toyo-sougou#c5">東洋大学</a>　<a href="/daigaku/teikyo-sougou#c4">帝京大学</a>　<a href="/daigaku/musashino-sougou#c4">武蔵野大学</a>　<a href="/daigaku/aoyama-jiko#c4">青山学院大学</a>　<a href="/daigaku/chuo-sougou#c4">中央大学</a>　<a href="/daigaku/rissho-sougou#c4">立正大学</a>　<a href="/daigaku/okayama-suisen#c5">岡山大学</a>　<a href="/daigaku/shinshu-suisen#c5">信州大学</a>　<a href="/daigaku/kobe-suisen#c5">神戸大学</a>　<a href="/daigaku/yamaguchi-sougou#c4">山口大学</a>　<a href="/daigaku/iwate-sougou#c4">岩手大学</a></p>
+<p>学科・入試ごとの倍率は、大学のページにまとめています。→ <a href="/daigaku/toyo-sougou#c5">東洋大学</a>　<a href="/daigaku/teikyo-sougou#c4">帝京大学</a>　<a href="/daigaku/musashino-sougou#c4">武蔵野大学</a>　<a href="/daigaku/aoyama-jiko#c4">青山学院大学</a>　<a href="/daigaku/chuo-sougou#c4">中央大学</a>　<a href="/daigaku/rissho-sougou#c4">立正大学</a>　<a href="/daigaku/okayama-suisen#c5">岡山大学</a>　<a href="/daigaku/shinshu-suisen#c5">信州大学</a>　<a href="/daigaku/kobe-suisen#c5">神戸大学</a>　<a href="/daigaku/yamaguchi-sougou#c4">山口大学</a>　<a href="/daigaku/iwate-sougou#c4">岩手大学</a>　<a href="/daigaku/ehime-sougou#c4">愛媛大学</a>　<a href="/daigaku/ibaraki-suisen#c5">茨城大学</a>　<a href="/daigaku/gunma-suisen#c5">群馬大学</a></p>
 </section>
 
 <section class="ch" id="c3"><p class="no"><b>03</b>NOT SO SIMPLE</p><h2>倍率が低い＝<br>受かりやすい、ではない。</h2>

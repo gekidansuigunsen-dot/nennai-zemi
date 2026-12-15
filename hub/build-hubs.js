@@ -909,7 +909,6 @@ ${TBL(['大学', '入試', '学内の決まりなど', '評定の条件'], [
   ['kanagawa-sougou', '神奈川大学', '総合型選抜 適性検査型', '神奈川大学の複数学科にも出せる', 'なし'],
   ['kokugakuin-kanko', '國學院大學 観光まちづくり学部', '公募制自己推薦（AO型）', '他大学・他制度と併願できる', 'なし'],
   ['musashi-media', '武蔵大学 メディア社会学科', 'メディア・クリエーション方式', '武蔵大学の一般選抜とも併願できる', 'なし'],
-  ['setsunan-sougou', '摂南大学', 'AO入試／公募制推薦 前期（全体）', '2026', '志願597→294人／受験10,568→3,831人', '2.0倍／2.8倍（実質）'],
   ['chuo-sougou', '中央大学', '法・文・国際経営・理工の特別入試（自己推薦・チャレンジ・英語運用能力）', '文は1専攻、理工は1学科だけ志望できる', '入試ごとに違う'],
   ['chuo-keizai', '中央大学 経済学部', '高大接続入試・外国語能力特別入試', '高大接続の2つの型どうしは併願不可', 'なし'],
   ['chuo-shou', '中央大学 商学部', '外国語能力特別入試', '自由応募制', 'なし'],
@@ -921,7 +920,6 @@ ${TBL(['大学', '入試', '学内の決まりなど', '評定の条件'], [
   ['apu-sougou', '立命館アジア太平洋大学（APU）', '総合型選抜（全方式）', '出願資格を満たせば併願できる（大学の概要）', ''],
   ['rikkyo-sougou', '立教大学', '自由選抜入試', '他大学との併願は妨げない。立教の中は1学部・1学科だけ', ''],
   ['senshu-sougou', '専修大学 経営学部', '総合型選抜', '他大学と併願できる。専修の学校推薦型とは不可', ''],
-  ['jwu-sougou', '日本女子大学', '総合型選抜（全体）', '2026', '志願1,012→447人', '2.3倍'],
   ['nihon-sougou', '日本大学 法学部', '総合型選抜 他大学併願型', '経済・商・文理の総合型は第一志望', ''],
 ])}
 <p class="small">空欄は、このサイトの大学別ページで確かめていない項目です。評定の条件がない入試だけを知りたい人は → <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a></p>
@@ -941,7 +939,6 @@ ${TBL(['大学', '入試', '併願の決まり'], [
 <section class="ch" id="c4"><p class="no"><b>04</b>COMMITTED</p><h2>専願の入試は、<br>出す前に決める。</h2>
 <p class="lead">専願の入試は、<mark>合格した時点で進学先が決まります</mark>。ほかの入試を残しておけないので、本当にそこに進むかを出願前に決めておきます。</p>
 ${TBL(['大学', '入試', '決まり'], [
-  ['kokugakuin-kanko', '國學院大學 観光まちづくり学部', '公募制自己推薦（AO型）（全学部の合計）', '2026', '志願1,735→502人', '3.5倍（観光まちづくり3.1倍）'],
   ['aiu-sougou', '国際教養大学（AIU）', '総合選抜型入試', '合格したら必ず入学'],
   ['icu-sougou', '国際基督教大学（ICU）', '総合型選抜', '合格したら入学を確約。一度出願すると再出願できない'],
   ['toyo-sougou', '東洋大学', 'AO型推薦入試・自己推薦入試', '合格したら必ず入学'],
@@ -1290,6 +1287,7 @@ ${TBL(['大学', '入試', '年度', '人数', '倍率'], [
   ['obirin-sougou', '桜美林大学', '総合型選抜（全体）', '2026', '受験860→509人', '1.7倍（実質）'],
   ['okayama-suisen', '岡山大学', '学校推薦型選抜Ⅰ／Ⅱ（全体）', '2026', '受験566→242人／431→169人', '2.3倍／2.6倍（実質）'],
   ['kagawa-sougou', '香川大学', '学校推薦型選抜（全体）', '2026', '志願916→289人', '3.2倍'],
+  ['kanagawa-sougou', '神奈川大学', '総合型選抜 総合評価型／適性検査型（全体）', '2026', '受験1,264→337人／3,177→759人', '3.8倍／4.2倍（実質）'],
   ['kansai-ao', '関西大学', 'AO入試（全体）', '2026', '志願829→194人', '4.3倍'],
   ['kwansei-tankyu', '関西学院大学', '探究評価型入学試験（全体）', '2026', '志願227→84人', '2.7倍'],
   ['kyushu-sougou', '九州大学', '総合型選抜Ⅰ・Ⅱ（全体）', '2026', '志願802→232人', '3.5倍'],
@@ -1300,11 +1298,14 @@ ${TBL(['大学', '入試', '年度', '人数', '倍率'], [
   ['keio-hou-fit', '慶應義塾大学 法学部', 'FIT入試 B方式（法律／政治）', '2027', '174→51人／166→45人', '3.4倍／3.7倍'],
   ['kobe-suisen', '神戸大学', '学校推薦型選抜（全体）', '2026', '503→124人', '4.1倍（経営4.6倍）'],
   ['kobegakuin-suisen', '神戸学院大学', '公募制推薦入試（全体）', '2026', '受験5,855→2,923人', '2.0倍（実質）'],
+  ['kokugakuin-kanko', '國學院大學 観光まちづくり学部', '公募制自己推薦（AO型）（全学部の合計）', '2026', '志願1,735→502人', '3.5倍（観光まちづくり3.1倍）'],
   ['aiu-sougou', '国際教養大学（AIU）', '総合選抜型入試', '2026', '受験140→合格17人', '8.2倍（実質）'],
   ['icu-sougou', '国際基督教大学（ICU）', '総合型選抜 英語外部試験利用', '2027', '333→81人', '4.1倍'],
   ['kokushikan-sougou', '国士舘大学', 'AO選抜Ⅰ期（全体）', '2026', '受験1,792→907人', '2.0倍（実質）'],
   ['shinshu-suisen', '信州大学', '学校推薦型選抜Ⅰ／Ⅱ（全体）', '2026', '受験474→206人／600→180人', '2.3倍／3.3倍（実質）'],
   ['seijo-sougou', '成城大学', '総合型選抜 一次試験（全体）', '2026', '受験813→237人', '3.4倍（実質）'],
+  ['setsunan-sougou', '摂南大学', 'AO入試／公募制推薦 前期（全体）', '2026', '志願597→294人／受験10,568→3,831人', '2.0倍／2.8倍（実質）'],
+  ['daito-sougou', '大東文化大学', '総合型選抜 前期／基礎学力テスト型（全体）', '2026', '受験814→471人／1,334→626人', '1.7倍／2.1倍（実質）'],
   ['chuo-sougou', '中央大学 法学部', 'チャレンジ入試（法律／政治）', '2026', '279→22人／170→21人', '12.7倍／8.1倍'],
   ['chuo-sougou', '中央大学 法学部', '英語運用能力特別入学試験（3学科の合計）', '2026', '138→51人', '2.7倍'],
   ['chuo-sougou', '中央大学 文学部', '自己推薦 外国語型／専攻適性型', '2026', '211→60人／207→34人', '3.5倍／6.1倍'],
@@ -1327,11 +1328,13 @@ ${TBL(['大学', '入試', '年度', '人数', '倍率'], [
   ['dokkyo-sougou', '獨協大学', '自己推薦入試（全体）', '2026', '受験421→244人', '1.7倍（実質）'],
   ['nagoya-suisen', '名古屋大学', '学校推薦型選抜（全体）', '2026', '志願960→369人', '2.6倍'],
   ['nanzan-sougou', '南山大学', '資格・検定試験活用型（全体）', '2026', '志願236→136人', '1.7倍'],
+  ['jwu-sougou', '日本女子大学', '総合型選抜（全体）', '2026', '志願1,012→447人', '2.3倍'],
   ['nihon-sougou', '日本大学', '総合型選抜 法学部／商学部', '2026', '受験95→34人／232→103人', '2.8倍／2.3倍（実質）'],
   ['nichigei', '日本大学 芸術学部（日藝）', '総合型選抜／公募推薦（全体）', '2026', '受験629→310人／336→139人', '2.0倍／2.4倍（実質）'],
   ['hiroshima-sougou', '広島大学', '総合型選抜 Ⅰ型／Ⅱ型（全体）', '2026', '志願128→43人／512→129人', '3.0倍／4.0倍'],
   ['fukuoka-suisen', '福岡大学', 'A方式推薦（全体）', '2027', '受験1,854→533人', '3.5倍（実質）'],
   ['hokkai-gakuen-sougou', '北海学園大学', '総合型選抜（全体）', '2026', '志願275→150人', '1.8倍'],
+  ['hokudai-frontier', '北海道大学', 'フロンティア入試 TypeⅠ／TypeⅡ', '2026', '志願127→43人／190→63人', '3.0倍／3.0倍'],
   ['matsuyama-sougou', '松山大学', '総合型選抜 Ⅰ期（全体）', '2026', '受験160→105人', '1.5倍（実質）'],
   ['musashino-sougou', '武蔵野大学', '総合型選抜Ⅰ期（面接型）／Ⅱ期（基礎学力型）', '2026', '受験1,292→744人／930→307人', '1.7倍／3.0倍（実質）'],
   ['meigaku-fukushi', '明治学院大学 社会福祉学科', '自己推薦AO', '2026', '110→44人', '2.5倍'],
@@ -1347,7 +1350,7 @@ ${TBL(['大学', '入試', '年度', '人数', '倍率'], [
   ['waseda-sils-ao', '早稲田大学 国際教養学部', 'AO入試', '2026', '筆記受験668→合格150人', '4.5倍（実質）'],
 ])}
 <p class="small">「→」の左が志願者数（「受験」とあるものは受験者数）、右が合格者数です。倍率は、大学が倍率を発表していない場合は志願者数÷合格者数で計算し、「実質」とあるものは受験者数÷合格者数です。年度は入学する年度で、2026年度は2025年に行われた入試です。学科・学部ごとの細かい数字は、各大学のページで見られます。</p>
-<p>学科・入試ごとの倍率は、大学のページにまとめています。→ <a href="/daigaku/toyo-sougou#c5">東洋大学</a>　<a href="/daigaku/teikyo-sougou#c4">帝京大学</a>　<a href="/daigaku/musashino-sougou#c4">武蔵野大学</a>　<a href="/daigaku/aoyama-jiko#c4">青山学院大学</a>　<a href="/daigaku/chuo-sougou#c4">中央大学</a>　<a href="/daigaku/rissho-sougou#c4">立正大学</a>　<a href="/daigaku/okayama-suisen#c5">岡山大学</a>　<a href="/daigaku/shinshu-suisen#c5">信州大学</a>　<a href="/daigaku/kobe-suisen#c5">神戸大学</a>　<a href="/daigaku/yamaguchi-sougou#c4">山口大学</a>　<a href="/daigaku/iwate-sougou#c4">岩手大学</a>　<a href="/daigaku/ehime-sougou#c4">愛媛大学</a>　<a href="/daigaku/ibaraki-suisen#c5">茨城大学</a>　<a href="/daigaku/gunma-suisen#c5">群馬大学</a>　<a href="/daigaku/dokkyo-sougou#c4">獨協大学</a>　<a href="/daigaku/nanzan-sougou#c4">南山大学</a>　<a href="/daigaku/tsukuba-sougou#c4">筑波大学</a>　<a href="/daigaku/seijo-sougou#c3">成城大学</a>　<a href="/daigaku/kokushikan-sougou#c3">国士舘大学</a>　<a href="/daigaku/nihon-sougou#c4">日本大学</a>　<a href="/daigaku/nodai-sougou#c3">東京農業大学</a>　<a href="/daigaku/tus-sougou#c4">東京理科大学</a>　<a href="/daigaku/nagoya-suisen#c4">名古屋大学</a>　<a href="/daigaku/ynu-sougou#c4">横浜国立大学</a>　<a href="/daigaku/matsuyama-sougou#c3">松山大学</a>　<a href="/daigaku/meijo-koubo#c3">名城大学</a>　<a href="/daigaku/otemon-sougou#c4">追手門学院大学</a>　<a href="/daigaku/kyosan-koubo#c4">京都産業大学</a>　<a href="/daigaku/asia-sougou#c3">亜細亜大学</a>　<a href="/daigaku/doshisha-sougou#c4">同志社大学</a>　<a href="/daigaku/kansai-ao#c5">関西大学</a>　<a href="/daigaku/gakugei-suisen#c2">東京学芸大学</a>　<a href="/daigaku/eikei-sougou#c4">叡啓大学</a>　<a href="/daigaku/hokkai-gakuen-sougou#c3">北海学園大学</a>　<a href="/daigaku/tmu-suisen#c4">東京都立大学</a>　<a href="/daigaku/kagawa-sougou#c4">香川大学</a>　<a href="/daigaku/apu-sougou#c4">立命館アジア太平洋大学（APU）</a>　<a href="/daigaku/dwc-sougou#c4">同志社女子大学</a>　<a href="/daigaku/tsuda-sougou#c4">津田塾大学</a>　<a href="/daigaku/fukuoka-suisen#c3">福岡大学</a>　<a href="/daigaku/kyushu-sougou#c5">九州大学</a>　<a href="/daigaku/kwansei-tankyu#c4">関西学院大学</a>　<a href="/daigaku/hiroshima-sougou#c4">広島大学</a>　<a href="/daigaku/kobegakuin-suisen#c3">神戸学院大学</a>　<a href="/daigaku/obirin-sougou#c4">桜美林大学</a>　<a href="/daigaku/jwu-sougou#c4">日本女子大学</a>　<a href="/daigaku/ycu-sougou#c4">横浜市立大学</a>　<a href="/daigaku/setsunan-sougou#c4">摂南大学</a>　<a href="/daigaku/kokugakuin-kanko#c3">國學院大學</a>　<a href="/daigaku/chukyo-sougou#c3">中京大学</a>　<a href="/daigaku/nichigei#c4">日本大学 芸術学部</a></p>
+<p>学科・入試ごとの倍率は、大学のページにまとめています。→ <a href="/daigaku/toyo-sougou#c5">東洋大学</a>　<a href="/daigaku/teikyo-sougou#c4">帝京大学</a>　<a href="/daigaku/musashino-sougou#c4">武蔵野大学</a>　<a href="/daigaku/aoyama-jiko#c4">青山学院大学</a>　<a href="/daigaku/chuo-sougou#c4">中央大学</a>　<a href="/daigaku/rissho-sougou#c4">立正大学</a>　<a href="/daigaku/okayama-suisen#c5">岡山大学</a>　<a href="/daigaku/shinshu-suisen#c5">信州大学</a>　<a href="/daigaku/kobe-suisen#c5">神戸大学</a>　<a href="/daigaku/yamaguchi-sougou#c4">山口大学</a>　<a href="/daigaku/iwate-sougou#c4">岩手大学</a>　<a href="/daigaku/ehime-sougou#c4">愛媛大学</a>　<a href="/daigaku/ibaraki-suisen#c5">茨城大学</a>　<a href="/daigaku/gunma-suisen#c5">群馬大学</a>　<a href="/daigaku/dokkyo-sougou#c4">獨協大学</a>　<a href="/daigaku/nanzan-sougou#c4">南山大学</a>　<a href="/daigaku/tsukuba-sougou#c4">筑波大学</a>　<a href="/daigaku/seijo-sougou#c3">成城大学</a>　<a href="/daigaku/kokushikan-sougou#c3">国士舘大学</a>　<a href="/daigaku/nihon-sougou#c4">日本大学</a>　<a href="/daigaku/nodai-sougou#c3">東京農業大学</a>　<a href="/daigaku/tus-sougou#c4">東京理科大学</a>　<a href="/daigaku/nagoya-suisen#c4">名古屋大学</a>　<a href="/daigaku/ynu-sougou#c4">横浜国立大学</a>　<a href="/daigaku/matsuyama-sougou#c3">松山大学</a>　<a href="/daigaku/meijo-koubo#c3">名城大学</a>　<a href="/daigaku/otemon-sougou#c4">追手門学院大学</a>　<a href="/daigaku/kyosan-koubo#c4">京都産業大学</a>　<a href="/daigaku/asia-sougou#c3">亜細亜大学</a>　<a href="/daigaku/doshisha-sougou#c4">同志社大学</a>　<a href="/daigaku/kansai-ao#c5">関西大学</a>　<a href="/daigaku/gakugei-suisen#c2">東京学芸大学</a>　<a href="/daigaku/eikei-sougou#c4">叡啓大学</a>　<a href="/daigaku/hokkai-gakuen-sougou#c3">北海学園大学</a>　<a href="/daigaku/tmu-suisen#c4">東京都立大学</a>　<a href="/daigaku/kagawa-sougou#c4">香川大学</a>　<a href="/daigaku/apu-sougou#c4">立命館アジア太平洋大学（APU）</a>　<a href="/daigaku/dwc-sougou#c4">同志社女子大学</a>　<a href="/daigaku/tsuda-sougou#c4">津田塾大学</a>　<a href="/daigaku/fukuoka-suisen#c3">福岡大学</a>　<a href="/daigaku/kyushu-sougou#c5">九州大学</a>　<a href="/daigaku/kwansei-tankyu#c4">関西学院大学</a>　<a href="/daigaku/hiroshima-sougou#c4">広島大学</a>　<a href="/daigaku/kobegakuin-suisen#c3">神戸学院大学</a>　<a href="/daigaku/obirin-sougou#c4">桜美林大学</a>　<a href="/daigaku/jwu-sougou#c4">日本女子大学</a>　<a href="/daigaku/ycu-sougou#c4">横浜市立大学</a>　<a href="/daigaku/setsunan-sougou#c4">摂南大学</a>　<a href="/daigaku/kokugakuin-kanko#c3">國學院大學</a>　<a href="/daigaku/chukyo-sougou#c3">中京大学</a>　<a href="/daigaku/nichigei#c4">日本大学 芸術学部</a>　<a href="/daigaku/hokudai-frontier#c4">北海道大学</a>　<a href="/daigaku/kanagawa-sougou#c4">神奈川大学</a>　<a href="/daigaku/daito-sougou#c4">大東文化大学</a></p>
 </section>
 
 <section class="ch" id="c3"><p class="no"><b>03</b>NOT SO SIMPLE</p><h2>倍率が低い＝<br>受かりやすい、ではない。</h2>

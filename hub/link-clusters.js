@@ -37,6 +37,18 @@ NAME['/shiboko'] = '総合型選抜の志望校の決め方';
 NAME['/opencampus'] = 'オープンキャンパスの活かし方';
 NAME['/admission-policy'] = 'アドミッション・ポリシーとは？';
 NAME['/sports-suisen'] = 'スポーツ推薦とは？';
+NAME['/joken/'] = '条件でさがす総合型選抜';
+NAME['/joken/chiho'] = '北海道・東北・中国・四国・九州の総合型選抜 大学一覧';
+NAME['/joken/chubu'] = '東海・中部の総合型選抜 大学一覧';
+NAME['/joken/eiken-2kyu'] = '英検2級で出せる総合型選抜';
+NAME['/joken/heigan-kansai'] = '併願できる総合型選抜（関西）';
+NAME['/joken/heigan-kanto'] = '併願できる総合型選抜（関東）';
+NAME['/joken/hyotei-30'] = '評定3.0で出せる総合型選抜';
+NAME['/joken/hyotei-35'] = '評定3.5で出せる総合型選抜';
+NAME['/joken/hyotei-40'] = '評定4.0で出せる総合型選抜';
+NAME['/joken/kansai'] = '関西の総合型選抜 大学一覧';
+NAME['/joken/kanto'] = '関東の総合型選抜 大学一覧';
+NAME['/joken/kokkoritsu'] = '国公立大学の総合型選抜・推薦 一覧';
 NAME['/ukariyasui'] = '総合型選抜で受かりやすい大学は？';
 NAME['/kyotsu-suisen'] = '共通テストありの推薦、なしの推薦';
 const title = p => NAME[p] || (by[p] && by[p].t) || p;
@@ -44,13 +56,14 @@ const title = p => NAME[p] || (by[p] && by[p].t) || p;
 // クラスター：柱、記事、パンくずの親（[名前, URL]）
 const CL = [
   { pil: 'shibou', label: '志望理由書', pages: ['/column/kaibou', '/column/gutai-chusho', '/column/ai'], crumb: ['志望理由書の極意', '/gokui/shibou'] },
-  { pil: 'sogo', label: '総合型選抜の準備', pages: ['/calendar', '/giho/hyotei', '/hyotei-nashi', '/heigan', '/eiken', '/ryoho', '/jisseki-nashi', '/shakaijin', '/bairitsu', '/ukariyasui', '/ochitara', '/shiboko', '/shutsugan', '/opencampus', '/admission-policy', '/sports-suisen', '/column/oya', '/column/juku', '/column/beikoku-ao'], crumb: ['総合型選抜とは', '/sogo'] },
+  { pil: 'sogo', label: '総合型選抜の準備', pages: ['/calendar', '/giho/hyotei', '/joken/', '/hyotei-nashi', '/heigan', '/eiken', '/ryoho', '/jisseki-nashi', '/shakaijin', '/bairitsu', '/ukariyasui', '/ochitara', '/shiboko', '/shutsugan', '/opencampus', '/admission-policy', '/sports-suisen', '/column/oya', '/column/juku', '/column/beikoku-ao'], crumb: ['総合型選抜とは', '/sogo'] },
   { pil: 'sogo', label: '面接・話す力', pages: ['/giho/gd', '/giho/kincho', '/giho/presentation', '/giho/interview'] },
   { pil: 'sogo', label: '小論文・考える力', pages: ['/giho/logic', '/giho/dokusho', '/giho/fukugan'] },
   { pil: 'sogo', label: '教養の扉', pages: ['/column/singularity', '/column/kodokushi', '/column/honyaku', '/column/kankei-jinko', '/column/washoku', '/column/cool-japan', '/column/minamata', '/column/kunshuron', '/column/shippaigaku', '/column/soukan', '/column/ai-chosakuken', '/column/taisei', '/column/anrakushi', '/column/doping', '/column/tasuketsu', '/column/doseikon', '/column/bukatsu', '/column/kanko-kogai', '/column/food-loss', '/column/handotai', '/column/doubutsu', '/column/okane', '/column/seiyo', '/column/kpop', '/column/heikin', '/column/kaigo', '/column/hogen', '/column/sumaho', '/column/sf', '/column/shigoto', '/column/art', '/column/russia', '/jiji/senkyo', '/column/genome', '/column/hattatsu', '/column/libertarian', '/column/hiphop', '/column/kodo', '/column/atarashii'], crumb: ['教養の扉', '/kiji?c=column'] },
   { pil: 'jiji', label: '時事', pages: ['/jiji/ai', '/jiji/kodomo', '/jiji/jinko', '/jiji/gender', '/jiji/kiko', '/jiji/sensou'], more: ['/kw/'] },
   { pil: 'gakubu', label: '学部別の対策', pages: window.NZ.filter(x => x.c === 'gakubu' && x.p.startsWith('/gakubu/')).map(x => x.p), crumb: ['学部別の対策', '/gakubu/'], few: true, more: ['/shindan', '/kw/'] },
   { pil: 'sogo', label: '大学別の対策', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html') && !f.endsWith('-suisen.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/hondana/'], nosib: true },
+  { pil: 'sogo', label: '条件でさがす総合型選抜', pages: ['/joken/chiho', '/joken/chubu', '/joken/eiken-2kyu', '/joken/heigan-kansai', '/joken/heigan-kanto', '/joken/hyotei-30', '/joken/hyotei-35', '/joken/hyotei-40', '/joken/kansai', '/joken/kanto', '/joken/kokkoritsu'], crumb: ['条件でさがす総合型選抜', '/joken/'], nosib: true, more: ['/joken/', '/hyotei-nashi', '/eiken', '/heigan'] },
   { pil: 'suisen', label: '学校推薦型選抜の準備', pages: ['/kyotsu-suisen', '/shiteiko'], crumb: ['学校推薦型選抜とは', '/suisen'] },
   { pil: 'suisen', label: '国公立大学の学校推薦型選抜', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('-suisen.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/shiteiko', '/kyotsu-suisen', '/hondana/'], nosib: true },
   // 柱どうし：志望理由書の極意と時事のまとめは、総合型選抜とはにつなぐ

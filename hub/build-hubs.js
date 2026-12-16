@@ -374,9 +374,13 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 /* ================= /suisen 学校推薦型選抜とは ================= */
 {
   const url = '/suisen';
-  const title = '学校推薦型選抜とは？公募制・指定校制の違い、総合型との違い、国公立の推薦を公式資料で解説｜' + SITE;
-  const desc = '学校推薦型選抜（推薦入試）とは何かを、文部科学省の実施要項と入学者選抜の統計から解説。公募制と指定校制の違い、総合型選抜との違い、国公立大学の推薦と共通テスト、2027年度入試の日程、評定・面接・小論文の準備までまとめた入口です。';
+  const title = '学校推薦型選抜とは？わかりやすく解説｜公募制・指定校制の違い、総合型との違い、評定と国公立の推薦｜' + SITE;
+  const MOD_SUISEN = '2026-12-16';
+  const desc = '学校推薦型選抜（推薦入試）とは何かを、文部科学省の資料からわかりやすく解説。大学の99.2%（774校）が実施し、入学者の3人に1人が利用。公募制と指定校制の違い、総合型選抜との違い、選考の流れ、向いている人と注意点、国公立大学の推薦と共通テスト、2027年度入試の日程までまとめた入口です。';
   const FAQ = [
+    ['学校推薦型選抜をわかりやすく言うと、どんな入試ですか？', '高校の校長に推薦してもらって出願する入試です。高校の成績（調査書）と推薦書を主な資料にして、面接や小論文などで選びます。自分の意志だけでは出願できないところが、総合型選抜との一番の違いです。'],
+    ['学校推薦型選抜を実施している大学はどれくらいありますか？', '文部科学省の調査では、2026年度入試で学校推薦型選抜を実施した大学は774校で、大学全体の99.2%です。国立76校（93.8%）、公立97校（99.0%）、私立601校（100.0%）でした。'],
+    ['指定校推薦で落ちることはありますか？', 'あります。高校の中で推薦される人に選ばれても、そのあと大学の選考（書類、面接、小論文など）を経て合否が決まります。合格しやすい入試だと言われますが、面接や書類の準備は欠かせません。'],
     ['学校推薦型選抜と指定校推薦は何が違いますか？', '指定校推薦は、学校推薦型選抜の中の種類の一つです。学校推薦型選抜には、条件を満たせばどの高校からでも出願できる「公募制」と、大学が指定した高校の生徒だけが出願できる「指定校制」があります。どちらも高校の校長の推薦が必要です。'],
     ['学校推薦型選抜の「公募制」とは何ですか？', '大学が示す出願の条件（推薦要件）を満たし、高校の校長の推薦を受けられれば、どの高校からでも出願できる方式です。評定平均などの条件は大学ごとに違うので、募集要項で確かめてください。'],
     ['総合型選抜と学校推薦型選抜は、両方受けられますか？', '大学や方式によって決まりが違います。日程の上では、総合型選抜の合格発表が11月1日から、学校推薦型選抜の出願が11月1日からなので、総合型選抜の結果を見てから推薦に出願する流れもあり得ます。専願（合格したら入学する約束）の方式もあるため、出願前に募集要項の「併願」の項目を確かめてください。'],
@@ -384,7 +388,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
     ['国公立大学の学校推薦型選抜に共通テストは必要ですか？', '大学によって、共通テストを課す推薦と課さない推薦があります。共通テストを課す場合は、合格発表が共通テストの後になります。志望校の募集要項で、共通テストの有無と科目を確かめてください。'],
   ];
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Article', '@id': B + url + '#article', headline: '学校推薦型選抜とは？公募制・指定校制の違い、総合型との違い、国公立の推薦を公式資料で解説', description: desc, url: B + url, mainEntityOfPage: B + url, inLanguage: 'ja', image: B + '/og/share/suisen.jpg', datePublished: PUBLISHED_S, dateModified: PUBLISHED_S, author: AUTHOR, publisher: PUB,
+    { '@type': 'Article', '@id': B + url + '#article', headline: '学校推薦型選抜とは？わかりやすく解説｜公募制・指定校制の違い、総合型との違い、評定と国公立の推薦', description: desc, url: B + url, mainEntityOfPage: B + url, inLanguage: 'ja', image: B + '/og/share/suisen.jpg', datePublished: PUBLISHED_S, dateModified: MOD_SUISEN, author: AUTHOR, publisher: PUB,
       about: { '@type': 'Thing', name: '学校推薦型選抜' },
       hasPart: ['/shiteiko', '/sogo', '/calendar', '/giho/hyotei', '/gokui/shibou', ...SUISEN_D].map(p => ({ '@type': 'WebPage', url: B + p })) },
     { '@type': 'FAQPage', '@id': B + url + '#faq', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
@@ -408,6 +412,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 <li>どの高校からでも出せる<b>「公募制」</b>と、大学が指定した高校の生徒だけが出せる<b>「指定校制」</b>があります。</li>
 <li>出願は<b>11月1日から</b>、合格発表は<b>12月1日から</b>。総合型選抜より2か月あとです。</li>
 <li>2026年度の大学入学者のうち<b>33.4%</b>が学校推薦型選抜でした。私立大学では37.8%です。</li>
+<li>大学の<b>99.2%（774校）</b>が学校推薦型選抜を実施しています。私立大学は100%です。</li>
 </ol></section>
 
 <nav class="toc" aria-label="目次"><p class="kk">CONTENTS</p><ol>
@@ -415,8 +420,10 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 <li><a href="#c2"><i>02</i><span>公募制と指定校制の違い</span></a></li>
 <li><a href="#c3"><i>03</i><span>総合型選抜との違い</span></a></li>
 <li><a href="#c4"><i>04</i><span>国公立大学の推薦</span></a></li>
-<li><a href="#c5"><i>05</i><span>日程と数字</span></a></li>
-<li><a href="#c6"><i>06</i><span>何を準備するか</span></a></li>
+<li><a href="#c5"><i>05</i><span>日程と数字（実施大学・入学者）</span></a></li>
+<li><a href="#c6"><i>06</i><span>選考の流れ</span></a></li>
+<li><a href="#c7"><i>07</i><span>向いている人と注意点</span></a></li>
+<li><a href="#c8"><i>08</i><span>何を準備するか</span></a></li>
 <li><a href="#faq"><i>Q</i><span>よくある質問</span></a></li>
 </ol></nav>
 
@@ -478,10 +485,47 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 <li><span class="v">37.8<small>%</small></span><p><b>私立大学では、3人に1人を超えます。</b>国立大学は12.8%です。</p></li>
 <li><span class="v">54.4<small>%</small></span><p><b>総合型選抜（21.0%）と合わせた年内入試の割合。</b>大学に入る人の半分を超えます。</p></li>
 </ul>
+<h3>学校推薦型選抜を実施している大学（2026年度入試）</h3>
+<div class="tw"><table class="num"><thead><tr><th>設置者</th><th class=n>実施した大学</th><th class=n>全体に対する割合</th></tr></thead><tbody>
+<tr><th>国立</th><td class=n>76校</td><td class=n>93.8%</td></tr>
+<tr><th>公立</th><td class=n>97校</td><td class=n>99.0%</td></tr>
+<tr><th>私立</th><td class=n>601校</td><td class=n>100.0%</td></tr>
+<tr><th>大学全体</th><td class=n><b>774校</b></td><td class=n><b>99.2%</b></td></tr>
+</tbody></table></div>
+<p class="small">大学単位の数です。同じ大学でも、学校推薦型選抜をしていない学部・学科があります。総合型選抜の実施は745校（95.5%）で、推薦のほうが少し多くの大学で行われています。</p>
 <p>高2の冬から合格発表までの動きは、月ごとに<a href="/calendar">年内入試カレンダー</a>にまとめています。</p>
 </section>
 
-<section class="ch" id="c6"><p class="no"><b>06</b>PREPARE</p><h2>何を、準備するか。</h2>
+<section class="ch" id="c6"><p class="no"><b>06</b>FLOW</p><h2>校内で選ばれて、<br>大学で選ばれる。</h2>
+<p class="lead">学校推薦型選抜は、高校と大学の2段階で選ばれる入試です。大学や高校によって時期は違いますが、多くの場合は次の流れになります。</p>
+<ul class="tl">
+<li><span class="d">高1〜高3の1学期</span><span><b>評定</b>が積み上がる。出願の条件や校内選考に使われるのは、ふつう高3の1学期までの成績</span></li>
+<li><span class="d">高3の夏〜秋</span><span>募集要項や指定校の一覧を確かめ、高校に推薦を希望する。指定校制や、推薦できる人数に上限がある大学では<b>校内選考</b>がある</span></li>
+<li class="hot"><span class="d">11月1日から</span><span><b>出願</b>。調査書・推薦書・志望理由書などを出す</span></li>
+<li><span class="d">11月〜12月</span><span><b>大学の選考</b>。面接に加えて、小論文・口頭試問・プレゼンテーション・基礎学力の試験など</span></li>
+<li class="hot"><span class="d">12月1日から</span><span><b>合格発表</b>と入学手続き。共通テストを課す推薦は、2月ごろの発表になる</span></li>
+</ul>
+<p>公募制でも、高校ごとに推薦できる人数の上限を決めている大学が多くあります。<mark>行きたい大学があるなら、まず担任や進路の先生に希望を伝える</mark>ことが最初の一歩です。</p>
+</section>
+
+<section class="ch" id="c7"><p class="no"><b>07</b>FIT &amp; CAUTION</p><h2>向いている人と、<br>気をつけたいこと。</h2>
+<p class="lead">推薦は、高校での3年間の積み重ねがものを言う入試です。だからこそ、向き不向きがはっきりしています。</p>
+<h3>向いている人</h3>
+<ul class="pts">
+<li><b>定期テストで、評定をコツコツ取ってきた人。</b>調査書が主な資料なので、ふだんの成績がいちばんの武器になります。</li>
+<li><b>行きたい大学・学部が、早めに決まっている人。</b>専願が多く、出せる大学を絞ることになるからです。</li>
+<li><b>授業や委員会、部活などに、まじめに取り組んできた人。</b>推薦書や調査書には、成績以外の記載も書かれます。</li>
+</ul>
+<h3>気をつけたいこと</h3>
+<ul class="pts">
+<li><b>専願が多い。</b>合格したら入学する約束の方式が多く、指定校推薦は特にそうです。併願できる公募推薦もあるので、募集要項で確かめます。→ <a href="/heigan">併願できる総合型選抜</a></li>
+<li><b>評定は、あとから上げられない。</b>高3の秋に気づいても、条件に届かないことがあります。高1から意識しておきます。→ <a href="/giho/hyotei">評定平均をザクザク稼ぐ方法</a></li>
+<li><b>指定校推薦でも、面接と書類の準備はいる。</b>校内で選ばれたあとにも、大学の選考があります。→ <a href="/shiteiko">指定校推薦と公募推薦の違い</a></li>
+<li><b>一般選抜の勉強も続ける。</b>推薦に落ちたときや、共通テストを課す推薦では、学力がそのまま必要になります。→ <a href="/ochitara">落ちたら次にやること</a></li>
+</ul>
+</section>
+
+<section class="ch" id="c8"><p class="no"><b>08</b>PREPARE</p><h2>何を、準備するか。</h2>
 <p class="lead">推薦は「調査書を主な資料に」する入試です。高3の秋に急にどうにかできる部分は多くありません。</p>
 <h3>評定と、校内選考</h3>
 <p>大学は、評定平均などを出願の条件にできます。指定校制では、高校の中で推薦される人に選ばれることが最初の関門です。調査書には成績の欄だけでなく、ほかの記載も活用するとされています。→ <a href="/giho/hyotei">評定平均をザクザク稼ぐ方法</a></p>
@@ -506,9 +550,10 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <section class="srcs" aria-labelledby="src-h"><h2 id="src-h">出典</h2><ul>
 <li><a href="https://www.mext.go.jp/content/20260529-mxt_daigakuc02--000010813_1.pdf" target="_blank" rel="noopener">令和９年度大学入学者選抜実施要項（文部科学省、2026年5月27日）</a></li>
 <li><a href="https://www.mext.go.jp/b_menu/houdou/2020/1414952_00001.html" target="_blank" rel="noopener">令和８年度国公私立大学・短期大学入学者選抜実施状況の概要（文部科学省）</a></li>
+<li><a href="https://www.mext.go.jp/content/20261117-mxt_daigakuc02-000053351_01.pdf" target="_blank" rel="noopener">令和８年度国公私立大学入学者選抜実施状況（文部科学省、PDF）</a></li>
 </ul></section>
 `;
-  out['suisen.html'] = h + foot('学校推薦型選抜とは');
+  out['suisen.html'] = h + foot('学校推薦型選抜とは', PUBLISHED_S, MOD_SUISEN);
 }
 
 /* ================= /shiteiko 指定校推薦と公募推薦の違い ================= */

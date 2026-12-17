@@ -79,7 +79,7 @@ const head = ({ url, title, desc, og, ld, theme }) => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
-<link rel="stylesheet" href="/daigaku/daigaku.css?v=d9">
+<link rel="stylesheet" href="/daigaku/daigaku.css?v=d10">
 <link rel="stylesheet" href="/hub/hub.css?v=1">
 <link rel="stylesheet" href="/nzh.css?v=6">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -91,10 +91,10 @@ const foot = (name, P, M) => `${P ? authorOf(P, M || P) : author}
 </main>
 <footer>${esc(name)}<br>監修｜総合型選抜9年選手<nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/shiru">はじめて</a><a href="/erabu">学部選び</a><a href="/kaku">攻略</a><a href="/fukameru">教養の扉</a><a href="/tokuten">無料特典・相談</a></nav><div class="nzf"><small>© 2026 年内入試攻略まるごとゼミ</small><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">お問い合わせ</a></div></footer>
 <script src="/t.js?v=app2" defer></script>
-<script src="/tabbar.js?v=9kk4nx" defer></script>
+<script src="/tabbar.js?v=9kk5ui" defer></script>
 <script src="/kw/data.js?v=4" defer></script>
 <script src="/kw/cols.js?v=36" defer></script>
-<script src="/kw/colink.js?v=8" defer></script>
+<script src="/kw/colink.js?v=9" defer></script>
 <script src="/kw/inline.js?v=5" defer></script>
 </body>
 </html>
@@ -139,7 +139,7 @@ const out = {};
   <p class="ld">総合型選抜は、書類と面接に時間をかけて、受験生ひとりひとりを見る入試です。<b>昔のAO入試が名前を変えたもので、いまは入学者のおよそ5人に1人がこの入試で大学に入っています。</b>文部科学省の資料から、仕組み、日程、学校推薦型選抜との違いをまとめ、このサイトの記事をテーマごとに並べました。</p>
 </section>
 
-<section class="sum" aria-labelledby="sum-h"><p class="kk">SUMMARY</p><h2 id="sum-h">3分でわかる要点</h2><ol>
+<section class="sum" aria-labelledby="sum-h"><h2 id="sum-h">3分でわかる要点</h2><ol>
 <li>総合型選抜は<b>「詳細な書類審査」と「時間をかけた丁寧な面接」</b>を組み合わせる入試です。</li>
 <li>志望理由書などの<b>本人が書く書類と、面接は必ず</b>評価に使われます。さらに、小論文・口頭試問・共通テストなどのうち<b>少なくとも1つで学力</b>を見ます。</li>
 <li>出願は<b>9月1日から</b>、合格発表は<b>11月1日から</b>。学校推薦型選抜より2か月早く始まります。</li>
@@ -148,7 +148,7 @@ const out = {};
 <li>大学の<b>95.5%（745校）</b>が総合型選抜を実施しています。私立大学では97.7%です。</li>
 </ol></section>
 
-<nav class="toc" aria-label="目次"><p class="kk">CONTENTS</p><ol>
+<nav class="toc" aria-label="目次"><p class="kk">目次</p><ol>
 <li><a href="#c1"><i>01</i><span>総合型選抜とは</span></a></li>
 <li><a href="#c2"><i>02</i><span>学校推薦型選抜・一般選抜との違い</span></a></li>
 <li><a href="#c3"><i>03</i><span>日程（2027年度入試）</span></a></li>
@@ -160,7 +160,7 @@ const out = {};
 <li><a href="#faq"><i>Q</i><span>よくある質問</span></a></li>
 </ol></nav>
 
-<section class="ch" id="c1"><p class="no"><b>01</b>WHAT IT IS</p><h2>書類と面接に、<br>時間をかける入試。</h2>
+<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>書類と面接に、<br>時間をかける入試。</h2>
 <p class="lead">文部科学省の「大学入学者選抜実施要項」は、総合型選抜を、一般選抜とは<mark>異なる観点や方法で評価する入試</mark>と位置づけています。</p>
 <p>具体的には、詳細な書類審査と、時間をかけた丁寧な面接などを組み合わせて、受験生の能力や適性、学ぶ意欲を見ます。実施要項が「必ず」と書いているのは次の3つです。</p>
 <ul class="pts">
@@ -172,7 +172,7 @@ const out = {};
 <p>総合型選抜は、もともと「AO入試」と呼ばれていました。2021年度入試から、高校と大学の教育をつなぐ改革の一つとして今の名前になり、そのときに<mark>学力の評価を必ず入れる</mark>決まりができました。「書類と面接だけで、勉強しなくても入れる入試」ではなくなっています。</p>
 </section>
 
-<section class="ch" id="c2"><p class="no"><b>02</b>DIFFERENCES</p><h2>推薦は、学校が送り出す。<br>総合型は、自分で出る。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>推薦は、学校が送り出す。<br>総合型は、自分で出る。</h2>
 <p class="lead">年内に結果が出る入試には、総合型選抜と学校推薦型選抜の2つがあります。実施要項にもとづいて、一般選抜と並べました。</p>
 <div class="tw"><table class="vs"><thead><tr><th>項目</th><th>総合型選抜</th><th>学校推薦型選抜</th><th>一般選抜</th></tr></thead><tbody>
 <tr><th>出願</th><td>自分の意志で出願できる</td><td>高校の校長の推薦が必要</td><td>自分で出願</td></tr>
@@ -185,7 +185,7 @@ const out = {};
 <p class="small">「公募推薦」「指定校推薦」は、学校推薦型選抜の中の種類です。年内入試は、この2つの入試をまとめた呼び方です。学校推薦型選抜のくわしい仕組みは<a href="/suisen">学校推薦型選抜とは</a>にまとめています。</p>
 </section>
 
-<section class="ch" id="c3"><p class="no"><b>03</b>SCHEDULE</p><h2>出願は9月1日から。<br>一般選抜より5か月早い。</h2>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>出願は9月1日から。<br>一般選抜より5か月早い。</h2>
 <p class="lead">2027年度入試（2026年度に実施）の、実施要項で決まっている日付です。各大学の日程は、この範囲の中で決まります。</p>
 <ul class="tl">
 <li class="hot"><span class="d">2026年9月1日から</span><span>総合型選抜の出願受付</span></li>
@@ -198,7 +198,7 @@ const out = {};
 <p>実際の出願は、大学のウェブ出願の登録が8月中に始まることも多く、<mark>志望理由書は夏休みのうちに仕上がっている</mark>のが目安になります。高2の冬から合格発表までの動きは、月ごとに<a href="/calendar">年内入試カレンダー</a>にまとめています。</p>
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b>NUMBERS</p><h2>大学の95%が実施。<br>入学者の、5人に1人。</h2>
+<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>大学の95%が実施。<br>入学者の、5人に1人。</h2>
 <p class="lead">文部科学省の「国公私立大学・短期大学入学者選抜実施状況の概要」から、総合型選抜を実施している大学の数と、入学者に占める割合を並べました。</p>
 <h3>総合型選抜を実施している大学（2026年度入試）</h3>
 <div class="tw"><table class="num"><thead><tr><th>設置者</th><th class=n>実施した大学</th><th class=n>全体に対する割合</th></tr></thead><tbody>
@@ -222,7 +222,7 @@ const out = {};
 <p class="small">総合型選抜で入学した人の割合。2025年度から集計の区分が整理されたため、2024年度以前とは単純に比べられないと注記されています。</p>
 </section>
 
-<section class="ch" id="c5"><p class="no"><b>05</b>FLOW</p><h2>読む、書く、出す、<br>話す。</h2>
+<section class="ch" id="c5"><p class="no"><b>05</b></p><h2>読む、書く、出す、<br>話す。</h2>
 <p class="lead">総合型選抜の選考は、大学によって段階の数も中身も違います。ここでは、多くの大学に共通する流れを並べました。</p>
 <ul class="tl">
 <li><span class="d">まず</span><span>大学の<b>アドミッション・ポリシー</b>（どんな学生を求めるかの方針）と募集要項を読み、出願資格（評定・英語の資格など）を確かめる</span></li>
@@ -235,7 +235,7 @@ const out = {};
 <p>実施要項は、大学が<mark>アドミッション・ポリシーにもとづいて選抜の方法を決める</mark>ことを求めています。何を書き、何を話すかの手がかりは、まずその大学の方針の中にあります。</p>
 </section>
 
-<section class="ch" id="c6"><p class="no"><b>06</b>WHAT COUNTS</p><h2>見られるのは、<br>書いたこと、話したこと。</h2>
+<section class="ch" id="c6"><p class="no"><b>06</b></p><h2>見られるのは、<br>書いたこと、話したこと。</h2>
 <p class="lead">実施要項が必ず使うとしている書類と面接、そして学力の評価。それぞれについて、このサイトのくわしい記事があります。</p>
 <h3>志望理由書・活動報告書</h3>
 <p>本人が書く書類は、総合型選抜で必ず評価に使われます。実施要項は、書類をもとにしたプレゼンテーションなどで「積極的に活用」することも大学に求めています。書いたことは、面接で深く聞かれると考えておきます。→ <a href="/gokui/shibou">志望理由書の極意</a>、<a href="/column/kaibou">落ちた志望理由書を、解剖する。</a></p>
@@ -247,7 +247,7 @@ const out = {};
 <p>大学は調査書の成績の欄だけでなく、ほかの記載も活用するとされています。また、大学は具体的な評定を出願の条件にすることができます。→ <a href="/giho/hyotei">評定平均をザクザク稼ぐ方法</a>、<a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a></p>
 </section>
 
-<section class="ch" id="c7"><p class="no"><b>07</b>FIT &amp; CAUTION</p><h2>向いている人と、<br>気をつけたいこと。</h2>
+<section class="ch" id="c7"><p class="no"><b>07</b></p><h2>向いている人と、<br>気をつけたいこと。</h2>
 <p class="lead">総合型選抜は、点数で一発勝負する入試ではありません。そのぶん、向き不向きと、早めに知っておきたい落とし穴があります。</p>
 <h3>向いている人</h3>
 <ul class="pts">
@@ -264,7 +264,7 @@ const out = {};
 </ul>
 </section>
 
-<section class="ch" id="c8"><p class="no"><b>08</b>READ BY THEME</p><h2>テーマ別に読む</h2>
+<section class="ch" id="c8"><p class="no"><b>08</b></p><h2>テーマ別に読む</h2>
 <p class="lead">このサイトの記事を、総合型選抜の準備で出てくるテーマごとに並べました。</p>
 
 <div class="th"><h3>志望理由書<a href="/gokui/shibou">まとめを読む →</a></h3><ul class="shelf">
@@ -296,7 +296,7 @@ ${card('/suisen')}${card('/calendar')}${card('/giho/hyotei')}${card('/hyotei-nas
 </ul></div>
 </section>
 
-<section class="ch" id="faq"><p class="no"><b>Q</b>FAQ</p><h2>よくある質問</h2><div class="faq">
+<section class="ch" id="faq"><p class="no"><b>Q</b></p><h2>よくある質問</h2><div class="faq">
 ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 </div></section>
 
@@ -347,23 +347,23 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
   <p class="ld">総合型選抜の志望理由書は、<b>「その学部で何を学びたいか」が書けているかどうか</b>で決まります。学部ごとに、何をするところか、志望理由書と面接で何を語るか、読んでおきたい本をまとめました。</p>
 </section>
 
-<section class="ch" id="c1"><p class="no"><b>01</b>BY FACULTY</p><h2>学部から選ぶ</h2>
+<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>学部から選ぶ</h2>
 ${groups.map(([name, list]) => `<div class="th"><h3>${esc(name)}</h3><ul class="shelf">
 ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 </ul></div>`).join('\n')}
 </section>
 
-<section class="ch" id="c2"><p class="no"><b>02</b>NOT SURE YET</p><h2>まだ決まって<br>いないなら。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>まだ決まって<br>いないなら。</h2>
 <p class="lead">学部が決まらないうちは、志望理由書は書けません。まずは自分に近い学部を知るところから。</p>
 <ul class="shelf">${card('/shindan')}${card('/kw/')}</ul>
 </section>
 
-<section class="ch" id="c3"><p class="no"><b>03</b>KEYWORDS</p><h2>学部の言葉を<br>知っておく。</h2>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>学部の言葉を<br>知っておく。</h2>
 <p class="lead">志望理由書や面接で、学部の学びを自分の言葉で語るための言葉を、分野ごとに集めています。</p>
 <div class="kwl">${KWF.map(([p, t]) => `<a href="${p}">${esc(t)}のキーワード</a>`).join('')}</div>
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b>NEXT</p><h2>学部が決まったら。</h2>
+<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>学部が決まったら。</h2>
 <ul class="shelf">${card('/gokui/shibou')}${card('/daigaku/keio-hou-fit')}${card('/calendar')}</ul>
 <p style="margin-top:18px"><a href="/sogo">総合型選抜とは（仕組み・日程・テーマ別の記事）へ →</a></p>
 </section>
@@ -406,7 +406,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
   <p class="ld">学校推薦型選抜は、<b>高校の校長の推薦を受けて出願する入試</b>です。昔の「推薦入試」が名前を変えたもので、いまは大学の入学者のおよそ3人に1人がこの入試で入っています。文部科学省の資料から、公募制と指定校制の違い、総合型選抜との違い、国公立大学の推薦をまとめました。</p>
 </section>
 
-<section class="sum" aria-labelledby="sum-h"><p class="kk">SUMMARY</p><h2 id="sum-h">3分でわかる要点</h2><ol>
+<section class="sum" aria-labelledby="sum-h"><h2 id="sum-h">3分でわかる要点</h2><ol>
 <li>学校推薦型選抜は、<b>出身高校の校長の推薦にもとづき、調査書を主な資料にする</b>入試です。自分の意志だけでは出願できません。</li>
 <li>大学が出す条件（推薦要件）を満たした人が出願できます。<b>評定平均を条件にする大学</b>もあります。</li>
 <li>どの高校からでも出せる<b>「公募制」</b>と、大学が指定した高校の生徒だけが出せる<b>「指定校制」</b>があります。</li>
@@ -415,7 +415,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 <li>大学の<b>99.2%（774校）</b>が学校推薦型選抜を実施しています。私立大学は100%です。</li>
 </ol></section>
 
-<nav class="toc" aria-label="目次"><p class="kk">CONTENTS</p><ol>
+<nav class="toc" aria-label="目次"><p class="kk">目次</p><ol>
 <li><a href="#c1"><i>01</i><span>学校推薦型選抜とは</span></a></li>
 <li><a href="#c2"><i>02</i><span>公募制と指定校制の違い</span></a></li>
 <li><a href="#c3"><i>03</i><span>総合型選抜との違い</span></a></li>
@@ -427,7 +427,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 <li><a href="#faq"><i>Q</i><span>よくある質問</span></a></li>
 </ol></nav>
 
-<section class="ch" id="c1"><p class="no"><b>01</b>WHAT IT IS</p><h2>高校が、<br>あなたを送り出す入試。</h2>
+<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>高校が、<br>あなたを送り出す入試。</h2>
 <p class="lead">文部科学省の「大学入学者選抜実施要項」は、学校推薦型選抜を、<mark>出身高校の校長の推薦にもとづき、調査書を主な資料にして評価する入試</mark>と位置づけています。</p>
 <p>実施要項は、学校推薦型選抜を「自らの意志のみで出願できるものではない」入試としています。ここが、自分で出願できる総合型選抜との一番の違いです。大学は、どんな人を推薦してほしいか（推薦要件）を、できるだけ具体的に募集要項に書くことになっています。実施要項が求めているのは、次のようなことです。</p>
 <ul class="pts">
@@ -438,7 +438,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 <p class="small">学校推薦型選抜の募集人員は、学部などの入学定員の5割までと決められています。</p>
 </section>
 
-<section class="ch" id="c2"><p class="no"><b>02</b>TWO TYPES</p><h2>公募制と、<br>指定校制。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>公募制と、<br>指定校制。</h2>
 <p class="lead">学校推薦型選抜には、大きく2つの出し方があります。実施要項では、指定校制のような方式を「非公募型」と書いています。</p>
 <div class="tw"><table class="vs"><thead><tr><th>項目</th><th>公募制</th><th>指定校制</th></tr></thead><tbody>
 <tr><th>出願できる人</th><td>推薦要件を満たせば、どの高校からでも</td><td>大学が指定した高校の生徒だけ</td></tr>
@@ -450,7 +450,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 <p>指定校制は、どの大学からどれだけ推薦枠が来ているかが高校ごとに違います。<mark>まずは自分の高校の進路の先生に、指定校の一覧と校内選考の時期を聞く</mark>ところから始めます。2つの違いは<a href="/shiteiko">指定校推薦と公募推薦の違い</a>でくわしく比べています。</p>
 </section>
 
-<section class="ch" id="c3"><p class="no"><b>03</b>DIFFERENCES</p><h2>推薦は、学校が送り出す。<br>総合型は、自分で出る。</h2>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>推薦は、学校が送り出す。<br>総合型は、自分で出る。</h2>
 <p class="lead">年内に結果が出る入試には、総合型選抜と学校推薦型選抜の2つがあります。実施要項にもとづいて並べました。</p>
 <div class="tw"><table class="vs"><thead><tr><th>項目</th><th>学校推薦型選抜</th><th>総合型選抜</th></tr></thead><tbody>
 <tr><th>出願</th><td>高校の校長の推薦が必要</td><td>自分の意志で出願できる</td></tr>
@@ -463,14 +463,14 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 <p>総合型選抜の合格発表（11月1日から）と、学校推薦型選抜の出願（11月1日から）は日程がつながっています。そのため、<mark>総合型選抜の結果を見てから、推薦に出願する</mark>ことも日程の上ではできます。ただし、専願（合格したら入学する約束）の方式もあるので、両方を考えるなら出願前に募集要項の「併願」の項目を確かめてください。総合型選抜のくわしい仕組みは<a href="/sogo">総合型選抜とは</a>にまとめています。</p>
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b>NATIONAL &amp; PUBLIC</p><h2>国公立の推薦は、<br>共通テストを見る。</h2>
+<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>国公立の推薦は、<br>共通テストを見る。</h2>
 <p class="lead">国公立大学の学校推薦型選抜には、<mark>大学入学共通テストを課すものと、課さないもの</mark>があります。</p>
 <p>実施要項は、総合型選抜と学校推薦型選抜でも共通テストを使えるとしています。共通テストを課す推薦では、合格発表が共通テストの後になり、一般選抜の試験日の前日までのなるべく早い日に発表されます。共通テストを課さない推薦は、ほかの推薦と同じく12月1日から発表できます。</p>
 <p>2026年度、国立大学の入学者のうち学校推薦型選抜で入った人は12.8%でした。私立大学（37.8%）より少なく、募集人員も学部ごとに数人から数十人のことが多いので、<b>志望校の募集要項で、共通テストの有無と科目、推薦できる人数（高校ごとの上限）を早めに確かめる</b>ことが大切です。</p>
 <p>国公立14大学の「共通テストあり・なし」と合格発表の時期は → <a href="/kyotsu-suisen">共通テストありの推薦、なしの推薦</a></p>
 </section>
 
-<section class="ch" id="c5"><p class="no"><b>05</b>SCHEDULE &amp; NUMBERS</p><h2>出願は11月1日から。<br>入学者の、3人に1人。</h2>
+<section class="ch" id="c5"><p class="no"><b>05</b></p><h2>出願は11月1日から。<br>入学者の、3人に1人。</h2>
 <p class="lead">2027年度入試（2026年度に実施）の、実施要項で決まっている日付です。</p>
 <ul class="tl">
 <li><span class="d">2026年9月1日から</span><span>総合型選抜の出願受付</span></li>
@@ -496,7 +496,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 <p>高2の冬から合格発表までの動きは、月ごとに<a href="/calendar">年内入試カレンダー</a>にまとめています。</p>
 </section>
 
-<section class="ch" id="c6"><p class="no"><b>06</b>FLOW</p><h2>校内で選ばれて、<br>大学で選ばれる。</h2>
+<section class="ch" id="c6"><p class="no"><b>06</b></p><h2>校内で選ばれて、<br>大学で選ばれる。</h2>
 <p class="lead">学校推薦型選抜は、高校と大学の2段階で選ばれる入試です。大学や高校によって時期は違いますが、多くの場合は次の流れになります。</p>
 <ul class="tl">
 <li><span class="d">高1〜高3の1学期</span><span><b>評定</b>が積み上がる。出願の条件や校内選考に使われるのは、ふつう高3の1学期までの成績</span></li>
@@ -508,7 +508,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 <p>公募制でも、高校ごとに推薦できる人数の上限を決めている大学が多くあります。<mark>行きたい大学があるなら、まず担任や進路の先生に希望を伝える</mark>ことが最初の一歩です。</p>
 </section>
 
-<section class="ch" id="c7"><p class="no"><b>07</b>FIT &amp; CAUTION</p><h2>向いている人と、<br>気をつけたいこと。</h2>
+<section class="ch" id="c7"><p class="no"><b>07</b></p><h2>向いている人と、<br>気をつけたいこと。</h2>
 <p class="lead">推薦は、高校での3年間の積み重ねがものを言う入試です。だからこそ、向き不向きがはっきりしています。</p>
 <h3>向いている人</h3>
 <ul class="pts">
@@ -525,7 +525,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 </ul>
 </section>
 
-<section class="ch" id="c8"><p class="no"><b>08</b>PREPARE</p><h2>何を、準備するか。</h2>
+<section class="ch" id="c8"><p class="no"><b>08</b></p><h2>何を、準備するか。</h2>
 <p class="lead">推薦は「調査書を主な資料に」する入試です。高3の秋に急にどうにかできる部分は多くありません。</p>
 <h3>評定と、校内選考</h3>
 <p>大学は、評定平均などを出願の条件にできます。指定校制では、高校の中で推薦される人に選ばれることが最初の関門です。調査書には成績の欄だけでなく、ほかの記載も活用するとされています。→ <a href="/giho/hyotei">評定平均をザクザク稼ぐ方法</a></p>
@@ -543,7 +543,7 @@ ${card('/shiteiko')}${card('/sogo')}${card('/calendar')}${card('/giho/hyotei')}$
 </ul></div>
 </section>
 
-<section class="ch" id="faq"><p class="no"><b>Q</b>FAQ</p><h2>よくある質問</h2><div class="faq">
+<section class="ch" id="faq"><p class="no"><b>Q</b></p><h2>よくある質問</h2><div class="faq">
 ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 </div></section>
 
@@ -589,7 +589,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
   <p class="ld">指定校推薦も公募推薦も、<b>どちらも学校推薦型選抜</b>です。高校の校長の推薦が要るのは同じで、違うのは<b>だれが出願できるか</b>。そこから、最初の関門、面接の扱い、日程の違いが生まれます。文部科学省の実施要項と、大学の募集要項から比べました。</p>
 </section>
 
-<section class="sum" aria-labelledby="sum-h"><p class="kk">SUMMARY</p><h2 id="sum-h">3分でわかる要点</h2><ol>
+<section class="sum" aria-labelledby="sum-h"><h2 id="sum-h">3分でわかる要点</h2><ol>
 <li>公募推薦は、大学の条件を満たせば<b>どの高校からでも</b>出願できる。指定校推薦は、<b>大学が指定した高校の生徒だけ</b>。</li>
 <li>指定校推薦の最初の関門は、高校ごとの推薦枠に入るための<b>校内選考</b>。枠と条件は、高校に届く案内で分かります。</li>
 <li>面接は原則として必ず行います。ただし<b>入学を確約して受ける非公募型（指定校など）は、面接をするか大学が決められます</b>。</li>
@@ -597,7 +597,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <li>推薦で合格して入学手続をすると、3月31日までに辞退しても<b>授業料などを返す原則の対象から外れます</b>。</li>
 </ol></section>
 
-<nav class="toc" aria-label="目次"><p class="kk">CONTENTS</p><ol>
+<nav class="toc" aria-label="目次"><p class="kk">目次</p><ol>
 <li><a href="#c1"><i>01</i><span>ひと目でわかる違い</span></a></li>
 <li><a href="#c2"><i>02</i><span>実施要項で決まっていること</span></a></li>
 <li><a href="#c3"><i>03</i><span>同じ大学で比べる</span></a></li>
@@ -605,7 +605,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <li><a href="#faq"><i>Q</i><span>よくある質問</span></a></li>
 </ol></nav>
 
-<section class="ch" id="c1"><p class="no"><b>01</b>AT A GLANCE</p><h2>違うのは、<br>だれが出せるか。</h2>
+<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>違うのは、<br>だれが出せるか。</h2>
 <p class="lead">文部科学省の実施要項は、学校推薦型選抜を<mark>出身高校の校長の推薦にもとづく入試</mark>としています。指定校推薦も公募推薦も、この中の出し方の違いです。</p>
 <div class="tw"><table class="vs"><thead><tr><th>項目</th><th>公募推薦</th><th>指定校推薦</th></tr></thead><tbody>
 <tr><th>出願できる人</th><td>大学の条件を満たせば、どの高校からでも</td><td>大学が指定した高校の生徒だけ</td></tr>
@@ -618,7 +618,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <p>実施要項は、指定校推薦という言葉は使わず、こうした方式を<b>「非公募型」</b>と書いています。公募推薦は、募集要項が公開され、条件を満たせばだれでも挑戦できる入試です。指定校推薦は、<mark>大学と高校のあいだで決まった枠</mark>に、高校が生徒を選んで送り出す入試です。</p>
 </section>
 
-<section class="ch" id="c2"><p class="no"><b>02</b>THE RULES</p><h2>実施要項で、<br>決まっていること。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>実施要項で、<br>決まっていること。</h2>
 <p class="lead">2027年度入試の「大学入学者選抜実施要項」で、学校推薦型選抜について決まっていることです。公募推薦にも指定校推薦にもかかります。</p>
 <ul class="pts">
 <li><b>推薦書に、学びと活動をふまえた評価を書いてもらう。</b>大学は、本人の学習歴や活動歴をふまえた記載を推薦書に求めます。</li>
@@ -631,7 +631,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <p>もう一つ、知っておきたい決まりがあります。3月31日までに入学を辞退した人には授業料などを原則として返すことになっていますが、<mark>学校推薦型選抜に合格して入学の契約を結んだ人は、この原則から外されています</mark>。推薦は、出す前に「ここに進む」と決めて受ける入試です。</p>
 </section>
 
-<section class="ch" id="c3"><p class="no"><b>03</b>SIDE BY SIDE</p><h2>同じ大学で、<br>比べてみる。</h2>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>同じ大学で、<br>比べてみる。</h2>
 <p class="lead">指定校推薦と公募推薦の両方を行う例として、東北工業大学の2027年度の要項を見てみます。<mark>指定校推薦は、公募推薦より1か月ほど早く決まります</mark>。</p>
 <div class="tw"><table class="stk"><thead><tr><th>項目</th><th>指定校推薦</th><th>公募推薦</th></tr></thead><tbody>
 <tr><th>出願期間（必着）</th><td data-l="指定校推薦">2026年11月2日〜11月9日</td><td data-l="公募推薦">2026年11月30日〜12月9日</td></tr>
@@ -646,7 +646,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <p class="small">どの大学でもこの形とは限りません。日程・条件・専願かどうかは、必ず志望校の要項で確かめてください。</p>
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b>CHECK</p><h2>どちらで行くか、<br>確かめる順番。</h2>
+<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>どちらで行くか、<br>確かめる順番。</h2>
 <p class="lead">どちらが向いているかは、志望校と自分の成績しだいです。決める前に、この順で確かめます。</p>
 <h3>1. 志望校の指定校枠が、自分の高校に来ているか</h3>
 <p>指定校推薦の一覧は、高校の進路の先生が持っています。枠の数、評定などの条件、校内選考の時期と決め方を聞きます。<b>校内選考は、大学の出願よりかなり前に行われます。</b></p>
@@ -666,7 +666,7 @@ ${card('/suisen')}${card('/sogo')}${card('/calendar')}${card('/giho/hyotei')}${c
 </ul></div>
 </section>
 
-<section class="ch" id="faq"><p class="no"><b>Q</b>FAQ</p><h2>よくある質問</h2><div class="faq">
+<section class="ch" id="faq"><p class="no"><b>Q</b></p><h2>よくある質問</h2><div class="faq">
 ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 </div></section>
 
@@ -719,7 +719,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 
 <link rel="stylesheet" href="/lc.css?v=2"><aside class="nz-lc" aria-label="無料特典"><span class="nz-lc-top"><span class="nz-lc-fan" aria-hidden="true"><img src="/hondana/covers/waseda-sils.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"><img src="/hondana/covers/icu.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"><img src="/hondana/covers/keio-hou.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"></span><span><span class="nz-lc-k">無料特典</span><b class="nz-lc-h"><span>あなたの志望校の</span><span><mark>「攻略の手引き」</mark>を、</span><span>無料で。</span></b><span class="nz-lc-s">大学・学部・受験方式に合わせて、ひとりずつ作ります。</span></span></span><a class="nz-lc-btn" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.3-.2.9-.7 2.4-1.6 3.4 0 0 2.9-.3 5.2-2.1.8.2 1.6.3 2.4.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>LINEで受け取る<small>（無料）</small></a></aside>
 
-<section class="sum" aria-labelledby="sum-h"><p class="kk">SUMMARY</p><h2 id="sum-h">3分でわかる要点</h2><ol>
+<section class="sum" aria-labelledby="sum-h"><h2 id="sum-h">3分でわかる要点</h2><ol>
 <li>評定平均の出願条件がない総合型選抜は、<b>私立大学を中心に、ちゃんとある</b>。東洋・立正・帝京・大東文化・神奈川・中央・同志社・早稲田 国際教養など。</li>
 <li>ただし<b>「出願できる」と「評定を見られない」は別</b>。東洋の基礎学力テスト型は調査書等に30点、神奈川の適性検査型は評定×10を得点に足します。</li>
 <li>評定の代わりに見られるのは、<b>テストの点</b>、<b>英語などの資格</b>、<b>活動や探究の成果</b>のどれか。自分が勝てる型を選ぶ。</li>
@@ -727,7 +727,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <li>条件は<b>年度で変わる</b>。慶應 法学部のFIT入試は、2028年度から評定3.7以上が必要になります。</li>
 </ol></section>
 
-<nav class="toc" aria-label="目次"><p class="kk">CONTENTS</p><ol>
+<nav class="toc" aria-label="目次"><p class="kk">目次</p><ol>
 <li><a href="#c1"><i>01</i><span>「条件がない」の本当の意味</span></a></li>
 <li><a href="#c2"><i>02</i><span>評定も英語資格もいらない入試</span></a></li>
 <li><a href="#c3"><i>03</i><span>評定はいらない、英語資格が要る入試</span></a></li>
@@ -737,7 +737,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <li><a href="#faq"><i>Q</i><span>よくある質問</span></a></li>
 </ol></nav>
 
-<section class="ch" id="c1"><p class="no"><b>01</b>WHAT IT MEANS</p><h2>条件がない、は<br>見ない、じゃない。</h2>
+<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>条件がない、は<br>見ない、じゃない。</h2>
 <p class="lead">文部科学省の実施要項は、大学が「一定水準以上の具体的な評定の獲得」を<mark>出願の条件にしてもよい</mark>としています。条件にするかどうかは大学が決めます。だから、条件をつけない大学・入試もあります。</p>
 <p>ここで言う「評定の条件がない」は、<b>評定平均が何点でも出願できる</b>という意味です。評定が選考に使われないという意味ではありません。要項を読むと、評定の使われ方は大きく3つに分かれます。</p>
 <div class="tw"><table class="vs"><thead><tr><th>使われ方</th><th>例（2027年度の要項）</th></tr></thead><tbody>
@@ -748,7 +748,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <p>つまり、評定が低くても<mark>出願はできる。でも、評定の分の点差は、ほかで取り返す必要がある</mark>入試が多い、ということです。</p>
 </section>
 
-<section class="ch" id="c2"><p class="no"><b>02</b>NO GRADE, NO SCORE</p><h2>評定も英語資格も、<br>出願の条件にない。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>評定も英語資格も、<br>出願の条件にない。</h2>
 <p class="lead">評定平均の条件も、英語資格の条件もない入試です。大学名を押すと、日程・試験の中身・倍率をまとめたページに進みます。</p>
 <div class="tw"><table class="stk">${thead}<tbody>
 ${row('toyo-sougou', '東洋大学', '総合型選抜 基礎学力テスト型', 'なし（スコアを英語の得点に使える）', '併願できる', '国語・数学・英語のテスト＋調査書等30点＋事前課題小論文20点')}
@@ -766,7 +766,7 @@ ${row('nanzan-sougou', '南山大学', '総合型選抜', '資格・検定型は
 <p class="small">「併願できる」は、他大学と併願できるという意味です。細かい決まり（同じ大学の中で何学科まで出せるか など）は、各大学のページと要項で確かめてください。</p>
 </section>
 
-<section class="ch" id="c3"><p class="no"><b>03</b>SCORE REQUIRED</p><h2>評定はいらない。<br>英語資格は要る。</h2>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>評定はいらない。<br>英語資格は要る。</h2>
 <p class="lead">評定平均の条件はないけれど、<mark>英語などの資格のスコアが出願の条件</mark>になる入試です。評定より、検定の結果で勝負する人向けです。</p>
 <div class="tw"><table class="stk">${thead}<tbody>
 ${row('waseda-sils-ao', '早稲田大学 国際教養学部', 'AO入試（4月入学・国内選考）', 'スコア提出が必要（基準点はない）', '併願できる', '大学のよくある質問で、評定の「基準点はない」。調査書を出せない人は出願できない')}
@@ -780,7 +780,7 @@ ${row('chuo-keizai', '中央大学 経済学部', '高大接続入試 資格・�
 </tbody></table></div>
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b>DEPENDS ON FACULTY</p><h2>学部や方式で、<br>条件がないことも。</h2>
+<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>学部や方式で、<br>条件がないことも。</h2>
 <p class="lead">大学全体では評定の条件があっても、<mark>一部の学部・方式だけ条件がない</mark>ことがあります。志望学部がここに入っていれば、出願できます。</p>
 <div class="tw"><table class="stk"><thead><tr><th>大学</th><th>入試</th><th>評定の条件がないところ</th><th>ひとこと</th></tr></thead><tbody>
 <tr><th>${D('ritsumei-ao')}立命館大学</a></th><td data-l="入試">AO選抜入学試験</td><td data-l="条件なし">3つの方式を除く方式</td><td data-l="ひとこと">産業社会 小論文方式3.5、スポ健 教員熱望型3.5、理工は3.0以上。専願（志望学部を第1志望）</td></tr>
@@ -795,7 +795,7 @@ ${row('chuo-keizai', '中央大学 経済学部', '高大接続入試 資格・�
 <p class="small">ここに載せたのは、このサイトの大学別ページで公式の要項を読み、条件がないと確かめられたものだけです。要項から読み取れなかった入試は、条件がないとは書いていません。</p>
 </section>
 
-<section class="ch" id="c5"><p class="no"><b>05</b>HOW TO WIN</p><h2>評定の代わりに、<br>何で勝つか。</h2>
+<section class="ch" id="c5"><p class="no"><b>05</b></p><h2>評定の代わりに、<br>何で勝つか。</h2>
 <p class="lead">評定の条件がない入試は、<mark>評定の代わりに何を見るか</mark>で3つに分かれます。いちばん勝てそうな型から選びます。</p>
 <h3>1. テストで勝つ</h3>
 <p>東洋大学・大東文化大学の基礎学力テスト型、神奈川大学の適性検査型、立正大学の基礎学力テスト型など。国語・英語などの試験の点がものを言います。<b>併願できるものが多い</b>ので、一般選抜の勉強をしている人も受けやすい型です。そのぶん志願者が多く、東洋大学の基礎学力テスト型は2026年度に<b>18,684人が志願し、4,370人が合格</b>でした。</p>
@@ -806,7 +806,7 @@ ${row('chuo-keizai', '中央大学 経済学部', '高大接続入試 資格・�
 <p>まだ高1・高2なら、評定はこれからでも上がります。評定の条件がある入試まで選べる幅が広がるので、並行して進めるのがいちばん強い形です。→ <a href="/giho/hyotei">評定平均をザクザク稼ぐ方法</a></p>
 </section>
 
-<section class="ch" id="c6"><p class="no"><b>06</b>CHECK</p><h2>出願の前に、<br>確かめる順番。</h2>
+<section class="ch" id="c6"><p class="no"><b>06</b></p><h2>出願の前に、<br>確かめる順番。</h2>
 <p class="lead">評定の条件がない入試を見つけたら、この順で要項を確かめます。</p>
 <h3>1. 出願する年度の要項か</h3>
 <p>このページは2027年度入試の要項にもとづきます。条件は年度で変わります。慶應義塾大学 法学部のFIT入試は、<b>2028年度入試から評定3.7以上が全員に必要</b>になります。→ <a href="/daigaku/keio-hou-fit">慶應義塾大学 法学部 FIT入試</a></p>
@@ -828,7 +828,7 @@ ${card('/giho/hyotei')}${card('/sogo')}${card('/suisen')}${card('/calendar')}${c
 </ul></div>
 </section>
 
-<section class="ch" id="faq"><p class="no"><b>Q</b>FAQ</p><h2>よくある質問</h2><div class="faq">
+<section class="ch" id="faq"><p class="no"><b>Q</b></p><h2>よくある質問</h2><div class="faq">
 ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 </div></section>
 
@@ -864,7 +864,7 @@ const SRCS = (list, note) => `<section class="srcs" aria-labelledby="src-h"><h2 
 ${list.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('\n')}
 </ul>
 <p>${note || '各大学の事実は、それぞれの大学が公開している入学試験要項・入試サイトから書いています（2026年12月9日〜11日に確認）。このページは受験指導のためにまとめたもので、大学の公式の資料ではありません。出願の前には、必ずその年度の募集要項を確認してください。'}</p></section>`;
-const FAQS = FAQ => `<section class="ch" id="faq"><p class="no"><b>Q</b>FAQ</p><h2>よくある質問</h2><div class="faq">
+const FAQS = FAQ => `<section class="ch" id="faq"><p class="no"><b>Q</b></p><h2>よくある質問</h2><div class="faq">
 ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 </div></section>`;
 // 表：cols = 見出し（1列目は大学）、rows = [slug, 大学名, ...セル]
@@ -894,11 +894,11 @@ const PAGE4 = ({ url, H, card, desc, kicker, sub, theme, colors, crumb, lead, su
 
 ${LC_LINE}
 
-<section class="sum" aria-labelledby="sum-h"><p class="kk">SUMMARY</p><h2 id="sum-h">3分でわかる要点</h2><ol>
+<section class="sum" aria-labelledby="sum-h"><h2 id="sum-h">3分でわかる要点</h2><ol>
 ${sum.map(x => `<li>${x}</li>`).join('\n')}
 </ol></section>
 
-<nav class="toc" aria-label="目次"><p class="kk">CONTENTS</p><ol>
+<nav class="toc" aria-label="目次"><p class="kk">目次</p><ol>
 ${toc.map(([id, t], i) => `<li><a href="#${id}"><i>${id === 'faq' ? 'Q' : String(i + 1).padStart(2, '0')}</i><span>${t}</span></a></li>`).join('\n')}
 </ol></nav>
 
@@ -935,7 +935,7 @@ ${ps.map(p => card(p)).join('')}
       '公募推薦にも、<b>併願できる推薦</b>がある。京都産業大学は3日間で最大7出願、近畿大学の一般公募は公募併願制。',
       '併願するときは、<b>試験日・発表日・入学手続の締切</b>が重ならないかを並べて確かめる。'],
     toc: [['c1', '専願・第一志望・併願の違い'], ['c2', '他大学と併願できる総合型選抜'], ['c3', '併願できる公募推薦'], ['c4', '専願の入試（例）'], ['c5', '併願の組み方'], ['faq', 'よくある質問']],
-    body: `<section class="ch" id="c1"><p class="no"><b>01</b>WORDS</p><h2>専願と第一志望は、<br>同じじゃない。</h2>
+    body: `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>専願と第一志望は、<br>同じじゃない。</h2>
 <p class="lead">要項に出てくる言葉は似ていますが、<mark>縛りの強さがちがいます</mark>。出願前に、自分の入試がどれかを確かめます。</p>
 <div class="tw"><table class="vs"><thead><tr><th>言葉</th><th>意味と例（2027年度の要項）</th></tr></thead><tbody>
 <tr><td>併願できる</td><td>他大学にも出願できる。例：東洋大学 基礎学力テスト型、中央大学の特別入試（自由応募制）</td></tr>
@@ -946,7 +946,7 @@ ${ps.map(p => card(p)).join('')}
 <p>京都橘大学のように、<b>1次の段階なら辞退でき、2次の出願から専願</b>になる入試もあります。「専願かどうか」は、どの時点から縛りが始まるかまで読むと安心です。</p>
 </section>
 
-<section class="ch" id="c2"><p class="no"><b>02</b>OPEN</p><h2>他大学と併願できる、<br>総合型選抜。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>他大学と併願できる、<br>総合型選抜。</h2>
 <p class="lead">他大学と併願できると、大学の要項で確かめられた総合型選抜です。大学名を押すと、日程・試験の中身をまとめたページに進みます。</p>
 ${TBL(['大学', '入試', '学内の決まりなど', '評定の条件'], [
   ['toyo-sougou', '東洋大学', '総合型選抜 基礎学力テスト型', '', 'なし'],
@@ -974,7 +974,7 @@ ${TBL(['大学', '入試', '学内の決まりなど', '評定の条件'], [
 <p class="small">空欄は、このサイトの大学別ページで確かめていない項目です。評定の条件がない入試だけを知りたい人は → <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a></p>
 </section>
 
-<section class="ch" id="c3"><p class="no"><b>03</b>SUISEN</p><h2>公募推薦にも、<br>併願できるものがある。</h2>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>公募推薦にも、<br>併願できるものがある。</h2>
 <p class="lead">学校推薦型選抜（公募推薦）は専願が多いイメージですが、<mark>併願できる推薦</mark>もあります。校長の推薦が要るかどうかも、入試ごとに違います。</p>
 ${TBL(['大学', '入試', '併願の決まり'], [
   ['kyosan-koubo', '京都産業大学', '公募推薦入試', '併願できる。3日間で最大7出願'],
@@ -985,7 +985,7 @@ ${TBL(['大学', '入試', '併願の決まり'], [
 <p>国公立大学の学校推薦型選抜は、どれも<b>合格したら入学する専願</b>です。くわしくは → <a href="/shiteiko">指定校推薦と公募推薦の違い</a></p>
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b>COMMITTED</p><h2>専願の入試は、<br>出す前に決める。</h2>
+<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>専願の入試は、<br>出す前に決める。</h2>
 <p class="lead">専願の入試は、<mark>合格した時点で進学先が決まります</mark>。ほかの入試を残しておけないので、本当にそこに進むかを出願前に決めておきます。</p>
 ${TBL(['大学', '入試', '決まり'], [
   ['aiu-sougou', '国際教養大学（AIU）', '総合選抜型入試', '合格したら必ず入学'],
@@ -997,7 +997,7 @@ ${TBL(['大学', '入試', '決まり'], [
 ])}
 </section>
 
-<section class="ch" id="c5"><p class="no"><b>05</b>PLAN</p><h2>併願の組み方。</h2>
+<section class="ch" id="c5"><p class="no"><b>05</b></p><h2>併願の組み方。</h2>
 <p class="lead">併願できる入試を組み合わせるときは、<mark>日付を一枚に並べる</mark>のがいちばん確実です。</p>
 <h3>1. 試験日と合格発表日を並べる</h3>
 <p>総合型選抜の出願は9月1日から、合格発表は11月1日から。公募推薦の出願は11月1日から、発表は12月1日からです（文部科学省の実施要項）。同じ日に試験が重なっていないかを見ます。</p>
@@ -1030,7 +1030,7 @@ ${SHELF('あわせて読む', ['/hyotei-nashi', '/ryoho', '/eiken', '/sogo', '/c
       '級だけでなく<b>CSEスコア</b>や、<b>スコアの有効期間</b>まで決めている大学がある。',
       '出願の時点で結果が要る。<b>高3の夏までに受け終える</b>計画で動く。'],
     toc: [['c1', '英語資格の3つの使われ方'], ['c2', '英検なしで出せる入試'], ['c3', '準2級・2級前後で出せる入試'], ['c4', '準1級以上が要る入試'], ['c5', 'いつまでに、何を取るか'], ['faq', 'よくある質問']],
-    body: `<section class="ch" id="c1"><p class="no"><b>01</b>HOW IT'S USED</p><h2>英検は、<br>条件とは限らない。</h2>
+    body: `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>英検は、<br>条件とは限らない。</h2>
 <p class="lead">要項を読むと、英語資格の扱いは大きく3つに分かれます。<mark>「条件」でなければ、英検なしでも出願できます</mark>。</p>
 <div class="tw"><table class="vs"><thead><tr><th>使われ方</th><th>例（2027年度の要項）</th></tr></thead><tbody>
 <tr><td>出願の条件</td><td>基準のスコアがないと出願できない。例：中央大学 商学部の外国語能力特別入試（英検準1級以上など）</td></tr>
@@ -1040,7 +1040,7 @@ ${SHELF('あわせて読む', ['/hyotei-nashi', '/ryoho', '/eiken', '/sogo', '/c
 <p>早稲田大学 国際教養学部やICUのように、<b>スコアの提出は必要だが基準点はない</b>入試もあります。持っていないと出願できない点では「条件」ですが、点数の高さで切られるわけではありません。</p>
 </section>
 
-<section class="ch" id="c2"><p class="no"><b>02</b>NO EIKEN</p><h2>英検なしで、<br>出せる入試。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>英検なしで、<br>出せる入試。</h2>
 <p class="lead">英語資格が出願の条件ではないと、大学の要項で確かめられた入試です。</p>
 ${TBL(['大学', '入試', '英語資格の扱い'], [
   ['toyo-sougou', '東洋大学', '総合型選抜 基礎学力テスト型', '条件ではない。英検・GTEC・TEAP・IELTSのスコアを英語の得点に使える'],
@@ -1055,7 +1055,7 @@ ${TBL(['大学', '入試', '英語資格の扱い'], [
 <p class="small">ここに載せたのは、英語資格が条件ではないと要項で確かめられた入試だけです。大学別ページで英語の項目を確かめていない入試は載せていません。</p>
 </section>
 
-<section class="ch" id="c3"><p class="no"><b>03</b>GRADE 2</p><h2>準2級・2級前後で、<br>出せる入試。</h2>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>準2級・2級前後で、<br>出せる入試。</h2>
 <p class="lead">英検2級前後（CEFR B1）を条件にする入試がいちばん多い層です。<mark>級と一緒にCSEスコアを指定する</mark>大学もあるので、数字まで確かめます。</p>
 ${TBL(['大学', '入試', '英語の基準'], [
   ['musashi-media', '武蔵大学 メディア社会学科', 'ゼミ力重視方式', '英検CSE1950以上（準2級以上）、GTEC 930、IELTS 4.0など'],
@@ -1075,7 +1075,7 @@ ${TBL(['大学', '入試', '英語の基準'], [
 ])}
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b>PRE-1 AND UP</p><h2>準1級以上が、<br>要る入試。</h2>
+<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>準1級以上が、<br>要る入試。</h2>
 <p class="lead">国際系の学部や、英語の力そのものを見る入試では<mark>準1級以上</mark>が条件になります。評定の条件がない入試も多く、英語に強い人には狙い目です。</p>
 ${TBL(['大学', '入試', '英語の基準'], [
   ['aiu-sougou', '国際教養大学（AIU）', '総合選抜型入試', '英検準1級以上、TOEFL iBT 61、IELTS 6.0、TEAP 300、GTEC 1000など（2026年度要項）'],
@@ -1091,7 +1091,7 @@ ${TBL(['大学', '入試', '英語の基準'], [
 <p>このほか、<b>早稲田大学 国際教養学部</b>と<b>国際基督教大学</b>は、スコアの提出が必要ですが基準点は示されていません。上智大学の公募推薦は、学科ごとに「英検2級かつCSE2150以上、または準1級以上」のような基準があります。</p>
 </section>
 
-<section class="ch" id="c5"><p class="no"><b>05</b>WHEN</p><h2>いつまでに、<br>何を取るか。</h2>
+<section class="ch" id="c5"><p class="no"><b>05</b></p><h2>いつまでに、<br>何を取るか。</h2>
 <p class="lead">英語資格が条件の入試は、<mark>出願の時点で結果が出ている</mark>必要があります。逆算して動きます。</p>
 <h3>1. スコアの「期限」も読む</h3>
 <p>中央大学 商学部は出願期間の初日から2年以内、武蔵大学のゼミ力重視方式は2024年10月以降の4技能の試験、ICUは2年以内の公式スコアなど、<b>いつ受けた試験まで使えるか</b>が決まっていることがあります。</p>
@@ -1124,7 +1124,7 @@ ${SHELF('あわせて読む', ['/hyotei-nashi', '/heigan', '/jisseki-nashi', '/s
       '同じ大学の中で<b>総合型と推薦の併願を禁じる</b>例がある（亜細亜 自己推薦型、専修 経営、上智の公募と指定校）。',
       '推薦は<b>校長の推薦</b>が要る。高校の校内の締切と決まりも確かめる。'],
     toc: [['c1', '日程は、総合型が先'], ['c2', '両方受けられる組み合わせ'], ['c3', '受けられない組み合わせ'], ['c4', '実際の日程で組んでみる'], ['c5', '決める順番'], ['faq', 'よくある質問']],
-    body: `<section class="ch" id="c1"><p class="no"><b>01</b>CALENDAR</p><h2>日程は、<br>総合型が先。</h2>
+    body: `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>日程は、<br>総合型が先。</h2>
 <p class="lead">文部科学省の実施要項で、出願と合格発表の始まりが決まっています。<mark>総合型の結果が出てから、推薦の出願が始まる</mark>並びです。</p>
 <div class="tw"><table class="vs"><thead><tr><th>入試</th><th>出願の始まり／合格発表の始まり</th></tr></thead><tbody>
 <tr><td>総合型選抜</td><td>9月1日から／11月1日から</td></tr>
@@ -1133,7 +1133,7 @@ ${SHELF('あわせて読む', ['/hyotei-nashi', '/heigan', '/jisseki-nashi', '/s
 <p>つまり、9〜10月に総合型を受け、11月に結果を見てから公募推薦に出す、という順番が組めます。ただし大学ごとの日程はこの範囲の中でばらばらなので、<b>志望校の日付を一枚に並べる</b>ことが前提です。</p>
 </section>
 
-<section class="ch" id="c2"><p class="no"><b>02</b>YES</p><h2>両方受けられる、<br>組み合わせ。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>両方受けられる、<br>組み合わせ。</h2>
 <p class="lead">両方受けられるかは、<mark>それぞれの入試が専願か併願か</mark>で決まります。</p>
 ${TBL(['組み合わせ', '受けられるか', 'ポイント'], [
   ['', '併願できる総合型 ＋ 公募推薦', '受けられる', '総合型に受かっても入学の義務はない。例：東洋大学 基礎学力テスト型（併願可）'],
@@ -1144,7 +1144,7 @@ ${TBL(['組み合わせ', '受けられるか', 'ポイント'], [
 <p>併願できる入試の一覧は → <a href="/heigan">併願できる総合型選抜</a></p>
 </section>
 
-<section class="ch" id="c3"><p class="no"><b>03</b>NO</p><h2>受けられない、<br>組み合わせ。</h2>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>受けられない、<br>組み合わせ。</h2>
 <p class="lead">要項で<mark>はっきり併願を禁じている</mark>例です。出願してからでは取り返せないので、先に読みます。</p>
 ${TBL(['大学', '入試', '決まり'], [
   ['asia-sougou', '亜細亜大学', '総合型選抜 自己推薦型', '専願。亜細亜の公募推薦とも併願不可'],
@@ -1155,7 +1155,7 @@ ${TBL(['大学', '入試', '決まり'], [
 <p>このほか、専願の総合型（国際教養大学、愛知淑徳大学など）に合格すると、その後の推薦入試には進めません。<b>指定校推薦</b>は、高校が責任をもって送り出す入試です。校内選考に出たらほかの入試を受けない決まりの高校もあるので、進路の先生に確かめます。→ <a href="/shiteiko">指定校推薦と公募推薦の違い</a></p>
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b>EXAMPLE</p><h2>実際の日程で、<br>組んでみる。</h2>
+<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>実際の日程で、<br>組んでみる。</h2>
 <p class="lead">2027年度入試の要項の日付で、<mark>総合型 → 公募推薦</mark>の流れを並べた例です。</p>
 ${TBL(['時期', '入試', '日付（2027年度）'], [
   ['', '10月', '帝京大学 総合型選抜 Ⅰ期', '試験10月3日・4日（Ⅱ期11月14日・15日、Ⅲ期12月13日）'],
@@ -1167,7 +1167,7 @@ ${TBL(['時期', '入試', '日付（2027年度）'], [
 <p class="small">組み合わせの例で、すすめる順番ではありません。日付は年度で変わるので、出願する年度の要項で確かめてください。</p>
 </section>
 
-<section class="ch" id="c5"><p class="no"><b>05</b>ORDER</p><h2>決める順番。</h2>
+<section class="ch" id="c5"><p class="no"><b>05</b></p><h2>決める順番。</h2>
 <p class="lead">両方受けるかどうかは、この順で決めると迷いません。</p>
 <h3>1. 本命を一つ決める</h3>
 <p>専願の入試に出すなら、そこが本命です。本命が専願の総合型なら、推薦はその結果のあとに考えます。</p>
@@ -1199,14 +1199,14 @@ ${SHELF('あわせて読む', ['/heigan', '/suisen', '/shiteiko', '/sogo', '/cal
       '今からでも<b>小さな行動</b>から始められる。模擬講義、研究者への質問、地域の人への取材、自分の企画の発表。',
       'やったことは<b>その場で記録</b>する。疑問・仮説・自分の役割・わかったこと・失敗と改善。'],
     toc: [['c1', '「実績」は、賞のことじゃない'], ['c2', '実績がなくても出せる入試'], ['c3', '実績が条件になる入試'], ['c4', '今から作れる、小さな実績'], ['c5', '記録の残し方と、語り方'], ['faq', 'よくある質問']],
-    body: `<section class="ch" id="c1"><p class="no"><b>01</b>WHAT COUNTS</p><h2>「実績」は、<br>賞のことじゃない。</h2>
+    body: `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>「実績」は、<br>賞のことじゃない。</h2>
 <p class="lead">総合型選抜は、書類と面接に時間をかけて、受験生ひとりひとりを見る入試です。見られているのは、<mark>あなたが大学で何を学びたいか、それが本物か</mark>です。</p>
 <p>全国大会の出場や表彰状は、たしかに目を引きます。でも、それだけで合格が決まるわけではありません。大学主催のコンテストやイベントに参加しても、<b>それがそのまま入試の加点になるとは限りません</b>。評価のしかたは、大学・学部・入試方式によって違います。</p>
 <p>総合型選抜9年選手が生徒に聞くのは、いつも同じことです。<mark>何に疑問を持ち、どう動き、その結果どう考えたのか。</mark>この3つが話せれば、小さな活動でも立派な材料になります。逆に、賞をたくさん持っていても、ここが話せなければ面接で詰まります。</p>
 <p>たとえば観光に興味がある人が、地元の観光客数を調べ、商店街の人に話を聞き、交通の不便さという課題に気づいた。これだけで「観光を学びたい」が、ぐっと具体的になります。</p>
 </section>
 
-<section class="ch" id="c2"><p class="no"><b>02</b>NO RECORD NEEDED</p><h2>実績がなくても、<br>出せる入試。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>実績がなくても、<br>出せる入試。</h2>
 <p class="lead">活動実績の代わりに、<mark>テストの点</mark>や<mark>その場の課題・探究</mark>で選ぶ入試があります。実績に自信がない人は、まずここから探します。</p>
 ${TBL(['大学', '入試', '何で選ぶか'], [
   ['toyo-sougou', '東洋大学', '総合型選抜 基礎学力テスト型', '国語・数学・英語のテスト＋調査書等＋事前課題小論文。評定の条件なし、併願可'],
@@ -1218,7 +1218,7 @@ ${TBL(['大学', '入試', '何で選ぶか'], [
 <p class="small">「実績が要らない」のではなく、「実績が出願の条件ではない」入試です。書類や面接で、やってきたことを聞かれることはあります。評定の条件がない入試は → <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a></p>
 </section>
 
-<section class="ch" id="c3"><p class="no"><b>03</b>RECORD REQUIRED</p><h2>実績が、<br>条件になる入試。</h2>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>実績が、<br>条件になる入試。</h2>
 <p class="lead">一部の入試は、<mark>活動の実績そのものが出願の条件</mark>です。志望校がこの型なら、早めに準備します。</p>
 ${TBL(['大学', '入試', '求められる活動'], [
   ['meigaku-fukushi', '明治学院大学 社会福祉学科', '自己推薦AO', '概ね1年以上の活動（ボランティア・社会貢献活動、または生徒会・部活動など）。評定3.5以上も'],
@@ -1229,7 +1229,7 @@ ${TBL(['大学', '入試', '求められる活動'], [
 <p>明治学院大学 社会福祉学科の例のように、求められるのは<b>「続けてきたこと」</b>であることが多いです。大会の結果ではなく、続けた中で何を考えたかを書きます。</p>
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b>START SMALL</p><h2>今から作れる、<br>小さな実績。</h2>
+<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>今から作れる、<br>小さな実績。</h2>
 <p class="lead">大きな成果を前提にする必要はありません。<mark>興味を、小さな行動に移す</mark>ところから始めます。</p>
 <ul class="pts">
 <li><b>興味のある大学の模擬講義や授業を受ける。</b>オープンキャンパスの模擬講義は、志望分野を見極める材料にもなります。</li>
@@ -1241,7 +1241,7 @@ ${TBL(['大学', '入試', '求められる活動'], [
 <p>時間があるのは高1・高2のうちです。<b>試して、迷って、やり直す時間</b>をとれるように、早めに一歩目を踏み出します。高3からでも、模擬講義や取材は1か月あればできます。</p>
 </section>
 
-<section class="ch" id="c5"><p class="no"><b>05</b>RECORD AND TELL</p><h2>記録して、<br>語れるようにする。</h2>
+<section class="ch" id="c5"><p class="no"><b>05</b></p><h2>記録して、<br>語れるようにする。</h2>
 <p class="lead">小さな活動を「材料」に変えるのは、<mark>その場の記録</mark>です。あとから思い出して書くと、きれいな作り話になります。</p>
 <h3>記録しておくこと</h3>
 <ul class="pts">
@@ -1315,7 +1315,7 @@ const SRC_O = [
       '倍率のほかに、<b>書類（1次）を通る割合</b>、<b>合格者と募集人員の差</b>、<b>年ごとの動き</b>を見る。',
       '受かりやすさは、<b>自分の強みが評価される入試かどうか</b>で決まる。'],
     toc: [['c1', '倍率の3つの数え方'], ['c2', '公式の入試結果で見る倍率'], ['c3', '倍率が低い＝受かりやすい、ではない'], ['c4', '倍率のほかに見る数字'], ['c5', '「受かりやすい入試」の見つけ方'], ['faq', 'よくある質問']],
-    body: `<section class="ch" id="c1"><p class="no"><b>01</b>HOW TO COUNT</p><h2>倍率の、<br>3つの数え方。</h2>
+    body: `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>倍率の、<br>3つの数え方。</h2>
 <p class="lead">同じ入試でも、<mark>何で割るかによって倍率の数字が変わります</mark>。大学の資料や受験情報サイトを見るときは、まず割り方を確かめます。</p>
 <div class="tw"><table class="vs"><thead><tr><th>呼び方</th><th>計算</th><th>特徴</th></tr></thead><tbody>
 <tr><td>志願倍率</td><td>志願者数 ÷ 合格者数</td><td>出願したのに受けなかった人も入るので、少し高めに出る</td></tr>
@@ -1325,7 +1325,7 @@ const SRC_O = [
 <p>たとえば国際教養大学（AIU）の総合選抜型入試（2026年度）は、志願者143人・受験者140人・合格者17人、募集人員は10名でした。受験者÷合格者なら<b>8.2倍</b>、大学資料の志願者÷募集人員なら<b>14.3倍</b>です。どちらも間違いではありません。</p>
 </section>
 
-<section class="ch" id="c2"><p class="no"><b>02</b>DATA</p><h2>公式の入試結果で見る、<br>倍率。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>公式の入試結果で見る、<br>倍率。</h2>
 <p class="lead">大学が公表している入試結果から、このサイトの大学別ページで確かめた数字を並べました。大学名の五十音順で、<mark>倍率の高さ・低さで並べた順位ではありません</mark>。</p>
 ${TBL(['大学', '入試', '年度', '人数', '倍率'], [
   ['aichi-gakuin-sougou', '愛知学院大学', '総合型選抜（AO・高大接続型）（全体）', '2026', '志願403→139人', '2.9倍'],
@@ -1415,7 +1415,7 @@ ${TBL(['大学', '入試', '年度', '人数', '倍率'], [
 <p>学科・入試ごとの倍率は、大学のページにまとめています。→ <a href="/daigaku/toyo-sougou#c5">東洋大学</a>　<a href="/daigaku/teikyo-sougou#c4">帝京大学</a>　<a href="/daigaku/musashino-sougou#c4">武蔵野大学</a>　<a href="/daigaku/aoyama-jiko#c4">青山学院大学</a>　<a href="/daigaku/chuo-sougou#c4">中央大学</a>　<a href="/daigaku/rissho-sougou#c4">立正大学</a>　<a href="/daigaku/okayama-suisen#c5">岡山大学</a>　<a href="/daigaku/shinshu-suisen#c5">信州大学</a>　<a href="/daigaku/kobe-suisen#c5">神戸大学</a>　<a href="/daigaku/yamaguchi-sougou#c4">山口大学</a>　<a href="/daigaku/iwate-sougou#c4">岩手大学</a>　<a href="/daigaku/ehime-sougou#c4">愛媛大学</a>　<a href="/daigaku/ibaraki-suisen#c5">茨城大学</a>　<a href="/daigaku/gunma-suisen#c5">群馬大学</a>　<a href="/daigaku/dokkyo-sougou#c4">獨協大学</a>　<a href="/daigaku/nanzan-sougou#c4">南山大学</a>　<a href="/daigaku/tsukuba-sougou#c4">筑波大学</a>　<a href="/daigaku/seijo-sougou#c3">成城大学</a>　<a href="/daigaku/kokushikan-sougou#c3">国士舘大学</a>　<a href="/daigaku/nihon-sougou#c4">日本大学</a>　<a href="/daigaku/nodai-sougou#c3">東京農業大学</a>　<a href="/daigaku/tus-sougou#c4">東京理科大学</a>　<a href="/daigaku/nagoya-suisen#c4">名古屋大学</a>　<a href="/daigaku/ynu-sougou#c4">横浜国立大学</a>　<a href="/daigaku/matsuyama-sougou#c3">松山大学</a>　<a href="/daigaku/meijo-koubo#c3">名城大学</a>　<a href="/daigaku/otemon-sougou#c4">追手門学院大学</a>　<a href="/daigaku/kyosan-koubo#c4">京都産業大学</a>　<a href="/daigaku/asia-sougou#c3">亜細亜大学</a>　<a href="/daigaku/doshisha-sougou#c4">同志社大学</a>　<a href="/daigaku/kansai-ao#c5">関西大学</a>　<a href="/daigaku/gakugei-suisen#c2">東京学芸大学</a>　<a href="/daigaku/eikei-sougou#c4">叡啓大学</a>　<a href="/daigaku/hokkai-gakuen-sougou#c3">北海学園大学</a>　<a href="/daigaku/tmu-suisen#c4">東京都立大学</a>　<a href="/daigaku/kagawa-sougou#c4">香川大学</a>　<a href="/daigaku/apu-sougou#c4">立命館アジア太平洋大学（APU）</a>　<a href="/daigaku/dwc-sougou#c4">同志社女子大学</a>　<a href="/daigaku/tsuda-sougou#c4">津田塾大学</a>　<a href="/daigaku/fukuoka-suisen#c3">福岡大学</a>　<a href="/daigaku/kyushu-sougou#c5">九州大学</a>　<a href="/daigaku/kwansei-tankyu#c4">関西学院大学</a>　<a href="/daigaku/hiroshima-sougou#c4">広島大学</a>　<a href="/daigaku/kobegakuin-suisen#c3">神戸学院大学</a>　<a href="/daigaku/obirin-sougou#c4">桜美林大学</a>　<a href="/daigaku/jwu-sougou#c4">日本女子大学</a>　<a href="/daigaku/ycu-sougou#c4">横浜市立大学</a>　<a href="/daigaku/setsunan-sougou#c4">摂南大学</a>　<a href="/daigaku/kokugakuin-kanko#c3">國學院大學</a>　<a href="/daigaku/chukyo-sougou#c3">中京大学</a>　<a href="/daigaku/nichigei#c4">日本大学 芸術学部</a>　<a href="/daigaku/hokudai-frontier#c4">北海道大学</a>　<a href="/daigaku/kanagawa-sougou#c4">神奈川大学</a>　<a href="/daigaku/daito-sougou#c4">大東文化大学</a>　<a href="/daigaku/tachibana-sougou#c5">京都橘大学</a>　<a href="/daigaku/komazawa-jiko#c3">駒澤大学</a>　<a href="/daigaku/aichi-shukutoku-sougou#c5">愛知淑徳大学</a>　<a href="/daigaku/akita-sougou#c4">秋田大学</a>　<a href="/daigaku/aichi-sougou#c3">愛知大学</a>　<a href="/daigaku/kyoto-tokushoku#c3">京都大学</a>　<a href="/daigaku/aichi-gakuin-sougou#c3">愛知学院大学</a>　<a href="/daigaku/ryukoku-sougou#c5">龍谷大学</a>　<a href="/daigaku/swu-sougou#c3">昭和女子大学</a>　<a href="/daigaku/musashi-media#c3">武蔵大学</a>　<a href="/daigaku/ochanomizu-sougou#c5">お茶の水女子大学</a></p>
 </section>
 
-<section class="ch" id="c3"><p class="no"><b>03</b>NOT SO SIMPLE</p><h2>倍率が低い＝<br>受かりやすい、ではない。</h2>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>倍率が低い＝<br>受かりやすい、ではない。</h2>
 <p class="lead">倍率は「何人が出して、何人が受かったか」しか表しません。<mark>誰が出しているか</mark>は、数字に出てきません。</p>
 <h3>1. 出願条件で、すでに絞られている</h3>
 <p>国際教養大学の総合選抜型は、英検準1級以上などの英語資格か、約1年の留学などが出願の条件です。8.2倍の相手は、全員がその条件を満たした人です。条件の厳しい入試は、倍率が低くても相手が強いことがあります。</p>
@@ -1425,7 +1425,7 @@ ${TBL(['大学', '入試', '年度', '人数', '倍率'], [
 <p>合格したら必ず入学する専願の入試は、その大学を本気で第一志望にしている人が集まります。併願できる入試と倍率を並べても、同じ重さでは比べられません。</p>
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b>OTHER NUMBERS</p><h2>倍率のほかに、<br>見る数字。</h2>
+<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>倍率のほかに、<br>見る数字。</h2>
 <p class="lead">入試結果には、倍率より役に立つ数字が載っていることがあります。</p>
 ${TBL(['見る数字', 'わかること', '例（大学の公表した数字から）'], [
   ['', '書類（1次）を通る割合', 'どこで落ちる入試か', '慶應 法学部 FIT入試 A方式は、2025〜2027年度に書類を通ったのが22〜32%。立教 社会学部の自由選抜は339人が書類で53人に'],
@@ -1436,7 +1436,7 @@ ${TBL(['見る数字', 'わかること', '例（大学の公表した数字か�
 <p>書類で大半が落ちる入試なら、準備の重心は<b>志望理由書と活動の書き方</b>です。2次で絞る入試なら、<b>小論文や面接</b>に時間を回します。倍率の大小より、<mark>どの段階で落ちる入試なのか</mark>を見るほうが、準備に直結します。</p>
 </section>
 
-<section class="ch" id="c5"><p class="no"><b>05</b>FIND YOURS</p><h2>「受かりやすい入試」の、<br>見つけ方。</h2>
+<section class="ch" id="c5"><p class="no"><b>05</b></p><h2>「受かりやすい入試」の、<br>見つけ方。</h2>
 <p class="lead">受かりやすい入試は、倍率の表から見つけるものではありません。<mark>自分の強みが評価され、弱みが問われない入試</mark>が、その人にとって受かりやすい入試です。</p>
 <h3>1. 出願できる入試を広げる</h3>
 <p>評定や英語資格が足りないと思っていても、条件のない入試はたくさんあります。→ <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a>　<a href="/eiken">英検の基準一覧</a></p>
@@ -1469,7 +1469,7 @@ ${SHELF('あわせて読む', ['/ukariyasui', '/heigan', '/hyotei-nashi', '/eike
       '<b>同じ大学にもう一度出せる</b>入試もある（帝京 Ⅰ〜Ⅲ期、信州・岡山の推薦Ⅰ→Ⅱ）。',
       '落ちた理由は、<b>書類で落ちたのか、試験で落ちたのか</b>で分けてふりかえる。'],
     toc: [['c1', 'まず、3つだけやる'], ['c2', '12月からでも出せる入試'], ['c3', '同じ大学に、もう一度出せることもある'], ['c4', '一般選抜に切り替える'], ['c5', '落ちた理由をふりかえる'], ['faq', 'よくある質問']],
-    body: `<section class="ch" id="c1"><p class="no"><b>01</b>FIRST</p><h2>まず、<br>3つだけやる。</h2>
+    body: `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>まず、<br>3つだけやる。</h2>
 <p class="lead">不合格がわかった日に、全部を決める必要はありません。<mark>締切を逃さないこと</mark>だけを先に片づけます。</p>
 <h3>1. 次の締切を、一枚に並べる</h3>
 <p>出願を考えている入試の、出願期間・試験日・合格発表日・入学手続の締切を書き出します。郵送の書類は「消印有効」か「必着」かで、出す日が変わります。</p>
@@ -1479,7 +1479,7 @@ ${SHELF('あわせて読む', ['/ukariyasui', '/heigan', '/hyotei-nashi', '/eike
 <p>次の総合型・推薦の準備をしながらも、一般選抜の勉強は続けます。年明けの入試は、出願と試験の間が短いからです。</p>
 </section>
 
-<section class="ch" id="c2"><p class="no"><b>02</b>STILL OPEN</p><h2>12月からでも、<br>出せる入試。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>12月からでも、<br>出せる入試。</h2>
 <p class="lead">2027年度入試の要項で確かめた、<mark>12月以降に出願できる総合型選抜・学校推薦型選抜</mark>の例です。</p>
 ${TBL(['大学', '入試', '出願', '試験・発表'], [
   ['nara-wu-sougou', '奈良女子大学 理・生活環境・工学部', '学校推薦型選抜（共通テストあり）', '12月16日〜23日', '共通テスト＋面接など（学部で違う）'],
@@ -1496,7 +1496,7 @@ ${TBL(['大学', '入試', '出願', '試験・発表'], [
 <p>年明けに出願できる入試を締切順に並べた一覧は → <a href="/madamaniau">総合型選抜・推薦は、まだ間に合う？</a></p>
 </section>
 
-<section class="ch" id="c3"><p class="no"><b>03</b>TRY AGAIN</p><h2>同じ大学に、<br>もう一度出せることもある。</h2>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>同じ大学に、<br>もう一度出せることもある。</h2>
 <p class="lead">1回落ちたら終わり、とは限りません。<mark>同じ年度のうちに、同じ大学へ出し直せる</mark>入試があります。</p>
 ${TBL(['大学', 'しくみ（2027年度）'], [
   ['teikyo-sougou', '帝京大学', '総合型選抜はⅠ期・Ⅱ期・Ⅲ期の3回（医学部以外）。Ⅲ期は出願11月24日〜12月7日、試験12月13日。2回目からは検定料が35,000円から20,000円に下がる（1日受験）'],
@@ -1508,7 +1508,7 @@ ${TBL(['大学', 'しくみ（2027年度）'], [
 <p>総合型と推薦の日程の組み方は → <a href="/ryoho">総合型と推薦は、両方受けられる？</a></p>
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b>SWITCH</p><h2>一般選抜に、<br>切り替える。</h2>
+<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>一般選抜に、<br>切り替える。</h2>
 <p class="lead">総合型選抜に落ちても、<mark>一般選抜の出願が制限されることはありません</mark>。</p>
 <div class="tw"><table class="vs"><thead><tr><th>確かめること</th><th>内容</th></tr></thead><tbody>
 <tr><td>共通テスト</td><td>2027年度は2027年1月16日（土）・17日（日）。出願は2026年9月15日〜10月2日で、すでに締め切られている</td></tr>
@@ -1518,7 +1518,7 @@ ${TBL(['大学', 'しくみ（2027年度）'], [
 <p>総合型選抜のために書いた志望理由書や、調べた学部の中身は、むだになりません。年明けの推薦や後期の総合型でそのまま使え、入学したあとに何を学ぶかの地図にもなります。</p>
 </section>
 
-<section class="ch" id="c5"><p class="no"><b>05</b>LOOK BACK</p><h2>落ちた理由を、<br>ふりかえる。</h2>
+<section class="ch" id="c5"><p class="no"><b>05</b></p><h2>落ちた理由を、<br>ふりかえる。</h2>
 <p class="lead">ふりかえりは、<mark>書類で落ちたのか、試験で落ちたのか</mark>を分けるところから始めます。</p>
 <h3>書類で落ちたとき</h3>
 <p>書類の段階で大半が落ちる入試は珍しくありません。慶應義塾大学 法学部のFIT入試 A方式は、2025〜2027年度に書類を通ったのが22〜32%、立教大学 社会学部の自由選抜入試は、2026年度に339人が書類で53人まで絞られています。志望理由書の「なぜその大学・学部なのか」が具体的だったかを見直します。→ <a href="/gokui/shibou">志望理由書の極意</a></p>
@@ -1559,13 +1559,13 @@ ${SHELF('あわせて読む', ['/ryoho', '/bairitsu', '/heigan', '/suisen', '/ca
       '募集は<b>若干名</b>が多い。2026年度の京都女子大学は志願者4名・合格者2名。',
       '試験なしで入れる道もある。<b>慶應通信</b>は志望理由書と書類の選考だけ。'],
     toc: [['c1', '社会人入試とは'], ['c2', '出願の条件は、年齢と職歴'], ['c3', '試験は、書類・小論文・面接'], ['c4', '働きながら学ぶ道'], ['faq', 'よくある質問']],
-    body: `<section class="ch" id="c1"><p class="no"><b>01</b>WHAT</p><h2>社会人入試とは。</h2>
+    body: `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>社会人入試とは。</h2>
 <p class="lead">社会人入試は、大学が<mark>社会人を対象に別枠で行う入試</mark>です。名前は大学ごとに違い、「社会人特別選抜」「社会人選抜」などと呼ばれます。</p>
 <p>総合型選抜や学校推薦型選抜とちがい、<b>高校を卒業見込みの人は出せない</b>ことが多く、かわりに年齢や職歴が条件になります。募集は多くが<b>若干名</b>で、一般選抜の科目試験ではなく、書類・小論文・面接で選びます。</p>
 <p>高校生向けの年内入試のしくみは → <a href="/sogo">総合型選抜とは</a></p>
 </section>
 
-<section class="ch" id="c2"><p class="no"><b>02</b>WHO</p><h2>出願の条件は、<br>年齢と職歴。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>出願の条件は、<br>年齢と職歴。</h2>
 <p class="lead">2027年度の要項で確かめた例です。<mark>何歳から出せるか、職歴が要るか</mark>は大学ごとにちがいます。</p>
 ${TBL(['大学', '入試', '年齢・職歴の条件', '対象'], [
   ['toyo-sougou', '東洋大学', '社会人特別選抜', '昼間部は2027年3月31日までに22歳、夜間部（イブニングコース）は23歳以上', '文・経済・経営・法・社会・国際の一部の学科'],
@@ -1576,7 +1576,7 @@ ${TBL(['大学', '入試', '年齢・職歴の条件', '対象'], [
 <p>岡山大学の法・経済・農学部は、<b>英語の4技能試験の成績</b>（2025年4月以降に受けたもの）も必要です。条件は年度で変わるので、出願する年度の要項で確かめてください。</p>
 </section>
 
-<section class="ch" id="c3"><p class="no"><b>03</b>EXAM</p><h2>試験は、<br>書類・小論文・面接。</h2>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>試験は、<br>書類・小論文・面接。</h2>
 <p class="lead">社会人入試の試験は、<mark>なぜ今、大学で学ぶのか</mark>を書類・小論文・面接で問う形がほとんどです。</p>
 ${TBL(['大学', '選考', 'ポイント'], [
   ['toyo-sougou', '東洋大学', '書類・小論文・面接', '配点は学科ごと。東洋思想文化学科は面接40・小論文40・書類20'],
@@ -1587,7 +1587,7 @@ ${TBL(['大学', '選考', 'ポイント'], [
 <p>今回確かめた大学の社会人入試に、<b>評定平均の基準点はありません</b>。そのぶん、志望理由と、これまでの仕事や経験をどう学びにつなげるかが問われます。書き方は → <a href="/gokui/shibou">志望理由書の極意</a></p>
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b>WORK & STUDY</p><h2>働きながら、<br>学ぶ道。</h2>
+<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>働きながら、<br>学ぶ道。</h2>
 <p class="lead">仕事を続けながら学ぶなら、<mark>夜間部の社会人入試</mark>か<mark>通信教育課程</mark>があります。</p>
 <h3>夜間部（イブニングコース）</h3>
 <p>東洋大学の夜間部（第2部・イブニングコース）の社会人特別選抜は、23歳以上で、在職している人（自営業も含む）も出願できます。</p>
@@ -1749,7 +1749,7 @@ const SRC_U = [
       '合格率は<b>1年で大きく動く</b>。人数の少ない学科は、1人の差で数字が変わる。',
       '最後は<b>学びたい学科か</b>で決める。そうでないと、志望理由書が書けない。'],
     toc: [['c1', '「受かりやすい」は、何で測る？'], ['c2', '公式の数字で見る、合格率の高い入試'], ['c3', '受かりやすい入試の、5つの条件'], ['c4', '「受かりやすさ」で選ぶときの落とし穴'], ['c5', '自分にとっての「受かりやすい」を探す'], ['faq', 'よくある質問']],
-    body: `<section class="ch" id="c1"><p class="no"><b>01</b>MEASURE</p><h2>「受かりやすい」は、<br>何で測る？</h2>
+    body: `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>「受かりやすい」は、<br>何で測る？</h2>
 <p class="lead">受かりやすさを表す数字は2つあります。どちらも、大学が公表した人数から計算します。</p>
 <div class="tw"><table class="vs"><thead><tr><th>数字</th><th>計算</th><th>読み方</th></tr></thead><tbody>
 <tr><td>倍率</td><td>受験者数（または志願者数）÷ 合格者数</td><td>何人に1人が受かるか。2倍なら2人に1人</td></tr>
@@ -1758,7 +1758,7 @@ const SRC_U = [
 <p>倍率の数え方のちがいは → <a href="/bairitsu">総合型選抜の倍率一覧</a>。このページでは、より直感的な<mark>合格率</mark>で見ていきます。</p>
 </section>
 
-<section class="ch" id="c2"><p class="no"><b>02</b>DATA</p><h2>公式の数字で見る、<br>合格率の高い入試。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>公式の数字で見る、<br>合格率の高い入試。</h2>
 <p class="lead">大学が公表した入試結果から、<mark>受けた人（または出した人）の半分以上が合格した入試</mark>の例です。順位ではなく、大学・学科の順に並べています。</p>
 ${TBL(['大学', '学科・入試', '年度', '人数', '合格率'], [
   ['teikyo-sougou', '帝京大学', '経済学部 国際経済学科（総合型）', '2026', '受験185→合格122人', pct(185, 122)],
@@ -1787,7 +1787,7 @@ ${TBL(['条件', 'なぜ受かりやすいか', '例（要項・入試結果か�
 ])}
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b>TRAPS</p><h2>「受かりやすさ」で<br>選ぶときの落とし穴。</h2>
+<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>「受かりやすさ」で<br>選ぶときの落とし穴。</h2>
 <p class="lead">合格率の高さだけで出願先を決めると、かえって受からなくなることがあります。</p>
 <h3>1. 学びたくない学科だと、志望理由書が書けない</h3>
 <p>総合型選抜は「なぜこの学科なのか」を書類と面接で問われる入試です。合格率で選んだ学科では、その理由が薄くなります。→ <a href="/gokui/shibou">志望理由書の極意</a></p>
@@ -1797,7 +1797,7 @@ ${TBL(['条件', 'なぜ受かりやすいか', '例（要項・入試結果か�
 <p>専願の入試に受かると、ほかの入試は受けられなくなります。「受かりやすいから」で専願に出すのは、いちばん後悔しやすい選び方です。</p>
 </section>
 
-<section class="ch" id="c5"><p class="no"><b>05</b>FOR YOU</p><h2>自分にとっての<br>「受かりやすい」を探す。</h2>
+<section class="ch" id="c5"><p class="no"><b>05</b></p><h2>自分にとっての<br>「受かりやすい」を探す。</h2>
 <p class="lead">受かりやすい入試は、人によって違います。<mark>自分の強みで勝負でき、弱みが問われない入試</mark>が、その人にとっての受かりやすい入試です。</p>
 <h3>1. 学びたい学部・学科を、先に決める</h3>
 <p>決まっていなければ、学部の中身から調べます。→ <a href="/shindan">学部診断</a></p>
@@ -1829,7 +1829,7 @@ ${SHELF('あわせて読む', ['/bairitsu', '/hyotei-nashi', '/heigan', '/ochita
       'ありの推薦に出すには<b>共通テストの出願</b>が必要（2027年度は2026年9月15日〜10月2日）。指定科目を受けていないと合格できない。',
       '岡山・信州のように、<b>なしで落ちても、ありに出し直せる</b>大学がある。'],
     toc: [['c1', 'あり・なしで、何が変わる？'], ['c2', '国公立14大学の一覧'], ['c3', 'ありの推薦の、点数の使われ方'], ['c4', 'なしで落ちても、ありがある'], ['c5', 'どちらを目指すか'], ['faq', 'よくある質問']],
-    body: `<section class="ch" id="c1"><p class="no"><b>01</b>DIFFERENCE</p><h2>あり・なしで、<br>何が変わる？</h2>
+    body: `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>あり・なしで、<br>何が変わる？</h2>
 <p class="lead">同じ「学校推薦型選抜」でも、共通テストを課すかどうかで、<mark>入試の性格がまるで違います</mark>。</p>
 <div class="tw"><table class="vs"><thead><tr><th></th><th>共通テストなし</th><th>共通テストあり</th></tr></thead><tbody>
 <tr><td>合否を決めるもの</td><td>書類・小論文・面接・口頭試問など</td><td>共通テスト＋書類（面接をする大学もある）</td></tr>
@@ -1840,7 +1840,7 @@ ${SHELF('あわせて読む', ['/bairitsu', '/hyotei-nashi', '/heigan', '/ochita
 <p>推薦そのものの仕組みは → <a href="/suisen">学校推薦型選抜とは</a></p>
 </section>
 
-<section class="ch" id="c2"><p class="no"><b>02</b>LIST</p><h2>国公立14大学の、<br>一覧。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>国公立14大学の、<br>一覧。</h2>
 <p class="lead">このサイトの大学別ページで、2027年度の募集要項から確かめた内容です。</p>
 ${TBL(['大学', '共通テストなし', '共通テストあり'], [
   ['ibaraki-suisen', '茨城大学', 'すべて（5学部・293人）', '—'],
@@ -1861,7 +1861,7 @@ ${TBL(['大学', '共通テストなし', '共通テストあり'], [
 <p class="small">並びは順位ではありません。学部・学科ごとの条件（評定、1校から推薦できる人数、科目）は、各大学のページと募集要項で確かめてください。</p>
 </section>
 
-<section class="ch" id="c3"><p class="no"><b>03</b>HOW SCORED</p><h2>ありの推薦の、<br>点数の使われ方。</h2>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>ありの推薦の、<br>点数の使われ方。</h2>
 <p class="lead">「共通テストあり」でも、<mark>点数の重さは大学によって大きく違います</mark>。</p>
 ${TBL(['大学', '共通テストの使われ方（2027年度）'], [
   ['kobe-suisen', '神戸大学 経営学部', '共通テスト950点＋書類100点。共通テストがほぼすべて'],
@@ -1873,7 +1873,7 @@ ${TBL(['大学', '共通テストの使われ方（2027年度）'], [
 <p>出願する前に、<b>何教科何科目が必要か</b>と、<b>共通テストと書類・面接の配点</b>を要項で確かめます。共通テストに出願していなければ、ありの推薦には出せません（2027年度入試の出願は2026年9月15日〜10月2日でした）。</p>
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b>SECOND CHANCE</p><h2>なしで落ちても、<br>ありがある。</h2>
+<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>なしで落ちても、<br>ありがある。</h2>
 <p class="lead">共通テストなしの推薦は12月、ありの推薦は2月に決まります。この時間差で、<mark>同じ大学にもう一度挑める</mark>ことがあります。</p>
 <ul class="pts">
 <li><b>岡山大学</b>：経済学部は、推薦Ⅰで不合格になった人も推薦Ⅱに出願できる（2027年度）。</li>
@@ -1882,7 +1882,7 @@ ${TBL(['大学', '共通テストの使われ方（2027年度）'], [
 <p>国公立の推薦は、多くが「合格したら必ず入学する」ことが出願の条件です。どの推薦に、どの順番で出すかは、本命の大学から逆算して決めます。→ <a href="/ochitara">総合型選抜に落ちたら、次にやること</a></p>
 </section>
 
-<section class="ch" id="c5"><p class="no"><b>05</b>WHICH</p><h2>どちらを、<br>目指すか。</h2>
+<section class="ch" id="c5"><p class="no"><b>05</b></p><h2>どちらを、<br>目指すか。</h2>
 <p class="lead">選び方の目安です。</p>
 <h3>共通テストなしが向く人</h3>
 <p>評定の条件を満たしていて、小論文や面接、志望理由書で勝負したい人。12月に結果が出るので、そのあと一般選抜に切り替える時間もあります。→ <a href="/giho/hyotei">評定平均の上げ方</a></p>
@@ -2294,7 +2294,7 @@ ${SHELF('あわせて読む', ['/daigaku/waseda-sps', '/daigaku/tokai-suisen', '
       '年明けの回は<b>募集人員が少ない</b>。国士舘のAO選抜Ⅲ期は2026年度に3.9倍だった。',
       '準備の時間は短い。<b>出願書類→高校の書類→試験の準備</b>の順に、締切から逆算する。'],
     toc: [['c1', '年明けに出せる入試は、3つの型'], ['c2', '締切順の一覧（2027年度）'], ['c3', '出せるか、5つの条件で確かめる'], ['c4', '締切から逆算する準備'], ['faq', 'よくある質問']],
-    body: `<section class="ch" id="c1"><p class="no"><b>01</b>TYPES</p><h2>年明けに出せる入試は、<br>3つの型。</h2>
+    body: `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>年明けに出せる入試は、<br>3つの型。</h2>
 <p class="lead">「まだ間に合う」入試は、ばらばらに見えて、<mark>3つの型</mark>に分けられます。どの型かで、準備することが変わります。</p>
 ${TBL(['型', 'どんな入試か', '例（2027年度）'], [
   [null, '私立の後期・Ⅲ期・第4回', '秋の総合型選抜と同じ方式を、年明けにもう一度行う。募集人員は少なめ', '桜美林 第4回、国士舘 AO選抜Ⅲ期・Ⅳ期、立正 探究実践型 後期'],
@@ -2304,14 +2304,14 @@ ${TBL(['型', 'どんな入試か', '例（2027年度）'], [
 <p>秋の入試に落ちた人は、同じ大学の次の回に出せることもあります。日程の組み方は → <a href="/ochitara">総合型選抜に落ちたら、次にやること</a></p>
 </section>
 
-<section class="ch" id="c2"><p class="no"><b>02</b>STILL OPEN</p><h2>締切順の一覧。<br>2027年度入試。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>締切順の一覧。<br>2027年度入試。</h2>
 <p class="lead">このサイトの大学別ページで、<mark>公式の要項から日程を確かめた入試</mark>だけを、出願の締切が早い順に並べました。</p>
 ${TBL(['大学', '入試', '出願', '試験・発表', '主な条件'], ROWS)}
 <p class="small">日付は2027年度入試（2026〜2027年実施）の要項によります。出願は「必着」と「消印有効」で出す日が変わります。学部・学科で出せる入試や条件が違うので、出願の前に必ず要項で確かめてください。このほかの大学にも、年明けに出願できる入試はあります。</p>
 <p>山口大学の推薦Ⅱ（共通テストあり）は12月11日〜17日、産業能率大学のAO方式Ⅲ期は12月1日〜16日が出願で、もう締め切られています。</p>
 </section>
 
-<section class="ch" id="c3"><p class="no"><b>03</b>CHECK</p><h2>出せるか、<br>5つの条件で確かめる。</h2>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>出せるか、<br>5つの条件で確かめる。</h2>
 <p class="lead">日程が合っても、出せるとは限りません。要項で<mark>この5つ</mark>を先に確かめます。</p>
 <h3>1. 共通テストに出願しているか</h3>
 <p>国公立の1月出願の推薦は、共通テストの成績で選びます。2027年度の共通テストの出願は2026年9月15日〜10月2日で、すでに締め切られています。出願していない人は、共通テストを使わない私立の後期・Ⅲ期が候補になります。</p>
@@ -2325,7 +2325,7 @@ ${TBL(['大学', '入試', '出願', '試験・発表', '主な条件'], ROWS)}
 <p>年明けの回は、行う学部が絞られます。立正の探究実践型 後期は仏教・データサイエンス・地球環境科学部（環境システム学科）だけ、国士舘のAO選抜Ⅳ期は政経学部と21世紀アジア学部だけです（2027年度）。</p>
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b>COUNTDOWN</p><h2>締切から、<br>逆算する。</h2>
+<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>締切から、<br>逆算する。</h2>
 <p class="lead">年明けの入試は、出願から試験までが短いのが特徴です。<mark>締切の日から逆に数えて</mark>、やることを並べます。</p>
 <div class="tw"><table class="vs"><thead><tr><th>いつ</th><th>やること</th></tr></thead><tbody>
 <tr><td>今日</td><td>出す入試を2〜3つに絞り、出願期間・試験日・合格発表・入学手続の締切を一枚に書き出す</td></tr>
@@ -2614,17 +2614,17 @@ ${PAGES.filter(p => p[0] !== url).map(([u, t, h]) => `<li><a href="${u}">${esc(t
         '基準に届いていても、<b>英語資格・専願・卒業年</b>など、ほかの条件があることが多い。',
         '評定平均は、ふつう<b>高1から高3の1学期（前期）までの全科目の平均</b>。学科ごとの教科の指定にも注意。'],
       toc: [['c1', `評定${X.toFixed(1)}以下で出せる入試の一覧`], ['c2', '評定の条件がない入試'], ['c3', '出す前に確かめること'], ['faq', 'よくある質問']],
-      body: () => `<section class="ch" id="c1"><p class="no"><b>01</b>LIST</p><h2>評定${X.toFixed(1)}以下で<br>出せる入試の一覧。</h2>
+      body: () => `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>評定${X.toFixed(1)}以下で<br>出せる入試の一覧。</h2>
 <p class="lead">評定の基準が低い順に並べています。順位ではありません。<mark>「ひとこと」に学部・学科の指定</mark>があるものは、一部の学科だけの基準です。</p>
 ${TBL(['大学', '入試', '評定の基準', 'ひとこと', '併願'], rs.map(r => [r.s, esc(r.u), esc(cut(r.m, 30)), esc(r.h[0]), esc(r.h[1] || ''), val(r.g)]))}
 ${HOWTO}
 </section>
-<section class="ch" id="c2"><p class="no"><b>02</b>NO GPA</p><h2>評定の条件が<br>ない入試。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>評定の条件が<br>ない入試。</h2>
 <p class="lead">評定の基準を設けていない入試は、このサイトで確かめた範囲で${nU(none)}大学・${none.length}件です。<mark>評定が${X.toFixed(1)}に届かなくても出せます</mark>。</p>
 <p>${[...new Set(none.map(r => r.u))].join('、')}。</p>
 <p>入試ごとの一覧は → <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a></p>
 </section>
-<section class="ch" id="c3"><p class="no"><b>03</b>CHECK</p><h2>出す前に、<br>確かめること。</h2>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>出す前に、<br>確かめること。</h2>
 <h3>1. どの期間・どの教科の評定か</h3><p>多くの入試は「全体の学習成績の状況」（全科目の平均）を使います。理系の学科では、数学や理科だけの評定を別に求めることがあります。</p>
 <h3>2. ほかの出願条件</h3><p>英語資格、現役生だけ、専願（合格したら入学）など、評定のほかにも条件があります。→ <a href="/eiken">総合型選抜の英検の基準一覧</a>・<a href="/heigan">併願できる総合型選抜</a></p>
 <h3>3. 基準ぎりぎりなら</h3><p>評定は出願の条件であると同時に、書類や面接で見られることもあります。いまから上げられる分は上げておきます。→ <a href="/giho/hyotei">評定平均をザクザク稼ぐ方法</a></p>
@@ -2651,12 +2651,12 @@ ${OTHER(`/joken/hyotei-${k}`)}
         `英語の<b>条件がない入試</b>（スコアの提出だけを含む）も${none.length}件。→ <a href="/eiken">総合型選抜の英検の基準一覧</a>`,
         '英検以外の試験（GTEC・TEAP・IELTSなど）を使える入試が多い。<b>何技能のスコアか、いつまでの受験か</b>も要項で。'],
       toc: [['c1', '英検2級以下で出せる入試の一覧'], ['c2', 'スコアの読みかた'], ['c3', '英語の条件がない入試'], ['faq', 'よくある質問']],
-      body: () => `<section class="ch" id="c1"><p class="no"><b>01</b>LIST</p><h2>英検2級以下で<br>出せる入試の一覧。</h2>
+      body: () => `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>英検2級以下で<br>出せる入試の一覧。</h2>
 <p class="lead">大学の読みの順に並べています。<mark>準1級以上を求める入試や、基準のスコアが英検2級の合格点を超える入試</mark>は入れていません。</p>
 ${TBL(['大学', '入試', '英語の基準', 'ひとこと', '評定'], rs.map(r => [r.s, esc(r.u), esc(cut(r.m, 30)), esc(r.e[0]), esc(r.e[1] || ''), val(r.h)]))}
 ${HOWTO}
 </section>
-<section class="ch" id="c2"><p class="no"><b>02</b>SCORE</p><h2>スコアの<br>読みかた。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>スコアの<br>読みかた。</h2>
 <p class="lead">英語の基準は「級」ではなく<mark>CSEスコアやCEFRのレベル</mark>で書かれていることがあります。</p>
 <div class="tw"><table class="vs"><thead><tr><th>書きかた</th><th>英検2級の合格者は</th></tr></thead><tbody>
 <tr><td>英検2級以上</td><td>満たす</td></tr>
@@ -2667,7 +2667,7 @@ ${HOWTO}
 </tbody></table></div>
 <p class="small">英検のCSEスコアとCEFRの対応は、日本英語検定協会の公表にもとづきます。</p>
 </section>
-<section class="ch" id="c3"><p class="no"><b>03</b>NO SCORE</p><h2>英語の条件が<br>ない入試。</h2>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>英語の条件が<br>ない入試。</h2>
 <p class="lead">英語資格を出願の条件にしていない入試、スコアを出すだけで基準のない入試は、このサイトで確かめた範囲で${nU(none)}大学・${none.length}件です。</p>
 <p>${[...new Set(none.map(r => r.u))].join('、')}。</p>
 <p>入試ごとの一覧は → <a href="/eiken">総合型選抜の英検の基準一覧</a></p>
@@ -2693,12 +2693,12 @@ ${OTHER('/joken/eiken-2kyu')}
         '評定と英語の条件も同じ表に。<b>出せるかどうか</b>を一度に見られる。',
         `全国の一覧と、専願・第一志望との違いは → <a href="/heigan">併願できる総合型選抜</a>`],
       toc: [['c1', `${nm}の併願できる入試の一覧`], ['c2', '併願の組みかた'], ['faq', 'よくある質問']],
-      body: () => `<section class="ch" id="c1"><p class="no"><b>01</b>LIST</p><h2>${nm}の、<br>併願できる入試。</h2>
+      body: () => `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>${nm}の、<br>併願できる入試。</h2>
 <p class="lead">大学の読みの順に並べています。順位ではありません。</p>
 ${TBL(['大学', '入試', '併願', '評定', '英語'], rs.map(r => [r.s, esc(r.u), esc(cut(r.m, 30)), esc(r.g[0]), val(r.h), val(r.e)]))}
 ${HOWTO}
 </section>
-<section class="ch" id="c2"><p class="no"><b>02</b>PLAN</p><h2>併願の、<br>組みかた。</h2>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>併願の、<br>組みかた。</h2>
 <h3>1. 本命の入試を先に決める</h3><p>本命が専願の入試なら、その合格発表までは、ほかの専願の入試には出せません。併願できる入試は、本命の前後に入れます。</p>
 <h3>2. 日程を1枚に並べる</h3><p>出願・試験・合格発表・入学手続の締切を並べ、重なりと、手続の締切がほかの発表より前に来ないかを確かめます。→ <a href="/calendar">年内入試カレンダー</a></p>
 <h3>3. 書類の使い回しは、しない</h3><p>大学ごとに、学部の学びと自分の経験をつなぎ直します。→ <a href="/gokui/shibou">志望理由書の極意</a></p>
@@ -2726,7 +2726,7 @@ ${OTHER(`/joken/heigan-${slug}`)}
         '同じ大学でも、<b>学部・方式ごとに条件が違う</b>ことが多い。大学名を押して、出願資格の表まで確かめる。',
         `評定・英語・併願の条件からさがすなら → <a href="/joken/">条件でさがす総合型選抜</a>`],
       toc: [['c1', `${nm}の大学一覧`], ['faq', 'よくある質問']],
-      body: () => `<section class="ch" id="c1"><p class="no"><b>01</b>LIST</p><h2>${nm}の、<br>大学一覧。</h2>
+      body: () => `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>${nm}の、<br>大学一覧。</h2>
 <p class="lead">大学の読みの順に並べています。順位ではありません。<mark>評定と併願</mark>は、その入試の方式ごとの値です。</p>
 ${TBL(['大学', '入試', '種類', '評定', '併願'], us.map(u => [u.s, esc(u.u) + (u.k !== 'shi' ? `（${KOKU[u.k]}）` : ''), esc(cut(u.m, 32)), TY[u.t], pick(rowsOf(u.s), 'h'), pick(rowsOf(u.s), 'g')]))}
 ${HOWTO}
@@ -2753,7 +2753,7 @@ ${OTHER(`/joken/${slug}`)}
         '国公立の推薦は、<b>合格したら入学する約束（専願）</b>のことが多い。',
         `推薦の共通テストの有無は → <a href="/kyotsu-suisen">共通テストありの推薦、なしの推薦</a>`],
       toc: [['c1', '国公立大学の一覧'], ['faq', 'よくある質問']],
-      body: () => `<section class="ch" id="c1"><p class="no"><b>01</b>LIST</p><h2>国公立大学の、<br>一覧。</h2>
+      body: () => `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>国公立大学の、<br>一覧。</h2>
 <p class="lead">大学の読みの順に並べています。順位ではありません。</p>
 ${TBL(['大学', '入試', '種類', '評定', '共通テスト'], us.map(u => [u.s, esc(u.u) + `（${KOKU[u.k]}）`, esc(cut(u.m, 32)), TY[u.t], pick(rowsOf(u.s), 'h'), pick(rowsOf(u.s), 'c')]))}
 ${HOWTO}
@@ -2785,7 +2785,7 @@ ${OTHER('/joken/kokkoritsu')}
         '<b>地域・国公立</b>：地域ごと、国公立大学の一覧。',
         '大学名や略称でさがすなら、各大学のページの下にある<b>大学のタイル</b>から。'],
       toc: [['c1', '条件ごとの一覧'], ['faq', 'よくある質問']],
-      body: `<section class="ch" id="c1"><p class="no"><b>01</b>FIND</p><h2>条件ごとの、<br>一覧。</h2>
+      body: `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>条件ごとの、<br>一覧。</h2>
 <p class="lead">どれも、このサイトの大学別ページで<mark>公式の要項から確かめた出願資格</mark>だけで作っています。</p>
 <h3>評定平均でさがす</h3><ul class="pts">${PAGES.filter(p => p[0].includes('hyotei')).map(([u, t, h]) => `<li><a href="${u}">${esc(t)}</a>　<small>${esc(h)}</small></li>`).join('')}<li><a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a>　<small>評定の条件がない入試</small></li></ul>
 <h3>英語資格でさがす</h3><ul class="pts">${PAGES.filter(p => p[0].includes('eiken')).map(([u, t, h]) => `<li><a href="${u}">${esc(t)}</a>　<small>${esc(h)}</small></li>`).join('')}<li><a href="/eiken">総合型選抜の英検の基準一覧</a>　<small>英検なしで出せる入試と、基準の一覧</small></li></ul>

@@ -184,3 +184,16 @@
 .lp-ny span{font-size:.9rem;line-height:1.6}
 .lp-ny b{font-family:var(--f-min);font-weight:600;font-size:.82rem;letter-spacing:.04em;background:linear-gradient(transparent 62%,#ffe15a 62%);white-space:nowrap}
 @media (max-width:420px){.lp-ny a{grid-template-columns:1fr}.lp-ny b{justify-self:start}}
+/* 特典ページ冒頭の3つの悩み（RYOの言葉そのまま、2026-12-17） */
+.tk-ny{grid-column:1/-1;margin:4px 0 26px;text-align:center}
+.tk-ny-k{margin:0 0 14px;font-family:var(--f-min);font-size:1rem;font-weight:600;letter-spacing:.08em;line-height:1.7}
+.tk-ny ol{list-style:none;margin:0;padding:0;text-align:left}
+.tk-ny li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;padding:13px 4px;border-top:1px solid rgba(20,23,31,.12);font-family:var(--f-min);font-size:.98rem;font-weight:600;line-height:1.6;letter-spacing:.03em}
+.tk-ny li:last-child{border-bottom:1px solid rgba(20,23,31,.12)}
+.tk-ny li i{font-style:normal;font-family:var(--f-lat);font-size:1.9rem;line-height:1;color:#5a3df0;text-align:center}
+.tk-ny-a{position:relative;margin:30px 0 0;padding-top:26px;font-family:var(--f-min);font-size:clamp(1.3rem,6vw,1.9rem);font-weight:600;letter-spacing:.04em;line-height:1.5}
+.tk-ny-a::before{content:"";position:absolute;left:50%;top:0;width:12px;height:12px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.tk-ny-a mark{background:linear-gradient(transparent 60%,#ffe15a 60%);color:inherit;padding:0 2px}
+@media (min-width:1024px){.tk-ny{max-width:720px;margin:0 auto 48px}.tk-ny li{font-size:1.1rem}.tk-hero{grid-row:2/7}}
+.tk-ny .nw{display:inline-block}
+@media (min-width:1024px){.tk-ny br.sp{display:none}}

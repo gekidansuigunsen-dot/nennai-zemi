@@ -4,11 +4,11 @@
   --y:#ffd23f;--y2:#fbe7a1;--r:#d6331f;
   --serif:"Noto Serif JP","Hiragino Mincho ProN",serif;
   --sans:"Noto Sans JP",system-ui,sans-serif;
-  --mono:"DM Mono","Noto Sans JP",monospace;
+  --mono:"Noto Sans JP",sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--sans);color:var(--ink);line-height:1.95;font-size:16px;font-feature-settings:"palt" 0}
+body{font-variant-numeric:tabular-nums;margin:0;font-family:var(--sans);color:var(--ink);line-height:1.95;font-size:16px;font-feature-settings:"palt" 0}
 .page{background:var(--paper);max-width:760px}
 img{display:block;max-width:100%;height:auto}
 a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
@@ -29,30 +29,38 @@ h1,h2,h3{font-family:var(--serif);font-feature-settings:"palt";letter-spacing:.0
 .cover h1 em{font-style:normal}
 .cover .sub{margin:16px 0 0;font-size:15px;line-height:1.85;font-weight:500;max-width:34em}
 
-/* ── 効き目の目盛り（効果量の点） ── */
-.fx{margin:22px 0 0;padding:0}
-.fx-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid var(--ink);padding-top:6px;margin:0 0 6px;font-size:12px;color:var(--sub);line-height:1.5}
-.fx-h b{color:var(--ink);font-size:13px}
-.fx ol{list-style:none;margin:0;padding:0;position:relative}
-.fx li{display:grid;grid-template-columns:7.6em 1fr;align-items:center;min-height:34px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.35}
-.fx li .l{padding:5px 8px 5px 0;font-weight:500}
+/* ── 効き目の目盛り（0から伸びる棒。範囲 −0.7〜1.0） ── */
+.fx{--lo:.7;--rg:1.7;margin:24px 0 0;padding:0;max-width:760px;font-variant-numeric:tabular-nums}
+.fx-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:2px solid var(--ink);padding-top:8px;margin:0 0 4px;font-size:12px;color:var(--sub);line-height:1.5}
+.fx-h b{color:var(--ink);font-size:14px}
+.fx ol{list-style:none;margin:0;padding:0}
+.fx li{display:grid;grid-template-columns:8.4em 1fr;align-items:center;min-height:36px;font-size:13px;line-height:1.35}
+.fx li.g{display:block;min-height:0;padding:14px 0 4px;font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.04em;border-bottom:1px solid var(--line)}
+.fx li.g:first-child{padding-top:6px}
+.fx li .l{padding:6px 8px 6px 0;font-weight:500}
 .fx li .l small{display:block;font-size:10.5px;color:var(--sub);font-weight:400}
-.fx .t{position:relative;height:100%;min-height:34px}
-.fx .t::before{content:"";position:absolute;top:0;bottom:0;left:75%;right:0;background:var(--y2)}
-.fx .t::after{content:"";position:absolute;top:0;bottom:0;left:43.75%;border-left:1px solid var(--ink)}
-.fx .t i{position:absolute;top:50%;left:calc((var(--v) + .7) / 1.6 * 100%);width:11px;height:11px;margin:-5.5px 0 0 -5.5px;background:var(--ink);z-index:2}
+.fx .t{position:relative;align-self:stretch;min-height:36px;
+  background:
+    linear-gradient(var(--ink),var(--ink)) calc(var(--lo) / var(--rg) * 100%) 0/1.5px 100% no-repeat,
+    linear-gradient(var(--line),var(--line)) calc((var(--lo) + .2) / var(--rg) * 100%) 0/1px 100% no-repeat,
+    linear-gradient(var(--line),var(--line)) calc((var(--lo) + .5) / var(--rg) * 100%) 0/1px 100% no-repeat,
+    linear-gradient(var(--line),var(--line)) calc((var(--lo) + .8) / var(--rg) * 100%) 0/1px 100% no-repeat}
+.fx .t i{position:absolute;top:50%;height:16px;margin-top:-8px;background:var(--ink);
+  left:calc((min(var(--v), 0) + var(--lo)) / var(--rg) * 100%);
+  width:calc(max(var(--v), var(--v) * -1) / var(--rg) * 100%)}
+.fx .t i.w{background:#a29d91}
 .fx .t i.n{background:var(--r)}
-.fx .t i.o{background:var(--paper);border:2px solid var(--ink)}
-.fx .t b{position:absolute;top:50%;transform:translateY(-50%);left:calc((var(--v) + .7) / 1.6 * 100% + 9px);font-family:var(--mono);font-size:11.5px;font-weight:500;z-index:2;white-space:nowrap}
-.fx .t b.lf{left:auto;right:calc(100% - (var(--v) + .7) / 1.6 * 100% + 9px)}
-.fx .ax{display:grid;grid-template-columns:7.6em 1fr;font-family:var(--mono);font-size:10.5px;color:var(--sub);line-height:1.3}
-.fx .ax div{position:relative;height:30px}
+.fx .t i.o{width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--paper);border:2px solid var(--ink)}
+.fx .t b{position:absolute;top:50%;transform:translateY(-50%);left:calc((max(var(--v), 0) + var(--lo)) / var(--rg) * 100% + 7px);font-size:13px;font-weight:700;white-space:nowrap}
+.fx .t b.n{color:var(--r)}
+.fx .t b.o{font-weight:500;color:var(--sub);font-size:12px}
+.fx .ax{display:grid;grid-template-columns:8.4em 1fr;font-size:13px;color:var(--sub);line-height:1.3;border-top:1px solid var(--ink)}
 .fx .ax>i{display:block}
-.fx .ax div span{position:absolute;top:4px;transform:translateX(-50%);text-align:center;white-space:nowrap}
-.fx .ax div span small{display:block;font-family:var(--sans);font-size:9.5px}
+.fx .ax div{position:relative;height:34px}
+.fx .ax div span{position:absolute;top:5px;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:11px}
+.fx .ax div span small{display:block;font-size:10px;color:var(--ink)}
 .fx figcaption{font-size:12px;line-height:1.75;color:var(--sub);margin-top:8px}
-.fx.sm li{grid-template-columns:6.6em 1fr}
-.fx.sm .ax{grid-template-columns:6.6em 1fr}
+.fx.sm li,.fx.sm .ax{grid-template-columns:6.6em 1fr}
 
 /* ── 導入・目次 ── */
 .dekwrap{padding:26px 22px 6px}
@@ -209,3 +217,12 @@ h1,h2,h3{font-family:var(--serif);font-feature-settings:"palt";letter-spacing:.0
   .fx li,.fx .ax{grid-template-columns:6.4em 1fr}
   .yq .ch{grid-template-columns:1fr}
 }
+@media (max-width:720px){
+  .fx li,.fx.sm li{grid-template-columns:1fr;min-height:0;padding:6px 0 2px}
+  .fx li .l{padding:0 0 2px;font-size:12.5px}
+  .fx li .l small{display:inline;margin-left:.5em}
+  .fx .t{min-height:22px}
+  .fx .t i{height:14px;margin-top:-7px}
+  .fx .ax,.fx.sm .ax{grid-template-columns:0 1fr}
+}
+.fx .t b.o{margin-left:6px}

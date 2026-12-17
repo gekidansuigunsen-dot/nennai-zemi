@@ -163,3 +163,24 @@
 .lp-ph-bubble{box-sizing:border-box;padding:0;aspect-ratio:1/1;flex:none}
 
 .st-mk{background:linear-gradient(transparent 58%,#ffe14d 58%,#ffe14d 94%,transparent 94%);color:inherit;padding:0 .08em;text-shadow:0 1px 6px rgba(20,23,31,.35)}
+/* 特典7つ版（2026-12-17）：紙を6枚＋Zoomのカードで扇に並べる、悩み別の目次 */
+.tk-props.t7 .pb{width:27%}
+.tk-props.t7 .b1{left:1%;transform:rotate(-14deg);bottom:4px;z-index:1}
+.tk-props.t7 .b2{left:12%;transform:rotate(-8deg);bottom:16px;z-index:2;background:#fff}
+.tk-props.t7 .b3{left:24%;transform:rotate(-3deg);bottom:26px;z-index:3;background:#fff}
+.tk-props.t7 .b4{left:36%;transform:rotate(2deg);bottom:30px;z-index:4;background:#fff}
+.tk-props.t7 .b5{left:48%;transform:rotate(7deg);bottom:22px;z-index:5;background:#fff}
+.tk-props.t7 .b6{left:58%;transform:rotate(12deg);bottom:10px;z-index:6;background:#fff}
+.tk-props.t7 .pb{aspect-ratio:560/792}
+.tk-props.t7 .pz{z-index:7;width:28%}
+.tbk .lp-rec{margin:18px 0 0;font-family:var(--f-min);font-size:.95rem;font-weight:600;letter-spacing:.04em}
+.tbk .lp-rec::before{content:"";display:inline-block;width:18px;height:1px;background:var(--ink);vertical-align:middle;margin-right:8px}
+.lp-gift .lp-fact:has(>div:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+.lp-nayami{margin:56px 0 0;padding:40px 0 0;border-top:1px solid rgba(20,23,31,.15)}
+.lp-ny{list-style:none;margin:20px 0 0;padding:0;counter-reset:ny}
+.lp-ny li{border-top:1px solid rgba(20,23,31,.12)}
+.lp-ny li:last-child{border-bottom:1px solid rgba(20,23,31,.12)}
+.lp-ny a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 2px;color:var(--ink);text-decoration:none}
+.lp-ny span{font-size:.9rem;line-height:1.6}
+.lp-ny b{font-family:var(--f-min);font-weight:600;font-size:.82rem;letter-spacing:.04em;background:linear-gradient(transparent 62%,#ffe15a 62%);white-space:nowrap}
+@media (max-width:420px){.lp-ny a{grid-template-columns:1fr}.lp-ny b{justify-self:start}}

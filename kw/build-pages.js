@@ -168,7 +168,7 @@ ORDER.forEach((s, gi) => {
     crumbLd([['トップ', '/'], ['キーワードマップ', '/kw/'], [g.name]]) ] };
   let h = head({ url, title, desc, og: 'kw/' + s, ld });
   h += `<p class="crumb"><a href="/">トップ</a> ／ <a href="/kw/">キーワードマップ</a> ／ ${esc(g.name)}</p>
-<p class="kick">KEYWORDS</p>
+<p class="kick">キーワード</p>
 <h1>${esc(g.name)}のキーワード${n}語<small>総合型選抜キーワードマップ</small></h1>
 <p class="lead">小論文や面接で${esc(g.name)}の話題が出たときに、知っておくと話が深くなる言葉を集めました。★が多いほど、総合型選抜でよく出る大事な言葉です。気になった言葉は「つながる言葉」から、となりの言葉へたどれます。</p>
 <div class="btns"><a class="btn" href="${mapHref(KW[g.words[0]][0])}">言葉の地図で遊ぶ →</a><a class="btn ghost" href="/kw/">分野の一覧へ</a></div>
@@ -202,7 +202,7 @@ ORDER.forEach((s, gi) => {
     crumbLd([['トップ', '/'], ['キーワードマップ']]) ] };
   let h = head({ url, title, desc, og: 'kw/index', ld });
   h += `<p class="crumb"><a href="/">トップ</a> ／ キーワードマップ</p>
-<p class="kick">KEYWORD MAP</p>
+<p class="kick">総合型選抜キーワードマップ</p>
 <h1>総合型選抜キーワードマップ<small>小論文・面接・志望理由書で使える${N}語</small></h1>
 <p class="lead">小論文のテーマ、面接で聞かれる時事、志望理由書で書きたい学問の話。そこで使える言葉を、${ORDER.length}の分野に分けて${N}語集めました。どれも、ひと言で言える短い説明つきです。</p>
 <p class="note">言葉を知っているだけでは合格しません。大事なのは、その言葉で自分の経験や問いを説明できることです。まず★★★の言葉から、自分の体験とつなげて読んでみてください。</p>

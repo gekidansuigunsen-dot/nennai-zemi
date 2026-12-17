@@ -36,6 +36,8 @@
 
     // 章の区切り＝見出し(h2)を含む「段落のかたまり」の手前
     var seen = [], cands = [];
+    // 本文（最初の章）より前には入れない：大学別などで本文が遠くなるため（2026-12-17 UI合格の直し）
+    var ch1 = document.querySelector('.page > .ch'), minY = ch1 ? ch1.getBoundingClientRect().top + scrollY - 1 : 0;
     [].slice.call(document.querySelectorAll('h2')).forEach(function (h) {
       if (h.closest('.nz-next,nav,footer,header,.index,.hub')) return;
       var b = h.closest('section');
@@ -46,7 +48,7 @@
       if (!b.parentElement || seen.indexOf(b) >= 0) return;
       seen.push(b);
       var y = b.getBoundingClientRect().top + scrollY;
-      if (y > H * 0.05 && y < end.getBoundingClientRect().top + scrollY - innerHeight) cands.push({ el: b, f: y / H });
+      if (y > H * 0.05 && y > minY + 10 && y < end.getBoundingClientRect().top + scrollY - innerHeight) cands.push({ el: b, f: y / H });
     });
     if (!cands.length) return;
 
@@ -136,7 +138,7 @@
     var box = document.createElement('section');
     box.className = 'nz-theme';
     box.setAttribute('aria-label', 'テーマでつながる記事');
-    box.innerHTML = '<p class="nz-t-k">READ BY THEME</p><p class="nz-t-hh">気になったテーマで、もう1本。</p>';
+    box.innerHTML = '<p class="nz-t-k"></p><p class="nz-t-hh">気になったテーマで、もう1本。</p>';
     mine.slice(0, 2).forEach(function (k, i) { var g = group(k, i ? 2 : 3); if (g) box.appendChild(g); });
     if (box.children.length < 3) return;
     // ほかのテーマ：押すと、そのテーマの記事に入れ替わる
@@ -167,7 +169,7 @@
     if (window.NZ) themes(cur);
     else {
       var sc = document.createElement('script');
-      sc.src = '/catalog.js?v=c67tg';
+      sc.src = '/catalog.js?v=c68tg';
       sc.onload = function () { themes(cur); };
       document.head.appendChild(sc);
     }

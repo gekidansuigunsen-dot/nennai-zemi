@@ -31,7 +31,7 @@
 
   /* ---------- 入口（C 地図が表紙） ---------- */
   box.innerHTML='<section class="kd kd-c" aria-label="総合型選抜キーワードマップ">'+
-    '<div class="kd-h"><span class="en">KEYWORD MAP</span><h2>総合型選抜<br>キーワードマップ</h2><p>小論文・面接・志望理由書で出会う言葉を、分野ごとに。押すと、となりの言葉へ、となりの分野へ広がる「言葉の地図」が開きます。</p>'+
+    '<div class="kd-h"><h2>総合型選抜<br>キーワードマップ</h2><p>小論文・面接・志望理由書で出会う言葉を、分野ごとに。押すと、となりの言葉へ、となりの分野へ広がる「言葉の地図」が開きます。</p>'+
     '<div class="kd-cnt"><span><b>'+G.length+'</b>分野</span><span><b>'+KW.length+'</b>語</span><span><b>'+NE+'</b>のつながり</span></div></div>'+
     '<div class="kd-q"><input type="search" id="kdq" placeholder="言葉をさがす（例：ナッジ、SDGs）" autocomplete="off" enterkeyhint="search" aria-label="言葉をさがす"><div class="kd-res" id="kdres" hidden></div></div>'+
     '<div class="kd-cw"><div class="kd-ctabs" role="tablist">'+G.map(function(g){return '<button type="button" role="tab" data-g="'+g.i+'">'+esc(g.n)+'<small>'+g.w.length+'</small></button>';}).join('')+'</div></div>'+

@@ -22,6 +22,9 @@
   st.textContent =
     '.nzx-pill{position:fixed;left:50%;bottom:var(--nzxb,92px);z-index:9990;width:calc(100% - 32px);max-width:420px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:11px 16px 14px;border:0;border-radius:18px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(20,23,31,.13);font:inherit;font-family:' + MIN + ';color:#14171f;text-align:left;cursor:pointer;opacity:.01;transform:translate(-50%,14px);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}' +
     '.nzx-pill.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}' +
+    '.nzx-pill.jn{width:var(--nzxw);max-width:none;padding:9px 18px 11px;border-radius:20px 20px 0 0;background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.9);border-bottom:1px solid rgba(20,23,31,.07);box-shadow:0 -8px 22px -14px rgba(20,40,80,.35);transform:translate(-50%,8px)}' +
+    '.nzx-pill.jn.on{transform:translate(-50%,0)}.nzx-pill.jn .t{font-size:.86rem}.nzx-pill.jn .bar{bottom:3px}' +
+    'body:has(.nzx-pill.jn.on) .nz-tabbar{border-radius:0 0 26px 26px;border-top-color:transparent}' +
     '.nzx-pill .c{flex:none;font-size:.74rem;color:#6b7280;letter-spacing:.04em}' +
     '.nzx-pill .t{flex:1;min-width:0;font-size:.93rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '.nzx-pill .a{flex:none;font-size:.78rem;color:#4b5160}' +
@@ -169,9 +172,17 @@
     D.body.appendChild(pill);
     pill.addEventListener('click', function () { if (mode === 'sty') openStory(0); else if (mode === 'ch') openToc(); });
   }
+  // 下タブがあるときは、しおりを下タブの上にくっつけて1枚の板にする（浮く帯を2段にしない。2026-12-17 UI合格の直し）
   function bottomGap() {
-    var tb = D.querySelector('.nz-tabbar,.tabbar'), b = 20;
-    if (tb && tb.offsetHeight) { var r = tb.getBoundingClientRect(); if (r.top > innerHeight * 0.5) b = Math.max(20, innerHeight - r.top + 10); }
+    var tb = D.querySelector('.nz-tabbar,.tabbar'), b = 20, j = false;
+    if (tb && tb.offsetHeight) {
+      var r = tb.getBoundingClientRect();
+      if (r.top > innerHeight * 0.5) {
+        b = Math.max(20, innerHeight - r.top + 10);
+        if (r.width < innerWidth - 8) { b = innerHeight - r.top - 1; j = true; pill.style.setProperty('--nzxw', r.width + 'px'); }
+      }
+    }
+    pill.classList.toggle('jn', j);
     pill.style.setProperty('--nzxb', b + 'px');
   }
   function chEnd() {

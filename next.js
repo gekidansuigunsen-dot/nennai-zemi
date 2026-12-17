@@ -167,7 +167,7 @@
     if (window.NZ) themes(cur);
     else {
       var sc = document.createElement('script');
-      sc.src = '/catalog.js?v=c55os';
+      sc.src = '/catalog.js?v=c56os';
       sc.onload = function () { themes(cur); };
       document.head.appendChild(sc);
     }

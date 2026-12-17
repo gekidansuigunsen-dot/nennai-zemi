@@ -271,7 +271,7 @@
   var PATH={home:'/',shiru:'/shiru',gakubu:'/erabu',kaku:'/kaku',fukameru:'/fukameru',read:'/kiji',tokuten:'/tokuten',shindan:'/shindan-annai'};
   var AL={top:'home',profile:'home',gokui:'read',jiji:'read',news:'read',soudan:'tokuten',asobu:'gakubu',erabu:'gakubu',jiten:'fukameru',kiji:'read',giho:'read',column:'read',daigaku:'read','shindan-annai':'shindan'};
   // キーワードマップ（143KB）は「教養の扉」タブを開いたとき（またはページを読み終えて少したってから）に読む
-  var kwL=false;function loadKw(){if(kwL)return;kwL=true;['/kw/data.js?v=4','/kw/cols.js?v=68tg','/kw/dict.js?v=16'].forEach(function(u){var e=document.createElement('script');e.src=u;e.async=false;document.body.appendChild(e);});}
+  var kwL=false;function loadKw(){if(kwL)return;kwL=true;['/kw/data.js?v=4','/kw/cols.js?v=69tg','/kw/dict.js?v=16'].forEach(function(u){var e=document.createElement('script');e.src=u;e.async=false;document.body.appendChild(e);});}
   addEventListener('load',function(){setTimeout(loadKw,4000);});
   function go(t,push){var o=t,chip={gokui:'gokui',jiji:'jiji',giho:'giho',column:'column',daigaku:'daigaku'}[t];if(AL[t])t=AL[t];if(tabs.indexOf(t)<0)t='home';if(chip&&cur!==chip){cur=chip;render();}var title='';
     [].forEach.call(document.querySelectorAll('.pane'),function(p){var on=p.getAttribute('data-tab')===t;p.classList.toggle('on',on);if(on)title=p.getAttribute('data-title');});
@@ -283,7 +283,7 @@
     scrollTo(0,0);if(SCR){var sx=SCR;SCR='';var sn=0;setTimeout(function f(){var x=document.querySelector(sx);if(x&&x.offsetHeight){x.scrollIntoView({behavior:'smooth',block:'start'});return;}if(++sn<40)setTimeout(f,100);},80);}
     if(o==='profile'){var pf=document.getElementById('profile');if(pf)setTimeout(function(){pf.scrollIntoView({behavior:'smooth',block:'start'});},60);}}
   // タブごとのページ名（functions/_middleware.js の TABS と同じにする）
-  var TT={shiru:'はじめて（総合型選抜のしくみ・日程・倍率・時事）',gakubu:'学部選び（学部診断・〇〇学部って何するところ？・大学をさがす）',kaku:'攻略（志望理由書・面接・考具）',fukameru:'教養の扉（読み物・キーワードマップ）',read:'記事一覧（志望理由書・小論文・面接・時事・教養の扉）',tokuten:'無料特典・相談（攻略の手引き・要約の極意・Zoom相談）',shindan:'診断（学部診断）'};
+  var TT={shiru:'はじめて（総合型選抜のしくみ・日程・倍率・時事）',gakubu:'学部選び（学部診断・〇〇学部って何するところ？・大学をさがす）',kaku:'攻略（志望理由書・面接・考具）',fukameru:'教養の扉（読み物・キーワードマップ）',read:'記事一覧（志望理由書・小論文・面接・時事・教養の扉）',tokuten:'7つの無料特典・相談（攻略の手引き・要約の極意・Zoom相談）',shindan:'診断（学部診断）'};
   var HT='年内入試攻略まるごとゼミ｜総合型選抜・学校推薦型選抜の対策を総合型選抜9年選手が解説';
   // 今のURLからタブを決める（古い /#gakubu などのリンクは、新しいURLに書きかえる）
   function fromUrl(first){var h=location.hash.slice(1),seg=location.pathname.replace(/\/+$/,'').split('/').pop()||'home',c=(location.search.match(/[?&]c=(gokui|giho|jiji|column|daigaku)/)||[])[1];

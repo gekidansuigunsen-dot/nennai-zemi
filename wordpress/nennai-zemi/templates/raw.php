@@ -20,6 +20,12 @@ if ($id === (int) get_option('page_on_front')) {
 		$head = preg_replace('#(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*#', '${1}' . $d, $head);
 		$head = preg_replace('#(<link rel="canonical" href=")[^"]*#', '${1}' . $u, $head, 1);
 		$head = preg_replace('#(<meta property="og:url" content=")[^"]*#', '${1}' . $u, $head, 1);
+		/* タブ専用のカード画像（TABS の3つ目。/tokuten） */
+		if (!empty($tabs[$p][2])) {
+			$im = esc_url('https://nennainyushi.com' . $tabs[$p][2]);
+			$head = preg_replace('#(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*#', '${1}' . $im, $head);
+			$head = preg_replace('#(<meta property="og:image:alt" content=")[^"]*#', '${1}' . $t, $head, 1);
+		}
 	}
 }
 /* トップ：記事タブの「大学別」の棚を、投稿から作り直す */

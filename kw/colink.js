@@ -22,7 +22,7 @@
     '.kwc .all{display:inline-block;margin-top:14px;font-size:.82rem;font-weight:700;color:#14171f;border-bottom:1px solid currentColor;text-decoration:none}';
   document.head.appendChild(st);
   var s=document.createElement('section');s.className='kwc';s.setAttribute('aria-label','この記事とつながる言葉');
-  s.innerHTML='<span class="en">KEYWORD MAP</span><h2>この記事とつながる言葉</h2><p class="l">押すと「総合型選抜キーワードマップ」の言葉の地図が開きます。となりの言葉へ、ほかの分野へ、たどってみてください。</p><ul>'+
+  s.innerHTML='<h2>この記事とつながる言葉</h2><p class="l">押すと「総合型選抜キーワードマップ」の言葉の地図が開きます。となりの言葉へ、ほかの分野へ、たどってみてください。</p><ul>'+
     L.map(function(t){var w=by[t];return '<li><a href="/fukameru?kw='+encodeURIComponent(t)+'"><span><b>'+esc(t)+'</b><small>'+esc(w[3])+'</small></span><i aria-hidden="true">→</i></a></li>';}).join('')+
     '</ul><a class="all" href="/fukameru">キーワードマップをひらく（'+KW.length+'語）→</a>';
   var f=document.querySelector('footer.end')||document.querySelector('footer');

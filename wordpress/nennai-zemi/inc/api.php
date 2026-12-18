@@ -168,6 +168,7 @@ function nz_api_stats() {
 	global $wpdb;
 	$V = $wpdb->prefix . 'nz_views'; $C = $wpdb->prefix . 'nz_clicks'; $Q = $wpdb->prefix . 'nz_kwq';
 	if (!empty($_GET['live'])) return nz_api_live();
+	if (isset($_GET['ref'])) return nz_api_ref();
 	$days = max(0, min(365, (int) ($_GET['days'] ?? 7)));
 	$ck = 'nz_stats_' . $days;
 	$hit = get_transient($ck);
@@ -253,5 +254,59 @@ function nz_api_live() {
 	}
 	$out = array('now' => $now, 'visits' => $visits);
 	set_transient('nz_stats_live', $out, 15);
+	nz_json($out);
+}
+
+/* 「どこから来たか」の行を押したときの中身：その来た元から来た訪問が見たページ（人数順）と、
+   訪問ごとにたどったページ（新しい順に最大30訪問）。訪問の番号（sid）は外に出さない。 */
+function nz_api_ref() {
+	global $wpdb;
+	$V = $wpdb->prefix . 'nz_views'; $C = $wpdb->prefix . 'nz_clicks';
+	$ref = substr(preg_replace('/[^a-z0-9.\-]/', '', strtolower((string) $_GET['ref'])), 0, 100);
+	$days = max(0, min(365, (int) ($_GET['days'] ?? 7)));
+	if ($ref === '') return nz_json(array('error' => 'ref'), 400);
+	$ck = 'nz_sref_' . $days . '_' . md5($ref);
+	$hit = get_transient($ck);
+	if (is_array($hit)) return nz_json($hit);
+	$now = nz_now_ms();
+	$since = $days === 0 ? '0000-00-00' : nz_jst_day($now - ($days - 1) * 86400000);
+	// この来た元から来た訪問（新しい順）
+	$all = $wpdb->get_col($wpdb->prepare("SELECT sid FROM $V WHERE day >= %s AND ref = %s GROUP BY sid ORDER BY MAX(ts) DESC LIMIT 2000", $since, $ref));
+	$pages = array(); $visits = array();
+	if ($all) {
+		$in = implode(',', array_fill(0, count($all), '%s'));
+		$pages = $wpdb->get_results($wpdb->prepare("SELECT CASE WHEN path REGEXP '^[A-Za-z0-9/_.-]+$' THEN path ELSE '(broken)' END path, COUNT(DISTINCT sid) visits, COUNT(*) pv FROM $V WHERE day >= %s AND sid IN ($in) GROUP BY 1 ORDER BY visits DESC, pv DESC LIMIT 30", array_merge(array($since), $all)), ARRAY_A);
+		foreach ($pages as &$p) { $p['visits'] = (int) $p['visits']; $p['pv'] = (int) $p['pv']; }
+		unset($p);
+		$sids = array_slice($all, 0, 30);
+		$in = implode(',', array_fill(0, count($sids), '%s'));
+		$rows = $wpdb->get_results($wpdb->prepare("SELECT sid, ts, last, path, ref, dev, sec, title FROM $V WHERE sid IN ($in) AND day >= %s ORDER BY ts", array_merge($sids, array($since))), ARRAY_A);
+		$cl = $wpdb->get_results($wpdb->prepare("SELECT sid, kind, target, ts FROM $C WHERE sid IN ($in) AND day >= %s AND kind IN ('line','zoom','tab') ORDER BY ts", array_merge($sids, array($since))), ARRAY_A);
+		$by = array();
+		foreach ($sids as $s) $by[$s] = array('dev' => 'd', 'start' => 0, 'last' => 0, 'pages' => array(), 'tabs' => array(), 'line' => 0, 'zoom' => 0);
+		foreach ($rows as $r) {
+			$v = &$by[$r['sid']];
+			if (!$v['pages']) $v['start'] = (int) $r['ts'];
+			$v['dev'] = $r['dev'];
+			$v['pages'][] = array('path' => $r['path'], 'title' => $r['title'], 'sec' => (int) $r['sec'], 'ts' => (int) $r['ts']);
+			$v['last'] = max($v['last'], (int) $r['last']);
+			unset($v);
+		}
+		foreach ($cl as $c) {
+			if (!isset($by[$c['sid']])) continue;
+			if ($c['kind'] === 'tab') $by[$c['sid']]['tabs'][] = array('tab' => substr($c['target'], 0, 20), 'ts' => (int) $c['ts']);
+			else $by[$c['sid']][$c['kind']]++;
+		}
+		foreach ($sids as $s) {
+			$v = $by[$s];
+			if (!$v['pages']) continue;
+			$v['sec'] = array_sum(array_map(function ($p) { return $p['sec']; }, $v['pages']));
+			$v['pages'] = array_slice($v['pages'], 0, 30);
+			$v['tabs'] = array_slice($v['tabs'], 0, 30);
+			$visits[] = $v;
+		}
+	}
+	$out = array('ref' => $ref, 'days' => $days, 'total' => count($all), 'pages' => $pages, 'visits' => $visits);
+	set_transient($ck, $out, 120);
 	nz_json($out);
 }

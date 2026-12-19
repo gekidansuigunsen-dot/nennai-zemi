@@ -312,7 +312,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 /* ================= /gakubu/ 学部別の対策 ================= */
 {
   const url = '/gakubu/';
-  const FAC = NZ.filter(x => x.c === 'gakubu' && x.p.startsWith('/gakubu/'));
+  const FAC = NZ.filter(x => x.c === 'gakubu' && x.p.startsWith('/gakubu/') && x.p !== '/gakubu/hayari');
   // 系統でまとめる（学部名で振り分け。新しい学部はどこにも当たらなければ「そのほか」へ）
   const GROUPS = [
     ['法・政治・経済・経営', ['hou', 'keizai', 'keiei']],

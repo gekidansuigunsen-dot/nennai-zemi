@@ -93,7 +93,7 @@ const foot = (name, P, M) => `${P ? authorOf(P, M || P) : author}
 <script src="/t.js?v=app2" defer></script>
 <script src="/tabbar.js?v=9kk5ui" defer></script>
 <script src="/kw/data.js?v=4" defer></script>
-<script src="/kw/cols.js?v=38os" defer></script>
+<script src="/kw/cols.js?v=39os" defer></script>
 <script src="/kw/colink.js?v=9" defer></script>
 <script src="/kw/inline.js?v=5" defer></script>
 </body>
@@ -312,7 +312,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 /* ================= /gakubu/ 学部別の対策 ================= */
 {
   const url = '/gakubu/';
-  const FAC = NZ.filter(x => x.c === 'gakubu' && x.p.startsWith('/gakubu/'));
+  const FAC = NZ.filter(x => x.c === 'gakubu' && x.p.startsWith('/gakubu/') && x.p !== '/gakubu/hayari');
   // 系統でまとめる（学部名で振り分け。新しい学部はどこにも当たらなければ「そのほか」へ）
   const GROUPS = [
     ['法・政治・経済・経営', ['hou', 'keizai', 'keiei']],

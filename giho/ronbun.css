@@ -1,0 +1,186 @@
+/* 考具「志望先の教授の論文を、5分で見つける方法」：論文の抜き刷り（1ページ目の組み）×ストップウォッチ。紙×墨×赤鉛筆、マーカーは要所だけ */
+:root{
+  --paper:#f4f2ec;--paper2:#ebe8df;--ink:#1c1c1a;--sub:#5d5c57;--line:#d6d2c6;
+  --red:#cf3b2a;--red2:#a92e20;--mk:#ffe45c;
+  --ja:"Zen Kaku Gothic New",system-ui,sans-serif;
+  --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--ja);color:var(--ink);font-feature-settings:"palt";line-height:1.95;font-size:16px}
+.page{background:var(--paper);max-width:760px}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--red2)}
+p{margin:0 0 1.1em}
+b,strong{font-weight:700}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;background:var(--red)}
+.wb{display:inline-block}
+.m{font-family:var(--mono)}
+mark{background:linear-gradient(transparent 58%,var(--mk) 58%,var(--mk) 92%,transparent 92%);color:inherit;padding:0 .05em}
+
+/* 表紙：論文の1ページ目 */
+.cover{padding:18px 20px 28px;border-bottom:2px solid var(--ink)}
+.rh{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;letter-spacing:.06em;color:var(--sub);border-bottom:1px solid var(--ink);padding-bottom:6px}
+.rh span:last-child{font-family:var(--mono);letter-spacing:.02em}
+.cover .kick{margin:20px 0 0;font-size:12.5px;letter-spacing:.08em;color:var(--sub)}
+.cover h1{margin:8px 0 0;font-family:var(--serif);font-weight:900;line-height:1.28;letter-spacing:.01em;font-size:clamp(29px,8.4vw,50px)}
+.cover h1 span{display:block}
+.cover h1 em{font-style:normal;font-family:var(--mono);font-weight:500;font-size:1.18em;letter-spacing:-.02em;color:var(--red);padding:0 .06em}
+.byline{margin:14px 0 0;font-size:13px;color:var(--sub)}
+.byline b{color:var(--ink);font-weight:700}
+.cvgrid{display:grid;grid-template-columns:1fr;gap:4px;margin-top:18px}
+.abst{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 0 10px;font-size:14.5px;line-height:1.9}
+.abst h2{margin:0 0 4px;font-family:var(--serif);font-size:13px;letter-spacing:.3em;font-weight:700}
+.abst p{margin:0 0 8px}
+.abst .kw{font-size:12.5px;color:var(--sub);margin:0}
+.abst .kw b{color:var(--ink);letter-spacing:.2em;margin-right:6px}
+.watch{position:relative;margin:6px auto 0;max-width:420px}
+.watch img{mix-blend-mode:multiply}
+.watch svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.watch figcaption{font-size:11.5px;color:var(--sub);text-align:right;margin-top:-6px}
+@media(min-width:640px){
+  .cvgrid{grid-template-columns:1.15fr 1fr;align-items:center;gap:22px}
+  .watch{margin:0}
+}
+
+/* リード */
+.dekwrap{padding:26px 20px 6px}
+.dek{font-size:16px;line-height:2}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--sub);border-top:1px solid var(--line);padding-top:10px}
+.notice{font-size:12.5px;color:var(--sub);margin-top:10px}
+
+/* 目次 */
+.index{margin:14px 20px 8px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 0 6px}
+.index h2{margin:0 0 6px;font-family:var(--serif);font-size:14px;letter-spacing:.3em}
+.index ol{list-style:none;margin:0;padding:0}
+.index li a{display:flex;gap:12px;padding:7px 0;border-top:1px dotted var(--line);color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.6}
+.index li:first-child a{border-top:0}
+.index .n{flex:0 0 3.4em;font-family:var(--mono);font-size:13px;color:var(--red);padding-top:1px}
+
+/* 本文の章 */
+.sec{padding:34px 20px 10px;border-top:1px solid var(--ink)}
+.sec .no{display:flex;align-items:baseline;gap:10px;margin:0;font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--sub)}
+.sec .no b{font-family:var(--mono);font-weight:500;font-size:34px;line-height:1;color:var(--ink);letter-spacing:-.03em}
+.sec .no b i{font-style:normal;color:var(--red)}
+.sec h2{margin:10px 0 18px;font-family:var(--serif);font-weight:900;font-size:clamp(23px,6.4vw,32px);line-height:1.45;letter-spacing:.01em}
+.sec h3{margin:28px 0 10px;font-family:var(--serif);font-weight:700;font-size:18.5px;line-height:1.6}
+.sec ul,.sec ol{padding-left:1.3em;margin:0 0 1.2em}
+.sec li{margin:0 0 .45em}
+
+/* 創作の場面（面接の会話） */
+.scene{margin:6px 0 22px;border-left:3px solid var(--ink);padding:2px 0 2px 14px}
+.scene p{margin:0 0 .7em;font-size:15px;line-height:1.85}
+.scene .who{display:inline-block;min-width:4.6em;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--sub)}
+.scene .pause{color:var(--sub);font-size:13px}
+
+/* 時刻表 */
+.tt{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:14.5px;line-height:1.65}
+.tt th,.tt td{text-align:left;vertical-align:top;padding:11px 8px 11px 0;border-top:1px solid var(--line)}
+.tt tr:first-child th,.tt tr:first-child td{border-top:2px solid var(--ink)}
+.tt tr:last-child th,.tt tr:last-child td{border-bottom:2px solid var(--ink)}
+.tt th{width:4.2em;font-family:var(--mono);font-weight:500;font-size:20px;line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
+.tt td b{display:block;font-size:15.5px}
+.tt td small{display:block;color:var(--sub);font-size:13px}
+.tt-n{font-size:12.5px;color:var(--sub)}
+
+/* 画面写真 */
+.shot{margin:18px 0 22px}
+.shot .fr{border:1px solid var(--ink);background:#fff;overflow:hidden}
+.shot.phone{max-width:340px}
+.shot.phone.r{margin-left:auto;margin-right:auto}
+.shot figcaption{font-size:12px;line-height:1.7;color:var(--sub);margin-top:8px}
+.shot figcaption b{color:var(--red);font-family:var(--mono);font-weight:500;margin-right:6px}
+.pair{display:grid;grid-template-columns:1fr;gap:4px}
+@media(min-width:640px){.pair{grid-template-columns:1fr 1fr;gap:22px;align-items:start}.pair .shot{margin-top:4px}}
+
+/* 写真 */
+.photo{margin:18px 0 22px}
+.photo img{width:100%}
+.photo figcaption{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.7}
+
+/* 注意書き（罫線だけ） */
+.note{margin:16px 0 22px;padding:12px 0 4px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.85}
+.note h4{margin:0 0 6px;font-size:13px;letter-spacing:.12em;color:var(--red)}
+.note p{margin:0 0 .7em}
+
+/* 選び方の4条件 */
+.crit{list-style:none;margin:8px 0 20px!important;padding:0!important;counter-reset:c}
+.crit li{counter-increment:c;display:grid;grid-template-columns:2em 1fr;gap:6px;padding:10px 0;border-top:1px solid var(--line);margin:0!important;font-size:15px;line-height:1.8}
+.crit li::before{content:counter(c);font-family:var(--mono);font-size:20px;line-height:1.3;color:var(--red)}
+.crit li b{display:block}
+
+/* 体験：どれから読む？（業績一覧ふう） */
+.qz{margin:12px 0 26px}
+.qz .qh{font-size:13px;color:var(--sub);margin:0 0 6px}
+.qz ol{list-style:none;margin:0!important;padding:0!important;border-top:2px solid var(--ink)}
+.qz li{margin:0!important;border-bottom:1px solid var(--line)}
+.qz button{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px 4px 12px 34px;position:relative;cursor:pointer;font-size:14.5px;line-height:1.7;-webkit-tap-highlight-color:transparent}
+.qz button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.qz button::before{content:attr(data-k);position:absolute;left:4px;top:12px;font-family:var(--mono);font-size:15px;color:var(--sub)}
+.qz .t{display:block;font-weight:700}
+.qz .a{display:block;font-size:13px;color:var(--sub)}
+.qz .tag{display:inline-block;font-size:11.5px;border:1px solid var(--sub);color:var(--sub);padding:0 5px;margin:4px 6px 0 0;line-height:1.6}
+.qz li.hit button{background:rgba(255,228,92,.45)}
+.qz li.hit button::before{content:"◯";color:var(--red)}
+.qz li.miss button{opacity:.5}
+.qz li.miss button::before{content:"×";color:var(--ink)}
+.qz .msg{min-height:1.6em;font-size:14px;color:var(--red2);margin:10px 0 0}
+.qz .ans{display:none;margin-top:10px;font-size:14.5px;line-height:1.85;border-top:1px solid var(--ink);padding-top:10px}
+.qz .ans.on{display:block}
+
+/* 3行メモ（図書館の目録カードふう） */
+.card{margin:16px 0 24px;background:#fbfaf6;border:1px solid var(--ink);padding:14px 16px 8px;position:relative}
+.card::after{content:"";position:absolute;left:50%;bottom:10px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:1px solid var(--line);background:var(--paper)}
+.card .ch{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--sub);border-bottom:2px solid var(--red);padding-bottom:4px;margin-bottom:4px}
+.card ol{list-style:none;margin:0!important;padding:0 0 28px!important;counter-reset:l}
+.card li{counter-increment:l;display:grid;grid-template-columns:1.6em 1fr;gap:6px;margin:0!important;padding:9px 0 7px;border-bottom:1px solid #c9d6e6;font-size:14.5px;line-height:1.75}
+.card li::before{content:counter(l);font-family:var(--mono);color:var(--red)}
+.card li small{display:block;font-size:12px;color:var(--sub)}
+.card li .ex{font-family:var(--serif)}
+
+/* Before / After */
+.ba{margin:14px 0 22px;border-top:2px solid var(--ink)}
+.ba div{padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.ba h4{margin:0 0 6px;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.08em}
+.ba .bf h4{color:var(--sub)}
+.ba .af h4{color:var(--red)}
+.ba p{margin:0;font-family:var(--serif);font-size:15.5px;line-height:1.95}
+.ba .bf p{color:var(--sub)}
+.ba small{display:block;margin-top:6px;font-size:12.5px;color:var(--sub);line-height:1.7}
+
+/* 面接の問い */
+.qs{list-style:none;margin:8px 0 20px!important;padding:0!important}
+.qs li{margin:0!important;padding:10px 0;border-top:1px solid var(--line);font-family:var(--serif);font-size:16px;line-height:1.8}
+.qs li small{display:block;font-family:var(--ja);font-size:13px;color:var(--sub);margin-top:2px}
+
+/* AIへの頼み方 */
+.prompt{margin:12px 0 22px;border:1px solid var(--ink);background:#fbfaf6;padding:12px 14px;font-size:14px;line-height:1.85}
+.prompt .ph{font-family:var(--mono);font-size:11.5px;color:var(--sub);margin:0 0 4px}
+.prompt p{margin:0}
+
+/* チェックリスト */
+.cl{list-style:none;margin:10px 0 8px!important;padding:0!important;border-top:2px solid var(--ink)}
+.cl li{margin:0!important;border-bottom:1px solid var(--line)}
+.cl label{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:10px 0;font-size:15px;line-height:1.7;cursor:pointer}
+.cl input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1.5px solid var(--ink);margin:3px 0 0;background:#fff;display:grid;place-content:center}
+.cl input:checked::after{content:"";width:12px;height:7px;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg) translate(1px,-1px)}
+.clc{font-size:13px;color:var(--sub)}
+
+/* まとめ */
+.close{padding:34px 20px 18px;border-top:2px solid var(--ink)}
+.close h2{margin:0 0 14px;font-family:var(--serif);font-weight:900;font-size:clamp(22px,6vw,30px);line-height:1.5}
+
+/* 出典 */
+.sources{padding:30px 20px 10px;border-top:1px solid var(--ink);font-size:13px;line-height:1.8;color:var(--sub)}
+.sources h2{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.08em;color:var(--ink);margin:0 0 10px}
+.sources ol{padding-left:1.4em;margin:0 0 12px}
+.sources li{margin:0 0 .6em;word-break:break-word}
+.sources a{color:var(--sub)}
+.backs{padding:6px 20px 26px}
+.btn.ghost{display:inline-block;border:1px solid var(--ink);color:var(--ink);text-decoration:none;padding:10px 16px;font-size:14px}
+.end{padding:26px 20px 34px;border-top:1px solid var(--ink);font-size:13px;color:var(--sub)}
+.end b{display:block;color:var(--ink);font-size:15px}
+.end a{color:var(--sub)}
+.totop{display:inline-block;margin-top:10px}
+.sitelinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px}

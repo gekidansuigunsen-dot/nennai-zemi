@@ -30,6 +30,7 @@ NAME['/heigan'] = '併願できる総合型選抜';
 NAME['/eiken'] = '総合型選抜の英検の基準一覧';
 NAME['/ryoho'] = '総合型と推薦は、両方受けられる？';
 NAME['/jisseki-nashi'] = '活動実績がない人の総合型選抜';
+NAME['/kou2-jisseki'] = '高2からの実績づくり（保護者の方へ）';
 NAME['/bairitsu'] = '総合型選抜の倍率一覧';
 NAME['/ochitara'] = '総合型選抜に落ちたら、次にやること';
 NAME['/madamaniau'] = '総合型選抜・推薦は、まだ間に合う？';
@@ -62,7 +63,7 @@ const title = p => NAME[p] || (by[p] && by[p].t) || p;
 // クラスター：柱、記事、パンくずの親（[名前, URL]）
 const CL = [
   { pil: 'shibou', label: '志望理由書', pages: ['/giho/ronbun', '/column/kaibou', '/column/gutai-chusho', '/column/ai'], crumb: ['志望理由書の極意', '/gokui/shibou'] },
-  { pil: 'sogo', label: '総合型選抜の準備', pages: ['/calendar', '/giho/hyotei', '/joken/', '/hyotei-nashi', '/heigan', '/eiken', '/ryoho', '/jisseki-nashi', '/shakaijin', '/bairitsu', '/ukariyasui', '/ochitara', '/madamaniau', '/merit-demerit', '/katsudo-hokokusho', '/entry-sheet', '/happyo', '/shiboko', '/shutsugan', '/opencampus', '/admission-policy', '/sports-suisen', '/column/oya', '/column/juku', '/column/beikoku-ao'], crumb: ['総合型選抜とは', '/sogo'] },
+  { pil: 'sogo', label: '総合型選抜の準備', pages: ['/calendar', '/giho/hyotei', '/joken/', '/hyotei-nashi', '/heigan', '/eiken', '/ryoho', '/jisseki-nashi', '/kou2-jisseki', '/shakaijin', '/bairitsu', '/ukariyasui', '/ochitara', '/madamaniau', '/merit-demerit', '/katsudo-hokokusho', '/entry-sheet', '/happyo', '/shiboko', '/shutsugan', '/opencampus', '/admission-policy', '/sports-suisen', '/column/oya', '/column/juku', '/column/beikoku-ao'], crumb: ['総合型選抜とは', '/sogo'] },
   { pil: 'sogo', label: '面接・話す力', pages: ['/giho/gd', '/giho/kincho', '/giho/presentation', '/giho/interview'] },
   { pil: 'sogo', label: '小論文・考える力', pages: ['/giho/logic', '/giho/dokusho', '/giho/fukugan'] },
   { pil: 'sogo', label: '教養の扉', pages: ['/column/osusume', '/column/singularity', '/column/kodokushi', '/column/honyaku', '/column/kankei-jinko', '/column/washoku', '/column/cool-japan', '/column/minamata', '/column/kunshuron', '/column/shippaigaku', '/column/soukan', '/column/ai-chosakuken', '/column/taisei', '/column/anrakushi', '/column/doping', '/column/tasuketsu', '/column/doseikon', '/column/bukatsu', '/column/kanko-kogai', '/column/food-loss', '/column/handotai', '/column/doubutsu', '/column/okane', '/column/seiyo', '/column/kpop', '/column/heikin', '/column/kaigo', '/column/hogen', '/column/sumaho', '/column/sf', '/column/shigoto', '/column/art', '/column/russia', '/jiji/senkyo', '/column/genome', '/column/hattatsu', '/column/libertarian', '/column/hiphop', '/column/kodo', '/column/atarashii'], crumb: ['教養の扉', '/kiji?c=column'] },

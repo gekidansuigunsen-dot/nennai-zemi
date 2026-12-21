@@ -2910,6 +2910,60 @@ ${OTHER('/joken/joshidai')}
         ['女子大の総合型選抜は、評定がなくても出せますか？', '入試によります。一覧の「評定」の欄と、大学別ページの出願資格で確かめてください。']] });
   }
 
+  // ---- 学部でさがす（hub/gakubu.json：大学別ページの本文にある学部・学科名を /gakubu/ の分類にまとめたもの） ----
+  const GK = [];   // [url, 題名, ひとこと, gakubu の slug]
+  {
+    const G = JSON.parse(fs.readFileSync(path.join(__dirname, 'gakubu.json'), 'utf8'));
+    const KK = {}; U.forEach(u => KK[u.s] = u.k);
+    for (const c in G) G[c].forEach(r => { r.k = KK[r.s] || 'shi'; });
+    const LB = { kango: '看護学部', shinri: '心理学部', hou: '法学部', keizai: '経済学部', keiei: '経営学部・商学部', bun: '文学部', kyoiku: '教育学部', kokusai: '国際系の学部', gaikokugo: '外国語・英語系の学部', shakai: '社会学部', nogaku: '農学・生命科学系の学部', design: 'デザイン・芸術系の学部', sports: 'スポーツ系の学部', fukushi: '福祉系の学部', kenchiku: '建築系の学部・学科', seisaku: '総合政策・政策系の学部', kankyo: '環境系の学部', yakugaku: '薬学部', media: 'メディア系の学部', eiyo: '栄養・食物系の学部', kanko: '観光学部', ds: '情報・データサイエンス系の学部', riko: '理工・工学系の学部' };
+    const ORD = ['kango', 'shinri', 'kyoiku', 'hou', 'keizai', 'keiei', 'bun', 'kokusai', 'gaikokugo', 'shakai', 'fukushi', 'media', 'ds', 'riko', 'kenchiku', 'nogaku', 'yakugaku', 'eiyo', 'sports', 'design', 'kankyo', 'seisaku', 'kanko'];
+    const GT = {}; for (const k of ORD) { const m = fs.existsSync(path.join(ROOT, 'gakubu', k + '.html')) && fs.readFileSync(path.join(ROOT, 'gakubu', k + '.html'), 'utf8').match(/<title>([^｜<]+)の総合型選抜対策/); GT[k] = m ? m[1] : LB[k]; }
+    const facs = r => [...new Set(r.f.filter(t => !/大学/.test(t)))].slice(0, 3).map(esc).join('・');
+    const tb = rs => TBL(['大学', '学部・学科', '入試', '地域'], rs.map(r => [r.s, esc(r.u), facs(r), esc(cut(r.m, 30)), esc(r.r || '') + (r.k !== 'shi' ? `・${KOKU[r.k]}` : '')]));
+    const ks = ORD.filter(k => G[k] && G[k].length >= 6);
+    for (const k of ks) GK.push([`/joken/gakubu-${k}`, `${LB[k]}の総合型選抜がある大学`, `${G[k].length}大学`, k]);
+    const GOTHER = url => `<div class="th"><h3>ほかの学部でさがす</h3><ul class="pts">
+${GK.filter(p => p[0] !== url).map(([u, t, h]) => `<li><a href="${u}">${esc(t)}</a>　<small>${esc(h)}</small></li>`).join('\n')}
+</ul></div>`;
+    for (const k of ks) {
+      const L = LB[k], url = `/joken/gakubu-${k}`;
+      const rs = G[k].slice().sort(byY);
+      const kk = rs.filter(r => r.k !== 'shi'), sh = rs.filter(r => r.k === 'shi');
+      const n = rs.length;
+      const ex = rs.slice().sort((a, b) => (b.split ? 1 : 0) - (a.split ? 1 : 0)).slice(0, 5).map(r => r.u).join('・');
+      DEF.push({ url, card: `${L}の総合型選抜がある大学`, crumb: `${L}でさがす`, sub: `${L}の総合型・推薦がある${n}大学の一覧`,
+        H: `${L}の総合型選抜がある大学一覧｜推薦も、国公立・私立の${n}大学`,
+        desc: `${L}の総合型選抜・学校推薦型選抜がある大学を一覧に。${ex}など${n}大学（国公立${kk.length}・私立${sh.length}）。大学別ページで公式の要項から確かめた学部・学科の名前と入試名、${GT[k]}の志望理由書・面接の対策ページへの案内も。`,
+        about: [L, '総合型選抜', '学校推薦型選抜'], gift: `志望校 ${L.replace(/の学部.*$/, '')} 入試の名前`, kicker: '学部でさがす',
+        lead: `「${L}で総合型選抜を受けられる大学は？」。このサイトの大学別ページのうち、総合型選抜・推薦の募集や結果に<mark>${L.replace(/の学部.*$|系の学部$/, '')}の学部・学科の名前が載っている大学</mark>を集めました。${n}大学あります。`,
+        sum: [`${L}の総合型選抜・推薦は、このサイトで確かめた範囲で<b>${n}大学</b>（国公立${kk.length}・私立${sh.length}）。`,
+          '「学部・学科」の欄は、<b>大学別ページに載っている名前</b>。同じ大学でも、方式によって受けられる学科が違うことがある。',
+          '出願資格（評定・英語・併願）は、大学名を押して<b>大学別ページの「出願資格」</b>で確かめる。',
+          `志望理由書と面接で何を語るかは → <a href="/gakubu/${k}">${esc(GT[k])}の総合型選抜対策</a>`],
+        toc: [['c1', '国公立の一覧'], ['c2', '私立の一覧'], ['c3', '出す前に確かめること'], ['faq', 'よくある質問']],
+        body: () => `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>国公立の、<br>一覧。</h2>
+<p class="lead">大学の読みの順に並べています。順位ではありません。${kk.length ? '' : 'このサイトで確かめた範囲では、国公立の大学はまだありません。'}</p>
+${kk.length ? tb(kk) : ''}
+</section>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>私立の、<br>一覧。</h2>
+<p class="lead">大学の読みの順です。<mark>「入試」の欄は、大学別ページの題名</mark>です。学部ごとのページがある大学は、そのページに案内しています。</p>
+${sh.length ? tb(sh) : '<p>このサイトで確かめた範囲では、私立の大学はまだありません。</p>'}
+${HOWTO}
+</section>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>出す前に、<br>確かめること。</h2>
+<h3>1. 自分の学科が、その方式で募集しているか</h3><p>総合型選抜や推薦は、同じ大学でも<b>学科・専攻ごとに募集があるかどうか</b>が違います。大学別ページと、その年度の募集要項の「募集人員」の表で確かめてください。</p>
+<h3>2. 出願資格</h3><p>評定平均・英語資格・専願かどうかは、入試ごとに違います。→ <a href="/joken/">条件でさがす総合型選抜</a></p>
+<h3>3. 学部で何を学ぶか</h3><p>志望理由書と面接では、その学部で何を学びたいかを自分の言葉で話せるかが問われます。→ <a href="/gakubu/${k}">${esc(GT[k])}の総合型選抜対策</a></p>
+${GOTHER(url)}
+</section>`,
+        FAQ: [[`${L}の総合型選抜がある大学はどこですか？`, `このサイトで要項から確かめた範囲では、${ex}など${n}大学で、総合型選抜・学校推薦型選抜の募集や結果に${L.replace(/の学部.*$|系の学部$/, '')}の学部・学科の名前が載っています（2027年度入試）。`],
+          ['学部の中の、どの学科でも受けられますか？', '大学によって違います。同じ学部でも、総合型選抜を行う学科と行わない学科があったり、方式ごとに対象の学科が分かれていたりします。大学別ページと、その年度の募集要項の募集人員の表で確かめてください。'],
+          ['一覧にない大学は、総合型選抜をしていないのですか？', 'そうとは限りません。一覧は、このサイトで大学別ページを作った大学だけです。ほかの大学は、大学の入試サイトにある募集要項を確かめてください。']] });
+    }
+    fs.writeFileSync(path.join(__dirname, 'gakubu-pages.json'), JSON.stringify(GK));
+  }
+
   // ---- 書き出し ----
   for (const o of DEF) {
     const body = o.body();
@@ -2918,12 +2972,12 @@ ${OTHER('/joken/joshidai')}
 
   // ---- 入口 /joken/ ----
   {
-    const FAQ = [['条件から総合型選抜の大学をさがせますか？', '評定平均の基準（3.0・3.5・4.0）、英検2級・準1級、併願できるか（関東・関西）、浪人（既卒）でも出せるか、地域、国公立（共通テストなしも）、女子大から、大学・入試の一覧をさがせます。どれも、このサイトの大学別ページで各大学の公式の要項から確かめた出願資格をもとにしています。'],
+    const FAQ = [['条件から総合型選抜の大学をさがせますか？', '評定平均の基準（3.0・3.5・4.0）、英検2級・準1級、併願できるか（関東・関西）、浪人（既卒）でも出せるか、地域、国公立（共通テストなしも）、女子大、学部（看護・心理・教育など）から、大学・入試の一覧をさがせます。どれも、このサイトの大学別ページで各大学の公式の要項から確かめた出願資格をもとにしています。'],
       ['一覧にない大学はどうすればいいですか？', '一覧は、このサイトで大学別ページを作った大学だけです。ほかの大学は、大学の入試サイトにある募集要項の「出願資格」を確かめてください。大学別ページは順に増やしています。']];
     PAGE4(Object.assign({}, BASE, { url: '/joken/', card: '条件でさがす総合型選抜', crumb: '条件でさがす',
       parent: ['総合型選抜とは', '/sogo'],
-      H: '条件でさがす総合型選抜｜評定・英検・併願・浪人・地域・国公立から大学一覧', sub: '評定・英検・併願・浪人・地域・国公立から大学一覧',
-      desc: `総合型選抜・学校推薦型選抜を、評定平均（3.0・3.5・4.0）、英検2級・準1級、併願できるか、浪人でも出せるか、地域（関東・関西・東海・地方）、国公立、女子大から一覧でさがせます。${new Set(U.map(u => u.u)).size}大学の出願資格を、各大学の公式の要項で確かめました。`,
+      H: '条件でさがす総合型選抜｜評定・英検・併願・浪人・地域・国公立・学部から大学一覧', sub: '評定・英検・併願・浪人・地域・国公立・学部から大学一覧',
+      desc: `総合型選抜・学校推薦型選抜を、評定平均（3.0・3.5・4.0）、英検2級・準1級、併願できるか、浪人でも出せるか、地域（関東・関西・東海・地方）、国公立、女子大、学部（看護・心理・教育など）から一覧でさがせます。${new Set(U.map(u => u.u)).size}大学の出願資格を、各大学の公式の要項で確かめました。`,
       about: ['総合型選抜', '出願資格', '大学一覧'],
       lead: `「自分の評定で出せる大学は？」「英検2級で出せる入試は？」。${new Set(U.map(u => u.u)).size}大学の出願資格を<mark>条件ごとの一覧</mark>にしました。`,
       sum: ['<b>評定</b>：基準が3.0・3.5・4.0以下の入試。',
@@ -2931,6 +2985,7 @@ ${OTHER('/joken/joshidai')}
         '<b>併願</b>：他大学と併願できる入試（関東・関西）。',
         '<b>卒業年</b>：浪人（既卒）でも出せる入試。',
         '<b>地域・国公立・女子大</b>：地域ごと、国公立（共通テストなしも）、女子大の一覧。',
+        '<b>学部</b>：看護・心理・教育・法・経済など、学部ごとに総合型選抜がある大学の一覧。',
         '大学名や略称でさがすなら、各大学のページの下にある<b>大学のタイル</b>から。'],
       toc: [['c1', '条件ごとの一覧'], ['faq', 'よくある質問']],
       body: `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>条件ごとの、<br>一覧。</h2>
@@ -2940,6 +2995,7 @@ ${OTHER('/joken/joshidai')}
 <h3>併願できるかでさがす</h3><ul class="pts">${PAGES.filter(p => p[0].includes('heigan')).map(([u, t, h]) => `<li><a href="${u}">${esc(t)}</a>　<small>${esc(h)}</small></li>`).join('')}<li><a href="/heigan">併願できる総合型選抜</a>　<small>全国の一覧と、専願との違い</small></li></ul>
 <h3>卒業年でさがす</h3><ul class="pts">${PAGES.filter(p => p[0].includes('kisotsu')).map(([u, t, h]) => `<li><a href="${u}">${esc(t)}</a>　<small>${esc(h)}</small></li>`).join('')}</ul>
 <h3>地域・国公立・女子大でさがす</h3><ul class="pts">${PAGES.filter(p => /kanto$|kansai$|chubu|chiho|kokkoritsu|kyotsu-nashi|joshidai/.test(p[0]) && !p[0].includes('heigan')).map(([u, t, h]) => `<li><a href="${u}">${esc(t)}</a>　<small>${esc(h)}</small></li>`).join('')}</ul>
+<h3>学部でさがす</h3><ul class="pts">${GK.map(([u, t, h]) => `<li><a href="${u}">${esc(t)}</a>　<small>${esc(h)}</small></li>`).join('')}</ul>
 ${SHELF('あわせて読む', ['/hyotei-nashi', '/eiken', '/heigan', '/ukariyasui', '/sogo'])}
 </section>`, FAQ }));
   }

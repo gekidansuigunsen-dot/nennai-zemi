@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>授業の予約｜年内入試攻略まるごとゼミ</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#2a1a10">
+<meta name="theme-color" content="#0f1e3a">
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/img/pwa/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="まるごとゼミ"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script><script src="/a2hs.js?v=3" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
@@ -14,7 +15,7 @@
 <style>
 /* 無料相談の予約ページ。紙の白に墨の文字、粒状メッシュは「面」だけ（表紙・予約・最後の案内） */
 :root{
-  --ink:#16130f;--sub:#5f5a52;--paper:#f7f4ec;--line:#ddd6c8;--acc:#c2541b;--mk:rgba(255,214,64,.7);
+  --ink:#16130f;--sub:#5f5a52;--paper:#f7f4ec;--line:#ddd6c8;--acc:#2d5fb8;--mk:rgba(255,214,64,.7);
   --min:"Shippori Mincho",serif;--lat:"Cormorant Garamond",Georgia,serif;--jp:"Noto Sans JP",system-ui,sans-serif;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -27,24 +28,24 @@ mark{background:linear-gradient(transparent 60%,var(--mk) 60%);color:inherit}
 .page{max-width:600px;margin:0 auto;padding:0 18px 30px}
 
 /* 粒状メッシュの面 */
-.st{position:relative;overflow:hidden;isolation:isolate;margin:14px -6px 0;padding:30px 22px 28px;border-radius:24px;color:#fff;background:#2a1a10}
+.st{position:relative;overflow:hidden;isolation:isolate;margin:14px -6px 0;padding:30px 22px 28px;border-radius:24px;color:#fff;background:#0f1e3a}
 .st::before{content:"";position:absolute;inset:-45%;z-index:-2;background:
-  radial-gradient(circle at 18% 22%,#ffb21e 0,transparent 30%),
-  radial-gradient(circle at 84% 24%,#ff5a3c 0,transparent 30%),
-  radial-gradient(circle at 24% 84%,#ffe15a 0,transparent 26%),
-  radial-gradient(circle at 80% 80%,#d6337a 0,transparent 30%),
-  radial-gradient(circle at 52% 52%,#7a2f14 0,transparent 52%);
+  radial-gradient(circle at 18% 22%,#3fb8c9 0,transparent 30%),
+  radial-gradient(circle at 84% 24%,#3d6be0 0,transparent 30%),
+  radial-gradient(circle at 24% 84%,#8fe3c8 0,transparent 26%),
+  radial-gradient(circle at 80% 80%,#6a4fd8 0,transparent 30%),
+  radial-gradient(circle at 52% 52%,#13284f 0,transparent 52%);
   animation:drift 22s ease-in-out infinite alternate}
 .st::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);background-size:180px 180px;pointer-events:none;mix-blend-mode:soft-light;opacity:.9}
 @keyframes drift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(4%,-3%) rotate(8deg)}100%{transform:translate(-3%,4%) rotate(-6deg)}}
 .k{font-family:var(--lat);font-size:.9rem;letter-spacing:.22em}
-.st h1{margin:14px 0 0;font-family:var(--min);font-weight:800;line-height:1.32;letter-spacing:.01em;font-size:clamp(1.95rem,9.4vw,3.1rem);text-shadow:0 2px 22px rgba(60,20,0,.25)}
+.st h1{margin:14px 0 0;font-family:var(--min);font-weight:800;line-height:1.32;letter-spacing:.01em;font-size:clamp(1.95rem,9.4vw,3.1rem);text-shadow:0 2px 22px rgba(0,20,60,.25)}
 .st h1 span{display:inline-block;white-space:nowrap}
 .st h1 em{font-style:normal;display:inline-block;white-space:nowrap;background:linear-gradient(transparent 62%,rgba(255,225,90,.6) 62%)}
 .st .ld{margin-top:18px;font-size:.98rem;line-height:1.9;font-weight:500}
 .st .ld b{font-weight:900}
 .big40{position:absolute;right:-8px;bottom:-34px;z-index:-1;font-family:var(--lat);font-size:13rem;line-height:1;color:rgba(255,255,255,.16);pointer-events:none}
-.go{display:block;margin:22px 0 0;text-align:center;padding:16px 12px 14px;border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;font-weight:900;letter-spacing:.08em;font-size:1.06rem;line-height:1.4;box-shadow:0 12px 26px -12px rgba(40,10,0,.6)}
+.go{display:block;margin:22px 0 0;text-align:center;padding:16px 12px 14px;border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;font-weight:900;letter-spacing:.08em;font-size:1.06rem;line-height:1.4;box-shadow:0 12px 26px -12px rgba(0,10,40,.6)}
 .go small{display:block;font-size:.72rem;font-weight:500;letter-spacing:.04em;color:var(--sub);margin-top:3px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .chips span{font-size:.76rem;font-weight:700;letter-spacing:.06em;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:3px 11px}
@@ -125,7 +126,7 @@ mark{background:linear-gradient(transparent 60%,var(--mk) 60%);color:inherit}
 #bk-s2 label i{background:#eee8dc;color:var(--sub)}
 #bk-s2 input,#bk-s2 select,#bk-s2 textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfaf6;font:inherit;font-size:16px;color:var(--ink);font-weight:400}
 #bk-s2 .bk-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.bk-err{margin-top:12px;color:#c0362b;font-size:.85rem;font-weight:700;min-height:1em}
+.bk-err{margin-top:12px;color:#2a4fa8;font-size:.85rem;font-weight:700;min-height:1em}
 .bk-go{display:block;width:100%;margin-top:10px;padding:15px 0;border:0;border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-weight:900;font-size:1.02rem;letter-spacing:.06em;cursor:pointer}
 .bk-go:disabled{opacity:.6}
 .bk-done{text-align:center;font-size:.9rem;line-height:1.85}

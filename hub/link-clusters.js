@@ -62,6 +62,9 @@ NAME['/joken/joshidai'] = '女子大の総合型選抜 一覧';
 NAME['/joken/kokkoritsu'] = '国公立大学の総合型選抜・推薦 一覧';
 NAME['/ukariyasui'] = '総合型選抜で受かりやすい大学は？';
 NAME['/kyotsu-suisen'] = '共通テストありの推薦、なしの推薦';
+// 学部でさがす（build-hubs.js が書く hub/gakubu-pages.json）
+const GKP = fs.existsSync(path.join(__dirname, 'gakubu-pages.json')) ? JSON.parse(fs.readFileSync(path.join(__dirname, 'gakubu-pages.json'), 'utf8')) : [];
+for (const [u, t] of GKP) NAME[u] = t;
 const title = p => NAME[p] || (by[p] && by[p].t) || p;
 
 // クラスター：柱、記事、パンくずの親（[名前, URL]）
@@ -74,7 +77,7 @@ const CL = [
   { pil: 'jiji', label: '時事', pages: ['/jiji/ai', '/jiji/kodomo', '/jiji/jinko', '/jiji/gender', '/jiji/kiko', '/jiji/sensou'], more: ['/kw/'] },
   { pil: 'gakubu', label: '学部別の対策', pages: window.NZ.filter(x => x.c === 'gakubu' && x.p.startsWith('/gakubu/')).map(x => x.p), crumb: ['学部別の対策', '/gakubu/'], few: true, more: ['/shindan', '/kw/'] },
   { pil: 'sogo', label: '大学別の対策', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html') && !f.endsWith('-suisen.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/hondana/'], nosib: true },
-  { pil: 'sogo', label: '条件でさがす総合型選抜', pages: ['/joken/chiho', '/joken/chubu', '/joken/eiken-2kyu', '/joken/heigan-kansai', '/joken/heigan-kanto', '/joken/hyotei-30', '/joken/hyotei-35', '/joken/hyotei-40', '/joken/kansai', '/joken/kanto', '/joken/kokkoritsu', '/joken/eiken-jun1', '/joken/kisotsu', '/joken/kyotsu-nashi', '/joken/joshidai'], crumb: ['条件でさがす総合型選抜', '/joken/'], nosib: true, more: ['/joken/', '/hyotei-nashi', '/eiken', '/heigan'] },
+  { pil: 'sogo', label: '条件でさがす総合型選抜', pages: ['/joken/chiho', '/joken/chubu', '/joken/eiken-2kyu', '/joken/heigan-kansai', '/joken/heigan-kanto', '/joken/hyotei-30', '/joken/hyotei-35', '/joken/hyotei-40', '/joken/kansai', '/joken/kanto', '/joken/kokkoritsu', '/joken/eiken-jun1', '/joken/kisotsu', '/joken/kyotsu-nashi', '/joken/joshidai', ...GKP.map(x => x[0])], crumb: ['条件でさがす総合型選抜', '/joken/'], nosib: true, more: ['/joken/', '/hyotei-nashi', '/eiken', '/heigan'] },
   { pil: 'suisen', label: '学校推薦型選抜の準備', pages: ['/kyotsu-suisen', '/shiteiko', '/kokuritsu-suisen-bairitsu'], crumb: ['学校推薦型選抜とは', '/suisen'] },
   { pil: 'suisen', label: '国公立大学の学校推薦型選抜', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('-suisen.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/shiteiko', '/kyotsu-suisen', '/hondana/'], nosib: true },
   // 柱どうし：志望理由書の極意と時事のまとめは、総合型選抜とはにつなぐ
@@ -94,6 +97,7 @@ for (const c of CL) {
     let sib = c.kids || c.pages.filter(x => x !== p);
     if (c.few) { const i = c.pages.indexOf(p); sib = [1, 2, 3].map(k => c.pages[(i + k) % c.pages.length]).filter(x => x !== p); }
     if (c.nosib) sib = [];  // 大学別：ほかの大学はページ下の大学名タイルで出すので、文字の一覧は出さない（RYO 2026-12-11）
+    if (c.pil === 'gakubu') { const g = GKP.find(x => '/gakubu/' + x[3] === p); if (g) sib = [g[0]].concat(sib); }
     sib = sib.concat(c.more || []);
     const box = `<aside class="nzp" aria-label="このテーマをまとめて読む"><p class="nzp-k">${esc(c.label)}をまとめて読む</p><a class="nzp-p" href="${pu}"><b>${esc(pt)}</b><small>${esc(ph)}</small></a><ul>${sib.map(x => `<li><a href="${x}">${esc(title(x))}</a></li>`).join('')}</ul></aside>\n`;
     s = s.replace(/<aside class="nzp"[\s\S]*?<\/aside>\n?/, '');

@@ -241,3 +241,62 @@ footer{max-width:620px;margin:0 auto;padding:0 20px 24px;font-size:.78rem;color:
 }
 /* 表：見出し列（tbody th）が長いと中身の列が画面の外へ押し出されていた（2026-12-11 RYO「変だよ」）。スマホでは見出し列を折り返す */
 @media (max-width:640px){tbody th{white-space:normal;min-width:5em;max-width:9.5em}tbody td{min-width:6.5em}}
+
+/* ===== 2026-12-17 UIを合格点に（RYO「全部やろがい、合格になるまでやって」） =====
+   1) 表紙をサイトのカードの型に：白いすりガラスの紙＋そのページの表紙絵＋小さな補足＋明朝の題名＋短い説明。
+      表紙絵は .github/scripts/nz_polish.py が <img class="st-cv"> を入れる。入っていないページは、ページの色の粒子グラデの帯を出す。
+   2) 英語の小ラベル（SUMMARY・CONTENTS・章番号の横の英語）は出さない。
+   3) PC：表紙は絵と題名の2列、目次は本文の右に付いてくる。 */
+.st:not(.gift){color:var(--ink);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(20,23,31,.07);box-shadow:0 20px 44px -30px rgba(20,23,31,.45);margin:12px -6px 0;padding:0 20px 24px;border-radius:22px;isolation:auto}
+.st:not(.gift)::after{display:none}
+.st:not(.gift)::before{position:static;inset:auto;z-index:auto;display:none}
+.st:not(.gift):not(:has(.st-cv))::before{display:block;height:112px;margin:0 -20px;border-radius:21px 21px 0 0;background:var(--grain),radial-gradient(circle at 16% 30%,var(--c2) 0,transparent 46%),radial-gradient(circle at 86% 20%,var(--c3) 0,transparent 44%),radial-gradient(circle at 60% 110%,var(--c4) 0,transparent 50%),var(--c1);background-size:180px 180px,auto,auto,auto,auto;background-blend-mode:soft-light,normal,normal,normal,normal}
+.st .st-cv{display:block;width:calc(100% + 40px);max-width:none;height:auto;aspect-ratio:1200/630;object-fit:cover;margin:0 -20px;border-radius:21px 21px 0 0;background:var(--c1)}
+.st:not(.gift) .k{margin-top:18px;color:var(--sub);font-family:var(--min);font-weight:700;font-size:.78rem;letter-spacing:.14em}
+.st:not(.gift) h1{margin-top:8px;font-size:clamp(1.6rem,7vw,2.15rem);line-height:1.42;letter-spacing:.03em;text-wrap:balance}
+.st:not(.gift) h1.lg{font-size:clamp(1.5rem,6.4vw,2rem)}
+.st:not(.gift) h1 .u,.st:not(.gift) h1 .t{color:var(--sub);font-size:.56em;line-height:1.6;opacity:1}
+.st h1:has(wbr),.ch h2:has(wbr){word-break:keep-all;overflow-wrap:anywhere}
+.st:not(.gift) .yr{display:block;margin-top:12px;border:0;padding:0;border-radius:0;color:var(--sub);font-size:.72rem;font-weight:500;letter-spacing:.04em}
+.st:not(.gift) .ld{margin-top:14px;font-size:.94rem;line-height:1.9;color:var(--ink)}
+.st:not(.gift) .ld b{font-weight:800}
+.st:not(.gift) .stat{border-top-color:var(--line)}
+.st:not(.gift) .stat small{color:var(--sub);opacity:1}
+.st:not(.gift) .stat b{color:var(--ink);font-size:clamp(2.2rem,11vw,3rem)}
+.st:not(.gift) .cv img{box-shadow:0 16px 30px -14px rgba(20,23,31,.45),0 2px 6px rgba(20,23,31,.18)}
+.st:not(.gift) .cv b{box-shadow:0 6px 14px rgba(20,23,31,.18);border:1px solid var(--line)}
+
+.sum,.el{padding-top:18px}
+.ch .no{font-size:0;letter-spacing:0;gap:0}
+.ch .no b{font-size:3.1rem}
+.steps li::before{content:counter(st);font-size:1.3rem;top:9px}
+.toc a{padding:8px 0}
+@media (min-width:900px){
+  .st:not(.gift){margin-left:-28px;margin-right:-28px;padding:0 40px 34px}
+  .st:not(.gift):not(:has(.st-cv))::before{margin:0 -40px;height:132px}
+  .st .st-cv{width:calc(100% + 80px);margin:0 -40px}
+}
+@media (min-width:1100px){
+  .page{max-width:1010px;display:grid;grid-template-columns:minmax(0,1fr) 250px;column-gap:60px;align-items:start}
+  .page>*{grid-column:1;min-width:0}
+  .page>.crumb,.page>.st:not(.gift){grid-column:1/-1}
+  .page>.toc{grid-column:2;grid-row:3/span 400;position:sticky;top:28px;margin-top:44px;max-height:calc(100vh - 56px);overflow:auto}
+  .page>.toc ol{margin-top:0}
+  .page>.toc a{font-size:.84rem;padding:7px 0}
+  .st:not(.gift):has(.st-cv){display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);column-gap:40px;align-content:start;margin:14px 0 0;padding:28px 36px 30px 28px}
+  .st:not(.gift):has(.st-cv)>*{grid-column:2}
+  .st:not(.gift):has(.st-cv)>.st-cv{grid-column:1;grid-row:1/span 20;align-self:start;width:100%;margin:0;border-radius:14px}
+  .st:not(.gift):has(.st-cv) .k{margin-top:4px}
+  .st:not(.gift):not(:has(.st-cv)){margin:14px 0 0}
+  footer{max-width:1010px}
+}
+@media (min-width:1280px){body{padding-left:230px}}
+.st:not(.gift):has(.st-cv) .stat{display:none}
+@media (min-width:1100px){body:has(.page>.toc) .nzx-pill{display:none}}
+/* 問いと答え（AIに引用されやすくする, 2026-12-21） */
+.ans{margin-top:30px;border-top:2px solid var(--ink);padding-top:18px}
+.ans h2{font-family:var(--min);font-weight:800;font-size:1.32rem;line-height:1.5}
+.ans .a{margin-top:10px;font-size:1rem;line-height:1.95}
+.ans .a b{font-weight:800}
+.ans .m{margin-top:10px;font-size:.76rem;line-height:1.7;color:var(--sub)}
+.ans .m a{color:inherit}

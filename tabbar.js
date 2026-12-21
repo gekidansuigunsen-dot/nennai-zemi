@@ -3,6 +3,8 @@
   var ls = document.createElement('script'); ls.src = '/line.js'; document.head.appendChild(ls);
   // 期間限定（2027年3月1日まで）：今年度の受験生への授業の案内。外すときはこの1行を消す
   var kk = document.createElement('script'); kk.src = '/kk.js?v=3'; document.head.appendChild(kk);
+  // 読む人のための6つの動き（章のしおり・読み終わりの次の記事・要点5枚・表紙が広がる）。トップは index.html から読む
+  var nx = document.createElement('script'); nx.src = '/nzx.js?v=x2'; nx.async = true; document.head.appendChild(nx);
   if (document.querySelector('.tabbar')) return;
   var p = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
   // 受験生の5つの段階（知る・選ぶ・書く・話す・深める・もらう・相談する）。トップの下タブ・メニュー・フッターと同じ順・同じ名前
@@ -29,12 +31,14 @@
   css += '@media (max-width:389px){.nz-tabbar a{letter-spacing:-.04em}}';
   // アイコンをやめて文字だけ。いま開いているタブに黄色マーカー（AIっぽさを減らす第1弾）
   css += '.nz-tabbar svg{display:none}.nz-tabbar a{justify-content:center;padding:15px 0;font-family:"Shippori Mincho",serif;font-size:10px;font-weight:600;letter-spacing:-.04em}.nz-tabbar a.on{background:none;text-decoration:underline;text-decoration-color:#ffe45c;text-decoration-thickness:.55em;text-underline-offset:-.3em;text-decoration-skip-ink:none}@media (max-width:389px){.nz-tabbar a{font-size:9px}}@media (min-width:1280px){.nz-tabbar a{padding:16px 2px;font-size:12px;white-space:normal}}';
+  // PC（1280px以上）：左の柱を、トップと同じ白いすりガラスの縦長メニューに（上から5つの段階、下にLINE）。2026-12-17 UI合格の直し
+  css += '.nz-tabbar .nz-tb-ln{display:none}@media (min-width:1280px){.nz-tabbar{bottom:20px;top:auto;width:190px;gap:2px;padding:14px 12px 14px;border-radius:22px;box-shadow:0 18px 40px -26px rgba(20,40,80,.45)}.nz-tabbar a{flex-direction:row;justify-content:flex-start;padding:11px 12px;border-radius:12px;font-size:14px;letter-spacing:.04em;white-space:nowrap}.nz-tabbar a.on{background:none}.nz-tabbar .nz-tb-ln{display:block;margin-top:10px;padding:12px 10px;border-radius:14px;background:#06c755;color:#fff;font-family:"Shippori Mincho",serif;font-size:12.5px;font-weight:700;line-height:1.5;text-align:center;white-space:normal;text-decoration:none}.nz-tabbar .nz-tb-ln:hover{background:#05b34c}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var nav = document.createElement('nav');
   nav.className = 'nz-tabbar'; nav.setAttribute('aria-label', 'メインメニュー');
   nav.innerHTML = T.map(function (t) {
     return '<a href="' + PATH[t[0]] + '"' + (t[0] === cur ? ' class="on" aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + t[2] + '</svg>' + t[1] + '</a>';
-  }).join('');
+  }).join('') + '<a class="nz-tb-ln" href="https://lin.ee/QtevyPN" data-line>LINEで3つの特典を<br>受け取る</a>';
   document.body.appendChild(nav);
   // フッターにも同じ5つを（.nzf のすぐ上）
   var f = document.querySelector('.nzf');

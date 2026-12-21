@@ -31,7 +31,7 @@
 
   /* ---------- 入口（C 地図が表紙） ---------- */
   box.innerHTML='<section class="kd kd-c" aria-label="総合型選抜キーワードマップ">'+
-    '<div class="kd-h"><span class="en">KEYWORD MAP</span><h2>総合型選抜<br>キーワードマップ</h2><p>小論文・面接・志望理由書で出会う言葉を、分野ごとに。押すと、となりの言葉へ、となりの分野へ広がる「言葉の地図」が開きます。</p>'+
+    '<div class="kd-h"><h2>総合型選抜<br>キーワードマップ</h2><p>小論文・面接・志望理由書で出会う言葉を、分野ごとに。押すと、となりの言葉へ、となりの分野へ広がる「言葉の地図」が開きます。</p>'+
     '<div class="kd-cnt"><span><b>'+G.length+'</b>分野</span><span><b>'+KW.length+'</b>語</span><span><b>'+NE+'</b>のつながり</span></div></div>'+
     '<div class="kd-q"><input type="search" id="kdq" placeholder="言葉をさがす（例：ナッジ、SDGs）" autocomplete="off" enterkeyhint="search" aria-label="言葉をさがす"><div class="kd-res" id="kdres" hidden></div></div>'+
     '<div class="kd-cw"><div class="kd-ctabs" role="tablist">'+G.map(function(g){return '<button type="button" role="tab" data-g="'+g.i+'">'+esc(g.n)+'<small>'+g.w.length+'</small></button>';}).join('')+'</div></div>'+
@@ -135,7 +135,7 @@
   if(tile){var c0=S3[d0%S3.length],nb=KW[c0][4].filter(function(j){return KW[j][0].length<=6;}).slice(0,4),TP=[[50,49],[30,15],[70,27],[29,79],[70,86]];
     if(nb.length<3)nb=pick(4,3);var all=[c0].concat(nb);
     tile.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+all.slice(1).map(function(_,k){return '<line x1="50" y1="50" x2="'+TP[k+1][0]+'" y2="'+TP[k+1][1]+'"/>';}).join('')+'</svg>'+all.map(function(i,k){return '<i'+(k?'':' class="c"')+' style="left:'+TP[k][0]+'%;top:'+TP[k][1]+'%">'+esc(KW[i][0])+'</i>';}).join('');
-    var tk=document.getElementById('kdtilek');if(window.NZ){var fs=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan';}),cv=document.querySelectorAll('#pt-fac img');if(fs.length>=3)for(var q=0;q<cv.length;q++){cv[q].src='/og/cover/'+fs[(d0+q*5)%fs.length].th+'.jpg';}}
+    var tk=document.getElementById('kdtilek');if(window.NZ){var fs=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan'&&x.p!=='/gakubu/hayari';}),cv=document.querySelectorAll('#pt-fac img');if(fs.length>=3)for(var q=0;q<cv.length;q++){cv[q].src='/og/cover/'+fs[(d0+q*5)%fs.length].th+'.jpg';}}
     if(tk)tk.textContent=KW.length+'語・'+G.length+'分野';
 }
   document.addEventListener('click',function(e){var b=e.target.closest('[data-scroll]');if(!b)return;var x=document.querySelector(b.getAttribute('data-scroll'));if(x)x.scrollIntoView({behavior:'smooth',block:'start'});});

@@ -3,6 +3,25 @@
   var by={};NZ.forEach(function(x){by[x.p]=x;});
   // 特集カード用：表紙（記事の冒頭の画面）・タイトル・新着
   var F={
+    '/column/singularity':['column-singularity2','シンギュラリティはもう来ているのか？',1],
+    '/column/kodokushi':['column-kodokushi','ひとりで亡くなる人が、なぜ増えているのか',1],
+    '/column/honyaku':['column-honyaku','翻訳アプリがあれば、英語は勉強しなくていい？',1],
+    '/column/kankei-jinko':['column-kankei-jinko','住んでいなくても「町の一員」になれる？',1],
+    '/column/washoku':['column-washoku','和食は、なぜ世界遺産になったのか',1],
+    '/column/cool-japan':['column-cool-japan','「日本ってクール」と言われて、うれしい？',1],
+    '/column/minamata':['column-minamata','水俣病は、なぜ「終わっていない」と言われるのか',1],
+    '/column/kunshuron':['column-kunshuron','『君主論』は「悪の教科書」なのか',1],
+    '/column/shippaigaku':['column-shippaigaku','失敗を責めない組織は、なぜ強いのか',1],
+    '/column/soukan':['column-soukan','「相関」と「因果」を取りちがえると、ニュースはこう読み違える',1],
+    '/column/ai-chosakuken':['column-ai-chosakuken','AIが描いた絵は、だれのもの？',1],
+    '/column/taisei':['column-taisei','薬が効かなくなる日：薬剤耐性という「静かなパンデミック」',1],
+    '/column/anrakushi':['column-anrakushi','安楽死を認める国、認めない国',1],
+    '/column/doping':['column-doping','ドーピングは、なぜダメなのか',1],
+    '/column/tasuketsu':['column-tasuketsu','多数決は、いつも正しいのか',1],
+    '/column/doseikon':['column-doseikon','同性婚は、なぜ日本でまだ認められていないのか',1],
+    '/column/bukatsu':['column-bukatsu','部活の顧問がいなくなる日',1],
+    '/column/kanko-kogai':['column-kanko-kogai','観光客が増えると、なぜ住民は困るのか',1],
+    '/column/food-loss':['column-food-loss','コンビニのおにぎりは、なぜ毎晩捨てられるのか',1],
     '/column/doubutsu':['column-doubutsu','動物を食べていいのか？　動物倫理学の入門',1],
     '/column/okane':['column-okane','お金は、なぜただの紙なのに使えるのか',1],
     '/column/seiyo':['column-seiyo','西洋美術の歴史　古代ギリシャから印象派まで',1],
@@ -36,6 +55,7 @@
     '/gakubu/design':['design','学部別「デザイン学部って何するところ？」',1],
     '/gakubu/hoiku':['hoiku','学部別「こども・保育学部って何するところ？」',1],
     '/gakubu/yakugaku':['yakugaku','学部別「薬学部って何するところ？」',1],
+    '/gakubu/hayari':['hayari','流行りの学部まとめ',1],
     '/gakubu/shingaku':['shingaku','学部別「神学部って何するところ？」',1],
     '/jiji/senkyo':['column-senkyo','1票の重さは、住所で変わる',1],
     '/jiji/kodomo':['jiji-kodomo3','時事解説「子どもの貧困編」',1],
@@ -45,16 +65,30 @@
     '/jiji/gender':['jiji-gender','時事解説「ジェンダー・多様性」',1],
     '/gokui/shibou':['gokui-shibou','志望理由書の極意',0],
     '/column/ai':['column-ai','総合型に生成AIは、どこまで使っていいのか。',1],
+    '/happyo':['happyo','総合型選抜・推薦の合格発表はいつ？',1],
+    '/kokuritsu-suisen-bairitsu':['kokuritsu-suisen-bairitsu','国公立大学の推薦の倍率一覧',1],
+    '/merit-demerit':['merit-demerit','総合型選抜のメリット・デメリット',1],
+    '/katsudo-hokokusho':['katsudo-hokokusho','活動報告書とは？書き方と、志望理由書との違い',1],
+    '/entry-sheet':['entry-sheet','エントリーシートとは？出願との違い',1],
+    '/madamaniau':['madamaniau','総合型選抜・推薦は、まだ間に合う？',1],
     '/ochitara':['ochitara','総合型選抜に落ちたら、次にやること',1],
+    '/shutsugan':['shutsugan','出願の準備と、試験当日の流れ',1],
+    '/shiboko':['shiboko','総合型選抜の志望校の決め方',1],
+    '/opencampus':['opencampus','オープンキャンパスの活かし方',1],
+    '/admission-policy':['admission-policy','アドミッション・ポリシーとは？',1],
+    '/sports-suisen':['sports-suisen','スポーツ推薦とは？',1],
+    '/joken/':['joken','条件でさがす総合型選抜',1],
     '/ukariyasui':['ukariyasui','総合型選抜で受かりやすい大学は？',1],
     '/kyotsu-suisen':['kyotsu-suisen','共通テストありの推薦、なしの推薦',1],
     '/bairitsu':['bairitsu','総合型選抜の倍率一覧',1],
     '/jisseki-nashi':['jisseki-nashi','活動実績がない人の総合型選抜',1],
+    '/kou2-jisseki':['kou2-jisseki','高2からの実績づくり（保護者の方へ）',1],
     '/ryoho':['ryoho','総合型と推薦は、両方受けられる？',1],
     '/eiken':['eiken','総合型選抜の英検の基準一覧',1],
+    '/shakaijin':['shakaijin','社会人入試とは',1],
     '/heigan':['heigan','併願できる総合型選抜',1],
     '/hyotei-nashi':['hyotei-nashi','評定がなくても受けられる総合型選抜',1],
-    '/giho/gd':['giho-gd','グループディスカッションの立ち回り方',1],
+    '/giho/ronbun':['giho-ronbun','志望先の教授の論文を、5分で見つける方法',1],'/giho/benkyo':['giho-benkyo2','科学的に効果がある勉強法',1],'/giho/gd':['giho-gd','グループディスカッションの立ち回り方',1],
     '/giho/logic':['giho-logic','ロジカルシンキング',1],
     '/giho/hyotei':['giho-hyotei','評定平均をザクザク稼ぐ方法',1],
     '/jiji/sensou':['jiji-sensou','時事解説「今世界で起きてる戦争を知ろう」',1],
@@ -71,7 +105,7 @@
     '/giho/presentation':['giho-presentation','プレゼンの技法',0]
   };
   var POP=['/gokui/shibou','/gakubu/keizai','/giho/dokusho','/jiji/ai','/giho/hyotei'];
-  var FAC=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan';});
+  var FAC=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan'&&x.p!=='/gakubu/hayari';});
   var seen=Array.isArray(window.NZ_SEEN)?NZ_SEEN:[];
   [].forEach.call(document.querySelectorAll('[data-line]'),function(a){a.href=NZ_LINE;a.target='_blank';a.rel='noopener';});
   function cover(p){return F[p]?'/og/cover/'+F[p][0]+'.jpg':(by[p].c==='gakubu'?'/og/cover/'+by[p].th+'.jpg':'/og/thumb/'+by[p].th+'.jpg');}
@@ -99,7 +133,7 @@
   var jrow=document.getElementById('jrow');
   if(jrow)jrow.innerHTML=JJ.filter(function(j){return by[j[0]];}).map(function(j){var p=j[0];return '<a class="nt-c" href="'+p+'"><img src="'+cover(p)+'" alt="" width="960" height="504" loading="lazy"><b>'+head(p).replace(/^時事解説「(.*)」$/,'$1')+'</b><small>'+by[p].m+'・'+j[1]+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></a>';}).join('')+'<a class="nt-c nt-more" href="/jiji/"><span>時事解説を<br>すべて見る</span></a>';
   // 記事：「新着記事」の棚（トップのカタログ catalog.js に載った日＝公開日。新しい記事はここの先頭に足す）
-  var NW=[['/ukariyasui','2026/12/15'],['/kyotsu-suisen','2026/12/15'],['/column/handotai','2026/12/13'],['/column/doubutsu','2026/12/13'],['/column/okane','2026/12/12'],['/column/seiyo','2026/12/12'],['/column/kpop','2026/12/12'],['/ochitara','2026/12/11'],['/bairitsu','2026/12/11'],['/column/heikin','2026/12/11'],['/column/kaigo','2026/12/11'],['/column/hogen','2026/12/11'],['/jisseki-nashi','2026/12/11'],['/ryoho','2026/12/11'],['/eiken','2026/12/11'],['/heigan','2026/12/11'],['/hyotei-nashi','2026/12/11'],['/giho/gd','2026/12/11'],['/column/sumaho','2026/12/11'],['/column/sf','2026/12/10'],['/column/shigoto','2026/12/10'],['/column/art','2026/12/10'],['/column/russia','2026/12/10'],['/jiji/senkyo','2026/12/10'],['/column/genome','2026/12/10'],['/column/hattatsu','2026/12/10'],['/column/libertarian','2026/12/10'],['/gakubu/shingaku','2026/12/10'],['/column/hiphop','2026/12/09'],['/column/juku','2026/12/09'],['/gakubu/gaikokugo','2026/12/09'],['/gakubu/seiji','2026/12/09'],['/gakubu/seisaku','2026/12/09'],['/gakubu/media','2026/12/09'],['/gakubu/kankyo','2026/12/09'],['/gakubu/eiyo','2026/12/09'],['/gakubu/sports','2026/12/09'],['/gakubu/riko','2026/12/09'],['/gakubu/nogaku','2026/12/09'],['/gakubu/bun','2026/12/09'],['/gakubu/kanko','2026/12/09'],['/gakubu/design','2026/12/08'],['/gakubu/hoiku','2026/12/07'],['/gakubu/yakugaku','2026/12/07'],['/jiji/kodomo','2026/12/07'],['/jiji/gender','2026/12/06'],['/jiji/jinko','2026/12/06'],['/column/ai','2026/12/06'],['/giho/logic','2026/12/05']];
+  var NW=[['/kou2-jisseki','2026/12/21'],['/giho/ronbun','2026/12/20'],['/gakubu/hayari','2026/12/20'],['/giho/benkyo','2026/12/17'],['/happyo','2026/12/17'],['/kokuritsu-suisen-bairitsu','2026/12/17'],['/joken/','2026/12/17'],['/merit-demerit','2026/12/17'],['/katsudo-hokokusho','2026/12/17'],['/entry-sheet','2026/12/17'],['/madamaniau','2026/12/17'],['/column/singularity','2026/12/16'],['/column/kodokushi','2026/12/16'],['/column/honyaku','2026/12/16'],['/column/kankei-jinko','2026/12/16'],['/column/washoku','2026/12/16'],['/column/cool-japan','2026/12/16'],['/column/minamata','2026/12/16'],['/column/kunshuron','2026/12/16'],['/column/shippaigaku','2026/12/16'],['/shutsugan','2026/12/16'],['/shiboko','2026/12/16'],['/opencampus','2026/12/16'],['/admission-policy','2026/12/16'],['/sports-suisen','2026/12/16'],['/column/soukan','2026/12/16'],['/column/ai-chosakuken','2026/12/16'],['/column/taisei','2026/12/16'],['/column/anrakushi','2026/12/16'],['/column/doping','2026/12/16'],['/column/tasuketsu','2026/12/16'],['/column/doseikon','2026/12/16'],['/column/bukatsu','2026/12/16'],['/column/kanko-kogai','2026/12/16'],['/column/food-loss','2026/12/16'],['/shakaijin','2026/12/15'],['/ukariyasui','2026/12/15'],['/kyotsu-suisen','2026/12/15'],['/column/handotai','2026/12/13'],['/column/doubutsu','2026/12/13'],['/column/okane','2026/12/12'],['/column/seiyo','2026/12/12'],['/column/kpop','2026/12/12'],['/ochitara','2026/12/11'],['/bairitsu','2026/12/11'],['/column/heikin','2026/12/11'],['/column/kaigo','2026/12/11'],['/column/hogen','2026/12/11'],['/jisseki-nashi','2026/12/11'],['/ryoho','2026/12/11'],['/eiken','2026/12/11'],['/heigan','2026/12/11'],['/hyotei-nashi','2026/12/11'],['/giho/gd','2026/12/11'],['/column/sumaho','2026/12/11'],['/column/sf','2026/12/10'],['/column/shigoto','2026/12/10'],['/column/art','2026/12/10'],['/column/russia','2026/12/10'],['/jiji/senkyo','2026/12/10'],['/column/genome','2026/12/10'],['/column/hattatsu','2026/12/10'],['/column/libertarian','2026/12/10'],['/gakubu/shingaku','2026/12/10'],['/column/hiphop','2026/12/09'],['/column/juku','2026/12/09'],['/gakubu/gaikokugo','2026/12/09'],['/gakubu/seiji','2026/12/09'],['/gakubu/seisaku','2026/12/09'],['/gakubu/media','2026/12/09'],['/gakubu/kankyo','2026/12/09'],['/gakubu/eiyo','2026/12/09'],['/gakubu/sports','2026/12/09'],['/gakubu/riko','2026/12/09'],['/gakubu/nogaku','2026/12/09'],['/gakubu/bun','2026/12/09'],['/gakubu/kanko','2026/12/09'],['/gakubu/design','2026/12/08'],['/gakubu/hoiku','2026/12/07'],['/gakubu/yakugaku','2026/12/07'],['/jiji/kodomo','2026/12/07'],['/jiji/gender','2026/12/06'],['/jiji/jinko','2026/12/06'],['/column/ai','2026/12/06'],['/giho/logic','2026/12/05']];
   var nrow=document.getElementById('nrow');
   if(nrow)nrow.innerHTML=NW.filter(function(j){return by[j[0]];}).map(function(j){var p=j[0];return '<a class="js-c" href="'+p+'"><img src="'+cover(p)+'" alt="" width="960" height="504" loading="lazy"><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+j[1]+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></a>';}).join('');
   // ホーム（2026-12-09 周遊の作り直し）：目的から読む・今日の言葉・学部・志望校・新着を、中身が見える横の棚で
@@ -114,7 +148,7 @@
   if(hq){hq.textContent=HQ1[0];document.getElementById('hq1o').innerHTML=HQ1[1].map(function(o,i){return '<li><a href="/shindan?q1='+i+'"><span class="k">'+'abcd'[i]+'</span><span>'+o+'</span></a></li>';}).join('');}
   // 教養の扉・学部別のタイル：表紙を「物」として扇に重ねる
   function fan(ps){return ps.filter(function(p){return by[p];}).map(function(p,i){return '<a href="'+p+'" style="--i:'+i+'"><img src="'+cover(p)+'" alt="'+by[p].t+'" width="960" height="504" loading="lazy"></a>';}).join('');}
-  var hcol=document.getElementById('hcol');if(hcol)hcol.innerHTML=fan(['/column/handotai','/column/doubutsu','/column/okane']);
+  var hcol=document.getElementById('hcol');if(hcol)hcol.innerHTML=fan(['/column/singularity','/column/minamata','/column/kunshuron']);
   var hfac=document.getElementById('hfac');if(hfac)hfac.innerHTML=fan(['/gakubu/hou','/gakubu/keizai','/gakubu/shinri']);
   var hfn=document.getElementById('hfacn');if(hfn)hfn.innerHTML=FAC.map(function(x){return '<a href="'+x.p+'">'+x.t.split(' ')[0].replace(/学部$/,'')+'</a>';}).join('')+'<a class="all" href="/gakubu/">すべて →</a>';
   // 「いま読まれている記事」の見出しの横：サイトの記事の総数（2026-12-10 RYO）。手で書かず、記事を足すと自動で増える。
@@ -226,7 +260,7 @@
 
   // 段階のタブ（知る・書く・話す・深める）：中身の一覧。知るは入試の基本のページ（#dgl）と catalog の記事から
   (function(){
-    var SH=['/sogo','/suisen','/shiteiko','/calendar','/bairitsu','/ukariyasui','/kyotsu-suisen','/hyotei-nashi','/heigan','/eiken','/ryoho','/jisseki-nashi','/ochitara'];
+    var SH=['/sogo','/suisen','/shiteiko','/calendar','/shiboko','/shutsugan','/opencampus','/admission-policy','/sports-suisen','/joken/','/bairitsu','/ukariyasui','/kyotsu-suisen','/hyotei-nashi','/heigan','/eiken','/ryoho','/jisseki-nashi','/kou2-jisseki','/ochitara','/madamaniau','/merit-demerit','/katsudo-hokokusho','/entry-sheet','/happyo','/kokuritsu-suisen-bairitsu'];
     function fill(id,ps){var el=document.getElementById(id);if(!el)return;el.classList.add('rh');el.innerHTML=ps.map(function(p,i){if(by[p])return item(p,i%7!==0,i);var d=DG[p];if(!d)return '';var im='<img src="'+d[0]+'" alt="" width="960" height="504" loading="lazy">',tx='<span class="hl">'+d[1]+'</span><span class="mt">'+d[2]+'</span>';return i%7!==0?'<a class="fi sm" href="'+p+'">'+im+'<span>'+tx+'</span></a>':'<a class="fi" href="'+p+'">'+im+tx+'</a>';}).join('');}
     fill('sf-shiru',SH);
     fill('sf-kaku',['/gokui/shibou'].concat(NZ.filter(function(x){return x.c==='giho'&&SH.indexOf(x.p)<0;}).map(function(x){return x.p;})));
@@ -238,7 +272,7 @@
   var PATH={home:'/',shiru:'/shiru',gakubu:'/erabu',kaku:'/kaku',fukameru:'/fukameru',read:'/kiji',tokuten:'/tokuten',shindan:'/shindan-annai'};
   var AL={top:'home',profile:'home',gokui:'read',jiji:'read',news:'read',soudan:'tokuten',asobu:'gakubu',erabu:'gakubu',jiten:'fukameru',kiji:'read',giho:'read',column:'read',daigaku:'read','shindan-annai':'shindan'};
   // キーワードマップ（143KB）は「教養の扉」タブを開いたとき（またはページを読み終えて少したってから）に読む
-  var kwL=false;function loadKw(){if(kwL)return;kwL=true;['/kw/data.js?v=4','/kw/cols.js?v=27','/kw/dict.js?v=15'].forEach(function(u){var e=document.createElement('script');e.src=u;e.async=false;document.body.appendChild(e);});}
+  var kwL=false;function loadKw(){if(kwL)return;kwL=true;['/kw/data.js?v=4','/kw/cols.js?v=40bk','/kw/dict.js?v=17'].forEach(function(u){var e=document.createElement('script');e.src=u;e.async=false;document.body.appendChild(e);});}
   addEventListener('load',function(){setTimeout(loadKw,4000);});
   function go(t,push){var o=t,chip={gokui:'gokui',jiji:'jiji',giho:'giho',column:'column',daigaku:'daigaku'}[t];if(AL[t])t=AL[t];if(tabs.indexOf(t)<0)t='home';if(chip&&cur!==chip){cur=chip;render();}var title='';
     [].forEach.call(document.querySelectorAll('.pane'),function(p){var on=p.getAttribute('data-tab')===t;p.classList.toggle('on',on);if(on)title=p.getAttribute('data-title');});
@@ -250,7 +284,7 @@
     scrollTo(0,0);if(SCR){var sx=SCR;SCR='';var sn=0;setTimeout(function f(){var x=document.querySelector(sx);if(x&&x.offsetHeight){x.scrollIntoView({behavior:'smooth',block:'start'});return;}if(++sn<40)setTimeout(f,100);},80);}
     if(o==='profile'){var pf=document.getElementById('profile');if(pf)setTimeout(function(){pf.scrollIntoView({behavior:'smooth',block:'start'});},60);}}
   // タブごとのページ名（functions/_middleware.js の TABS と同じにする）
-  var TT={shiru:'はじめて（総合型選抜のしくみ・日程・倍率・時事）',gakubu:'学部選び（学部診断・〇〇学部って何するところ？・大学をさがす）',kaku:'攻略（志望理由書・面接・考具）',fukameru:'教養の扉（読み物・キーワードマップ）',read:'記事一覧（志望理由書・小論文・面接・時事・教養の扉）',tokuten:'無料特典・相談（攻略の手引き・要約の極意・Zoom相談）',shindan:'診断（学部診断）'};
+  var TT={shiru:'はじめて（総合型選抜のしくみ・日程・倍率・時事）',gakubu:'学部選び（学部診断・〇〇学部って何するところ？・大学をさがす）',kaku:'攻略（志望理由書・面接・考具）',fukameru:'教養の扉（読み物・キーワードマップ）',read:'記事一覧（志望理由書・小論文・面接・時事・教養の扉）',tokuten:'7つの無料特典・相談（攻略の手引き・要約の極意・Zoom相談）',shindan:'診断（学部診断）'};
   var HT='年内入試攻略まるごとゼミ｜総合型選抜・学校推薦型選抜の対策を総合型選抜9年選手が解説';
   // 今のURLからタブを決める（古い /#gakubu などのリンクは、新しいURLに書きかえる）
   function fromUrl(first){var h=location.hash.slice(1),seg=location.pathname.replace(/\/+$/,'').split('/').pop()||'home',c=(location.search.match(/[?&]c=(gokui|giho|jiji|column|daigaku)/)||[])[1];

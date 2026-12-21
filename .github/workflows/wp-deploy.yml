@@ -93,6 +93,9 @@ jobs:
         id: build
         run: |
           set -e
+          # 記事・大学別ページの見た目を型にそろえる（表紙絵・題名の切れ目・英語ラベル・読み込み番号）。失敗しても公開は止めない
+          pip install -q pillow budoux >/dev/null 2>&1 || true
+          python3 .github/scripts/nz_polish.py && git add -A -- '*.html' og/hero || echo "::warning::nz_polish.py が失敗しました（公開は続けます）"
           python3 wordpress/build.py
           cd wordpress && rm -f dist/nennai-zemi.zip && zip -qr -X dist/nennai-zemi.zip nennai-zemi && cd ..
           git add -A wordpress

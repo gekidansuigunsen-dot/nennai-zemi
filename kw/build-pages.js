@@ -131,7 +131,7 @@ function head({ url, title, desc, og, ld, noindex }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
-<link rel="stylesheet" href="/nzh.css?v=5">
+<link rel="stylesheet" href="/nzh.css?v=6">
 <style>${CSS}</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
@@ -144,7 +144,7 @@ const foot = `</main>
 <aside class="nza" aria-label="執筆者"><p class="nza-k">執筆者</p><div class="nza-in"><img src="/favicon.png" alt="" width="56" height="56" loading="lazy"><div><b>総合型選抜9年選手</b><small>年内入試攻略まるごとゼミ 運営</small><p class="nza-d">執筆日 <time datetime="2026-12-08">2026年12月8日</time><span>更新日 <time datetime="2026-12-08">2026年12月8日</time></span></p><p>総合型選抜専門塾のトップ講師として8年勤務。1,000人以上の授業を行い、合格をサポートしてきた。総合型選抜がAO入試と呼ばれていた時代からの老害。</p><a href="/about">プロフィールを見る →</a></div></div></aside>
 <footer class="kwf"><div class="nzf"><small>© 2026 年内入試攻略まるごとゼミ</small><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">お問い合わせ</a></div></footer>
 <script src="/t.js?v=app2" defer></script>
-<script src="/tabbar.js?v=9kk4ai" defer></script>
+<script src="/tabbar.js?v=9kk5ui" defer></script>
 </body>
 </html>
 `;
@@ -168,7 +168,7 @@ ORDER.forEach((s, gi) => {
     crumbLd([['トップ', '/'], ['キーワードマップ', '/kw/'], [g.name]]) ] };
   let h = head({ url, title, desc, og: 'kw/' + s, ld });
   h += `<p class="crumb"><a href="/">トップ</a> ／ <a href="/kw/">キーワードマップ</a> ／ ${esc(g.name)}</p>
-<p class="kick">KEYWORDS</p>
+<p class="kick">キーワード</p>
 <h1>${esc(g.name)}のキーワード${n}語<small>総合型選抜キーワードマップ</small></h1>
 <p class="lead">小論文や面接で${esc(g.name)}の話題が出たときに、知っておくと話が深くなる言葉を集めました。★が多いほど、総合型選抜でよく出る大事な言葉です。気になった言葉は「つながる言葉」から、となりの言葉へたどれます。</p>
 <div class="btns"><a class="btn" href="${mapHref(KW[g.words[0]][0])}">言葉の地図で遊ぶ →</a><a class="btn ghost" href="/kw/">分野の一覧へ</a></div>
@@ -202,7 +202,7 @@ ORDER.forEach((s, gi) => {
     crumbLd([['トップ', '/'], ['キーワードマップ']]) ] };
   let h = head({ url, title, desc, og: 'kw/index', ld });
   h += `<p class="crumb"><a href="/">トップ</a> ／ キーワードマップ</p>
-<p class="kick">KEYWORD MAP</p>
+<p class="kick">総合型選抜キーワードマップ</p>
 <h1>総合型選抜キーワードマップ<small>小論文・面接・志望理由書で使える${N}語</small></h1>
 <p class="lead">小論文のテーマ、面接で聞かれる時事、志望理由書で書きたい学問の話。そこで使える言葉を、${ORDER.length}の分野に分けて${N}語集めました。どれも、ひと言で言える短い説明つきです。</p>
 <p class="note">言葉を知っているだけでは合格しません。大事なのは、その言葉で自分の経験や問いを説明できることです。まず★★★の言葉から、自分の体験とつなげて読んでみてください。</p>

@@ -25,7 +25,7 @@
     '/column/mushukyo':['column-mushukyo','日本人は、本当に「無宗教」なのか',1],
     '/column/doubutsu':['column-doubutsu','動物を食べていいのか？　動物倫理学の入門',1],
     '/column/okane':['column-okane','お金は、なぜただの紙なのに使えるのか',1],
-    '/column/kenchikuka':['column-kenchikuka','日本の建築家　18組と62の建築を、地図つきで',1],
+    '/column/kenchikuka':['column-kenchikuka2','日本の建築家　18組と62の建築を、地図つきで',1],
     '/column/seiyo':['column-seiyo','西洋美術の歴史　古代ギリシャから印象派まで',1],
     '/column/kpop':['column-kpop','K-POPは、なぜ世界で売れたのか',1],
     '/column/handotai':['column-handotai','半導体ってなに？',1],
@@ -274,7 +274,7 @@
   var PATH={home:'/',shiru:'/shiru',gakubu:'/erabu',kaku:'/kaku',fukameru:'/fukameru',read:'/kiji',tokuten:'/tokuten',shindan:'/shindan-annai'};
   var AL={top:'home',profile:'home',gokui:'read',jiji:'read',news:'read',soudan:'tokuten',asobu:'gakubu',erabu:'gakubu',jiten:'fukameru',kiji:'read',giho:'read',column:'read',daigaku:'read','shindan-annai':'shindan'};
   // キーワードマップ（143KB）は「教養の扉」タブを開いたとき（またはページを読み終えて少したってから）に読む
-  var kwL=false;function loadKw(){if(kwL)return;kwL=true;['/kw/data.js?v=4','/kw/cols.js?v=43mk','/kw/dict.js?v=17'].forEach(function(u){var e=document.createElement('script');e.src=u;e.async=false;document.body.appendChild(e);});}
+  var kwL=false;function loadKw(){if(kwL)return;kwL=true;['/kw/data.js?v=4','/kw/cols.js?v=44mk','/kw/dict.js?v=17'].forEach(function(u){var e=document.createElement('script');e.src=u;e.async=false;document.body.appendChild(e);});}
   addEventListener('load',function(){setTimeout(loadKw,4000);});
   function go(t,push){var o=t,chip={gokui:'gokui',jiji:'jiji',giho:'giho',column:'column',daigaku:'daigaku'}[t];if(AL[t])t=AL[t];if(tabs.indexOf(t)<0)t='home';if(chip&&cur!==chip){cur=chip;render();}var title='';
     [].forEach.call(document.querySelectorAll('.pane'),function(p){var on=p.getAttribute('data-tab')===t;p.classList.toggle('on',on);if(on)title=p.getAttribute('data-title');});

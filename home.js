@@ -88,7 +88,7 @@
     '/shakaijin':['shakaijin','社会人入試とは',1],
     '/heigan':['heigan','併願できる総合型選抜',1],
     '/hyotei-nashi':['hyotei-nashi','評定がなくても受けられる総合型選抜',1],
-    '/giho/ronbun':['giho-ronbun','志望先の教授の論文を、5分で見つける方法',1],'/giho/benkyo':['giho-benkyo','科学的に効果がある勉強法',1],'/giho/gd':['giho-gd','グループディスカッションの立ち回り方',1],
+    '/giho/ronbun':['giho-ronbun','志望先の教授の論文を、5分で見つける方法',1],'/giho/benkyo':['giho-benkyo2','科学的に効果がある勉強法',1],'/giho/gd':['giho-gd','グループディスカッションの立ち回り方',1],
     '/giho/logic':['giho-logic','ロジカルシンキング',1],
     '/giho/hyotei':['giho-hyotei','評定平均をザクザク稼ぐ方法',1],
     '/jiji/sensou':['jiji-sensou','時事解説「今世界で起きてる戦争を知ろう」',1],

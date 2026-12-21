@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>授業の予約｜年内入試攻略まるごとゼミ</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f1e3a">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/img/pwa/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="まるごとゼミ"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script><script src="/a2hs.js?v=3" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<link rel="stylesheet" href="/nzh.css?v=6">
+<style>
+/* 無料相談の予約ページ。紙の白に墨の文字、粒状メッシュは「面」だけ（表紙・予約・最後の案内） */
+:root{
+  --ink:#16130f;--sub:#5f5a52;--paper:#f7f4ec;--line:#ddd6c8;--acc:#2d5fb8;--mk:rgba(255,214,64,.7);
+  --min:"Shippori Mincho",serif;--lat:"Cormorant Garamond",Georgia,serif;--jp:"Noto Sans JP",system-ui,sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--paper);scroll-behavior:smooth}
+body{font-family:var(--jp);color:var(--ink);line-height:1.9;font-size:16px;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+mark{background:linear-gradient(transparent 60%,var(--mk) 60%);color:inherit}
+.page{max-width:600px;margin:0 auto;padding:0 18px 30px}
+
+/* 粒状メッシュの面 */
+.st{position:relative;overflow:hidden;isolation:isolate;margin:14px -6px 0;padding:30px 22px 28px;border-radius:24px;color:#fff;background:#0f1e3a}
+.st::before{content:"";position:absolute;inset:-45%;z-index:-2;background:
+  radial-gradient(circle at 18% 22%,#3fb8c9 0,transparent 30%),
+  radial-gradient(circle at 84% 24%,#3d6be0 0,transparent 30%),
+  radial-gradient(circle at 24% 84%,#8fe3c8 0,transparent 26%),
+  radial-gradient(circle at 80% 80%,#6a4fd8 0,transparent 30%),
+  radial-gradient(circle at 52% 52%,#13284f 0,transparent 52%);
+  animation:drift 22s ease-in-out infinite alternate}
+.st::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);background-size:180px 180px;pointer-events:none;mix-blend-mode:soft-light;opacity:.9}
+@keyframes drift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(4%,-3%) rotate(8deg)}100%{transform:translate(-3%,4%) rotate(-6deg)}}
+.k{font-family:var(--lat);font-size:.9rem;letter-spacing:.22em}
+.st h1{margin:14px 0 0;font-family:var(--min);font-weight:800;line-height:1.32;letter-spacing:.01em;font-size:clamp(1.95rem,9.4vw,3.1rem);text-shadow:0 2px 22px rgba(0,20,60,.25)}
+.st h1 span{display:inline-block;white-space:nowrap}
+.st h1 em{font-style:normal;display:inline-block;white-space:nowrap;background:linear-gradient(transparent 62%,rgba(255,225,90,.6) 62%)}
+.st .ld{margin-top:18px;font-size:.98rem;line-height:1.9;font-weight:500}
+.st .ld b{font-weight:900}
+.big40{position:absolute;right:-8px;bottom:-34px;z-index:-1;font-family:var(--lat);font-size:13rem;line-height:1;color:rgba(255,255,255,.16);pointer-events:none}
+.go{display:block;margin:22px 0 0;text-align:center;padding:16px 12px 14px;border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;font-weight:900;letter-spacing:.08em;font-size:1.06rem;line-height:1.4;box-shadow:0 12px 26px -12px rgba(0,10,40,.6)}
+.go small{display:block;font-size:.72rem;font-weight:500;letter-spacing:.04em;color:var(--sub);margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:.76rem;font-weight:700;letter-spacing:.06em;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:3px 11px}
+
+/* 章 */
+.sec{margin-top:60px}
+.sec .no{font-family:var(--lat);font-size:.95rem;letter-spacing:.2em;color:var(--acc)}
+.sec h2{font-family:var(--min);font-weight:800;font-size:1.6rem;line-height:1.5;margin-top:4px;letter-spacing:.02em}
+.sec .lead{margin-top:10px;color:var(--sub);font-size:.94rem}
+
+/* こんな人へ */
+.wr{list-style:none;margin-top:20px;border-top:1px solid var(--ink)}
+.wr li{display:grid;grid-template-columns:2.4em 1fr;gap:10px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line)}
+.wr .n{font-family:var(--lat);font-size:1.25rem;color:var(--acc)}
+.wr b{display:block;font-family:var(--min);font-weight:800;font-size:1.08rem;line-height:1.55}
+.wr span{display:block;margin-top:3px;font-size:.86rem;color:var(--sub);line-height:1.75}
+
+/* 40分でやること */
+.flow{list-style:none;margin-top:22px;display:grid;gap:0}
+.flow li{position:relative;padding:0 0 22px 58px}
+.flow li::before{content:"";position:absolute;left:21px;top:40px;bottom:2px;border-left:1px dashed var(--line)}
+.flow li:last-child::before{display:none}
+.flow .m{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--lat);font-size:.8rem;line-height:1;text-align:center}
+.flow .m i{display:block;font-style:normal;font-size:1.15rem}
+.flow b{display:block;font-family:var(--min);font-weight:800;font-size:1.12rem;line-height:1.5;padding-top:2px}
+.flow span{display:block;margin-top:3px;font-size:.88rem;color:var(--sub);line-height:1.75}
+.take{margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.take p.t{font-size:.74rem;font-weight:700;letter-spacing:.14em;color:var(--sub)}
+.take ul{list-style:none;margin-top:6px}
+.take li{padding:5px 0 5px 1.4em;position:relative;font-weight:700;font-size:.95rem;line-height:1.6}
+.take li::before{content:"";position:absolute;left:0;top:.75em;width:.7em;height:.7em;border-radius:50%;background:#ffd640}
+
+/* 話す人 */
+.who{margin-top:20px;display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:start}
+.who img{width:76px;height:76px;border-radius:50%;border:3px solid #fff;box-shadow:0 8px 20px -10px rgba(0,0,0,.5);image-rendering:auto}
+.who .nm{font-family:var(--min);font-weight:800;font-size:1.2rem;line-height:1.4}
+.who .q{margin-top:6px;font-family:var(--min);font-weight:700;font-size:1rem;line-height:1.6}
+.facts{list-style:none;margin-top:18px;border-top:1px solid var(--ink)}
+.facts li{display:grid;grid-template-columns:6.6em 1fr;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts .v{font-family:var(--min);font-weight:800;font-size:1.9rem;line-height:1;white-space:nowrap}
+.facts .v small{font-size:.5em;font-weight:700;margin-left:.08em}
+.facts p{font-size:.92rem;line-height:1.7}
+.facts p span{display:block;font-size:.76rem;color:var(--sub);margin-top:2px}
+.prof{margin-top:12px;font-size:.84rem}
+
+/* 流れ */
+.steps{list-style:none;margin-top:20px;counter-reset:s;display:grid;gap:10px}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 13px 56px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;left:16px;top:12px;font-family:var(--lat);font-size:1.5rem;color:var(--acc);line-height:1}
+.steps b{display:block;font-weight:900;font-size:.98rem;line-height:1.55}
+.steps span{display:block;margin-top:3px;font-size:.84rem;color:var(--sub);line-height:1.7}
+
+/* 予約 */
+.bk{scroll-margin-top:12px}
+.bk .st{padding-bottom:22px}
+.bk h2{font-family:var(--min);font-weight:800;font-size:clamp(1.6rem,7.4vw,2rem);line-height:1.45;letter-spacing:.02em;margin-top:10px}
+.bk .s{margin-top:10px;font-size:.9rem;line-height:1.8}
+.cal{margin:16px -12px 0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(0,0,0,.6);color:var(--ink);padding:18px 16px 20px}
+@media (min-width:720px){.cal{margin:16px 0 0;padding:22px 24px 24px}}
+.bk-st{font-size:.9rem;color:var(--sub);text-align:center;padding:30px 6px}
+.bk-h{display:flex;align-items:center;gap:8px;font-weight:900;font-size:.95rem;margin:4px 0 10px}
+.bk-h b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:.75rem}
+.bk-days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:0 -4px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.bk-days button{flex:none;scroll-snap-align:start;width:58px;padding:7px 0 8px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit;color:var(--ink);line-height:1.2;cursor:pointer;text-align:center}
+.bk-days small{display:block;font-size:.66rem;color:var(--sub)}
+.bk-days b{display:block;font-family:var(--lat);font-size:1.6rem;font-weight:500;line-height:1.1}
+.bk-days span{display:block;font-size:.72rem;font-weight:700}
+.bk-days button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.bk-days button[aria-selected=true] small{color:rgba(255,255,255,.75)}
+.bk-times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bk-times button{padding:12px 0;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font:inherit;font-weight:700;font-size:1rem;color:var(--ink);cursor:pointer}
+.bk-times button:active{background:#ffd640}
+.bk-back{display:block;margin-bottom:6px;border:0;background:none;font:inherit;font-size:.82rem;color:var(--sub);padding:0;cursor:pointer}
+.bk-pick{margin:4px 0 6px;font-family:var(--min);font-weight:800;font-size:1.2rem;line-height:1.5;background:linear-gradient(transparent 62%,var(--mk) 62%);display:inline-block}
+#bk-s2 label{display:block;margin-top:14px;font-weight:700;font-size:.88rem}
+#bk-s2 label em,#bk-s2 label i{font-style:normal;font-size:.68rem;font-weight:700;margin-left:6px;padding:1px 7px;border-radius:999px;vertical-align:1px}
+#bk-s2 label em{background:var(--acc);color:#fff}
+#bk-s2 label i{background:#eee8dc;color:var(--sub)}
+#bk-s2 input,#bk-s2 select,#bk-s2 textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfaf6;font:inherit;font-size:16px;color:var(--ink);font-weight:400}
+#bk-s2 .bk-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.bk-err{margin-top:12px;color:#2a4fa8;font-size:.85rem;font-weight:700;min-height:1em}
+.bk-go{display:block;width:100%;margin-top:10px;padding:15px 0;border:0;border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-weight:900;font-size:1.02rem;letter-spacing:.06em;cursor:pointer}
+.bk-go:disabled{opacity:.6}
+.bk-done{text-align:center;font-size:.9rem;line-height:1.85}
+.bk-ok{font-family:var(--min);font-weight:800;font-size:1.5rem;margin-bottom:6px}
+.bk-done .bk-pick{display:inline-block;margin-bottom:12px}
+.bk-line{display:block;margin-top:14px;padding:13px 0;border-radius:14px;background:#06c755;color:#fff;text-decoration:none;font-weight:900}
+.cal-fb{margin-top:10px;font-size:.8rem;text-align:center;color:rgba(255,255,255,.92)}
+.cal-fb a{color:#fff;font-weight:700}
+.ps{margin-top:12px;font-size:.8rem;color:var(--sub);line-height:1.75}
+
+/* FAQ */
+.faq{margin-top:18px;border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:15px 30px 15px 0;position:relative;font-weight:700;font-size:.97rem;line-height:1.6}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-family:var(--lat);font-size:1.5rem;color:var(--acc)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 16px;font-size:.9rem;color:var(--sub);line-height:1.85}
+
+.st.end{margin-top:60px;text-align:center}
+.st.end h2{font-family:var(--min);font-weight:800;font-size:clamp(1.55rem,7.2vw,1.95rem);line-height:1.45;letter-spacing:.02em}
+.st.end p.s{margin-top:10px;font-size:.9rem;line-height:1.8}
+.note{margin-top:22px;font-size:.74rem;color:var(--sub);line-height:1.75}
+footer{max-width:600px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom,0px));font-size:.78rem;color:var(--sub);line-height:1.8}
+footer .sitelinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.st::before{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <section class="st" aria-labelledby="h">
+    <h1 id="h"><span>まるごとゼミ</span><br><em>授業の予約</em></h1>
+    <p class="ld">受けたい日時を選ぶだけで、授業の予約が入ります。授業は<b>Google Meet</b>で行います。</p>
+    <a class="go" href="#yoyaku">空いている日時を見る ↓<small>1コマ60分・14時〜深夜2時</small></a>
+    <div class="chips"><span>60分</span><span>Google Meet</span><span>14時〜深夜2時</span></div>
+    <span class="big40" aria-hidden="true">60</span>
+  </section>
+
+  <section class="sec bk" id="yoyaku" aria-labelledby="hb">
+    <div class="st">
+      
+      <h2 id="hb">授業の日時を<br>選んでください</h2>
+      <p class="s">日にちを選んで、空いている時間を押すだけ。1コマ60分です。</p>
+      <div class="cal" id="bk" data-api="https://script.google.com/macros/s/AKfycbyO_ut-AS9LapNjNczEmqaqr9ciGn3e0l-k2xpSDJxaTBSus6mBISev6vJ4eR9oyDcxpA/exec">
+        <p class="bk-st" id="bk-st">空き時間を読み込んでいます…</p>
+        <div class="bk-step" id="bk-s1" hidden>
+          <p class="bk-h"><b>1</b>日にちを選ぶ</p>
+          <div class="bk-days" id="bk-days" role="tablist" aria-label="日にち"></div>
+          <p class="bk-h"><b>2</b>時間を選ぶ</p>
+          <div class="bk-times" id="bk-times"></div>
+        </div>
+        <form class="bk-step" id="bk-s2" hidden novalidate>
+          <button type="button" class="bk-back" id="bk-back">← 日時を選び直す</button>
+          <p class="bk-pick" id="bk-pick"></p>
+          <label>お名前<em>必須</em><input name="name" required maxlength="40" autocomplete="name" placeholder="いつもの呼び名でOK"></label>
+          <label>メールアドレス<em>必須</em><input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="招待メールとMeetのURLが届きます"></label>
+          <label>授業でやりたいこと<i>任意</i><textarea name="topic" rows="3" maxlength="400" placeholder="決まっていなければ空白でOK"></textarea></label>
+          <input class="bk-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="bk-err" id="bk-err" role="alert"></p>
+          <button type="submit" class="bk-go" id="bk-go">この日時で予約する</button>
+        </form>
+        <div class="bk-step bk-done" id="bk-s3" hidden>
+          <p class="bk-ok">予約できました</p>
+          <p class="bk-pick" id="bk-pick2"></p>
+          <p>入力したメールアドレスに、Googleカレンダーの招待メールが届きます。当日はそのメールにあるGoogle MeetのURLから入ってください。見つからないときは迷惑メールも確認してください。</p>
+          
+        </div>
+      </div>
+      <p class="cal-fb">うまく表示されないときは<a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">公式LINE</a>から希望の日時を送ってください</p>
+    </div>
+    <p class="ps">入力された内容は、授業の日程調整と実施のためだけに使います（<a href="/privacy">プライバシーポリシー</a>）。</p>
+  </section>
+<script>
+(function(){
+  var box=document.getElementById('bk');if(!box)return;
+  var API=box.getAttribute('data-api'),W='月火水木金土日',sel={};
+  var $=function(id){return document.getElementById(id)};
+  function fmt(d){var p=d.split('-');return (+p[1])+'月'+(+p[2])+'日';}
+  function lab(t){var h=+t.slice(0,2);return h>=24?'深夜'+(h-24)+':'+t.slice(3):t;}
+  function end(t){var m=+t.slice(0,2)*60+ +t.slice(3)+60;return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);}
+  function fail(){$('bk-st').hidden=false;$('bk-st').innerHTML='空き時間を読み込めませんでした。少し待ってから開き直すか、下の公式LINEから希望の日時を送ってください。';}
+  function load(){
+    $('bk-st').hidden=false;$('bk-st').textContent='空き時間を読み込んでいます…';$('bk-s1').hidden=true;
+    fetch(API+'?k=jugyo',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.ok)return fail();
+      var days=j.days.filter(function(d){return d.times.length});
+      if(!days.length){$('bk-st').textContent='いま空いている枠がありません。数日後にもう一度見てください。';return;}
+      var dz=$('bk-days');dz.innerHTML='';
+      days.forEach(function(d,i){
+        var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');
+        var p=d.date.split('-');b.innerHTML='<small>'+(+p[1])+'月</small><b>'+(+p[2])+'</b><span>'+W[d.dow-1]+'</span>';
+        b.onclick=function(){pick(d,b)};dz.appendChild(b);if(!i)pick(d,b);
+      });
+      $('bk-st').hidden=true;$('bk-s1').hidden=false;
+    }).catch(fail);
+  }
+  function pick(d,b){
+    [].forEach.call($('bk-days').children,function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+    var tz=$('bk-times');tz.innerHTML='';
+    d.times.forEach(function(t){var x=document.createElement('button');x.type='button';x.textContent=lab(t);x.onclick=function(){choose(d,t)};tz.appendChild(x);});
+  }
+  function choose(d,t){
+    sel={date:d.date,time:t};var s=fmt(d.date)+'（'+W[d.dow-1]+'）'+(+t.slice(0,2)>=24?'の':'')+lab(t)+'〜'+lab(end(t));
+    $('bk-pick').textContent=s;$('bk-pick2').textContent=s;$('bk-err').textContent='';
+    $('bk-s1').hidden=true;$('bk-s2').hidden=false;box.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('bk-back').onclick=function(){$('bk-s2').hidden=true;$('bk-s1').hidden=false;};
+  $('bk-s2').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target,v={};
+    ['name','email','topic','website'].forEach(function(k){v[k]=(f.elements[k].value||'').trim()});
+    if(!v.name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)){$('bk-err').textContent='お名前とメールアドレスを入れてください。';return;}
+    v.date=sel.date;v.time=sel.time;v.kind='jugyo';var go=$('bk-go');go.disabled=true;go.textContent='予約しています…';
+    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(v)}).then(function(r){return r.json()}).then(function(j){
+      go.disabled=false;go.textContent='この日時で予約する';
+      if(j&&j.ok){$('bk-s2').hidden=true;$('bk-s3').hidden=false;box.scrollIntoView({behavior:'smooth',block:'start'});try{window.nzTrack&&nzTrack('jugyo_booked')}catch(_){}return;}
+      var m={taken:'その時間は、いま埋まってしまいました。別の時間を選んでください。',limit:'このメールアドレスでは、すでに予約が入っています。変更は公式LINEからご連絡ください。',input:'入力を確かめてください。'}[j&&j.error]||'予約できませんでした。少し待ってからもう一度押してください。';
+      $('bk-err').textContent=m;if(j&&j.error==='taken'){$('bk-s2').hidden=true;load();}
+    }).catch(function(){go.disabled=false;go.textContent='この日時で予約する';$('bk-err').textContent='通信できませんでした。もう一度押してください。';});
+  });
+  load();
+})();
+</script>
+
+  <section class="sec" id="faq">
+    <h2>よくある質問</h2>
+    <div class="faq">
+      <details><summary>日時の変更やキャンセルはできますか。</summary><p>できます。届いた招待メールに返信するか、<a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">公式LINE</a>から連絡してください。</p></details>
+      <details><summary>出ていない日や時間は。</summary><p>先生の予定が入っている時間です。ほかの日時を選ぶか、公式LINEで相談してください。</p></details>
+      <details><summary>招待メールが届きません。</summary><p>迷惑メールのフォルダを確認してください。それでも見つからないときは、<a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">公式LINE</a>から連絡してください。</p></details>
+    </div>
+  </section>
+</main>
+<footer>授業の予約｜年内入試攻略まるごとゼミ</footer>
+</body>
+</html>

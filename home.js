@@ -24,7 +24,7 @@
     '/column/food-loss':['column-food-loss','コンビニのおにぎりは、なぜ毎晩捨てられるのか',1],
     '/column/doubutsu':['column-doubutsu','動物を食べていいのか？　動物倫理学の入門',1],
     '/column/okane':['column-okane','お金は、なぜただの紙なのに使えるのか',1],
-    '/column/kenchikuka':['column-kenchikuka','日本の建築家　18組と62の建築を、地図つきで',1],
+    '/column/kenchikuka':['column-kenchikuka2','日本の建築家　18組と62の建築を、地図つきで',1],
     '/column/seiyo':['column-seiyo','西洋美術の歴史　古代ギリシャから印象派まで',1],
     '/column/kpop':['column-kpop','K-POPは、なぜ世界で売れたのか',1],
     '/column/handotai':['column-handotai','半導体ってなに？',1],

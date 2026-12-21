@@ -19,7 +19,7 @@ VERS = {
     '/tabbar.js': '9kk5ui',
     '/nzh.css': '6',
     '/kw/colink.js': '9',
-    '/next.js': 'c76tg',
+    '/next.js': 'c77tg',
 }
 SKIP_DIRS = ('wordpress/', '.github/', 'lab/', 'node_modules/')
 

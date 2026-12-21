@@ -16,6 +16,14 @@ a{color:#16242c}a:hover{color:#b5301a}
 .cmp th,.cmp td{padding:16px 18px;border-bottom:1px solid #b9cbd2;text-align:left;vertical-align:top;font-size:16px;line-height:1.7}
 .cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
 @media (prefers-reduced-motion: reduce){.btn{transition:none}.btn:hover{transform:none}}
+.qa{border-top:1px solid #8aa3ae;padding:26px 0;display:grid;grid-template-columns:44px 1fr;gap:6px 14px}
+.qa:last-child{border-bottom:1px solid #8aa3ae}
+.qa .q,.qa .a{font-family:'Shippori Mincho',serif;font-weight:800;font-size:26px;line-height:1.3}
+.qa .q{color:#b5301a}
+.qa h3{margin:0;font-family:'Shippori Mincho',serif;font-weight:700;font-size:21px;line-height:1.55}
+.qa .ab{display:flex;flex-direction:column;gap:10px}
+.qa .ab p{margin:0;font-size:16px}
+@media (max-width:560px){.qa{grid-template-columns:32px 1fr}.qa .q,.qa .a{font-size:22px}.qa h3{font-size:19px}}
 </style>
 <link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/img/pwa/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="まるごとゼミ"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script><script src="/a2hs.js?v=3" defer></script>
 </head>
@@ -243,6 +251,34 @@ a{color:#16242c}a:hover{color:#b5301a}
 </div>
 </section>
 
+<section id="qa" style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-weight: 700; font-size: 15px; color: #b5301a; letter-spacing: .08em">保護者の方からよくある質問</p>
+<h2 style="margin: 0; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: clamp(30px, 4.6vw, 46px); line-height: 1.45">なぜ、<span class="mk">安いの？</span></h2>
+<p style="margin: 0; max-width: 38em">「総合型選抜の塾にしては安すぎない？」「何か裏があるのでは？」。保護者の方からいただくことの多い質問に、教える本人がそのまま答えます。</p>
+</div>
+<div>
+<div class="qa"><span class="q">Q</span><h3>なぜ、こんなに安いのですか？</h3>
+<span class="a">A</span><div class="ab"><p><b>広告費を、授業料にのせていないからです。</b>「総合型選抜 塾」と検索すると、いちばん上に広告が並びます。その費用は授業料から出ています。ここはGoogle広告を出さず、集客はSNSとこのサイトだけです。</p><p>もうひとつは、指名料がないこと。前にいた塾では、私を指名するのに追加料金がかかる仕組みでした。ここでは、どのプランでも本人が全コマを担当し、指名料はいりません。</p></div></div>
+<div class="qa"><span class="q">Q</span><h3>安いのは、授業の質が低いからですか？</h3>
+<span class="a">A</span><div class="ab"><p><b>いいえ。</b>削っているのは広告費で、授業ではありません。教えるのは、総合型選抜専門塾のトップ講師として8年勤務し、1,000人以上の授業を担当してきた総合型選抜9年選手本人です。受講生の合格先は、このページの上に載せています。</p></div></div>
+<div class="qa"><span class="q">Q</span><h3>あとから追加の費用はかかりませんか？</h3>
+<span class="a">A</span><div class="ab"><p><b>かかりません。</b>夏期講習や直前講座といった別料金の講座はありません。授業を増やしたい月は、コマ数の多いプランに切り替えるだけです。いただくのは、月額と、最初の入塾金30,000円（税込・初回のみ）だけです。</p></div></div>
+<div class="qa"><span class="q">Q</span><h3>1年間で、全部でいくらかかりますか？</h3>
+<span class="a">A</span><div class="ab"><p>スタンダードプランを12か月続けると<b>63万6,000円</b>、ライトプランなら<b>33万6,000円</b>です。ほかに入塾金30,000円が初回だけかかります。料金はすべて税込です。</p><p>月額なので、高2のうちはライト、高3からスタンダード、出願前の8〜10月だけ直前集中、のように時期に合わせて切り替えられます。</p></div></div>
+<div class="qa"><span class="q">Q</span><h3>本当に、いつでも辞められますか？</h3>
+<span class="a">A</span><div class="ab"><p><b>はい。</b>LINEで「解約します」と送るだけです。理由は聞きません。違約金・退塾金はなく、翌月から請求はありません。合わないと感じたまま、払い続けていただくことはありません。</p></div></div>
+<div class="qa"><span class="q">Q</span><h3>途中で講師が替わることはありますか？</h3>
+<span class="a">A</span><div class="ab"><p><b>ありません。</b>授業はすべて、最初から最後まで本人が行います。</p></div></div>
+<div class="qa"><span class="q">Q</span><h3>直前集中プランの「延長コマ無制限・無料」は本当ですか？</h3>
+<span class="a">A</span><div class="ab"><p><b>本当です。</b>月8コマが基本で、それで足りなければ延長のコマは何回でも無料です。出願書類・小論文・面接が完成するまで伴走し、「時間切れで未完成のまま出願」はさせません。</p></div></div>
+<div class="qa"><span class="q">Q</span><h3>運営しているのは、どこですか？</h3>
+<span class="a">A</span><div class="ab"><p>東京都国立市の<b>佐々木塾</b>（創業30年以上）が運営しています。</p></div></div>
+<div class="qa"><span class="q">Q</span><h3>保護者も相談に参加できますか？</h3>
+<span class="a">A</span><div class="ab"><p><b>はい。</b>40分の無料Zoom相談は、保護者の方も一緒に参加できます。その場で入塾を決めていただく必要はありません。</p></div></div>
+</div>
+</section>
+
 <section style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-weight: 700; font-size: 15px; color: #b5301a; letter-spacing: .08em">高2のいま、始めるなら</p>
@@ -265,13 +301,6 @@ a{color:#16242c}a:hover{color:#b5301a}
 <p style="margin: 0; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 22px; line-height: 1.7">前にいた塾では、私を指名するには<span class="mk">追加料金</span>がかかりました。<br>ここでは、指名料はいりません。</p>
 <p style="margin: 0">授業はすべて、最初から最後まで本人が行います。</p>
 <p style="margin: 0; font-size: 15px; color: #3d5360">運営：佐々木塾（東京都国立市・創業30年以上）</p>
-</div>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<h2 style="margin: 0; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 28px">よくある質問</h2>
-<div><p style="margin: 0; font-weight: 700">本当に、いつでも辞められますか？</p><p style="margin: 4px 0 0; font-size: 16px">はい。LINEで一言ご連絡ください。違約金・退塾金はなく、翌月から請求はありません。</p></div>
-<div><p style="margin: 0; font-weight: 700">夏期講習や直前講座で、追加の費用はかかりますか？</p><p style="margin: 4px 0 0; font-size: 16px">かかりません。授業を増やしたい月は、コマ数の多いプランに切り替えるだけです。</p></div>
-<div><p style="margin: 0; font-weight: 700">保護者も相談に参加できますか？</p><p style="margin: 4px 0 0; font-size: 16px">はい。40分の無料Zoom相談は、保護者の方も一緒に参加できます。</p></div>
-<a href="/ryokin-qa/" style="font-weight: 700; font-size: 16px">「なぜ安いの？」ほか、料金のよくある質問をすべて見る →</a>
 </div>
 </div>
 </section>

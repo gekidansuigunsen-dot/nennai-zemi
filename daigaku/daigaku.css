@@ -293,3 +293,10 @@ footer{max-width:620px;margin:0 auto;padding:0 20px 24px;font-size:.78rem;color:
 @media (min-width:1280px){body{padding-left:230px}}
 .st:not(.gift):has(.st-cv) .stat{display:none}
 @media (min-width:1100px){body:has(.page>.toc) .nzx-pill{display:none}}
+/* 問いと答え（AIに引用されやすくする, 2026-12-21） */
+.ans{margin-top:30px;border-top:2px solid var(--ink);padding-top:18px}
+.ans h2{font-family:var(--min);font-weight:800;font-size:1.32rem;line-height:1.5}
+.ans .a{margin-top:10px;font-size:1rem;line-height:1.95}
+.ans .a b{font-weight:800}
+.ans .m{margin-top:10px;font-size:.76rem;line-height:1.7;color:var(--sub)}
+.ans .m a{color:inherit}

@@ -165,7 +165,7 @@ a{color:inherit}
 /* 募集の条件 */
 .was{margin-top:6px;font-size:.84rem;font-weight:700;letter-spacing:.06em;opacity:.92}
 .was s{text-decoration-thickness:2px}
-.camp{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0 0;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.camp{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0 0;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .camp li{padding:12px 4px 10px;text-align:center;border-left:1px solid rgba(255,255,255,.25)}
 .camp li:first-child{border-left:0}
 .camp b{display:block;font-family:var(--min);font-weight:800;font-size:1.35rem;line-height:1.2}
@@ -241,6 +241,7 @@ footer .sitelinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
 .st.mid2 h2{font-family:var(--min);font-weight:800;font-size:clamp(1.6rem,7.4vw,2rem);line-height:1.45}
 .st.mid2 .fee{text-align:left;color:var(--ink)}
 .st.end .k{margin-bottom:10px}
+.st.end .zan{margin-bottom:18px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;border-bottom:1px solid var(--ink)}
 .tabs button{appearance:none;border:0;background:none;padding:12px 4px 10px;font:inherit;font-weight:700;font-size:.92rem;color:var(--sub);cursor:pointer}
 .tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
@@ -252,6 +253,13 @@ footer .sitelinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
 .toku a{padding:10px 10px 14px}
 .toku .tp{display:block;aspect-ratio:5/3;border-radius:10px;background:#d9d2f0 center/cover;margin-bottom:10px}
 .cred{margin-top:6px;font-size:.68rem;color:var(--sub)}
+.zan{margin:16px auto 0;max-width:320px;padding:12px 14px 12px;border-radius:18px;background:#ffe04a;color:#15181d;text-align:center;box-shadow:0 14px 30px -14px rgba(60,40,0,.55)}
+.zan .zl{font-size:.8rem;font-weight:900;letter-spacing:.2em}
+.zan .zn{font-family:var(--min);font-weight:800;font-size:1.5rem;line-height:1;margin-top:2px}
+.zan .zn b{font-family:var(--lat);font-weight:400;font-size:4.6rem;line-height:.9;margin:0 .06em;letter-spacing:-.02em;vertical-align:-.08em}
+.zan .zs{margin-top:6px;font-size:.74rem;font-weight:700}
+
+
 </style>
 </head>
 <body>
@@ -265,10 +273,10 @@ footer .sitelinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
     <p class="was">通常 <s>30,000円</s>（税込）</p>
     <ul class="camp" aria-label="募集の条件">
       <li><b>高2生</b><span>限定</span></li>
-      <li><b>残り26名</b><span>30名限定</span></li>
+      <li><b>30名</b><span>限定</span></li>
       <li><b>2月末</b><span>までの入塾</span></li>
     </ul>
-    <p class="seat">現在4名が入塾、残り26名（12月22日時点）</p>
+    <div class="zan" role="note" aria-label="残り26名"><p class="zl">30名限定</p><p class="zn">残り<b>26</b>名</p><p class="zs">現在4名が入塾（12月22日時点）</p></div>
     <p class="bo">母体は、東京都国立市で創業30年以上の<b>佐々木塾</b>。</p>
     <p class="ld">2022年10月から担当した受講生は、<b>24名全員が第一志望に合格</b>しています。その授業を、指名料なし・月額だけで。</p>
     <a class="ln" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">LINEで「入塾面談希望」と送る<small>入塾面談は40分・Zoom・無料です</small></a>
@@ -364,7 +372,7 @@ footer .sitelinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
   <section class="st mid2" aria-labelledby="s8">
     <h2 id="s8">いまなら、<br>入塾金が0円。</h2>
     <div class="fee"><p>入塾金</p><p><s>30,000円</s><b>0円</b></p><small>高2生・30名限定・2月末までの入塾</small></div>
-    <p class="seat">現在4名が入塾、残り26名（12月22日時点）</p>
+    <div class="zan" role="note" aria-label="残り26名"><p class="zl">30名限定</p><p class="zn">残り<b>26</b>名</p><p class="zs">現在4名が入塾（12月22日時点）</p></div>
     <a class="ln" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">LINEで「入塾面談希望」と送る<small>入塾面談は40分・Zoom・無料です</small></a>
   </section>
 
@@ -434,7 +442,8 @@ footer .sitelinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
 
   <section class="st end" aria-labelledby="s14">
     <p class="k">高2生・30名限定で入塾受付中</p>
-    <h2 id="s14">残り26名。<br>30名に達したら、<br>締め切ります。</h2>
+    <div class="zan" role="note" aria-label="残り26名"><p class="zl">30名限定</p><p class="zn">残り<b>26</b>名</p><p class="zs">現在4名が入塾（12月22日時点）</p></div>
+    <h2 id="s14">30名に達したら、<br>締め切ります。</h2>
     <p class="s">入塾金0円は、2月末までの入塾が対象です。<br>まずは40分、入塾面談で話してみてください。</p>
     <a class="ln" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">LINEで「入塾面談希望」と送る<small>入塾面談は40分・Zoom・無料です</small></a>
     <a class="ln2" href="/soudan">カレンダーから日時を選んで予約する →</a>

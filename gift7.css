@@ -1,0 +1,16 @@
+/* 記事・条件でさがすの下の「7つの無料特典」バナー (RYO 2026-12-22) */
+.st.gift.g7 h2 mark{background:linear-gradient(transparent 60%,rgba(255,230,90,.85) 60%,rgba(255,230,90,.85) 92%,transparent 92%);color:inherit;padding:0 .06em}
+.st.gift.g7 .g7l{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:18px 14px;margin:24px auto 0;padding:0;max-width:360px;border:0}
+.st.gift.g7 .g7l li{width:calc((100% - 28px) / 3);padding:0;border:0;font-size:inherit;line-height:1.4}
+.st.gift.g7 .g7l li::before{display:none}
+.st.gift.g7 .g7l a{display:block;color:inherit;text-decoration:none}
+.st.gift.g7 .im{position:relative;display:block;aspect-ratio:560/792;border-radius:5px;overflow:hidden;background:#fff;box-shadow:0 10px 18px -10px rgba(20,23,31,.55)}
+.st.gift.g7 .im img{width:100%;height:100%;object-fit:cover;display:block}
+.st.gift.g7 .im.av{display:grid;place-items:center;background:rgba(255,255,255,.92)}
+.st.gift.g7 .im.av img{width:58%;height:auto;border-radius:50%}
+.st.gift.g7 .im i{position:absolute;left:4px;top:3px;font-style:normal;font-family:var(--min);font-weight:800;font-size:.78rem;color:#14171f;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.st.gift.g7 .g7l b{display:block;margin-top:7px;font-size:.78rem;font-weight:700;letter-spacing:0;line-height:1.45}.st.gift.g7 .g7l b span{display:inline-block}
+.st.gift.g7 .more{display:inline-block;margin-top:14px;color:inherit;font-size:.84rem;font-weight:700;text-underline-offset:4px}
+.st.gift.g7 .how{margin-top:8px}
+@media (max-width:1023px){.st.gift.g7 .g7l li.zm{width:auto;margin-top:2px}.st.gift.g7 .g7l li.zm a{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45)}.st.gift.g7 .g7l li.zm .im{width:40px;height:40px;aspect-ratio:auto;border-radius:50%;box-shadow:none}.st.gift.g7 .g7l li.zm .im img{width:100%}.st.gift.g7 .g7l li.zm .im i{display:none}.st.gift.g7 .g7l li.zm b{margin:0}.st.gift.g7 .g7l li.zm b span{display:inline}}
+@media (min-width:1024px){.st.gift.g7 .g7l{max-width:700px;gap:18px 7px}.st.gift.g7 .g7l li{width:calc((100% - 42px) / 7)}.st.gift.g7 .g7l{max-width:780px}.st.gift.g7 .g7l b{font-size:.78rem;letter-spacing:-.03em}}

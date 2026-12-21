@@ -164,9 +164,9 @@ mark{background:linear-gradient(transparent 60%,var(--yl) 60%);color:inherit;pad
 .f4g li .md{z-index:0}
 
 /* feature detail */
-.fd{background:#0b4d55;color:#fff;padding:0 0 30px;display:flow-root}
+.fd{background:var(--td);color:#fff;padding:0 0 40px;display:flow-root}
 .f4{position:relative;z-index:1}
-.f4+.fd{margin-top:-40px;padding-top:40px}
+
 .fd:last-of-type{padding-bottom:46px}
 .rb{position:relative;margin:56px 0 22px;text-align:center}
 .rb .md{position:absolute;left:50%;top:-38px;margin-left:-34px;width:68px;height:68px}
@@ -326,10 +326,73 @@ mark{background:linear-gradient(transparent 60%,var(--yl) 60%);color:inherit;pad
 .ft{background:var(--tk);color:#cfe3e1;text-align:center;font-size:12px;line-height:1.8;padding:20px 18px 120px}
 .ft a{color:#fff;margin:0 6px}
 @media (min-width:760px){.fv h1 .b{font-size:56px}.h2{font-size:30px}}
+
+/* voices */
+.vo{background:#eef2f3}
+.vo-l{list-style:none;margin-top:20px;display:grid;gap:14px}
+.vo-l li{display:flex;gap:10px;align-items:flex-start}
+.vo-l li.p{flex-direction:row-reverse}
+.vo-a{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;line-height:1.2;text-align:center;color:#fff;background:var(--tl)}
+.vo-l li.p .vo-a{background:var(--cr2)}
+.vo-b{position:relative;background:#fff;border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:700;line-height:1.6;box-shadow:0 2px 0 #d5dfe1;max-width:80%}
+.vo-b b{color:var(--cr)}
+.vo-l li:not(.p) .vo-b{border-top-left-radius:2px}
+.vo-l li.p .vo-b{border-top-right-radius:2px}
+.vo-r{margin-top:24px;background:var(--td);color:#fff;border-radius:12px;padding:16px 16px 14px;text-align:center}
+.vo-r p:first-child{font-size:13px;font-weight:700;opacity:.9}
+.vo-r p+p{font-size:20px;font-weight:900;line-height:1.5;margin-top:2px}
+.vo-r b{color:var(--yl)}
+/* index of features */
+.ix{background:var(--tk);color:#fff}
+.ix h2{text-align:center;font-weight:900;font-size:26px;line-height:1.4}
+.ix h2 small{display:block;font-size:14px;color:var(--yl)}
+.ix-l{list-style:none;margin-top:18px;border-top:1px solid rgba(255,255,255,.35)}
+.ix-l a{display:flex;align-items:center;gap:14px;text-decoration:none;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.35)}
+.ix-l .n{flex:none;font-size:40px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--yl);width:54px}
+.ix-l b{display:block;font-size:19px;font-weight:900;line-height:1.35}
+.ix-l small{display:block;font-size:13px;font-weight:700;opacity:.85;line-height:1.5}
+.ix-l .go{margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+/* feature head */
+.fh{padding-top:40px}
+.fh-n{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--yl);padding-bottom:6px}
+.fh-n .num{font-size:56px;line-height:.9;color:var(--yl)}
+.fh-n span:last-child{font-size:13px;font-weight:900;letter-spacing:.04em}
+.fh h2{font-weight:900;font-size:25px;line-height:1.45;margin-top:12px}
+.fh h2 em{font-style:normal;color:var(--yl)}
+.fd.lt{background:#fff;color:var(--ink)}
+.fd.lt .fh-n{border-color:var(--tl)}
+.fd.lt .fh-n .num{color:var(--tl)}
+.fd.lt .fh h2 em{color:var(--cr)}
+.fd.lt .cd{border:1.5px solid #cfe3e1;box-shadow:none}
+.fd.lt .tx{color:var(--ink)}
+.fd.lt .qt{color:var(--cr)}
+.fd.lt .prof{border:1.5px solid #cfe3e1}
+/* 24 dots */
+.dots{background:#fff;color:var(--ink);border-radius:12px;padding:16px 14px 14px;margin-top:18px;text-align:center}
+.dots-g{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;max-width:300px;margin:0 auto}
+.dots-g i{aspect-ratio:1;border-radius:50%;background:var(--cr) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat}
+.dots-t{margin-top:12px;font-weight:900;font-size:15px;line-height:1.5}
+.dots-t .num{font-size:40px;color:var(--cr);vertical-align:-4px;margin:0 2px}
+.dots-s{font-size:12px;color:var(--mut);font-weight:700}
+.st3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:12px}
+.st3 div{border:1.5px solid rgba(255,255,255,.5);border-radius:8px;text-align:center;padding:8px 2px}
+.st3 .num{display:block;font-size:26px;line-height:1.1;color:var(--yl)}
+.st3 .num small{font-family:"Noto Sans JP",sans-serif;font-size:11px;font-weight:900}
+.st3 p{font-size:11px;font-weight:700;line-height:1.4}
+/* hero badge */
+.hb{flex:none;width:142px;background:#fff;border:3px solid var(--td);border-radius:10px;text-align:center;padding:6px 4px 8px;box-shadow:4px 4px 0 var(--yl)}
+.hb small{display:block;font-size:10px;font-weight:900;color:var(--mut);line-height:1.35}
+.hb .num{display:block;white-space:nowrap;font-size:27px;line-height:1.1;color:var(--cr)}
+.hb .num i{font-style:normal;font-size:12px;font-family:"Noto Sans JP",sans-serif;font-weight:900;color:var(--ink)}
+.hb b{display:block;background:var(--td);color:#fff;font-size:12px;font-weight:900;border-radius:4px;margin-top:2px;padding:1px 0}
+.cta-h{text-align:center;font-weight:900;font-size:22px;line-height:1.4}
+.cta-h::before{content:"";display:block;width:40px;height:4px;background:var(--yl);margin:0 auto 10px;border-radius:2px}
+.cta-s{text-align:center;font-size:12.5px;font-weight:700;line-height:1.6;margin-top:4px;opacity:.92}
+.bs2{display:block;font-size:12px;font-weight:700;opacity:.95}
+.btn-ln{margin-top:24px}
 </style>
 </head>
 <body>
-<svg class="lw-def" aria-hidden="true"><symbol id="lf" viewBox="0 0 34 116"><path d="M28 114C8 92 4 56 16 4" fill="none" stroke="#f7e08a" stroke-width="2.2"/><g><ellipse cx="22" cy="102" rx="4" ry="9" transform="rotate(-40 22 102)"/><ellipse cx="12" cy="92" rx="4" ry="9" transform="rotate(30 12 92)"/><ellipse cx="16" cy="84" rx="3.8" ry="8.5" transform="rotate(-45 16 84)"/><ellipse cx="7" cy="74" rx="3.8" ry="8.5" transform="rotate(25 7 74)"/><ellipse cx="13" cy="64" rx="3.6" ry="8" transform="rotate(-48 13 64)"/><ellipse cx="5" cy="54" rx="3.6" ry="8" transform="rotate(18 5 54)"/><ellipse cx="12" cy="44" rx="3.4" ry="7.5" transform="rotate(-50 12 44)"/><ellipse cx="6" cy="34" rx="3.3" ry="7.3" transform="rotate(12 6 34)"/><ellipse cx="14" cy="25" rx="3.2" ry="7" transform="rotate(-50 14 25)"/><ellipse cx="11" cy="14" rx="3" ry="6.5" transform="rotate(5 11 14)"/><ellipse cx="17" cy="6" rx="2.6" ry="5.5" transform="rotate(-35 17 6)"/></g></symbol></svg>
 
 <header class="tb"><div class="w"><a class="tb-b" href="/"><img src="/favicon.png" alt="" width="36" height="36"><span><small>総合型選抜9年選手の個別指導</small><b>年内入試攻略まるごとゼミ</b></span></a><a class="tb-c" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener"><small>LINEで送るだけ</small>入塾面談 ›</a></div></header>
 
@@ -339,7 +402,7 @@ mark{background:linear-gradient(transparent 60%,var(--yl) 60%);color:inherit;pad
     <p class="fv-k">LINEの友だち限定｜高2生だけの募集</p>
     <h1 id="h"><span class="a"><em>高2</em>から始める</span><span class="b">総合型選抜</span><span class="c">入塾金が、いまなら<b>0円</b></span></h1>
     <div class="fv-row">
-      <div class="medal" role="img" aria-label="担当した受講生24名中24名が第一志望に合格"><small>2022年10月以降<br>担当した受講生</small><span class="num">24<i>/</i>24</span><b>全員<br>第一志望</b></div>
+      <div class="hb" role="img" aria-label="担当した受講生24名中24名が第一志望に合格"><small>2022年10月以降<br>担当した受講生</small><span class="num">24<i>名中</i>24<i>名</i></span><b>第一志望に合格</b></div>
       <p class="fv-s">母体は創業30年以上の<b>佐々木塾</b>。<br>授業はすべて、<b>総合型選抜9年選手</b>本人が担当します。</p>
     </div>
     <ul class="cond" aria-label="募集の条件">
@@ -354,10 +417,10 @@ mark{background:linear-gradient(transparent 60%,var(--yl) 60%);color:inherit;pad
 
 <section class="cta" aria-label="入塾面談の申し込み">
   <div class="w">
-    <div class="cta-n"><p>高2生 入塾受付中！</p><p>入塾金0円は、2027年2月末までに入塾した方が対象です。<br>30名に達した時点で締め切ります。</p></div>
+    <p class="cta-h">高2生 入塾受付中！</p><p class="cta-s">入塾金0円は、2027年2月末までに入塾した方が対象です。<br>30名に達した時点で締め切ります。</p>
     <div class="zan" role="note" aria-label="30名限定、残り26名"><p class="zan-t">30名限定</p><p class="zan-m"><span class="l">残り</span><span class="num">26</span><span class="u">名</span></p><div class="zan-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="zan-s"><span>現在 <b>4名</b> が入塾</span><span>12月22日時点</span></p></div>
-    <p class="bub">「入塾面談希望」と送るだけでOK！</p>
-    <a class="btn btn-ln" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener"><span class="bd">無料<b>40</b>分</span>LINEで入塾面談を申し込む</a>
+    
+    <a class="btn btn-ln" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener"><span>LINEで入塾面談を申し込む<small class="bs2">Zoom・40分・無料</small></span></a>
     <a class="btn btn-sub" href="/soudan">カレンダーから日時を選ぶ</a>
   </div>
 </section>
@@ -373,47 +436,45 @@ mark{background:linear-gradient(transparent 60%,var(--yl) 60%);color:inherit;pad
   </div>
 </section>
 
-<section class="ny" aria-labelledby="s1">
-  <div class="ny-h"><h2 id="s1">高2のいま、こんな<span><b>悩み</b></span>や<span><b>不安</b></span>はありませんか？</h2></div>
+<section class="sec vo" aria-labelledby="s1">
   <div class="w">
-    <ul class="ck">
-      <li>総合型選抜の塾は<b>高い</b>と聞いた</li>
-      <li>何から始めればいいか<b>わからない</b></li>
-      <li>書けるような<b>実績が、まだない</b></li>
-      <li>学校に<b>相談できる先生がいない</b></li>
-      <li>自分に<b>合う入試かわからない</b></li>
+    <p class="pl">高2生と保護者の方の声</p>
+    <h2 class="h2" id="s1">入塾面談で、<br><strong>よく聞く声</strong>です。</h2>
+    <ul class="vo-l">
+      <li><span class="vo-a">高2生</span><p class="vo-b">総合型選抜って、<b>何から始めれば</b>いいんですか？</p></li>
+      <li class="p"><span class="vo-a">保護者</span><p class="vo-b">専門塾は<b>年に何十万円も</b>かかると聞いて、迷っています。</p></li>
+      <li><span class="vo-a">高2生</span><p class="vo-b">部活しかしてなくて、<b>書ける実績がない</b>です…</p></li>
+      <li class="p"><span class="vo-a">保護者</span><p class="vo-b">学校に、<b>総合型選抜を相談できる先生</b>がいないようで。</p></li>
+      <li><span class="vo-a">高2生</span><p class="vo-b">そもそも自分に<b>合う入試なのか</b>わかりません。</p></li>
     </ul>
-    <div class="chev" aria-hidden="true"><i></i><i></i></div>
-    <p class="ny-a">その不安、<b>4つの特長</b>で<br>ひとつずつ解決します。</p>
+    <div class="vo-r"><p>どれも、高2のいまなら間に合います。</p><p>答えは、<b>4つのこと</b>にあります。</p></div>
   </div>
 </section>
 
-<section class="f4" aria-labelledby="s2">
+<section class="sec ix" aria-labelledby="s2">
   <div class="w">
-    <p class="f4-l">総合型選抜9年選手の個別指導</p>
-    <h2 id="s2"><small>高2から通える</small>4つの特長</h2>
-    <ul class="f4g">
-      <li><a href="#t1"><span class="md"><small>特長</small><b>1</b></span><br><b>全員第一志望</b><small>担当した受講生<br>24名中24名</small></a></li>
-      <li><a href="#t2"><span class="md"><small>特長</small><b>2</b></span><br><b>本人が全コマ</b><small>前の塾で要った<br>指名料はなし</small></a></li>
-      <li><a href="#t3"><span class="md"><small>特長</small><b>3</b></span><br><b>月額だけ</b><small>広告費をのせない<br>料金のしくみ</small></a></li>
-      <li><a href="#t4"><span class="md"><small>特長</small><b>4</b></span><br><b>母体は佐々木塾</b><small>東京都国立市<br>創業30年以上</small></a></li>
-    </ul>
+    <h2 id="s2"><small>総合型選抜9年選手の個別指導</small>ここが違う、4つのこと</h2>
+    <ol class="ix-l">
+      <li><a href="#t1"><span class="n num">01</span><span><b>担当した24名、全員が第一志望</b><small>2022年10月から、佐々木塾で</small></span><span class="go" aria-hidden="true">↓</span></a></li>
+      <li><a href="#t2"><span class="n num">02</span><span><b>本人が全コマ、指名料なし</b><small>前の塾では指名料が要った授業</small></span><span class="go" aria-hidden="true">↓</span></a></li>
+      <li><a href="#t3"><span class="n num">03</span><span><b>料金は月額だけ</b><small>広告費をのせないしくみ</small></span><span class="go" aria-hidden="true">↓</span></a></li>
+      <li><a href="#t4"><span class="n num">04</span><span><b>母体は佐々木塾</b><small>東京都国立市・創業30年以上</small></span><span class="go" aria-hidden="true">↓</span></a></li>
+    </ol>
   </div>
 </section>
 
 <section class="fd" id="t1" aria-labelledby="s3">
-  <div class="rb"><span class="md"><small>特長</small><b>1</b></span><div class="rb-in"><small>2022年10月から、担当した受講生が</small><h2 id="s3"><em>24名全員</em>、第一志望へ</h2></div></div>
+  <div class="w fh"><p class="fh-n"><span class="num">01</span><span>2022年10月から、担当した受講生が</span></p><h2 id="s3"><em>24名全員</em>が、<br>第一志望に合格。</h2></div>
   <div class="w">
-    <div class="big"><svg aria-hidden="true"><use href="#lf"/></svg><div><p class="bl">第一志望の合格率</p><p class="bn num">100<small>%</small></p><p class="bs">担当24名中24名が合格</p></div><svg class="r" aria-hidden="true"><use href="#lf"/></svg></div>
-    <div class="big"><svg aria-hidden="true"><use href="#lf"/></svg><div><p class="bl">授業を担当した生徒</p><p class="bn num">1,000<small>人以上</small></p><p class="bs">専門塾のトップ講師として8年</p></div><svg class="r" aria-hidden="true"><use href="#lf"/></svg></div>
-    <div class="big"><svg aria-hidden="true"><use href="#lf"/></svg><div><p class="bl">総合型選抜の指導歴</p><p class="bn num">9<small>年目</small></p><p class="bs">AO入試と呼ばれていた頃から</p></div><svg class="r" aria-hidden="true"><use href="#lf"/></svg></div>
+    <div class="dots" role="img" aria-label="24名中24名が第一志望に合格"><div class="dots-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="dots-t">担当した<span class="num">24</span>名が、全員</p><p class="dots-s">第一志望の合格率 100%（2022年10月以降・佐々木塾）</p></div>
+    <div class="st3"><div><span class="num">8<small>年</small></span><p>専門塾で<br>トップ講師</p></div><div><span class="num">1,000<small>人+</small></span><p>授業を<br>担当した生徒</p></div><div><span class="num">9<small>年目</small></span><p>総合型選抜の<br>指導歴</p></div></div>
     <p class="tx">総合型選抜は、すごい実績がある人だけが受かる入試ではありません。自分が何に引っかかり、何を考えてきたかを言葉にできた人が受かります。高2から、その言葉を一緒に育てます。</p>
     <p class="nt">※合格率100%は、2022年10月以降に佐々木塾で総合型選抜9年選手が担当した受講生24名の結果です。</p>
   </div>
 </section>
 
-<section class="fd" id="t2" aria-labelledby="s4">
-  <div class="rb"><span class="md"><small>特長</small><b>2</b></span><div class="rb-in"><small>前の塾では、指名料が要った授業を</small><h2 id="s4"><em>指名料なし</em>で、本人が全コマ</h2></div></div>
+<section class="fd lt" id="t2" aria-labelledby="s4">
+  <div class="w fh"><p class="fh-n"><span class="num">02</span><span>前の塾では、指名料が要った授業</span></p><h2 id="s4"><em>指名料なし</em>で、<br>最初から最後まで本人が。</h2></div>
   <div class="w">
     <div class="prof"><img src="/favicon.png" alt="" width="84" height="84" loading="lazy"><div><b>総合型選抜9年選手</b><small>総合型選抜専門塾のトップ講師として8年勤務。1,000人以上の授業を担当。</small></div></div>
     <p class="qt">「総合型選抜がAO入試と呼ばれていた時代からの老害。」</p>
@@ -423,7 +484,7 @@ mark{background:linear-gradient(transparent 60%,var(--yl) 60%);color:inherit;pad
 </section>
 
 <section class="fd" id="t3" aria-labelledby="s5">
-  <div class="rb"><span class="md"><small>特長</small><b>3</b></span><div class="rb-in"><small>専門塾が高くなりがちな理由を、のせていません</small><h2 id="s5">この金額で<em>できる理由</em></h2></div></div>
+  <div class="w fh"><p class="fh-n"><span class="num">03</span><span>専門塾が高くなりがちな理由を、のせていない</span></p><h2 id="s5">この金額で<br><em>できる理由</em>。</h2></div>
   <div class="w">
     <figure class="ph"><img src="/og/kou2/t3.webp?v=4" alt="開いた扉" width="800" height="480" loading="lazy" decoding="async"></figure>
     <div class="cd"><h3>1. 広告を出していません</h3><p>Google広告は出さず、集客はSNSとこのサイトだけ。<b>広告費を授業料にのせていません。</b>削っているのは広告費で、授業ではありません。</p></div>
@@ -432,8 +493,8 @@ mark{background:linear-gradient(transparent 60%,var(--yl) 60%);color:inherit;pad
   </div>
 </section>
 
-<section class="fd" id="t4" aria-labelledby="s6">
-  <div class="rb"><span class="md"><small>特長</small><b>4</b></span><div class="rb-in"><small>個人の家庭教師ではなく、塾の授業として</small><h2 id="s6">母体は<em>創業30年以上</em>の佐々木塾</h2></div></div>
+<section class="fd lt" id="t4" aria-labelledby="s6">
+  <div class="w fh"><p class="fh-n"><span class="num">04</span><span>個人の家庭教師ではなく、塾の授業として</span></p><h2 id="s6">母体は<em>創業30年以上</em>の<br>佐々木塾。</h2></div>
   <div class="w">
     <figure class="ph"><img src="/og/kou2/t4.webp?v=4" alt="日本の教室に並ぶ木の机" width="800" height="480" loading="lazy" decoding="async"></figure>
     <div class="jk"><p class="jk-n">佐々木塾</p><dl><dt>所在地</dt><dd>東京都国立市</dd><dt>創業</dt><dd>30年以上</dd><dt>担当</dt><dd>総合型選抜9年選手（2022年10月から）</dd></dl></div>
@@ -466,11 +527,11 @@ mark{background:linear-gradient(transparent 60%,var(--yl) 60%);color:inherit;pad
 
 <section class="cta" aria-labelledby="s8">
   <div class="w">
-    <div class="cta-n"><p>いまなら、入塾金が0円</p><p>高2生限定・30名限定・2月末までの入塾</p></div>
+    <p class="cta-h">いまなら、入塾金が0円</p><p class="cta-s">高2生限定・30名限定・2月末までの入塾</p>
     <div class="zan" role="note" aria-label="30名限定、残り26名"><p class="zan-t">30名限定</p><p class="zan-m"><span class="l">残り</span><span class="num">26</span><span class="u">名</span></p><div class="zan-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="zan-s"><span>現在 <b>4名</b> が入塾</span><span>12月22日時点</span></p></div>
     <h2 class="h2" id="s8" style="color:#fff;font-size:20px;margin-top:22px">まずは40分、話してみませんか？</h2>
-    <p class="bub">「入塾面談希望」と送るだけでOK！</p>
-    <a class="btn btn-ln" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener"><span class="bd">無料<b>40</b>分</span>LINEで入塾面談を申し込む</a>
+    
+    <a class="btn btn-ln" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener"><span>LINEで入塾面談を申し込む<small class="bs2">Zoom・40分・無料</small></span></a>
     <a class="btn btn-sub" href="/soudan">カレンダーから日時を選ぶ</a>
   </div>
 </section>
@@ -565,12 +626,12 @@ mark{background:linear-gradient(transparent 60%,var(--yl) 60%);color:inherit;pad
 
 <section class="cta end" aria-labelledby="s14">
   <div class="w">
-    <div class="cta-n"><p>高2生 入塾受付中！</p><p>入塾金0円は、2027年2月末までの入塾が対象です。</p></div>
+    <p class="cta-h">高2生 入塾受付中！</p><p class="cta-s">入塾金0円は、2027年2月末までの入塾が対象です。</p>
     <div class="zan" role="note" aria-label="30名限定、残り26名"><p class="zan-t">30名限定</p><p class="zan-m"><span class="l">残り</span><span class="num">26</span><span class="u">名</span></p><div class="zan-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="zan-s"><span>現在 <b>4名</b> が入塾</span><span>12月22日時点</span></p></div>
     <h2 id="s14"><b>30名</b>に達したら、<br>締め切ります。</h2>
     <p class="s">まずは40分、入塾面談で話してみてください。</p>
-    <p class="bub">「入塾面談希望」と送るだけでOK！</p>
-    <a class="btn btn-ln" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener"><span class="bd">無料<b>40</b>分</span>LINEで入塾面談を申し込む</a>
+    
+    <a class="btn btn-ln" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener"><span>LINEで入塾面談を申し込む<small class="bs2">Zoom・40分・無料</small></span></a>
     <a class="btn btn-sub" href="/soudan">カレンダーから日時を選ぶ</a>
   </div>
 </section>

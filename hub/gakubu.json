@@ -1,0 +1,10070 @@
+{
+"keizai": [
+{
+"s": "toyo-keizai",
+"u": "東洋大学",
+"m": "経済学部 AO型推薦・自己推薦・学校推薦",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": true,
+"fac": true,
+"f": [
+"経済学部",
+"経済学科"
+]
+},
+{
+"s": "sophia-koubo",
+"u": "上智大学",
+"m": "推薦入学試験（公募制）",
+"k": "sophia jochi ソフィア 早慶上智ICU",
+"r": "関東",
+"t": "suisen",
+"y": "じょうち",
+"split": false,
+"fac": false,
+"f": [
+"経済学科"
+]
+},
+{
+"s": "kansai-ao",
+"u": "関西大学",
+"m": "AO入試",
+"k": "kansai 関大 かんだい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんさい",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "kwansei-tankyu",
+"u": "関西学院大学",
+"m": "探究評価型入学試験",
+"k": "kwansei kangaku 関学 かんがく 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんせいがくいん",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "doshisha-sougou",
+"u": "同志社大学",
+"m": "総合型選抜・推薦（AO・自己推薦・推薦選抜）",
+"k": "doshisha 同大 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃ",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "ritsumei-ao",
+"u": "立命館大学",
+"m": "AO選抜入学試験",
+"k": "ritsumeikan 立命 りつめい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "りつめいかん",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "gakushuin-sougou",
+"u": "学習院大学",
+"m": "公募推薦・総合型選抜（AO）",
+"k": "gakushuin 学習院 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "がくしゅういん",
+"split": false,
+"fac": false,
+"f": [
+"経済学部",
+"経済学科",
+"経済学部経営学科",
+"経済学部経済学科"
+]
+},
+{
+"s": "nihon-keizai",
+"u": "日本大学",
+"m": "経済学部 総合型選抜（探究学習評価型・資格取得型）",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": true,
+"fac": true,
+"f": [
+"経済学部",
+"日大経済学部",
+"経済学科",
+"金融公共経済学科"
+]
+},
+{
+"s": "komazawa-jiko",
+"u": "駒澤大学",
+"m": "自己推薦選抜（総合評価型・特性評価型）",
+"k": "komazawa 駒沢 駒大 こまだい 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "こまざわ",
+"split": false,
+"fac": false,
+"f": [
+"経済学科",
+"現代応用経済学科"
+]
+},
+{
+"s": "senshu-sougou",
+"u": "専修大学",
+"m": "総合型選抜・公募制推薦",
+"k": "senshu 専大 せんだい 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "せんしゅう",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "seikei-jiko",
+"u": "成蹊大学",
+"m": "総合型選抜（自己推薦型）",
+"k": "seikei 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "せいけい",
+"split": false,
+"fac": false,
+"f": [
+"経済学部",
+"現代経済学科"
+]
+},
+{
+"s": "dokkyo-sougou",
+"u": "獨協大学",
+"m": "総合型選抜・推薦（自己推薦・Q入試・課外活動推薦）",
+"k": "dokkyo 独協 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "どっきょう",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "kyosan-koubo",
+"u": "京都産業大学",
+"m": "公募推薦入試・総合型選抜",
+"k": "kyoto sangyo 京産 きょうさん 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "きょうとさんぎょう",
+"split": false,
+"fac": false,
+"f": [
+"経済学部",
+"経済学科"
+]
+},
+{
+"s": "daito-sougou",
+"u": "大東文化大学",
+"m": "総合型選抜（前期・中期・後期・基礎学力テスト型）",
+"k": "daito 大東 だいとう 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "だいとうぶんか",
+"split": false,
+"fac": false,
+"f": [
+"社会経済学科",
+"現代経済学科"
+]
+},
+{
+"s": "ynu-sougou",
+"u": "横浜国立大学",
+"m": "総合型・学校推薦型（大学全体）",
+"k": "ynu yokohama 横国 よここく",
+"r": "関東",
+"t": "sougou",
+"y": "よこはまこくりつ",
+"split": false,
+"fac": false,
+"f": [
+"経済学部",
+"経済学科"
+]
+},
+{
+"s": "fukuoka-suisen",
+"u": "福岡大学",
+"m": "A方式推薦・総合型選抜",
+"k": "fukuoka 福大 ふくだい 九州",
+"r": "そのほか",
+"t": "suisen",
+"y": "ふくおか",
+"split": false,
+"fac": false,
+"f": [
+"経済学科",
+"産業経済学科"
+]
+},
+{
+"s": "twcu-sougou",
+"u": "東京女子大学",
+"m": "総合型選抜（知のかけはし入学試験）",
+"k": "twcu 東女 東京女子 女子大 知のかけはし",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうじょし",
+"split": false,
+"fac": false,
+"f": [
+"経済経営学科"
+]
+},
+{
+"s": "jwu-sougou",
+"u": "日本女子大学",
+"m": "総合型選抜",
+"k": "jwu 日女 日本女子 ポンジョ 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "にほんじょし",
+"split": false,
+"fac": false,
+"f": [
+"経済学部",
+"家政経済学科"
+]
+},
+{
+"s": "kyoto-tokushoku",
+"u": "京都大学",
+"m": "特色入試",
+"k": "kyoto 京大 京都 特色入試 旧帝",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとだいがく",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "omu-suisen",
+"u": "大阪公立大学",
+"m": "学校推薦型選抜・総合型選抜",
+"k": "omu osaka 大阪公立 大公大 阪公 大阪府立 大阪市立",
+"r": "関西",
+"t": "suisen",
+"y": "おおさかこうりつ",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "nagoya-suisen",
+"u": "名古屋大学",
+"m": "学校推薦型選抜",
+"k": "nagoya 名大 名古屋 旧帝",
+"r": "中部",
+"t": "suisen",
+"y": "なごやだいがく",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "todai-suisen",
+"u": "東京大学",
+"m": "学校推薦型選抜",
+"k": "tokyo todai 東大 旧帝 推薦",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "kagawa-sougou",
+"u": "香川大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kagawa 香川 香大",
+"r": "そのほか",
+"t": "sougou",
+"y": "かがわだいがく",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "yamaguchi-sougou",
+"u": "山口大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "yamaguchi 山口 山大",
+"r": "そのほか",
+"t": "sougou",
+"y": "やまぐちだいがく",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "kyushu-sougou",
+"u": "九州大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kyushu 九大 九州 旧帝 共創",
+"r": "そのほか",
+"t": "sougou",
+"y": "きゅうしゅうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "osaka-sougou",
+"u": "大阪大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "osaka 阪大 大阪大 旧帝",
+"r": "関西",
+"t": "sougou",
+"y": "おおさかだいがく",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "hiroshima-sougou",
+"u": "広島大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "hiroshima 広大 広島",
+"r": "そのほか",
+"t": "sougou",
+"y": "ひろしまだいがく",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "seijo-sougou",
+"u": "成城大学",
+"m": "総合型選抜",
+"k": "seijo 成城 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "せいじょう",
+"split": false,
+"fac": false,
+"f": [
+"経済学部",
+"経済学科"
+]
+},
+{
+"s": "chukyo-sougou",
+"u": "中京大学",
+"m": "総合型選抜・公募推薦",
+"k": "chukyo 中京 中京大",
+"r": "中部",
+"t": "sougou",
+"y": "ちゅうきょう",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "setsunan-sougou",
+"u": "摂南大学",
+"m": "AO入試・公募制推薦",
+"k": "setsunan 摂南 摂神追桃",
+"r": "関西",
+"t": "sougou",
+"y": "せつなん",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "hokkai-gakuen-sougou",
+"u": "北海学園大学",
+"m": "総合型選抜・公募推薦",
+"k": "hokkai gakuen 北海学園 学園大",
+"r": "そのほか",
+"t": "sougou",
+"y": "ほっかいがくえん",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "matsuyama-sougou",
+"u": "松山大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "matsuyama 松山 松大",
+"r": "そのほか",
+"t": "sougou",
+"y": "まつやま",
+"split": false,
+"fac": false,
+"f": [
+"経済学部",
+"経済学科"
+]
+},
+{
+"s": "keio-tsushin",
+"u": "慶應義塾大学",
+"m": "通信教育課程（慶應通信）",
+"k": "keio 慶応 慶大 早慶 早慶上智ICU SFC sfc 湘南藤沢 総合政策 環境情報 総環 慶應通信 慶応通信 通信教育",
+"r": "関東",
+"t": "sougou",
+"y": "けいおうぎじゅく",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "musashino-hou-keizai",
+"u": "武蔵野大学",
+"m": "法学部・経済学部 Ⅰ期（面接型）・Ⅱ期（基礎学力型）",
+"k": "musashino",
+"r": "関東",
+"t": "sougou",
+"y": "むさしの",
+"split": true,
+"fac": true,
+"f": [
+"経済学部",
+"経済学科"
+]
+},
+{
+"s": "meiji-seikei",
+"u": "明治大学",
+"m": "政治経済学部 グローバル型特別入試",
+"k": "meiji 明大 GMARCH マーチ 政経 政治経済 国際日本 文学部 理工 農学部 総合数理",
+"r": "関東",
+"t": "sougou",
+"y": "めいじ",
+"split": false,
+"fac": true,
+"f": [
+"経済学科"
+]
+},
+{
+"s": "chuo-keizai",
+"u": "中央大学",
+"m": "経済学部 高大接続入学試験・外国語能力特別入学試験",
+"k": "chuo GMARCH マーチ 中大 チャレンジ入試 英語運用能力 国際経営 理工 基幹理工 社会理工 先進理工 学びのパスポート",
+"r": "関東",
+"t": "sougou",
+"y": "ちゅうおう",
+"split": true,
+"fac": true,
+"f": [
+"経済学部",
+"経済学科",
+"社会経済学科"
+]
+},
+{
+"s": "rissho-keizai",
+"u": "立正大学",
+"m": "経済学部 活動評価型・探究実践型",
+"k": "rissho",
+"r": "関東",
+"t": "sougou",
+"y": "りっしょう",
+"split": true,
+"fac": true,
+"f": [
+"経済学部",
+"経済学科"
+]
+},
+{
+"s": "asia-keizai",
+"u": "亜細亜大学",
+"m": "経済学部 学科課題型・自己推薦型",
+"k": "asia アジア 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "あじあ",
+"split": true,
+"fac": true,
+"f": [
+"経済学部",
+"経済学科"
+]
+},
+{
+"s": "teikyo-sougou",
+"u": "帝京大学",
+"m": "総合型選抜",
+"k": "teikyo 帝京大 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "ていきょう",
+"split": false,
+"fac": false,
+"f": [
+"経済学科",
+"経済学部",
+"地域経済学科"
+]
+},
+{
+"s": "kanagawa-sougou",
+"u": "神奈川大学",
+"m": "総合型選抜",
+"k": "kanagawa 神大 じんだい",
+"r": "関東",
+"t": "sougou",
+"y": "かながわ",
+"split": false,
+"fac": false,
+"f": [
+"経済学科",
+"経済データ分析学科"
+]
+},
+{
+"s": "tachibana-keizai",
+"u": "京都橘大学",
+"m": "経済学部 小論文・探究",
+"k": "kyoto tachibana 橘",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとたちばな",
+"split": true,
+"fac": true,
+"f": [
+"経済学部",
+"経済学専攻",
+"経済学科"
+]
+},
+{
+"s": "kobe-suisen",
+"u": "神戸大学",
+"m": "学校推薦型選抜",
+"k": "kobe 神大 しんだい",
+"r": "関西",
+"t": "suisen",
+"y": "こうべ",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "okayama-suisen",
+"u": "岡山大学",
+"m": "学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "okayama 岡大",
+"r": "そのほか",
+"t": "suisen",
+"y": "おかやま",
+"split": false,
+"fac": false,
+"f": [
+"経済学科",
+"経済学部"
+]
+},
+{
+"s": "shinshu-suisen",
+"u": "信州大学",
+"m": "学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "shinshu 信大 長野",
+"r": "中部",
+"t": "suisen",
+"y": "しんしゅう",
+"split": false,
+"fac": false,
+"f": [
+"応用経済学科"
+]
+},
+{
+"s": "kitakyu-suisen",
+"u": "北九州市立大学",
+"m": "学校推薦型選抜",
+"k": "kitakyushu 北九大",
+"r": "そのほか",
+"t": "suisen",
+"y": "きたきゅうしゅうしりつ",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "shizuoka-suisen",
+"u": "静岡大学",
+"m": "学校推薦型選抜",
+"k": "shizuoka 静大",
+"r": "中部",
+"t": "suisen",
+"y": "しずおか",
+"split": false,
+"fac": false,
+"f": [
+"経済学科"
+]
+},
+{
+"s": "fpu-suisen",
+"u": "福井県立大学",
+"m": "学校推薦型選抜",
+"k": "fpu 福井県大 県立大",
+"r": "中部",
+"t": "suisen",
+"y": "ふくいけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"経済学部",
+"経済学科"
+]
+},
+{
+"s": "fukushima-suisen",
+"u": "福島大学",
+"m": "学校推薦型選抜",
+"k": "fukushima 福島 福大",
+"r": "そのほか",
+"t": "suisen",
+"y": "ふくしまだいがく",
+"split": false,
+"fac": false,
+"f": [
+"経済経営学類"
+]
+}
+],
+"keiei": [
+{
+"s": "toyo-keiei",
+"u": "東洋大学",
+"m": "経営学部 学校推薦入試・基礎学力テスト型",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": true,
+"fac": true,
+"f": [
+"経営学部",
+"経営学科",
+"マーケティング学科",
+"会計ファイナンス学科"
+]
+},
+{
+"s": "kansai-ao",
+"u": "関西大学",
+"m": "AO入試",
+"k": "kansai 関大 かんだい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんさい",
+"split": false,
+"fac": false,
+"f": [
+"商学部"
+]
+},
+{
+"s": "kwansei-tankyu",
+"u": "関西学院大学",
+"m": "探究評価型入学試験",
+"k": "kwansei kangaku 関学 かんがく 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんせいがくいん",
+"split": false,
+"fac": false,
+"f": [
+"商学部"
+]
+},
+{
+"s": "doshisha-sougou",
+"u": "同志社大学",
+"m": "総合型選抜・推薦（AO・自己推薦・推薦選抜）",
+"k": "doshisha 同大 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃ",
+"split": false,
+"fac": false,
+"f": [
+"商学部",
+"商学科",
+"商学部商学科"
+]
+},
+{
+"s": "ritsumei-ao",
+"u": "立命館大学",
+"m": "AO選抜入学試験",
+"k": "ritsumeikan 立命 りつめい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "りつめいかん",
+"split": false,
+"fac": false,
+"f": [
+"経営学部"
+]
+},
+{
+"s": "gakushuin-sougou",
+"u": "学習院大学",
+"m": "公募推薦・総合型選抜（AO）",
+"k": "gakushuin 学習院 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "がくしゅういん",
+"split": false,
+"fac": false,
+"f": [
+"経営学科"
+]
+},
+{
+"s": "nihon-shou",
+"u": "日本大学",
+"m": "商学部 総合型選抜",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": true,
+"fac": true,
+"f": [
+"商学部",
+"日大商学部",
+"経営学科",
+"会計学科"
+]
+},
+{
+"s": "komazawa-jiko",
+"u": "駒澤大学",
+"m": "自己推薦選抜（総合評価型・特性評価型）",
+"k": "komazawa 駒沢 駒大 こまだい 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "こまざわ",
+"split": false,
+"fac": false,
+"f": [
+"商学科",
+"経営学科"
+]
+},
+{
+"s": "senshu-sougou",
+"u": "専修大学",
+"m": "総合型選抜・公募制推薦",
+"k": "senshu 専大 せんだい 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "せんしゅう",
+"split": false,
+"fac": false,
+"f": [
+"経営学科",
+"商学部",
+"経営学部"
+]
+},
+{
+"s": "seikei-jiko",
+"u": "成蹊大学",
+"m": "総合型選抜（自己推薦型）",
+"k": "seikei 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "せいけい",
+"split": false,
+"fac": false,
+"f": [
+"経営学部",
+"総合経営学科"
+]
+},
+{
+"s": "kyosan-koubo",
+"u": "京都産業大学",
+"m": "公募推薦入試・総合型選抜",
+"k": "kyoto sangyo 京産 きょうさん 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "きょうとさんぎょう",
+"split": false,
+"fac": false,
+"f": [
+"経営学部"
+]
+},
+{
+"s": "konan-koubo",
+"u": "甲南大学",
+"m": "公募制推薦（AO型 個性重視方式・教科科目型）",
+"k": "konan 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "こうなん",
+"split": false,
+"fac": false,
+"f": [
+"経営学部"
+]
+},
+{
+"s": "rikkyo-sougou",
+"u": "立教大学",
+"m": "自由選抜入試（大学全体）",
+"k": "rikkyo GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "りっきょう",
+"split": false,
+"fac": false,
+"f": [
+"経営学部"
+]
+},
+{
+"s": "daito-sougou",
+"u": "大東文化大学",
+"m": "総合型選抜（前期・中期・後期・基礎学力テスト型）",
+"k": "daito 大東 だいとう 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "だいとうぶんか",
+"split": false,
+"fac": false,
+"f": [
+"経営学科"
+]
+},
+{
+"s": "ynu-sougou",
+"u": "横浜国立大学",
+"m": "総合型・学校推薦型（大学全体）",
+"k": "ynu yokohama 横国 よここく",
+"r": "関東",
+"t": "sougou",
+"y": "よこはまこくりつ",
+"split": false,
+"fac": false,
+"f": [
+"経営学部",
+"経営学科"
+]
+},
+{
+"s": "nanzan-sougou",
+"u": "南山大学",
+"m": "総合型選抜（4つの型）・長期留学経験者推薦",
+"k": "nanzan 南山大 東海 名古屋",
+"r": "中部",
+"t": "sougou",
+"y": "なんざん",
+"split": false,
+"fac": false,
+"f": [
+"経営学科"
+]
+},
+{
+"s": "meijo-koubo",
+"u": "名城大学",
+"m": "公募制推薦・総合型選抜",
+"k": "meijo 名城大 名古屋",
+"r": "中部",
+"t": "suisen",
+"y": "めいじょう",
+"split": false,
+"fac": false,
+"f": [
+"経営学部"
+]
+},
+{
+"s": "fukuoka-suisen",
+"u": "福岡大学",
+"m": "A方式推薦・総合型選抜",
+"k": "fukuoka 福大 ふくだい 九州",
+"r": "そのほか",
+"t": "suisen",
+"y": "ふくおか",
+"split": false,
+"fac": false,
+"f": [
+"経営法学科",
+"商学科",
+"商学部",
+"経営学科"
+]
+},
+{
+"s": "aichi-gakuin-sougou",
+"u": "愛知学院大学",
+"m": "総合型選抜（高大接続型・AO・英語資格）",
+"k": "aichi gakuin 愛知学院 愛院 あいがく",
+"r": "中部",
+"t": "sougou",
+"y": "あいちがくいん",
+"split": false,
+"fac": false,
+"f": [
+"商学部",
+"経営学部"
+]
+},
+{
+"s": "kokushikan-sougou",
+"u": "国士舘大学",
+"m": "総合型選抜（AO選抜）・公募推薦",
+"k": "kokushikan 国士舘 国士館 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "こくしかん",
+"split": false,
+"fac": false,
+"f": [
+"経営学部"
+]
+},
+{
+"s": "omu-suisen",
+"u": "大阪公立大学",
+"m": "学校推薦型選抜・総合型選抜",
+"k": "omu osaka 大阪公立 大公大 阪公 大阪府立 大阪市立",
+"r": "関西",
+"t": "suisen",
+"y": "おおさかこうりつ",
+"split": false,
+"fac": false,
+"f": [
+"商学部"
+]
+},
+{
+"s": "sanno-sougou",
+"u": "産業能率大学",
+"m": "総合型選抜・公募推薦",
+"k": "sanno 産能 産能大 産業能率",
+"r": "関東",
+"t": "sougou",
+"y": "さんぎょうのうりつ",
+"split": false,
+"fac": false,
+"f": [
+"経営学部",
+"経営学科",
+"マーケティング学科"
+]
+},
+{
+"s": "seijo-sougou",
+"u": "成城大学",
+"m": "総合型選抜",
+"k": "seijo 成城 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "せいじょう",
+"split": false,
+"fac": false,
+"f": [
+"経営学科"
+]
+},
+{
+"s": "chukyo-sougou",
+"u": "中京大学",
+"m": "総合型選抜・公募推薦",
+"k": "chukyo 中京 中京大",
+"r": "中部",
+"t": "sougou",
+"y": "ちゅうきょう",
+"split": false,
+"fac": false,
+"f": [
+"経営学部",
+"ビジネス専攻"
+]
+},
+{
+"s": "setsunan-sougou",
+"u": "摂南大学",
+"m": "AO入試・公募制推薦",
+"k": "setsunan 摂南 摂神追桃",
+"r": "関西",
+"t": "sougou",
+"y": "せつなん",
+"split": false,
+"fac": false,
+"f": [
+"経営学部"
+]
+},
+{
+"s": "tohoku-gakuin-sougou",
+"u": "東北学院大学",
+"m": "総合型選抜・公募推薦",
+"k": "tohoku gakuin 東北学院 学院大",
+"r": "そのほか",
+"t": "sougou",
+"y": "とうほくがくいん",
+"split": false,
+"fac": false,
+"f": [
+"経営学科"
+]
+},
+{
+"s": "matsuyama-sougou",
+"u": "松山大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "matsuyama 松山 松大",
+"r": "そのほか",
+"t": "sougou",
+"y": "まつやま",
+"split": false,
+"fac": false,
+"f": [
+"経営学部",
+"経営学科"
+]
+},
+{
+"s": "swu-sougou",
+"u": "昭和女子大学",
+"m": "総合型選抜・公募制推薦",
+"k": "swu 昭和女子 昭女 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "しょうわじょし",
+"split": false,
+"fac": false,
+"f": [
+"会計ファイナンス学科"
+]
+},
+{
+"s": "tus-sougou",
+"u": "東京理科大学",
+"m": "総合型選抜",
+"k": "tus 理科大 東京理科 理科 りかだい",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうりか",
+"split": false,
+"fac": false,
+"f": [
+"経営学部",
+"経営学科",
+"ビジネスエコノミクス学科"
+]
+},
+{
+"s": "nodai-sougou",
+"u": "東京農業大学",
+"m": "総合型選抜・公募制推薦",
+"k": "nodai 農大 東京農大 東京農業 のうだい",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうのうぎょう",
+"split": false,
+"fac": false,
+"f": [
+"アグリビジネス学科",
+"自然資源経営学科"
+]
+},
+{
+"s": "musashino-keiei",
+"u": "武蔵野大学",
+"m": "経営学部・アントレプレナーシップ学部 Ⅰ期・Ⅱ期",
+"k": "musashino",
+"r": "関東",
+"t": "sougou",
+"y": "むさしの",
+"split": true,
+"fac": true,
+"f": [
+"経営学部",
+"経営学科",
+"会計ガバナンス学科"
+]
+},
+{
+"s": "hosei-sougou",
+"u": "法政大学",
+"m": "総合型選抜（自己推薦・公募推薦）",
+"k": "hosei 法大 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "ほうせい",
+"split": false,
+"fac": false,
+"f": [
+"経営学部",
+"経営戦略学科"
+]
+},
+{
+"s": "chuo-shou",
+"u": "中央大学",
+"m": "商学部 外国語能力特別入学試験",
+"k": "chuo GMARCH マーチ 中大 チャレンジ入試 英語運用能力 国際経営 理工 基幹理工 社会理工 先進理工 学びのパスポート",
+"r": "関東",
+"t": "sougou",
+"y": "ちゅうおう",
+"split": true,
+"fac": true,
+"f": [
+"商学部",
+"経営学科",
+"会計学科"
+]
+},
+{
+"s": "rissho-keiei",
+"u": "立正大学",
+"m": "経営学部 探究実践型（レポート方式）",
+"k": "rissho",
+"r": "関東",
+"t": "sougou",
+"y": "りっしょう",
+"split": true,
+"fac": true,
+"f": [
+"経営学部",
+"経営学科"
+]
+},
+{
+"s": "asia-keiei",
+"u": "亜細亜大学",
+"m": "経営学部 学科課題型・自己推薦型・ホスピタリティAO",
+"k": "asia アジア 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "あじあ",
+"split": true,
+"fac": true,
+"f": [
+"経営学部",
+"経営学科"
+]
+},
+{
+"s": "teikyo-sougou",
+"u": "帝京大学",
+"m": "総合型選抜",
+"k": "teikyo 帝京大 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "ていきょう",
+"split": false,
+"fac": false,
+"f": [
+"経営学科"
+]
+},
+{
+"s": "kanagawa-sougou",
+"u": "神奈川大学",
+"m": "総合型選抜",
+"k": "kanagawa 神大 じんだい",
+"r": "関東",
+"t": "sougou",
+"y": "かながわ",
+"split": false,
+"fac": false,
+"f": [
+"現代ビジネス学科"
+]
+},
+{
+"s": "aichi-shukutoku-sougou",
+"u": "愛知淑徳大学",
+"m": "総合型選抜",
+"k": "aichi shukutoku",
+"r": "中部",
+"t": "sougou",
+"y": "あいちしゅくとく",
+"split": false,
+"fac": false,
+"f": [
+"ビジネス学部"
+]
+},
+{
+"s": "tachibana-keiei",
+"u": "京都橘大学",
+"m": "経営学部 小論文・探究（2次はGD）",
+"k": "kyoto tachibana 橘",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとたちばな",
+"split": true,
+"fac": true,
+"f": [
+"経営学部",
+"経営学専攻",
+"経営学科"
+]
+},
+{
+"s": "kobe-suisen",
+"u": "神戸大学",
+"m": "学校推薦型選抜",
+"k": "kobe 神大 しんだい",
+"r": "関西",
+"t": "suisen",
+"y": "こうべ",
+"split": false,
+"fac": false,
+"f": [
+"経営学部"
+]
+},
+{
+"s": "gifu-suisen",
+"u": "岐阜大学",
+"m": "学校推薦型選抜",
+"k": "gifu 岐大",
+"r": "中部",
+"t": "suisen",
+"y": "ぎふ",
+"split": false,
+"fac": false,
+"f": [
+"社会システム経営学環"
+]
+},
+{
+"s": "fpu-suisen",
+"u": "福井県立大学",
+"m": "学校推薦型選抜",
+"k": "fpu 福井県大 県立大",
+"r": "中部",
+"t": "suisen",
+"y": "ふくいけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"経営学科"
+]
+}
+],
+"hou": [
+{
+"s": "toyo-hou",
+"u": "東洋大学",
+"m": "法学部 学校推薦入試・基礎学力テスト型",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": true,
+"fac": true,
+"f": [
+"法学部",
+"法律学科"
+]
+},
+{
+"s": "kansai-ao",
+"u": "関西大学",
+"m": "AO入試",
+"k": "kansai 関大 かんだい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんさい",
+"split": false,
+"fac": false,
+"f": [
+"法学部"
+]
+},
+{
+"s": "kwansei-tankyu",
+"u": "関西学院大学",
+"m": "探究評価型入学試験",
+"k": "kwansei kangaku 関学 かんがく 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんせいがくいん",
+"split": false,
+"fac": false,
+"f": [
+"法学部",
+"法律学科"
+]
+},
+{
+"s": "doshisha-sougou",
+"u": "同志社大学",
+"m": "総合型選抜・推薦（AO・自己推薦・推薦選抜）",
+"k": "doshisha 同大 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃ",
+"split": false,
+"fac": false,
+"f": [
+"法学部"
+]
+},
+{
+"s": "gakushuin-sougou",
+"u": "学習院大学",
+"m": "公募推薦・総合型選抜（AO）",
+"k": "gakushuin 学習院 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "がくしゅういん",
+"split": false,
+"fac": false,
+"f": [
+"法学部"
+]
+},
+{
+"s": "nihon-hou",
+"u": "日本大学",
+"m": "法学部 総合型選抜（CL方式）",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": true,
+"fac": true,
+"f": [
+"法学部",
+"法律学科",
+"第二部法律学科"
+]
+},
+{
+"s": "komazawa-jiko",
+"u": "駒澤大学",
+"m": "自己推薦選抜（総合評価型・特性評価型）",
+"k": "komazawa 駒沢 駒大 こまだい 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "こまざわ",
+"split": false,
+"fac": false,
+"f": [
+"法律学科"
+]
+},
+{
+"s": "seikei-jiko",
+"u": "成蹊大学",
+"m": "総合型選抜（自己推薦型）",
+"k": "seikei 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "せいけい",
+"split": false,
+"fac": false,
+"f": [
+"法学部",
+"法律学科"
+]
+},
+{
+"s": "dokkyo-sougou",
+"u": "獨協大学",
+"m": "総合型選抜・推薦（自己推薦・Q入試・課外活動推薦）",
+"k": "dokkyo 独協 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "どっきょう",
+"split": false,
+"fac": false,
+"f": [
+"法学部"
+]
+},
+{
+"s": "kyosan-koubo",
+"u": "京都産業大学",
+"m": "公募推薦入試・総合型選抜",
+"k": "kyoto sangyo 京産 きょうさん 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "きょうとさんぎょう",
+"split": false,
+"fac": false,
+"f": [
+"法学部",
+"法律学科"
+]
+},
+{
+"s": "keio-hou-fit",
+"u": "慶應義塾大学",
+"m": "法学部 FIT入試",
+"k": "keio 慶応 慶大 早慶 早慶上智ICU SFC sfc 湘南藤沢 総合政策 環境情報 総環 慶應通信 慶応通信 通信教育",
+"r": "関東",
+"t": "sougou",
+"y": "けいおうぎじゅく",
+"split": true,
+"fac": true,
+"f": [
+"法学部",
+"法律学科"
+]
+},
+{
+"s": "daito-sougou",
+"u": "大東文化大学",
+"m": "総合型選抜（前期・中期・後期・基礎学力テスト型）",
+"k": "daito 大東 だいとう 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "だいとうぶんか",
+"split": false,
+"fac": false,
+"f": [
+"法律学科"
+]
+},
+{
+"s": "meijo-koubo",
+"u": "名城大学",
+"m": "公募制推薦・総合型選抜",
+"k": "meijo 名城大 名古屋",
+"r": "中部",
+"t": "suisen",
+"y": "めいじょう",
+"split": false,
+"fac": false,
+"f": [
+"法学部"
+]
+},
+{
+"s": "fukuoka-suisen",
+"u": "福岡大学",
+"m": "A方式推薦・総合型選抜",
+"k": "fukuoka 福大 ふくだい 九州",
+"r": "そのほか",
+"t": "suisen",
+"y": "ふくおか",
+"split": false,
+"fac": false,
+"f": [
+"法学部",
+"法律学科"
+]
+},
+{
+"s": "aichi-gakuin-sougou",
+"u": "愛知学院大学",
+"m": "総合型選抜（高大接続型・AO・英語資格）",
+"k": "aichi gakuin 愛知学院 愛院 あいがく",
+"r": "中部",
+"t": "sougou",
+"y": "あいちがくいん",
+"split": false,
+"fac": false,
+"f": [
+"法律学科"
+]
+},
+{
+"s": "kokushikan-sougou",
+"u": "国士舘大学",
+"m": "総合型選抜（AO選抜）・公募推薦",
+"k": "kokushikan 国士舘 国士館 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "こくしかん",
+"split": false,
+"fac": false,
+"f": [
+"法学部"
+]
+},
+{
+"s": "kyoto-tokushoku",
+"u": "京都大学",
+"m": "特色入試",
+"k": "kyoto 京大 京都 特色入試 旧帝",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとだいがく",
+"split": false,
+"fac": false,
+"f": [
+"法学部"
+]
+},
+{
+"s": "nagoya-suisen",
+"u": "名古屋大学",
+"m": "学校推薦型選抜",
+"k": "nagoya 名大 名古屋 旧帝",
+"r": "中部",
+"t": "suisen",
+"y": "なごやだいがく",
+"split": false,
+"fac": false,
+"f": [
+"法学部"
+]
+},
+{
+"s": "todai-suisen",
+"u": "東京大学",
+"m": "学校推薦型選抜",
+"k": "tokyo todai 東大 旧帝 推薦",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"法学部"
+]
+},
+{
+"s": "kagawa-sougou",
+"u": "香川大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kagawa 香川 香大",
+"r": "そのほか",
+"t": "sougou",
+"y": "かがわだいがく",
+"split": false,
+"fac": false,
+"f": [
+"法学部"
+]
+},
+{
+"s": "kyushu-sougou",
+"u": "九州大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kyushu 九大 九州 旧帝 共創",
+"r": "そのほか",
+"t": "sougou",
+"y": "きゅうしゅうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"法学部"
+]
+},
+{
+"s": "hiroshima-sougou",
+"u": "広島大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "hiroshima 広大 広島",
+"r": "そのほか",
+"t": "sougou",
+"y": "ひろしまだいがく",
+"split": false,
+"fac": false,
+"f": [
+"法学部"
+]
+},
+{
+"s": "seijo-sougou",
+"u": "成城大学",
+"m": "総合型選抜",
+"k": "seijo 成城 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "せいじょう",
+"split": false,
+"fac": false,
+"f": [
+"法学部",
+"法律学科"
+]
+},
+{
+"s": "chukyo-sougou",
+"u": "中京大学",
+"m": "総合型選抜・公募推薦",
+"k": "chukyo 中京 中京大",
+"r": "中部",
+"t": "sougou",
+"y": "ちゅうきょう",
+"split": false,
+"fac": false,
+"f": [
+"法学部"
+]
+},
+{
+"s": "setsunan-sougou",
+"u": "摂南大学",
+"m": "AO入試・公募制推薦",
+"k": "setsunan 摂南 摂神追桃",
+"r": "関西",
+"t": "sougou",
+"y": "せつなん",
+"split": false,
+"fac": false,
+"f": [
+"法学部"
+]
+},
+{
+"s": "matsuyama-sougou",
+"u": "松山大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "matsuyama 松山 松大",
+"r": "そのほか",
+"t": "sougou",
+"y": "まつやま",
+"split": false,
+"fac": false,
+"f": [
+"法学部",
+"法学科"
+]
+},
+{
+"s": "musashino-hou-keizai",
+"u": "武蔵野大学",
+"m": "法学部・経済学部 Ⅰ期（面接型）・Ⅱ期（基礎学力型）",
+"k": "musashino",
+"r": "関東",
+"t": "sougou",
+"y": "むさしの",
+"split": true,
+"fac": true,
+"f": [
+"法学部",
+"法律学科"
+]
+},
+{
+"s": "hosei-hou",
+"u": "法政大学",
+"m": "法学部 国際政治学科 英語外部試験利用自己推薦",
+"k": "hosei 法大 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "ほうせい",
+"split": true,
+"fac": true,
+"f": [
+"法学部"
+]
+},
+{
+"s": "chuo-hou",
+"u": "中央大学",
+"m": "法学部 チャレンジ入試・英語運用能力特別入試",
+"k": "chuo GMARCH マーチ 中大 チャレンジ入試 英語運用能力 国際経営 理工 基幹理工 社会理工 先進理工 学びのパスポート",
+"r": "関東",
+"t": "sougou",
+"y": "ちゅうおう",
+"split": true,
+"fac": true,
+"f": [
+"法学部",
+"法律学科"
+]
+},
+{
+"s": "rissho-hou",
+"u": "立正大学",
+"m": "法学部 活動評価型・探究実践型",
+"k": "rissho",
+"r": "関東",
+"t": "sougou",
+"y": "りっしょう",
+"split": true,
+"fac": true,
+"f": [
+"法学部",
+"法学科"
+]
+},
+{
+"s": "asia-hou",
+"u": "亜細亜大学",
+"m": "法学部 学科課題型・自己推薦型",
+"k": "asia アジア 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "あじあ",
+"split": true,
+"fac": true,
+"f": [
+"法学部",
+"法律学科"
+]
+},
+{
+"s": "teikyo-sougou",
+"u": "帝京大学",
+"m": "総合型選抜",
+"k": "teikyo 帝京大 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "ていきょう",
+"split": false,
+"fac": false,
+"f": [
+"法学部",
+"法律学科"
+]
+},
+{
+"s": "kanagawa-sougou",
+"u": "神奈川大学",
+"m": "総合型選抜",
+"k": "kanagawa 神大 じんだい",
+"r": "関東",
+"t": "sougou",
+"y": "かながわ",
+"split": false,
+"fac": false,
+"f": [
+"法律学科"
+]
+},
+{
+"s": "shinshu-suisen",
+"u": "信州大学",
+"m": "学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "shinshu 信大 長野",
+"r": "中部",
+"t": "suisen",
+"y": "しんしゅう",
+"split": false,
+"fac": false,
+"f": [
+"経法学部総合法律学科",
+"総合法律学科"
+]
+},
+{
+"s": "kitakyu-suisen",
+"u": "北九州市立大学",
+"m": "学校推薦型選抜",
+"k": "kitakyushu 北九大",
+"r": "そのほか",
+"t": "suisen",
+"y": "きたきゅうしゅうしりつ",
+"split": false,
+"fac": false,
+"f": [
+"法学部",
+"法学部法律学科"
+]
+},
+{
+"s": "ibaraki-suisen",
+"u": "茨城大学",
+"m": "学校推薦型選抜",
+"k": "ibaraki 茨大",
+"r": "関東",
+"t": "suisen",
+"y": "いばらき",
+"split": false,
+"fac": false,
+"f": [
+"法律経済学科"
+]
+},
+{
+"s": "shizuoka-suisen",
+"u": "静岡大学",
+"m": "学校推薦型選抜",
+"k": "shizuoka 静大",
+"r": "中部",
+"t": "suisen",
+"y": "しずおか",
+"split": false,
+"fac": false,
+"f": [
+"法学科"
+]
+}
+],
+"shakai": [
+{
+"s": "toyo-shakai",
+"u": "東洋大学",
+"m": "社会学部 自己推薦・学校推薦・基礎学力テスト型",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": true,
+"fac": true,
+"f": [
+"社会学部",
+"社会学科"
+]
+},
+{
+"s": "kansai-ao",
+"u": "関西大学",
+"m": "AO入試",
+"k": "kansai 関大 かんだい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんさい",
+"split": false,
+"fac": false,
+"f": [
+"社会学部",
+"社会安全学部"
+]
+},
+{
+"s": "kwansei-tankyu",
+"u": "関西学院大学",
+"m": "探究評価型入学試験",
+"k": "kwansei kangaku 関学 かんがく 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんせいがくいん",
+"split": false,
+"fac": false,
+"f": [
+"社会学部",
+"社会学科"
+]
+},
+{
+"s": "doshisha-sougou",
+"u": "同志社大学",
+"m": "総合型選抜・推薦（AO・自己推薦・推薦選抜）",
+"k": "doshisha 同大 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃ",
+"split": false,
+"fac": false,
+"f": [
+"社会学部"
+]
+},
+{
+"s": "ritsumei-ao",
+"u": "立命館大学",
+"m": "AO選抜入学試験",
+"k": "ritsumeikan 立命 りつめい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "りつめいかん",
+"split": false,
+"fac": false,
+"f": [
+"産業社会学部"
+]
+},
+{
+"s": "nihon-bunri",
+"u": "日本大学",
+"m": "文理学部 総合型選抜（14学科）",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": false,
+"fac": true,
+"f": [
+"社会学科"
+]
+},
+{
+"s": "komazawa-jiko",
+"u": "駒澤大学",
+"m": "自己推薦選抜（総合評価型・特性評価型）",
+"k": "komazawa 駒沢 駒大 こまだい 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "こまざわ",
+"split": false,
+"fac": false,
+"f": [
+"社会学専攻",
+"文学部社会学科社会学専攻",
+"社会学科"
+]
+},
+{
+"s": "kyosan-koubo",
+"u": "京都産業大学",
+"m": "公募推薦入試・総合型選抜",
+"k": "kyoto sangyo 京産 きょうさん 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "きょうとさんぎょう",
+"split": false,
+"fac": false,
+"f": [
+"現代社会学部",
+"現代社会学科"
+]
+},
+{
+"s": "ryukoku-sougou",
+"u": "龍谷大学",
+"m": "総合型選抜（学部独自方式・英語型など）",
+"k": "ryukoku 龍大 竜谷 りゅうだい 産近甲龍",
+"r": "関西",
+"t": "sougou",
+"y": "りゅうこく",
+"split": false,
+"fac": false,
+"f": [
+"総合社会学科"
+]
+},
+{
+"s": "waseda-sougou",
+"u": "早稲田大学",
+"m": "総合型選抜・推薦（大学全体）",
+"k": "waseda 早大 そうだい 早慶 早慶上智ICU スポ科 スポーツ科学 スポーツ自己推薦",
+"r": "関東",
+"t": "sougou",
+"y": "わせだ",
+"split": false,
+"fac": false,
+"f": [
+"社会科学部"
+]
+},
+{
+"s": "rikkyo-gendai",
+"u": "立教大学",
+"m": "社会学部 現代文化学科 自由選抜入試",
+"k": "rikkyo GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "りっきょう",
+"split": true,
+"fac": true,
+"f": [
+"社会学部",
+"社会学科"
+]
+},
+{
+"s": "daito-sougou",
+"u": "大東文化大学",
+"m": "総合型選抜（前期・中期・後期・基礎学力テスト型）",
+"k": "daito 大東 だいとう 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "だいとうぶんか",
+"split": false,
+"fac": false,
+"f": [
+"社会学科"
+]
+},
+{
+"s": "twcu-sougou",
+"u": "東京女子大学",
+"m": "総合型選抜（知のかけはし入学試験）",
+"k": "twcu 東女 東京女子 女子大 知のかけはし",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうじょし",
+"split": false,
+"fac": false,
+"f": [
+"社会コミュニケーション学科"
+]
+},
+{
+"s": "jwu-sougou",
+"u": "日本女子大学",
+"m": "総合型選抜",
+"k": "jwu 日女 日本女子 ポンジョ 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "にほんじょし",
+"split": false,
+"fac": false,
+"f": [
+"人間社会学部",
+"現代社会学科"
+]
+},
+{
+"s": "ehime-sougou",
+"u": "愛媛大学",
+"m": "総合型選抜・学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "ehime 愛媛 愛大 えひめ",
+"r": "そのほか",
+"t": "sougou",
+"y": "えひめ",
+"split": false,
+"fac": false,
+"f": [
+"社会共創学部",
+"人文社会学科"
+]
+},
+{
+"s": "aichi-gakuin-sougou",
+"u": "愛知学院大学",
+"m": "総合型選抜（高大接続型・AO・英語資格）",
+"k": "aichi gakuin 愛知学院 愛院 あいがく",
+"r": "中部",
+"t": "sougou",
+"y": "あいちがくいん",
+"split": false,
+"fac": false,
+"f": [
+"現代社会法学科"
+]
+},
+{
+"s": "iwate-sougou",
+"u": "岩手大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "iwate 岩手 岩大",
+"r": "そのほか",
+"t": "sougou",
+"y": "いわてだいがく",
+"split": false,
+"fac": false,
+"f": [
+"人文社会科学部"
+]
+},
+{
+"s": "tsukuba-sougou",
+"u": "筑波大学",
+"m": "AC入試・学校推薦型選抜",
+"k": "tsukuba 筑波 筑波大 AC入試",
+"r": "関東",
+"t": "sougou",
+"y": "つくばだいがく",
+"split": false,
+"fac": false,
+"f": [
+"社会学類"
+]
+},
+{
+"s": "seijo-sougou",
+"u": "成城大学",
+"m": "総合型選抜",
+"k": "seijo 成城 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "せいじょう",
+"split": false,
+"fac": false,
+"f": [
+"社会イノベーション学部"
+]
+},
+{
+"s": "chukyo-sougou",
+"u": "中京大学",
+"m": "総合型選抜・公募推薦",
+"k": "chukyo 中京 中京大",
+"r": "中部",
+"t": "sougou",
+"y": "ちゅうきょう",
+"split": false,
+"fac": false,
+"f": [
+"社会学専攻"
+]
+},
+{
+"s": "setsunan-sougou",
+"u": "摂南大学",
+"m": "AO入試・公募制推薦",
+"k": "setsunan 摂南 摂神追桃",
+"r": "関西",
+"t": "sougou",
+"y": "せつなん",
+"split": false,
+"fac": false,
+"f": [
+"現代社会学部"
+]
+},
+{
+"s": "tmu-suisen",
+"u": "東京都立大学",
+"m": "一般推薦・総合型選抜",
+"k": "tmu 都立大 都立 首都大",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうとりつ",
+"split": false,
+"fac": false,
+"f": [
+"人間社会学科",
+"人文社会学部"
+]
+},
+{
+"s": "matsuyama-sougou",
+"u": "松山大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "matsuyama 松山 松大",
+"r": "そのほか",
+"t": "sougou",
+"y": "まつやま",
+"split": false,
+"fac": false,
+"f": [
+"社会学科",
+"人文学部社会学科"
+]
+},
+{
+"s": "dwc-sougou",
+"u": "同志社女子大学",
+"m": "AO方式・公募制推薦",
+"k": "dwc 同女 同志社女子 女子大",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃじょし",
+"split": false,
+"fac": false,
+"f": [
+"現代社会学部",
+"社会システム学科"
+]
+},
+{
+"s": "chuo-bun",
+"u": "中央大学",
+"m": "文学部 自己推薦入学試験（12専攻）",
+"k": "chuo GMARCH マーチ 中大 チャレンジ入試 英語運用能力 国際経営 理工 基幹理工 社会理工 先進理工 学びのパスポート",
+"r": "関東",
+"t": "sougou",
+"y": "ちゅうおう",
+"split": false,
+"fac": true,
+"f": [
+"社会学専攻"
+]
+},
+{
+"s": "rissho-bun",
+"u": "立正大学",
+"m": "文学部 探究実践型・活動評価型",
+"k": "rissho",
+"r": "関東",
+"t": "sougou",
+"y": "りっしょう",
+"split": false,
+"fac": true,
+"f": [
+"社会学科"
+]
+},
+{
+"s": "asia-shakai",
+"u": "亜細亜大学",
+"m": "社会学部 学科課題型・自己推薦型",
+"k": "asia アジア 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "あじあ",
+"split": true,
+"fac": true,
+"f": [
+"社会学部",
+"現代社会学科"
+]
+},
+{
+"s": "musashi-media",
+"u": "武蔵大学",
+"m": "社会学部 メディア社会学科 総合型選抜",
+"k": "musashi 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "むさし",
+"split": true,
+"fac": true,
+"f": [
+"社会学部",
+"社会学科"
+]
+},
+{
+"s": "meigaku-fukushi",
+"u": "明治学院大学",
+"m": "社会学部 社会福祉学科 自己推薦AO入学試験",
+"k": "meiji gakuin 明学 めいがく 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "めいじがくいん",
+"split": true,
+"fac": true,
+"f": [
+"社会学部"
+]
+},
+{
+"s": "teikyo-sougou",
+"u": "帝京大学",
+"m": "総合型選抜",
+"k": "teikyo 帝京大 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "ていきょう",
+"split": false,
+"fac": false,
+"f": [
+"社会学科"
+]
+},
+{
+"s": "shinshu-suisen",
+"u": "信州大学",
+"m": "学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "shinshu 信大 長野",
+"r": "中部",
+"t": "suisen",
+"y": "しんしゅう",
+"split": false,
+"fac": false,
+"f": [
+"サステナブル社会協創学環"
+]
+},
+{
+"s": "ibaraki-suisen",
+"u": "茨城大学",
+"m": "学校推薦型選抜",
+"k": "ibaraki 茨大",
+"r": "関東",
+"t": "suisen",
+"y": "いばらき",
+"split": false,
+"fac": false,
+"f": [
+"人文社会科学部",
+"現代社会学科"
+]
+},
+{
+"s": "shizuoka-suisen",
+"u": "静岡大学",
+"m": "学校推薦型選抜",
+"k": "shizuoka 静大",
+"r": "中部",
+"t": "suisen",
+"y": "しずおか",
+"split": false,
+"fac": false,
+"f": [
+"人文社会科学部",
+"社会学科"
+]
+},
+{
+"s": "kyokyo-suisen",
+"u": "京都教育大学",
+"m": "学校推薦型選抜",
+"k": "kyokyo 京教",
+"r": "関西",
+"t": "suisen",
+"y": "きょうときょういく",
+"split": false,
+"fac": false,
+"f": [
+"社会領域専攻"
+]
+}
+],
+"kanko": [
+{
+"s": "toyo-kanko",
+"u": "東洋大学",
+"m": "国際観光学部 AO型推薦・学校推薦",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": true,
+"fac": true,
+"f": [
+"国際観光学部",
+"国際観光学科"
+]
+},
+{
+"s": "kyosan-koubo",
+"u": "京都産業大学",
+"m": "公募推薦入試・総合型選抜",
+"k": "kyoto sangyo 京産 きょうさん 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "きょうとさんぎょう",
+"split": false,
+"fac": false,
+"f": [
+"文化観光学科"
+]
+},
+{
+"s": "apu-sougou",
+"u": "立命館アジア太平洋大学（APU）",
+"m": "総合型選抜（探究型・論述型・活動アピール方式）",
+"k": "apu えーぴーゆー エーピーユー 立命館アジア太平洋 立命館APU",
+"r": "そのほか",
+"t": "sougou",
+"y": "りつめいかんあじあたいへいよう",
+"split": false,
+"fac": false,
+"f": [
+"サステイナビリティ観光学部"
+]
+},
+{
+"s": "teikyo-sougou",
+"u": "帝京大学",
+"m": "総合型選抜",
+"k": "teikyo 帝京大 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "ていきょう",
+"split": false,
+"fac": false,
+"f": [
+"観光経営学科"
+]
+},
+{
+"s": "aichi-shukutoku-sougou",
+"u": "愛知淑徳大学",
+"m": "総合型選抜",
+"k": "aichi shukutoku",
+"r": "中部",
+"t": "sougou",
+"y": "あいちしゅくとく",
+"split": false,
+"fac": false,
+"f": [
+"観光専攻"
+]
+}
+],
+"kokusai": [
+{
+"s": "toyo-kokusai",
+"u": "東洋大学",
+"m": "国際学部 AO型推薦（GINOS・ジャンル・セレクト・Web体験授業型）",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": true,
+"fac": true,
+"f": [
+"国際学部",
+"国際地域学科",
+"国際地域専攻"
+]
+},
+{
+"s": "sophia-koubo",
+"u": "上智大学",
+"m": "推薦入学試験（公募制）",
+"k": "sophia jochi ソフィア 早慶上智ICU",
+"r": "関東",
+"t": "suisen",
+"y": "じょうち",
+"split": false,
+"fac": false,
+"f": [
+"国際教養学部"
+]
+},
+{
+"s": "kwansei-tankyu",
+"u": "関西学院大学",
+"m": "探究評価型入学試験",
+"k": "kwansei kangaku 関学 かんがく 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんせいがくいん",
+"split": false,
+"fac": false,
+"f": [
+"国際学部",
+"国際学科"
+]
+},
+{
+"s": "doshisha-sougou",
+"u": "同志社大学",
+"m": "総合型選抜・推薦（AO・自己推薦・推薦選抜）",
+"k": "doshisha 同大 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃ",
+"split": false,
+"fac": false,
+"f": [
+"グローバル地域文化学部"
+]
+},
+{
+"s": "ritsumei-ao",
+"u": "立命館大学",
+"m": "AO選抜入学試験",
+"k": "ritsumeikan 立命 りつめい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "りつめいかん",
+"split": false,
+"fac": false,
+"f": [
+"国際関係学部"
+]
+},
+{
+"s": "gakushuin-sougou",
+"u": "学習院大学",
+"m": "公募推薦・総合型選抜（AO）",
+"k": "gakushuin 学習院 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "がくしゅういん",
+"split": false,
+"fac": false,
+"f": [
+"国際社会科学部",
+"国際文化交流学部"
+]
+},
+{
+"s": "nihon-sougou",
+"u": "日本大学",
+"m": "総合型選抜（学部ごと）",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": false,
+"fac": false,
+"f": [
+"国際関係学部"
+]
+},
+{
+"s": "senshu-sougou",
+"u": "専修大学",
+"m": "総合型選抜・公募制推薦",
+"k": "senshu 専大 せんだい 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "せんしゅう",
+"split": false,
+"fac": false,
+"f": [
+"国際経済学科",
+"異文化コミュニケーション学科"
+]
+},
+{
+"s": "seikei-jiko",
+"u": "成蹊大学",
+"m": "総合型選抜（自己推薦型）",
+"k": "seikei 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "せいけい",
+"split": false,
+"fac": false,
+"f": [
+"国際共創学部"
+]
+},
+{
+"s": "dokkyo-sougou",
+"u": "獨協大学",
+"m": "総合型選抜・推薦（自己推薦・Q入試・課外活動推薦）",
+"k": "dokkyo 独協 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "どっきょう",
+"split": false,
+"fac": false,
+"f": [
+"国際教養学部"
+]
+},
+{
+"s": "kyosan-koubo",
+"u": "京都産業大学",
+"m": "公募推薦入試・総合型選抜",
+"k": "kyoto sangyo 京産 きょうさん 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "きょうとさんぎょう",
+"split": false,
+"fac": false,
+"f": [
+"国際関係学部",
+"国際関係学科"
+]
+},
+{
+"s": "konan-koubo",
+"u": "甲南大学",
+"m": "公募制推薦（AO型 個性重視方式・教科科目型）",
+"k": "konan 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "こうなん",
+"split": false,
+"fac": false,
+"f": [
+"グローバル教養学環"
+]
+},
+{
+"s": "ryukoku-sougou",
+"u": "龍谷大学",
+"m": "総合型選抜（学部独自方式・英語型など）",
+"k": "ryukoku 龍大 竜谷 りゅうだい 産近甲龍",
+"r": "関西",
+"t": "sougou",
+"y": "りゅうこく",
+"split": false,
+"fac": false,
+"f": [
+"国際学部",
+"国際文化学科",
+"グローバルスタディーズ学科"
+]
+},
+{
+"s": "waseda-sils-ao",
+"u": "早稲田大学",
+"m": "国際教養学部 AO入試",
+"k": "waseda 早大 そうだい 早慶 早慶上智ICU スポ科 スポーツ科学 スポーツ自己推薦",
+"r": "関東",
+"t": "sougou",
+"y": "わせだ",
+"split": true,
+"fac": true,
+"f": [
+"国際教養学部",
+"国際教養学科"
+]
+},
+{
+"s": "rikkyo-sougou",
+"u": "立教大学",
+"m": "自由選抜入試（大学全体）",
+"k": "rikkyo GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "りっきょう",
+"split": false,
+"fac": false,
+"f": [
+"異文化コミュニケーション学部"
+]
+},
+{
+"s": "apu-sougou",
+"u": "立命館アジア太平洋大学（APU）",
+"m": "総合型選抜（探究型・論述型・活動アピール方式）",
+"k": "apu えーぴーゆー エーピーユー 立命館アジア太平洋 立命館APU",
+"r": "そのほか",
+"t": "sougou",
+"y": "りつめいかんあじあたいへいよう",
+"split": false,
+"fac": false,
+"f": [
+"国際経営学部"
+]
+},
+{
+"s": "daito-sougou",
+"u": "大東文化大学",
+"m": "総合型選抜（前期・中期・後期・基礎学力テスト型）",
+"k": "daito 大東 だいとう 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "だいとうぶんか",
+"split": false,
+"fac": false,
+"f": [
+"国際関係学科",
+"国際文化学科"
+]
+},
+{
+"s": "ycu-kokusai",
+"u": "横浜市立大学",
+"m": "国際教養学部 総合型選抜",
+"k": "yokohama ycu 市大 横市",
+"r": "関東",
+"t": "sougou",
+"y": "よこはましりつ",
+"split": true,
+"fac": true,
+"f": [
+"国際教養学部"
+]
+},
+{
+"s": "tsuru-suisen",
+"u": "都留文科大学",
+"m": "学校推薦型選抜・総合型選抜",
+"k": "tsuru 都留文 都留文科 つるぶん",
+"r": "関東",
+"t": "suisen",
+"y": "つるぶんか",
+"split": false,
+"fac": false,
+"f": [
+"国際教育学科"
+]
+},
+{
+"s": "tsuda-sougou",
+"u": "津田塾大学",
+"m": "総合型選抜（6方式）",
+"k": "tsuda 津田 津田塾 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "つだじゅく",
+"split": false,
+"fac": false,
+"f": [
+"国際関係学科",
+"国際協力学科"
+]
+},
+{
+"s": "twcu-sougou",
+"u": "東京女子大学",
+"m": "総合型選抜（知のかけはし入学試験）",
+"k": "twcu 東女 東京女子 女子大 知のかけはし",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうじょし",
+"split": false,
+"fac": false,
+"f": [
+"現代教養学部",
+"国際社会学科"
+]
+},
+{
+"s": "jwu-sougou",
+"u": "日本女子大学",
+"m": "総合型選抜",
+"k": "jwu 日女 日本女子 ポンジョ 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "にほんじょし",
+"split": false,
+"fac": false,
+"f": [
+"国際文化学科",
+"国際文化学部"
+]
+},
+{
+"s": "chiba-sougou",
+"u": "千葉大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "chiba 千葉 千葉大 千大",
+"r": "関東",
+"t": "sougou",
+"y": "ちば",
+"split": false,
+"fac": false,
+"f": [
+"国際教養学部"
+]
+},
+{
+"s": "aichi-sougou",
+"u": "愛知大学",
+"m": "総合型選抜（学部ごとの特別入試）",
+"k": "aichi 愛知 愛大 あいだい",
+"r": "中部",
+"t": "sougou",
+"y": "あいち",
+"split": false,
+"fac": false,
+"f": [
+"国際コミュニケーション学部"
+]
+},
+{
+"s": "akita-sougou",
+"u": "秋田大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "akita 秋田 秋大",
+"r": "そのほか",
+"t": "sougou",
+"y": "あきただいがく",
+"split": false,
+"fac": false,
+"f": [
+"国際資源学部"
+]
+},
+{
+"s": "todai-suisen",
+"u": "東京大学",
+"m": "学校推薦型選抜",
+"k": "tokyo todai 東大 旧帝 推薦",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"教養学部"
+]
+},
+{
+"s": "yamaguchi-sougou",
+"u": "山口大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "yamaguchi 山口 山大",
+"r": "そのほか",
+"t": "sougou",
+"y": "やまぐちだいがく",
+"split": false,
+"fac": false,
+"f": [
+"国際総合科学部"
+]
+},
+{
+"s": "tsukuba-sougou",
+"u": "筑波大学",
+"m": "AC入試・学校推薦型選抜",
+"k": "tsukuba 筑波 筑波大 AC入試",
+"r": "関東",
+"t": "sougou",
+"y": "つくばだいがく",
+"split": false,
+"fac": false,
+"f": [
+"国際総合学類"
+]
+},
+{
+"s": "chukyo-sougou",
+"u": "中京大学",
+"m": "総合型選抜・公募推薦",
+"k": "chukyo 中京 中京大",
+"r": "中部",
+"t": "sougou",
+"y": "ちゅうきょう",
+"split": false,
+"fac": false,
+"f": [
+"国際学部",
+"国際人文学専攻",
+"国際関係専攻",
+"国際文化専攻"
+]
+},
+{
+"s": "setsunan-sougou",
+"u": "摂南大学",
+"m": "AO入試・公募制推薦",
+"k": "setsunan 摂南 摂神追桃",
+"r": "関西",
+"t": "sougou",
+"y": "せつなん",
+"split": false,
+"fac": false,
+"f": [
+"国際学部"
+]
+},
+{
+"s": "otemon-sougou",
+"u": "追手門学院大学",
+"m": "総合型選抜・公募推薦",
+"k": "otemon 追手門 追大 摂神追桃",
+"r": "関西",
+"t": "sougou",
+"y": "おうてもんがくいん",
+"split": false,
+"fac": false,
+"f": [
+"国際学部"
+]
+},
+{
+"s": "tufs-suisen",
+"u": "東京外国語大学",
+"m": "学校推薦型選抜",
+"k": "tufs 外大 東京外大 外語",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうがいこくご",
+"split": false,
+"fac": false,
+"f": [
+"国際社会学部"
+]
+},
+{
+"s": "dwc-sougou",
+"u": "同志社女子大学",
+"m": "AO方式・公募制推薦",
+"k": "dwc 同女 同志社女子 女子大",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃじょし",
+"split": false,
+"fac": false,
+"f": [
+"国際教養学科"
+]
+},
+{
+"s": "swu-sougou",
+"u": "昭和女子大学",
+"m": "総合型選抜・公募制推薦",
+"k": "swu 昭和女子 昭女 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "しょうわじょし",
+"split": false,
+"fac": false,
+"f": [
+"国際教養学科",
+"国際学科",
+"国際日本学科"
+]
+},
+{
+"s": "musashino-bun-global",
+"u": "武蔵野大学",
+"m": "文学部・グローバル学部 Ⅰ期（面接型）・Ⅱ期（基礎学力型）",
+"k": "musashino",
+"r": "関東",
+"t": "sougou",
+"y": "むさしの",
+"split": true,
+"fac": true,
+"f": [
+"グローバル学部",
+"グローバルコミュニケーション学科",
+"グローバルビジネス学科"
+]
+},
+{
+"s": "meiji-kokusai",
+"u": "明治大学",
+"m": "国際日本学部 自己推薦特別入試",
+"k": "meiji 明大 GMARCH マーチ 政経 政治経済 国際日本 文学部 理工 農学部 総合数理",
+"r": "関東",
+"t": "sougou",
+"y": "めいじ",
+"split": true,
+"fac": true,
+"f": [
+"国際日本学部",
+"国際日本学科"
+]
+},
+{
+"s": "hosei-kokubun",
+"u": "法政大学",
+"m": "国際文化学部 分野優秀者入試・SA自己推薦",
+"k": "hosei 法大 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "ほうせい",
+"split": true,
+"fac": true,
+"f": [
+"国際文化学部"
+]
+},
+{
+"s": "chuo-gm",
+"u": "中央大学",
+"m": "国際経営学部 自己推薦入学試験",
+"k": "chuo GMARCH マーチ 中大 チャレンジ入試 英語運用能力 国際経営 理工 基幹理工 社会理工 先進理工 学びのパスポート",
+"r": "関東",
+"t": "sougou",
+"y": "ちゅうおう",
+"split": true,
+"fac": true,
+"f": [
+"国際経営学部"
+]
+},
+{
+"s": "aoyama-chikyu",
+"u": "青山学院大学",
+"m": "地球社会共生学部 自己推薦",
+"k": "aoyama aogaku 青学 あおがく GMARCH マーチ 英米文 史学科 比較芸術 地球社会共生 コミュニティ人間科学 地共 コミュ",
+"r": "関東",
+"t": "sougou",
+"y": "あおやまがくいん",
+"split": true,
+"fac": true,
+"f": [
+"地球社会共生学部"
+]
+},
+{
+"s": "asia-kokusai",
+"u": "亜細亜大学",
+"m": "国際関係学部 学科課題型・自己推薦型",
+"k": "asia アジア 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "あじあ",
+"split": true,
+"fac": true,
+"f": [
+"国際関係学部",
+"国際関係学科",
+"多文化コミュニケーション学科"
+]
+},
+{
+"s": "meigaku-kokusai",
+"u": "明治学院大学",
+"m": "国際学部 国際学科 自己推薦AO入学試験",
+"k": "meiji gakuin 明学 めいがく 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "めいじがくいん",
+"split": true,
+"fac": true,
+"f": [
+"国際学部",
+"国際学科"
+]
+},
+{
+"s": "teikyo-sougou",
+"u": "帝京大学",
+"m": "総合型選抜",
+"k": "teikyo 帝京大 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "ていきょう",
+"split": false,
+"fac": false,
+"f": [
+"国際経済学科",
+"国際日本学科"
+]
+},
+{
+"s": "kanagawa-sougou",
+"u": "神奈川大学",
+"m": "総合型選抜",
+"k": "kanagawa 神大 じんだい",
+"r": "関東",
+"t": "sougou",
+"y": "かながわ",
+"split": false,
+"fac": false,
+"f": [
+"国際日本学科",
+"国際経営学科",
+"国際文化交流学科"
+]
+},
+{
+"s": "tachibana-kokusai",
+"u": "京都橘大学",
+"m": "国際学部 小論文・探究",
+"k": "kyoto tachibana 橘",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとたちばな",
+"split": true,
+"fac": true,
+"f": [
+"国際学部",
+"グローバルスタディーズ専攻",
+"国際共生専攻",
+"国際学科"
+]
+},
+{
+"s": "icu-sougou",
+"u": "国際基督教大学（ICU）",
+"m": "教養学部 総合型選抜",
+"k": "icu 早慶上智ICU",
+"r": "関東",
+"t": "sougou",
+"y": "こくさいきりすときょう",
+"split": true,
+"fac": true,
+"f": [
+"教養学部"
+]
+},
+{
+"s": "aiu-sougou",
+"u": "国際教養大学（AIU）",
+"m": "国際教養学部 総合選抜型入試",
+"k": "aiu akita あきた 秋田",
+"r": "そのほか",
+"t": "sougou",
+"y": "こくさいきょうよう",
+"split": true,
+"fac": true,
+"f": [
+"国際教養学部"
+]
+},
+{
+"s": "kobe-suisen",
+"u": "神戸大学",
+"m": "学校推薦型選抜",
+"k": "kobe 神大 しんだい",
+"r": "関西",
+"t": "suisen",
+"y": "こうべ",
+"split": false,
+"fac": false,
+"f": [
+"グローバル文化学科",
+"国際人間科学部",
+"国際人間科学部グローバル文化学科"
+]
+},
+{
+"s": "hyogo-suisen",
+"u": "兵庫県立大学",
+"m": "学校推薦型選抜",
+"k": "hyogo 県大",
+"r": "関西",
+"t": "suisen",
+"y": "ひょうごけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"国際商経学部"
+]
+},
+{
+"s": "shizuoka-suisen",
+"u": "静岡大学",
+"m": "学校推薦型選抜",
+"k": "shizuoka 静大",
+"r": "中部",
+"t": "suisen",
+"y": "しずおか",
+"split": false,
+"fac": false,
+"f": [
+"グローバル共創科学部",
+"グローバル共創科学科"
+]
+},
+{
+"s": "aichi-pu-suisen",
+"u": "愛知県立大学",
+"m": "学校推薦型選抜",
+"k": "aichi-pu 県大 愛県大",
+"r": "中部",
+"t": "suisen",
+"y": "あいちけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"国際関係学科"
+]
+},
+{
+"s": "fukui-suisen",
+"u": "福井大学",
+"m": "学校推薦型選抜",
+"k": "fukui 福大",
+"r": "中部",
+"t": "suisen",
+"y": "ふくい",
+"split": false,
+"fac": false,
+"f": [
+"国際地域学部",
+"国際地域学科"
+]
+}
+],
+"fukushi": [
+{
+"s": "toyo-fukushi",
+"u": "東洋大学",
+"m": "福祉社会デザイン学部 自己推薦・学校推薦",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": true,
+"fac": true,
+"f": [
+"福祉社会デザイン学部",
+"社会福祉学科"
+]
+},
+{
+"s": "kwansei-tankyu",
+"u": "関西学院大学",
+"m": "探究評価型入学試験",
+"k": "kwansei kangaku 関学 かんがく 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんせいがくいん",
+"split": false,
+"fac": false,
+"f": [
+"人間福祉学部"
+]
+},
+{
+"s": "doshisha-sougou",
+"u": "同志社大学",
+"m": "総合型選抜・推薦（AO・自己推薦・推薦選抜）",
+"k": "doshisha 同大 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃ",
+"split": false,
+"fac": false,
+"f": [
+"社会福祉学科"
+]
+},
+{
+"s": "nihon-sougou",
+"u": "日本大学",
+"m": "総合型選抜（学部ごと）",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": false,
+"fac": false,
+"f": [
+"社会福祉学科"
+]
+},
+{
+"s": "komazawa-jiko",
+"u": "駒澤大学",
+"m": "自己推薦選抜（総合評価型・特性評価型）",
+"k": "komazawa 駒沢 駒大 こまだい 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "こまざわ",
+"split": false,
+"fac": false,
+"f": [
+"社会福祉学専攻"
+]
+},
+{
+"s": "jwu-sougou",
+"u": "日本女子大学",
+"m": "総合型選抜",
+"k": "jwu 日女 日本女子 ポンジョ 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "にほんじょし",
+"split": false,
+"fac": false,
+"f": [
+"社会福祉学科"
+]
+},
+{
+"s": "omu-suisen",
+"u": "大阪公立大学",
+"m": "学校推薦型選抜・総合型選抜",
+"k": "omu osaka 大阪公立 大公大 阪公 大阪府立 大阪市立",
+"r": "関西",
+"t": "suisen",
+"y": "おおさかこうりつ",
+"split": false,
+"fac": false,
+"f": [
+"教育福祉学類"
+]
+},
+{
+"s": "chukyo-sougou",
+"u": "中京大学",
+"m": "総合型選抜・公募推薦",
+"k": "chukyo 中京 中京大",
+"r": "中部",
+"t": "sougou",
+"y": "ちゅうきょう",
+"split": false,
+"fac": false,
+"f": [
+"社会福祉学専攻"
+]
+},
+{
+"s": "tmu-suisen",
+"u": "東京都立大学",
+"m": "一般推薦・総合型選抜",
+"k": "tmu 都立大 都立 首都大",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうとりつ",
+"split": false,
+"fac": false,
+"f": [
+"健康福祉学部"
+]
+},
+{
+"s": "swu-sougou",
+"u": "昭和女子大学",
+"m": "総合型選抜・公募制推薦",
+"k": "swu 昭和女子 昭女 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "しょうわじょし",
+"split": false,
+"fac": false,
+"f": [
+"福祉社会学科"
+]
+},
+{
+"s": "musashino-ningen",
+"u": "武蔵野大学",
+"m": "人間科学部・ウェルビーイング学部 Ⅰ期・Ⅱ期",
+"k": "musashino",
+"r": "関東",
+"t": "sougou",
+"y": "むさしの",
+"split": false,
+"fac": false,
+"f": [
+"社会福祉学科"
+]
+},
+{
+"s": "hosei-fukushi",
+"u": "法政大学",
+"m": "現代福祉学部 まちづくりチャレンジ自己推薦・グローバル体験公募推薦",
+"k": "hosei 法大 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "ほうせい",
+"split": true,
+"fac": true,
+"f": [
+"現代福祉学部",
+"福祉コミュニティ学科"
+]
+},
+{
+"s": "rissho-fukushi",
+"u": "立正大学",
+"m": "社会福祉学部 活動評価型・探究実践型",
+"k": "rissho",
+"r": "関東",
+"t": "sougou",
+"y": "りっしょう",
+"split": true,
+"fac": true,
+"f": [
+"社会福祉学部",
+"社会福祉学科",
+"教育福祉学科"
+]
+},
+{
+"s": "meigaku-fukushi",
+"u": "明治学院大学",
+"m": "社会学部 社会福祉学科 自己推薦AO入学試験",
+"k": "meiji gakuin 明学 めいがく 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "めいじがくいん",
+"split": true,
+"fac": true,
+"f": [
+"社会福祉学科"
+]
+},
+{
+"s": "aichi-shukutoku-sougou",
+"u": "愛知淑徳大学",
+"m": "総合型選抜",
+"k": "aichi shukutoku",
+"r": "中部",
+"t": "sougou",
+"y": "あいちしゅくとく",
+"split": false,
+"fac": false,
+"f": [
+"社会福祉専攻",
+"福祉専攻"
+]
+},
+{
+"s": "aichi-pu-suisen",
+"u": "愛知県立大学",
+"m": "学校推薦型選抜",
+"k": "aichi-pu 県大 愛県大",
+"r": "中部",
+"t": "suisen",
+"y": "あいちけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"教育福祉学部",
+"社会福祉学科"
+]
+},
+{
+"s": "fpu-suisen",
+"u": "福井県立大学",
+"m": "学校推薦型選抜",
+"k": "fpu 福井県大 県立大",
+"r": "中部",
+"t": "suisen",
+"y": "ふくいけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"社会福祉学科"
+]
+},
+{
+"s": "iwate-pu-suisen",
+"u": "岩手県立大学",
+"m": "学校推薦型選抜",
+"k": "iwate-pu 岩手県大 県立大",
+"r": "そのほか",
+"t": "suisen",
+"y": "いわてけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"社会福祉学部"
+]
+}
+],
+"bun": [
+{
+"s": "toyo-bun",
+"u": "東洋大学",
+"m": "文学部 自己推薦・学校推薦・AO型推薦",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": true,
+"fac": true,
+"f": [
+"文学部",
+"哲学科",
+"東洋思想文化学科",
+"史学科",
+"日本文学文化学科"
+]
+},
+{
+"s": "sophia-koubo",
+"u": "上智大学",
+"m": "推薦入学試験（公募制）",
+"k": "sophia jochi ソフィア 早慶上智ICU",
+"r": "関東",
+"t": "suisen",
+"y": "じょうち",
+"split": false,
+"fac": false,
+"f": [
+"哲学科",
+"文学部",
+"史学科",
+"文学部哲学科"
+]
+},
+{
+"s": "kansai-ao",
+"u": "関西大学",
+"m": "AO入試",
+"k": "kansai 関大 かんだい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんさい",
+"split": false,
+"fac": false,
+"f": [
+"文学部"
+]
+},
+{
+"s": "kwansei-tankyu",
+"u": "関西学院大学",
+"m": "探究評価型入学試験",
+"k": "kwansei kangaku 関学 かんがく 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんせいがくいん",
+"split": false,
+"fac": false,
+"f": [
+"文学部"
+]
+},
+{
+"s": "doshisha-sougou",
+"u": "同志社大学",
+"m": "総合型選抜・推薦（AO・自己推薦・推薦選抜）",
+"k": "doshisha 同大 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃ",
+"split": false,
+"fac": false,
+"f": [
+"文学部",
+"国文学科"
+]
+},
+{
+"s": "ritsumei-ao",
+"u": "立命館大学",
+"m": "AO選抜入学試験",
+"k": "ritsumeikan 立命 りつめい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "りつめいかん",
+"split": false,
+"fac": false,
+"f": [
+"文学部"
+]
+},
+{
+"s": "gakushuin-sougou",
+"u": "学習院大学",
+"m": "公募推薦・総合型選抜（AO）",
+"k": "gakushuin 学習院 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "がくしゅういん",
+"split": false,
+"fac": false,
+"f": [
+"哲学科",
+"文学部",
+"史学科",
+"文学部哲学科"
+]
+},
+{
+"s": "nihon-bunri",
+"u": "日本大学",
+"m": "文理学部 総合型選抜（14学科）",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": false,
+"fac": true,
+"f": [
+"哲学科",
+"史学科",
+"国文学科"
+]
+},
+{
+"s": "komazawa-jiko",
+"u": "駒澤大学",
+"m": "自己推薦選抜（総合評価型・特性評価型）",
+"k": "komazawa 駒沢 駒大 こまだい 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "こまざわ",
+"split": false,
+"fac": false,
+"f": [
+"歴史学科",
+"日本史学専攻",
+"仏教学部",
+"国文学科",
+"地理学科",
+"地域文化研究専攻"
+]
+},
+{
+"s": "seikei-jiko",
+"u": "成蹊大学",
+"m": "総合型選抜（自己推薦型）",
+"k": "seikei 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "せいけい",
+"split": false,
+"fac": false,
+"f": [
+"文学部"
+]
+},
+{
+"s": "dokkyo-sougou",
+"u": "獨協大学",
+"m": "総合型選抜・推薦（自己推薦・Q入試・課外活動推薦）",
+"k": "dokkyo 独協 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "どっきょう",
+"split": false,
+"fac": false,
+"f": [
+"交流文化学科"
+]
+},
+{
+"s": "kyosan-koubo",
+"u": "京都産業大学",
+"m": "公募推薦入試・総合型選抜",
+"k": "kyoto sangyo 京産 きょうさん 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "きょうとさんぎょう",
+"split": false,
+"fac": false,
+"f": [
+"文化学部",
+"文化構想学科",
+"京都文化学科"
+]
+},
+{
+"s": "konan-koubo",
+"u": "甲南大学",
+"m": "公募制推薦（AO型 個性重視方式・教科科目型）",
+"k": "konan 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "こうなん",
+"split": false,
+"fac": false,
+"f": [
+"文学部",
+"歴史文化学科"
+]
+},
+{
+"s": "ryukoku-sougou",
+"u": "龍谷大学",
+"m": "総合型選抜（学部独自方式・英語型など）",
+"k": "ryukoku 龍大 竜谷 りゅうだい 産近甲龍",
+"r": "関西",
+"t": "sougou",
+"y": "りゅうこく",
+"split": false,
+"fac": false,
+"f": [
+"文学部",
+"仏教学科",
+"歴史学科",
+"東洋史学専攻",
+"仏教史学専攻"
+]
+},
+{
+"s": "keio-sougou",
+"u": "慶應義塾大学",
+"m": "総合型選抜（大学全体）",
+"k": "keio 慶応 慶大 早慶 早慶上智ICU SFC sfc 湘南藤沢 総合政策 環境情報 総環 慶應通信 慶応通信 通信教育",
+"r": "関東",
+"t": "sougou",
+"y": "けいおうぎじゅく",
+"split": false,
+"fac": false,
+"f": [
+"文学部"
+]
+},
+{
+"s": "rikkyo-gendai",
+"u": "立教大学",
+"m": "社会学部 現代文化学科 自由選抜入試",
+"k": "rikkyo GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "りっきょう",
+"split": true,
+"fac": true,
+"f": [
+"現代文化学科"
+]
+},
+{
+"s": "daito-sougou",
+"u": "大東文化大学",
+"m": "総合型選抜（前期・中期・後期・基礎学力テスト型）",
+"k": "daito 大東 だいとう 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "だいとうぶんか",
+"split": false,
+"fac": false,
+"f": [
+"日本文学科",
+"中国文学科",
+"歴史文化学科"
+]
+},
+{
+"s": "tsuru-suisen",
+"u": "都留文科大学",
+"m": "学校推薦型選抜・総合型選抜",
+"k": "tsuru 都留文 都留文科 つるぶん",
+"r": "関東",
+"t": "suisen",
+"y": "つるぶんか",
+"split": false,
+"fac": false,
+"f": [
+"比較文化学科"
+]
+},
+{
+"s": "fukuoka-suisen",
+"u": "福岡大学",
+"m": "A方式推薦・総合型選抜",
+"k": "fukuoka 福大 ふくだい 九州",
+"r": "そのほか",
+"t": "suisen",
+"y": "ふくおか",
+"split": false,
+"fac": false,
+"f": [
+"文化学科",
+"歴史学科",
+"日本語日本文学科"
+]
+},
+{
+"s": "nara-wu-sougou",
+"u": "奈良女子大学",
+"m": "総合型選抜（探究力入試「Q」）・推薦",
+"k": "nara 奈良女 奈良女子 女子大 Q 探究力入試",
+"r": "関西",
+"t": "sougou",
+"y": "ならじょし",
+"split": false,
+"fac": false,
+"f": [
+"文学部"
+]
+},
+{
+"s": "twcu-sougou",
+"u": "東京女子大学",
+"m": "総合型選抜（知のかけはし入学試験）",
+"k": "twcu 東女 東京女子 女子大 知のかけはし",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうじょし",
+"split": false,
+"fac": false,
+"f": [
+"人文学科"
+]
+},
+{
+"s": "jwu-sougou",
+"u": "日本女子大学",
+"m": "総合型選抜",
+"k": "jwu 日女 日本女子 ポンジョ 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "にほんじょし",
+"split": false,
+"fac": false,
+"f": [
+"文学部",
+"日本文学科",
+"史学科"
+]
+},
+{
+"s": "ehime-sougou",
+"u": "愛媛大学",
+"m": "総合型選抜・学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "ehime 愛媛 愛大 えひめ",
+"r": "そのほか",
+"t": "sougou",
+"y": "えひめ",
+"split": false,
+"fac": false,
+"f": [
+"法文学部"
+]
+},
+{
+"s": "chiba-sougou",
+"u": "千葉大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "chiba 千葉 千葉大 千大",
+"r": "関東",
+"t": "sougou",
+"y": "ちば",
+"split": false,
+"fac": false,
+"f": [
+"文学部",
+"文学部人文学科"
+]
+},
+{
+"s": "aichi-gakuin-sougou",
+"u": "愛知学院大学",
+"m": "総合型選抜（高大接続型・AO・英語資格）",
+"k": "aichi gakuin 愛知学院 愛院 あいがく",
+"r": "中部",
+"t": "sougou",
+"y": "あいちがくいん",
+"split": false,
+"fac": false,
+"f": [
+"歴史学科",
+"日本文化学科",
+"宗教文化学科"
+]
+},
+{
+"s": "aichi-sougou",
+"u": "愛知大学",
+"m": "総合型選抜（学部ごとの特別入試）",
+"k": "aichi 愛知 愛大 あいだい",
+"r": "中部",
+"t": "sougou",
+"y": "あいち",
+"split": false,
+"fac": false,
+"f": [
+"文学部"
+]
+},
+{
+"s": "kokushikan-sougou",
+"u": "国士舘大学",
+"m": "総合型選抜（AO選抜）・公募推薦",
+"k": "kokushikan 国士舘 国士館 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "こくしかん",
+"split": false,
+"fac": false,
+"f": [
+"文学部"
+]
+},
+{
+"s": "akita-sougou",
+"u": "秋田大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "akita 秋田 秋大",
+"r": "そのほか",
+"t": "sougou",
+"y": "あきただいがく",
+"split": false,
+"fac": false,
+"f": [
+"地域文化学科"
+]
+},
+{
+"s": "kyoto-tokushoku",
+"u": "京都大学",
+"m": "特色入試",
+"k": "kyoto 京大 京都 特色入試 旧帝",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとだいがく",
+"split": false,
+"fac": false,
+"f": [
+"文学部"
+]
+},
+{
+"s": "nagoya-suisen",
+"u": "名古屋大学",
+"m": "学校推薦型選抜",
+"k": "nagoya 名大 名古屋 旧帝",
+"r": "中部",
+"t": "suisen",
+"y": "なごやだいがく",
+"split": false,
+"fac": false,
+"f": [
+"文学部"
+]
+},
+{
+"s": "todai-suisen",
+"u": "東京大学",
+"m": "学校推薦型選抜",
+"k": "tokyo todai 東大 旧帝 推薦",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"文学部"
+]
+},
+{
+"s": "yamaguchi-sougou",
+"u": "山口大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "yamaguchi 山口 山大",
+"r": "そのほか",
+"t": "sougou",
+"y": "やまぐちだいがく",
+"split": false,
+"fac": false,
+"f": [
+"人文学部"
+]
+},
+{
+"s": "tsukuba-sougou",
+"u": "筑波大学",
+"m": "AC入試・学校推薦型選抜",
+"k": "tsukuba 筑波 筑波大 AC入試",
+"r": "関東",
+"t": "sougou",
+"y": "つくばだいがく",
+"split": false,
+"fac": false,
+"f": [
+"人文学類",
+"比較文化学類",
+"日本文化学類"
+]
+},
+{
+"s": "kyushu-sougou",
+"u": "九州大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kyushu 九大 九州 旧帝 共創",
+"r": "そのほか",
+"t": "sougou",
+"y": "きゅうしゅうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"文学部"
+]
+},
+{
+"s": "hiroshima-sougou",
+"u": "広島大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "hiroshima 広大 広島",
+"r": "そのほか",
+"t": "sougou",
+"y": "ひろしまだいがく",
+"split": false,
+"fac": false,
+"f": [
+"文学部"
+]
+},
+{
+"s": "seijo-sougou",
+"u": "成城大学",
+"m": "総合型選抜",
+"k": "seijo 成城 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "せいじょう",
+"split": false,
+"fac": false,
+"f": [
+"文芸学部"
+]
+},
+{
+"s": "chukyo-sougou",
+"u": "中京大学",
+"m": "総合型選抜・公募推薦",
+"k": "chukyo 中京 中京大",
+"r": "中部",
+"t": "sougou",
+"y": "ちゅうきょう",
+"split": false,
+"fac": false,
+"f": [
+"文学部",
+"歴史文化学科",
+"日本文学科"
+]
+},
+{
+"s": "tmu-suisen",
+"u": "東京都立大学",
+"m": "一般推薦・総合型選抜",
+"k": "tmu 都立大 都立 首都大",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうとりつ",
+"split": false,
+"fac": false,
+"f": [
+"人文学科"
+]
+},
+{
+"s": "tohoku-gakuin-sougou",
+"u": "東北学院大学",
+"m": "総合型選抜・公募推薦",
+"k": "tohoku gakuin 東北学院 学院大",
+"r": "そのほか",
+"t": "sougou",
+"y": "とうほくがくいん",
+"split": false,
+"fac": false,
+"f": [
+"文学部"
+]
+},
+{
+"s": "hokkai-gakuen-sougou",
+"u": "北海学園大学",
+"m": "総合型選抜・公募推薦",
+"k": "hokkai gakuen 北海学園 学園大",
+"r": "そのほか",
+"t": "sougou",
+"y": "ほっかいがくえん",
+"split": false,
+"fac": false,
+"f": [
+"人文学部",
+"日本文化学科"
+]
+},
+{
+"s": "matsuyama-sougou",
+"u": "松山大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "matsuyama 松山 松大",
+"r": "そのほか",
+"t": "sougou",
+"y": "まつやま",
+"split": false,
+"fac": false,
+"f": [
+"人文学部"
+]
+},
+{
+"s": "dwc-sougou",
+"u": "同志社女子大学",
+"m": "AO方式・公募制推薦",
+"k": "dwc 同女 同志社女子 女子大",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃじょし",
+"split": false,
+"fac": false,
+"f": [
+"表象文化学部",
+"日本語日本文学科"
+]
+},
+{
+"s": "swu-sougou",
+"u": "昭和女子大学",
+"m": "総合型選抜・公募制推薦",
+"k": "swu 昭和女子 昭女 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "しょうわじょし",
+"split": false,
+"fac": false,
+"f": [
+"日本語日本文学科",
+"歴史文化学科"
+]
+},
+{
+"s": "musashino-bun-global",
+"u": "武蔵野大学",
+"m": "文学部・グローバル学部 Ⅰ期（面接型）・Ⅱ期（基礎学力型）",
+"k": "musashino",
+"r": "関東",
+"t": "sougou",
+"y": "むさしの",
+"split": true,
+"fac": true,
+"f": [
+"文学部",
+"日本文学文化学科"
+]
+},
+{
+"s": "meiji-bun",
+"u": "明治大学",
+"m": "文学部 自己推薦特別入試",
+"k": "meiji 明大 GMARCH マーチ 政経 政治経済 国際日本 文学部 理工 農学部 総合数理",
+"r": "関東",
+"t": "sougou",
+"y": "めいじ",
+"split": true,
+"fac": true,
+"f": [
+"文学部",
+"文学科",
+"史学地理学科",
+"西洋史学専攻"
+]
+},
+{
+"s": "hosei-bun",
+"u": "法政大学",
+"m": "文学部 自己推薦（哲学・日本文学・英文・地理）",
+"k": "hosei 法大 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "ほうせい",
+"split": true,
+"fac": true,
+"f": [
+"文学部",
+"哲学科",
+"日本文学科",
+"地理学科",
+"文学部哲学科",
+"文学部日本文学科"
+]
+},
+{
+"s": "chuo-bun",
+"u": "中央大学",
+"m": "文学部 自己推薦入学試験（12専攻）",
+"k": "chuo GMARCH マーチ 中大 チャレンジ入試 英語運用能力 国際経営 理工 基幹理工 社会理工 先進理工 学びのパスポート",
+"r": "関東",
+"t": "sougou",
+"y": "ちゅうおう",
+"split": true,
+"fac": true,
+"f": [
+"文学部"
+]
+},
+{
+"s": "rissho-bun",
+"u": "立正大学",
+"m": "文学部 探究実践型・活動評価型",
+"k": "rissho",
+"r": "関東",
+"t": "sougou",
+"y": "りっしょう",
+"split": true,
+"fac": true,
+"f": [
+"文学部",
+"史学科",
+"哲学科",
+"文学科",
+"文学部哲学科"
+]
+},
+{
+"s": "aoyama-bun",
+"u": "青山学院大学",
+"m": "文学部 自己推薦（英米文・史・比較芸術）",
+"k": "aoyama aogaku 青学 あおがく GMARCH マーチ 英米文 史学科 比較芸術 地球社会共生 コミュニティ人間科学 地共 コミュ",
+"r": "関東",
+"t": "sougou",
+"y": "あおやまがくいん",
+"split": true,
+"fac": true,
+"f": [
+"文学部",
+"史学科",
+"文学部史学科"
+]
+},
+{
+"s": "teikyo-sougou",
+"u": "帝京大学",
+"m": "総合型選抜",
+"k": "teikyo 帝京大 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "ていきょう",
+"split": false,
+"fac": false,
+"f": [
+"文学部",
+"史学科",
+"日本文化学科"
+]
+},
+{
+"s": "kanagawa-sougou",
+"u": "神奈川大学",
+"m": "総合型選抜",
+"k": "kanagawa 神大 じんだい",
+"r": "関東",
+"t": "sougou",
+"y": "かながわ",
+"split": false,
+"fac": false,
+"f": [
+"日本文化学科",
+"歴史民俗学科"
+]
+},
+{
+"s": "aichi-shukutoku-sougou",
+"u": "愛知淑徳大学",
+"m": "総合型選抜",
+"k": "aichi shukutoku",
+"r": "中部",
+"t": "sougou",
+"y": "あいちしゅくとく",
+"split": false,
+"fac": false,
+"f": [
+"国文学科"
+]
+},
+{
+"s": "tachibana-bun",
+"u": "京都橘大学",
+"m": "文学部 小論文・探究・書道実技講座",
+"k": "kyoto tachibana 橘",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとたちばな",
+"split": true,
+"fac": true,
+"f": [
+"文学部",
+"歴史学科",
+"日本語日本文学科",
+"歴史遺産学科"
+]
+},
+{
+"s": "kitakyu-suisen",
+"u": "北九州市立大学",
+"m": "学校推薦型選抜",
+"k": "kitakyushu 北九大",
+"r": "そのほか",
+"t": "suisen",
+"y": "きたきゅうしゅうしりつ",
+"split": false,
+"fac": false,
+"f": [
+"文学部",
+"文学部人間関係学科"
+]
+},
+{
+"s": "ibaraki-suisen",
+"u": "茨城大学",
+"m": "学校推薦型選抜",
+"k": "ibaraki 茨大",
+"r": "関東",
+"t": "suisen",
+"y": "いばらき",
+"split": false,
+"fac": false,
+"f": [
+"人間文化学科"
+]
+},
+{
+"s": "aichi-pu-suisen",
+"u": "愛知県立大学",
+"m": "学校推薦型選抜",
+"k": "aichi-pu 県大 愛県大",
+"r": "中部",
+"t": "suisen",
+"y": "あいちけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"日本文化学部",
+"国語国文学科",
+"歴史文化学科"
+]
+},
+{
+"s": "fukushima-suisen",
+"u": "福島大学",
+"m": "学校推薦型選抜",
+"k": "fukushima 福島 福大",
+"r": "そのほか",
+"t": "suisen",
+"y": "ふくしまだいがく",
+"split": false,
+"fac": false,
+"f": [
+"人間発達文化学類"
+]
+}
+],
+"ds": [
+{
+"s": "toyo-iniad",
+"u": "東洋大学",
+"m": "情報連携学部（INIAD）AO型推薦",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": true,
+"fac": true,
+"f": [
+"情報連携学部"
+]
+},
+{
+"s": "kansai-ao",
+"u": "関西大学",
+"m": "AO入試",
+"k": "kansai 関大 かんだい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんさい",
+"split": false,
+"fac": false,
+"f": [
+"ビジネスデータサイエンス学部",
+"総合情報学部"
+]
+},
+{
+"s": "doshisha-sougou",
+"u": "同志社大学",
+"m": "総合型選抜・推薦（AO・自己推薦・推薦選抜）",
+"k": "doshisha 同大 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃ",
+"split": false,
+"fac": false,
+"f": [
+"文化情報学部",
+"医情報学科",
+"生命医科学部医情報学科"
+]
+},
+{
+"s": "nihon-bunri",
+"u": "日本大学",
+"m": "文理学部 総合型選抜（14学科）",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": false,
+"fac": true,
+"f": [
+"情報科学科"
+]
+},
+{
+"s": "senshu-sougou",
+"u": "専修大学",
+"m": "総合型選抜・公募制推薦",
+"k": "senshu 専大 せんだい 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "せんしゅう",
+"split": false,
+"fac": false,
+"f": [
+"ネットワーク情報学部"
+]
+},
+{
+"s": "seikei-jiko",
+"u": "成蹊大学",
+"m": "総合型選抜（自己推薦型）",
+"k": "seikei 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "せいけい",
+"split": false,
+"fac": false,
+"f": [
+"経済数理学科"
+]
+},
+{
+"s": "kyosan-koubo",
+"u": "京都産業大学",
+"m": "公募推薦入試・総合型選抜",
+"k": "kyoto sangyo 京産 きょうさん 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "きょうとさんぎょう",
+"split": false,
+"fac": false,
+"f": [
+"情報理工学部",
+"数理科学科",
+"情報理工学科"
+]
+},
+{
+"s": "ryukoku-sougou",
+"u": "龍谷大学",
+"m": "総合型選抜（学部独自方式・英語型など）",
+"k": "ryukoku 龍大 竜谷 りゅうだい 産近甲龍",
+"r": "関西",
+"t": "sougou",
+"y": "りゅうこく",
+"split": false,
+"fac": false,
+"f": [
+"情報学部",
+"情報学科",
+"知能情報システム専攻",
+"実践データサイエンス専攻"
+]
+},
+{
+"s": "keio-sougou",
+"u": "慶應義塾大学",
+"m": "総合型選抜（大学全体）",
+"k": "keio 慶応 慶大 早慶 早慶上智ICU SFC sfc 湘南藤沢 総合政策 環境情報 総環 慶應通信 慶応通信 通信教育",
+"r": "関東",
+"t": "sougou",
+"y": "けいおうぎじゅく",
+"split": false,
+"fac": false,
+"f": [
+"環境情報学部",
+"電気情報工学科",
+"数理科学科"
+]
+},
+{
+"s": "ycu-sougou",
+"u": "横浜市立大学",
+"m": "総合型・学校推薦型（大学全体）",
+"k": "yokohama ycu 市大 横市",
+"r": "関東",
+"t": "sougou",
+"y": "よこはましりつ",
+"split": false,
+"fac": false,
+"f": [
+"データサイエンス学部"
+]
+},
+{
+"s": "ynu-sougou",
+"u": "横浜国立大学",
+"m": "総合型・学校推薦型（大学全体）",
+"k": "ynu yokohama 横国 よここく",
+"r": "関東",
+"t": "sougou",
+"y": "よこはまこくりつ",
+"split": false,
+"fac": false,
+"f": [
+"電子情報系学科"
+]
+},
+{
+"s": "meijo-koubo",
+"u": "名城大学",
+"m": "公募制推薦・総合型選抜",
+"k": "meijo 名城大 名古屋",
+"r": "中部",
+"t": "suisen",
+"y": "めいじょう",
+"split": false,
+"fac": false,
+"f": [
+"都市情報学部",
+"情報工学部"
+]
+},
+{
+"s": "fukuoka-suisen",
+"u": "福岡大学",
+"m": "A方式推薦・総合型選抜",
+"k": "fukuoka 福大 ふくだい 九州",
+"r": "そのほか",
+"t": "suisen",
+"y": "ふくおか",
+"split": false,
+"fac": false,
+"f": [
+"電子情報工学科"
+]
+},
+{
+"s": "ochanomizu-sougou",
+"u": "お茶の水女子大学",
+"m": "総合型選抜（新フンボルト入試）",
+"k": "ochanomizu ocha お茶大 お茶の水 女子大 新フンボルト",
+"r": "関東",
+"t": "sougou",
+"y": "おちゃのみずじょし",
+"split": false,
+"fac": false,
+"f": [
+"情報科学科"
+]
+},
+{
+"s": "tsuda-sougou",
+"u": "津田塾大学",
+"m": "総合型選抜（6方式）",
+"k": "tsuda 津田 津田塾 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "つだじゅく",
+"split": false,
+"fac": false,
+"f": [
+"情報科学科"
+]
+},
+{
+"s": "jwu-sougou",
+"u": "日本女子大学",
+"m": "総合型選抜",
+"k": "jwu 日女 日本女子 ポンジョ 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "にほんじょし",
+"split": false,
+"fac": false,
+"f": [
+"数物情報科学科"
+]
+},
+{
+"s": "akita-sougou",
+"u": "秋田大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "akita 秋田 秋大",
+"r": "そのほか",
+"t": "sougou",
+"y": "あきただいがく",
+"split": false,
+"fac": false,
+"f": [
+"情報データ科学部"
+]
+},
+{
+"s": "kyoto-tokushoku",
+"u": "京都大学",
+"m": "特色入試",
+"k": "kyoto 京大 京都 特色入試 旧帝",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとだいがく",
+"split": false,
+"fac": false,
+"f": [
+"情報学科"
+]
+},
+{
+"s": "nagoya-suisen",
+"u": "名古屋大学",
+"m": "学校推薦型選抜",
+"k": "nagoya 名大 名古屋 旧帝",
+"r": "中部",
+"t": "suisen",
+"y": "なごやだいがく",
+"split": false,
+"fac": false,
+"f": [
+"情報学部",
+"自然情報学科",
+"社会情報学科"
+]
+},
+{
+"s": "yamaguchi-sougou",
+"u": "山口大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "yamaguchi 山口 山大",
+"r": "そのほか",
+"t": "sougou",
+"y": "やまぐちだいがく",
+"split": false,
+"fac": false,
+"f": [
+"情報学部"
+]
+},
+{
+"s": "sanno-sougou",
+"u": "産業能率大学",
+"m": "総合型選抜・公募推薦",
+"k": "sanno 産能 産能大 産業能率",
+"r": "関東",
+"t": "sougou",
+"y": "さんぎょうのうりつ",
+"split": false,
+"fac": false,
+"f": [
+"情報マネジメント学部"
+]
+},
+{
+"s": "tsukuba-sougou",
+"u": "筑波大学",
+"m": "AC入試・学校推薦型選抜",
+"k": "tsukuba 筑波 筑波大 AC入試",
+"r": "関東",
+"t": "sougou",
+"y": "つくばだいがく",
+"split": false,
+"fac": false,
+"f": [
+"情報科学類"
+]
+},
+{
+"s": "tohoku-ao",
+"u": "東北大学",
+"m": "AO入試（総合型選抜）",
+"k": "tohoku 東北大 東北 旧帝 AO",
+"r": "そのほか",
+"t": "sougou",
+"y": "とうほくだいがく",
+"split": false,
+"fac": false,
+"f": [
+"電気情報物理工学科"
+]
+},
+{
+"s": "hiroshima-sougou",
+"u": "広島大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "hiroshima 広大 広島",
+"r": "そのほか",
+"t": "sougou",
+"y": "ひろしまだいがく",
+"split": false,
+"fac": false,
+"f": [
+"情報科学部"
+]
+},
+{
+"s": "chukyo-sougou",
+"u": "中京大学",
+"m": "総合型選抜・公募推薦",
+"k": "chukyo 中京 中京大",
+"r": "中部",
+"t": "sougou",
+"y": "ちゅうきょう",
+"split": false,
+"fac": false,
+"f": [
+"情報工学専攻",
+"知能情報学専攻",
+"応用情報学専攻"
+]
+},
+{
+"s": "tmu-suisen",
+"u": "東京都立大学",
+"m": "一般推薦・総合型選抜",
+"k": "tmu 都立大 都立 首都大",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうとりつ",
+"split": false,
+"fac": false,
+"f": [
+"情報科学科"
+]
+},
+{
+"s": "hokkai-gakuen-sougou",
+"u": "北海学園大学",
+"m": "総合型選抜・公募推薦",
+"k": "hokkai gakuen 北海学園 学園大",
+"r": "そのほか",
+"t": "sougou",
+"y": "ほっかいがくえん",
+"split": false,
+"fac": false,
+"f": [
+"電子情報工学科"
+]
+},
+{
+"s": "matsuyama-sougou",
+"u": "松山大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "matsuyama 松山 松大",
+"r": "そのほか",
+"t": "sougou",
+"y": "まつやま",
+"split": false,
+"fac": false,
+"f": [
+"情報学部",
+"情報学科"
+]
+},
+{
+"s": "bunkyo-media",
+"u": "文教大学",
+"m": "情報学部 メディア表現学科 総合型選抜・公募制推薦",
+"k": "bunkyo 文教 メディア表現 情報学部",
+"r": "関東",
+"t": "sougou",
+"y": "ぶんきょう",
+"split": true,
+"fac": true,
+"f": [
+"情報学部",
+"情報システム学科",
+"データサイエンス学科"
+]
+},
+{
+"s": "swu-sougou",
+"u": "昭和女子大学",
+"m": "総合型選抜・公募制推薦",
+"k": "swu 昭和女子 昭女 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "しょうわじょし",
+"split": false,
+"fac": false,
+"f": [
+"データサイエンス学科"
+]
+},
+{
+"s": "tus-sougou",
+"u": "東京理科大学",
+"m": "総合型選抜",
+"k": "tus 理科大 東京理科 理科 りかだい",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうりか",
+"split": false,
+"fac": false,
+"f": [
+"創域情報学部",
+"情報工学科",
+"数理科学科",
+"電気電子情報工学科",
+"情報理工学科"
+]
+},
+{
+"s": "musashino-rikei",
+"u": "武蔵野大学",
+"m": "データサイエンス学部・工学部 Ⅰ期・Ⅱ期",
+"k": "musashino",
+"r": "関東",
+"t": "sougou",
+"y": "むさしの",
+"split": true,
+"fac": true,
+"f": [
+"データサイエンス学部",
+"データサイエンス学科",
+"数理工学科"
+]
+},
+{
+"s": "meiji-sousuu",
+"u": "明治大学",
+"m": "総合数理学部 自己推薦特別入試",
+"k": "meiji 明大 GMARCH マーチ 政経 政治経済 国際日本 文学部 理工 農学部 総合数理",
+"r": "関東",
+"t": "sougou",
+"y": "めいじ",
+"split": true,
+"fac": true,
+"f": [
+"総合数理学部",
+"現象数理統計学科"
+]
+},
+{
+"s": "hosei-sougou",
+"u": "法政大学",
+"m": "総合型選抜（自己推薦・公募推薦）",
+"k": "hosei 法大 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "ほうせい",
+"split": false,
+"fac": false,
+"f": [
+"情報科学部"
+]
+},
+{
+"s": "chuo-riko",
+"u": "中央大学",
+"m": "理工系3学部 高大接続型自己推薦入学試験",
+"k": "chuo GMARCH マーチ 中大 チャレンジ入試 英語運用能力 国際経営 理工 基幹理工 社会理工 先進理工 学びのパスポート",
+"r": "関東",
+"t": "sougou",
+"y": "ちゅうおう",
+"split": false,
+"fac": false,
+"f": [
+"情報工学科",
+"電気電子情報通信工学科"
+]
+},
+{
+"s": "rissho-ds",
+"u": "立正大学",
+"m": "データサイエンス学部 活動評価型・探究実践型",
+"k": "rissho",
+"r": "関東",
+"t": "sougou",
+"y": "りっしょう",
+"split": true,
+"fac": true,
+"f": [
+"データサイエンス学部",
+"データサイエンス学科"
+]
+},
+{
+"s": "asia-keiei",
+"u": "亜細亜大学",
+"m": "経営学部 学科課題型・自己推薦型・ホスピタリティAO",
+"k": "asia アジア 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "あじあ",
+"split": false,
+"fac": true,
+"f": [
+"データサイエンス学科"
+]
+},
+{
+"s": "teikyo-sougou",
+"u": "帝京大学",
+"m": "総合型選抜",
+"k": "teikyo 帝京大 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "ていきょう",
+"split": false,
+"fac": false,
+"f": [
+"データサイエンス学科"
+]
+},
+{
+"s": "kanagawa-sougou",
+"u": "神奈川大学",
+"m": "総合型選抜",
+"k": "kanagawa 神大 じんだい",
+"r": "関東",
+"t": "sougou",
+"y": "かながわ",
+"split": false,
+"fac": false,
+"f": [
+"電気電子情報工学科",
+"システム数理学科"
+]
+},
+{
+"s": "aichi-shukutoku-sougou",
+"u": "愛知淑徳大学",
+"m": "総合型選抜",
+"k": "aichi shukutoku",
+"r": "中部",
+"t": "sougou",
+"y": "あいちしゅくとく",
+"split": false,
+"fac": false,
+"f": [
+"情報教員養成専攻",
+"データサイエンス専攻"
+]
+},
+{
+"s": "tachibana-kogaku",
+"u": "京都橘大学",
+"m": "工学部 講座参加・小論文・探究",
+"k": "kyoto tachibana 橘",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとたちばな",
+"split": false,
+"fac": true,
+"f": [
+"情報工学科"
+]
+},
+{
+"s": "kobe-suisen",
+"u": "神戸大学",
+"m": "学校推薦型選抜",
+"k": "kobe 神大 しんだい",
+"r": "関西",
+"t": "suisen",
+"y": "こうべ",
+"split": false,
+"fac": false,
+"f": [
+"システム情報学部"
+]
+},
+{
+"s": "gunma-suisen",
+"u": "群馬大学",
+"m": "学校推薦型選抜",
+"k": "gunma",
+"r": "関東",
+"t": "suisen",
+"y": "ぐんま",
+"split": false,
+"fac": false,
+"f": [
+"情報学部",
+"情報学科"
+]
+},
+{
+"s": "kitakyu-suisen",
+"u": "北九州市立大学",
+"m": "学校推薦型選抜",
+"k": "kitakyushu 北九大",
+"r": "そのほか",
+"t": "suisen",
+"y": "きたきゅうしゅうしりつ",
+"split": false,
+"fac": false,
+"f": [
+"情報イノベーション学部"
+]
+},
+{
+"s": "hyogo-suisen",
+"u": "兵庫県立大学",
+"m": "学校推薦型選抜",
+"k": "hyogo 県大",
+"r": "関西",
+"t": "suisen",
+"y": "ひょうごけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"社会情報科学部"
+]
+},
+{
+"s": "ibaraki-suisen",
+"u": "茨城大学",
+"m": "学校推薦型選抜",
+"k": "ibaraki 茨大",
+"r": "関東",
+"t": "suisen",
+"y": "いばらき",
+"split": false,
+"fac": false,
+"f": [
+"情報工学科"
+]
+},
+{
+"s": "shizuoka-suisen",
+"u": "静岡大学",
+"m": "学校推薦型選抜",
+"k": "shizuoka 静大",
+"r": "中部",
+"t": "suisen",
+"y": "しずおか",
+"split": false,
+"fac": false,
+"f": [
+"情報学部"
+]
+},
+{
+"s": "aichi-pu-suisen",
+"u": "愛知県立大学",
+"m": "学校推薦型選抜",
+"k": "aichi-pu 県大 愛県大",
+"r": "中部",
+"t": "suisen",
+"y": "あいちけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"情報科学部"
+]
+},
+{
+"s": "fukui-suisen",
+"u": "福井大学",
+"m": "学校推薦型選抜",
+"k": "fukui 福大",
+"r": "中部",
+"t": "suisen",
+"y": "ふくい",
+"split": false,
+"fac": false,
+"f": [
+"電気電子情報工学科"
+]
+},
+{
+"s": "iwate-pu-suisen",
+"u": "岩手県立大学",
+"m": "学校推薦型選抜",
+"k": "iwate-pu 岩手県大 県立大",
+"r": "そのほか",
+"t": "suisen",
+"y": "いわてけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"ソフトウェア情報学部"
+]
+}
+],
+"sports": [
+{
+"s": "toyo-sports",
+"u": "東洋大学",
+"m": "健康スポーツ科学部 AO型推薦・自己推薦",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": true,
+"fac": true,
+"f": [
+"健康スポーツ科学部",
+"健康スポーツ科学科"
+]
+},
+{
+"s": "doshisha-sougou",
+"u": "同志社大学",
+"m": "総合型選抜・推薦（AO・自己推薦・推薦選抜）",
+"k": "doshisha 同大 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃ",
+"split": false,
+"fac": false,
+"f": [
+"スポーツ健康科学部",
+"スポーツ健康科学科"
+]
+},
+{
+"s": "ritsumei-ao",
+"u": "立命館大学",
+"m": "AO選抜入学試験",
+"k": "ritsumeikan 立命 りつめい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "りつめいかん",
+"split": false,
+"fac": false,
+"f": [
+"スポーツ健康科学部"
+]
+},
+{
+"s": "nihon-sports",
+"u": "日本大学",
+"m": "スポーツ科学部 総合型選抜（アスリート型・自己アピール型）",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": true,
+"fac": true,
+"f": [
+"スポーツ科学部",
+"日大スポーツ科学部",
+"競技スポーツ学科"
+]
+},
+{
+"s": "kyosan-koubo",
+"u": "京都産業大学",
+"m": "公募推薦入試・総合型選抜",
+"k": "kyoto sangyo 京産 きょうさん 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "きょうとさんぎょう",
+"split": false,
+"fac": false,
+"f": [
+"健康スポーツ社会学科"
+]
+},
+{
+"s": "waseda-sps",
+"u": "早稲田大学",
+"m": "スポーツ科学部の総合型選抜（スポーツ自己推薦ほか）",
+"k": "waseda 早大 そうだい 早慶 早慶上智ICU スポ科 スポーツ科学 スポーツ自己推薦",
+"r": "関東",
+"t": "sougou",
+"y": "わせだ",
+"split": true,
+"fac": true,
+"f": [
+"スポーツ科学部"
+]
+},
+{
+"s": "daito-sougou",
+"u": "大東文化大学",
+"m": "総合型選抜（前期・中期・後期・基礎学力テスト型）",
+"k": "daito 大東 だいとう 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "だいとうぶんか",
+"split": false,
+"fac": false,
+"f": [
+"スポーツ科学科"
+]
+},
+{
+"s": "tokai-suisen",
+"u": "東海大学",
+"m": "公募制学校推薦型選抜・スポーツ音楽自己推薦型",
+"k": "tokai 東海大 大東亜帝国",
+"r": "関東",
+"t": "suisen",
+"y": "とうかい",
+"split": false,
+"fac": false,
+"f": [
+"体育学部"
+]
+},
+{
+"s": "fukuoka-suisen",
+"u": "福岡大学",
+"m": "A方式推薦・総合型選抜",
+"k": "fukuoka 福大 ふくだい 九州",
+"r": "そのほか",
+"t": "suisen",
+"y": "ふくおか",
+"split": false,
+"fac": false,
+"f": [
+"スポーツ科学部"
+]
+},
+{
+"s": "kokushikan-sougou",
+"u": "国士舘大学",
+"m": "総合型選抜（AO選抜）・公募推薦",
+"k": "kokushikan 国士舘 国士館 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "こくしかん",
+"split": false,
+"fac": false,
+"f": [
+"体育学部"
+]
+},
+{
+"s": "tsukuba-sougou",
+"u": "筑波大学",
+"m": "AC入試・学校推薦型選抜",
+"k": "tsukuba 筑波 筑波大 AC入試",
+"r": "関東",
+"t": "sougou",
+"y": "つくばだいがく",
+"split": false,
+"fac": false,
+"f": [
+"体育専門学群"
+]
+},
+{
+"s": "chukyo-sougou",
+"u": "中京大学",
+"m": "総合型選抜・公募推薦",
+"k": "chukyo 中京 中京大",
+"r": "中部",
+"t": "sougou",
+"y": "ちゅうきょう",
+"split": false,
+"fac": false,
+"f": [
+"スポーツマネジメント学科",
+"スポーツ健康科学科",
+"スポーツ教育学科",
+"競技スポーツ科学科"
+]
+},
+{
+"s": "hosei-sports",
+"u": "法政大学",
+"m": "スポーツ健康学部 自己推薦（理数系・アスリート系）",
+"k": "hosei 法大 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "ほうせい",
+"split": true,
+"fac": true,
+"f": [
+"スポーツ健康学部"
+]
+},
+{
+"s": "chuo-sougou",
+"u": "中央大学",
+"m": "総合型選抜（学部ごとの特別入試）",
+"k": "chuo GMARCH マーチ 中大 チャレンジ入試 英語運用能力 国際経営 理工 基幹理工 社会理工 先進理工 学びのパスポート",
+"r": "関東",
+"t": "sougou",
+"y": "ちゅうおう",
+"split": false,
+"fac": false,
+"f": [
+"スポーツ情報学部"
+]
+},
+{
+"s": "asia-kenko",
+"u": "亜細亜大学",
+"m": "健康スポーツ科学部 学科課題型・自己推薦型・女性人材育成型",
+"k": "asia アジア 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "あじあ",
+"split": true,
+"fac": true,
+"f": [
+"健康スポーツ科学部",
+"健康スポーツ科学科",
+"スポーツ科学部"
+]
+},
+{
+"s": "teikyo-sougou",
+"u": "帝京大学",
+"m": "総合型選抜",
+"k": "teikyo 帝京大 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "ていきょう",
+"split": false,
+"fac": false,
+"f": [
+"スポーツ医療学科"
+]
+},
+{
+"s": "tachibana-keiei",
+"u": "京都橘大学",
+"m": "経営学部 小論文・探究（2次はGD）",
+"k": "kyoto tachibana 橘",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとたちばな",
+"split": false,
+"fac": true,
+"f": [
+"スポーツ経営学専攻"
+]
+},
+{
+"s": "gunma-suisen",
+"u": "群馬大学",
+"m": "学校推薦型選抜",
+"k": "gunma",
+"r": "関東",
+"t": "suisen",
+"y": "ぐんま",
+"split": false,
+"fac": false,
+"f": [
+"保健体育専攻"
+]
+},
+{
+"s": "kyokyo-suisen",
+"u": "京都教育大学",
+"m": "学校推薦型選抜",
+"k": "kyokyo 京教",
+"r": "関西",
+"t": "suisen",
+"y": "きょうときょういく",
+"split": false,
+"fac": false,
+"f": [
+"体育領域専攻"
+]
+}
+],
+"riko": [
+{
+"s": "toyo-sougou",
+"u": "東洋大学",
+"m": "総合型選抜（基礎学力テスト型・AO型推薦・自己推薦）",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": false,
+"fac": false,
+"f": [
+"理工学部"
+]
+},
+{
+"s": "sophia-koubo",
+"u": "上智大学",
+"m": "推薦入学試験（公募制）",
+"k": "sophia jochi ソフィア 早慶上智ICU",
+"r": "関東",
+"t": "suisen",
+"y": "じょうち",
+"split": false,
+"fac": false,
+"f": [
+"理工学部"
+]
+},
+{
+"s": "kansai-ao",
+"u": "関西大学",
+"m": "AO入試",
+"k": "kansai 関大 かんだい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんさい",
+"split": false,
+"fac": false,
+"f": [
+"環境都市工学部",
+"システム理工学部"
+]
+},
+{
+"s": "kwansei-tankyu",
+"u": "関西学院大学",
+"m": "探究評価型入学試験",
+"k": "kwansei kangaku 関学 かんがく 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんせいがくいん",
+"split": false,
+"fac": false,
+"f": [
+"理学部",
+"工学部"
+]
+},
+{
+"s": "doshisha-sougou",
+"u": "同志社大学",
+"m": "総合型選抜・推薦（AO・自己推薦・推薦選抜）",
+"k": "doshisha 同大 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃ",
+"split": false,
+"fac": false,
+"f": [
+"理工学部"
+]
+},
+{
+"s": "ritsumei-ao",
+"u": "立命館大学",
+"m": "AO選抜入学試験",
+"k": "ritsumeikan 立命 りつめい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "りつめいかん",
+"split": false,
+"fac": false,
+"f": [
+"理工学部"
+]
+},
+{
+"s": "gakushuin-sougou",
+"u": "学習院大学",
+"m": "公募推薦・総合型選抜（AO）",
+"k": "gakushuin 学習院 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "がくしゅういん",
+"split": false,
+"fac": false,
+"f": [
+"理学部"
+]
+},
+{
+"s": "nihon-bunri",
+"u": "日本大学",
+"m": "文理学部 総合型選抜（14学科）",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": true,
+"fac": true,
+"f": [
+"文理学部",
+"日大文理学部",
+"化学科",
+"物理学科"
+]
+},
+{
+"s": "seikei-jiko",
+"u": "成蹊大学",
+"m": "総合型選抜（自己推薦型）",
+"k": "seikei 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "せいけい",
+"split": false,
+"fac": false,
+"f": [
+"理工学部"
+]
+},
+{
+"s": "kyosan-koubo",
+"u": "京都産業大学",
+"m": "公募推薦入試・総合型選抜",
+"k": "kyoto sangyo 京産 きょうさん 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "きょうとさんぎょう",
+"split": false,
+"fac": false,
+"f": [
+"理学部",
+"物理科学科"
+]
+},
+{
+"s": "kindai-suisen",
+"u": "近畿大学",
+"m": "推薦入試（一般公募）・総合型選抜",
+"k": "kindai 近大 きんだい 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "きんき",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"産業理工学部"
+]
+},
+{
+"s": "waseda-sougou",
+"u": "早稲田大学",
+"m": "総合型選抜・推薦（大学全体）",
+"k": "waseda 早大 そうだい 早慶 早慶上智ICU スポ科 スポーツ科学 スポーツ自己推薦",
+"r": "関東",
+"t": "sougou",
+"y": "わせだ",
+"split": false,
+"fac": false,
+"f": [
+"創造理工学部",
+"先進理工学部"
+]
+},
+{
+"s": "keio-sougou",
+"u": "慶應義塾大学",
+"m": "総合型選抜（大学全体）",
+"k": "keio 慶応 慶大 早慶 早慶上智ICU SFC sfc 湘南藤沢 総合政策 環境情報 総環 慶應通信 慶応通信 通信教育",
+"r": "関東",
+"t": "sougou",
+"y": "けいおうぎじゅく",
+"split": false,
+"fac": false,
+"f": [
+"理工学部",
+"化学科"
+]
+},
+{
+"s": "rikkyo-sougou",
+"u": "立教大学",
+"m": "自由選抜入試（大学全体）",
+"k": "rikkyo GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "りっきょう",
+"split": false,
+"fac": false,
+"f": [
+"理学部"
+]
+},
+{
+"s": "ycu-sougou",
+"u": "横浜市立大学",
+"m": "総合型・学校推薦型（大学全体）",
+"k": "yokohama ycu 市大 横市",
+"r": "関東",
+"t": "sougou",
+"y": "よこはましりつ",
+"split": false,
+"fac": false,
+"f": [
+"理学部"
+]
+},
+{
+"s": "ynu-sougou",
+"u": "横浜国立大学",
+"m": "総合型・学校推薦型（大学全体）",
+"k": "ynu yokohama 横国 よここく",
+"r": "関東",
+"t": "sougou",
+"y": "よこはまこくりつ",
+"split": false,
+"fac": false,
+"f": [
+"理工学部"
+]
+},
+{
+"s": "fukuoka-suisen",
+"u": "福岡大学",
+"m": "A方式推薦・総合型選抜",
+"k": "fukuoka 福大 ふくだい 九州",
+"r": "そのほか",
+"t": "suisen",
+"y": "ふくおか",
+"split": false,
+"fac": false,
+"f": [
+"理学部",
+"工学部",
+"応用数学科",
+"物理科学科",
+"化学科",
+"機械工学科"
+]
+},
+{
+"s": "ochanomizu-sougou",
+"u": "お茶の水女子大学",
+"m": "総合型選抜（新フンボルト入試）",
+"k": "ochanomizu ocha お茶大 お茶の水 女子大 新フンボルト",
+"r": "関東",
+"t": "sougou",
+"y": "おちゃのみずじょし",
+"split": false,
+"fac": false,
+"f": [
+"共創工学部",
+"理学部",
+"数学科",
+"物理学科",
+"化学科",
+"人間環境工学科"
+]
+},
+{
+"s": "nara-wu-sougou",
+"u": "奈良女子大学",
+"m": "総合型選抜（探究力入試「Q」）・推薦",
+"k": "nara 奈良女 奈良女子 女子大 Q 探究力入試",
+"r": "関西",
+"t": "sougou",
+"y": "ならじょし",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"理学部",
+"化学生物環境学科",
+"工学科"
+]
+},
+{
+"s": "jwu-sougou",
+"u": "日本女子大学",
+"m": "総合型選抜",
+"k": "jwu 日女 日本女子 ポンジョ 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "にほんじょし",
+"split": false,
+"fac": false,
+"f": [
+"理学部"
+]
+},
+{
+"s": "ehime-sougou",
+"u": "愛媛大学",
+"m": "総合型選抜・学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "ehime 愛媛 愛大 えひめ",
+"r": "そのほか",
+"t": "sougou",
+"y": "えひめ",
+"split": false,
+"fac": false,
+"f": [
+"工学部"
+]
+},
+{
+"s": "kokushikan-sougou",
+"u": "国士舘大学",
+"m": "総合型選抜（AO選抜）・公募推薦",
+"k": "kokushikan 国士舘 国士館 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "こくしかん",
+"split": false,
+"fac": false,
+"f": [
+"理工学部"
+]
+},
+{
+"s": "akita-sougou",
+"u": "秋田大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "akita 秋田 秋大",
+"r": "そのほか",
+"t": "sougou",
+"y": "あきただいがく",
+"split": false,
+"fac": false,
+"f": [
+"総合環境理工学部",
+"応用化学生物学科"
+]
+},
+{
+"s": "iwate-sougou",
+"u": "岩手大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "iwate 岩手 岩大",
+"r": "そのほか",
+"t": "sougou",
+"y": "いわてだいがく",
+"split": false,
+"fac": false,
+"f": [
+"理工学部"
+]
+},
+{
+"s": "kyoto-tokushoku",
+"u": "京都大学",
+"m": "特色入試",
+"k": "kyoto 京大 京都 特色入試 旧帝",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとだいがく",
+"split": false,
+"fac": false,
+"f": [
+"理学部",
+"工学部",
+"地球工学科",
+"物理工学科",
+"電気電子工学科",
+"理工化学科"
+]
+},
+{
+"s": "omu-suisen",
+"u": "大阪公立大学",
+"m": "学校推薦型選抜・総合型選抜",
+"k": "omu osaka 大阪公立 大公大 阪公 大阪府立 大阪市立",
+"r": "関西",
+"t": "suisen",
+"y": "おおさかこうりつ",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"工学部応用化学科"
+]
+},
+{
+"s": "nagoya-suisen",
+"u": "名古屋大学",
+"m": "学校推薦型選抜",
+"k": "nagoya 名大 名古屋 旧帝",
+"r": "中部",
+"t": "suisen",
+"y": "なごやだいがく",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"理学部"
+]
+},
+{
+"s": "todai-suisen",
+"u": "東京大学",
+"m": "学校推薦型選抜",
+"k": "tokyo todai 東大 旧帝 推薦",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"理学部"
+]
+},
+{
+"s": "fukushima-sougou",
+"u": "福島大学",
+"m": "総合型選抜",
+"k": "fukushima 福島 福大",
+"r": "そのほか",
+"t": "sougou",
+"y": "ふくしまだいがく",
+"split": false,
+"fac": false,
+"f": [
+"共生システム理工学類"
+]
+},
+{
+"s": "kagawa-sougou",
+"u": "香川大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kagawa 香川 香大",
+"r": "そのほか",
+"t": "sougou",
+"y": "かがわだいがく",
+"split": false,
+"fac": false,
+"f": [
+"創造工学部"
+]
+},
+{
+"s": "yamaguchi-sougou",
+"u": "山口大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "yamaguchi 山口 山大",
+"r": "そのほか",
+"t": "sougou",
+"y": "やまぐちだいがく",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"理学部"
+]
+},
+{
+"s": "tsukuba-sougou",
+"u": "筑波大学",
+"m": "AC入試・学校推薦型選抜",
+"k": "tsukuba 筑波 筑波大 AC入試",
+"r": "関東",
+"t": "sougou",
+"y": "つくばだいがく",
+"split": false,
+"fac": false,
+"f": [
+"物理学類",
+"化学類",
+"応用理工学類",
+"工学システム学類",
+"社会工学類"
+]
+},
+{
+"s": "tohoku-ao",
+"u": "東北大学",
+"m": "AO入試（総合型選抜）",
+"k": "tohoku 東北大 東北 旧帝 AO",
+"r": "そのほか",
+"t": "sougou",
+"y": "とうほくだいがく",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"航空工学科",
+"バイオ工学科",
+"社会環境工学科"
+]
+},
+{
+"s": "kyushu-sougou",
+"u": "九州大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kyushu 九大 九州 旧帝 共創",
+"r": "そのほか",
+"t": "sougou",
+"y": "きゅうしゅうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"理学部",
+"工学部"
+]
+},
+{
+"s": "osaka-sougou",
+"u": "大阪大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "osaka 阪大 大阪大 旧帝",
+"r": "関西",
+"t": "sougou",
+"y": "おおさかだいがく",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"基礎工学部"
+]
+},
+{
+"s": "hokudai-frontier",
+"u": "北海道大学",
+"m": "総合型選抜（フロンティア入試）",
+"k": "hokudai 北大 北海道 旧帝 フロンティア",
+"r": "そのほか",
+"t": "sougou",
+"y": "ほっかいどうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"理学部",
+"工学部",
+"物理学科",
+"環境社会工学科",
+"数学科",
+"化学科"
+]
+},
+{
+"s": "chukyo-sougou",
+"u": "中京大学",
+"m": "総合型選抜・公募推薦",
+"k": "chukyo 中京 中京大",
+"r": "中部",
+"t": "sougou",
+"y": "ちゅうきょう",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"機械システム工学科",
+"電気電子工学科"
+]
+},
+{
+"s": "setsunan-sougou",
+"u": "摂南大学",
+"m": "AO入試・公募制推薦",
+"k": "setsunan 摂南 摂神追桃",
+"r": "関西",
+"t": "sougou",
+"y": "せつなん",
+"split": false,
+"fac": false,
+"f": [
+"理工学部"
+]
+},
+{
+"s": "otemon-sougou",
+"u": "追手門学院大学",
+"m": "総合型選抜・公募推薦",
+"k": "otemon 追手門 追大 摂神追桃",
+"r": "関西",
+"t": "sougou",
+"y": "おうてもんがくいん",
+"split": false,
+"fac": false,
+"f": [
+"理工学部"
+]
+},
+{
+"s": "tmu-suisen",
+"u": "東京都立大学",
+"m": "一般推薦・総合型選抜",
+"k": "tmu 都立大 都立 首都大",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうとりつ",
+"split": false,
+"fac": false,
+"f": [
+"理学部",
+"環境応用化学科"
+]
+},
+{
+"s": "tohoku-gakuin-sougou",
+"u": "東北学院大学",
+"m": "総合型選抜・公募推薦",
+"k": "tohoku gakuin 東北学院 学院大",
+"r": "そのほか",
+"t": "sougou",
+"y": "とうほくがくいん",
+"split": false,
+"fac": false,
+"f": [
+"工学部"
+]
+},
+{
+"s": "hokkai-gakuen-sougou",
+"u": "北海学園大学",
+"m": "総合型選抜・公募推薦",
+"k": "hokkai gakuen 北海学園 学園大",
+"r": "そのほか",
+"t": "sougou",
+"y": "ほっかいがくえん",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"社会環境工学科"
+]
+},
+{
+"s": "tus-sougou",
+"u": "東京理科大学",
+"m": "総合型選抜",
+"k": "tus 理科大 東京理科 理科 りかだい",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうりか",
+"split": false,
+"fac": false,
+"f": [
+"理学部",
+"工学部",
+"創域理工学部",
+"先進工学部",
+"数学科",
+"物理学科"
+]
+},
+{
+"s": "shibaura-sougou",
+"u": "芝浦工業大学",
+"m": "総合型選抜・理工系女子特別入学者選抜",
+"k": "shibaura sit 芝浦 芝工 芝浦工大",
+"r": "関東",
+"t": "sougou",
+"y": "しばうらこうぎょう",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"システム理工学部"
+]
+},
+{
+"s": "chibatech-sougou",
+"u": "千葉工業大学",
+"m": "総合型（創造）選抜・公募制推薦",
+"k": "chibatech 千葉工大 千葉工業 千葉工 ちばこう",
+"r": "関東",
+"t": "sougou",
+"y": "ちばこうぎょう",
+"split": false,
+"fac": false,
+"f": [
+"半導体工学科"
+]
+},
+{
+"s": "nodai-sougou",
+"u": "東京農業大学",
+"m": "総合型選抜・公募制推薦",
+"k": "nodai 農大 東京農大 東京農業 のうだい",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうのうぎょう",
+"split": false,
+"fac": false,
+"f": [
+"生産環境工学科",
+"食香粧化学科"
+]
+},
+{
+"s": "musashino-rikei",
+"u": "武蔵野大学",
+"m": "データサイエンス学部・工学部 Ⅰ期・Ⅱ期",
+"k": "musashino",
+"r": "関東",
+"t": "sougou",
+"y": "むさしの",
+"split": true,
+"fac": true,
+"f": [
+"工学部"
+]
+},
+{
+"s": "meiji-riko",
+"u": "明治大学",
+"m": "理工学部 自己推薦特別入試",
+"k": "meiji 明大 GMARCH マーチ 政経 政治経済 国際日本 文学部 理工 農学部 総合数理",
+"r": "関東",
+"t": "sougou",
+"y": "めいじ",
+"split": true,
+"fac": true,
+"f": [
+"理工学部",
+"電気電子工学専攻",
+"応用化学科"
+]
+},
+{
+"s": "hosei-sougou",
+"u": "法政大学",
+"m": "総合型選抜（自己推薦・公募推薦）",
+"k": "hosei 法大 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "ほうせい",
+"split": false,
+"fac": false,
+"f": [
+"理工学部"
+]
+},
+{
+"s": "chuo-sougou",
+"u": "中央大学",
+"m": "総合型選抜（学部ごとの特別入試）",
+"k": "chuo GMARCH マーチ 中大 チャレンジ入試 英語運用能力 国際経営 理工 基幹理工 社会理工 先進理工 学びのパスポート",
+"r": "関東",
+"t": "sougou",
+"y": "ちゅうおう",
+"split": false,
+"fac": false,
+"f": [
+"数学科",
+"先進理工学部"
+]
+},
+{
+"s": "kanagawa-sougou",
+"u": "神奈川大学",
+"m": "総合型選抜",
+"k": "kanagawa 神大 じんだい",
+"r": "関東",
+"t": "sougou",
+"y": "かながわ",
+"split": false,
+"fac": false,
+"f": [
+"機械工学科",
+"経営工学科",
+"応用物理学科",
+"応用化学科"
+]
+},
+{
+"s": "aichi-shukutoku-sougou",
+"u": "愛知淑徳大学",
+"m": "総合型選抜",
+"k": "aichi shukutoku",
+"r": "中部",
+"t": "sougou",
+"y": "あいちしゅくとく",
+"split": false,
+"fac": false,
+"f": [
+"感性工学専攻"
+]
+},
+{
+"s": "tachibana-kogaku",
+"u": "京都橘大学",
+"m": "工学部 講座参加・小論文・探究",
+"k": "kyoto tachibana 橘",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとたちばな",
+"split": true,
+"fac": true,
+"f": [
+"工学部",
+"理工学部"
+]
+},
+{
+"s": "kobe-suisen",
+"u": "神戸大学",
+"m": "学校推薦型選抜",
+"k": "kobe 神大 しんだい",
+"r": "関西",
+"t": "suisen",
+"y": "こうべ",
+"split": false,
+"fac": false,
+"f": [
+"工学部"
+]
+},
+{
+"s": "okayama-suisen",
+"u": "岡山大学",
+"m": "学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "okayama 岡大",
+"r": "そのほか",
+"t": "suisen",
+"y": "おかやま",
+"split": false,
+"fac": false,
+"f": [
+"工学科",
+"工学部"
+]
+},
+{
+"s": "shinshu-suisen",
+"u": "信州大学",
+"m": "学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "shinshu 信大 長野",
+"r": "中部",
+"t": "suisen",
+"y": "しんしゅう",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"理学部数学科",
+"理学部",
+"数学科",
+"感性工学科"
+]
+},
+{
+"s": "gunma-suisen",
+"u": "群馬大学",
+"m": "学校推薦型選抜",
+"k": "gunma",
+"r": "関東",
+"t": "suisen",
+"y": "ぐんま",
+"split": false,
+"fac": false,
+"f": [
+"理工学部",
+"数学専攻"
+]
+},
+{
+"s": "kitakyu-suisen",
+"u": "北九州市立大学",
+"m": "学校推薦型選抜",
+"k": "kitakyushu 北九大",
+"r": "そのほか",
+"t": "suisen",
+"y": "きたきゅうしゅうしりつ",
+"split": false,
+"fac": false,
+"f": [
+"国際環境工学部"
+]
+},
+{
+"s": "hyogo-suisen",
+"u": "兵庫県立大学",
+"m": "学校推薦型選抜",
+"k": "hyogo 県大",
+"r": "関西",
+"t": "suisen",
+"y": "ひょうごけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"理学部"
+]
+},
+{
+"s": "ibaraki-suisen",
+"u": "茨城大学",
+"m": "学校推薦型選抜",
+"k": "ibaraki 茨大",
+"r": "関東",
+"t": "suisen",
+"y": "いばらき",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"理学部",
+"物質科学工学科",
+"機械システム工学科",
+"電気電子システム工学科",
+"都市システム工学科"
+]
+},
+{
+"s": "shizuoka-suisen",
+"u": "静岡大学",
+"m": "学校推薦型選抜",
+"k": "shizuoka 静大",
+"r": "中部",
+"t": "suisen",
+"y": "しずおか",
+"split": false,
+"fac": false,
+"f": [
+"理学部",
+"工学部"
+]
+},
+{
+"s": "fukui-suisen",
+"u": "福井大学",
+"m": "学校推薦型選抜",
+"k": "fukui 福大",
+"r": "中部",
+"t": "suisen",
+"y": "ふくい",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"システム工学科",
+"都市環境工学科",
+"応用物理学科"
+]
+},
+{
+"s": "gifu-suisen",
+"u": "岐阜大学",
+"m": "学校推薦型選抜",
+"k": "gifu 岐大",
+"r": "中部",
+"t": "suisen",
+"y": "ぎふ",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"機械工学科",
+"工学部機械工学科"
+]
+}
+],
+"kyoiku": [
+{
+"s": "toyo-bun",
+"u": "東洋大学",
+"m": "文学部 自己推薦・学校推薦・AO型推薦",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": false,
+"fac": true,
+"f": [
+"教育学科",
+"初等教育専攻"
+]
+},
+{
+"s": "kwansei-tankyu",
+"u": "関西学院大学",
+"m": "探究評価型入学試験",
+"k": "kwansei kangaku 関学 かんがく 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんせいがくいん",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "doshisha-sougou",
+"u": "同志社大学",
+"m": "総合型選抜・推薦（AO・自己推薦・推薦選抜）",
+"k": "doshisha 同大 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃ",
+"split": false,
+"fac": false,
+"f": [
+"社会学部教育文化学科"
+]
+},
+{
+"s": "gakushuin-sougou",
+"u": "学習院大学",
+"m": "公募推薦・総合型選抜（AO）",
+"k": "gakushuin 学習院 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "がくしゅういん",
+"split": false,
+"fac": false,
+"f": [
+"教育学科"
+]
+},
+{
+"s": "nihon-bunri",
+"u": "日本大学",
+"m": "文理学部 総合型選抜（14学科）",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": false,
+"fac": true,
+"f": [
+"教育学科"
+]
+},
+{
+"s": "daito-sougou",
+"u": "大東文化大学",
+"m": "総合型選抜（前期・中期・後期・基礎学力テスト型）",
+"k": "daito 大東 だいとう 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "だいとうぶんか",
+"split": false,
+"fac": false,
+"f": [
+"教育学科"
+]
+},
+{
+"s": "ynu-sougou",
+"u": "横浜国立大学",
+"m": "総合型・学校推薦型（大学全体）",
+"k": "ynu yokohama 横国 よここく",
+"r": "関東",
+"t": "sougou",
+"y": "よこはまこくりつ",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "tsuru-suisen",
+"u": "都留文科大学",
+"m": "学校推薦型選抜・総合型選抜",
+"k": "tsuru 都留文 都留文科 つるぶん",
+"r": "関東",
+"t": "suisen",
+"y": "つるぶんか",
+"split": false,
+"fac": false,
+"f": [
+"学校教育学科"
+]
+},
+{
+"s": "ochanomizu-sougou",
+"u": "お茶の水女子大学",
+"m": "総合型選抜（新フンボルト入試）",
+"k": "ochanomizu ocha お茶大 お茶の水 女子大 新フンボルト",
+"r": "関東",
+"t": "sougou",
+"y": "おちゃのみずじょし",
+"split": false,
+"fac": false,
+"f": [
+"文教育学部"
+]
+},
+{
+"s": "jwu-sougou",
+"u": "日本女子大学",
+"m": "総合型選抜",
+"k": "jwu 日女 日本女子 ポンジョ 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "にほんじょし",
+"split": false,
+"fac": false,
+"f": [
+"教育学科"
+]
+},
+{
+"s": "ehime-sougou",
+"u": "愛媛大学",
+"m": "総合型選抜・学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "ehime 愛媛 愛大 えひめ",
+"r": "そのほか",
+"t": "sougou",
+"y": "えひめ",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "chiba-sougou",
+"u": "千葉大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "chiba 千葉 千葉大 千大",
+"r": "関東",
+"t": "sougou",
+"y": "ちば",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "iwate-sougou",
+"u": "岩手大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "iwate 岩手 岩大",
+"r": "そのほか",
+"t": "sougou",
+"y": "いわてだいがく",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "kyoto-tokushoku",
+"u": "京都大学",
+"m": "特色入試",
+"k": "kyoto 京大 京都 特色入試 旧帝",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとだいがく",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "aichi-edu-sougou",
+"u": "愛知教育大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "aichi edu 愛知教育 愛教 愛教大",
+"r": "中部",
+"t": "sougou",
+"y": "あいちきょういく",
+"split": false,
+"fac": false,
+"f": [
+"高等学校教育専攻"
+]
+},
+{
+"s": "nagoya-suisen",
+"u": "名古屋大学",
+"m": "学校推薦型選抜",
+"k": "nagoya 名大 名古屋 旧帝",
+"r": "中部",
+"t": "suisen",
+"y": "なごやだいがく",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "todai-suisen",
+"u": "東京大学",
+"m": "学校推薦型選抜",
+"k": "tokyo todai 東大 旧帝 推薦",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "fukushima-sougou",
+"u": "福島大学",
+"m": "総合型選抜",
+"k": "fukushima 福島 福大",
+"r": "そのほか",
+"t": "sougou",
+"y": "ふくしまだいがく",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "kagawa-sougou",
+"u": "香川大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kagawa 香川 香大",
+"r": "そのほか",
+"t": "sougou",
+"y": "かがわだいがく",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "yamaguchi-sougou",
+"u": "山口大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "yamaguchi 山口 山大",
+"r": "そのほか",
+"t": "sougou",
+"y": "やまぐちだいがく",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "tsukuba-sougou",
+"u": "筑波大学",
+"m": "AC入試・学校推薦型選抜",
+"k": "tsukuba 筑波 筑波大 AC入試",
+"r": "関東",
+"t": "sougou",
+"y": "つくばだいがく",
+"split": false,
+"fac": false,
+"f": [
+"教育学類"
+]
+},
+{
+"s": "kyushu-sougou",
+"u": "九州大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kyushu 九大 九州 旧帝 共創",
+"r": "そのほか",
+"t": "sougou",
+"y": "きゅうしゅうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "hiroshima-sougou",
+"u": "広島大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "hiroshima 広大 広島",
+"r": "そのほか",
+"t": "sougou",
+"y": "ひろしまだいがく",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "kyoto-wu-sougou",
+"u": "京都女子大学",
+"m": "総合型選抜",
+"k": "kyoto wu 京女 京都女子 女子大",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとじょし",
+"split": false,
+"fac": false,
+"f": [
+"教育学科"
+]
+},
+{
+"s": "swu-sougou",
+"u": "昭和女子大学",
+"m": "総合型選抜・公募制推薦",
+"k": "swu 昭和女子 昭女 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "しょうわじょし",
+"split": false,
+"fac": false,
+"f": [
+"初等教育学科"
+]
+},
+{
+"s": "musashino-kyoiku",
+"u": "武蔵野大学",
+"m": "教育学部 Ⅰ期（面接型）・Ⅱ期（基礎学力型）",
+"k": "musashino",
+"r": "関東",
+"t": "sougou",
+"y": "むさしの",
+"split": true,
+"fac": true,
+"f": [
+"教育学部",
+"教育学科"
+]
+},
+{
+"s": "teikyo-sougou",
+"u": "帝京大学",
+"m": "総合型選抜",
+"k": "teikyo 帝京大 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "ていきょう",
+"split": false,
+"fac": false,
+"f": [
+"教育学部",
+"初等教育学科",
+"教育文化学科"
+]
+},
+{
+"s": "aichi-shukutoku-sougou",
+"u": "愛知淑徳大学",
+"m": "総合型選抜",
+"k": "aichi shukutoku",
+"r": "中部",
+"t": "sougou",
+"y": "あいちしゅくとく",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "tachibana-jido",
+"u": "京都橘大学",
+"m": "発達教育学部 小論文・探究",
+"k": "kyoto tachibana 橘",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとたちばな",
+"split": true,
+"fac": true,
+"f": [
+"発達教育学部",
+"教育学部"
+]
+},
+{
+"s": "okayama-suisen",
+"u": "岡山大学",
+"m": "学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "okayama 岡大",
+"r": "そのほか",
+"t": "suisen",
+"y": "おかやま",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "shinshu-suisen",
+"u": "信州大学",
+"m": "学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "shinshu 信大 長野",
+"r": "中部",
+"t": "suisen",
+"y": "しんしゅう",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "gunma-suisen",
+"u": "群馬大学",
+"m": "学校推薦型選抜",
+"k": "gunma",
+"r": "関東",
+"t": "suisen",
+"y": "ぐんま",
+"split": false,
+"fac": false,
+"f": [
+"共同教育学部"
+]
+},
+{
+"s": "ibaraki-suisen",
+"u": "茨城大学",
+"m": "学校推薦型選抜",
+"k": "ibaraki 茨大",
+"r": "関東",
+"t": "suisen",
+"y": "いばらき",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "shizuoka-suisen",
+"u": "静岡大学",
+"m": "学校推薦型選抜",
+"k": "shizuoka 静大",
+"r": "中部",
+"t": "suisen",
+"y": "しずおか",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "kyokyo-suisen",
+"u": "京都教育大学",
+"m": "学校推薦型選抜",
+"k": "kyokyo 京教",
+"r": "関西",
+"t": "suisen",
+"y": "きょうときょういく",
+"split": false,
+"fac": false,
+"f": [
+"教育学部",
+"教育学専攻",
+"発達障害教育専攻"
+]
+},
+{
+"s": "aichi-pu-suisen",
+"u": "愛知県立大学",
+"m": "学校推薦型選抜",
+"k": "aichi-pu 県大 愛県大",
+"r": "中部",
+"t": "suisen",
+"y": "あいちけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"教育発達学科"
+]
+},
+{
+"s": "fukui-suisen",
+"u": "福井大学",
+"m": "学校推薦型選抜",
+"k": "fukui 福大",
+"r": "中部",
+"t": "suisen",
+"y": "ふくい",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "gifu-suisen",
+"u": "岐阜大学",
+"m": "学校推薦型選抜",
+"k": "gifu 岐大",
+"r": "中部",
+"t": "suisen",
+"y": "ぎふ",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "hyokyo-suisen",
+"u": "兵庫教育大学",
+"m": "学校推薦型選抜",
+"k": "hyokyo 兵教 兵庫教育",
+"r": "関西",
+"t": "suisen",
+"y": "ひょうごきょういく",
+"split": false,
+"fac": false,
+"f": [
+"学校教育学部"
+]
+}
+],
+"nogaku": [
+{
+"s": "toyo-sougou",
+"u": "東洋大学",
+"m": "総合型選抜（基礎学力テスト型・AO型推薦・自己推薦）",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": false,
+"fac": false,
+"f": [
+"生命科学部"
+]
+},
+{
+"s": "kansai-ao",
+"u": "関西大学",
+"m": "AO入試",
+"k": "kansai 関大 かんだい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんさい",
+"split": false,
+"fac": false,
+"f": [
+"化学生命工学部"
+]
+},
+{
+"s": "kwansei-tankyu",
+"u": "関西学院大学",
+"m": "探究評価型入学試験",
+"k": "kwansei kangaku 関学 かんがく 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんせいがくいん",
+"split": false,
+"fac": false,
+"f": [
+"生命環境学部"
+]
+},
+{
+"s": "doshisha-sougou",
+"u": "同志社大学",
+"m": "総合型選抜・推薦（AO・自己推薦・推薦選抜）",
+"k": "doshisha 同大 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃ",
+"split": false,
+"fac": false,
+"f": [
+"生命医科学部"
+]
+},
+{
+"s": "nihon-sougou",
+"u": "日本大学",
+"m": "総合型選抜（学部ごと）",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": false,
+"fac": false,
+"f": [
+"生命科学科"
+]
+},
+{
+"s": "kyosan-koubo",
+"u": "京都産業大学",
+"m": "公募推薦入試・総合型選抜",
+"k": "kyoto sangyo 京産 きょうさん 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "きょうとさんぎょう",
+"split": false,
+"fac": false,
+"f": [
+"生命科学部",
+"先端生命科学科",
+"環境生命科学科"
+]
+},
+{
+"s": "ryukoku-sougou",
+"u": "龍谷大学",
+"m": "総合型選抜（学部独自方式・英語型など）",
+"k": "ryukoku 龍大 竜谷 りゅうだい 産近甲龍",
+"r": "関西",
+"t": "sougou",
+"y": "りゅうこく",
+"split": false,
+"fac": false,
+"f": [
+"農学科"
+]
+},
+{
+"s": "ynu-sougou",
+"u": "横浜国立大学",
+"m": "総合型・学校推薦型（大学全体）",
+"k": "ynu yokohama 横国 よここく",
+"r": "関東",
+"t": "sougou",
+"y": "よこはまこくりつ",
+"split": false,
+"fac": false,
+"f": [
+"生命系学科"
+]
+},
+{
+"s": "jwu-sougou",
+"u": "日本女子大学",
+"m": "総合型選抜",
+"k": "jwu 日女 日本女子 ポンジョ 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "にほんじょし",
+"split": false,
+"fac": false,
+"f": [
+"化学生命科学科"
+]
+},
+{
+"s": "ehime-sougou",
+"u": "愛媛大学",
+"m": "総合型選抜・学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "ehime 愛媛 愛大 えひめ",
+"r": "そのほか",
+"t": "sougou",
+"y": "えひめ",
+"split": false,
+"fac": false,
+"f": [
+"農学部"
+]
+},
+{
+"s": "iwate-sougou",
+"u": "岩手大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "iwate 岩手 岩大",
+"r": "そのほか",
+"t": "sougou",
+"y": "いわてだいがく",
+"split": false,
+"fac": false,
+"f": [
+"農学部",
+"共同獣医学科"
+]
+},
+{
+"s": "kyoto-tokushoku",
+"u": "京都大学",
+"m": "特色入試",
+"k": "kyoto 京大 京都 特色入試 旧帝",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとだいがく",
+"split": false,
+"fac": false,
+"f": [
+"農学部",
+"応用生命科学科",
+"森林科学科"
+]
+},
+{
+"s": "omu-suisen",
+"u": "大阪公立大学",
+"m": "学校推薦型選抜・総合型選抜",
+"k": "omu osaka 大阪公立 大公大 阪公 大阪府立 大阪市立",
+"r": "関西",
+"t": "suisen",
+"y": "おおさかこうりつ",
+"split": false,
+"fac": false,
+"f": [
+"獣医学科",
+"海洋システム工学科"
+]
+},
+{
+"s": "nagoya-suisen",
+"u": "名古屋大学",
+"m": "学校推薦型選抜",
+"k": "nagoya 名大 名古屋 旧帝",
+"r": "中部",
+"t": "suisen",
+"y": "なごやだいがく",
+"split": false,
+"fac": false,
+"f": [
+"農学部"
+]
+},
+{
+"s": "todai-suisen",
+"u": "東京大学",
+"m": "学校推薦型選抜",
+"k": "tokyo todai 東大 旧帝 推薦",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"農学部"
+]
+},
+{
+"s": "fukushima-sougou",
+"u": "福島大学",
+"m": "総合型選抜",
+"k": "fukushima 福島 福大",
+"r": "そのほか",
+"t": "sougou",
+"y": "ふくしまだいがく",
+"split": false,
+"fac": false,
+"f": [
+"食農学類"
+]
+},
+{
+"s": "kagawa-sougou",
+"u": "香川大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kagawa 香川 香大",
+"r": "そのほか",
+"t": "sougou",
+"y": "かがわだいがく",
+"split": false,
+"fac": false,
+"f": [
+"農学部"
+]
+},
+{
+"s": "yamaguchi-sougou",
+"u": "山口大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "yamaguchi 山口 山大",
+"r": "そのほか",
+"t": "sougou",
+"y": "やまぐちだいがく",
+"split": false,
+"fac": false,
+"f": [
+"農学部",
+"共同獣医学部"
+]
+},
+{
+"s": "tsukuba-sougou",
+"u": "筑波大学",
+"m": "AC入試・学校推薦型選抜",
+"k": "tsukuba 筑波 筑波大 AC入試",
+"r": "関東",
+"t": "sougou",
+"y": "つくばだいがく",
+"split": false,
+"fac": false,
+"f": [
+"生物資源学類"
+]
+},
+{
+"s": "kyushu-sougou",
+"u": "九州大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kyushu 九大 九州 旧帝 共創",
+"r": "そのほか",
+"t": "sougou",
+"y": "きゅうしゅうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"農学部"
+]
+},
+{
+"s": "setsunan-sougou",
+"u": "摂南大学",
+"m": "AO入試・公募制推薦",
+"k": "setsunan 摂南 摂神追桃",
+"r": "関西",
+"t": "sougou",
+"y": "せつなん",
+"split": false,
+"fac": false,
+"f": [
+"農学部"
+]
+},
+{
+"s": "tmu-suisen",
+"u": "東京都立大学",
+"m": "一般推薦・総合型選抜",
+"k": "tmu 都立大 都立 首都大",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうとりつ",
+"split": false,
+"fac": false,
+"f": [
+"生命科学科"
+]
+},
+{
+"s": "hokkai-gakuen-sougou",
+"u": "北海学園大学",
+"m": "総合型選抜・公募推薦",
+"k": "hokkai gakuen 北海学園 学園大",
+"r": "そのほか",
+"t": "sougou",
+"y": "ほっかいがくえん",
+"split": false,
+"fac": false,
+"f": [
+"生命工学科"
+]
+},
+{
+"s": "tus-sougou",
+"u": "東京理科大学",
+"m": "総合型選抜",
+"k": "tus 理科大 東京理科 理科 りかだい",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうりか",
+"split": false,
+"fac": false,
+"f": [
+"生命創薬科学科",
+"生命生物科学科",
+"生命システム工学科"
+]
+},
+{
+"s": "nodai-sougou",
+"u": "東京農業大学",
+"m": "総合型選抜・公募制推薦",
+"k": "nodai 農大 東京農大 東京農業 のうだい",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうのうぎょう",
+"split": false,
+"fac": false,
+"f": [
+"農学科",
+"動物科学科",
+"生物資源開発学科",
+"農芸化学科",
+"分子生命化学科",
+"森林総合科学科"
+]
+},
+{
+"s": "meiji-nou",
+"u": "明治大学",
+"m": "農学部 自己推薦特別入試",
+"k": "meiji 明大 GMARCH マーチ 政経 政治経済 国際日本 文学部 理工 農学部 総合数理",
+"r": "関東",
+"t": "sougou",
+"y": "めいじ",
+"split": true,
+"fac": true,
+"f": [
+"農学部",
+"農学科",
+"農芸化学科",
+"生命科学科"
+]
+},
+{
+"s": "kanagawa-sougou",
+"u": "神奈川大学",
+"m": "総合型選抜",
+"k": "kanagawa 神大 じんだい",
+"r": "関東",
+"t": "sougou",
+"y": "かながわ",
+"split": false,
+"fac": false,
+"f": [
+"生命機能学科"
+]
+},
+{
+"s": "okayama-suisen",
+"u": "岡山大学",
+"m": "学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "okayama 岡大",
+"r": "そのほか",
+"t": "suisen",
+"y": "おかやま",
+"split": false,
+"fac": false,
+"f": [
+"農学科"
+]
+},
+{
+"s": "shinshu-suisen",
+"u": "信州大学",
+"m": "学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "shinshu 信大 長野",
+"r": "中部",
+"t": "suisen",
+"y": "しんしゅう",
+"split": false,
+"fac": false,
+"f": [
+"農学部"
+]
+},
+{
+"s": "hyogo-suisen",
+"u": "兵庫県立大学",
+"m": "学校推薦型選抜",
+"k": "hyogo 県大",
+"r": "関西",
+"t": "suisen",
+"y": "ひょうごけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"生命科学科"
+]
+},
+{
+"s": "ibaraki-suisen",
+"u": "茨城大学",
+"m": "学校推薦型選抜",
+"k": "ibaraki 茨大",
+"r": "関東",
+"t": "suisen",
+"y": "いばらき",
+"split": false,
+"fac": false,
+"f": [
+"農学部",
+"食生命科学科"
+]
+},
+{
+"s": "shizuoka-suisen",
+"u": "静岡大学",
+"m": "学校推薦型選抜",
+"k": "shizuoka 静大",
+"r": "中部",
+"t": "suisen",
+"y": "しずおか",
+"split": false,
+"fac": false,
+"f": [
+"農学部"
+]
+},
+{
+"s": "fukui-suisen",
+"u": "福井大学",
+"m": "学校推薦型選抜",
+"k": "fukui 福大",
+"r": "中部",
+"t": "suisen",
+"y": "ふくい",
+"split": false,
+"fac": false,
+"f": [
+"生命化学科"
+]
+},
+{
+"s": "gifu-suisen",
+"u": "岐阜大学",
+"m": "学校推薦型選抜",
+"k": "gifu 岐大",
+"r": "中部",
+"t": "suisen",
+"y": "ぎふ",
+"split": false,
+"fac": false,
+"f": [
+"共同獣医学科",
+"応用生命化学科",
+"食農生命科学科"
+]
+},
+{
+"s": "fpu-suisen",
+"u": "福井県立大学",
+"m": "学校推薦型選抜",
+"k": "fpu 福井県大 県立大",
+"r": "中部",
+"t": "suisen",
+"y": "ふくいけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"海洋生物資源学科",
+"生物資源学部",
+"生物資源学科",
+"創造農学科",
+"海洋生物資源学部"
+]
+}
+],
+"eiyo": [
+{
+"s": "toyo-sports",
+"u": "東洋大学",
+"m": "健康スポーツ科学部 AO型推薦・自己推薦",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": false,
+"fac": true,
+"f": [
+"栄養科学科"
+]
+},
+{
+"s": "ochanomizu-sougou",
+"u": "お茶の水女子大学",
+"m": "総合型選抜（新フンボルト入試）",
+"k": "ochanomizu ocha お茶大 お茶の水 女子大 新フンボルト",
+"r": "関東",
+"t": "sougou",
+"y": "おちゃのみずじょし",
+"split": false,
+"fac": false,
+"f": [
+"食物栄養学科"
+]
+},
+{
+"s": "jwu-sougou",
+"u": "日本女子大学",
+"m": "総合型選抜",
+"k": "jwu 日女 日本女子 ポンジョ 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "にほんじょし",
+"split": false,
+"fac": false,
+"f": [
+"栄養学科"
+]
+},
+{
+"s": "aichi-gakuin-sougou",
+"u": "愛知学院大学",
+"m": "総合型選抜（高大接続型・AO・英語資格）",
+"k": "aichi gakuin 愛知学院 愛院 あいがく",
+"r": "中部",
+"t": "sougou",
+"y": "あいちがくいん",
+"split": false,
+"fac": false,
+"f": [
+"健康栄養学科"
+]
+},
+{
+"s": "kyoto-tokushoku",
+"u": "京都大学",
+"m": "特色入試",
+"k": "kyoto 京大 京都 特色入試 旧帝",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとだいがく",
+"split": false,
+"fac": false,
+"f": [
+"食品生物科学科"
+]
+},
+{
+"s": "dwc-sougou",
+"u": "同志社女子大学",
+"m": "AO方式・公募制推薦",
+"k": "dwc 同女 同志社女子 女子大",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃじょし",
+"split": false,
+"fac": false,
+"f": [
+"食物栄養科学科"
+]
+},
+{
+"s": "swu-sougou",
+"u": "昭和女子大学",
+"m": "総合型選抜・公募制推薦",
+"k": "swu 昭和女子 昭女 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "しょうわじょし",
+"split": false,
+"fac": false,
+"f": [
+"管理栄養学科"
+]
+},
+{
+"s": "nodai-sougou",
+"u": "東京農業大学",
+"m": "総合型選抜・公募制推薦",
+"k": "nodai 農大 東京農大 東京農業 のうだい",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうのうぎょう",
+"split": false,
+"fac": false,
+"f": [
+"食品安全健康学科",
+"栄養科学科"
+]
+},
+{
+"s": "aichi-shukutoku-sougou",
+"u": "愛知淑徳大学",
+"m": "総合型選抜",
+"k": "aichi shukutoku",
+"r": "中部",
+"t": "sougou",
+"y": "あいちしゅくとく",
+"split": false,
+"fac": false,
+"f": [
+"健康栄養学科"
+]
+}
+],
+"design": [
+{
+"s": "toyo-fukushi",
+"u": "東洋大学",
+"m": "福祉社会デザイン学部 自己推薦・学校推薦",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": false,
+"fac": true,
+"f": [
+"人間環境デザイン学科"
+]
+},
+{
+"s": "doshisha-sougou",
+"u": "同志社大学",
+"m": "総合型選抜・推薦（AO・自己推薦・推薦選抜）",
+"k": "doshisha 同大 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃ",
+"split": false,
+"fac": false,
+"f": [
+"美学芸術学科"
+]
+},
+{
+"s": "nichigei",
+"u": "日本大学",
+"m": "芸術学部（日藝）の総合型選抜・公募推薦",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": true,
+"fac": true,
+"f": [
+"芸術学部",
+"地域芸術専攻",
+"映画学科",
+"写真学科",
+"美術学科",
+"音楽学科"
+]
+},
+{
+"s": "senshu-sougou",
+"u": "専修大学",
+"m": "総合型選抜・公募制推薦",
+"k": "senshu 専大 せんだい 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "せんしゅう",
+"split": false,
+"fac": false,
+"f": [
+"ビジネスデザイン学科"
+]
+},
+{
+"s": "eikei-sougou",
+"u": "叡啓大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "eikei 叡啓 広島",
+"r": "そのほか",
+"t": "sougou",
+"y": "えいけい",
+"split": false,
+"fac": false,
+"f": [
+"ソーシャルシステムデザイン学部"
+]
+},
+{
+"s": "fukuoka-suisen",
+"u": "福岡大学",
+"m": "A方式推薦・総合型選抜",
+"k": "fukuoka 福大 ふくだい 九州",
+"r": "そのほか",
+"t": "suisen",
+"y": "ふくおか",
+"split": false,
+"fac": false,
+"f": [
+"社会デザイン工学科"
+]
+},
+{
+"s": "tsukuba-sougou",
+"u": "筑波大学",
+"m": "AC入試・学校推薦型選抜",
+"k": "tsukuba 筑波 筑波大 AC入試",
+"r": "関東",
+"t": "sougou",
+"y": "つくばだいがく",
+"split": false,
+"fac": false,
+"f": [
+"芸術専門学群"
+]
+},
+{
+"s": "kyushu-sougou",
+"u": "九州大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kyushu 九大 九州 旧帝 共創",
+"r": "そのほか",
+"t": "sougou",
+"y": "きゅうしゅうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"芸術工学部"
+]
+},
+{
+"s": "momoyama-sougou",
+"u": "桃山学院大学",
+"m": "総合型選抜・公募推薦",
+"k": "momoyama andrew 桃山 桃山学院 摂神追桃",
+"r": "関西",
+"t": "sougou",
+"y": "ももやまがくいん",
+"split": false,
+"fac": false,
+"f": [
+"ビジネスデザイン学部"
+]
+},
+{
+"s": "tmu-suisen",
+"u": "東京都立大学",
+"m": "一般推薦・総合型選抜",
+"k": "tmu 都立大 都立 首都大",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうとりつ",
+"split": false,
+"fac": false,
+"f": [
+"システムデザイン学部"
+]
+},
+{
+"s": "dwc-sougou",
+"u": "同志社女子大学",
+"m": "AO方式・公募制推薦",
+"k": "dwc 同女 同志社女子 女子大",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃじょし",
+"split": false,
+"fac": false,
+"f": [
+"音楽学科",
+"音楽文化専攻",
+"食デザイン専攻"
+]
+},
+{
+"s": "swu-sougou",
+"u": "昭和女子大学",
+"m": "総合型選抜・公募制推薦",
+"k": "swu 昭和女子 昭女 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "しょうわじょし",
+"split": false,
+"fac": false,
+"f": [
+"ビジネスデザイン学科",
+"健康デザイン学科",
+"環境デザイン学部",
+"環境デザイン学科"
+]
+},
+{
+"s": "tus-sougou",
+"u": "東京理科大学",
+"m": "総合型選抜",
+"k": "tus 理科大 東京理科 理科 りかだい",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうりか",
+"split": false,
+"fac": false,
+"f": [
+"機能デザイン工学科",
+"国際デザイン経営学科"
+]
+},
+{
+"s": "shibaura-sougou",
+"u": "芝浦工業大学",
+"m": "総合型選抜・理工系女子特別入学者選抜",
+"k": "shibaura sit 芝浦 芝工 芝浦工大",
+"r": "関東",
+"t": "sougou",
+"y": "しばうらこうぎょう",
+"split": false,
+"fac": false,
+"f": [
+"デザイン工学部"
+]
+},
+{
+"s": "nodai-sougou",
+"u": "東京農業大学",
+"m": "総合型選抜・公募制推薦",
+"k": "nodai 農大 東京農大 東京農業 のうだい",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうのうぎょう",
+"split": false,
+"fac": false,
+"f": [
+"デザイン農学科"
+]
+},
+{
+"s": "hosei-career",
+"u": "法政大学",
+"m": "キャリアデザイン学部 キャリア体験自己推薦・公募推薦",
+"k": "hosei 法大 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "ほうせい",
+"split": true,
+"fac": true,
+"f": [
+"キャリアデザイン学部"
+]
+},
+{
+"s": "aoyama-bun",
+"u": "青山学院大学",
+"m": "文学部 自己推薦（英米文・史・比較芸術）",
+"k": "aoyama aogaku 青学 あおがく GMARCH マーチ 英米文 史学科 比較芸術 地球社会共生 コミュニティ人間科学 地共 コミュ",
+"r": "関東",
+"t": "sougou",
+"y": "あおやまがくいん",
+"split": false,
+"fac": true,
+"f": [
+"比較芸術学科",
+"文学部比較芸術学科"
+]
+},
+{
+"s": "aichi-shukutoku-sougou",
+"u": "愛知淑徳大学",
+"m": "総合型選抜",
+"k": "aichi shukutoku",
+"r": "中部",
+"t": "sougou",
+"y": "あいちしゅくとく",
+"split": false,
+"fac": false,
+"f": [
+"インテリアデザイン専攻"
+]
+},
+{
+"s": "kyokyo-suisen",
+"u": "京都教育大学",
+"m": "学校推薦型選抜",
+"k": "kyokyo 京教",
+"r": "関西",
+"t": "suisen",
+"y": "きょうときょういく",
+"split": false,
+"fac": false,
+"f": [
+"美術領域専攻",
+"音楽領域専攻"
+]
+}
+],
+"media": [
+{
+"s": "toyo-shakai",
+"u": "東洋大学",
+"m": "社会学部 自己推薦・学校推薦・基礎学力テスト型",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": false,
+"fac": true,
+"f": [
+"メディアコミュニケーション学科"
+]
+},
+{
+"s": "ryukoku-sougou",
+"u": "龍谷大学",
+"m": "総合型選抜（学部独自方式・英語型など）",
+"k": "ryukoku 龍大 竜谷 りゅうだい 産近甲龍",
+"r": "関西",
+"t": "sougou",
+"y": "りゅうこく",
+"split": false,
+"fac": false,
+"f": [
+"情報メディア専攻"
+]
+},
+{
+"s": "tsukuba-sougou",
+"u": "筑波大学",
+"m": "AC入試・学校推薦型選抜",
+"k": "tsukuba 筑波 筑波大 AC入試",
+"r": "関東",
+"t": "sougou",
+"y": "つくばだいがく",
+"split": false,
+"fac": false,
+"f": [
+"情報メディア創成学類"
+]
+},
+{
+"s": "bunkyo-media",
+"u": "文教大学",
+"m": "情報学部 メディア表現学科 総合型選抜・公募制推薦",
+"k": "bunkyo 文教 メディア表現 情報学部",
+"r": "関東",
+"t": "sougou",
+"y": "ぶんきょう",
+"split": true,
+"fac": true,
+"f": [
+"メディア表現学科"
+]
+},
+{
+"s": "dwc-sougou",
+"u": "同志社女子大学",
+"m": "AO方式・公募制推薦",
+"k": "dwc 同女 同志社女子 女子大",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃじょし",
+"split": false,
+"fac": false,
+"f": [
+"メディア創造学科"
+]
+},
+{
+"s": "meiji-sousuu",
+"u": "明治大学",
+"m": "総合数理学部 自己推薦特別入試",
+"k": "meiji 明大 GMARCH マーチ 政経 政治経済 国際日本 文学部 理工 農学部 総合数理",
+"r": "関東",
+"t": "sougou",
+"y": "めいじ",
+"split": false,
+"fac": true,
+"f": [
+"先端メディアサイエンス学科"
+]
+},
+{
+"s": "rikkyo-gendai",
+"u": "立教大学",
+"m": "社会学部 現代文化学科 自由選抜入試",
+"k": "rikkyo GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "りっきょう",
+"split": false,
+"fac": true,
+"f": [
+"メディア社会学科"
+]
+},
+{
+"s": "musashi-media",
+"u": "武蔵大学",
+"m": "社会学部 メディア社会学科 総合型選抜",
+"k": "musashi 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "むさし",
+"split": true,
+"fac": true,
+"f": [
+"メディア社会学科",
+"メディア社会学専攻"
+]
+},
+{
+"s": "aichi-shukutoku-sougou",
+"u": "愛知淑徳大学",
+"m": "総合型選抜",
+"k": "aichi shukutoku",
+"r": "中部",
+"t": "sougou",
+"y": "あいちしゅくとく",
+"split": false,
+"fac": false,
+"f": [
+"メディアプロデュース専攻"
+]
+},
+{
+"s": "tachibana-dm",
+"u": "京都橘大学",
+"m": "デジタルメディア学部 講座参加・小論文・探究",
+"k": "kyoto tachibana 橘",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとたちばな",
+"split": true,
+"fac": true,
+"f": [
+"デジタルメディア学部",
+"デジタルメディア学科",
+"メディア学部"
+]
+}
+],
+"shinri": [
+{
+"s": "toyo-shakai",
+"u": "東洋大学",
+"m": "社会学部 自己推薦・学校推薦・基礎学力テスト型",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": false,
+"fac": true,
+"f": [
+"社会心理学科"
+]
+},
+{
+"s": "doshisha-sougou",
+"u": "同志社大学",
+"m": "総合型選抜・推薦（AO・自己推薦・推薦選抜）",
+"k": "doshisha 同大 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃ",
+"split": false,
+"fac": false,
+"f": [
+"心理学部"
+]
+},
+{
+"s": "nihon-bunri",
+"u": "日本大学",
+"m": "文理学部 総合型選抜（14学科）",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": false,
+"fac": true,
+"f": [
+"心理学科"
+]
+},
+{
+"s": "komazawa-jiko",
+"u": "駒澤大学",
+"m": "自己推薦選抜（総合評価型・特性評価型）",
+"k": "komazawa 駒沢 駒大 こまだい 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "こまざわ",
+"split": false,
+"fac": false,
+"f": [
+"心理学科"
+]
+},
+{
+"s": "kyosan-koubo",
+"u": "京都産業大学",
+"m": "公募推薦入試・総合型選抜",
+"k": "kyoto sangyo 京産 きょうさん 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "きょうとさんぎょう",
+"split": false,
+"fac": false,
+"f": [
+"心理学科"
+]
+},
+{
+"s": "ryukoku-sougou",
+"u": "龍谷大学",
+"m": "総合型選抜（学部独自方式・英語型など）",
+"k": "ryukoku 龍大 竜谷 りゅうだい 産近甲龍",
+"r": "関西",
+"t": "sougou",
+"y": "りゅうこく",
+"split": false,
+"fac": false,
+"f": [
+"心理学科",
+"心理学部"
+]
+},
+{
+"s": "fukuoka-suisen",
+"u": "福岡大学",
+"m": "A方式推薦・総合型選抜",
+"k": "fukuoka 福大 ふくだい 九州",
+"r": "そのほか",
+"t": "suisen",
+"y": "ふくおか",
+"split": false,
+"fac": false,
+"f": [
+"臨床心理学科"
+]
+},
+{
+"s": "twcu-sougou",
+"u": "東京女子大学",
+"m": "総合型選抜（知のかけはし入学試験）",
+"k": "twcu 東女 東京女子 女子大 知のかけはし",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうじょし",
+"split": false,
+"fac": false,
+"f": [
+"心理学科"
+]
+},
+{
+"s": "jwu-sougou",
+"u": "日本女子大学",
+"m": "総合型選抜",
+"k": "jwu 日女 日本女子 ポンジョ 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "にほんじょし",
+"split": false,
+"fac": false,
+"f": [
+"心理学科"
+]
+},
+{
+"s": "aichi-gakuin-sougou",
+"u": "愛知学院大学",
+"m": "総合型選抜（高大接続型・AO・英語資格）",
+"k": "aichi gakuin 愛知学院 愛院 あいがく",
+"r": "中部",
+"t": "sougou",
+"y": "あいちがくいん",
+"split": false,
+"fac": false,
+"f": [
+"心理学部"
+]
+},
+{
+"s": "omu-suisen",
+"u": "大阪公立大学",
+"m": "学校推薦型選抜・総合型選抜",
+"k": "omu osaka 大阪公立 大公大 阪公 大阪府立 大阪市立",
+"r": "関西",
+"t": "suisen",
+"y": "おおさかこうりつ",
+"split": false,
+"fac": false,
+"f": [
+"心理学類"
+]
+},
+{
+"s": "tsukuba-sougou",
+"u": "筑波大学",
+"m": "AC入試・学校推薦型選抜",
+"k": "tsukuba 筑波 筑波大 AC入試",
+"r": "関東",
+"t": "sougou",
+"y": "つくばだいがく",
+"split": false,
+"fac": false,
+"f": [
+"心理学類"
+]
+},
+{
+"s": "seijo-sougou",
+"u": "成城大学",
+"m": "総合型選抜",
+"k": "seijo 成城 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "せいじょう",
+"split": false,
+"fac": false,
+"f": [
+"心理社会学科"
+]
+},
+{
+"s": "chukyo-sougou",
+"u": "中京大学",
+"m": "総合型選抜・公募推薦",
+"k": "chukyo 中京 中京大",
+"r": "中部",
+"t": "sougou",
+"y": "ちゅうきょう",
+"split": false,
+"fac": false,
+"f": [
+"心理学部"
+]
+},
+{
+"s": "swu-sougou",
+"u": "昭和女子大学",
+"m": "総合型選抜・公募制推薦",
+"k": "swu 昭和女子 昭女 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "しょうわじょし",
+"split": false,
+"fac": false,
+"f": [
+"心理学科"
+]
+},
+{
+"s": "meiji-bun",
+"u": "明治大学",
+"m": "文学部 自己推薦特別入試",
+"k": "meiji 明大 GMARCH マーチ 政経 政治経済 国際日本 文学部 理工 農学部 総合数理",
+"r": "関東",
+"t": "sougou",
+"y": "めいじ",
+"split": false,
+"fac": true,
+"f": [
+"心理社会学科"
+]
+},
+{
+"s": "hosei-fukushi",
+"u": "法政大学",
+"m": "現代福祉学部 まちづくりチャレンジ自己推薦・グローバル体験公募推薦",
+"k": "hosei 法大 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "ほうせい",
+"split": false,
+"fac": true,
+"f": [
+"臨床心理学科"
+]
+},
+{
+"s": "rissho-shinri",
+"u": "立正大学",
+"m": "心理学部 探究実践型（ゼミナール方式）",
+"k": "rissho",
+"r": "関東",
+"t": "sougou",
+"y": "りっしょう",
+"split": true,
+"fac": true,
+"f": [
+"心理学部",
+"臨床心理学科",
+"社会心理学科"
+]
+},
+{
+"s": "teikyo-sougou",
+"u": "帝京大学",
+"m": "総合型選抜",
+"k": "teikyo 帝京大 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "ていきょう",
+"split": false,
+"fac": false,
+"f": [
+"心理学科"
+]
+},
+{
+"s": "aichi-shukutoku-sougou",
+"u": "愛知淑徳大学",
+"m": "総合型選抜",
+"k": "aichi shukutoku",
+"r": "中部",
+"t": "sougou",
+"y": "あいちしゅくとく",
+"split": false,
+"fac": false,
+"f": [
+"心理学部"
+]
+},
+{
+"s": "tachibana-shinri",
+"u": "京都橘大学",
+"m": "総合心理学部 小論文・探究",
+"k": "kyoto tachibana 橘",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとたちばな",
+"split": true,
+"fac": true,
+"f": [
+"総合心理学部",
+"総合心理学科",
+"心理学部"
+]
+}
+],
+"seisaku": [
+{
+"s": "toyo-keizai",
+"u": "東洋大学",
+"m": "経済学部 AO型推薦・自己推薦・学校推薦",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": false,
+"fac": true,
+"f": [
+"総合政策学科"
+]
+},
+{
+"s": "kansai-ao",
+"u": "関西大学",
+"m": "AO入試",
+"k": "kansai 関大 かんだい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんさい",
+"split": false,
+"fac": false,
+"f": [
+"政策創造学部"
+]
+},
+{
+"s": "kwansei-tankyu",
+"u": "関西学院大学",
+"m": "探究評価型入学試験",
+"k": "kwansei kangaku 関学 かんがく 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんせいがくいん",
+"split": false,
+"fac": false,
+"f": [
+"総合政策学部"
+]
+},
+{
+"s": "nihon-hou",
+"u": "日本大学",
+"m": "法学部 総合型選抜（CL方式）",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": false,
+"fac": true,
+"f": [
+"公共政策学科"
+]
+},
+{
+"s": "kyosan-koubo",
+"u": "京都産業大学",
+"m": "公募推薦入試・総合型選抜",
+"k": "kyoto sangyo 京産 きょうさん 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "きょうとさんぎょう",
+"split": false,
+"fac": false,
+"f": [
+"法政策学科"
+]
+},
+{
+"s": "ryukoku-sougou",
+"u": "龍谷大学",
+"m": "総合型選抜（学部独自方式・英語型など）",
+"k": "ryukoku 龍大 竜谷 りゅうだい 産近甲龍",
+"r": "関西",
+"t": "sougou",
+"y": "りゅうこく",
+"split": false,
+"fac": false,
+"f": [
+"政策学部",
+"政策学科"
+]
+},
+{
+"s": "keio-sougou",
+"u": "慶應義塾大学",
+"m": "総合型選抜（大学全体）",
+"k": "keio 慶応 慶大 早慶 早慶上智ICU SFC sfc 湘南藤沢 総合政策 環境情報 総環 慶應通信 慶応通信 通信教育",
+"r": "関東",
+"t": "sougou",
+"y": "けいおうぎじゅく",
+"split": false,
+"fac": false,
+"f": [
+"総合政策学部"
+]
+},
+{
+"s": "nanzan-sougou",
+"u": "南山大学",
+"m": "総合型選抜（4つの型）・長期留学経験者推薦",
+"k": "nanzan 南山大 東海 名古屋",
+"r": "中部",
+"t": "sougou",
+"y": "なんざん",
+"split": false,
+"fac": false,
+"f": [
+"総合政策学科"
+]
+},
+{
+"s": "tsuda-sougou",
+"u": "津田塾大学",
+"m": "総合型選抜（6方式）",
+"k": "tsuda 津田 津田塾 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "つだじゅく",
+"split": false,
+"fac": false,
+"f": [
+"総合政策学科",
+"総合政策学部"
+]
+},
+{
+"s": "aichi-gakuin-sougou",
+"u": "愛知学院大学",
+"m": "総合型選抜（高大接続型・AO・英語資格）",
+"k": "aichi gakuin 愛知学院 愛院 あいがく",
+"r": "中部",
+"t": "sougou",
+"y": "あいちがくいん",
+"split": false,
+"fac": false,
+"f": [
+"総合政策学部"
+]
+},
+{
+"s": "aichi-sougou",
+"u": "愛知大学",
+"m": "総合型選抜（学部ごとの特別入試）",
+"k": "aichi 愛知 愛大 あいだい",
+"r": "中部",
+"t": "sougou",
+"y": "あいち",
+"split": false,
+"fac": false,
+"f": [
+"地域政策学部"
+]
+},
+{
+"s": "seijo-sougou",
+"u": "成城大学",
+"m": "総合型選抜",
+"k": "seijo 成城 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "せいじょう",
+"split": false,
+"fac": false,
+"f": [
+"政策イノベーション学科"
+]
+},
+{
+"s": "chukyo-sougou",
+"u": "中京大学",
+"m": "総合型選抜・公募推薦",
+"k": "chukyo 中京 中京大",
+"r": "中部",
+"t": "sougou",
+"y": "ちゅうきょう",
+"split": false,
+"fac": false,
+"f": [
+"総合政策学部"
+]
+},
+{
+"s": "meiji-seikei",
+"u": "明治大学",
+"m": "政治経済学部 グローバル型特別入試",
+"k": "meiji 明大 GMARCH マーチ 政経 政治経済 国際日本 文学部 理工 農学部 総合数理",
+"r": "関東",
+"t": "sougou",
+"y": "めいじ",
+"split": false,
+"fac": true,
+"f": [
+"政策学科"
+]
+},
+{
+"s": "fpu-suisen",
+"u": "福井県立大学",
+"m": "学校推薦型選抜",
+"k": "fpu 福井県大 県立大",
+"r": "中部",
+"t": "suisen",
+"y": "ふくいけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"地域政策学部"
+]
+},
+{
+"s": "iwate-pu-suisen",
+"u": "岩手県立大学",
+"m": "学校推薦型選抜",
+"k": "iwate-pu 岩手県大 県立大",
+"r": "そのほか",
+"t": "suisen",
+"y": "いわてけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"総合政策学部"
+]
+},
+{
+"s": "fukushima-suisen",
+"u": "福島大学",
+"m": "学校推薦型選抜",
+"k": "fukushima 福島 福大",
+"r": "そのほか",
+"t": "suisen",
+"y": "ふくしまだいがく",
+"split": false,
+"fac": false,
+"f": [
+"行政政策学類"
+]
+}
+],
+"gaikokugo": [
+{
+"s": "toyo-bun",
+"u": "東洋大学",
+"m": "文学部 自己推薦・学校推薦・AO型推薦",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": false,
+"fac": true,
+"f": [
+"英米文学科"
+]
+},
+{
+"s": "kansai-ao",
+"u": "関西大学",
+"m": "AO入試",
+"k": "kansai 関大 かんだい 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんさい",
+"split": false,
+"fac": false,
+"f": [
+"外国語学部"
+]
+},
+{
+"s": "doshisha-sougou",
+"u": "同志社大学",
+"m": "総合型選抜・推薦（AO・自己推薦・推薦選抜）",
+"k": "doshisha 同大 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃ",
+"split": false,
+"fac": false,
+"f": [
+"文学部英文学科",
+"英文学科"
+]
+},
+{
+"s": "gakushuin-sougou",
+"u": "学習院大学",
+"m": "公募推薦・総合型選抜（AO）",
+"k": "gakushuin 学習院 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "がくしゅういん",
+"split": false,
+"fac": false,
+"f": [
+"英語英米文化学科",
+"フランス語圏文化学科",
+"ドイツ語圏文化学科",
+"英語コミュニケーション学科",
+"文学部英語英米文化学科"
+]
+},
+{
+"s": "nihon-bunri",
+"u": "日本大学",
+"m": "文理学部 総合型選抜（14学科）",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": false,
+"fac": true,
+"f": [
+"英文学科"
+]
+},
+{
+"s": "komazawa-jiko",
+"u": "駒澤大学",
+"m": "自己推薦選抜（総合評価型・特性評価型）",
+"k": "komazawa 駒沢 駒大 こまだい 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "こまざわ",
+"split": false,
+"fac": false,
+"f": [
+"英米文学科"
+]
+},
+{
+"s": "dokkyo-sougou",
+"u": "獨協大学",
+"m": "総合型選抜・推薦（自己推薦・Q入試・課外活動推薦）",
+"k": "dokkyo 独協 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "どっきょう",
+"split": false,
+"fac": false,
+"f": [
+"外国語学部",
+"英語学科",
+"フランス語学科",
+"言語文化学科",
+"ドイツ語学科"
+]
+},
+{
+"s": "kyosan-koubo",
+"u": "京都産業大学",
+"m": "公募推薦入試・総合型選抜",
+"k": "kyoto sangyo 京産 きょうさん 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "きょうとさんぎょう",
+"split": false,
+"fac": false,
+"f": [
+"外国語学部",
+"ヨーロッパ言語学科",
+"ドイツ語専攻",
+"フランス語専攻",
+"スペイン語専攻",
+"ロシア語専攻"
+]
+},
+{
+"s": "ryukoku-sougou",
+"u": "龍谷大学",
+"m": "総合型選抜（学部独自方式・英語型など）",
+"k": "ryukoku 龍大 竜谷 りゅうだい 産近甲龍",
+"r": "関西",
+"t": "sougou",
+"y": "りゅうこく",
+"split": false,
+"fac": false,
+"f": [
+"英語英米文学科",
+"文学部英語英米文学科"
+]
+},
+{
+"s": "daito-sougou",
+"u": "大東文化大学",
+"m": "総合型選抜（前期・中期・後期・基礎学力テスト型）",
+"k": "daito 大東 だいとう 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "だいとうぶんか",
+"split": false,
+"fac": false,
+"f": [
+"英米文学科",
+"中国語学科",
+"英語学科"
+]
+},
+{
+"s": "tsuru-suisen",
+"u": "都留文科大学",
+"m": "学校推薦型選抜・総合型選抜",
+"k": "tsuru 都留文 都留文科 つるぶん",
+"r": "関東",
+"t": "suisen",
+"y": "つるぶんか",
+"split": false,
+"fac": false,
+"f": [
+"英文学科"
+]
+},
+{
+"s": "nanzan-sougou",
+"u": "南山大学",
+"m": "総合型選抜（4つの型）・長期留学経験者推薦",
+"k": "nanzan 南山大 東海 名古屋",
+"r": "中部",
+"t": "sougou",
+"y": "なんざん",
+"split": false,
+"fac": false,
+"f": [
+"外国語学部"
+]
+},
+{
+"s": "fukuoka-suisen",
+"u": "福岡大学",
+"m": "A方式推薦・総合型選抜",
+"k": "fukuoka 福大 ふくだい 九州",
+"r": "そのほか",
+"t": "suisen",
+"y": "ふくおか",
+"split": false,
+"fac": false,
+"f": [
+"英語学科",
+"ドイツ語学科",
+"フランス語学科",
+"東アジア地域言語学科"
+]
+},
+{
+"s": "tsuda-sougou",
+"u": "津田塾大学",
+"m": "総合型選抜（6方式）",
+"k": "tsuda 津田 津田塾 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "つだじゅく",
+"split": false,
+"fac": false,
+"f": [
+"英語英文学科"
+]
+},
+{
+"s": "jwu-sougou",
+"u": "日本女子大学",
+"m": "総合型選抜",
+"k": "jwu 日女 日本女子 ポンジョ 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "にほんじょし",
+"split": false,
+"fac": false,
+"f": [
+"英文学科"
+]
+},
+{
+"s": "aichi-gakuin-sougou",
+"u": "愛知学院大学",
+"m": "総合型選抜（高大接続型・AO・英語資格）",
+"k": "aichi gakuin 愛知学院 愛院 あいがく",
+"r": "中部",
+"t": "sougou",
+"y": "あいちがくいん",
+"split": false,
+"fac": false,
+"f": [
+"英語英米文化学科",
+"グローバル英語学科"
+]
+},
+{
+"s": "aichi-sougou",
+"u": "愛知大学",
+"m": "総合型選抜（学部ごとの特別入試）",
+"k": "aichi 愛知 愛大 あいだい",
+"r": "中部",
+"t": "sougou",
+"y": "あいち",
+"split": false,
+"fac": false,
+"f": [
+"英語学科"
+]
+},
+{
+"s": "seijo-sougou",
+"u": "成城大学",
+"m": "総合型選抜",
+"k": "seijo 成城 成成明学獨國武",
+"r": "関東",
+"t": "sougou",
+"y": "せいじょう",
+"split": false,
+"fac": false,
+"f": [
+"英文学科"
+]
+},
+{
+"s": "chukyo-sougou",
+"u": "中京大学",
+"m": "総合型選抜・公募推薦",
+"k": "chukyo 中京 中京大",
+"r": "中部",
+"t": "sougou",
+"y": "ちゅうきょう",
+"split": false,
+"fac": false,
+"f": [
+"言語文化専攻",
+"英米学専攻",
+"言語表現学科"
+]
+},
+{
+"s": "tufs-suisen",
+"u": "東京外国語大学",
+"m": "学校推薦型選抜",
+"k": "tufs 外大 東京外大 外語",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうがいこくご",
+"split": false,
+"fac": false,
+"f": [
+"言語文化学部"
+]
+},
+{
+"s": "hokkai-gakuen-sougou",
+"u": "北海学園大学",
+"m": "総合型選抜・公募推薦",
+"k": "hokkai gakuen 北海学園 学園大",
+"r": "そのほか",
+"t": "sougou",
+"y": "ほっかいがくえん",
+"split": false,
+"fac": false,
+"f": [
+"英米文化学科"
+]
+},
+{
+"s": "matsuyama-sougou",
+"u": "松山大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "matsuyama 松山 松大",
+"r": "そのほか",
+"t": "sougou",
+"y": "まつやま",
+"split": false,
+"fac": false,
+"f": [
+"英語英米文学科"
+]
+},
+{
+"s": "kyoto-wu-sougou",
+"u": "京都女子大学",
+"m": "総合型選抜",
+"k": "kyoto wu 京女 京都女子 女子大",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとじょし",
+"split": false,
+"fac": false,
+"f": [
+"英語文化コミュニケーション学科"
+]
+},
+{
+"s": "dwc-sougou",
+"u": "同志社女子大学",
+"m": "AO方式・公募制推薦",
+"k": "dwc 同女 同志社女子 女子大",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃじょし",
+"split": false,
+"fac": false,
+"f": [
+"英語英文学科"
+]
+},
+{
+"s": "hosei-bun",
+"u": "法政大学",
+"m": "文学部 自己推薦（哲学・日本文学・英文・地理）",
+"k": "hosei 法大 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "ほうせい",
+"split": false,
+"fac": true,
+"f": [
+"英文学科",
+"文学部英文学科"
+]
+},
+{
+"s": "aoyama-bun",
+"u": "青山学院大学",
+"m": "文学部 自己推薦（英米文・史・比較芸術）",
+"k": "aoyama aogaku 青学 あおがく GMARCH マーチ 英米文 史学科 比較芸術 地球社会共生 コミュニティ人間科学 地共 コミュ",
+"r": "関東",
+"t": "sougou",
+"y": "あおやまがくいん",
+"split": false,
+"fac": true,
+"f": [
+"英米文学科",
+"文学部英米文学科"
+]
+},
+{
+"s": "teikyo-sougou",
+"u": "帝京大学",
+"m": "総合型選抜",
+"k": "teikyo 帝京大 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "ていきょう",
+"split": false,
+"fac": false,
+"f": [
+"外国語学部",
+"外国語学科"
+]
+},
+{
+"s": "kanagawa-sougou",
+"u": "神奈川大学",
+"m": "総合型選抜",
+"k": "kanagawa 神大 じんだい",
+"r": "関東",
+"t": "sougou",
+"y": "かながわ",
+"split": false,
+"fac": false,
+"f": [
+"英語英文学科",
+"スペイン語学科",
+"中国語学科"
+]
+},
+{
+"s": "aichi-shukutoku-sougou",
+"u": "愛知淑徳大学",
+"m": "総合型選抜",
+"k": "aichi shukutoku",
+"r": "中部",
+"t": "sougou",
+"y": "あいちしゅくとく",
+"split": false,
+"fac": false,
+"f": [
+"言語聴覚学専攻"
+]
+},
+{
+"s": "tachibana-kokusai",
+"u": "京都橘大学",
+"m": "国際学部 小論文・探究",
+"k": "kyoto tachibana 橘",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとたちばな",
+"split": false,
+"fac": true,
+"f": [
+"国際英語学科"
+]
+},
+{
+"s": "kitakyu-suisen",
+"u": "北九州市立大学",
+"m": "学校推薦型選抜",
+"k": "kitakyushu 北九大",
+"r": "そのほか",
+"t": "suisen",
+"y": "きたきゅうしゅうしりつ",
+"split": false,
+"fac": false,
+"f": [
+"英米学科",
+"外国語学部",
+"外国語学部英米学科"
+]
+},
+{
+"s": "shizuoka-suisen",
+"u": "静岡大学",
+"m": "学校推薦型選抜",
+"k": "shizuoka 静大",
+"r": "中部",
+"t": "suisen",
+"y": "しずおか",
+"split": false,
+"fac": false,
+"f": [
+"言語文化学科"
+]
+},
+{
+"s": "kyokyo-suisen",
+"u": "京都教育大学",
+"m": "学校推薦型選抜",
+"k": "kyokyo 京教",
+"r": "関西",
+"t": "suisen",
+"y": "きょうときょういく",
+"split": false,
+"fac": false,
+"f": [
+"英語領域専攻"
+]
+},
+{
+"s": "aichi-pu-suisen",
+"u": "愛知県立大学",
+"m": "学校推薦型選抜",
+"k": "aichi-pu 県大 愛県大",
+"r": "中部",
+"t": "suisen",
+"y": "あいちけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"外国語学部",
+"英米学科",
+"フランス語圏専攻",
+"ドイツ語圏専攻"
+]
+}
+],
+"kankyo": [
+{
+"s": "toyo-rikei",
+"u": "東洋大学",
+"m": "理系学部（理工・総合情報・環境イノベーション・生命科・食環境科）",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": false,
+"fac": false,
+"f": [
+"環境イノベーション学部"
+]
+},
+{
+"s": "komazawa-jiko",
+"u": "駒澤大学",
+"m": "自己推薦選抜（総合評価型・特性評価型）",
+"k": "komazawa 駒沢 駒大 こまだい 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "こまざわ",
+"split": false,
+"fac": false,
+"f": [
+"地域環境研究専攻"
+]
+},
+{
+"s": "ryukoku-sougou",
+"u": "龍谷大学",
+"m": "総合型選抜（学部独自方式・英語型など）",
+"k": "ryukoku 龍大 竜谷 りゅうだい 産近甲龍",
+"r": "関西",
+"t": "sougou",
+"y": "りゅうこく",
+"split": false,
+"fac": false,
+"f": [
+"環境サステナビリティ学部",
+"環境サステナビリティ学科"
+]
+},
+{
+"s": "rikkyo-sougou",
+"u": "立教大学",
+"m": "自由選抜入試（大学全体）",
+"k": "rikkyo GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "りっきょう",
+"split": false,
+"fac": false,
+"f": [
+"環境学部"
+]
+},
+{
+"s": "nara-wu-sougou",
+"u": "奈良女子大学",
+"m": "総合型選抜（探究力入試「Q」）・推薦",
+"k": "nara 奈良女 奈良女子 女子大 Q 探究力入試",
+"r": "関西",
+"t": "sougou",
+"y": "ならじょし",
+"split": false,
+"fac": false,
+"f": [
+"生活環境学部"
+]
+},
+{
+"s": "kyoto-tokushoku",
+"u": "京都大学",
+"m": "特色入試",
+"k": "kyoto 京大 京都 特色入試 旧帝",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとだいがく",
+"split": false,
+"fac": false,
+"f": [
+"環境経済学科"
+]
+},
+{
+"s": "omu-suisen",
+"u": "大阪公立大学",
+"m": "学校推薦型選抜・総合型選抜",
+"k": "omu osaka 大阪公立 大公大 阪公 大阪府立 大阪市立",
+"r": "関西",
+"t": "suisen",
+"y": "おおさかこうりつ",
+"split": false,
+"fac": false,
+"f": [
+"環境社会システム学類"
+]
+},
+{
+"s": "tmu-suisen",
+"u": "東京都立大学",
+"m": "一般推薦・総合型選抜",
+"k": "tmu 都立大 都立 首都大",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうとりつ",
+"split": false,
+"fac": false,
+"f": [
+"都市環境学部"
+]
+},
+{
+"s": "nodai-sougou",
+"u": "東京農業大学",
+"m": "総合型選抜・公募制推薦",
+"k": "nodai 農大 東京農大 東京農業 のうだい",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうのうぎょう",
+"split": false,
+"fac": false,
+"f": [
+"食料環境経済学科"
+]
+},
+{
+"s": "hosei-ningen",
+"u": "法政大学",
+"m": "人間環境学部 自己推薦入試",
+"k": "hosei 法大 GMARCH マーチ",
+"r": "関東",
+"t": "sougou",
+"y": "ほうせい",
+"split": true,
+"fac": true,
+"f": [
+"人間環境学部",
+"環境学部"
+]
+},
+{
+"s": "chuo-riko",
+"u": "中央大学",
+"m": "理工系3学部 高大接続型自己推薦入学試験",
+"k": "chuo GMARCH マーチ 中大 チャレンジ入試 英語運用能力 国際経営 理工 基幹理工 社会理工 先進理工 学びのパスポート",
+"r": "関東",
+"t": "sougou",
+"y": "ちゅうおう",
+"split": false,
+"fac": false,
+"f": [
+"都市環境学科"
+]
+},
+{
+"s": "rissho-chikyu",
+"u": "立正大学",
+"m": "地球環境科学部 探究実践型",
+"k": "rissho",
+"r": "関東",
+"t": "sougou",
+"y": "りっしょう",
+"split": true,
+"fac": true,
+"f": [
+"地球環境科学部",
+"環境システム学科"
+]
+},
+{
+"s": "hyogo-suisen",
+"u": "兵庫県立大学",
+"m": "学校推薦型選抜",
+"k": "hyogo 県大",
+"r": "関西",
+"t": "suisen",
+"y": "ひょうごけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"環境人間学部"
+]
+},
+{
+"s": "gifu-suisen",
+"u": "岐阜大学",
+"m": "学校推薦型選抜",
+"k": "gifu 岐大",
+"r": "中部",
+"t": "suisen",
+"y": "ぎふ",
+"split": false,
+"fac": false,
+"f": [
+"生物圏環境学科"
+]
+}
+],
+"kenchiku": [
+{
+"s": "toyo-rikei",
+"u": "東洋大学",
+"m": "理系学部（理工・総合情報・環境イノベーション・生命科・食環境科）",
+"k": "toyo 東洋 日東駒専",
+"r": "関東",
+"t": "sougou",
+"y": "とうよう",
+"split": false,
+"fac": false,
+"f": [
+"建築学科"
+]
+},
+{
+"s": "kwansei-tankyu",
+"u": "関西学院大学",
+"m": "探究評価型入学試験",
+"k": "kwansei kangaku 関学 かんがく 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんせいがくいん",
+"split": false,
+"fac": false,
+"f": [
+"建築学部"
+]
+},
+{
+"s": "waseda-sougou",
+"u": "早稲田大学",
+"m": "総合型選抜・推薦（大学全体）",
+"k": "waseda 早大 そうだい 早慶 早慶上智ICU スポ科 スポーツ科学 スポーツ自己推薦",
+"r": "関東",
+"t": "sougou",
+"y": "わせだ",
+"split": false,
+"fac": false,
+"f": [
+"建築学科"
+]
+},
+{
+"s": "ynu-sougou",
+"u": "横浜国立大学",
+"m": "総合型・学校推薦型（大学全体）",
+"k": "ynu yokohama 横国 よここく",
+"r": "関東",
+"t": "sougou",
+"y": "よこはまこくりつ",
+"split": false,
+"fac": false,
+"f": [
+"都市科学部建築学科"
+]
+},
+{
+"s": "fukuoka-suisen",
+"u": "福岡大学",
+"m": "A方式推薦・総合型選抜",
+"k": "fukuoka 福大 ふくだい 九州",
+"r": "そのほか",
+"t": "suisen",
+"y": "ふくおか",
+"split": false,
+"fac": false,
+"f": [
+"建築学科"
+]
+},
+{
+"s": "jwu-sougou",
+"u": "日本女子大学",
+"m": "総合型選抜",
+"k": "jwu 日女 日本女子 ポンジョ 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "にほんじょし",
+"split": false,
+"fac": false,
+"f": [
+"建築デザイン学部"
+]
+},
+{
+"s": "kyoto-tokushoku",
+"u": "京都大学",
+"m": "特色入試",
+"k": "kyoto 京大 京都 特色入試 旧帝",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとだいがく",
+"split": false,
+"fac": false,
+"f": [
+"建築学科"
+]
+},
+{
+"s": "yamaguchi-sougou",
+"u": "山口大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "yamaguchi 山口 山大",
+"r": "そのほか",
+"t": "sougou",
+"y": "やまぐちだいがく",
+"split": false,
+"fac": false,
+"f": [
+"建築学科"
+]
+},
+{
+"s": "hokkai-gakuen-sougou",
+"u": "北海学園大学",
+"m": "総合型選抜・公募推薦",
+"k": "hokkai gakuen 北海学園 学園大",
+"r": "そのほか",
+"t": "sougou",
+"y": "ほっかいがくえん",
+"split": false,
+"fac": false,
+"f": [
+"建築学科"
+]
+},
+{
+"s": "tus-sougou",
+"u": "東京理科大学",
+"m": "総合型選抜",
+"k": "tus 理科大 東京理科 理科 りかだい",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうりか",
+"split": false,
+"fac": false,
+"f": [
+"建築学科"
+]
+},
+{
+"s": "shibaura-sougou",
+"u": "芝浦工業大学",
+"m": "総合型選抜・理工系女子特別入学者選抜",
+"k": "shibaura sit 芝浦 芝工 芝浦工大",
+"r": "関東",
+"t": "sougou",
+"y": "しばうらこうぎょう",
+"split": false,
+"fac": false,
+"f": [
+"建築学部",
+"建築学科"
+]
+},
+{
+"s": "musashino-rikei",
+"u": "武蔵野大学",
+"m": "データサイエンス学部・工学部 Ⅰ期・Ⅱ期",
+"k": "musashino",
+"r": "関東",
+"t": "sougou",
+"y": "むさしの",
+"split": false,
+"fac": true,
+"f": [
+"建築デザイン学科"
+]
+},
+{
+"s": "meiji-riko",
+"u": "明治大学",
+"m": "理工学部 自己推薦特別入試",
+"k": "meiji 明大 GMARCH マーチ 政経 政治経済 国際日本 文学部 理工 農学部 総合数理",
+"r": "関東",
+"t": "sougou",
+"y": "めいじ",
+"split": false,
+"fac": true,
+"f": [
+"建築学科"
+]
+},
+{
+"s": "tachibana-kogaku",
+"u": "京都橘大学",
+"m": "工学部 講座参加・小論文・探究",
+"k": "kyoto tachibana 橘",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとたちばな",
+"split": false,
+"fac": true,
+"f": [
+"建築デザイン学科"
+]
+}
+],
+"kango": [
+{
+"s": "sophia-koubo",
+"u": "上智大学",
+"m": "推薦入学試験（公募制）",
+"k": "sophia jochi ソフィア 早慶上智ICU",
+"r": "関東",
+"t": "suisen",
+"y": "じょうち",
+"split": false,
+"fac": false,
+"f": [
+"看護学科"
+]
+},
+{
+"s": "kindai-suisen",
+"u": "近畿大学",
+"m": "推薦入試（一般公募）・総合型選抜",
+"k": "kindai 近大 きんだい 産近甲龍",
+"r": "関西",
+"t": "suisen",
+"y": "きんき",
+"split": false,
+"fac": false,
+"f": [
+"看護学部"
+]
+},
+{
+"s": "keio-sougou",
+"u": "慶應義塾大学",
+"m": "総合型選抜（大学全体）",
+"k": "keio 慶応 慶大 早慶 早慶上智ICU SFC sfc 湘南藤沢 総合政策 環境情報 総環 慶應通信 慶応通信 通信教育",
+"r": "関東",
+"t": "sougou",
+"y": "けいおうぎじゅく",
+"split": false,
+"fac": false,
+"f": [
+"看護医療学部"
+]
+},
+{
+"s": "daito-sougou",
+"u": "大東文化大学",
+"m": "総合型選抜（前期・中期・後期・基礎学力テスト型）",
+"k": "daito 大東 だいとう 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "だいとうぶんか",
+"split": false,
+"fac": false,
+"f": [
+"看護学科"
+]
+},
+{
+"s": "ycu-sougou",
+"u": "横浜市立大学",
+"m": "総合型・学校推薦型（大学全体）",
+"k": "yokohama ycu 市大 横市",
+"r": "関東",
+"t": "sougou",
+"y": "よこはましりつ",
+"split": false,
+"fac": false,
+"f": [
+"看護学科"
+]
+},
+{
+"s": "fukuoka-suisen",
+"u": "福岡大学",
+"m": "A方式推薦・総合型選抜",
+"k": "fukuoka 福大 ふくだい 九州",
+"r": "そのほか",
+"t": "suisen",
+"y": "ふくおか",
+"split": false,
+"fac": false,
+"f": [
+"看護学科"
+]
+},
+{
+"s": "ehime-sougou",
+"u": "愛媛大学",
+"m": "総合型選抜・学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "ehime 愛媛 愛大 えひめ",
+"r": "そのほか",
+"t": "sougou",
+"y": "えひめ",
+"split": false,
+"fac": false,
+"f": [
+"看護学科",
+"医学部看護学科"
+]
+},
+{
+"s": "akita-sougou",
+"u": "秋田大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "akita 秋田 秋大",
+"r": "そのほか",
+"t": "sougou",
+"y": "あきただいがく",
+"split": false,
+"fac": false,
+"f": [
+"看護学専攻"
+]
+},
+{
+"s": "yamaguchi-sougou",
+"u": "山口大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "yamaguchi 山口 山大",
+"r": "そのほか",
+"t": "sougou",
+"y": "やまぐちだいがく",
+"split": false,
+"fac": false,
+"f": [
+"看護学専攻"
+]
+},
+{
+"s": "tsukuba-sougou",
+"u": "筑波大学",
+"m": "AC入試・学校推薦型選抜",
+"k": "tsukuba 筑波 筑波大 AC入試",
+"r": "関東",
+"t": "sougou",
+"y": "つくばだいがく",
+"split": false,
+"fac": false,
+"f": [
+"看護学類"
+]
+},
+{
+"s": "hokudai-frontier",
+"u": "北海道大学",
+"m": "総合型選抜（フロンティア入試）",
+"k": "hokudai 北大 北海道 旧帝 フロンティア",
+"r": "そのほか",
+"t": "sougou",
+"y": "ほっかいどうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"看護学専攻"
+]
+},
+{
+"s": "setsunan-sougou",
+"u": "摂南大学",
+"m": "AO入試・公募制推薦",
+"k": "setsunan 摂南 摂神追桃",
+"r": "関西",
+"t": "sougou",
+"y": "せつなん",
+"split": false,
+"fac": false,
+"f": [
+"看護学部"
+]
+},
+{
+"s": "tmu-suisen",
+"u": "東京都立大学",
+"m": "一般推薦・総合型選抜",
+"k": "tmu 都立大 都立 首都大",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうとりつ",
+"split": false,
+"fac": false,
+"f": [
+"看護学科"
+]
+},
+{
+"s": "dwc-sougou",
+"u": "同志社女子大学",
+"m": "AO方式・公募制推薦",
+"k": "dwc 同女 同志社女子 女子大",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃじょし",
+"split": false,
+"fac": false,
+"f": [
+"看護学部",
+"看護学科"
+]
+},
+{
+"s": "musashino-iryo",
+"u": "武蔵野大学",
+"m": "薬学部・看護学部 Ⅰ期（面接型）・Ⅱ期（基礎学力型）",
+"k": "musashino",
+"r": "関東",
+"t": "sougou",
+"y": "むさしの",
+"split": true,
+"fac": true,
+"f": [
+"看護学部",
+"看護学科"
+]
+},
+{
+"s": "teikyo-sougou",
+"u": "帝京大学",
+"m": "総合型選抜",
+"k": "teikyo 帝京大 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "ていきょう",
+"split": false,
+"fac": false,
+"f": [
+"看護学科"
+]
+},
+{
+"s": "tachibana-kango",
+"u": "京都橘大学",
+"m": "看護学部 小論文・探究",
+"k": "kyoto tachibana 橘",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとたちばな",
+"split": true,
+"fac": true,
+"f": [
+"看護学部",
+"看護学科"
+]
+},
+{
+"s": "shinshu-suisen",
+"u": "信州大学",
+"m": "学校推薦型選抜（Ⅰ・Ⅱ）",
+"k": "shinshu 信大 長野",
+"r": "中部",
+"t": "suisen",
+"y": "しんしゅう",
+"split": false,
+"fac": false,
+"f": [
+"看護学専攻"
+]
+},
+{
+"s": "gunma-suisen",
+"u": "群馬大学",
+"m": "学校推薦型選抜",
+"k": "gunma",
+"r": "関東",
+"t": "suisen",
+"y": "ぐんま",
+"split": false,
+"fac": false,
+"f": [
+"看護学専攻"
+]
+},
+{
+"s": "hyogo-suisen",
+"u": "兵庫県立大学",
+"m": "学校推薦型選抜",
+"k": "hyogo 県大",
+"r": "関西",
+"t": "suisen",
+"y": "ひょうごけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"看護学部"
+]
+},
+{
+"s": "aichi-pu-suisen",
+"u": "愛知県立大学",
+"m": "学校推薦型選抜",
+"k": "aichi-pu 県大 愛県大",
+"r": "中部",
+"t": "suisen",
+"y": "あいちけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"看護学部",
+"看護学科"
+]
+},
+{
+"s": "fukui-suisen",
+"u": "福井大学",
+"m": "学校推薦型選抜",
+"k": "fukui 福大",
+"r": "中部",
+"t": "suisen",
+"y": "ふくい",
+"split": false,
+"fac": false,
+"f": [
+"看護学科",
+"医学部看護学科"
+]
+},
+{
+"s": "gifu-suisen",
+"u": "岐阜大学",
+"m": "学校推薦型選抜",
+"k": "gifu 岐大",
+"r": "中部",
+"t": "suisen",
+"y": "ぎふ",
+"split": false,
+"fac": false,
+"f": [
+"看護学科"
+]
+},
+{
+"s": "fpu-suisen",
+"u": "福井県立大学",
+"m": "学校推薦型選抜",
+"k": "fpu 福井県大 県立大",
+"r": "中部",
+"t": "suisen",
+"y": "ふくいけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"看護福祉学部",
+"看護学科"
+]
+},
+{
+"s": "iwate-pu-suisen",
+"u": "岩手県立大学",
+"m": "学校推薦型選抜",
+"k": "iwate-pu 岩手県大 県立大",
+"r": "そのほか",
+"t": "suisen",
+"y": "いわてけんりつ",
+"split": false,
+"fac": false,
+"f": [
+"看護学部"
+]
+}
+],
+"shingaku": [
+{
+"s": "kwansei-tankyu",
+"u": "関西学院大学",
+"m": "探究評価型入学試験",
+"k": "kwansei kangaku 関学 かんがく 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "かんせいがくいん",
+"split": false,
+"fac": false,
+"f": [
+"神学部"
+]
+},
+{
+"s": "doshisha-sougou",
+"u": "同志社大学",
+"m": "総合型選抜・推薦（AO・自己推薦・推薦選抜）",
+"k": "doshisha 同大 関関同立",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃ",
+"split": false,
+"fac": false,
+"f": [
+"神学部"
+]
+}
+],
+"seiji": [
+{
+"s": "nihon-hou",
+"u": "日本大学",
+"m": "法学部 総合型選抜（CL方式）",
+"k": "nihon nichidai 日大 にちだい 日東駒専 日藝 日芸 にちげい nichigei 芸術学部",
+"r": "関東",
+"t": "sougou",
+"y": "にほん",
+"split": false,
+"fac": true,
+"f": [
+"政治経済学科"
+]
+},
+{
+"s": "kokushikan-sougou",
+"u": "国士舘大学",
+"m": "総合型選抜（AO選抜）・公募推薦",
+"k": "kokushikan 国士舘 国士館 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "こくしかん",
+"split": false,
+"fac": false,
+"f": [
+"政経学部"
+]
+},
+{
+"s": "fukushima-sougou",
+"u": "福島大学",
+"m": "総合型選抜",
+"k": "fukushima 福島 福大",
+"r": "そのほか",
+"t": "sougou",
+"y": "ふくしまだいがく",
+"split": false,
+"fac": false,
+"f": [
+"政経学部"
+]
+},
+{
+"s": "meiji-seikei",
+"u": "明治大学",
+"m": "政治経済学部 グローバル型特別入試",
+"k": "meiji 明大 GMARCH マーチ 政経 政治経済 国際日本 文学部 理工 農学部 総合数理",
+"r": "関東",
+"t": "sougou",
+"y": "めいじ",
+"split": true,
+"fac": true,
+"f": [
+"政治経済学部"
+]
+}
+],
+"yakugaku": [
+{
+"s": "keio-sougou",
+"u": "慶應義塾大学",
+"m": "総合型選抜（大学全体）",
+"k": "keio 慶応 慶大 早慶 早慶上智ICU SFC sfc 湘南藤沢 総合政策 環境情報 総環 慶應通信 慶応通信 通信教育",
+"r": "関東",
+"t": "sougou",
+"y": "けいおうぎじゅく",
+"split": false,
+"fac": false,
+"f": [
+"薬学科"
+]
+},
+{
+"s": "meijo-koubo",
+"u": "名城大学",
+"m": "公募制推薦・総合型選抜",
+"k": "meijo 名城大 名古屋",
+"r": "中部",
+"t": "suisen",
+"y": "めいじょう",
+"split": false,
+"fac": false,
+"f": [
+"薬学部"
+]
+},
+{
+"s": "fukuoka-suisen",
+"u": "福岡大学",
+"m": "A方式推薦・総合型選抜",
+"k": "fukuoka 福大 ふくだい 九州",
+"r": "そのほか",
+"t": "suisen",
+"y": "ふくおか",
+"split": false,
+"fac": false,
+"f": [
+"薬学科"
+]
+},
+{
+"s": "kyoto-tokushoku",
+"u": "京都大学",
+"m": "特色入試",
+"k": "kyoto 京大 京都 特色入試 旧帝",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとだいがく",
+"split": false,
+"fac": false,
+"f": [
+"薬学部",
+"薬学科"
+]
+},
+{
+"s": "todai-suisen",
+"u": "東京大学",
+"m": "学校推薦型選抜",
+"k": "tokyo todai 東大 旧帝 推薦",
+"r": "関東",
+"t": "suisen",
+"y": "とうきょうだいがく",
+"split": false,
+"fac": false,
+"f": [
+"薬学部"
+]
+},
+{
+"s": "osaka-sougou",
+"u": "大阪大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "osaka 阪大 大阪大 旧帝",
+"r": "関西",
+"t": "sougou",
+"y": "おおさかだいがく",
+"split": false,
+"fac": false,
+"f": [
+"薬学部"
+]
+},
+{
+"s": "hiroshima-sougou",
+"u": "広島大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "hiroshima 広大 広島",
+"r": "そのほか",
+"t": "sougou",
+"y": "ひろしまだいがく",
+"split": false,
+"fac": false,
+"f": [
+"薬学部"
+]
+},
+{
+"s": "setsunan-sougou",
+"u": "摂南大学",
+"m": "AO入試・公募制推薦",
+"k": "setsunan 摂南 摂神追桃",
+"r": "関西",
+"t": "sougou",
+"y": "せつなん",
+"split": false,
+"fac": false,
+"f": [
+"薬学部"
+]
+},
+{
+"s": "kobegakuin-suisen",
+"u": "神戸学院大学",
+"m": "公募制推薦入試",
+"k": "kobegakuin 神戸学院 神学 摂神追桃",
+"r": "関西",
+"t": "suisen",
+"y": "こうべがくいん",
+"split": false,
+"fac": false,
+"f": [
+"薬学部"
+]
+},
+{
+"s": "matsuyama-sougou",
+"u": "松山大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "matsuyama 松山 松大",
+"r": "そのほか",
+"t": "sougou",
+"y": "まつやま",
+"split": false,
+"fac": false,
+"f": [
+"薬学部",
+"医療薬学科"
+]
+},
+{
+"s": "dwc-sougou",
+"u": "同志社女子大学",
+"m": "AO方式・公募制推薦",
+"k": "dwc 同女 同志社女子 女子大",
+"r": "関西",
+"t": "sougou",
+"y": "どうししゃじょし",
+"split": false,
+"fac": false,
+"f": [
+"薬学部",
+"医療薬学科"
+]
+},
+{
+"s": "tus-sougou",
+"u": "東京理科大学",
+"m": "総合型選抜",
+"k": "tus 理科大 東京理科 理科 りかだい",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうりか",
+"split": false,
+"fac": false,
+"f": [
+"薬学部",
+"薬学科"
+]
+},
+{
+"s": "musashino-iryo",
+"u": "武蔵野大学",
+"m": "薬学部・看護学部 Ⅰ期（面接型）・Ⅱ期（基礎学力型）",
+"k": "musashino",
+"r": "関東",
+"t": "sougou",
+"y": "むさしの",
+"split": true,
+"fac": true,
+"f": [
+"薬学部",
+"薬学科"
+]
+},
+{
+"s": "teikyo-sougou",
+"u": "帝京大学",
+"m": "総合型選抜",
+"k": "teikyo 帝京大 大東亜帝国",
+"r": "関東",
+"t": "sougou",
+"y": "ていきょう",
+"split": false,
+"fac": false,
+"f": [
+"薬学部",
+"薬学科"
+]
+}
+],
+"hoiku": [
+{
+"s": "jwu-sougou",
+"u": "日本女子大学",
+"m": "総合型選抜",
+"k": "jwu 日女 日本女子 ポンジョ 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "にほんじょし",
+"split": false,
+"fac": false,
+"f": [
+"児童学科"
+]
+},
+{
+"s": "musashino-kyoiku",
+"u": "武蔵野大学",
+"m": "教育学部 Ⅰ期（面接型）・Ⅱ期（基礎学力型）",
+"k": "musashino",
+"r": "関東",
+"t": "sougou",
+"y": "むさしの",
+"split": false,
+"fac": true,
+"f": [
+"幼児教育学科"
+]
+},
+{
+"s": "tachibana-jido",
+"u": "京都橘大学",
+"m": "発達教育学部 小論文・探究",
+"k": "kyoto tachibana 橘",
+"r": "関西",
+"t": "sougou",
+"y": "きょうとたちばな",
+"split": false,
+"fac": true,
+"f": [
+"児童教育学科"
+]
+},
+{
+"s": "kyokyo-suisen",
+"u": "京都教育大学",
+"m": "学校推薦型選抜",
+"k": "kyokyo 京教",
+"r": "関西",
+"t": "suisen",
+"y": "きょうときょういく",
+"split": false,
+"fac": false,
+"f": [
+"幼児教育専攻"
+]
+}
+]
+}

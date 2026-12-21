@@ -15,7 +15,7 @@ import os, re, subprocess, sys
 
 # いまの読み込み番号。共通ファイルを変えたら、ここを上げて実行する
 VERS = {
-    '/daigaku/daigaku.css': 'd10',
+    '/daigaku/daigaku.css': 'd11',
     '/tabbar.js': '9kk5ui',
     '/nzh.css': '6',
     '/kw/colink.js': '9',

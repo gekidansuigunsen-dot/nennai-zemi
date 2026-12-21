@@ -225,6 +225,7 @@ mark{background:linear-gradient(transparent 60%,var(--yl) 60%);color:inherit;pad
 .cmpb .num{display:block;font-size:30px;line-height:1.15;margin:4px 0 2px}
 .cmpb .o .num{color:var(--cr);font-size:32px}
 .cmpb .num{white-space:nowrap}
+.cmpb .x .num{font-size:22px}
 .cmpb .num small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:14px;font-weight:900}
 .cmpb small{display:block;font-size:11px;font-weight:700;line-height:1.4}
 .cmp-c{text-align:center;font-weight:900;font-size:16px;margin-top:14px}
@@ -234,9 +235,10 @@ mark{background:linear-gradient(transparent 60%,var(--yl) 60%);color:inherit;pad
 .cmp{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;table-layout:fixed}
 .cmp th,.cmp td{padding:9px 6px;border-bottom:1px solid #cfe3e1;vertical-align:middle}
 .cmp thead th{font-size:12px;font-weight:900;color:var(--mut)}
-.cmp thead th.me2{color:var(--cr);font-size:14px}
+.cmp thead th.me2{color:var(--cr);font-size:13px;white-space:nowrap}
 .cmp tbody th{font-weight:900;text-align:left;width:5.2em;color:var(--td)}
-.cmp td{color:var(--mut);font-weight:500}
+.cmp td{color:var(--mut);font-weight:500;word-break:keep-all;overflow-wrap:anywhere}
+.cmp td.me2 small{font-size:11px;font-weight:700}
 .cmp td.me2{color:var(--ink);font-weight:900;background:#fff;text-align:center}
 .cmp td.me2 b{color:var(--cr);font-size:16px}
 .src{font-size:11.5px;color:var(--mut);line-height:1.65;margin-top:10px}
@@ -328,7 +330,7 @@ mark{background:linear-gradient(transparent 60%,var(--yl) 60%);color:inherit;pad
 .au b{font-weight:900;font-size:15px}
 .au p{font-size:12.5px;line-height:1.7;color:var(--mut)}
 .au a{font-size:12.5px;font-weight:700;color:var(--td)}
-.ft{background:var(--tk);color:#cfe3e1;text-align:center;font-size:12px;line-height:1.8;padding:20px 18px 120px}
+.ft{background:var(--tk);color:#cfe3e1;text-align:center;font-size:12px;line-height:1.8;padding:20px 18px 28px}
 .ft a{color:#fff;margin:0 6px}
 @media (min-width:760px){.fv h1 .b{font-size:56px}.h2{font-size:30px}}
 
@@ -484,7 +486,7 @@ mark{background:linear-gradient(transparent 60%,var(--yl) 60%);color:inherit;pad
   <div class="w">
     <div class="prof"><img src="/favicon.png" alt="" width="84" height="84" loading="lazy"><div><b>総合型選抜9年選手</b><small>総合型選抜専門塾のトップ講師として8年勤務。1,000人以上の授業を担当。</small></div></div>
     <p class="qt">「総合型選抜がAO入試と呼ばれていた時代からの老害。」</p>
-    <div class="cd"><h3>前の塾では、指名料が必要でした。</h3><p>前にいた塾では、私の授業を受けるには<b>指名料</b>が必要でした。ここでは、どのプランでも指名料はかかりません。</p></div>
+    <div class="cd"><h3>前の塾では、指名料が必要でした。</h3><p>前にいた塾では、私の授業を受けるには<b>指名料</b>が必要でした。佐々木塾では、どのプランでも指名料はかかりません。</p></div>
     <div class="cd"><h3>最初の授業から出願まで、ずっと本人。</h3><p>授業はすべて私が教えます。<b>途中で講師が替わることはありません。</b>志望理由書・小論文・面接まで、同じ人が見るから話が早い。</p></div>
   </div>
 </section>
@@ -511,23 +513,25 @@ mark{background:linear-gradient(transparent 60%,var(--yl) 60%);color:inherit;pad
 <section class="sec" aria-labelledby="s7">
   <div class="w">
     <p class="pl">よくある専門塾と比べると</p>
-    <h2 class="h2" id="s7"><span class="sm">年間でくらべると</span>年<strong>33.6万円</strong>から<br>始められます</h2>
+    <h2 class="h2" id="s7"><span class="sm">1コマ（60分）の単価でくらべると</span>トップ講師の授業が<br>1コマ<strong>約13,000円</strong></h2>
+    <p class="lead">教えるのは、総合型選抜専門塾で<b>トップ講師として8年</b>勤めた総合型選抜9年選手本人です。前の塾では、私の授業には指名料が別にかかっていました。佐々木塾では指名料なしで、この単価です。</p>
     <div class="cmpb">
-      <div class="x"><p>よくある専門塾</p><span class="num">50〜100<small>万円</small></span><small>年間総額の目安</small></div>
-      <div class="o"><p>ここ</p><span class="num">33.6<small>万円〜</small></span><small>ライトプランで1年間<br>いつでも解約OK</small></div>
+      <div class="x"><p>よくある専門塾</p><span class="num">17,000〜20,000<small>円</small></span><small>1コマの単価<br>このくらいの塾が多い</small></div>
+      <div class="o"><p>佐々木塾</p><span class="num"><small>約</small>13,000<small>円</small></span><small>トップ講師が担当<br>指名料・入塾金なし</small></div>
     </div>
     <p class="cmp-c">入塾金も、いまなら<b>30,000円→0円</b></p>
-    <div class="cmp-w"><h3>どこが違うの？</h3><table class="cmp">
-      <thead><tr><th scope="col"></th><th scope="col">よくある専門塾</th><th scope="col" class="me2">ここ</th></tr></thead>
+    <div class="cmp-w"><h3>どこが違うの？</h3><table class="cmp"><colgroup><col style="width:5.6em"><col><col style="width:34%"></colgroup>
+      <thead><tr><th scope="col"></th><th scope="col">よくある専門塾</th><th scope="col" class="me2">佐々木塾</th></tr></thead>
       <tbody>
-        <tr><th scope="row">広告</th><td>検索の広告費が授業料に入る</td><td class="me2">出していない</td></tr>
-        <tr><th scope="row">払い方</th><td>数十万円を授業の前にまとめて</td><td class="me2">その月の分だけ</td></tr>
-        <tr><th scope="row">追加講座</th><td>夏期講習・直前講座で増える</td><td class="me2">なし</td></tr>
-        <tr><th scope="row">講師の指名</th><td>人気講師は別料金のことも</td><td class="me2">不要（本人が全コマ）</td></tr>
-        <tr><th scope="row">入塾金</th><td>かかることが多い</td><td class="me2"><b>0円</b></td></tr>
+        <tr><th scope="row">広告</th><td>検索の広告費が<br>授業料に入る</td><td class="me2">出していない</td></tr>
+        <tr><th scope="row">払い方</th><td>数十万円を<br>授業の前にまとめて</td><td class="me2">その月の分だけ</td></tr>
+        <tr><th scope="row">追加講座</th><td>夏期講習・<br>直前講座で増える</td><td class="me2">なし</td></tr>
+        <tr><th scope="row">1コマ</th><td>17,000〜20,000円<br>のところが多い</td><td class="me2"><b>約13,000円</b></td></tr>
+        <tr><th scope="row">指名料</th><td>人気講師は<br>別料金のことも</td><td class="me2">不要<br><small>本人が全コマ</small></td></tr>
+        <tr><th scope="row">入塾金</th><td>かかることが<br>多い</td><td class="me2"><b>0円</b></td></tr>
       </tbody>
     </table></div>
-    <p class="src">ここの年間額はライトプラン（月28,000円・税込）を12か月続けた場合です。専門塾の年間総額の目安は塾比較サイト2媒体の掲載内容（2026年12月確認）によります。ほかは専門塾で8年勤務した経験にもとづく一般的な傾向で、すべての塾に当てはまるわけではありません。入塾金0円は高2生・30名限定・2月末までの入塾が対象です。</p>
+    <p class="src">佐々木塾の1コマ約13,000円は、スタンダードプラン（月53,000円・4コマ、税込）をもとにした目安です（ライトは1時間14,000円、直前集中は1コマ12,250円）。よくある専門塾の単価と、ほかの項目は専門塾で8年勤務した経験にもとづく一般的な傾向で、すべての塾に当てはまるわけではありません。入塾金0円は高2生・30名限定・2月末までの入塾が対象です。</p>
   </div>
 </section>
 
@@ -626,7 +630,7 @@ mark{background:linear-gradient(transparent 60%,var(--yl) 60%);color:inherit;pad
     <div class="ms-h"><img src="/favicon.png" alt="" width="64" height="64" loading="lazy"><div><b>総合型選抜9年選手</b><small>運営：佐々木塾（東京都国立市・創業30年以上）</small></div></div>
     <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="m1">高2生へ</button><button type="button" role="tab" aria-selected="false" data-t="m2">保護者の方へ</button></div>
     <div class="msg" id="m1" role="tabpanel"><p>総合型選抜は、何かすごい実績がある人のための入試ではありません。自分が何に引っかかって、何を考えてきたか。それを言葉にできた人が受かる入試です。</p><p>高2のいまなら、まだ間に合う、ではなく、まだ何でもできます。やりたいことが決まっていなくても大丈夫。それを一緒に探すところから始めます。</p></div>
-    <div class="msg" id="m2" role="tabpanel" hidden><p>総合型選抜の塾選びで、「思っていた金額と違った」という声をよく聞きます。ここでは、払うのはその月の分だけです。合わなければ、いつでもやめられます。</p><p>高い塾でなければ良い授業は受けられない、ということはありません。まずは40分、お子さんと一緒に話を聞きに来てください。</p></div>
+    <div class="msg" id="m2" role="tabpanel" hidden><p>総合型選抜の塾選びで、「思っていた金額と違った」という声をよく聞きます。佐々木塾では、払うのはその月の分だけです。合わなければ、いつでもやめられます。</p><p>高い塾でなければ良い授業は受けられない、ということはありません。まずは40分、お子さんと一緒に話を聞きに来てください。</p></div>
   </div>
 </section>
 
@@ -654,6 +658,5 @@ document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener
 document.querySelectorAll('.mu-b').forEach(function(b){b.addEventListener('click',function(){var e=document.getElementById('mu');var o=e.classList.toggle('op');b.setAttribute('aria-expanded',o);b.textContent=o?'閉じる −':'合格先をすべて見る ＋'})});
 </script>
 <script src="/t.js?v=app2" defer></script>
-<script src="/tabbar.js?v=9kk5ui" defer></script>
 </body>
 </html>

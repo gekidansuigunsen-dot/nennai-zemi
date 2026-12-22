@@ -141,10 +141,11 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
 
     <div class="card">
       <h2>LINE・相談につながった数</h2>
-      <p class="note">ボタンが押された回数。（ ）内は押した人の数。押したあとLINEで友だち追加まで進んだかは、LINE公式アカウントの管理画面で確かめられます。</p>
+      <p class="note">ボタンが押された回数。（ ）内は押した人の数。相談ページへのボタンと予約の完了は、12月23日から数えています。押したあとLINEで友だち追加まで進んだかは、LINE公式アカウントの管理画面で確かめられます。</p>
       <div class="tiles in">
         <div class="tile"><div class="k">特典をLINEで受け取る</div><div class="v" id="gLine">–</div><div class="n" id="gLineN"></div></div>
-        <div class="tile"><div class="k">無料Zoom相談に申し込む</div><div class="v" id="gZoom">–</div><div class="n" id="gZoomN"></div></div>
+        <div class="tile"><div class="k">無料Zoom相談のボタン</div><div class="v" id="gZoom">–</div><div class="n" id="gZoomN"></div></div>
+        <div class="tile" style="grid-column:1/-1"><div class="k">無料Zoom相談の予約が完了</div><div class="v" id="gBook">–</div><div class="n" id="gBookN"></div></div>
       </div>
       <p class="rate" id="gRate"></p>
       <h3>どこから押されたか</h3>
@@ -340,6 +341,8 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
       $(eln).textContent = '（' + fmtN(g.visits) + '人）';
     }
     goal('line','gLine','gLineN'); goal('zoom','gZoom','gZoomN');
+    var bk = (d.tabs || []).filter(function(x){ return x.target === 'soudan-booked'; })[0];
+    G.booked = bk; goal('booked','gBook','gBookN');
     var conv = (G.line ? G.line.visits : 0) + (G.zoom ? G.zoom.visits : 0);
     $('gRate').textContent = t.visits ? '訪問した人のうち、どちらかのボタンを押した人：約' + (Math.round(conv / t.visits * 1000) / 10) + '%' : '';
     var gp = (d.goalPages || []).map(function(r){ return {name: r.path === '/' ? 'トップの' + (TAB[r.spot] || 'ホーム') + (r.spot && r.spot !== 'profile' ? 'タブ' : '') : pageName(r.path), v: r.line + r.zoom, l: r.line, z: r.zoom}; });

@@ -87,6 +87,8 @@
     '/giho/interview':['giho-interview','インタビューの技法',0],
     '/giho/presentation':['giho-presentation','プレゼンの技法',0]
   };
+  // 記事を足して公開した直後は、この表と catalog.js の片方だけ新しいことがある。一覧にまだない記事は飛ばす（ここで止まるとトップ全体が動かなくなる）
+  Object.keys(F).forEach(function(p){if(!by[p])delete F[p];});
   var POP=['/gokui/shibou','/gakubu/keizai','/giho/dokusho','/jiji/ai','/giho/hyotei'];
   var FAC=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan'&&x.p!=='/gakubu/hayari';});
   var seen=Array.isArray(window.NZ_SEEN)?NZ_SEEN:[];

@@ -93,7 +93,7 @@ const foot = (name, P, M) => `${P ? authorOf(P, M || P) : author}
 <script src="/t.js?v=app2" defer></script>
 <script src="/tabbar.js?v=9kk5ui" defer></script>
 <script src="/kw/data.js?v=4" defer></script>
-<script src="/kw/cols.js?v=90tg" defer></script>
+<script src="/kw/cols.js?v=91tg" defer></script>
 <script src="/kw/colink.js?v=9" defer></script>
 <script src="/kw/inline.js?v=5" defer></script>
 </body>
@@ -891,11 +891,11 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 const TBL = (cols, rows) => `<div class="tw"><table class="stk"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>
 ${rows.map(([s, n, ...c]) => `<tr><th>${s ? `<a href="/daigaku/${s}">${n}</a>` : n}</th>${c.map((v, i) => v ? `<td data-l="${cols[i + 1]}">${v}</td>` : '<td data-l=""></td>').join('')}</tr>`).join('\n')}
 </tbody></table></div>`;
-const PAGE4 = ({ url, H, card, desc, kicker, sub, theme, colors, crumb, lead, sum, toc, body, FAQ, gift, src, about, note, date = '2026-12-11', parent = ['総合型選抜とは', '/sogo'], og, yr = '2027年度入試の公式の要項で確認（2026年12月）', mext = true }) => {
+const PAGE4 = ({ url, H, card, desc, kicker, sub, theme, colors, crumb, lead, sum, toc, body, FAQ, gift, src, about, note, date = '2026-12-11', parent = ['総合型選抜とは', '/sogo'], og, yr = '2027年度入試の公式の要項で確認（2026年12月）', mext = true, hero, mod = date }) => {
   const OG = og || '/og/share/' + url.slice(1) + '.jpg';
   const FILE = url.endsWith('/') ? url.slice(1) + 'index.html' : url.slice(1) + '.html';
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Article', '@id': B + url + '#article', headline: H, description: desc, url: B + url, mainEntityOfPage: B + url, inLanguage: 'ja', image: B + OG, datePublished: date, dateModified: date, author: AUTHOR, publisher: PUB,
+    { '@type': 'Article', '@id': B + url + '#article', headline: H, description: desc, url: B + url, mainEntityOfPage: B + url, inLanguage: 'ja', image: B + OG, datePublished: date, dateModified: mod, author: AUTHOR, publisher: PUB,
       about: about.map(n => ({ '@type': 'Thing', name: n })), isPartOf: { '@type': 'WebPage', url: B + '/sogo' } },
     { '@type': 'FAQPage', '@id': B + url + '#faq', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     crumbLd([['トップ', '/'], parent, [card]]) ] };
@@ -905,7 +905,7 @@ const PAGE4 = ({ url, H, card, desc, kicker, sub, theme, colors, crumb, lead, su
 <main class="page">
 <nav class="crumb" aria-label="パンくずリスト"><a href="/">トップ</a><span>/</span><a href="${parent[1]}">${parent[0]}</a><span>/</span>${crumb || card}</nav>
 
-<section class="st" aria-labelledby="h">
+${hero || `<section class="st" aria-labelledby="h">
   <p class="k">${kicker}</p>
   <h1 id="h"><span class="u">${sub}</span>${card}</h1>
   <span class="yr">${yr}</span>
@@ -920,7 +920,7 @@ ${sum.map(x => `<li>${x}</li>`).join('\n')}
 
 <nav class="toc" aria-label="目次"><p class="kk">目次</p><ol>
 ${toc.map(([id, t], i) => `<li><a href="#${id}"><i>${id === 'faq' ? 'Q' : String(i + 1).padStart(2, '0')}</i><span>${t}</span></a></li>`).join('\n')}
-</ol></nav>
+</ol></nav>`}
 
 ${body}
 
@@ -930,7 +930,7 @@ ${GIFT(gift)}
 
 ${SRCS(src, note, mext)}
 `;
-  out[FILE] = h + foot(card, date);
+  out[FILE] = h + foot(card, date, mod);
 };
 const SHELF = (t, ps) => `<div class="th"><h3>${t}</h3><ul class="shelf">
 ${ps.map(p => card(p)).join('')}
@@ -1551,71 +1551,151 @@ ${SHELF('あわせて読む', ['/ryoho', '/bairitsu', '/heigan', '/suisen', '/ca
     FAQ, gift: '立正 経済学部 総合型', src: SRC_O });
 }
 
-/* ================= /shakaijin 社会人入試 ================= */
+/* ================= /shakaijin 社会人入試の対策 ================= */
 {
+  // 大学のデータ（2027年度の要項・入試サイトで確認）。min = 年齢の条件の下限（決まりがなければ 18）、end = 出願の締切
+  // [slug, 大学, 学部, min, 条件, 選考, 出願, end, 夜間か通信]
+  const D = [
+    ['dwc-sougou', '同志社女子大学', '全学部', 23, '2027年4月1日に満23歳以上の女性', '英語・小論文・面接（薬・食物栄養は理科も、演奏は実技）', '1月4日〜13日', '2027-01-13', ''],
+    ['tus-sougou', '東京理科大学', '理学部第二部', 18, '大学などに学籍のない社会人（高卒認定などの人は19歳に達すること）', '書類・面接（口頭試問の場合あり）', '1月7日〜12日', '2027-01-12', '夜間'],
+    ['keio-tsushin', '慶應義塾大学 通信教育課程', '文・経済・法', 18, '高校を卒業した人など。年齢の上限なし', '書類だけ（志望理由書720字×2と150字）', '1月13日〜2月1日', '2027-02-01', '通信'],
+    ['nihon-hou', '日本大学 法学部第二部', '法律学科', 18, '仕事をしていて入学後も働く人（有職者選抜）。または2026年4月1日に満22歳以上の人（社会人選抜）', '書類・小論文・口頭試問か面接', '第2期 1月15日〜29日', '2027-01-29', '夜間'],
+    ['musashino-sougou', '武蔵野大学', '薬・看護を除く11学部', 22, '2027年4月1日に22歳以上で、フルタイムで1年以上働いている（いた）人', '書類・面接と口頭試問20分', '1月18日〜29日', '2027-01-29', ''],
+    ['', '静岡大学 夜間主コース', '人文社会科学部 経済学科', 18, '1年以上の職歴がある人（主婦・主夫、退職した人も可）、働いていて続ける人、就職が決まっている人', '小論文・面接', '第2期 2月1日〜5日', '2027-02-05', '夜間'],
+    ['toyo-sougou', '東洋大学 第2部・イブニングコース', '文・経済・経営・法・社会・国際', 22, '2027年3月31日までに22歳。社会学科だけは23歳以上、または働いている人', '書類・小論文・面接（経営は小論文なし）', '11月9日〜11日（昼は東洋思想文化学科だけで10月2日〜5日）', '2026-11-11', '夜間'],
+    ['kagawa-sougou', '香川大学 夜間主コース', '法・経済', 18, '22歳以上で社会人の経験が2年以上の人、働いていて続ける人など', '小論文・面接', '12月7日〜11日', '2026-12-11', '夜間'],
+    ['uec-suisen', '電気通信大学 夜間主課程', '先端工学基礎課程', 18, '週25時間以上働く社会人が原則の対象', '総合問題120分（数学・物理・英語など）・面接', '11月2日〜5日', '2026-11-05', '夜間'],
+    ['tachibana-sougou', '京都橘大学', '募集する学科は要項で確認', 20, '高校を卒業してから、2年以上の社会生活の経験がある人', '小論文60分・面接15分（書道は実技）', '12月15日〜22日', '2026-12-22', ''],
+    ['okayama-suisen', '岡山大学', '法・経済・医（保健学科）・農', 21, '21歳以上で、職歴が3年以上（家事に従事した期間も含む）', '書類・小論文・面接（学部による）。法・経済・農は英語4技能の成績も', '11月4日〜10日', '2026-11-10', ''],
+    ['chuo-shou', '中央大学', '商学部', 21, '21歳以上でフルタイムで1年以上働いている（いた）人。または23歳以上', '小論文60分・外国語60分・面接', '10月9日〜16日', '2026-10-16', ''],
+    ['seikei-jiko', '成蹊大学', '経済・法・文・理工など', 21, '21歳以上。英語などのスコアが要る学部がある', '学部ごと（レポート、基礎読解力、発表、面接など）', '9月23日〜10月7日', '2026-10-07', ''],
+    ['jwu-sougou', '日本女子大学', '文・人間社会など', 22, '学科により22歳以上または25歳以上の女性。外国語の検定スコアが必要', '志望理由書・小論文60分・口述試験', '10月19日〜23日', '2026-10-23', ''],
+    ['doshisha-sougou', '同志社大学', 'スポーツ健康科学部', 22, '2005年4月1日以前に生まれ、社会人の経験が3年以上で、トップレベルの競技歴がある人', '志望理由書1,200字・小論文・面接', '9月25日〜10月2日', '2026-10-02', ''],
+    ['kanagawa-sougou', '神奈川大学', '全学部（英語英文学科のGECを除く）', 23, '2027年4月1日に満23歳以上', '書類・小論文60分・面接', '10月1日〜8日', '2026-10-08', ''],
+    ['rissho-sougou', '立正大学', '全学部', 23, '2027年4月1日に満23歳以上', '小論文60分か事前課題の小論文・面接', '10月22日〜28日', '2026-10-28', ''],
+    ['kyoto-wu-sougou', '京都女子大学', '全学部', 23, '2027年4月1日に満23歳以上の女性', '自己推薦書1,200字程度・小論文・面接', '日程は要項で確認', '', ''],
+    ['meiji-bun', '明治大学', '文学部（3学科）', 30, '30歳以上', '小論文90分・口頭試問', '10月8日〜14日', '2026-10-14', ''],
+  ];
+  const N = D.length, NOW = '2026-12-23', OPEN = D.filter(d => d[7] >= NOW).sort((a, b) => a[7] < b[7] ? -1 : 1);
+  const uni = d => d[0] ? `<a href="/daigaku/${d[0]}">${d[1]}</a>` : d[1];
   const SRC_S = [
-    ['慶應義塾大学 通信教育課程 2027年度 正科生学生募集要項', 'https://www.tsushin.keio.ac.jp/assets/pdf/application/application/essentials20261117.pdf'],
-    ['慶應義塾大学 通信教育課程 出願をお考えの方へ', 'https://www.tsushin.keio.ac.jp/application/'],
-    ['慶應義塾大学 通信教育課程 学費', 'https://www.tsushin.keio.ac.jp/admissions/tuition.html'],
     ['2027年度 社会人特別選抜 入学試験要項（東洋大学）', 'https://www.toyo.ac.jp/nyushi/content/dam/toyowebstyle/admission/admission-data/other-examinations/selected-adult_entry-exam_2027.pdf'],
+    ['社会人入試（日本大学）', 'https://www.nihon-u.ac.jp/admission_info/application/general_information/continuing_education/'],
     ['社会人特別選抜（東京理科大学）', 'https://www.tus.ac.jp/admissions/university/list/society/'],
+    ['社会人入試（武蔵野大学）', 'https://www.musashino-u.ac.jp/admission/faculty/detail/society.html'],
+    ['社会人入試（同志社女子大学）', 'https://www.dwc.doshisha.ac.jp/admissions/exam_information/overview/society'],
+    ['令和9年度 社会人選抜 学生募集要項（静岡大学 夜間主コース）', 'https://www.shizuoka.ac.jp/nyushi/guide/boshu/document/09_yoko_shakai.pdf'],
+    ['慶應義塾大学 通信教育課程 2027年度 正科生学生募集要項', 'https://www.tsushin.keio.ac.jp/assets/pdf/application/application/essentials20261117.pdf'],
+    ['慶應義塾大学 通信教育課程 学費', 'https://www.tsushin.keio.ac.jp/admissions/tuition.html'],
+    ['2027年度 夜間主コース 社会人選抜 学生募集要項（香川大学）', 'https://www.kagawa-u.ac.jp/files/3917/8243/0936/82fba96ce15731d14c05d8f83cec33fa.pdf'],
+    ['2027年度 先端工学基礎課程（夜間主課程）学生募集要項（電気通信大学）', 'https://www.uec.ac.jp/education/undergraduate/admission/special-transfer/pdf/2027yakan.pdf'],
     ['2027年度 社会人選抜 学生募集要項（岡山大学）', 'https://www.okayama-u.ac.jp/user/st/nyushika/2027/pdf/kansuruyoko/2027-035_shakai.pdf'],
+    ['2027年度 商学部 社会人入試 入学試験要項（中央大学）', 'https://www.chuo-u.ac.jp/common_d/connect/admission/2027/special/6_1.pdf'],
+    ['2027年度 文学部 社会人特別入学試験要項（明治大学）', 'https://www.meiji.ac.jp/exam/reference/6t5h7p00000burkr-att/ts_youkou_27.pdf'],
+    ['2027年度 総合型選抜 入学試験要項（成蹊大学）', 'https://www.seikei.ac.jp/university/s-net/pdf/2027_jikosui_kikoku_shakai_Admission_Guidelines_4.pdf'],
+    ['社会人入試（日本女子大学）', 'https://www.jwu.ac.jp/unv/admission/exam/worker.html'],
+    ['社会人入試（神奈川大学）', 'https://www.kanagawa-u.ac.jp/admissions/faculty/worker/'],
+    ['2027年度 特別入試 要項（立正大学）', 'https://secure.nanaop-web.com/ris/special_yoko_2027/'],
+    ['2027年度 社会人入試 学生募集要項（京都橘大学）', 'https://www.tachibana-u.ac.jp/admission/pdf/nyushiyoukou_worker.pdf'],
+    ['2027年度 スポーツ健康科学部 社会人特別選抜入学試験要項（同志社大学）', 'https://www.doshisha.ac.jp/files/nyugk/page/syakaizin-2027.pdf'],
     ['社会人特別選抜（京都女子大学）', 'https://www.kyoto-wu.ac.jp/nyushi/shakai/rhnb3000000034ym-att/n0oio7000000njcj.pdf'],
   ];
   const FAQ = [
-    ['社会人入試は何歳から受けられますか？', '大学によって違います。2027年度は、東洋大学の夜間部が23歳以上（昼間部は22歳に達する人）、京都女子大学が満23歳以上、岡山大学が21歳以上で職歴3年以上、東京理科大学は19歳に達する人などが出願の条件です。'],
-    ['社会人入試に評定平均の基準はありますか？', '今回確かめた大学の社会人入試に、評定平均の基準点はありません。調査書（または卒業証明書）の提出を求める大学はあります。慶應義塾大学 通信教育課程は、高校卒業から5年以内の人だけ調査書の評定もあわせて見ます。'],
-    ['社会人入試の試験は何がありますか？', '多くは書類・小論文・面接です。東洋大学と岡山大学は小論文と面接、京都女子大学は小論文（適性検査）・自己推薦書・面接、東京理科大学は書類と面接（理学系の学科は口頭試問の場合あり）です。'],
-    ['働きながら大学に通う方法はありますか？', '夜間部（東洋大学のイブニングコースなど）の社会人入試か、通信教育課程があります。慶應義塾大学 通信教育課程は学力試験も面接もなく、志望理由書と書類で選考します。'],
+    ['社会人入試とは何ですか？', '大学が、社会人を対象に別枠で行う入試です。「社会人特別選抜」「社会人選抜」とも呼ばれます。年齢や職歴が出願の条件になり、書類・小論文・面接を中心に選びます。募集は若干名の大学が多いです。'],
+    ['社会人入試は何歳から受けられますか？', '大学によって違います。2027年度は、岡山大学・中央大学 商学部・成蹊大学が21歳以上、東洋大学の夜間部や武蔵野大学が22歳以上、神奈川大学・立正大学・京都女子大学が満23歳以上、明治大学 文学部が30歳以上です。夜間のコースには、働いていれば年齢の決まりがない入試もあります。'],
+    ['社会人入試に評定平均の基準はありますか？', `このページで要項を確かめた${N}大学の社会人入試では、評定平均の基準点は見当たりませんでした。調査書や卒業証明書の提出を求める大学はあります。慶應義塾大学 通信教育課程は、高校卒業から5年以内の人だけ調査書の評定もあわせて見ます。`],
+    ['社会人入試は総合型選抜と違うのですか？', '重なっています。中央大学 商学部の要項には、大学入学者選抜実施要項の「総合型選抜」として実施すると書かれています。成蹊大学の社会人特別受験も総合型選抜の一つです。志望理由と面接で見られるところも同じです。'],
+    ['働きながら大学に通う方法はありますか？', '夜間のコースか、通信教育課程があります。夜間は、東洋大学、日本大学 法学部第二部、東京理科大学 理学部第二部、静岡大学、香川大学、電気通信大学など。通信は、慶應義塾大学 通信教育課程が書類だけの選考です。神奈川大学の法・経済・人間科学部には、6年かけて卒業する長期履修もあります。'],
+    ['社会人入試の対策は、どこから始めればいいですか？', '志望理由書からです。なぜ今、大学で学ぶのか。それが仕事や経験とどうつながるのか。ここが決まると、小論文と面接で話すことも決まります。'],
   ];
-  PAGE4({ url: '/shakaijin', H: '社会人入試とは｜何歳から？出願資格・試験内容・大学の例を公式の要項で解説', card: '社会人入試とは', crumb: '社会人入試とは',
-    desc: '大学の社会人入試（社会人特別選抜）の出願資格（年齢・職歴）、試験内容（書類・小論文・面接）、日程を、東洋大学・東京理科大学・岡山大学・京都女子大学の2027年度の要項で確かめて解説。働きながら学べる慶應義塾大学 通信教育課程の入り方も。',
-    kicker: '出願の条件', sub: '何歳から？試験は？大学の例で', theme: '#2a1f6c', colors: ['#2a1f6c', '#ff7a59', '#8f6bff', '#2fd1c5'],
-    about: ['社会人入試', '社会人特別選抜', '通信教育課程'],
-    lead: '社会人入試は、<b>高校を出て働いている人や、一度社会に出た人</b>のための入試です。<mark>出願の条件は年齢や職歴</mark>で、試験は書類・小論文・面接が中心。2027年度の各大学の要項で確かめた例でまとめます。',
-    sum: ['社会人入試（社会人特別選抜）は、<b>年齢や職歴</b>が出願の条件。高3生は出せない入試が多い。',
-      '年齢の条件は大学ごと。<b>東洋の夜間部は23歳以上</b>、京都女子は満23歳以上、岡山は<b>21歳以上で職歴3年以上</b>。',
-      '試験は<b>書類・小論文・面接</b>が中心。今回確かめた大学に<b>評定平均の基準点はない</b>。',
-      '募集は<b>若干名</b>が多い。2026年度の京都女子大学は志願者4名・合格者2名。',
-      '試験なしで入れる道もある。<b>慶應通信</b>は志望理由書と書類の選考だけ。'],
-    toc: [['c1', '社会人入試とは'], ['c2', '出願の条件は、年齢と職歴'], ['c3', '試験は、書類・小論文・面接'], ['c4', '働きながら学ぶ道'], ['faq', 'よくある質問']],
-    body: `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>社会人入試とは。</h2>
-<p class="lead">社会人入試は、大学が<mark>社会人を対象に別枠で行う入試</mark>です。名前は大学ごとに違い、「社会人特別選抜」「社会人選抜」などと呼ばれます。</p>
-<p>総合型選抜や学校推薦型選抜とちがい、<b>高校を卒業見込みの人は出せない</b>ことが多く、かわりに年齢や職歴が条件になります。募集は多くが<b>若干名</b>で、一般選抜の科目試験ではなく、書類・小論文・面接で選びます。</p>
-<p>高校生向けの年内入試のしくみは → <a href="/sogo">総合型選抜とは</a></p>
+  const LN = (t, s) => `<a class="ln" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">${t}<small>${s}</small></a>`;
+  PAGE4({ url: '/shakaijin', H: `社会人入試の対策｜何歳から？志望理由書・小論文・面接と、${N}大学の出願資格・日程【2027年度】`, card: '社会人入試とは', crumb: '社会人入試の対策',
+    desc: `社会人入試の対策を、志望理由書・小論文・面接の3つに分けて解説。何歳から出せるか、試験は何か、いつまで出願できるかを、東洋・日本・東京理科・武蔵野・中央・明治など${N}大学の2027年度の要項で確かめて一覧にしました。働きながら通える夜間・通信も。`,
+    theme: '#8f2455', colors: ['#8f2455', '#ff8a4c', '#7b3fe4', '#ffb46b'],
+    about: ['社会人入試', '社会人特別選抜', '夜間部', '通信教育課程'], src: SRC_S, FAQ, gift: '慶應通信 経済学部', date: '2026-12-15', mod: '2026-12-23',
+    note: '各大学の事実は、それぞれの大学が公開している入学試験要項・入試サイトから書いています（2026年12月に確認）。年齢・職歴などの条件は年度で変わるので、出願する年度の要項で必ず確かめてください。このページは受験指導のためにまとめたもので、大学の公式の資料ではありません。',
+    hero: `<link rel="stylesheet" href="/hub/shakaijin.css?v=1">
+<section class="sj" aria-labelledby="h">
+  <h1 id="h"><b>社会人入試</b><span>の対策、やってます</span></h1>
+  <ul class="sj-3"><li><a href="#c1-1">志望理由書</a></li><li><a href="#c1-2">小論文</a></li><li><a href="#c1-3">面接</a></li></ul>
+  <p class="sj-me"><img src="/favicon.png" alt="" width="52" height="52"><span>1,000人以上の授業をしてきた<br><b>総合型選抜9年選手</b>が教えます</span></p>
+  ${LN('LINEで社会人入試の対策を申し込む', '友だち追加のあと「社会人入試」と送ってください')}
+</section>
+<p class="sj-ld">何歳からでも、大学には入れます。社会人入試で問われるのは、<mark>なぜ今、大学で学ぶのか</mark>。働いてきた時間が、そのまま志望理由書と面接の材料になります。</p>`,
+    body: `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>対策するのは、この3つです</h2>
+<p class="lead">社会人入試の試験は、ほとんどが<mark>志望理由書・小論文・面接</mark>の組み合わせです。各大学の要項で、何がどれだけ求められるかを確かめました。</p>
+<div class="sj-t" id="c1-1"><h3><i>1</i>志望理由書</h3>
+<p>「学び直したい」だけでは足りません。仕事や生活の中で何に引っかかったのか、それを考えるのになぜその学部が要るのか。経歴の説明で終わらせず、<b>経験を問いに変える</b>ところまで書きます。</p>
+<dl><div><dt>慶應通信</dt><dd>720字×2と150字</dd></div><div><dt>同志社 スポーツ健康</dt><dd>1,200字</dd></div><div><dt>京都女子</dt><dd>自己推薦書 1,200字程度</dd></div><div><dt>日本女子</dt><dd>400〜1,000字</dd></div></dl>
+<a class="sj-a" href="/gokui/shibou">志望理由書の極意を読む</a></div>
+<div class="sj-t" id="c1-2"><h3><i>2</i>小論文</h3>
+<p>試験会場で書く大学と、家で書いて送る大学があります。久しぶりに長い文章を書く人は、<b>時間を計って最後まで書く</b>ところから始めます。</p>
+<dl><div><dt>明治 文</dt><dd>90分</dd></div><div><dt>東洋・神奈川・京都橘</dt><dd>60分</dd></div><div><dt>中央 商</dt><dd>60分（外国語60分も）</dd></div><div><dt>立正 法</dt><dd>事前課題 1,600字</dd></div></dl></div>
+<div class="sj-t" id="c1-3"><h3><i>3</i>面接</h3>
+<p>働いてきたことは、面接でいちばん深く聞かれます。志望理由書に書いたことを自分の言葉で説明し、<b>仕事や家庭と両立できるか</b>にも答えられるようにします。</p>
+<dl><div><dt>武蔵野</dt><dd>口頭試問をふくめて20分</dd></div><div><dt>京都橘</dt><dd>15分</dd></div><div><dt>成蹊 理工</dt><dd>社会での経験と学びたいことを約10分発表</dd></div><div><dt>東洋 社会</dt><dd>小論文と同じ100点</dd></div></dl>
+<a class="sj-a" href="/giho/kincho">面接で緊張しない方法を読む</a></div>
 </section>
 
-<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>出願の条件は、<br>年齢と職歴。</h2>
-<p class="lead">2027年度の要項で確かめた例です。<mark>何歳から出せるか、職歴が要るか</mark>は大学ごとにちがいます。</p>
-${TBL(['大学', '入試', '年齢・職歴の条件', '対象'], [
-  ['toyo-sougou', '東洋大学', '社会人特別選抜', '昼間部は2027年3月31日までに22歳、夜間部（イブニングコース）は23歳以上', '文・経済・経営・法・社会・国際の一部の学科'],
-  ['kyoto-wu-sougou', '京都女子大学', '社会人特別選抜', '2027年4月1日に満23歳以上の女性', '全学部の学科（各若干名）'],
-  ['', '岡山大学', '社会人選抜', '2027年3月31日に21歳以上で、職歴3年以上（家事に従事した期間も含む）', '法・経済・医（保健学科）・農（各若干人）'],
-  ['tus-sougou', '東京理科大学', '社会人特別選抜', '大学などに学籍のない社会人。高卒認定などの人は19歳に達すること', '要項で確認'],
-])}
-<p>岡山大学の法・経済・農学部は、<b>英語の4技能試験の成績</b>（2025年4月以降に受けたもの）も必要です。条件は年度で変わるので、出願する年度の要項で確かめてください。</p>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2 id="sjo-h">いまから出せる社会人入試</h2>
+<p class="lead" id="sjo-p">2027年4月の入学に、<mark>まだ間に合う入試</mark>です。締切の早い順に並べました。</p>
+<ol class="sj-o">
+${OPEN.map(d => `<li data-end="${d[7]}"><p class="d">${d[6].replace(/^(第.期) (.*)$/, '$2<small>$1</small>')}</p><div><b>${uni(d)}</b><span>${d[2]}${d[8] ? `<i>${d[8]}</i>` : ''}</span><small>${d[5]}</small></div></li>`).join('\n')}
+</ol>
+<p class="sj-n">締切は、郵送の必着か消印かが大学で違います。出す前に要項で確かめてください。</p>
+<!--cn--><link rel="stylesheet" href="/cn.css?v=1"><section class="cn" aria-labelledby="cn-h">
+<h2 id="cn-h"><b>慶應通信</b>の志望理由書を<br>1対1で完成まで見ます</h2>
+<p>最初にビデオチャットで、志望の動機と経歴、学びたいことを整理します。そのあと構成づくりから添削まで。どこを、なぜ、どう直すかをコメントで返すので、自分の言葉で仕上げられます。下書きがまだ8割まで書けていない人は、申し込む前にココナラで伝えてください。</p>
+<dl><div><dt>料金</dt><dd><span class="big">28,000円</span></dd></div><div><dt>対応</dt><dd>文学部・経済学部・法学部</dd></div><div><dt>評価</dt><dd>4.9（16件、2026年12月23日時点）</dd></div><div><dt>教える人</dt><dd>総合型選抜9年選手</dd></div></dl>
+<a class="cn-b" href="https://coconala.com/services/2199159" target="_blank" rel="noopener">ココナラで申し込む<small>くわしい内容と感想も、ココナラで見られます</small></a>
+</section><!--/cn-->
 </section>
 
-<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>試験は、<br>書類・小論文・面接。</h2>
-<p class="lead">社会人入試の試験は、<mark>なぜ今、大学で学ぶのか</mark>を書類・小論文・面接で問う形がほとんどです。</p>
-${TBL(['大学', '選考', 'ポイント'], [
-  ['toyo-sougou', '東洋大学', '書類・小論文・面接', '配点は学科ごと。東洋思想文化学科は面接40・小論文40・書類20'],
-  ['kyoto-wu-sougou', '京都女子大学', '自己推薦書（1200字程度）・小論文（適性検査100点）・面接', '検定料35,000円。2026年度は志願者4名・合格者2名'],
-  ['', '岡山大学', '書類・小論文・面接（学部による）', '出願11月4日〜10日、合格発表12月21日（2026年）'],
-  ['tus-sougou', '東京理科大学', '書類・面接', '数学・物理・化学科は面接で口頭試問の場合あり。検定料35,000円'],
-])}
-<p>今回確かめた大学の社会人入試に、<b>評定平均の基準点はありません</b>。そのぶん、志望理由と、これまでの仕事や経験をどう学びにつなげるかが問われます。書き方は → <a href="/gokui/shibou">志望理由書の極意</a></p>
+<section class="ch" id="c3"><p class="no"><b>03</b></p><h2>何歳なら、どこに出せる？</h2>
+<p class="lead">年齢を押すと、<mark>${N}大学のうち出せるところ</mark>が残ります。年齢は2027年春の入学のときで考えてください。</p>
+<div class="sj-f" id="sjf" role="group" aria-label="年齢で絞る"><button type="button" data-a="99" aria-pressed="true">すべて</button><button type="button" data-a="18">18〜19歳</button><button type="button" data-a="20">20歳</button><button type="button" data-a="21">21歳</button><button type="button" data-a="22">22歳</button><button type="button" data-a="23">23〜29歳</button><button type="button" data-a="30">30歳以上</button><button type="button" data-n="1" aria-pressed="false">夜間・通信だけ</button></div>
+<p class="sj-c" id="sjc" aria-live="polite"><b>${N}</b>大学</p>
+<ul class="sj-l" id="sjl">
+${D.map(d => `<li data-m="${d[3]}"${d[8] ? ' data-y="1"' : ''} data-end="${d[7]}"><h3>${uni(d)}${d[8] ? `<i>${d[8]}</i>` : ''}</h3><p class="f">${d[2]}</p><dl><div><dt>条件</dt><dd>${d[4]}</dd></div><div><dt>試験</dt><dd>${d[5]}</dd></div><div><dt>出願</dt><dd class="e">${d[6]}</dd></div></dl></li>`).join('\n')}
+</ul>
+<p class="sj-n">職歴や卒業からの年数など、年齢のほかにも条件があります。受付が終わった大学の日程は、来年度の目安にしてください。</p>
 </section>
 
-<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>働きながら、<br>学ぶ道。</h2>
-<p class="lead">仕事を続けながら学ぶなら、<mark>夜間部の社会人入試</mark>か<mark>通信教育課程</mark>があります。</p>
-<h3>夜間部（イブニングコース）</h3>
-<p>東洋大学の夜間部（第2部・イブニングコース）の社会人特別選抜は、23歳以上で、在職している人（自営業も含む）も出願できます。</p>
-<h3>慶應義塾大学 通信教育課程</h3>
-<p>文・経済・法の3学部で、<b>学力試験も面接もなく</b>、志望理由書（720字×2と150字、うち1本は本の書評）と調査書などの書類で選びます。入学は4月と10月、2027年4月入学の出願は2027年1月13日〜2月1日、初年度の学費は230,000円です。→ <a href="/daigaku/keio-tsushin">慶應通信の入り方</a></p>
-${SHELF('あわせて読む', ['/daigaku/keio-tsushin', '/hyotei-nashi', '/jisseki-nashi', '/sogo', '/calendar'])}
-</section>`,
-    FAQ, gift: '慶應通信 経済学部', src: SRC_S, note: '各大学の事実は、それぞれの大学が公開している入学試験要項・入試サイトから書いています（2026年12月15日に確認）。年齢・職歴などの条件は年度で変わるので、出願する年度の要項で必ず確かめてください。このページは受験指導のためにまとめたもので、大学の公式の資料ではありません。' });
+<section class="ch" id="c4"><p class="no"><b>04</b></p><h2>社会人入試は、総合型選抜でもあります</h2>
+<p class="lead">中央大学 商学部の要項には、社会人入試を<mark>「総合型選抜」として実施する</mark>と書かれています。成蹊大学の社会人特別受験も、総合型選抜の一つです。</p>
+<p>点数の競争ではなく、志望理由と、その人がしてきたことを見る入試です。だから対策のしかたも総合型選抜と同じで、違うのは材料です。高校生が部活や探究を書くところに、社会人は仕事や生活を書きます。</p>
+<p>募集は若干名の大学が多く、出願者も多くありません。2026年度は、東洋大学の全体で志願者22名・合格者19名、中央大学 商学部で志願者10名・合格者5名、京都女子大学で志願者4名・合格者2名でした。</p>
+</section>
+
+<section class="ch" id="c5"><p class="no"><b>05</b></p><h2>準備の順番</h2>
+<ol class="sj-s">
+<li><b>出せる大学を決める</b><span>年齢と職歴の条件、夜間か昼か、英語のスコアが要るかを要項で見ます。</span></li>
+<li><b>書類を頼む</b><span>高校の調査書か卒業証明書、勤め先の在職証明書など。発行に時間がかかるものから先に。</span></li>
+<li><b>志望理由書を書く</b><span>いちばん時間がかかります。ここが固まると、小論文と面接の軸も決まります。</span></li>
+<li><b>小論文と面接を練習する</b><span>時間を計って書き、声に出して答えます。書いたものを人に見せて直します。</span></li>
+</ol>
+<h3>働きながら通うなら</h3>
+<p>夜間のコースは、電気通信大学の夜間主課程だと平日17時50分〜21時と土曜の授業です。通信なら<a href="/daigaku/keio-tsushin">慶應義塾大学 通信教育課程</a>があり、初年度の学費は230,000円。神奈川大学の法・経済・人間科学部には、6年かけて卒業する長期履修もあります。</p>
+</section>
+
+<section class="sj sj-b" aria-labelledby="sjb-h">
+  <h2 id="sjb-h">社会人入試の指導は<br>1対1です</h2>
+  <ol><li>LINEで友だち追加</li><li>「社会人入試」と送る</li><li>日程と料金をご案内</li></ol>
+  ${LN('LINEで社会人入試の対策を申し込む', '指導は有料です。料金はLINEでお答えします')}
+</section>
+
+<section class="ch">${SHELF('あわせて読む', ['/daigaku/keio-tsushin', '/hyotei-nashi', '/jisseki-nashi', '/sogo'])}</section>
+<script>(function(){
+var t=new Date(Date.now()+324e5).toISOString().slice(0,10),q=function(s){return[].slice.call(document.querySelectorAll(s))};
+var o=q('.sj-o li'),live=0;o.forEach(function(l){if(l.dataset.end<t)l.classList.add('x');else live++});
+if(!live){document.getElementById('sjo-h').textContent='冬に出願できた社会人入試';document.getElementById('sjo-p').textContent='2027年4月入学の受付は終わりました。来年度の日程の目安にしてください。'}
+q('.sj-l li').forEach(function(l){if(l.dataset.end&&l.dataset.end<t){l.classList.add('x')}});
+var a=99,n=0,f=document.getElementById('sjf');
+f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+if(b.dataset.n){n=n?0:1;b.setAttribute('aria-pressed',!!n)}else{a=+b.dataset.a;q('#sjf [data-a]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}
+var c=0;q('.sj-l li').forEach(function(l){var ok=+l.dataset.m<=a&&(!n||l.dataset.y);l.hidden=!ok;if(ok)c++});
+document.getElementById('sjc').innerHTML='<b>'+c+'</b>大学'});
+})()</script>` });
 }
 
 const SRC_K = [

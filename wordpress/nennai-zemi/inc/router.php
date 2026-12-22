@@ -33,6 +33,35 @@ function nz_request_path() {
 	return $path === '' ? '/' : $path;
 }
 
+/* 厳選して消した「教養の扉」の記事 → 近い内容のページ（functions/_middleware.js の GONE と同じ表） */
+function nz_gone_paths() {
+	return array(
+		'/column/shippaigaku' => '/gakubu/keiei',
+		'/column/shikei' => '/gakubu/hou',
+		'/column/kaigo' => '/jiji/jinko',
+		'/column/bukatsu' => '/column/atarashii',
+		'/column/anrakushi' => '/gakubu/kango',
+		'/column/taisei' => '/gakubu/yakugaku',
+		'/column/kodokushi' => '/jiji/jinko',
+		'/column/soukan' => '/giho/logic',
+		'/column/tasuketsu' => '/jiji/senkyo',
+		'/column/doseikon' => '/jiji/gender',
+		'/column/kanko-kogai' => '/gakubu/kanko',
+		'/column/genome' => '/column/doubutsu',
+		'/column/honyaku' => '/gakubu/gaikokugo',
+		'/column/washoku' => '/gakubu/eiyo',
+		'/column/heikin' => '/gakubu/ds',
+		'/column/ai-chosakuken' => '/jiji/ai',
+		'/column/minamata' => '/gakubu/kankyo',
+		'/column/kunshuron' => '/gakubu/seiji',
+		'/column/hogen' => '/gakubu/bun',
+		'/column/kankei-jinko' => '/gakubu/seisaku',
+		'/column/cool-japan' => '/gakubu/kokusai',
+		'/column/okane' => '/gakubu/keizai',
+		'/column/food-loss' => '/gakubu/nogaku',
+	);
+}
+
 add_filter('do_parse_request', function ($do, $wp) {
 	if (is_admin()) return $do;
 	$path = nz_request_path();
@@ -56,6 +85,11 @@ add_filter('do_parse_request', function ($do, $wp) {
 
 	$map = nz_pathmap();
 	$key = nz_norm($path);
+
+	/* 消した記事のURLは近い内容のページへ（同じURLの記事がまた公開されたら、そちらを出す） */
+	$gone = nz_gone_paths();
+	$gk = preg_replace('#\.html$#', '', $key);
+	if (isset($gone[$gk]) && !isset($map[$gk])) { wp_redirect(home_url($gone[$gk]), 301); exit; }
 
 	/* 古い形（.html・/index）のURLは、今の形へ */
 	if (preg_match('#^(.*?)(/index)?\.html$#', $path, $m) || preg_match('#^(.*)/index$#', $path, $m)) {

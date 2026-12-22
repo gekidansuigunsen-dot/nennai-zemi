@@ -72,7 +72,7 @@ const title = p => NAME[p] || (by[p] && by[p].t) || p;
 
 // クラスター：柱、記事、パンくずの親（[名前, URL]）
 const CL = [
-  { pil: 'shibou', label: '志望理由書', pages: ['/giho/ronbun', '/column/kaibou', '/column/gutai-chusho', '/column/ai'], crumb: ['志望理由書の極意', '/gokui/shibou'] },
+  { pil: 'shibou', label: '志望理由書', pages: ['/giho/syllabus', '/giho/ronbun', '/column/kaibou', '/column/gutai-chusho', '/column/ai'], crumb: ['志望理由書の極意', '/gokui/shibou'] },
   { pil: 'sogo', label: '総合型選抜の準備', pages: ['/calendar', '/giho/hyotei', '/joken/', '/hyotei-nashi', '/heigan', '/eiken', '/ryoho', '/jisseki-nashi', '/kou2-jisseki', '/shakaijin', '/bairitsu', '/ukariyasui', '/ochitara', '/madamaniau', '/merit-demerit', '/katsudo-hokokusho', '/entry-sheet', '/happyo', '/henko-2028', '/toyo-2028', '/kobe-shi-2028', '/shiboko', '/shutsugan', '/opencampus', '/admission-policy', '/sports-suisen', '/column/oya', '/column/juku', '/column/beikoku-ao'], crumb: ['総合型選抜とは', '/sogo'] },
   { pil: 'sogo', label: '面接・話す力', pages: ['/giho/gd', '/giho/kincho', '/giho/presentation', '/giho/interview'] },
   { pil: 'sogo', label: '小論文・考える力', pages: ['/giho/benkyo', '/giho/logic', '/giho/dokusho', '/giho/fukugan'] },

@@ -3,9 +3,10 @@
    選んだ値は localStorage の nz_ck に {h:"3.8",e:3} で残す（ほかのキー nz_seen・nz_back などとは別）。 */
 (function () {
   var D = window.NZ_CK, mounts = [].slice.call(document.querySelectorAll('.dgc-mount'));
+  var EL = ['なし', '3級', '準2級', '2級', '準1級', '1級'];
+  window.NZ_CKJ = judge; // 志望校の見くらべ（fav.js）と、評定平均の計算機（keisan.js）でも使う
   if (!D || !mounts.length) return;
   var KEY = 'nz_ck';
-  var EL = ['なし', '3級', '準2級', '2級', '準1級', '1級'];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && typeof v === 'object' && !Array.isArray(v)) return v; } catch (e) {} return null; }
   function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
@@ -22,6 +23,7 @@
   '.ck-ev button{flex:none;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.42);font:inherit;font-size:.8rem;font-weight:600;color:#fff;cursor:pointer}' +
   '.ck-ev button[aria-pressed=true]{background:#fff;color:var(--b);border-color:#fff}' +
   '.ck-nt{margin:2px 0 0 calc(4.6em + 12px);font-size:.7rem;line-height:1.6;color:rgba(255,255,255,.75)}' +
+  '.ck-ks{margin:-4px 0 12px calc(4.6em + 12px)}.ck-ks a{display:inline-block;color:#fff;font-weight:700;text-underline-offset:3px}' +
   '.ck-h{margin:28px 0 10px;font-size:.74rem;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.9);text-align:center}' +
   '.ck-h b{font-family:var(--f-min,serif);font-size:1.5rem;font-weight:600;letter-spacing:.02em;margin:0 3px;color:#fff}' +
   '.ck-rw{display:block;margin:0 0 10px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-decoration:none;line-height:1.5}' +
@@ -61,7 +63,6 @@
     if (r.v !== 'ok' && d.a && h >= d.a[0] - 1e-9 && e >= d.a[1]) r = { v: 'ok', why: [] };
     return r;
   }
-  window.NZ_CKJ = judge; // 志望校の見くらべ（fav.js）でも使う
   function req(d) { var H = d.h, E = d.e; return (H[0] === 'm' ? H[1] : H[0] === 'r' ? H[2] : 0) * 10 + (E[0] === 'm' ? E[1] : E[0] === 'r' ? E[2] : E[0] === 's' ? 1 : 0); }
   function tag(t, c) { return t ? '<span class="' + c + '"><i>' + esc(t[0] === '評定' ? '評定平均' : t[0] === '英語' ? '英語資格' : t[0]) + '</i>' + esc(t[1]) + '</span>' : ''; }
   function card(d, j) {
@@ -88,6 +89,7 @@
       '<p class="t-k">出願チェック</p><h2>評定と英検から、<br>出せる大学を探す</h2><p class="t-s">評定平均と英検を選ぶだけ。' + Object.keys(U).length + '大学・' + D.length + 'の入試の出願資格と、照らし合わせます。</p></div>' +
       '<div class="t-body"><div class="ck-w">' +
       '<label class="ck-q"><span>評定平均</span><span class="ck-sel"><select aria-label="評定平均">' + opts + '</select></span></label>' +
+      '<p class="ck-nt ck-ks">評定平均がわからない人は → <a href="/hyotei-keisan">評定平均の計算機</a></p>' +
       '<div class="ck-q"><span>英検</span><div class="ck-ev" role="group" aria-label="英検">' + EL.map(function (l, i) { return '<button type="button" data-e="' + i + '">' + l + '</button>'; }).join('') + '</div></div>' +
       '<p class="ck-nt">GTEC・TEAP・IELTSなどは、英検の同じくらいの級で。</p>' +
       '<div class="ck-r" aria-live="polite"></div>' +

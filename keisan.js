@@ -40,8 +40,15 @@
     });
     $('hk-h').textContent = year === 3 ? '高3は、1学期（前期）の成績表の評定を。まだなら空のままで大丈夫です。' : '高' + year + 'は、学年末の成績表の評定を。学年の途中なら、いちばん新しい評定を。';
     var h = '';
-    G.forEach(function (g, i) { if (g[0] === year) h += '<button type="button" data-i="' + i + '"' + (last && i === n - 1 ? ' class="last"' : '') + ' aria-label="' + (g[2] >= 0 ? SUB[g[2]] + 'の' : '') + '評定' + g[1] + 'を消す">' + g[1] + (g[2] >= 0 ? '<small>' + SUB[g[2]].slice(0, 3) + '</small>' : '') + '</button>'; });
-    $('hk-c').innerHTML = h;
+    G.forEach(function (g, i) { if (g[0] === year) h += '<button type="button" data-i="' + i + '"' + (!ex && i === n - 1 ? ' class="last' + (last ? ' pop' : '') + '"' : last && i === n - 1 ? ' class="pop"' : '') + ' aria-label="' + (g[2] >= 0 ? SUB[g[2]] + 'の' : '') + '評定' + g[1] + 'を消す">' + g[1] + (g[2] >= 0 ? '<small>' + SUB[g[2]].slice(0, 2) + '</small>' : '') + '</button>'; });
+    $('hk-c').innerHTML = h + (ex ? '' : '<i aria-hidden="true"></i>');
+    // 数字のボタン：この学年で押した数を下に出し、最後に押した数字は黄色のままにする
+    var lv = !ex && n && G[n - 1][0] === year ? G[n - 1][1] : 0;
+    [].forEach.call($('hk-k').children, function (b) {
+      var v = +b.getAttribute('data-v'), c = ex ? 0 : G.filter(function (g) { return g[0] === year && g[1] === v; }).length;
+      b.lastChild.textContent = c ? c + 'つ' : ''; b.classList.toggle('sel', v === lv);
+    });
+    $('hk-d').hidden = ex || !G.some(function (g) { return g[0] === year; });
     $('hk-s').hidden = !subOn; $('hk-m').textContent = subOn ? '教科を分けずに入れる' : '教科ごとの平均も出す';
     [].forEach.call($('hk-s').children, function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-s') === sub); });
     var t = '';
@@ -98,14 +105,31 @@
     $('hr-j').innerHTML = J2 ? '一覧の表で見くらべたい人は → <a href="/joken/hyotei-' + J2[0] + '">評定' + J2[1] + 'で出せる総合型選抜</a>' : '評定の条件がない入試をまとめて見る → <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a>';
   }
 
-  function add(v) { start(); G.push([year, v, subOn ? sub : -1]); save(); draw(true); }
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 押した数字が、ボタンから上の列へ飛んでいく
+  function fly(v, from) {
+    var to = $('hk-c').querySelector('.last'); if (RM || !to || !to.animate) return;
+    var a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), e = document.createElement('span');
+    e.className = 'hk-fly'; e.textContent = v; e.setAttribute('aria-hidden', 'true');
+    e.style.left = a.left + a.width / 2 - 9 + 'px'; e.style.top = a.top + 14 + 'px'; box.appendChild(e);
+    e.animate([{ transform: 'none' }, { transform: 'translate(' + (b.left + b.width / 2 - a.left - a.width / 2) + 'px,' + (b.top - a.top) + 'px) scale(.7)', opacity: .5 }], { duration: 240, easing: 'cubic-bezier(.3,.7,.3,1)' }).onfinish = function () { e.remove(); };
+  }
   $('hk-k').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var v = +b.getAttribute('data-v');
-    if (v) return add(v);
-    if (ex) { start(); draw(); return; }
+    start(); G.push([year, v, subOn ? sub : -1]); save(); draw(true); fly(v, b);
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (er) {}
+  });
+  $('hk-d').addEventListener('click', function () {
     for (var i = G.length - 1; i >= 0; i--) if (G[i][0] === year) { G.splice(i, 1); break; }
     save(); draw();
+  });
+  // 押した手ごたえ：iPhoneの Safari は :active がほとんど見えないので、触れた瞬間に沈め、短く触れても0.13秒は沈んだままにする
+  ['hk', 'hr-e'].forEach(function (id) {
+    var on = null, t0 = 0;
+    function up() { var b = on; on = null; if (b) setTimeout(function () { b.classList.remove('dn'); }, Math.max(0, 130 - (Date.now() - t0))); }
+    $(id).addEventListener('pointerdown', function (e) { var b = e.target.closest('button'); if (!b) return; up(); on = b; t0 = Date.now(); b.classList.add('dn'); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (k) { $(id).addEventListener(k, up); });
   });
   $('hk-c').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (ex) start(); else { G.splice(+b.getAttribute('data-i'), 1); save(); } draw(); });
   $('hk-y').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; start(); year = +b.getAttribute('data-y'); draw(); });

@@ -3,7 +3,7 @@
 // 読み込み番号（KV）は、keisan.js か keisan.css を変えたら上げる。check.js・ck.js の番号は index.html から借りる。
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..'), rd = f => fs.readFileSync(path.join(R, f), 'utf8');
-const KV = 'k1', ORG = 'https://nennainyushi.com', SITE = '年内入試攻略まるごとゼミ', URL_ = '/hyotei-keisan', DATE = '2026-12-23', DJ = '2026年12月23日';
+const KV = 'k2', ORG = 'https://nennainyushi.com', SITE = '年内入試攻略まるごとゼミ', URL_ = '/hyotei-keisan', DATE = '2026-12-23', DJ = '2026年12月23日';
 const BASE = rd('joken/hyotei-35.html'), IDX = rd('index.html');
 const cut = (a, b) => { const x = BASE.indexOf(a), y = BASE.indexOf(b, x); if (x < 0 || y < 0) throw Error('部品が見つからない: ' + a); return BASE.slice(x, y + b.length); };
 const ver = f => { const m = IDX.match(new RegExp(`${f.replace(/[/.]/g, '\\$&')}\\?v=[\\w-]+`)); if (!m) throw Error('番号が見つからない: ' + f); return m[0]; };
@@ -19,7 +19,7 @@ const FAQ = [
 ];
 const YR = [1, 2, 3].map(y => `<button type="button" data-y="${y}" aria-pressed="${y === 1}">高${y}<small></small></button>`).join('');
 const SUB = ['国語', '地歴', '公民', '数学', '理科', '保健体育', '芸術', '外国語', '家庭', '情報', '専門など'].map((s, i) => `<button type="button" data-s="${i}"><span>${s}</span></button>`).join('');
-const KEY = [5, 4, 3, 2, 1].map(v => `<button type="button" data-v="${v}" aria-label="評定${v}を入れる">${v}</button>`).join('') + '<button type="button" class="d" data-v="0" aria-label="最後の1つを消す">消す</button>';
+const KEY = [5, 4, 3, 2, 1].map(v => `<button type="button" data-v="${v}" aria-label="評定${v}を入れる">${v}<small></small></button>`).join('');
 const EL = ['なし', '3級', '準2級', '2級', '準1級', '1級'].map((l, i) => `<button type="button" data-e="${i}"><span>${l}</span></button>`).join('');
 const ld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebApplication', '@id': `${ORG}${URL_}#app`, name: '評定平均の計算機', description: D, url: ORG + URL_, inLanguage: 'ja', applicationCategory: 'EducationalApplication', operatingSystem: 'All', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' }, image: `${ORG}/og/share/hyotei-keisan.jpg`, datePublished: DATE, dateModified: DATE,
@@ -59,14 +59,14 @@ ${cut('<header class="nzh">', '</header>')}
 
 <section class="hk" id="hk" aria-labelledby="h" data-clarity-mask="true"><div class="hk-p">
   <h1 id="h">評定平均の計算機</h1>
-  <p class="hk-l">成績表を見ながら、評定を順に押すだけ。</p>
+  <p class="hk-l">成績表を見ながら、科目の数だけ押していく。</p>
   <div class="hk-a"><output class="hk-n" id="hk-n" aria-live="polite" aria-label="評定平均">3.8</output><p class="hk-w" id="hk-w"></p></div>
   <div class="hk-y" id="hk-y" role="group" aria-label="学年">${YR}</div>
   <p class="hk-h" id="hk-h">高1は、学年末の成績表の評定を。</p>
-  <div class="hk-c" id="hk-c"></div>
   <div class="hk-s" id="hk-s" role="group" aria-label="教科" hidden>${SUB}</div>
   <div class="hk-k" id="hk-k" role="group" aria-label="評定を入れる">${KEY}</div>
-  <div class="hk-b"><button type="button" id="hk-m">教科ごとの平均も出す</button><button type="button" id="hk-r" hidden>ぜんぶ消す</button></div>
+  <div class="hk-c" id="hk-c"></div>
+  <div class="hk-b"><button type="button" class="d" id="hk-d" hidden>1つ消す</button><button type="button" id="hk-m">教科ごとの平均も出す</button><button type="button" id="hk-r" hidden>ぜんぶ消す</button></div>
   <div class="hk-t" id="hk-t"></div>
 </div></section>
 <p class="small" style="margin-top:10px">入れた評定はこの端末に残るので、次に開いたときも続きから使えます。数字をまちがえたら、その数字を押すと消えます。</p>

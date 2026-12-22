@@ -408,16 +408,3 @@
 .tk-ny-a{margin-top:22px;padding-top:38px}.tk-ny-a::before{height:26px}
 @media (min-width:1024px){.tk-ny-a{margin-top:36px;padding-top:44px}.tk-ny-a::before{height:30px}}
 @media (max-width:1023px){.tk-ny .tk-ny-n{margin-top:2px;font-size:.62rem}.tk-ny-a{margin-top:6px;padding-top:24px}.tk-ny-a::before{height:14px}}
-
-/* ホームの社会人入試（2026-12-23）。題名を画面の幅いっぱいに */
-.c5{--b:#8f2455;--x1:#ff8a4c;--x2:#e0357a;--x3:#7b3fe4;--x4:#ffb46b;--x5:#c42d5e}
-.sjb{display:block;margin:16px 16px 0;padding:36px 18px 28px;color:#fff;text-align:center;text-decoration:none}
-.sjb h2{margin:0;font-weight:700;letter-spacing:0;line-height:1.15;font-size:min(16vw,7rem);white-space:nowrap}
-.sjb h2 span{display:block;margin-top:8px;font-size:.5em;letter-spacing:.02em}
-.sjb ul{list-style:none;display:flex;margin:24px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.6);border-bottom:1px solid rgba(255,255,255,.6)}
-.sjb li{flex:1 1 auto;padding:12px 2px;font-family:var(--f-min);font-weight:700;font-size:min(5vw,1.4rem);white-space:nowrap}
-.sjb li+li{border-left:1px solid rgba(255,255,255,.45)}
-.sjb p{margin:20px 0 0;font-size:.9rem;line-height:1.9}
-.sjb .go{display:inline-block;margin-top:18px;padding:13px 26px;border-radius:999px;background:#fff;color:#14171f;font-size:.92rem;font-weight:700}
-.sjb:hover .go{background:#ffe45c}
-@media (min-width:1024px){.sjb{margin:28px 0 0;padding:56px 40px 44px}}

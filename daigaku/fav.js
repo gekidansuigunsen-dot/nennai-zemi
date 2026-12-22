@@ -24,6 +24,7 @@
       else fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'cors' });
     } catch (e) {}
   }
+  window.NZ_FAV = { load: load, save: save, share: share }; // 出願カレンダー（/nittei）でも同じ登録を使う
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg>';
 
@@ -43,7 +44,7 @@
       var on = load().indexOf(here) >= 0;
       b.setAttribute('aria-pressed', on);
       b.innerHTML = STAR + (on ? '志望校に登録しました' : '志望校に登録する');
-      n.innerHTML = on ? '<a href="/#fav">ホーム</a>のいちばん上に、出願までの残り日数と一緒に出ます。2校以上で、出願資格を横に並べて見くらべられます。' : '登録すると、ホームに出願までの残り日数が出ます（この端末だけに保存）。';
+      n.innerHTML = on ? '<a href="/#fav">ホーム</a>のいちばん上に、出願までの残り日数と一緒に出ます。2校以上で、出願資格を横に並べて見くらべられます。出願・試験・発表の日は、<a href="/nittei">出願カレンダー</a>に1枚で並びます。' : '登録すると、ホームに出願までの残り日数が出ます（この端末だけに保存）。';
     };
     b.addEventListener('click', function () {
       var v = load(), i = v.indexOf(here);
@@ -92,7 +93,8 @@
     '.fv-v.no{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:600}' +
     '.fv-v.ck,.fv-v.mb{background:none;color:#fff;border:1px dashed rgba(255,255,255,.7);font-weight:600}' +
     '.fv-v.ng{background:#14171f;color:#fff}.fv-v.nil{background:none;color:rgba(255,255,255,.55);font-weight:500}' +
-    '.fv-add{display:block;width:max-content;margin:16px auto 0;padding:11px 22px;border-radius:999px;background:#fff;color:#14171f;font-size:.86rem;font-weight:700;letter-spacing:.06em;text-decoration:none}';
+    '.fv-add{display:block;width:max-content;margin:16px auto 0;padding:11px 22px;border-radius:999px;background:#fff;color:#14171f;font-size:.86rem;font-weight:700;letter-spacing:.06em;text-decoration:none}' +
+    '.fv-add.fv-2{margin-top:10px;background:none;color:#fff;border:1px solid rgba(255,255,255,.7)}';
   var s2 = document.createElement('style'); s2.textContent = css; document.head.appendChild(s2);
   var LB = { '評定': '評定平均', '英語': '英語資格', '併願': '併願・専願', '推薦': '校長の推薦', '卒業': '卒業年' };
   var BY = {}; D.forEach(function (d) { if (!BY[d.s]) BY[d.s] = d; });
@@ -156,7 +158,8 @@
         return '<div style="position:relative"><a class="fv-rw" href="/daigaku/' + d.s + '"><b>' + esc(d.u) + '</b><small>' + esc(d.m) + '</small>' + dd + '<span class="fv-tg">' + tg + '</span></a>' +
           '<button type="button" class="fv-x" data-s="' + d.s + '" aria-label="' + esc(d.u) + 'を志望校から外す">×</button></div>';
       }).join('')) +
-      '<a class="fv-add" href="/erabu#dgw">ほかの大学をさがす</a>' +
+      '<a class="fv-add" href="/nittei">出願・試験・発表の日を並べる</a>' +
+      '<a class="fv-add fv-2" href="/erabu#dgw">ほかの大学をさがす</a>' +
       '<p class="fv-ft">残り日数は、2026年に行われた入試（2027年度入試）の日程を、来年も同じ月日として数えた目安です。来年の日程は、大学の新しい要項で必ず確かめてください。</p></div></div>';
   }
   tile.addEventListener('change', function (e) { var t = e.target.closest('select[data-s]'); if (t) { meth[t.getAttribute('data-s')] = +t.value; draw(); } });

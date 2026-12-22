@@ -300,3 +300,59 @@ footer{max-width:620px;margin:0 auto;padding:0 20px 24px;font-size:.78rem;color:
 .ans .a b{font-weight:800}
 .ans .m{margin-top:10px;font-size:.76rem;line-height:1.7;color:var(--sub)}
 .ans .m a{color:inherit}
+
+/* ===== 2026-12-23 頭を詰める（RYO「進めて」） =====
+   検索で来た人が、最初の1画面で倍率・評定・日程を見られるように。中身は .github/scripts/hayami.py が入れる */
+.hy{list-style:none;margin:14px 0 0;border-top:1px solid var(--ink)}
+.hy li{border-bottom:1px solid var(--line)}
+.hy a{position:relative;display:grid;grid-template-columns:3.9em minmax(0,1fr);column-gap:8px;align-items:baseline;padding:9px 22px 9px 2px;text-decoration:none;line-height:1.45;-webkit-tap-highlight-color:transparent}
+.hy a::after{content:"";position:absolute;right:5px;top:50%;width:7px;height:7px;margin-top:-4px;border-right:1.5px solid var(--sub);border-bottom:1.5px solid var(--sub);transform:rotate(-45deg)}
+.hy .l{grid-row:1/span 2;align-self:start;font-family:var(--min);font-weight:800;font-size:.98rem;padding-top:.22em}
+.hy .l small{display:block;font-family:var(--jp);font-weight:500;font-size:.68rem;line-height:1.4;color:var(--sub);letter-spacing:0;white-space:nowrap}
+.hy .v{font-family:var(--min);font-weight:800;font-size:.98rem}
+.hy .v b{font-size:1.36rem;font-weight:800;line-height:1.2;letter-spacing:.01em;font-variant-numeric:lining-nums}
+.hy .v i{font-style:normal;font-family:var(--jp);font-weight:500;font-size:.78rem;color:var(--sub);margin-left:.3em}
+.hy .v .d{display:inline-block;margin-right:.75em;white-space:nowrap}
+.hy .v .d:first-child{display:block}
+.hy .v .d i{margin:0 .3em 0 0}
+.hy .v .d b{font-size:1.08rem}
+.hy li:first-child .v>b{background:linear-gradient(transparent 62%,var(--mk) 62%)}
+.hy .s{grid-column:2;font-size:.78rem;color:var(--sub);line-height:1.5}
+@media (hover:hover){.hy a:hover .l{text-decoration:underline;text-underline-offset:4px}}
+/* 要点の4つ目から・目次を、押すまでたたむ（スマホの目次だけ。PCは右にずっと出ている） */
+.mo{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mo input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.mo span{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:12px;border:1.5px solid var(--ink);border-radius:14px;background:#fff;font-weight:700;font-size:.9rem;line-height:1.4}
+.mo span::after{content:"";width:8px;height:8px;margin-top:-5px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
+.mo input:focus-visible+span{outline:3px solid var(--c1);outline-offset:2px}
+.sum:has(.mo input:not(:checked)) li:nth-child(n+4){display:none}
+.sum:has(.mo input:checked) .mo{display:none}
+.mo-t{display:none}
+@media (max-width:1099px){
+  .toc:has(.mo-t){margin-top:32px}
+  .toc:has(.mo-t) .kk{display:none}
+  .mo-t{display:block}
+  .toc:has(.mo-t input:not(:checked)) ol{display:none}
+  .toc:has(.mo-t input:checked) .mo-t span::after{transform:rotate(225deg);margin-top:4px}
+}
+@media (max-width:899px){
+  /* 表紙絵は題名と同じ言葉なので、スマホでは絵の色の帯だけにして低くする */
+  .st:has(.hy) .st-cv{display:none}
+  .st:not(.gift):has(.hy)::before{display:block;height:34px;margin:0 -20px;border-radius:21px 21px 0 0;background:var(--grain),radial-gradient(circle at 10% 20%,var(--c2) 0,transparent 42%),radial-gradient(circle at 92% 10%,var(--c3) 0,transparent 40%),radial-gradient(circle at 55% 130%,var(--c4) 0,transparent 46%),var(--c1);background-size:180px 180px,auto,auto,auto,auto;background-blend-mode:soft-light,normal,normal,normal,normal}
+  .st:not(.gift):has(.hy){margin-top:8px;padding-bottom:16px}
+  .st:has(.hy) .k{display:none}
+  .st:not(.gift):has(.hy) h1{margin-top:12px;font-size:clamp(1.45rem,6.4vw,1.9rem);line-height:1.35}
+  .st:not(.gift):has(.hy) h1.lg{font-size:clamp(1.36rem,5.9vw,1.8rem)}
+  .st:not(.gift):has(.hy) h1 .u{margin-bottom:.1em}
+  .st:not(.gift):has(.hy) h1 .t{margin-top:.15em}
+  .st:not(.gift):has(.hy) .yr{margin-top:5px;line-height:1.5}
+  .st:has(.hy) .hy{margin-top:10px}
+  .st:not(.gift):has(.hy) .ld{margin-top:12px;font-size:.88rem;line-height:1.8}
+  .crumb:has(+.st .hy){padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fv-box{margin:12px 0 0!important}
+  .ans{margin-top:26px}.sum{margin-top:36px}
+}
+@media (min-width:1100px){
+  .st:not(.gift):has(.hy):has(.st-cv)>.st-cv{grid-row:1/span 3}
+  .st:not(.gift):has(.hy):has(.st-cv)>:is(.ld,.row){grid-column:1;grid-row:4;align-self:start;margin-top:16px}
+}

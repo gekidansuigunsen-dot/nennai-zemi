@@ -2601,7 +2601,7 @@ ${SHELF('あわせて読む', ['/sogo', '/calendar', '/heigan', '/hyotei-nashi',
   const cut = (t, n = 40) => { t = String(t || ''); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
   const fx = v => v === '記載なし' ? '要項で確認' : v;
   const val = (x) => x ? esc(fx(x[0])) : '<span style="color:#888">—</span>';
-  const pick = (rs, k) => { const v = [...new Set(rs.filter(r => r[k]).map(r => fx(r[k][0])))]; return v.length ? esc(cut(v.slice(0, 2).join('／') + (v.length > 2 ? ' ほか' : ''), 34)) : '<span style="color:#888">—</span>'; };
+  const pick = (rs, k) => { const v = [...new Set(rs.filter(r => r[k]).map(r => fx(r[k][0])))]; return v.length ? esc(cut(v.slice(0, 2).join('／') + (v.length > 2 ? ' ほか' : ''), 44)) : '<span style="color:#888">—</span>'; };
   const DATE = '2026-12-17';
   const NOTE = '一覧の事実は、このサイトの大学別ページで各大学の公式の入学試験要項・入試サイトから確かめたものです（出典は各大学のページに載せています）。要項が読めなかった項目は一覧に入れていません。このページは受験指導のためにまとめたもので、大学の公式の資料ではありません。出願の前には、必ずその年度の募集要項を確認してください。';
   const BASE = { kicker: '条件でさがす', theme: '#4f6bff', colors: ['#4f6bff', '#ffd36b', '#ff7aa8', '#8ff0d4'], date: DATE, parent: PAR, og: OGJ, gift: '志望校 志望学部 入試の名前', src: [], note: NOTE };

@@ -1,0 +1,79 @@
+/* 評定平均の計算機（/hyotei-keisan）。粒状グラデの面の上に、すりガラスの白い紙を1枚。daigaku.css に足して使う */
+.hk{position:relative;overflow:hidden;overflow:clip;isolation:isolate;margin:12px -12px 0;padding:14px;border-radius:26px;background:var(--c1)}
+.hk::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 20% 22%,var(--c2) 0,transparent 32%),radial-gradient(circle at 82% 24%,var(--c3) 0,transparent 34%),radial-gradient(circle at 24% 80%,var(--c4) 0,transparent 30%),radial-gradient(circle at 80% 84%,var(--c2) 0,transparent 26%)}
+.hk::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);background-size:180px 180px;mix-blend-mode:soft-light;opacity:.95;pointer-events:none}
+.hk-p{border-radius:16px;padding:20px 18px 18px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.hk h1{font-family:var(--min);font-weight:800;font-size:clamp(1.5rem,7vw,1.95rem);line-height:1.35;letter-spacing:.02em}
+.hk-l{margin-top:4px;font-size:.86rem;line-height:1.7;color:var(--sub)}
+.hk button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+/* 答え */
+.hk-a{display:flex;align-items:flex-end;gap:16px;margin-top:10px;min-height:96px}
+.hk-n{flex:none;font-family:var(--min);font-weight:800;font-size:5.6rem;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;background:linear-gradient(transparent 68%,var(--mk) 68%,var(--mk) 92%,transparent 92%);padding:0 .06em}
+.hk-w{min-width:0;padding-bottom:6px;font-size:.84rem;line-height:1.65}
+.hk-w b{display:block;font-size:.92rem}
+.hk-w span{color:var(--sub);font-variant-numeric:tabular-nums}
+/* 学年：選んでいる学年だけ墨で塗る */
+.hk-y{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.hk-y button{min-height:46px;padding:0 4px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;font-family:var(--min);font-weight:700;font-size:1.08rem;white-space:nowrap;transition:transform .12s,background .12s}
+.hk-y button small{margin-left:5px;font-family:var(--jp);font-size:.72rem;font-weight:500}
+.hk-y button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hk-h{margin-top:8px;font-size:.76rem;line-height:1.6;color:var(--sub)}
+/* 入れた評定。段が増えても押すボタンが動かないよう、ボタンの下に置く。いま入れた1つは黄色い丸、次に入る所は点線の丸 */
+.hk-c{display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px 0;min-height:92px;margin:10px -3px 0}
+.hk-c button,.hk-c i{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:38px;height:44px;padding:0;border:0;background:none;font-family:var(--min);font-weight:800;font-size:1.25rem;line-height:1;z-index:0}
+.hk-c button::before,.hk-c i::before{content:"";position:absolute;z-index:-1;left:2px;top:5px;width:34px;height:34px;border-radius:50%;box-sizing:border-box;background:#fff;border:1px solid var(--line)}
+.hk-c button.last::before{background:var(--mk);border-color:var(--ink)}
+.hk-c i::before{background:none;border:1.5px dashed #a9a59a;animation:hknx 1.6s ease-in-out infinite}
+.hk-c button small{font-family:var(--jp);font-size:.56rem;font-weight:700;margin-top:1px;white-space:nowrap}
+.hk-c button.pop{animation:hkpop .34s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hkpop{from{transform:scale(1.7)}to{transform:none}}
+@keyframes hknx{50%{opacity:.35}}
+.hk.ex .hk-c,.hk.ex .hk-n{opacity:.5}
+/* 教科 */
+.hk-s{display:flex;flex-wrap:wrap;gap:0 6px;margin-top:6px}
+.hk-s[hidden]{display:none}
+.hk-s button,.hr-e button{min-height:40px;margin:3px 0;padding:0 11px;border:1.5px solid #bdb8ab;border-radius:999px;background:#fff;font:inherit;font-size:.88rem;font-weight:500;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .12s}
+.hk-s button[aria-pressed=true],.hr-e button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+/* 5〜1：厚みのあるボタン。押すと沈んで黄色くなり、最後に押した数字は黄色のまま残る */
+.hk-k{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px;padding-bottom:6px}
+.hk-k button{display:flex;flex-direction:column;align-items:center;justify-content:center;height:68px;padding:0;border:1.5px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 6px 0 var(--ink);font-family:var(--min);font-weight:800;font-size:1.9rem;line-height:1;transition:transform .16s cubic-bezier(.3,1.7,.5,1),box-shadow .16s,background .16s;user-select:none;-webkit-user-select:none}
+.hk-k button small{height:1em;margin-top:5px;font-family:var(--jp);font-size:.7rem;font-weight:700;line-height:1}
+.hk-k button.sel{background:var(--mk)}
+.hk-k button.dn{transform:translateY(6px);box-shadow:0 0 0 var(--ink);background:var(--mk);transition-duration:.04s}
+.hk-y button.dn,.hk-s button.dn,.hr-e button.dn,.hk-b button.dn{transform:scale(.93);background:var(--mk);color:var(--ink);transition-duration:.04s}
+.hk-fly{position:fixed;z-index:9;margin:0;pointer-events:none;font-family:var(--min);font-weight:800;font-size:1.9rem;line-height:1;color:var(--ink)}
+.hk-b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:10px}
+.hk-b button{min-height:44px;border:0;background:none;padding:0;font-size:.82rem;text-decoration:underline;text-underline-offset:4px}
+.hk-b .d{padding:0 16px;min-height:42px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font-weight:700;text-decoration:none;transition:transform .12s,background .12s}
+.hk-b #hk-r{margin-left:auto}
+.hk-t{margin-top:4px}
+.hk-t p{font-size:.8rem;color:var(--sub)}
+.hk-t dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:0 16px;border-top:1px solid var(--line)}
+.hk-t dl div{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+.hk-t dt{font-size:.8rem}
+.hk-t dd{font-family:var(--min);font-weight:800;font-size:1.1rem}
+@media (hover:hover){.hk-k button:not(.dn):not(.sel):hover{background:#fff6cc}.hk-row:hover b{text-decoration:underline}}
+.hk button:focus-visible,.hr button:focus-visible,.hr select:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+
+/* その評定で出せる入試 */
+.hr{margin-top:44px}
+.hr>h2{font-family:var(--min);font-weight:800;font-size:clamp(1.45rem,6.4vw,1.8rem);line-height:1.5;letter-spacing:.02em}
+.hr>h2 i{font-style:normal}
+.hr-e{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin-top:8px;font-size:.92rem}
+.hr-e>span{width:100%;font-size:.8rem;color:var(--sub)}
+.hr h3{margin-top:26px;font-size:.95rem;font-weight:700;line-height:1.6;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.hr h3 b{font-family:var(--min);font-size:1.7rem;font-weight:800;margin:0 .12em}
+.hk-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;line-height:1.55}
+.hk-row b{display:block;font-family:var(--min);font-weight:800;font-size:1.08rem}
+.hk-row small{display:block;font-size:.78rem;color:var(--sub)}
+.hk-row em{font-style:normal;font-weight:700;font-size:.86rem;text-align:right;max-width:9.5em}
+.hk-row em small{font-weight:500}
+.hr-m{display:block;width:100%;min-height:48px;margin-top:10px;border:1px solid var(--ink);border-radius:999px;background:none;font:inherit;font-weight:700;font-size:.9rem;color:inherit;cursor:pointer}
+.hr-x{margin-top:16px;font-size:.92rem;line-height:1.85}
+.hr-g{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:1rem;line-height:1.9}
+.hr-g select{-webkit-appearance:none;appearance:none;font:inherit;font-size:16px;font-weight:800;color:inherit;padding:8px 30px 8px 14px;border:1px solid var(--ink);border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2314171d' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center}
+.hr-o{margin-top:12px;font-family:var(--min);font-weight:700;font-size:1.18rem;line-height:1.8}
+.hk-f{margin-top:16px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-family:var(--min);font-weight:700;font-size:1.12rem;line-height:1.8;text-align:center}
+@media (prefers-reduced-motion:reduce){.hk-c .pop,.hk-c i::before{animation:none}.hk button,.hr-e button{transition:none!important}}
+@media (min-width:760px){.hk-p{padding:28px 30px 22px}}
+@media (max-width:359px){.hk-n{font-size:4.2rem}.hk-w{font-size:.76rem}.hk-w b{font-size:.82rem}.hk-k{gap:6px}.hk-y{gap:5px}.hk-y button small{margin-left:3px}}

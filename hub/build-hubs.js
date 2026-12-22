@@ -93,7 +93,7 @@ const foot = (name, P, M) => `${P ? authorOf(P, M || P) : author}
 <script src="/t.js?v=app2" defer></script>
 <script src="/tabbar.js?v=9kk5ui" defer></script>
 <script src="/kw/data.js?v=4" defer></script>
-<script src="/kw/cols.js?v=87tg" defer></script>
+<script src="/kw/cols.js?v=88tg" defer></script>
 <script src="/kw/colink.js?v=9" defer></script>
 <script src="/kw/inline.js?v=5" defer></script>
 </body>
@@ -2910,6 +2910,90 @@ ${OTHER('/joken/joshidai')}
         ['女子大の総合型選抜は、評定がなくても出せますか？', '入試によります。一覧の「評定」の欄と、大学別ページの出願資格で確かめてください。']] });
   }
 
+  // ---- 選考方法でさがす（hub/senko.json：大学別ページの選考方法。作り方は .github/scripts/senko.py） ----
+  if (fs.existsSync(path.join(__dirname, 'senko.json'))) {
+    const S = JSON.parse(fs.readFileSync(path.join(__dirname, 'senko.json'), 'utf8'));
+    const UM = {}; U.forEach(u => UM[u.s] = u);
+    const PT = {}; const ptxt = s => PT[s] || (PT[s] = fs.readFileSync(path.join(ROOT, 'daigaku', s + '.html'), 'utf8').replace(/<wbr>/g, '').replace(/<[^>]+>/g, ' '));
+    const st = (m, i) => (m.items[i] || {}).state;
+    const vv = (s, m, i) => { const v = (m.items[i] || {}).value; return v && ptxt(s).includes(v) ? v : ''; };
+    const facPage = s => { const f = ((UM[s] || {}).m || '').split(/[ 　]/)[0]; return /学部|学科|学類/.test(f) && !/^(総合型|学校推薦|公募|推薦|自己推薦)/.test(f) && !/大学全体|学部ごと/.test(f); };
+    // 同じ大学・同じ方式名が大学全体ページと学部ページの両方にあるときは、学部ページを残す
+    const rowsOf = pred => {
+      const out = [];
+      for (const [s, ms] of Object.entries(S)) { if (!UM[s]) continue; for (const m of ms) if (pred(m)) out.push({ s, u: UM[s].u, pm: UM[s].m, k: UM[s].k, r: UM[s].r, m }); }
+      return out.filter(x => facPage(x.s) || !out.some(y => y !== x && y.u === x.u && y.m.name === x.m.name && facPage(y.s))).sort(byY);
+    };
+    const NAMEOF = x => { if (!x.m.name) return x.pm; const f = x.pm.split(/[ 　]/)[0]; return facPage(x.s) && /学部|学科/.test(f) && !x.m.name.includes(f) ? f + ' ' + x.m.name : x.m.name; };
+    const EXAM = ['面接', 'プレゼン', '討論', '学力', '共テ', '実技'];
+    const LBL = { '面接': '面接', 'プレゼン': 'プレゼン', '討論': '討論・GD', '学力': '学力試験', '共テ': '共通テスト', '実技': '実技' };
+    const exams = x => EXAM.filter(i => ['ある', '一部'].includes(st(x.m, i))).map(i => LBL[i] + (st(x.m, i) === '一部' ? '（一部）' : '')).join('・') || '<span style="color:#888">—</span>';
+    const docs = x => { const a = []; if (st(x.m, '書類') === 'ある') a.push('書類'); if (st(x.m, 'プレゼン') === 'ある') a.push('プレゼン'); else if (st(x.m, 'プレゼン') === '一部') a.push('プレゼン（一部）'); return a.join('・') || '—'; };
+    const where = x => esc(x.r || '') + (x.k !== 'shi' ? `・${KOKU[x.k]}` : '');
+    const SKNOTE = '「なし」は、大学別ページで要項から「その試験がない」と確かめられた方式だけです。学部・学科によって違う方式（一部）や、要項から読み取れなかった方式は入れていません。';
+
+    // 当日の試験は面接だけ
+    {
+      const rs = rowsOf(m => st(m, '面接') === 'ある' && ['小論文', '学力', '共テ', '討論', '実技', '課題'].every(i => st(m, i) === 'なし'));
+      const n = nU(rs), ex = [...new Set(rs.map(r => r.u))].slice(0, 5).join('・');
+      add({ url: '/joken/mensetsu-dake', card: '当日の試験が面接だけの総合型選抜', short: `小論文・学力試験なし ${rs.length}件`,
+        H: `面接だけの総合型選抜・推薦｜小論文・学力試験・課題なし、当日の試験が面接だけの大学一覧（${n}大学）`, crumb: '当日の試験は面接だけ', sub: '小論文・学力試験・課題なしの大学・入試一覧',
+        desc: `小論文・学力試験・グループ討論・実技・事前課題がなく、当日の試験が面接だけの総合型選抜・学校推薦型選抜を一覧に。${ex}など${n}大学・${rs.length}件。書類審査やプレゼンがあるかも添えて、大学別ページで要項から確かめた方式だけをまとめました。`,
+        about: ['総合型選抜', '面接', '選考方法'],
+        lead: `「小論文が苦手。面接だけで受けられる総合型選抜は？」。大学別ページで確かめた選考方法のうち、<mark>小論文・学力試験・討論・実技・事前課題がどれもない方式</mark>を集めました。${n}大学・${rs.length}件です。`,
+        sum: [`当日の試験が面接だけの方式は、このサイトで確かめた範囲で<b>${n}大学・${rs.length}件</b>。`,
+          'ほとんどの方式で<b>書類審査（志望理由書・活動報告書など）</b>がある。面接は書類をもとに聞かれる。',
+          '面接の中で<b>プレゼンや口頭試問</b>をする方式もある。表の「書類・プレゼン」で確かめる。',
+          '学部・学科によって小論文がある方式（一部）は、この一覧に入れていない。',
+          `面接の準備は → <a href="/giho/kincho">面接で緊張しない方法</a>`],
+        toc: [['c1', '当日の試験が面接だけの一覧'], ['c2', '面接だけの入試で見られること'], ['faq', 'よくある質問']],
+        body: () => `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>当日の試験が<br>面接だけの一覧。</h2>
+<p class="lead">大学の読みの順に並べています。順位ではありません。${SKNOTE}</p>
+${TBL(['大学', '入試', '書類・プレゼン', '地域'], rs.map(x => [x.s, esc(x.u), esc(cut(NAMEOF(x), 32)), docs(x), where(x)]))}
+${HOWTO}
+</section>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>面接だけの入試で、<br>見られること。</h2>
+<h3>1. 書類と話がつながっているか</h3><p>面接だけの入試でも、ほとんどは志望理由書や活動報告書を先に出します。面接では、その書類に書いたことを深く聞かれます。→ <a href="/gokui/shibou">志望理由書の極意</a></p>
+<h3>2. 試験が少ないぶん、倍率は高めになりやすい</h3><p>小論文や学力試験がないことは、出しやすい理由にもなります。倍率は大学別ページで確かめてください。→ <a href="/bairitsu">総合型選抜の倍率一覧</a></p>
+<h3>3. 小論文がないかは、年度ごとに確かめる</h3><p>選考方法は年度ごとに変わることがあります。出願の前に、その年度の募集要項で確かめてください。</p>
+${OTHER('/joken/mensetsu-dake')}
+</section>`,
+        FAQ: [['面接だけで受けられる総合型選抜はありますか？', `あります。このサイトで要項から確かめた範囲では、${ex}など${n}大学・${rs.length}件の方式で、小論文・学力試験・討論・実技・事前課題がなく、当日の試験は面接だけです（2027年度）。ほとんどの方式で書類審査があります。`],
+          ['面接だけの入試は、受かりやすいですか？', 'そうとは限りません。試験が少ないぶん出願しやすく、倍率が高くなることもあります。面接は出した書類をもとに聞かれるので、志望理由書の中身がそのまま問われます。']] });
+    }
+
+    // 小論文なし
+    {
+      const base = rowsOf(m => st(m, '小論文') === 'なし');
+      const rs = base.filter(x => !['ある', '一部'].includes(st(x.m, '課題')));
+      const kd = base.filter(x => ['ある', '一部'].includes(st(x.m, '課題')));
+      const n = nU(rs), ex = [...new Set(rs.map(r => r.u))].slice(0, 5).join('・');
+      add({ url: '/joken/shoronbun-nashi', card: '小論文なしの総合型選抜', short: `小論文も事前課題もない入試 ${rs.length}件`,
+        H: `小論文なしの総合型選抜・推薦｜小論文も事前課題もない大学・入試一覧（${n}大学）`, crumb: '小論文なし', sub: '小論文も事前課題もない大学・入試一覧',
+        desc: `小論文を課さない総合型選抜・学校推薦型選抜を一覧に。出願のときの課題レポートもない方式だけで、${ex}など${n}大学・${rs.length}件。かわりに何の試験があるか（面接・プレゼン・学力試験・共通テスト）も、大学別ページで要項から確かめてまとめました。`,
+        about: ['総合型選抜', '小論文', '選考方法'],
+        lead: `「小論文がない総合型選抜は？」。大学別ページで確かめた選考方法のうち、<mark>小論文がなく、出願のときの課題（レポート・作文）もない方式</mark>を集めました。${n}大学・${rs.length}件です。`,
+        sum: [`小論文も事前課題もない方式は、このサイトで確かめた範囲で<b>${n}大学・${rs.length}件</b>。`,
+          `小論文はないが、<b>出願のときに課題（400字〜2,000字の文章など）</b>を出す方式も${kd.length}件ある。この一覧には入れていない。`,
+          'かわりに<b>面接・プレゼン・学力試験・共通テスト</b>のどれがあるかを、表の「当日の試験」で確かめる。',
+          '学部・学科によって小論文がある方式（一部）や、要項から読み取れなかった方式は入れていない。',
+          `面接だけで受けられる方式は → <a href="/joken/mensetsu-dake">当日の試験が面接だけの総合型選抜</a>`],
+        toc: [['c1', '小論文も事前課題もない入試の一覧'], ['c2', '小論文はないが、事前課題がある入試'], ['faq', 'よくある質問']],
+        body: () => `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>小論文も事前課題も<br>ない入試の一覧。</h2>
+<p class="lead">大学の読みの順に並べています。順位ではありません。${SKNOTE}</p>
+${TBL(['大学', '入試', '当日の試験', '地域'], rs.map(x => [x.s, esc(x.u), esc(cut(NAMEOF(x), 32)), exams(x), where(x)]))}
+${HOWTO}
+</section>
+<section class="ch" id="c2"><p class="no"><b>02</b></p><h2>小論文はないが、<br>事前課題がある入試。</h2>
+<p class="lead">当日の小論文はなくても、<mark>出願のときに文章の課題を出す</mark>方式があります（東洋大学 基礎学力テスト型の400字の事前課題小論文、武蔵野大学 Ⅰ期の一部の学科の2,000字程度の課題など）。書く力がいらないわけではありません。${nU(kd)}大学・${kd.length}件です。</p>
+<p>${[...new Set(kd.map(x => x.u))].join('、')}。</p>
+${OTHER('/joken/shoronbun-nashi')}
+</section>`,
+        FAQ: [['小論文なしで受けられる総合型選抜はありますか？', `あります。このサイトで要項から確かめた範囲では、${ex}など${n}大学・${rs.length}件の方式で、小論文も出願時の課題もありません（2027年度）。かわりに面接やプレゼン、学力試験などがあります。`],
+          ['小論文がない入試なら、文章を書かなくていいですか？', 'そうとは限りません。ほとんどの方式で志望理由書などの書類を出します。また、当日の小論文はなくても、出願のときに課題の文章を出す方式もあります。']] });
+    }
+  }
+
   // ---- 学部でさがす（hub/gakubu.json：大学別ページの本文にある学部・学科名を /gakubu/ の分類にまとめたもの） ----
   const GK = [];   // [url, 題名, ひとこと, gakubu の slug]
   {
@@ -2972,7 +3056,7 @@ ${GOTHER(url)}
 
   // ---- 入口 /joken/ ----
   {
-    const FAQ = [['条件から総合型選抜の大学をさがせますか？', '評定平均の基準（3.0・3.5・4.0）、英検2級・準1級、併願できるか（関東・関西）、浪人（既卒）でも出せるか、地域、国公立（共通テストなしも）、女子大、学部（看護・心理・教育など）から、大学・入試の一覧をさがせます。どれも、このサイトの大学別ページで各大学の公式の要項から確かめた出願資格をもとにしています。'],
+    const FAQ = [['条件から総合型選抜の大学をさがせますか？', '評定平均の基準（3.0・3.5・4.0）、英検2級・準1級、併願できるか（関東・関西）、浪人（既卒）でも出せるか、地域、国公立（共通テストなしも）、女子大、選考方法（面接だけ・小論文なし）、学部（看護・心理・教育など）から、大学・入試の一覧をさがせます。どれも、このサイトの大学別ページで各大学の公式の要項から確かめた出願資格をもとにしています。'],
       ['一覧にない大学はどうすればいいですか？', '一覧は、このサイトで大学別ページを作った大学だけです。ほかの大学は、大学の入試サイトにある募集要項の「出願資格」を確かめてください。大学別ページは順に増やしています。']];
     PAGE4(Object.assign({}, BASE, { url: '/joken/', card: '条件でさがす総合型選抜', crumb: '条件でさがす',
       parent: ['総合型選抜とは', '/sogo'],
@@ -2985,6 +3069,7 @@ ${GOTHER(url)}
         '<b>併願</b>：他大学と併願できる入試（関東・関西）。',
         '<b>卒業年</b>：浪人（既卒）でも出せる入試。',
         '<b>地域・国公立・女子大</b>：地域ごと、国公立（共通テストなしも）、女子大の一覧。',
+        '<b>選考方法</b>：当日の試験が面接だけ、小論文なしの入試。',
         '<b>学部</b>：看護・心理・教育・法・経済など、学部ごとに総合型選抜がある大学の一覧。',
         '大学名や略称でさがすなら、各大学のページの下にある<b>大学のタイル</b>から。'],
       toc: [['c1', '条件ごとの一覧'], ['faq', 'よくある質問']],
@@ -2995,6 +3080,7 @@ ${GOTHER(url)}
 <h3>併願できるかでさがす</h3><ul class="pts">${PAGES.filter(p => p[0].includes('heigan')).map(([u, t, h]) => `<li><a href="${u}">${esc(t)}</a>　<small>${esc(h)}</small></li>`).join('')}<li><a href="/heigan">併願できる総合型選抜</a>　<small>全国の一覧と、専願との違い</small></li></ul>
 <h3>卒業年でさがす</h3><ul class="pts">${PAGES.filter(p => p[0].includes('kisotsu')).map(([u, t, h]) => `<li><a href="${u}">${esc(t)}</a>　<small>${esc(h)}</small></li>`).join('')}</ul>
 <h3>地域・国公立・女子大でさがす</h3><ul class="pts">${PAGES.filter(p => /kanto$|kansai$|chubu|chiho|kokkoritsu|kyotsu-nashi|joshidai/.test(p[0]) && !p[0].includes('heigan')).map(([u, t, h]) => `<li><a href="${u}">${esc(t)}</a>　<small>${esc(h)}</small></li>`).join('')}</ul>
+<h3>選考方法でさがす</h3><ul class="pts">${PAGES.filter(p => /mensetsu-dake|shoronbun-nashi/.test(p[0])).map(([u, t, h]) => `<li><a href="${u}">${esc(t)}</a>　<small>${esc(h)}</small></li>`).join('')}</ul>
 <h3>学部でさがす</h3><ul class="pts">${GK.map(([u, t, h]) => `<li><a href="${u}">${esc(t)}</a>　<small>${esc(h)}</small></li>`).join('')}</ul>
 ${SHELF('あわせて読む', ['/hyotei-nashi', '/eiken', '/heigan', '/ukariyasui', '/sogo'])}
 </section>`, FAQ }));

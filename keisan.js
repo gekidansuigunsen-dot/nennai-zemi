@@ -8,10 +8,6 @@
   var EX = [[1, '443434544344'], [2, '434434544434'], [3, '4434']];
   var $ = function (id) { return document.getElementById(id); }, box = $('hk');
   if (!box) return;
-  // 見くらべ用（案が決まったら消す）：?d=a / b / c
-  var DZ = (location.search.match(/[?&]d=([abc])/) || [0, 'a'])[1];
-  document.body.setAttribute('data-kd', DZ);
-  box.insertAdjacentHTML('beforebegin', '<nav class="dz" aria-label="デザインの見くらべ">' + [['a', 'A 罫線'], ['b', 'B グラデ'], ['c', 'C マークシート']].map(function (x) { return '<a href="?d=' + x[0] + '"' + (x[0] === DZ ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '</nav>');
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.__nzx = 1; // 記事用のしおりと要点カード（nzx.js）は、計算機に重なるので出さない
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
@@ -47,7 +43,6 @@
     var h = '';
     G.forEach(function (g, i) { if (g[0] === year) h += '<button type="button" data-i="' + i + '"' + (!ex && i === n - 1 ? ' class="last' + (last ? ' pop' : '') + '"' : last && i === n - 1 ? ' class="pop"' : '') + ' aria-label="' + (g[2] >= 0 ? SUB[g[2]] + 'の' : '') + '評定' + g[1] + 'を消す">' + g[1] + (g[2] >= 0 ? '<small>' + SUB[g[2]].slice(0, 2) + '</small>' : '') + '</button>'; });
     $('hk-c').innerHTML = h + (ex ? '' : '<i aria-hidden="true"></i>');
-    if (DZ === 'c') tape(last);
     // 数字のボタン：この学年で押した数を下に出し、最後に押した数字は黄色のままにする
     var lv = !ex && n && G[n - 1][0] === year ? G[n - 1][1] : 0;
     [].forEach.call($('hk-k').children, function (b) {
@@ -62,20 +57,6 @@
     $('hk-t').innerHTML = t ? '<dl>' + t + '</dl>' : subOn ? '<p>教科を選んでから、その教科の評定を押します。</p>' : '';
     $('hk-r').hidden = ex || !n;
     if (!topOnly) { goal(); list(); }
-  }
-
-  // マークシート：1科目が縦1列。いま塗る列はいつも右はし、塗ると用紙が左へ1列進む
-  function tape(last) {
-    var g = $('hk-g'), h = '', k = 0;
-    function col(i, v) {
-      var o = '';
-      for (var x = 5; x > 0; x--) o += '<button type="button" data-i="' + i + '" data-v="' + x + '"' + (x === v ? ' class="on" aria-pressed="true"' : '') + ' aria-label="' + k + '科目め、評定' + x + '">' + x + '</button>';
-      return '<div class="' + (i < 0 ? 'now' : '') + '">' + o + '<small>' + (i >= 0 && G[i][2] >= 0 ? SUB[G[i][2]].slice(0, 2) : k) + '</small></div>';
-    }
-    G.forEach(function (q, i) { if (q[0] === year) { k++; h += col(i, q[1]); } });
-    k++; g.innerHTML = '<div class="tp">' + (k === 1 ? '<p>右はしの列で、<br>評定を1つ塗る。<br>1列が1科目。</p>' : '') + h + col(-1, 0) + '</div>';
-    g.scrollLeft = g.scrollWidth;
-    var t = g.firstChild; if (last && !RM && t.animate) t.animate([{ transform: 'translateX(' + g.querySelector('.now').offsetWidth + 'px)' }, { transform: 'none' }], { duration: 260, delay: 90, fill: 'backwards', easing: 'cubic-bezier(.3,.8,.3,1)' });
   }
 
   // 目標まで：残りの科目で、合計いくつ取ればよいか
@@ -125,7 +106,7 @@
     $('hr-j').innerHTML = J2 ? '一覧の表で見くらべたい人は → <a href="/joken/hyotei-' + J2[0] + '">評定' + J2[1] + 'で出せる総合型選抜</a>' : '評定の条件がない入試をまとめて見る → <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a>';
   }
 
-  // 押した数字が、ボタンから上の列へ飛んでいく
+  // 押した数字が、ボタンから下の列へ飛んでいく
   function fly(v, from) {
     var to = $('hk-c').querySelector('.last'); if (RM || !to || !to.animate) return;
     var a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), e = document.createElement('span');
@@ -138,12 +119,6 @@
     var v = +b.getAttribute('data-v');
     start(); G.push([year, v, subOn ? sub : -1]); save(); draw(true); fly(v, b);
     try { if (navigator.vibrate) navigator.vibrate(12); } catch (er) {}
-  });
-  $('hk-g').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    var i = +b.getAttribute('data-i'), v = +b.getAttribute('data-v'), was = ex; start();
-    if (i < 0 || was) { G.push([year, v, subOn ? sub : -1]); save(); draw(true); }
-    else { var x = $('hk-g').scrollLeft; G[i][1] = v; save(); draw(); $('hk-g').scrollLeft = x; }
   });
   $('hk-d').addEventListener('click', function () {
     for (var i = G.length - 1; i >= 0; i--) if (G[i][0] === year) { G.splice(i, 1); break; }

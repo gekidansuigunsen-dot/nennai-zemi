@@ -44,7 +44,7 @@
     '/jiji/gender':['jiji-gender','時事解説「ジェンダー・多様性」',1],
     '/gokui/shibou':['gokui-shibou','志望理由書の極意',0],
     '/column/ai':['column-ai','総合型に生成AIは、どこまで使っていいのか。',1],
-    '/hyotei-keisan':['hyotei-keisan','評定平均の計算機',1],
+    '/hyotei-keisan':['keisan','評定平均の計算機',1],
     '/jittai':['jittai','年内入試の実態調査 2027',1],
     '/henko-2028':['henko-2028','2028年度入試の変更点まとめ',1],
     '/toyo-2028':['toyo-2028','東洋大の基礎学力テスト型は2028年度から廃止',1],

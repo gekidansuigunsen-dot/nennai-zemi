@@ -1,7 +1,4 @@
-/* 評定平均の計算機（/hyotei-keisan）。daigaku.css に足して使う。案ごとの見た目は body[data-kd] で分ける */
-.dz{display:flex;margin:10px 0 14px;border-bottom:1px solid var(--line)}
-.dz a{flex:1;padding:8px 0;text-align:center;font-size:.82rem;font-weight:700;text-decoration:none;color:var(--sub)}
-.dz a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+/* 評定平均の計算機（/hyotei-keisan）。daigaku.css に足して使う。上は部品の大きさと並び、下は色と質感 */
 .hk{position:relative;isolation:isolate;margin:12px -8px 0}
 .hk h1{font-family:var(--min);font-weight:700;font-size:1.18rem;line-height:1.5;letter-spacing:.06em}
 .hk-l{font-size:.8rem;line-height:1.7;color:var(--sub)}
@@ -26,7 +23,6 @@
 .hk-c .pop{animation:hkpop .3s cubic-bezier(.2,1.3,.4,1)}
 @keyframes hknx{50%{opacity:0}}
 @keyframes hkpop{from{transform:scale(1.5);opacity:.2}}
-.hk-g{display:none}
 .hk-s{display:flex;flex-wrap:wrap;gap:0 16px;margin:4px 0}
 .hk-s[hidden]{display:none}
 .hk-s button,.hr-e button{min-height:40px;padding:0;border:0;background:none;font:inherit;font-size:.92rem;color:var(--sub);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -46,77 +42,31 @@
 .hk-t dd{font-family:var(--min);font-weight:700;font-size:1.1rem}
 .hk button:focus-visible,.hr button:focus-visible,.hr select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
-/* A 罫線：白い紙に細い罫線だけ。押すと、マーカーが下から満ちる */
-[data-kd=a] .hk{background:#fff;padding:26px 22px 14px;box-shadow:0 1px 0 var(--line),0 24px 50px -30px rgba(60,40,20,.28)}
-[data-kd=a] .hk::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--c2),var(--c1) 38%,var(--c3) 68%,var(--c4))}
-[data-kd=a] .hk-a{margin:26px 0 24px}
-[data-kd=a] .hk-y{border-top:1px solid var(--ink)}
-[data-kd=a] .hk-y button{color:var(--sub);text-align:left}
-[data-kd=a] .hk-y button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
-[data-kd=a] .hk-y button.dn{background:var(--mk)}
-[data-kd=a] .hk-h{margin:2px 0 12px}
-[data-kd=a] .hk-k{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-[data-kd=a] .hk-k button{height:92px;padding-bottom:10px;background:linear-gradient(var(--mk),var(--mk)) 0 100%/100% 0 no-repeat;transition:background-size .3s cubic-bezier(.2,.8,.2,1),font-size .16s}
-[data-kd=a] .hk-k button+button{border-left:1px solid var(--line)}
-[data-kd=a] .hk-k button.sel{background-size:100% 6px}
-[data-kd=a] .hk-k button.dn{background-size:100% 100%;font-size:1.75rem;transition-duration:.07s,.05s}
-[data-kd=a] .hk-k small{bottom:14px}
-[data-kd=a] .hk-c{margin-top:12px}
-[data-kd=a] .hk-c .last{background:linear-gradient(var(--mk),var(--mk)) 50% 78%/70% 34% no-repeat}
-
-/* B グラデ：数字が主役の色の面と、その下の白い操作盤。押すとボタンがくぼんで色がつく */
-[data-kd=b] .hk{overflow:hidden;overflow:clip;border-radius:28px;background:#d4482f;color:#fff;box-shadow:0 26px 50px -28px rgba(150,40,60,.6)}
-[data-kd=b] .hk::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(120% 60% at 0 0,#e5762a 0,transparent 60%),radial-gradient(90% 60% at 100% 6%,#c22f6d 0,transparent 65%),radial-gradient(90% 50% at 60% 48%,#6a45c0 0,transparent 70%)}
-[data-kd=b] .hk::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);background-size:180px 180px;mix-blend-mode:soft-light;opacity:.9;pointer-events:none}
-[data-kd=b] .hk-p{padding-top:24px}
-[data-kd=b] h1,[data-kd=b] .hk-l,[data-kd=b] .hk-a{padding:0 24px}
-[data-kd=b] .hk-l,[data-kd=b] .hk-w span{color:#fff}
-[data-kd=b] .hk-a{margin:26px 0 28px}
-[data-kd=b] .hk-q{padding:18px 18px 12px;border-radius:26px 26px 0 0;background:#fff;color:var(--ink)}
-[data-kd=b] .hk-y{padding:4px;border-radius:999px;background:#f1eee6}
-[data-kd=b] .hk-y button{min-height:42px;border-radius:999px;color:var(--sub);transition:background .2s,transform .12s}
-[data-kd=b] .hk-y button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(60,40,20,.14)}
-[data-kd=b] .hk-y button.dn{transform:scale(.95)}
-[data-kd=b] .hk-h{margin:10px 6px 12px}
-[data-kd=b] .hk-k{gap:8px}
-[data-kd=b] .hk-k button{height:84px;padding-bottom:12px;border-radius:20px;background:linear-gradient(#fff,#faf8f3);box-shadow:0 0 0 1px rgba(80,60,30,.07),0 1px 1px rgba(80,60,30,.1),0 10px 18px -8px rgba(80,60,30,.3);transition:transform .28s cubic-bezier(.2,1.5,.4,1),box-shadow .2s,background .2s,color .2s}
-[data-kd=b] .hk-k small{bottom:13px}
-[data-kd=b] .hk-k button.sel{background:linear-gradient(150deg,#e5662f,#c8356a);color:#fff;box-shadow:0 10px 18px -8px rgba(200,50,90,.65)}
-[data-kd=b] .hk-k button.sel small{color:#fff}
-[data-kd=b] .hk-k button.dn{transform:scale(.93);background:linear-gradient(150deg,#c9501f,#a92557);color:#fff;box-shadow:inset 0 4px 10px rgba(70,0,30,.45);transition-duration:.05s}
-[data-kd=b] .hk-k button.dn small{color:#fff}
-[data-kd=b] .hk-c{margin:16px 0 0}
-[data-kd=b] .hk-c .last{color:#c8356a}
-[data-kd=b] .hk-c i{background:#c8356a}
-[data-kd=b] .hk-b{padding:0 6px}
-
-/* C マークシート：1科目が縦1列。右はしの列を塗ると、用紙が左へ進む */
-[data-kd=c] .hk{--or:#e8603c;background:#fffefb;padding:22px 20px 12px;border:1px solid var(--line);box-shadow:0 24px 50px -30px rgba(60,40,20,.28)}
-[data-kd=c] .hk-a{margin:22px 0 20px}
-[data-kd=c] .hk-y{border:1px solid var(--or);color:var(--or)}
-[data-kd=c] .hk-y button{min-height:42px}
-[data-kd=c] .hk-y button+button{border-left:1px solid var(--or)}
-[data-kd=c] .hk-y button[aria-pressed=true]{background:#fdebe4;color:var(--ink)}
-[data-kd=c] .hk-y button.dn{background:var(--mk)}
-[data-kd=c] .hk-h{margin:8px 0 10px}
-[data-kd=c] .hk-k,[data-kd=c] .hk-c{display:none}
-[data-kd=c] .hk-g{--n:5;container-type:inline-size;display:block;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;border:1px solid var(--or)}
-.hk-g::-webkit-scrollbar{display:none}
-.tp{display:flex;justify-content:flex-end;min-width:100%;width:max-content;background:repeating-linear-gradient(#fff 0 47px,#fdf1ec 47px 94px)}
-.tp p{flex:1;align-self:center;padding-left:18px;font-family:var(--min);font-weight:700;font-size:1.02rem;line-height:1.9}
-.tp div{box-sizing:border-box;width:46px;width:calc((100cqw - 68px)/var(--n));border-left:1px solid #f6c9bb;text-align:center}
-.tp .now{width:68px;flex:none;border-left:1px solid var(--or);background:rgba(255,225,77,.42)}
-.tp button{display:flex;align-items:center;justify-content:center;width:100%;height:47px;font-family:var(--jp);font-size:.86rem;font-weight:500;color:var(--or)!important}
-.tp button{position:relative;z-index:0}
-.tp button::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:22px;height:33px;margin:-17px 0 0 -11px;box-sizing:border-box;border:1.2px solid var(--or);border-radius:50%;background:#fff}
-.tp button::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:23px;height:34px;margin:-17.5px 0 0 -11.5px;border-radius:50%;background:#22252b;transform:scale(0);transition:transform .14s ease-out}
-.tp .now button{font-size:1.02rem}
-.tp .now button::before{width:32px;height:38px;margin:-19px 0 0 -16px}
-.tp .now button::after{width:33px;height:39px;margin:-19.5px 0 0 -16.5px}
-.tp .on::after,.tp .dn::after{transform:none}
-.tp .on,.tp .dn{color:#fff!important}
-.tp small{display:block;height:24px;font-size:.66rem;line-height:24px;color:var(--or);background:#fff;border-top:1px solid #f6c9bb}
-.tp .now small{background:none}
+/* 数字が主役の色の面と、その下の白い操作盤。押すとボタンがくぼんで色がつく */
+.hk{overflow:hidden;overflow:clip;border-radius:28px;background:#d4482f;color:#fff;box-shadow:0 26px 50px -28px rgba(150,40,60,.6)}
+.hk::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(120% 60% at 0 0,#e5762a 0,transparent 60%),radial-gradient(90% 60% at 100% 6%,#c22f6d 0,transparent 65%),radial-gradient(90% 50% at 60% 48%,#6a45c0 0,transparent 70%)}
+.hk::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);background-size:180px 180px;mix-blend-mode:soft-light;opacity:.9;pointer-events:none}
+.hk-p{padding-top:24px}
+.hk h1,.hk-l,.hk-a{padding:0 24px}
+.hk-l,.hk-w span{color:#fff}
+.hk-a{margin:26px 0 28px}
+.hk-q{padding:18px 18px 12px;border-radius:26px 26px 0 0;background:#fff;color:var(--ink)}
+.hk-y{padding:4px;border-radius:999px;background:#f1eee6}
+.hk-y button{min-height:42px;border-radius:999px;color:var(--sub);transition:background .2s,transform .12s}
+.hk-y button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(60,40,20,.14)}
+.hk-y button.dn{transform:scale(.95)}
+.hk-h{margin:10px 6px 12px}
+.hk-k{gap:8px}
+.hk-k button{height:84px;padding-bottom:12px;border-radius:20px;background:linear-gradient(#fff,#faf8f3);box-shadow:0 0 0 1px rgba(80,60,30,.07),0 1px 1px rgba(80,60,30,.1),0 10px 18px -8px rgba(80,60,30,.3);transition:transform .28s cubic-bezier(.2,1.5,.4,1),box-shadow .2s,background .2s,color .2s}
+.hk-k small{bottom:13px}
+.hk-k button.sel{background:linear-gradient(150deg,#e5662f,#c8356a);color:#fff;box-shadow:0 10px 18px -8px rgba(200,50,90,.65)}
+.hk-k button.sel small{color:#fff}
+.hk-k button.dn{transform:scale(.93);background:linear-gradient(150deg,#c9501f,#a92557);color:#fff;box-shadow:inset 0 4px 10px rgba(70,0,30,.45);transition-duration:.05s}
+.hk-k button.dn small{color:#fff}
+.hk-c{margin:16px 0 0}
+.hk-c .last{color:#c8356a}
+.hk-c i{background:#c8356a}
+.hk-b{padding:0 6px}
 
 /* その評定で出せる入試 */
 .hr{margin-top:44px}
@@ -138,5 +88,5 @@
 .hr-o{margin-top:12px;font-family:var(--min);font-weight:700;font-size:1.18rem;line-height:1.8}
 .hk-f{margin-top:16px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-family:var(--min);font-weight:700;font-size:1.12rem;line-height:1.8;text-align:center}
 @media (prefers-reduced-motion:reduce){.hk .pop,.hk-c i{animation:none}.hk button,.hr-e button span{transition:none!important}}
-@media (min-width:760px){[data-kd=c] .hk-g{--n:10}[data-kd] .hk{margin-left:0;margin-right:0}}
-@media (max-width:359px){[data-kd=c] .hk-g{--n:4}.hk-n{font-size:6.6rem}.hk-a{gap:12px}}
+@media (min-width:760px){.hk{margin-left:0;margin-right:0}}
+@media (max-width:359px){.hk-n{font-size:6.6rem}.hk-a{gap:12px}}

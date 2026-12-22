@@ -3,7 +3,7 @@
 // 読み込み番号（KV）は、keisan.js か keisan.css を変えたら上げる。check.js・ck.js の番号は index.html から借りる。
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..'), rd = f => fs.readFileSync(path.join(R, f), 'utf8');
-const KV = 'k2', ORG = 'https://nennainyushi.com', SITE = '年内入試攻略まるごとゼミ', URL_ = '/hyotei-keisan', DATE = '2026-12-23', DJ = '2026年12月23日';
+const KV = 'k3', ORG = 'https://nennainyushi.com', SITE = '年内入試攻略まるごとゼミ', URL_ = '/hyotei-keisan', DATE = '2026-12-23', DJ = '2026年12月23日';
 const BASE = rd('joken/hyotei-35.html'), IDX = rd('index.html');
 const cut = (a, b) => { const x = BASE.indexOf(a), y = BASE.indexOf(b, x); if (x < 0 || y < 0) throw Error('部品が見つからない: ' + a); return BASE.slice(x, y + b.length); };
 const ver = f => { const m = IDX.match(new RegExp(`${f.replace(/[/.]/g, '\\$&')}\\?v=[\\w-]+`)); if (!m) throw Error('番号が見つからない: ' + f); return m[0]; };
@@ -59,17 +59,20 @@ ${cut('<header class="nzh">', '</header>')}
 
 <section class="hk" id="hk" aria-labelledby="h" data-clarity-mask="true"><div class="hk-p">
   <h1 id="h">評定平均の計算機</h1>
-  <p class="hk-l">成績表を見ながら、科目の数だけ押していく。</p>
+  <p class="hk-l">成績表を見ながら、科目の数だけ押す。</p>
   <div class="hk-a"><output class="hk-n" id="hk-n" aria-live="polite" aria-label="評定平均">3.8</output><p class="hk-w" id="hk-w"></p></div>
+  <div class="hk-q">
   <div class="hk-y" id="hk-y" role="group" aria-label="学年">${YR}</div>
-  <p class="hk-h" id="hk-h">高1は、学年末の成績表の評定を。</p>
+  <p class="hk-h" id="hk-h">学年末の評定を。途中なら最新のものを。</p>
   <div class="hk-s" id="hk-s" role="group" aria-label="教科" hidden>${SUB}</div>
   <div class="hk-k" id="hk-k" role="group" aria-label="評定を入れる">${KEY}</div>
   <div class="hk-c" id="hk-c"></div>
+  <div class="hk-g" id="hk-g" role="group" aria-label="評定をマークする"></div>
   <div class="hk-b"><button type="button" class="d" id="hk-d" hidden>1つ消す</button><button type="button" id="hk-m">教科ごとの平均も出す</button><button type="button" id="hk-r" hidden>ぜんぶ消す</button></div>
   <div class="hk-t" id="hk-t"></div>
+  </div>
 </div></section>
-<p class="small" style="margin-top:10px">入れた評定はこの端末に残るので、次に開いたときも続きから使えます。まちがえたら「1つ消す」か、丸の中の数字を押すと消えます。</p>
+<p class="small" style="margin-top:10px">入れた評定はこの端末に残るので、次に開いたときも続きから使えます。まちがえたら「1つ消す」か、入れた数字を押すと消えます。</p>
 
 <section class="hr" aria-labelledby="hr-h" data-clarity-mask="true">
   <h2 id="hr-h"><mark id="hr-n">その評定</mark>で、<br>出願できる入試。</h2>

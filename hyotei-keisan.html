@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/daigaku/daigaku.css?v=d11">
 <link rel="stylesheet" href="/hub/hub.css?v=1">
 <link rel="stylesheet" href="/nzh.css?v=6">
-<link rel="stylesheet" href="/keisan.css?v=k2">
+<link rel="stylesheet" href="/keisan.css?v=k3">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nennainyushi.com/hyotei-keisan#app","name":"評定平均の計算機","description":"高校の評定平均（全体の学習成績の状況）を計算する無料の道具です。成績表の5〜1を順に押すだけで、小数第2位を四捨五入した評定平均と、その評定で出願できる総合型選抜・学校推薦型選抜がすぐに出ます。計算のしかたと、いつまでの成績が入るかも解説。","url":"https://nennainyushi.com/hyotei-keisan","inLanguage":"ja","applicationCategory":"EducationalApplication","operatingSystem":"All","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"image":"https://nennainyushi.com/og/share/hyotei-keisan.jpg","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","@id":"https://nennainyushi.com/about#person","name":"総合型選抜9年選手","url":"https://nennainyushi.com/about"},"publisher":{"@type":"Organization","@id":"https://nennainyushi.com/#org","name":"年内入試攻略まるごとゼミ","url":"https://nennainyushi.com/"}},{"@type":"FAQPage","@id":"https://nennainyushi.com/hyotei-keisan#faq","mainEntity":[{"@type":"Question","name":"評定平均は、どうやって計算しますか？","acceptedAnswer":{"@type":"Answer","text":"高校で受けたすべての科目の評定（5〜1）を足して、評定の数で割り、小数第2位を四捨五入します。たとえば評定の合計が120、評定の数が31なら、120÷31＝3.87…で、評定平均は3.9です。"}},{"@type":"Question","name":"評定平均には、いつまでの成績が入りますか？","acceptedAnswer":{"@type":"Answer","text":"高1と高2は学年末の評定、高3は出願までに学校が出した評定が入ります。秋に出願する総合型選抜や学校推薦型選抜では、ふつう高3の1学期（前期）までです。"}},{"@type":"Question","name":"音楽や体育、家庭科も入りますか？","acceptedAnswer":{"@type":"Answer","text":"入ります。5〜1の評定がついた科目は、どれも同じ1科目として数えます。保健体育のように何年も続く科目は、学年ごとに1科目として数えます。"}},{"@type":"Question","name":"評定平均3.45は、3.5になりますか？","acceptedAnswer":{"@type":"Answer","text":"なります。小数第2位を四捨五入するので、3.45は3.5、3.44は3.4です。出願資格が3.5以上なら、3.45から届きます。"}},{"@type":"Question","name":"成績が10段階の学校は、どうしますか？","acceptedAnswer":{"@type":"Answer","text":"調査書には5段階に直した評定が書かれます。直し方は学校ごとに違うので、担任か進路の先生に「5段階だといくつですか」と聞いてから入れてください。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type": "ListItem", "position": 1,"name": "トップ", "item": "https://nennainyushi.com/"}, {"@type": "ListItem", "position": 2,"name": "総合型選抜とは", "item": "https://nennainyushi.com/sogo"}, {"@type": "ListItem", "position": 3,"name": "評定平均の計算機", "item": "https://nennainyushi.com/hyotei-keisan"}]}]}</script>
 </head>
 <body style="--c1:#ff7a59;--c2:#ffd36b;--c3:#ff6fa3;--c4:#7a8bff">
@@ -36,17 +36,20 @@
 
 <section class="hk" id="hk" aria-labelledby="h" data-clarity-mask="true"><div class="hk-p">
   <h1 id="h">評定平均の計算機</h1>
-  <p class="hk-l">成績表を見ながら、科目の数だけ押していく。</p>
+  <p class="hk-l">成績表を見ながら、科目の数だけ押す。</p>
   <div class="hk-a"><output class="hk-n" id="hk-n" aria-live="polite" aria-label="評定平均">3.8</output><p class="hk-w" id="hk-w"></p></div>
+  <div class="hk-q">
   <div class="hk-y" id="hk-y" role="group" aria-label="学年"><button type="button" data-y="1" aria-pressed="true">高1<small></small></button><button type="button" data-y="2" aria-pressed="false">高2<small></small></button><button type="button" data-y="3" aria-pressed="false">高3<small></small></button></div>
-  <p class="hk-h" id="hk-h">高1は、学年末の成績表の評定を。</p>
+  <p class="hk-h" id="hk-h">学年末の評定を。途中なら最新のものを。</p>
   <div class="hk-s" id="hk-s" role="group" aria-label="教科" hidden><button type="button" data-s="0"><span>国語</span></button><button type="button" data-s="1"><span>地歴</span></button><button type="button" data-s="2"><span>公民</span></button><button type="button" data-s="3"><span>数学</span></button><button type="button" data-s="4"><span>理科</span></button><button type="button" data-s="5"><span>保健体育</span></button><button type="button" data-s="6"><span>芸術</span></button><button type="button" data-s="7"><span>外国語</span></button><button type="button" data-s="8"><span>家庭</span></button><button type="button" data-s="9"><span>情報</span></button><button type="button" data-s="10"><span>専門など</span></button></div>
   <div class="hk-k" id="hk-k" role="group" aria-label="評定を入れる"><button type="button" data-v="5" aria-label="評定5を入れる">5<small></small></button><button type="button" data-v="4" aria-label="評定4を入れる">4<small></small></button><button type="button" data-v="3" aria-label="評定3を入れる">3<small></small></button><button type="button" data-v="2" aria-label="評定2を入れる">2<small></small></button><button type="button" data-v="1" aria-label="評定1を入れる">1<small></small></button></div>
   <div class="hk-c" id="hk-c"></div>
+  <div class="hk-g" id="hk-g" role="group" aria-label="評定をマークする"></div>
   <div class="hk-b"><button type="button" class="d" id="hk-d" hidden>1つ消す</button><button type="button" id="hk-m">教科ごとの平均も出す</button><button type="button" id="hk-r" hidden>ぜんぶ消す</button></div>
   <div class="hk-t" id="hk-t"></div>
+  </div>
 </div></section>
-<p class="small" style="margin-top:10px">入れた評定はこの端末に残るので、次に開いたときも続きから使えます。まちがえたら「1つ消す」か、丸の中の数字を押すと消えます。</p>
+<p class="small" style="margin-top:10px">入れた評定はこの端末に残るので、次に開いたときも続きから使えます。まちがえたら「1つ消す」か、入れた数字を押すと消えます。</p>
 
 <section class="hr" aria-labelledby="hr-h" data-clarity-mask="true">
   <h2 id="hr-h"><mark id="hr-n">その評定</mark>で、<br>出願できる入試。</h2>
@@ -123,7 +126,7 @@
 <footer>評定平均の計算機<br>監修｜総合型選抜9年選手<nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/shiru">はじめて</a><a href="/erabu">学部選び</a><a href="/kaku">攻略</a><a href="/fukameru">教養の扉</a><a href="/tokuten">無料特典・相談</a></nav><div class="nzf"><small>© 2026 年内入試攻略まるごとゼミ</small><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">お問い合わせ</a></div></footer>
 <script src="/daigaku/ck.js?v=ck9jtiw" defer></script>
 <script src="/daigaku/check.js?v=ck5ks" defer></script>
-<script src="/keisan.js?v=k2" defer></script>
+<script src="/keisan.js?v=k3" defer></script>
 <script src="/t.js?v=app2" defer></script>
 <script src="/tabbar.js?v=9kk5ui" defer></script>
 <script src="/kw/data.js?v=4" defer></script>

@@ -1,6 +1,8 @@
 /* 記事・学部ページの下に、トップと同じタブバーを出す（押すとトップの各タブのURLへ） */
 (function () {
-  var ls = document.createElement('script'); ls.src = '/line.js'; document.head.appendChild(ls);
+  var ls = document.createElement('script'); ls.src = '/line.js?v=pr1'; document.head.appendChild(ls);
+  // 押した手ごたえ（ボタンの厚み・沈み・黄色）。トップは index.html から読む
+  var pj = document.createElement('script'); pj.src = '/press.js?v=pr1'; document.head.appendChild(pj);
   // 期間限定（2027年3月1日まで）：今年度の受験生への授業の案内。外すときはこの1行を消す
   var kk = document.createElement('script'); kk.src = '/kk.js?v=3'; document.head.appendChild(kk);
   // 読む人のための6つの動き（章のしおり・読み終わりの次の記事・要点5枚・表紙が広がる）。トップは index.html から読む

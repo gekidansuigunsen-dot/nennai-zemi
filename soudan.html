@@ -52,6 +52,8 @@ mark{background:linear-gradient(transparent 60%,var(--mk) 60%);color:inherit}
 .k{font-family:var(--lat);font-size:.9rem;letter-spacing:.22em}
 .st h1{margin:14px 0 0;font-family:var(--min);font-weight:800;line-height:1.32;letter-spacing:.01em;font-size:clamp(1.95rem,9.4vw,3.1rem);text-shadow:0 2px 22px rgba(60,20,0,.25)}
 .st h1 span{display:inline-block;white-space:nowrap}
+/* 1行目は11文字。スマホの幅では、枠からはみ出さない大きさまで下げる */
+h1#h>span{font-size:min(1em,calc((100vw - 72px)/10.8))}
 .st h1 em{font-style:normal;display:inline-block;white-space:nowrap;background:linear-gradient(transparent 62%,rgba(255,225,90,.6) 62%)}
 .st .ld{margin-top:18px;font-size:.98rem;line-height:1.9;font-weight:500}
 .st .ld b{font-weight:900}
@@ -348,7 +350,7 @@ footer .sitelinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
   <p class="note">相談は受験指導の一環として行うもので、合格を約束するものではありません。</p>
 </main>
 <footer>40分無料のオンライン相談<br>担当｜総合型選抜9年選手<nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/shiru">はじめて</a><a href="/erabu">学部選び</a><a href="/kaku">攻略</a><a href="/fukameru">教養の扉</a><a href="/tokuten">無料特典・相談</a></nav><div class="nzf"><small>© 2026 年内入試攻略まるごとゼミ</small><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">お問い合わせ</a></div></footer>
-<script src="/t.js?v=app2" defer></script>
+<script src="/t.js?v=app3" defer></script>
 <script src="/tabbar.js?v=9kk5ui" defer></script>
 </body>
 </html>

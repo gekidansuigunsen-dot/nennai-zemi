@@ -50,6 +50,7 @@ window.NZ = [
   { p: '/giho/presentation', t: 'プレゼンの技法', h: '読み上げるだけのプレゼンをやめる。結論は最初と最後に。', m: '約6分', c: 'giho', th: 'giho-presentation', q: '読み上げるだけのプレゼンを、やめる。', tg: 'hanasu,kangaeru' },
   { p: '/giho/kincho', t: '面接前の緊張をほぐす、科学的な方法', h: '緊張は消さなくていい。本番の力に変える4つの方法。', m: '約8分', c: 'giho', th: 'giho-kincho', q: '緊張は、消さなくていい。', tg: 'hanasu,kokoro' },
   { p: '/column/doubutsu', t: '動物を食べていいのか？　動物倫理学の入門', h: 'タコの養殖禁止、ケージの卵、培養肉、実験のマウス、ペットの殺処分。シンガーの「動物の解放」から、どこまでの生きものを守るのか、自分で線を引いて考える。', m: '約20分', c: 'column', th: 'column-doubutsu', q: '「話せるか」ではなく「苦しむか」', tg: 'kangaeru,kankyo' },
+  { p: '/column/mushukyo', t: '日本人は、本当に「無宗教」なのか', h: '「宗教はない」が42％、なのに線香をあげた人は79％。初詣・お盆・クリスマスの国の「信じない宗教」を、統計と宗教学で読み解く。', m: '約18分', c: 'column', th: 'column-mushukyo', q: '信じていない。でも、している。', tg: 'sekai,kangaeru' },
   { p: '/column/kenchikuka', t: '日本の建築家　18組と62の建築を、地図つきで', h: '隈研吾、安藤忠雄、丹下健三、磯崎新、黒川紀章、原広司、SANAAなど18組を、作風の特徴とともに紹介。62の建築を写真とGoogleマップつきでたどる。', m: '約30分', c: 'column', th: 'column-kenchikuka2', q: '駅も美術館も教会も、だれかが考えた形。その人は、どんな人？', tg: 'sekai,kangaeru' },
   { p: '/column/seiyo', t: '西洋美術の歴史　古代ギリシャから印象派まで', h: 'ミロのヴィーナスからモネまで、名画21点を「だれが絵にお金を出したか」でたどる。教会、王、商人、そして写真の登場が、絵の描き方をどう変えたのか。', m: '約22分', c: 'column', th: 'column-seiyo', q: 'その絵は、だれのために描かれたのか', tg: 'kangaeru,sekai' },
   { p: '/column/kpop', t: 'K-POPは、なぜ世界で売れたのか', h: '東方神起、TWICE、BTS、BLACKPINKの売り方を、マーケティングの4つの問いで読む。「国が育てた」は半分だけ本当という話も、韓国政府の統計で確かめる。', m: '約25分', c: 'column', th: 'column-kpop', q: 'K-POPは、国が育てた？', tg: 'sekai,keizai' },

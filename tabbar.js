@@ -38,7 +38,7 @@
   nav.className = 'nz-tabbar'; nav.setAttribute('aria-label', 'メインメニュー');
   nav.innerHTML = T.map(function (t) {
     return '<a href="' + PATH[t[0]] + '"' + (t[0] === cur ? ' class="on" aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + t[2] + '</svg>' + t[1] + '</a>';
-  }).join('') + '<a class="nz-tb-ln" href="https://lin.ee/QtevyPN" data-line>LINEで3つの特典を<br>受け取る</a>';
+  }).join('') + '<a class="nz-tb-ln" href="https://lin.ee/QtevyPN" data-line>LINEで7つの特典を<br>受け取る</a>';
   document.body.appendChild(nav);
   // フッターにも同じ5つを（.nzf のすぐ上）
   var f = document.querySelector('.nzf');

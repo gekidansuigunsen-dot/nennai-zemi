@@ -93,7 +93,7 @@ const foot = (name, P, M) => `${P ? authorOf(P, M || P) : author}
 <script src="/t.js?v=app2" defer></script>
 <script src="/tabbar.js?v=9kk5ui" defer></script>
 <script src="/kw/data.js?v=4" defer></script>
-<script src="/kw/cols.js?v=48jt" defer></script>
+<script src="/kw/cols.js?v=49ks" defer></script>
 <script src="/kw/colink.js?v=9" defer></script>
 <script src="/kw/inline.js?v=5" defer></script>
 </body>
@@ -821,7 +821,7 @@ ${row('chuo-keizai', '中央大学 経済学部', '高大接続入試 資格・�
 ${['/daigaku/toyo-sougou', '/daigaku/rissho-sougou', '/daigaku/teikyo-sougou', '/daigaku/daito-sougou', '/daigaku/kanagawa-sougou', '/daigaku/chuo-sougou', '/daigaku/doshisha-sougou', '/daigaku/waseda-sils-ao'].map(p => card(p)).join('')}
 </ul></div>
 
-<p>評定に基準がある入試は、基準の高さでもさがせます → <a href="/joken/hyotei-30">評定3.0で出せる</a>・<a href="/joken/hyotei-35">評定3.5で出せる</a>・<a href="/joken/hyotei-40">評定4.0で出せる</a>総合型選抜</p>
+<p>評定に基準がある入試は、基準の高さでもさがせます → <a href="/joken/hyotei-30">評定3.0で出せる</a>・<a href="/joken/hyotei-35">評定3.5で出せる</a>・<a href="/joken/hyotei-40">評定4.0で出せる</a>総合型選抜。自分の評定平均は → <a href="/hyotei-keisan">評定平均の計算機</a></p>
 
 <div class="th"><h3>あわせて読む</h3><ul class="shelf">
 ${card('/giho/hyotei')}${card('/sogo')}${card('/suisen')}${card('/calendar')}${card('/gokui/shibou')}
@@ -2725,7 +2725,7 @@ ${HOWTO}
 <p>入試ごとの一覧は → <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a></p>
 </section>
 <section class="ch" id="c3"><p class="no"><b>03</b></p><h2>出す前に、<br>確かめること。</h2>
-<h3>1. どの期間・どの教科の評定か</h3><p>多くの入試は「全体の学習成績の状況」（全科目の平均）を使います。理系の学科では、数学や理科だけの評定を別に求めることがあります。</p>
+<h3>1. どの期間・どの教科の評定か</h3><p>多くの入試は「全体の学習成績の状況」（全科目の平均）を使います。理系の学科では、数学や理科だけの評定を別に求めることがあります。自分の数字がわからない人は → <a href="/hyotei-keisan">評定平均の計算機</a></p>
 <h3>2. ほかの出願条件</h3><p>英語資格、現役生だけ、専願（合格したら入学）など、評定のほかにも条件があります。→ <a href="/eiken">総合型選抜の英検の基準一覧</a>・<a href="/heigan">併願できる総合型選抜</a></p>
 <h3>3. 基準ぎりぎりなら</h3><p>評定は出願の条件であると同時に、書類や面接で見られることもあります。いまから上げられる分は上げておきます。→ <a href="/giho/hyotei">評定平均をザクザク稼ぐ方法</a></p>
 ${OTHER(`/joken/hyotei-${k}`)}

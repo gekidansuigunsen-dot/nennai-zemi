@@ -1,0 +1,76 @@
+/* 評定平均の計算機（/hyotei-keisan）。粒状グラデの面の上に、すりガラスの白い紙を1枚。daigaku.css に足して使う */
+.hk{position:relative;overflow:hidden;isolation:isolate;margin:12px -12px 0;padding:14px;border-radius:26px;background:var(--c1)}
+.hk::before{content:"";position:absolute;inset:-30%;z-index:-2;background:radial-gradient(circle at 20% 22%,var(--c2) 0,transparent 32%),radial-gradient(circle at 82% 24%,var(--c3) 0,transparent 34%),radial-gradient(circle at 24% 80%,var(--c4) 0,transparent 30%),radial-gradient(circle at 80% 84%,var(--c2) 0,transparent 26%)}
+.hk::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);background-size:180px 180px;mix-blend-mode:soft-light;opacity:.95;pointer-events:none}
+.hk-p{border-radius:16px;padding:20px 18px 18px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.hk h1{font-family:var(--min);font-weight:800;font-size:clamp(1.5rem,7vw,1.95rem);line-height:1.35;letter-spacing:.02em}
+.hk-l{margin-top:4px;font-size:.86rem;line-height:1.7;color:var(--sub)}
+.hk button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+/* 答え */
+.hk-a{display:flex;align-items:flex-end;gap:16px;margin-top:10px;min-height:96px}
+.hk-n{flex:none;font-family:var(--min);font-weight:800;font-size:5.6rem;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;background:linear-gradient(transparent 68%,var(--mk) 68%,var(--mk) 92%,transparent 92%);padding:0 .06em}
+.hk-w{min-width:0;padding-bottom:6px;font-size:.84rem;line-height:1.65}
+.hk-w b{display:block;font-size:.92rem}
+.hk-w span{color:var(--sub);font-variant-numeric:tabular-nums}
+/* 学年 */
+.hk-y{display:flex;gap:22px;margin-top:12px;border-bottom:1px solid var(--line)}
+.hk-y button{min-height:44px;padding:0 2px;border:0;background:none;font-family:var(--min);font-weight:700;font-size:1.08rem;color:var(--sub)}
+.hk-y button small{margin-left:5px;font-family:var(--jp);font-size:.74rem;font-weight:500}
+.hk-y button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
+.hk-h{margin-top:8px;font-size:.76rem;line-height:1.6;color:var(--sub)}
+/* 入れた評定 */
+.hk-c{display:flex;flex-wrap:wrap;align-content:flex-start;min-height:44px;margin:2px -6px 0}
+.hk-c button{min-width:32px;min-height:44px;padding:0 6px;border:0;background:none;font-family:var(--min);font-weight:700;font-size:1.3rem;line-height:1.1}
+.hk-c button small{display:block;font-family:var(--jp);font-size:.62rem;font-weight:500;color:var(--sub);white-space:nowrap}
+.hk-c .last{animation:hkin .22s ease-out}
+@keyframes hkin{from{opacity:0;transform:translateY(-8px)}}
+.hk.ex .hk-c,.hk.ex .hk-n{opacity:.5}
+/* 教科 */
+.hk-s{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:4px;border-top:1px solid var(--line);padding-top:4px}
+.hk-s[hidden]{display:none}
+.hk-s button{min-height:40px;border:0;background:none;font-size:.9rem;font-weight:500;padding:0}
+.hk-s button[aria-pressed=true]{font-weight:800}
+.hk-s button[aria-pressed=true] span{background:linear-gradient(transparent 58%,var(--mk) 58%)}
+/* 5〜1 */
+.hk-k{display:grid;grid-template-columns:repeat(6,1fr);margin-top:8px;border:1px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}
+.hk-k button{height:62px;border:0;border-left:1px solid var(--line);background:none;font-family:var(--min);font-weight:800;font-size:1.75rem;line-height:1;padding:0}
+.hk-k button:first-child{border-left:0}
+.hk-k button.d{font-family:var(--jp);font-size:.8rem;font-weight:700}
+.hk-k button:active{background:var(--mk)}
+.hk-b{display:flex;justify-content:space-between;gap:12px;margin-top:4px}
+.hk-b button{min-height:44px;border:0;background:none;padding:0;font-size:.82rem;text-decoration:underline;text-underline-offset:4px}
+.hk-t{margin-top:4px}
+.hk-t p{font-size:.8rem;color:var(--sub)}
+.hk-t dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:0 16px;border-top:1px solid var(--line)}
+.hk-t dl div{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+.hk-t dt{font-size:.8rem}
+.hk-t dd{font-family:var(--min);font-weight:800;font-size:1.1rem}
+@media (hover:hover){.hk-k button:hover{background:#fff6cc}.hk-row:hover b{text-decoration:underline}}
+.hk button:focus-visible,.hr button:focus-visible,.hr select:focus-visible{outline:3px solid var(--c1);outline-offset:-3px;border-radius:8px}
+
+/* その評定で出せる入試 */
+.hr{margin-top:44px}
+.hr>h2{font-family:var(--min);font-weight:800;font-size:clamp(1.45rem,6.4vw,1.8rem);line-height:1.5;letter-spacing:.02em}
+.hr>h2 i{font-style:normal}
+.hr-e{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin-top:8px;font-size:.92rem}
+.hr-e>span{font-size:.8rem;color:var(--sub)}
+.hr-e button{min-height:44px;border:0;background:none;font:inherit;color:inherit;padding:0;cursor:pointer}
+.hr-e button[aria-pressed=true]{font-weight:800}
+.hr-e button[aria-pressed=true] span{background:linear-gradient(transparent 58%,var(--mk) 58%)}
+.hr h3{margin-top:26px;font-size:.95rem;font-weight:700;line-height:1.6;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.hr h3 b{font-family:var(--min);font-size:1.7rem;font-weight:800;margin:0 .12em}
+.hk-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;line-height:1.55}
+.hk-row b{display:block;font-family:var(--min);font-weight:800;font-size:1.08rem}
+.hk-row small{display:block;font-size:.78rem;color:var(--sub)}
+.hk-row em{font-style:normal;font-weight:700;font-size:.86rem;text-align:right;max-width:9.5em}
+.hk-row em small{font-weight:500}
+.hr-m{display:block;width:100%;min-height:48px;margin-top:10px;border:1px solid var(--ink);border-radius:999px;background:none;font:inherit;font-weight:700;font-size:.9rem;color:inherit;cursor:pointer}
+.hr-x{margin-top:16px;font-size:.92rem;line-height:1.85}
+.hr-g{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:1rem;line-height:1.9}
+.hr-g select{-webkit-appearance:none;appearance:none;font:inherit;font-size:16px;font-weight:800;color:inherit;padding:8px 30px 8px 14px;border:1px solid var(--ink);border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2314171d' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center}
+.hr-o{margin-top:12px;font-family:var(--min);font-weight:700;font-size:1.18rem;line-height:1.8}
+.hk-f{margin-top:16px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-family:var(--min);font-weight:700;font-size:1.12rem;line-height:1.8;text-align:center}
+@media (prefers-reduced-motion:reduce){.hk-c .last{animation:none}}
+@media (min-width:760px){.hk-p{padding:28px 30px 22px}}
+.hk-y button{white-space:nowrap}
+@media (max-width:359px){.hk-n{font-size:4.2rem}.hk-w{font-size:.76rem}.hk-w b{font-size:.82rem}.hk-y{gap:14px}.hk-y button small{margin-left:3px}}

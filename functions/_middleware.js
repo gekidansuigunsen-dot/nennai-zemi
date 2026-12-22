@@ -7,6 +7,32 @@ const CANONICAL = 'nennainyushi.com';
 const FROM = new Set(['nennai-zemi.pages.dev', 'www.nennainyushi.com']);
 const SITE = '年内入試攻略まるごとゼミ';
 const FAC = new Set(['hou', 'keizai', 'keiei', 'shakai', 'shinri', 'kyoiku', 'kokusai', 'fukushi', 'ds', 'design', 'hoiku', 'kango', 'kenchiku', 'yakugaku']);
+// 厳選して消した「教養の扉」の記事 → 近い内容のページ（本番の WordPress はテーマの inc/router.php にも同じ表がある）
+const GONE = {
+  '/column/shippaigaku': '/gakubu/keiei',
+  '/column/shikei': '/gakubu/hou',
+  '/column/kaigo': '/jiji/jinko',
+  '/column/bukatsu': '/column/atarashii',
+  '/column/anrakushi': '/gakubu/kango',
+  '/column/taisei': '/gakubu/yakugaku',
+  '/column/kodokushi': '/jiji/jinko',
+  '/column/soukan': '/giho/logic',
+  '/column/tasuketsu': '/jiji/senkyo',
+  '/column/doseikon': '/jiji/gender',
+  '/column/kanko-kogai': '/gakubu/kanko',
+  '/column/genome': '/column/doubutsu',
+  '/column/honyaku': '/gakubu/gaikokugo',
+  '/column/washoku': '/gakubu/eiyo',
+  '/column/heikin': '/gakubu/ds',
+  '/column/ai-chosakuken': '/jiji/ai',
+  '/column/minamata': '/gakubu/kankyo',
+  '/column/kunshuron': '/gakubu/seiji',
+  '/column/hogen': '/gakubu/bun',
+  '/column/kankei-jinko': '/gakubu/seisaku',
+  '/column/cool-japan': '/gakubu/kokusai',
+  '/column/okane': '/gakubu/keizai',
+  '/column/food-loss': '/gakubu/nogaku',
+};
 const TABS = {
   '/shiru': ['はじめて（総合型選抜のしくみ・日程・倍率・時事）', '総合型選抜・学校推薦型選抜のしくみ、年内入試の日程、倍率、出願の条件、面接で聞かれる時事。受験生がまず知っておくことをまとめました。'],
   '/erabu': ['学部選び（学部診断・〇〇学部って何するところ？・大学をさがす）', '16問の学部診断、26学部の総合型選抜の攻略法、100を超える大学の出願資格。志望学部と志望校を選ぶための入口です。'],
@@ -38,6 +64,12 @@ export async function onRequest(context) {
     return Response.redirect(url.toString(), 301);
   }
   const path = url.pathname;
+  // 消した記事は近い内容のページへ
+  const g = GONE[path.replace(/(\.html|\/)$/, '')];
+  if (g) {
+    url.pathname = g;
+    return Response.redirect(url.toString(), 301);
+  }
   // 学部ページの旧URL
   const m = path.match(/^\/([a-z]+)(?:\.html|\/)?$/);
   if (m && FAC.has(m[1])) {

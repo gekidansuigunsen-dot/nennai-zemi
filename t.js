@@ -1,7 +1,8 @@
 /* アクセス計測（Cookieなし・個人を特定する情報なし）
    記録するもの：見たページ（URLと見出し）、来た元のサイト名、スマホかPCか、画面に表示していた秒数、
    ホーム画面のアプリから開いたか、この端末で前にも来たことがあるか（端末に残すのは番号ではなく「来た」印だけ）、
-   LINE・相談ボタンや「次に読むなら」などサイト内の案内リンクを押したこと、トップで開いたタブ。
+   LINE・相談ボタンや「次に読むなら」などサイト内の案内リンクを押したこと、トップで開いたタブ、
+   無料相談の予約が終わったこと（入力した名前やメールアドレスは記録しない）。
    タブごとのランダムな番号はタブを閉じると消える。 */
 (function () {
   try { if (localStorage.getItem('nz_notrack') === '1') return; } catch (e) {}
@@ -58,8 +59,10 @@
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '', kind = '', target = '';
-    if (/(^|\/\/)(lin\.ee|line\.me)\//.test(href)) {
-      kind = (a.closest('#soudan,#tk3') || /申し込|相談/.test(a.textContent)) ? 'zoom' : 'line';
+    var sd = /^(https:\/\/nennainyushi\.com)?\/soudan([?#]|$)/.test(href);
+    if (sd || /(^|\/\/)(lin\.ee|line\.me)\//.test(href)) {
+      // 相談ページ（/soudan）へのボタンも「相談」に数える
+      kind = (sd || a.closest('#soudan,#tk3') || /申し込|相談/.test(a.textContent)) ? 'zoom' : 'line';
       // トップはどこも「/」なので、押した場所（タブ・プロフィール）を残す
       target = a.closest('#profile') ? 'profile' : a.closest('.nz-lc') ? 'lead' : a.closest('.pcs') ? 'side' : TOPTAB(a);
     } else {
@@ -80,6 +83,11 @@
     }
     send({ t: 'c', id: id, sid: sid, p: APP ? '/' : location.pathname, k: kind, g: target.slice(0, 200) }, true);
   }, true);
+
+  // 無料相談の予約が終わったとき（soudan.html から呼ばれる）。サーバーが受け取れる種類のうち「tab」を借りて、行き先 soudan-booked で残す
+  window.nzTrack = function (name) {
+    if (name === 'soudan_booked') send({ t: 'c', id: id, sid: sid, p: location.pathname, k: 'tab', g: 'soudan-booked' }, true);
+  };
 
   // トップ（アプリ型）で開かれたタブ。タブを替えてもページは読み込み直さないので、ここで数える
   var panes = document.querySelectorAll('.pane[data-tab]');

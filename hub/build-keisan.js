@@ -69,7 +69,7 @@ ${cut('<header class="nzh">', '</header>')}
   <div class="hk-b"><button type="button" class="d" id="hk-d" hidden>1つ消す</button><button type="button" id="hk-m">教科ごとの平均も出す</button><button type="button" id="hk-r" hidden>ぜんぶ消す</button></div>
   <div class="hk-t" id="hk-t"></div>
 </div></section>
-<p class="small" style="margin-top:10px">入れた評定はこの端末に残るので、次に開いたときも続きから使えます。数字をまちがえたら、その数字を押すと消えます。</p>
+<p class="small" style="margin-top:10px">入れた評定はこの端末に残るので、次に開いたときも続きから使えます。まちがえたら「1つ消す」か、丸の中の数字を押すと消えます。</p>
 
 <section class="hr" aria-labelledby="hr-h" data-clarity-mask="true">
   <h2 id="hr-h"><mark id="hr-n">その評定</mark>で、<br>出願できる入試。</h2>

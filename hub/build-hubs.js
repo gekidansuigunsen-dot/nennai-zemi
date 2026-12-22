@@ -93,7 +93,7 @@ const foot = (name, P, M) => `${P ? authorOf(P, M || P) : author}
 <script src="/t.js?v=app2" defer></script>
 <script src="/tabbar.js?v=9kk5ui" defer></script>
 <script src="/kw/data.js?v=4" defer></script>
-<script src="/kw/cols.js?v=48os" defer></script>
+<script src="/kw/cols.js?v=49os" defer></script>
 <script src="/kw/colink.js?v=9" defer></script>
 <script src="/kw/inline.js?v=5" defer></script>
 </body>
@@ -1328,7 +1328,7 @@ const SRC_O = [
     desc: '総合型選抜の倍率を、大学が公表している入試結果だけで一覧に。東洋・帝京・武蔵野・中央・青山学院・立正・立教・慶應・早稲田・ICU・国際教養大学など。倍率の3つの数え方、倍率が低い＝受かりやすいではない理由、倍率のほかに見るべき数字をまとめました。',
     kicker: '倍率と入試結果', sub: '公式の入試結果で見る倍率と、「受かりやすい入試」の見つけ方', theme: '#0f6fde', colors: ['#0f6fde', '#ffcf3f', '#ff5c8a', '#7ee0c0'],
     about: ['総合型選抜', '倍率', '入試結果'],
-    lead: '「総合型選抜で、受かりやすい大学はどこ？」。答えを探す前に、<mark>倍率の数字が何を数えているのか</mark>を知っておく必要があります。大学が公表している入試結果だけを使って、倍率を並べ、読み方をまとめました。順位はつけていません。',
+    lead: '「総合型選抜で、受かりやすい大学はどこ？」。答えを探す前に、<mark>倍率の数字が何を数えているのか</mark>を知っておく必要があります。大学が公表している入試結果だけを使って、倍率を並べ、読み方をまとめました。順位はつけていません。全体の傾向は<a href="/jittai#bairitsu">年内入試の実態調査</a>にまとめています。',
     sum: ['総合型選抜の倍率は、<b>同じ大学でも学科で1倍台から10倍以上</b>まで開く（帝京大学は2026年度、1.3倍〜16.6倍）。',
       '倍率の出し方は<b>3通り</b>。志願者÷合格者、受験者÷合格者（実質倍率）、志願者÷募集人員。国際教養大学は同じ年で<b>8.2倍とも14.3倍とも</b>書ける。',
       '<b>倍率が低い＝受かりやすい、ではない</b>。出願条件を満たした人だけで競う入試や、合格者を出さない学科もある。',
@@ -2291,7 +2291,7 @@ ${SHELF('あわせて読む', ['/daigaku/waseda-sps', '/daigaku/tokai-suisen', '
     ['nara-wu-sougou', '奈良女子大学 理・生活環境・工学部', '学校推薦型選抜（共通テストあり）', '12月16日〜23日', '生活環境は面接 1月31日、発表 2月5日', '校長の推薦'],
     ['obirin-sougou', '桜美林大学', '総合型選抜 第4回（総合評価方式・探究入試 ディスカバ！育成型）', '12月22日〜2月18日', '試験 3月10日、発表 3月15日', '評定の基準なし'],
     ['kokushikan-sougou', '国士舘大学 政経・理工・法・文・21世紀アジア学部', 'AO選抜Ⅲ期', '1月5日〜13日', '試験 1月31日、発表 2月12日', '国士舘が第一志望'],
-    ['ycu-sougou', '横浜市立大学 国際教養・国際商・理学部', '公募制学校推薦型選抜（共通テストあり）', '1月5日〜22日（必着）', '発表 2月10日', '校長の推薦、第1志望'],
+    ['ycu-sougou', '横浜市立大学 国際教養・国際商・理・データサイエンス学部', '公募制学校推薦型選抜（共通テストあり）', '1月5日〜22日（必着）', '発表 2月10日', '校長の推薦、第1志望'],
     ['keio-tsushin', '慶應義塾大学 通信教育課程（4月入学）', '書類選考（志望理由書・書評）', '1月13日〜2月1日', '結果 3月中旬', '試験・面接なし'],
     ['okayama-suisen', '岡山大学 経済学部', '学校推薦型選抜Ⅱ（共通テストあり）', '1月18日〜22日（必着）', '面接 1月30日、発表 2月10日', '評定4.3以上、合格したら入学'],
     ['hyogo-suisen', '兵庫県立大学 工学部', '学校推薦型選抜（1月出願、共通テストあり）', 'ネット登録 1月18日〜22日', '面接 2月9日、発表 2月10日', '校長の推薦、合格したら入学'],
@@ -2601,7 +2601,7 @@ ${SHELF('あわせて読む', ['/sogo', '/calendar', '/heigan', '/hyotei-nashi',
   const cut = (t, n = 40) => { t = String(t || ''); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
   const fx = v => v === '記載なし' ? '要項で確認' : v;
   const val = (x) => x ? esc(fx(x[0])) : '<span style="color:#888">—</span>';
-  const pick = (rs, k) => { const v = [...new Set(rs.filter(r => r[k]).map(r => fx(r[k][0])))]; return v.length ? esc(cut(v.slice(0, 2).join('／') + (v.length > 2 ? ' ほか' : ''), 34)) : '<span style="color:#888">—</span>'; };
+  const pick = (rs, k) => { const v = [...new Set(rs.filter(r => r[k]).map(r => fx(r[k][0])))]; return v.length ? esc(cut(v.slice(0, 2).join('／') + (v.length > 2 ? ' ほか' : ''), 44)) : '<span style="color:#888">—</span>'; };
   const DATE = '2026-12-17';
   const NOTE = '一覧の事実は、このサイトの大学別ページで各大学の公式の入学試験要項・入試サイトから確かめたものです（出典は各大学のページに載せています）。要項が読めなかった項目は一覧に入れていません。このページは受験指導のためにまとめたもので、大学の公式の資料ではありません。出願の前には、必ずその年度の募集要項を確認してください。';
   const BASE = { kicker: '条件でさがす', theme: '#4f6bff', colors: ['#4f6bff', '#ffd36b', '#ff7aa8', '#8ff0d4'], date: DATE, parent: PAR, og: OGJ, gift: '志望校 志望学部 入試の名前', src: [], note: NOTE };
@@ -3631,6 +3631,134 @@ ${SHELF('あわせて読む', ['/henko-2028', '/daigaku/kobe-suisen', '/kokurits
         ['神戸大学「令和10年度（令和9年度実施）神戸大学入学者選抜入試方法等の変更について」（2026年10月8日更新）', U.kobe],
         ['同上（PDF）', U.kobePdf]] }));
   }
+}
+
+/* ================= 年内入試の実態調査（2026-12-23）： /jittai =================
+   数字は全部 hub/jittai.json から出す（python3 .github/scripts/jittai.py で作り直す）。毎年この URL のまま更新する。 */
+{
+  const J = JSON.parse(fs.readFileSync(path.join(__dirname, 'jittai.json'), 'utf8'));
+  const YEAR = '2027', DATE = '2026-12-23', AT = '2026年12月';
+  const pc = ([n, of]) => Math.round(n / of * 100) + '%';
+  const num = n => n.toLocaleString('en-US');
+  // 列が短い表なので、スマホでも縦に積まずに3列のまま見せる
+  const T3 = (cols, rows) => TBL(cols, rows).replace('class="stk"', 'class="jtb"');
+  const BIG = (v, unit, cap) => `<p class="jt"><b>${v}<small>${unit}</small></b><span>${cap}</span></p>`;
+  const SPLIT = (d, h) => T3(['', h, '割合'], [['', '国公立', `${d.pub[1]}大学中 ${d.pub[0]}大学`, pc(d.pub)], ['', '私立', `${d.pri[1]}大学中 ${d.pri[0]}大学`, pc(d.pri)]]);
+  const LIST = (d, t) => `<div class="faq jl"><details><summary>${t}<span style="white-space:nowrap">（${d.list.length}大学）</span></summary><p>${d.list.map(([s, n]) => `<a href="/daigaku/${s}">${n}</a>`).join('')}</p></details></div>`;
+  // 前の年との比較の表。年度がそろっていれば見出しに、混ざっていれば数字の横に書く
+  const MOVE = rs => {
+    const y = rs[0].y, same = rs.every(r => r.y === y);
+    return T3(['入試・学科', same ? `${y - 1}年度` : '前の年', same ? `${y}年度` : '新しい年'], rs.map(r => [r.s, `${r.u} ${r.n}`, `${r.q.toFixed(1)}倍`, `${r.r.toFixed(1)}倍${same ? '' : `（${r.y}年度）`}`]));
+  };
+  const { hyotei: H1, hyotei_low: HL, kyotsu: KT, heigan: HG, eiken2: E2, eiken1: E1, mensetsu: MS, mensetsu_dake: MD, shoron_nashi: SN, bairitsu: BR, nenhi: NH, all: ALL } = J;
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  const lowPub = [HL.pub[2] + HL.pub[3], sum(HL.pub)], lowPri = [HL.pri[2] + HL.pri[3], sum(HL.pri)];
+  const under3 = [BR.bands[0] + BR.bands[1], BR.n];
+  const URL_ = B + '/jittai', NAME_ = `年内入試の実態調査 ${YEAR}`;
+  const css = `<style>.jt{margin:26px 0 20px;line-height:1.5}.jt b{display:block;font-family:var(--min);font-weight:800;font-size:clamp(4rem,21vw,6.2rem);line-height:1.05;letter-spacing:-.02em;font-variant-numeric:lining-nums}.jt b small{font-size:.3em;letter-spacing:0;margin-left:.12em}.jt span{display:block;margin-top:8px;font-size:.92rem;font-weight:700;line-height:1.75}.jtb th,.jtb td{white-space:normal}.jtb tbody th{min-width:0}.page .ch .jl+.jl{margin-top:0}.jl{margin-top:20px}.jl summary::before{display:none}.ch p+.th{margin-top:28px}.jl details p{line-height:1.6}.jl p a{display:inline-block;margin:0 14px 0 0;padding:6px 0}.jq{margin-top:16px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);line-height:1.9;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}</style>`;
+  const FAQ = [
+    ['総合型選抜で、評定平均の条件がない大学はどのくらいありますか？', `このサイトが評定の基準を確かめられた${H1.of}大学のうち、${H1.n}大学（${pc([H1.n, H1.of])}）に、評定の条件なしで出せる総合型選抜・推薦がありました。国公立は${H1.pub[1]}大学中${H1.pub[0]}大学、私立は${H1.pri[1]}大学中${H1.pri[0]}大学です（${AT}時点）。`],
+    ['国公立の総合型選抜・推薦は、共通テストが必要ですか？', `いらない入試もあります。調べた国公立${KT.of}大学のうち、少なくとも${KT.n}大学に、共通テストを受けずに合否が決まる総合型選抜・推薦がありました。同じ大学でも、学部や方式によって必要なことがあります。`],
+    ['国公立の総合型選抜は、他大学と併願できますか？', `併願の扱いを確かめられた国公立${HG.pub[1]}大学では、「他大学と併願できる」と書いた総合型選抜・推薦は見つかりませんでした。私立は${HG.pri[1]}大学中${HG.pri[0]}大学にありました。`],
+    ['総合型選抜の倍率は、平均でどのくらいですか？', `大学全体の倍率を確かめられた${BR.univ}大学・${BR.n}入試では、真ん中の値（中央値）が${BR.med}倍でした。国公立は${BR.pub.toFixed(1)}倍、私立は${BR.pri.toFixed(1)}倍です。多くは2026年度入試の結果です。`],
+    ['この調査の数字は、レポートや記事に使ってもいいですか？', `使えます。出典として「総合型選抜9年選手『${NAME_}』」とURL（${URL_}）を書いてください。事前の連絡はいりません。`],
+  ];
+  PAGE4({ url: '/jittai', H: `${NAME_}｜評定・共通テスト・併願・倍率を${ALL.univ}大学で数えた`, card: NAME_, crumb: '年内入試の実態調査',
+    desc: `総合型選抜・学校推薦型選抜を${ALL.univ}大学（国公立${ALL.pub}・私立${ALL.pri}）で数えた独自調査。評定の条件がない入試がある大学は${pc([H1.n, H1.of])}、共通テストなしで受けられる国公立は${KT.of}大学中${KT.n}大学、倍率の中央値は${BR.med}倍。`,
+    kicker: '独自調査', sub: `${ALL.univ}大学の要項を読んで、数えた。`, theme: '#4b3bd6', colors: ['#6a4dff', '#ff8f73', '#4fc3ff', '#ffd9a8'],
+    date: DATE, yr: `${YEAR}年度入試・${AT}時点`, mext: false, og: '/og/share/jittai.jpg',
+    about: ['総合型選抜', '学校推薦型選抜', '入学者選抜', '倍率'],
+    lead: `「総合型は評定がないと無理」「国公立は共通テストがいる」。よく聞く話は、どこまで本当なのか。このサイトの大学別ページで調べた<b>${ALL.univ}大学（国公立${ALL.pub}・私立${ALL.pri}）</b>の総合型選抜・学校推薦型選抜を、ひとつずつ数えました。`,
+    sum: [
+      `評定の条件なしで出せる入試がある大学は、<mark>${H1.of}大学中${H1.n}大学（${pc([H1.n, H1.of])}）</mark>。`,
+      `国公立でも、<mark>${KT.of}大学中 少なくとも${KT.n}大学</mark>に、共通テストなしで受けられる入試がある。`,
+      `他大学と併願できる入試は、私立では${HG.pri[1]}大学中${HG.pri[0]}大学。<mark>国公立では見つからなかった</mark>。`,
+      `倍率の真ん中の値は<mark>${BR.med}倍</mark>。${BR.n}入試のうち${under3[0]}が3倍未満。`,
+    ],
+    toc: [['hyotei', '評定'], ['kyotsu', '共通テスト'], ['heigan', '併願'], ['eiken', '英語の検定'], ['senko', '面接と小論文'], ['bairitsu', '倍率'], ['zennen', '前の年との比較'], ['shirabe', '調べ方と、数字の限界'], ['inyo', '引用するときは'], ['faq', 'よくある質問']],
+    body: `${css}
+<section class="ch" id="hyotei">${NO('01', '')}<h2>評定がなくても、出せる大学は？</h2>
+${BIG(H1.n, '大学', `評定の基準を確かめられた${H1.of}大学のうち、条件なしで出せる入試がある大学（${pc([H1.n, H1.of])}）`)}
+<p>約半分の大学に、評定平均の数字を条件にしない総合型選抜・推薦があります。ただし、<mark>国公立と私立で大きく違います</mark>。</p>
+${SPLIT(H1, '評定の条件なしの入試がある')}
+<p>評定の基準がある大学で、その中のいちばん低い基準を見ると、国公立は${lowPub[1]}大学中${lowPub[0]}大学が<b>3.8以上</b>。私立で3.8以上は${lowPri[1]}大学中${lowPri[0]}大学だけです。国公立を考えるなら、評定は早くから上げておくほうがいい、ということになります。</p>
+${LIST(H1, '評定の条件なしの入試がある大学')}
+<p>くわしくは → <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a></p>
+</section>
+
+<section class="ch" id="kyotsu">${NO('02', '')}<h2>国公立は、共通テストがいる？</h2>
+${BIG(KT.n, '大学', `調べた国公立${KT.of}大学のうち、共通テストなしで受けられる入試がある大学（少なくとも・${pc([KT.n, KT.of])}）`)}
+<p>国公立の総合型選抜・推薦は、共通テストを受けないと出せないと思われがちです。数えてみると、<mark>ほとんどの国公立に、共通テストを使わない入試が最低ひとつありました</mark>。</p>
+<p>ただし「その大学のどの学部でも、いらない」という意味ではありません。医学部や一部の学科だけ共通テストを課す大学は多くあります。志望する学部の要項で確かめてください。</p>
+${LIST(KT, '共通テストなしの入試がある国公立')}
+<p>くわしくは → <a href="/kyotsu-suisen">共通テストを使う推薦・総合型</a></p>
+</section>
+
+<section class="ch" id="heigan">${NO('03', '')}<h2>総合型は、1校しか受けられない？</h2>
+${BIG(HG.pri[0], '大学', `併願の扱いを確かめられた私立${HG.pri[1]}大学のうち、他大学と併願できる入試がある大学（${pc(HG.pri)}）`)}
+<p>私立は、半分以上の大学に併願できる入試がありました。一方で<mark>国公立は、確かめられた${HG.pub[1]}大学で、ひとつも見つかりませんでした</mark>。国公立は「合格したら入学する」約束で出す入試が基本です。</p>
+${LIST(HG, '他大学と併願できる入試がある大学')}
+<p>くわしくは → <a href="/heigan">併願できる総合型選抜</a></p>
+</section>
+
+<section class="ch" id="eiken">${NO('04', '')}<h2>英検は、何級あればいい？</h2>
+${BIG(E2.n, '大学', '英検2級か、それより低い基準で出せる入試がある大学')}
+<p>英語の検定を出願の条件にする入試のうち、2級以下で届くものがある大学です（準2級や、2級に近いCSEスコアの基準も含みます）。国公立が${E2.pub[0]}、私立が${E2.pri[0]}でした。</p>
+<p>準1級が基準の入試がある大学は<b>${E1.n}大学</b>。<mark>準1級がないと何も出せない、というわけではありません</mark>。そもそも英語の検定を条件にしない入試もあります。</p>
+${LIST(E2, '英検2級以下の基準の入試がある大学')}
+${LIST(E1, '準1級の基準の入試がある大学')}
+<p>くわしくは → <a href="/eiken">総合型選抜の英検の基準一覧</a></p>
+</section>
+
+<section class="ch" id="senko">${NO('05', '')}<h2>面接は、どこでもある？</h2>
+${BIG(pc([MS.n, MS.of]).replace('%', ''), '%', `選考方法を確かめられた${MS.of}大学のうち、面接のある入試がある大学（${MS.n}大学）`)}
+<p>面接は、ほとんどの大学で避けて通れません。<mark>どこを受けるにしても、面接の準備はむだになりません</mark>。</p>
+<p>反対に、選考の全部を確かめられた${SN.of}大学のうち<b>${SN.n}大学</b>には、小論文も事前課題もない入試がありました。当日の試験が面接だけの入試がある大学は<b>${MD.n}大学</b>です。</p>
+${LIST(SN, '小論文も事前課題もない入試がある大学')}
+${LIST(MD, '当日の試験が面接だけの入試がある大学')}
+<p>くわしくは → <a href="/joken/shoronbun-nashi">小論文なしの総合型選抜</a>・<a href="/joken/mensetsu-dake">面接だけの総合型選抜</a></p>
+</section>
+
+<section class="ch" id="bairitsu">${NO('06', '')}<h2>倍率は、どのくらい？</h2>
+${BIG(BR.med, '倍', `${BR.univ}大学・${BR.n}入試の、大学全体の倍率の真ん中の値（中央値）`)}
+<p>${BR.n}の入試を倍率の低い順に並べたとき、ちょうど真ん中が${BR.med}倍でした。国公立は<b>${BR.pub.toFixed(1)}倍</b>（${BR.npub}入試）、私立は<b>${BR.pri.toFixed(1)}倍</b>（${BR.npri}入試）です。</p>
+${T3(['倍率', '入試の数', '割合'], ['2倍未満', '2倍台', '3倍台', '4倍以上'].map((t, i) => ['', t, `${BR.bands[i]}入試`, pc([BR.bands[i], BR.n])]))}
+<p><mark>${BR.n}のうち${under3[0]}が3倍未満</mark>です。ただ、倍率が低い入試は、評定や活動の条件が厳しくて出せる人が少ないこともあります。倍率だけで「受かりやすい」とは言えません。</p>
+<p>ひとつずつの倍率は → <a href="/bairitsu">総合型選抜の倍率一覧</a></p>
+</section>
+
+<section class="ch" id="zennen">${NO('07', '')}<h2>前の年より、難しくなった？</h2>
+${BIG(NH.up, '入試', `前の年と比べられた${NH.n}の入試・学科のうち、倍率が上がった数（${pc([NH.up, NH.n])}）`)}
+<p>下がったのは${NH.down}、同じだったのは${NH.same}。<mark>上がったところのほうが多い</mark>結果です。ただし、2年分の人数が公式に出ていて、両方の年とも50人以上が受けた入試・学科に限った数字で、大学も${NH.by.length}校にかたよっています。</p>
+<div class="th"><h3>上がり方が大きかった入試・学科</h3>${MOVE(NH.tup.slice(0, 6))}</div>
+<div class="th"><h3>下がり方が大きかった入試・学科</h3>${MOVE(NH.tdn.slice(0, 6))}</div>
+<p>大きく動いた入試は、次の年に反対へ動くこともあります。前の年の倍率を見て志望校を決めるのは、おすすめしません。</p>
+<div class="faq jl"><details><summary>大学ごとの内訳（${NH.by.length}大学）</summary>${T3(['大学', '比べた数', '上がった', '下がった', '同じ'], NH.by.map(([u, n, a, b]) => ['', u, String(n), String(a), String(b), String(n - a - b)]))}</details></div>
+</section>
+
+<section class="ch" id="shirabe">${NO('08', '')}<h2>どうやって数えた？</h2>
+<ul class="pts">
+<li><b>数えた大学</b>：このサイトに大学別ページがある${ALL.univ}大学（国公立${ALL.pub}・私立${ALL.pri}）。日本の全部の大学ではありません。</li>
+<li><b>もとの資料</b>：各大学が公開している2027年度入試の募集要項と、入試結果。${AT}までに確かめた内容です。</li>
+<li><b>数え方</b>：学部ごとにページが分かれている大学も、1大学として数えました。条件に合う入試が大学の中にひとつでもあれば「ある」としています。</li>
+<li><b>わからない大学</b>：要項で確かめられなかった大学は、その項目の分母から外しました。項目ごとに分母が違うのは、このためです。</li>
+<li><b>「少なくとも」</b>：載っていない大学に「ない」とは言えません。まだ確かめていない学部や方式があるからです。</li>
+<li><b>倍率</b>：多くは2026年度入試の結果で、一部は2027年度入試です。志願者÷合格者と、受験者÷合格者の両方が混ざっています（大学が公表している人数に合わせたため）。</li>
+</ul>
+<p>間違いを見つけたら、<a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">LINE</a>で教えてください。確かめて直します。</p>
+</section>
+
+<section class="ch" id="inyo">${NO('09', '')}<h2>数字を使いたい人へ</h2>
+<p>レポート、記事、SNS、授業の資料に、このページの数字を使えます。事前の連絡はいりません。出典に、次の一文を入れてください。</p>
+<p class="jq">総合型選抜9年選手「${NAME_}」（年内入試攻略まるごとゼミ、${AT}）${URL_}</p>
+<p>章ごとのURLもあります。たとえば倍率の章は <b>nennainyushi.com/jittai#bairitsu</b> です。数字は毎年この場所で更新するので、年度と時点も一緒に書くと正確です。</p>
+${SHELF('あわせて読む', ['/bairitsu', '/hyotei-nashi', '/heigan', '/eiken', '/henko-2028'])}
+</section>`,
+    FAQ, gift: '志望校の総合型選抜',
+    src: [], note: '' });
+  // 出典は大学別ページに1校ずつある。ここには共通の決まり（文科省の実施要項）だけを置く
+  out['jittai.html'] = out['jittai.html'].replace(/<section class="srcs"[\s\S]*?<\/section>/, SRCS([], `それぞれの大学の募集要項・入試結果へのリンクは、大学別ページのいちばん下にあります。このページの数字は、その内容をこのサイトが数えたものです（${AT}時点）。大学の公式の集計ではありません。出願の前には、必ずその年度の募集要項を確認してください。`))
+    .replace('"@graph":[', '"@graph":[' + JSON.stringify({ '@type': 'Dataset', '@id': URL_ + '#data', name: NAME_, description: `総合型選抜・学校推薦型選抜の評定の条件、共通テストの有無、併願、英語の検定、選考方法、倍率を、国公立${ALL.pub}・私立${ALL.pri}の計${ALL.univ}大学の公式資料から数えた調査。${AT}時点。`, url: URL_, inLanguage: 'ja', creator: AUTHOR, publisher: PUB, datePublished: DATE, dateModified: DATE, isAccessibleForFree: true, spatialCoverage: '日本', variableMeasured: ['評定平均の条件がない入試がある大学の数', '共通テストなしで受けられる入試がある国公立大学の数', '他大学と併願できる入試がある大学の数', '英語の検定の基準', '面接・小論文の有無', '倍率の中央値', '倍率の前年比較'] }) + ',');
 }
 
 for (const [f, html] of Object.entries(out)) { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), html); }

@@ -1514,7 +1514,7 @@ ${TBL(['見る数字', 'わかること', '例（大学の公表した数字か�
 <h3>3. 回数を増やす</h3>
 <p>併願できる入試や、帝京大学のように1年に何度も出せる入試を組み合わせると、1回あたりの倍率より合格の機会が増えます。→ <a href="/heigan">併願できる総合型選抜</a></p>
 <p>合格率の高い入試の例と、受かりやすい入試の5つの条件は → <a href="/ukariyasui">総合型選抜で受かりやすい大学は？</a></p>
-${SHELF('あわせて読む', ['/ukariyasui', '/heigan', '/hyotei-nashi', '/eiken', '/ochitara'])}
+${SHELF('あわせて読む', ['/nanido', '/ukariyasui', '/heigan', '/hyotei-nashi', '/eiken', '/ochitara'])}
 </section>`,
     FAQ, gift: '帝京 経済学部 総合型', src: SRC_B, mod: '2026-12-23' });
 }
@@ -1961,7 +1961,7 @@ ${TBL(['条件', 'なぜ受かりやすいか', '例（要項・入試結果か�
 <p>募集人員、評定や資格の条件、専願か併願か、何で選ぶか、何回出せるかを表にします。→ <a href="/kiji?c=daigaku">大学別の攻略法</a></p>
 <h3>3. 最後に、去年の数字を見る</h3>
 <p>合格率や倍率は、しくみを比べたあとの参考にします。→ <a href="/bairitsu">総合型選抜の倍率一覧</a></p>
-${SHELF('あわせて読む', ['/bairitsu', '/hyotei-nashi', '/heigan', '/ochitara', '/sogo'])}
+${SHELF('あわせて読む', ['/nanido', '/bairitsu', '/hyotei-nashi', '/heigan', '/ochitara', '/sogo'])}
 </section>`,
     FAQ, gift: '帝京 経済学部 総合型', src: SRC_U });
 }
@@ -3928,13 +3928,126 @@ ${BIG(NH.up, '入試', `前の年と比べられた${NH.n}の入試・学科の�
 <p>レポート、記事、SNS、授業の資料に、このページの数字を使えます。事前の連絡はいりません。出典に、次の一文を入れてください。</p>
 <p class="jq">総合型選抜9年選手「${NAME_}」（年内入試攻略まるごとゼミ、${AT}）${URL_}</p>
 <p>章ごとのURLもあります。たとえば倍率の章は <b>nennainyushi.com/jittai#bairitsu</b> です。数字は毎年この場所で更新するので、年度と時点も一緒に書くと正確です。</p>
-${SHELF('あわせて読む', ['/bairitsu', '/hyotei-nashi', '/heigan', '/eiken', '/henko-2028'])}
+${SHELF('あわせて読む', ['/nanido', '/bairitsu', '/hyotei-nashi', '/heigan', '/eiken', '/henko-2028'])}
 </section>`,
     FAQ, gift: '志望校の総合型選抜',
     src: [], note: '' });
   // 出典は大学別ページに1校ずつある。ここには共通の決まり（文科省の実施要項）だけを置く
   out['jittai.html'] = out['jittai.html'].replace(/<section class="srcs"[\s\S]*?<\/section>/, SRCS([], `それぞれの大学の募集要項・入試結果へのリンクは、大学別ページのいちばん下にあります。このページの数字は、その内容をこのサイトが数えたものです（${AT}時点）。大学の公式の集計ではありません。出願の前には、必ずその年度の募集要項を確認してください。`))
     .replace('"@graph":[', '"@graph":[' + JSON.stringify({ '@type': 'Dataset', '@id': URL_ + '#data', name: NAME_, description: `総合型選抜・学校推薦型選抜の評定の条件、共通テストの有無、併願、英語の検定、選考方法、倍率を、国公立${ALL.pub}・私立${ALL.pri}の計${ALL.univ}大学の公式資料から数えた調査。${AT}時点。`, url: URL_, inLanguage: 'ja', creator: AUTHOR, publisher: PUB, datePublished: DATE, dateModified: DATE, isAccessibleForFree: true, spatialCoverage: '日本', variableMeasured: ['評定平均の条件がない入試がある大学の数', '共通テストなしで受けられる入試がある国公立大学の数', '他大学と併願できる入試がある大学の数', '英語の検定の基準', '面接・小論文の有無', '倍率の中央値', '倍率の前年比較'] }) + ',');
+}
+
+/* ================= 総合型選抜の難易度ランキング（2026-12-24）： /nanido =================
+   点数と順位は hub/nanido.json から（python3 hub/nanido.py で作り直す。元データは hub/nanido.txt）。並べ替えは daigaku/nanido.js。 */
+{
+  const J = JSON.parse(fs.readFileSync(path.join(__dirname, 'nanido.json'), 'utf8'));
+  const R = J.rows, M = J.max, DATE = '2026-12-24', FIRST = 30;
+  const PUBLIC = /^(京都|東北|九州|北海道|筑波|横浜国立|お茶の水女子|奈良女子|横浜市立|国際教養|東京学芸)大学/;
+  const pt = v => Number(v).toFixed(1).replace(/\.0$/, '');
+  const nm = r => `${r.u.replace(/（.*）$/, '')} ${r.n}`;
+  const T3 = (cols, rows) => TBL(cols, rows).replace('class="stk"', 'class="ntb"');
+  const byR = [...R].sort((x, y) => y.a / y.b - x.a / x.b);
+  const topR = byR[0], first = R[0];
+  const TIER = i => i < 3 ? `top t${i + 1}` : i < 10 ? 'ten' : i >= FIRST ? 'more' : '';
+  const row = (r, i) => `<li class="${TIER(i)}" data-t="${r.total}" data-r="${(r.a / r.b).toFixed(3)}" data-b="${r.p.bairitsu}" data-j="${r.p.joken}" data-s="${r.p.senko}" data-g="${r.p.gun}" data-k="${PUBLIC.test(r.u) ? 'pub' : 'pri'}"><details><summary><span class="rk"><b>${r.rank}</b>位</span><span class="nm"><small>${r.u}</small><strong>${r.n.split(' ').map(w => `<i>${w}</i>`).join(' ')}</strong><em>倍率${r.r}倍</em></span><span class="pt"><b>${pt(r.total)}</b>点</span><span class="why">${r.x}</span></summary>
+<div class="dt"><p class="x">${r.x}</p><dl><div><dt>倍率</dt><dd>${pt(r.p.bairitsu)}<small>/${M.bairitsu}</small></dd></div><div><dt>出願条件</dt><dd>${pt(r.p.joken)}<small>/${M.joken}</small></dd></div><div><dt>選考</dt><dd>${pt(r.p.senko)}<small>/${M.senko}</small></dd></div><div><dt>学力帯</dt><dd>${pt(r.p.gun)}<small>/${M.gun}</small></dd></div></dl>
+<p class="s">${r.y}年度 ${r.kind === '受' ? '受験' : '志願'}${r.a.toLocaleString('en-US')}人→合格${r.b.toLocaleString('en-US')}人${r.b < 5 ? '。合格者が少なく、1人の差で倍率が大きく動きます' : ''}</p><p><a href="/daigaku/${r.s}">この入試のくわしいページ</a></p></div></details></li>`;
+  const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
+  const css = `<style>
+.ch#ranking{margin-top:44px}
+.ns{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.ns button{font:inherit;font-size:.8rem;font-weight:700;line-height:1.4;padding:10px 11px;border:0;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);cursor:pointer}.ns button[aria-pressed=true]{background:var(--mk);box-shadow:none}.ns+.ns{margin-top:8px}
+.nl{list-style:none;margin:22px 0 0;padding:0}.nl:not(.all) .more{display:none}.nl li[hidden]{display:none}
+.nl li{border-bottom:1px solid var(--line)}
+.nl summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.7rem 1fr auto;column-gap:10px;align-items:center;padding:16px 0}.nl summary::-webkit-details-marker{display:none}
+.nl .rk{font-family:var(--min);font-weight:800;font-size:.76rem;white-space:nowrap}.nl .rk b{font-size:1.7rem;line-height:1;letter-spacing:-.03em;margin-right:.06em;font-variant-numeric:lining-nums}
+.nl .nm small{display:block;font-size:.78rem;font-weight:500;color:var(--sub)}.nl .nm strong{display:block;font-size:.96rem;font-weight:700;line-height:1.5}.nl .nm em{display:block;font-style:normal;font-size:.78rem;color:var(--sub)}
+.nl .pt{font-size:.76rem;white-space:nowrap}.nl .pt b{font-family:var(--min);font-size:1.3rem;font-weight:800;margin-right:.1em;font-variant-numeric:lining-nums}
+.nl .nm i{font-style:normal;display:inline-block}.nl .why{display:none}
+.nl .ten summary{grid-template-columns:4.7rem 1fr auto;padding:22px 0}.nl .ten .rk b{font-size:3.1rem}.nl .ten .nm strong{font-family:var(--min);font-weight:800;font-size:1.1rem}.nl .ten .pt b{font-size:1.6rem}
+.nl .top{position:relative;overflow:hidden;isolation:isolate;border:0;border-radius:22px;color:#fff;margin-bottom:14px;box-shadow:0 14px 30px -16px rgba(30,20,60,.45)}
+.nl .top::after{content:"";position:absolute;inset:0;z-index:-1;background:${GRAIN};mix-blend-mode:overlay;opacity:.8}
+.nl .t1{background:radial-gradient(circle at 12% 8%,#f08a2c 0,transparent 46%),radial-gradient(circle at 92% 88%,#8a2fc4 0,transparent 52%),#d8345f}
+.nl .t2{background:radial-gradient(circle at 10% 10%,#2f7fd8 0,transparent 48%),radial-gradient(circle at 92% 90%,#b0398f 0,transparent 50%),#5138c4}
+.nl .t3{background:radial-gradient(circle at 10% 10%,#23906f 0,transparent 48%),radial-gradient(circle at 92% 90%,#4a49c9 0,transparent 52%),#157a86}
+.nl .top summary{grid-template-columns:auto 1fr;column-gap:18px;align-items:end;padding:20px 22px 22px;text-shadow:0 1px 14px rgba(20,10,50,.35)}
+.nl .top .rk{font-size:1.15rem}.nl .top .rk b{font-size:5.4rem;line-height:.86}.nl .t1 .rk{font-size:1.5rem}.nl .t1 .rk b{font-size:9rem}
+.nl .top .pt{justify-self:end;font-size:1rem;font-weight:700}.nl .top .pt b{font-size:2.3rem;line-height:1}.nl .t1 .pt b{font-size:3.1rem}
+.nl .top .nm{grid-column:1/-1;grid-row:2;margin-top:16px}.nl .top .nm small{font-size:.98rem;font-weight:700;color:#fff}.nl .top .nm strong{font-family:var(--min);font-weight:800;font-size:1.35rem;line-height:1.45}.nl .t1 .nm strong{font-size:1.75rem}.nl .top .nm em{font-size:.9rem;font-weight:700;color:#fff;margin-top:4px}
+.nl .top .why{display:block;grid-column:1/-1;grid-row:3;margin-top:6px;font-size:.86rem;line-height:1.7}
+.nl .dt{padding:0 0 20px;font-size:.9rem}.nl .dt p{margin:0;line-height:1.8}.nl .dt dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px;margin:12px 0}.nl .dt dt{font-size:.74rem;color:var(--sub)}.nl .dt dd{margin:0;font-family:var(--min);font-weight:800;font-size:1.15rem;font-variant-numeric:lining-nums}.nl .dt dd small{font-size:.62em;font-weight:500}.nl .dt .s{font-size:.8rem;color:var(--sub)}
+.nl .top .dt{padding:0 22px 22px}.nl .top .dt .x{display:none}.nl .top .dt dl{margin-top:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.5)}.nl .top .dt dt,.nl .top .dt .s,.nl .top .dt a{color:#fff}
+.nm-b{display:block;width:100%;margin-top:20px;padding:15px;border:0;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-weight:700;color:var(--ink);cursor:pointer}.nm-b[hidden]{display:none}
+.ntb th,.ntb td{white-space:normal}
+</style>`;
+  const FAQ = [
+    ['総合型選抜でいちばん難しい入試はどこですか？', `このランキングでは${nm(first)}が${pt(first.total)}点で1位です。倍率${first.r}倍に加えて、評定平均4.3以上と共通テストの目安があるためです。倍率だけなら${nm(topR)}の${topR.r}倍（志願${topR.a}人→合格${topR.b}人）がいちばん高い数字でした。`],
+    ['これは公式の難易度や偏差値ですか？', 'いいえ。大学や予備校が出している数字ではなく、このサイトが公式の人数と募集要項をもとに計算した目安です。総合型選抜は一人ひとりの活動や志望理由で決まるので、点数が高い入試でも合う人には受かりやすく、低い入試でも準備がなければ落ちます。'],
+    ['東京大学や早稲田大学の地域探究・貢献入試がないのはなぜですか？', '東京大学は学校推薦型選抜なので、総合型選抜だけを並べたこのページには入れていません。学部・方式ごとの志願者数と合格者数、または出願条件のどちらかを確かめられなかった入試も、推測で埋めずに外しました。'],
+    ['点数が低い入試は、受かりやすいのですか？', 'そうとは限りません。点数は同じ物差しで並べるためのものです。合格率の数字は「総合型選抜で受かりやすい大学は？」のページで、受かりやすい入試の条件と一緒にまとめています。'],
+  ];
+  // ランキングは表紙のすぐ下に置く（PAGE4 の要点・目次より先）
+  const RANK = `${css}
+<section class="ch" id="ranking"><h2>いちばん難しい入試は？</h2>
+<p>学部・学科・方式ごとの順位です。押すと点数の内訳が開きます。</p>
+<div class="ns" id="nsort" role="group" aria-label="並べ替え"><button type="button" data-o="t" aria-pressed="true">総合</button><button type="button" data-o="n" aria-pressed="false">学力帯なし</button><button type="button" data-o="r" aria-pressed="false">倍率</button><button type="button" data-o="j" aria-pressed="false">出願条件</button><button type="button" data-o="s" aria-pressed="false">選考</button></div>
+<div class="ns" id="nkind" role="group" aria-label="国公立・私立"><button type="button" data-k="" aria-pressed="true">すべて</button><button type="button" data-k="pub" aria-pressed="false">国公立</button><button type="button" data-k="pri" aria-pressed="false">私立</button></div>
+<ol class="nl" id="nlist">
+${R.map(row).join('\n')}
+</ol>
+<button type="button" class="nm-b" id="nmore">残りも全部見る</button>
+<script src="/daigaku/nanido.js?v=n2" defer></script>
+</section>`;
+  PAGE4({ url: '/nanido', H: `総合型選抜の難易度ランキング｜倍率・出願条件・選考で${J.univ}大学${J.n}入試を点数に`, card: '総合型選抜の難易度ランキング', crumb: '難易度ランキング',
+    desc: `総合型選抜の難易度を、倍率だけでなく出願条件（評定・英検・実績）、選考の重さ、大学の学力帯の4つで点数にしたランキング。${J.univ}大学${J.n}入試を学部・方式ごとに比べ、倍率順や出願条件の厳しい順にも並べ替えられます。`,
+    kicker: '独自調査', sub: '倍率だけでは、見えない。', theme: '#c93f6b', colors: ['#e85a8c', '#ffc07a', '#8f6bff', '#5fe0c8'], date: DATE, mext: false,
+    yr: '倍率は2026・2027年度、条件は2027年度', about: ['総合型選抜', '倍率', '出願資格'],
+    lead: `倍率が高い入試と、難しい入試は同じではありません。<b>倍率・出願条件・選考・学力帯</b>を点数にして、${J.univ}大学${J.n}入試に順位をつけました。`,
+    sum: [
+      `1位は<mark>${nm(first)}（${pt(first.total)}点）</mark>。倍率${first.r}倍に、評定4.3以上と共通テストが重なる。`,
+      `倍率がいちばん高いのは${nm(topR)}の${topR.r}倍。<mark>条件や選考も入れると${topR.rank}位</mark>。`,
+      '東北大学のAOⅡ期は、倍率4倍台の学部でも30位以内に入る。<b>どの学部も学習成績概評A（評定4.3以上）が条件</b>で、筆記試験もあるから。',
+      '公式の難易度や偏差値ではなく、<b>このサイトが計算した目安</b>。点数のつけ方は全部このページに書いた。',
+    ],
+    toc: [['tsukekata', '点数のつけ方'], ['yomikata', '読むときの注意'], ['nai', '入れていない入試'], ['faq', 'よくある質問']],
+    body: `<section class="ch" id="tsukekata">${NO('01', '')}<h2>点数は、どうつけた？</h2>
+<p class="lead">100点満点です。どの入試も同じ決まりで計算し、手で順位を動かしてはいません。同じ点なら、倍率の高いほうを上にしました。</p>
+${T3(['見るものと満点', '点のつけ方'], [
+  ['', `倍率<br>${M.bairitsu}点`, '1倍で0点、10倍以上で満点。2倍が4倍になるときと、4倍が8倍になるときで、同じだけ点が増えるようにした'],
+  ['', `出願条件<br>${M.joken}点`, '評定は4.3以上で11点、4.0で9点、3.8で7点、3.5で5点、3.0で2点。英語は準1級くらいで8点、2級の上のほうで6点、2級で4点、準2級か基準なしの提出で1点。活動の実績が必ず要るなら3点'],
+  ['', `選考の重さ<br>${M.senko}点`, '共通テスト8点、学力・筆記の試験5点、小論文4点、面接・プレゼン・討論・実技は3点ずつ、出願時の長い課題2点。足して15点を超えたら15点'],
+  ['', `大学の学力帯<br>${M.gun}点`, '京大と医学科25点、旧帝大・早慶・ICUなど20点、筑波・横国・お茶の水・MARCH・関関同立など15点、ほかの国公立・成城・日本女子など10点、日東駒専・神奈川・順天堂など5点'],
+])}
+<p>ほかの条件でも代えられるとき、「望ましい」と書いてあるとき、一部の型だけの条件のときは、その条件の点を半分にしました。</p>
+<p><mark>学力帯は、よく使われる大学群をもとにこのサイトが決めた目安</mark>です。公式の数字ではありません。これを入れない順位は、ランキングの上の「学力帯なし」で見られます。</p>
+</section>
+
+<section class="ch" id="yomikata">${NO('02', '')}<h2>読むときに、<br>気をつけること。</h2>
+<ul class="pts">
+<li><b>数点の差は、ほぼ同じ</b>：配点を少し変えれば入れ替わります。</li>
+<li><b>人数の少ない入試は動きやすい</b>：志願20人未満の入試は外しました。それでも合格者が数人の入試は、来年の倍率が大きく変わります。</li>
+<li><b>年度がそろっていない</b>：倍率は公表されている新しい結果（2026年度か2027年度）、出願条件は2027年度の要項です。</li>
+<li><b>志願者で割った倍率と、受験者で割った倍率がある</b>：大学が公表した人数に合わせました。内訳にどちらかを書いています。</li>
+<li><b>活動や志望理由の深さは、点数にできない</b>：いちばん差がつくところですが、数字では比べられません。</li>
+</ul>
+<p>倍率の数え方の違いは → <a href="/bairitsu">総合型選抜の倍率一覧</a>。合格率の高い入試を知りたい人は → <a href="/ukariyasui">総合型選抜で受かりやすい大学は？</a></p>
+</section>
+
+<section class="ch" id="nai">${NO('03', '')}<h2>入れていない入試。</h2>
+<p class="lead">ここにないからといって、やさしいわけではありません。<mark>数字か条件を確かめられない入試は、推測で点をつけずに外しました</mark>。</p>
+<ul class="pts">
+<li><b>学校推薦型選抜</b>：東京大学などの推薦は、総合型選抜と決まりが違うので入れていません。→ <a href="/kokuritsu-suisen-bairitsu">国公立大学の推薦の倍率一覧</a></li>
+<li><b>データが足りない大学</b>：立教・上智・法政・学習院・専修・成蹊・武蔵・東京女子・芝浦工業・千葉・大阪・大阪公立・兵庫県立・京都女子など。学部や方式ごとの人数、または出願条件を確かめられていません。</li>
+<li><b>一部の学部だけ外した大学</b>：早稲田（社会科学・スポーツ科学など）、横浜国立（教育学部以外）、駒澤、國學院、同志社の神学部など。</li>
+<li><b>学力テストの点だけで決まる方式</b>：東洋の基礎学力テスト型、神奈川の適性検査型など。一般選抜に近いので分けました。</li>
+<li><b>女子枠</b>：対象が限られるため入れていません。</li>
+</ul>
+<p>数字がそろった入試から足していきます。</p>
+${SHELF('あわせて読む', ['/bairitsu', '/ukariyasui', '/jittai', '/hyotei-nashi', '/eiken'])}
+</section>`,
+    FAQ, gift: '志望校の総合型選抜',
+    src: [], note: '' });
+  out['nanido.html'] = out['nanido.html'].replace('<section class="sum"', () => RANK + '\n\n<section class="sum"');
+  out['nanido.html'] = out['nanido.html'].replace(/<section class="srcs"[\s\S]*?<\/section>/, SRCS([], 'それぞれの大学の募集要項・入試結果へのリンクは、大学別ページのいちばん下にあります。人数は大学が公表したもので、倍率と点数はこのサイトが計算しました（2026年12月時点）。出願の前には、必ずその年度の募集要項を確認してください。'));
 }
 
 /* ---------- /koubo 公募推薦とは（2026-12-23） ---------- */

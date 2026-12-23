@@ -202,3 +202,25 @@ body.dgp .fv-b[aria-pressed=true]{background-color:var(--ink)}
   .dgp .page>.toc{margin-top:84px}
 }
 @media (min-width:1280px){.dgp .page::before{width:100vw;left:calc(50% - 115px)}}
+
+/* ---------- キャンパス写真がある表紙（daigaku_photos.json）。写真の下端を色の面に溶かし、大学名を重ねる ---------- */
+.dgp .page:has(.ph){--ph:min(62vw,300px);padding-top:var(--ph)}
+.dgp .st:has(.ph){position:static}
+.dgp .st .ph{position:absolute;z-index:-1;top:0;left:50%;width:100vw;max-width:none;height:calc(var(--ph) + 26px);transform:translateX(-50%);object-fit:cover;
+  -webkit-mask-image:linear-gradient(#000 58%,rgba(0,0,0,.55) 78%,transparent);mask-image:linear-gradient(#000 58%,rgba(0,0,0,.55) 78%,transparent)}
+.dgp .page:has(.ph)>.crumb{opacity:1}
+.dgp .st:not(.gift):has(.ph){padding-top:14px}
+.dgp .page:has(.ph)::before{height:760px}
+.dgp .ph-c{margin:16px 0 0;color:var(--sub);font-size:.68rem;line-height:1.7}
+.dgp .ph-c a{color:inherit;text-underline-offset:2px}
+@media (min-width:1100px){
+  .dgp .page:has(.ph){padding-top:0}
+  .dgp .st:not(.gift):has(.ph)>.ph{grid-column:auto;grid-row:auto}
+  .dgp .st .ph{left:auto;right:calc(50% - 50vw);width:var(--pw,56vw);height:600px;transform:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.12) calc(var(--pf,60%)*.24),rgba(0,0,0,.6) calc(var(--pf,60%)*.64),#000 var(--pf,60%)),linear-gradient(#000 62%,transparent);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.12) calc(var(--pf,60%)*.24),rgba(0,0,0,.6) calc(var(--pf,60%)*.64),#000 var(--pf,60%)),linear-gradient(#000 62%,transparent);mask-composite:intersect}
+  .dgp .st:not(.gift):has(.ph),.dgp .st:not(.gift):has(.ph):has(.st-cv){padding-top:96px}
+  .dgp .st:not(.gift):has(.ph)>.hy{margin-top:210px}
+  .dgp .st:not(.gift):has(.ph)>.ph-c{grid-column:2;grid-row:4;justify-self:end;margin:12px 0 0;padding:4px 12px;border-radius:10px;background:rgba(255,255,255,.82)}
+}
+@media (min-width:1280px){.dgp .st .ph{right:calc(50% - 50vw + 115px)}}

@@ -93,7 +93,7 @@ const foot = (name, P, M) => `${P ? authorOf(P, M || P) : author}
 <script src="/t.js?v=app2" defer></script>
 <script src="/tabbar.js?v=9kk5ui" defer></script>
 <script src="/kw/data.js?v=4" defer></script>
-<script src="/kw/cols.js?v=51sb" defer></script>
+<script src="/kw/cols.js?v=54ts" defer></script>
 <script src="/kw/colink.js?v=9" defer></script>
 <script src="/kw/inline.js?v=5" defer></script>
 </body>
@@ -293,7 +293,7 @@ ${card('/jiji/')}${card('/kw/')}${card('/jiji/ai')}${card('/jiji/kodomo')}${card
 </ul></div>
 
 <div class="th"><h3>準備とスケジュール</h3><ul class="shelf">
-${card('/suisen')}${card('/calendar')}${card('/giho/hyotei')}${card('/hyotei-nashi')}${card('/column/oya')}${card('/column/juku')}${card('/column/beikoku-ao')}
+${card('/suisen')}${card('/calendar')}${card('/giho/hyotei')}${card('/jisseki-sheet')}${card('/hyotei-nashi')}${card('/column/oya')}${card('/column/juku')}${card('/column/beikoku-ao')}
 </ul></div>
 </section>
 
@@ -1290,6 +1290,7 @@ ${TBL(['大学', '入試', '求められる活動'], [
 <li>さらに調べたくなったこと</li>
 <li>応募原稿、集めたデータ、写真などの資料</li>
 </ul>
+<p>この項目に沿って質問に答えると、材料が一覧になります。→ <a href="/jisseki-sheet">活動実績の棚卸しシート</a></p>
 <h3>志望理由書と面接での語り方</h3>
 <p>記録がそろったら、「疑問 → 行動 → 考えたこと → 大学で学びたいこと」の順につなぎます。活動の大きさではなく、<b>つながりの太さ</b>で勝負します。→ <a href="/gokui/shibou">志望理由書の極意</a></p>
 ${SHELF('あわせて読む', ['/gokui/shibou', '/giho/interview', '/hyotei-nashi', '/eiken', '/calendar'])}
@@ -2568,12 +2569,12 @@ ${TBL(['書類', '向き', '中身'], [
 <section class="ch" id="c5">${NO('05', '準備')}<h2>書く前に、<br>何をそろえる？</h2>
 <p class="lead"><b>目安</b>：活動報告書は、書き始める前の<mark>書き出しと資料集め</mark>で決まります。</p>
 <ul class="pts">
-<li><b>活動を年表にする</b>：高1から今までの活動を、期間と一緒に書き出す。国の様式も大学の様式も、活動期間を書く欄がある。</li>
+<li><b>活動を年表にする</b>：高1から今までの活動を、期間と一緒に書き出す。国の様式も大学の様式も、活動期間を書く欄がある。質問に答えて書き出すなら → <a href="/jisseki-sheet">活動実績の棚卸しシート</a></li>
 <li><b>証明できるものを集める</b>：賞状、大会の記録、資格の合格証など。成蹊大学経済学部は活動の内容を示すものの添付、成城大学は資格や活動の成果を証明する資料を求めている。</li>
 <li><b>資格・検定の時期を確かめる</b>：英検などは、何年前の受験まで有効かが大学ごとに違う。→ <a href="/eiken">総合型選抜の英検の基準一覧</a></li>
 </ul>
 <p>大会の入賞などの実績がなくても、探究の時間や部活動で取り組んだことは書けます。→ <a href="/jisseki-nashi">活動実績がない人の総合型選抜</a></p>
-${SHELF('あわせて読む', ['/gokui/shibou', '/shutsugan', '/jisseki-nashi', '/admission-policy', '/calendar'])}
+${SHELF('あわせて読む', ['/jisseki-sheet', '/gokui/shibou', '/shutsugan', '/jisseki-nashi', '/admission-policy', '/calendar'])}
 </section>`,
     FAQ, gift: '成蹊 経済学部 自己推薦型', src: [SRC_SEIJO, SRC_SEIKEI, SRC_DWC, SRC_OCHA], note: NOTE_HARU });
 }

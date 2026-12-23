@@ -1,0 +1,204 @@
+/* 大学別ページ（body.dgp）の見た目（2026-12-24 RYO「パッとしない。プロになれ」）。daigaku.css の上に重ねる。
+   考え方：主役は大学名と数字。色は表紙と特典の「面」にだけ使い、本文は白地に明朝と細い線。
+   body.dgp と --un（大学名の文字数）は .github/scripts/nz_polish.py が入れる。
+   --c1..--c4 はページごとの色。ここでは白と混ぜて明るく使う。 */
+html:has(body.dgp){background:#fff}
+body.dgp{
+  --paper:#fff;--line:#e4e5e8;--sub:#5d636e;
+  --w1:color-mix(in srgb,var(--c2) 62%,#fff);--w2:color-mix(in srgb,var(--c3) 62%,#fff);--w3:color-mix(in srgb,var(--c4) 62%,#fff);
+  --tint:color-mix(in srgb,var(--c2) 9%,#fff);
+  --deep:color-mix(in srgb,var(--c2) 55%,#14171d);
+  background:none;position:relative
+}
+.dgp .page{position:relative}
+
+/* ---------- 表紙：箱をやめ、画面の端から端まで色の面に。大学名を1行いっぱいに ---------- */
+.dgp .page::before{content:"";position:absolute;z-index:-1;top:0;left:50%;width:100vw;height:640px;transform:translateX(-50%);pointer-events:none;
+  background:var(--grain),
+    radial-gradient(75% 46% at 8% 4%,var(--w1) 0,transparent 100%),
+    radial-gradient(70% 44% at 98% 10%,var(--w2) 0,transparent 100%),
+    radial-gradient(80% 40% at 60% 46%,var(--w3) 0,transparent 100%),
+    color-mix(in srgb,var(--c2) 14%,#fff);
+  background-size:180px 180px,auto,auto,auto,auto;
+  -webkit-mask-image:linear-gradient(#000 46%,transparent);mask-image:linear-gradient(#000 46%,transparent)}
+.dgp .crumb{color:var(--ink);opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dgp .st:not(.gift){margin:0;padding:34px 0 0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+.dgp .st:not(.gift)::before,.dgp .st:not(.gift):has(.hy)::before,.dgp .st:not(.gift):not(:has(.st-cv))::before{display:none}
+.dgp .st:not(.gift) .st-cv,.dgp .st:not(.gift) .k,.dgp .st:not(.gift) .stat{display:none}
+.dgp .st:not(.gift) h1,.dgp .st:not(.gift) h1.lg{margin:0;font-size:1.42rem;font-weight:700;line-height:1.5;letter-spacing:.05em}
+.dgp .st:not(.gift) h1 .u{color:var(--ink);font-weight:700;letter-spacing:0;line-height:1.12;margin:0 0 .28em -.03em;
+  font-size:min(calc((100vw - 42px) / var(--un,6)),5.2rem);white-space:nowrap}
+.dgp .st:not(.gift) h1 .u i{display:block;font-style:normal;font-size:1.42rem;line-height:1.5;letter-spacing:.05em;margin-top:.5em;white-space:normal}
+.dgp .st:not(.gift) h1 .u:has(i){margin-bottom:.02em}
+.dgp .st:not(.gift) h1 .t{color:var(--ink);font-size:.98rem;font-weight:600;line-height:1.7;letter-spacing:.05em;margin-top:.2em}
+.dgp .st:not(.gift) .yr{color:var(--ink);opacity:.72;margin-top:8px;font-size:.76rem;line-height:1.6}
+
+/* 倍率・評定・日程：白い紙に、数字を大きく */
+.dgp .st .hy{display:grid;grid-template-columns:1fr 1fr;margin:26px -8px 0;padding:4px 20px 18px;border:0;border-radius:22px;background:rgba(255,255,255,.9);box-shadow:0 24px 48px -30px color-mix(in srgb,var(--c1) 55%,transparent)}
+.dgp .hy li{border:0;min-width:0}
+.dgp .hy li:has(.v>b):not(:has(>a[href="#elig"])){grid-column:1/-1;border-bottom:1px solid var(--line)}
+.dgp .hy li:nth-last-child(2):has(>a[href="#elig"]){border-right:1px solid var(--line);padding-right:14px}
+.dgp .hy li:last-child:not(:first-child){padding-left:14px}
+.dgp .hy li:has(.v>b):not(:has(>a[href="#elig"]))+li:last-child{grid-column:1/-1;padding-left:0!important}
+.dgp .hy li:only-child{grid-column:1/-1}
+.dgp .hy a{display:block;padding:16px 0 12px}
+.dgp .hy a::after{display:none}
+.dgp .hy .l{display:block;padding:0;font-weight:600;font-size:.86rem;letter-spacing:.08em}
+.dgp .hy .l small{display:inline;margin-left:.7em;font-size:.7rem}
+.dgp .hy .v{display:block;margin-top:6px;font-weight:700;font-size:1.12rem;line-height:1.5}
+.dgp .hy .v b{font-size:1.75rem;font-weight:700;line-height:1.2}
+.dgp .hy a[href="#elig"] .v b{font-size:1.4rem;white-space:nowrap}
+.dgp .hy .v i{display:block;margin:2px 0 0;font-size:.76rem;line-height:1.55}
+.dgp .hy .s{display:block;margin-top:5px;font-size:.74rem;line-height:1.55}
+.dgp .hy .v .d,.dgp .hy .v .d:first-child{display:flex;align-items:baseline;gap:.6em;margin:0}
+.dgp .hy .v .d i{display:inline;flex:none;margin:0;font-size:.72rem}
+.dgp .hy .v .d b{white-space:normal;font-size:1.12rem;font-weight:700}
+.dgp .hy li:has(.v>b):not(:has(>a[href="#elig"])) .v{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;margin-top:2px;font-size:1.2rem}
+.dgp .hy a:not([href="#elig"]) .v>b{font-size:4.2rem;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.dgp .hy a:not([href="#elig"]) .v>b{background:linear-gradient(transparent 68%,var(--mk) 68%,var(--mk) 90%,transparent 90%)}
+.dgp .hy a:not([href="#elig"]) .v>b+i{flex:1 1 7em;margin-left:10px;color:var(--ink);font-size:.84rem}
+.dgp .hy li:has(.v>b):not(:has(>a[href="#elig"])) .s{margin-top:8px}
+.dgp .st:not(.gift) .ld{margin-top:22px}
+.dgp .st .row{margin-top:26px}
+
+/* ---------- 太字は減らす。見出しと数字だけを強く ---------- */
+.dgp .st:not(.gift) .ld b,.dgp .lead b,.dgp .ans .a b{font-weight:inherit}
+.dgp .sum li b,.dgp .pts li b,.dgp .nums p b{font-weight:700}
+
+/* ---------- 章：太い罫線の繰り返しをやめ、余白で区切る ---------- */
+.dgp :is(.ans,.sum,.el){border-top:0;padding-top:0;margin-top:64px}
+.dgp :is(.ans,.sum,.el,.ch,.oth) h2{font-size:clamp(1.5rem,6.6vw,1.95rem);font-weight:700;line-height:1.45;letter-spacing:.04em;margin-top:0}
+.dgp .ans h2{font-size:1.32rem;word-break:auto-phrase}
+.dgp .ans .a{margin-top:14px;font-family:var(--min);font-weight:600;font-size:1.1rem;line-height:2.05}
+.dgp .ans .m{margin-top:14px}
+.dgp .ch{margin-top:96px}
+.dgp .ch .no{align-items:center}
+.dgp .ch .no::after{content:"";flex:1;height:1px;margin-left:14px;background:var(--ink)}
+.dgp .ch .no b{font-size:1.5rem;line-height:1}
+.dgp .ch h2{margin-top:20px}
+.dgp .ch .lead{font-size:1rem;font-weight:400;margin-top:16px}
+.dgp .ch h3{font-weight:700;font-size:1.16rem;margin-top:44px;padding-top:0;border-top:0}
+
+.dgp .sum ol{margin-top:12px}
+.dgp .sum li{padding:16px 0 16px 2.3em;font-size:.96rem}
+.dgp .sum li::before{top:15px;font-family:var(--min);font-weight:700;font-size:1.15rem;line-height:1.6;color:var(--deep)}
+
+/* ---------- 出願資格・選考方法：左の色棒と薄紫のタイルをやめ、方式ごとに1枚の表に ---------- */
+.dgp .el-l{margin-top:10px;font-size:.82rem;line-height:1.75}
+.dgp .el-l .lg{margin-top:10px;gap:4px 16px}
+.dgp .el-l .lg b{font-size:.74rem;font-weight:500}
+.dgp .el-l .lg b::before{width:12px;height:12px;border-radius:3px}
+.dgp .el-l .lg .rq::before{background:color-mix(in srgb,var(--c2) 34%,#fff);box-shadow:none}
+.dgp .el-l .lg .no::before{background:#fff;border:1px solid #c9ccd2}
+.dgp .el-l .lg .ck::before{border:1px dashed #9a9ea7}
+.dgp .el-g{margin:26px 0 0;padding:0;border:0;font-weight:700;font-size:1.06rem;letter-spacing:.04em}
+.dgp .el-g+.el-t{margin-top:10px}
+.dgp .el-t{display:flex;flex-wrap:wrap;gap:1px;margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line)}
+.dgp .el-t li,.dgp .el-t li.w{flex:1 1 calc(50% - 1px);padding:11px 14px 12px;border:0;border-radius:0;box-shadow:none}
+.dgp .el-t li.w{flex-basis:100%;order:1}
+.dgp .el-t .rq{background:color-mix(in srgb,var(--c2) 13%,#fff)}
+.dgp .el-t :is(.no,.ck){background:#fff}
+.dgp .el-k,.dgp .el-t .rq .el-k{font-size:.7rem;font-weight:500;color:var(--sub);letter-spacing:.04em}
+.dgp .el-k svg{display:none}
+.dgp .el-t .rq .el-k i:not(.vh){background:none;border:1px solid currentColor;color:var(--deep);font-weight:500}
+.dgp .el-v{margin-top:3px;font-weight:700;font-size:1.04rem;line-height:1.45}
+.dgp .el-t :is(.no,.ck) .el-v{font-weight:600;font-size:.98rem;color:#6b707a}
+.dgp .el-n{font-size:.7rem;line-height:1.6;margin-top:3px}
+
+/* ---------- 案内2つ：影つきの箱と暗いグラデをやめ、表紙と同じ明るい面に ---------- */
+.dgp .nz-lc{width:auto;max-width:none;margin:56px 0 0;padding:24px 0 26px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:none;overflow:visible}
+.dgp .nz-lc .nz-lc-k{padding:0;background:none;color:#5d636e;font-weight:500}
+.dgp .nz-lc .nz-lc-h{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;font-size:19px}
+.dgp .nz-lc .nz-lc-s{margin-top:7px;line-height:1.7}
+.dgp .nz-lc .nz-lc-av img{box-shadow:none;border:0}
+.dgp .nz-lc .nz-lc-av i{display:none}
+.dgp .nz-lc .nz-lc-av b{background:#14171d;box-shadow:none}
+.dgp .st.gift{margin:72px -20px 0;padding:46px 20px 42px;border-radius:0;color:var(--ink);background:color-mix(in srgb,var(--c2) 14%,#fff)}
+.dgp .st.gift::before{inset:0;z-index:-2;background:radial-gradient(70% 55% at 0 0,var(--w1) 0,transparent 100%),radial-gradient(70% 55% at 100% 20%,var(--w2) 0,transparent 100%),radial-gradient(90% 50% at 50% 100%,var(--w3) 0,transparent 100%)}
+.dgp .st.gift .k{font-family:var(--min);font-weight:600}
+.dgp .st.gift .k::before,.dgp .st.gift .k::after{display:none}
+.dgp .st.gift h2{margin-top:8px;font-weight:700}
+.dgp .st.gift.g7 h2 mark{background:linear-gradient(transparent 62%,var(--mk) 62%,var(--mk) 92%,transparent 92%)}
+.dgp .st.gift.g7 .g7l b{font-weight:500}
+@media (max-width:1023px){.dgp .st.gift.g7 .g7l li.zm a{background:rgba(255,255,255,.7);border-color:transparent}}
+
+/* ---------- ボタン：黒い枠と黒い厚みをやめる（押すと沈む動きはそのまま） ---------- */
+body.dgp :is(.fv-b,.mo span){--nz-e:color-mix(in srgb,var(--c2) 22%,#cdd0d6)!important;border:1px solid var(--nz-e);font-weight:500;background-color:#fff;box-shadow:0 4px 0 var(--nz-e)!important}
+body.dgp .fv-b[aria-pressed=true]{background-color:var(--ink)}
+.dgp .mo span{margin-top:20px;border-radius:999px}
+.dgp .fv-box{margin:20px 0 0!important}
+
+/* ---------- 表 ---------- */
+.dgp table{font-size:.9rem}
+.dgp :is(th,td){padding:13px 8px}
+.dgp :is(th,td):first-child{padding-left:0}
+.dgp :is(th,td):last-child{padding-right:0}
+.dgp thead th{font-weight:500}
+.dgp td.n b{font-size:1.42rem;font-weight:700;line-height:1.2;margin-right:.08em}
+.dgp table.num tbody th{font-weight:500}
+.dgp table.num :is(th,td){vertical-align:middle}
+.dgp table.num tr[style*="--r"]{background:linear-gradient(color-mix(in srgb,var(--c2) 42%,#fff),color-mix(in srgb,var(--c2) 42%,#fff)) no-repeat 0 100%/calc(var(--r)*100%) 3px}
+.dgp .nums{border-top:0;margin-top:22px}
+.dgp .nums li{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:20px 0}
+.dgp .nums .v{flex:none;min-width:2.6em}
+.dgp .nums li p{flex:1 1 11em}
+.dgp .nums .v{font-weight:700;font-size:2.9rem;letter-spacing:-.02em}
+.dgp .nums .v small{font-size:.38em}
+.dgp .nums p{font-size:.88rem}
+@media (max-width:640px){
+  .dgp :is(th,td){padding-left:5px;padding-right:5px}
+  .dgp tbody td{min-width:6em}
+  .dgp table.stk tr{padding:20px 0}
+  .dgp table.stk tr:first-child{border-top:1px solid var(--line)}
+  .dgp table.stk th,.dgp table.stk td{padding:4px 0}
+  .dgp table.stk tbody th{max-width:none;font-family:var(--min);font-weight:700;font-size:1.1rem;line-height:1.5;letter-spacing:.03em;padding-bottom:8px}
+  .dgp table.stk td{grid-template-columns:7em 1fr}
+  .dgp table.stk td::before{font-size:.74rem;font-weight:400;letter-spacing:0}
+}
+.dgp .faq{margin-top:20px}
+.dgp .faq summary{font-weight:500;padding:18px 34px 18px 0}
+.dgp .faq summary::before{font-family:var(--min);font-weight:700;color:var(--deep)}
+
+/* 直前指導の案内・ほかの大学：濃いグラデに白文字だった2つを、表紙と同じ明るい面と墨の文字に */
+.dgp .nz-kk,.dgp .t-dgp{color:var(--ink)!important;box-shadow:none!important;background:radial-gradient(80% 40% at 0 0,var(--w1) 0,transparent 100%),radial-gradient(80% 40% at 100% 30%,var(--w2) 0,transparent 100%),radial-gradient(90% 40% at 40% 100%,var(--w3) 0,transparent 100%),color-mix(in srgb,var(--c2) 14%,#fff)!important}
+.dgp .nz-kk::before,.dgp .nz-kk::after,.dgp .t-dgp::before,.dgp .t-dgp::after{display:none!important}
+.dgp .nz-kk :is(.kk-h,.kk-me,.kk-me b,.kk-me span){color:var(--ink)!important;text-shadow:none!important}
+.dgp .nz-kk .kk-h mark{color:inherit!important}
+.dgp .nz-kk .kk-pn{box-shadow:none!important}
+.dgp .t-dgp .dgf.home,.dgp .t-dgp .dgf.home .dgf-n{color:var(--ink)}
+.dgp .t-dgp .dgf.home .dgf-l a{color:var(--ink);background:rgba(255,255,255,.82);border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dgp .t-dgp .dgf.home .dgf-l a:hover{background:#fff}
+.dgp .t-dgp .dgf.home .dgf-u{font-family:var(--min);font-weight:700}
+.dgp .t-dgp .dgf.home .dgf-m{color:var(--sub)}
+.dgp .t-dgp .dgf-tg span,.dgp .t-dgp .dgf.home .dgf-p em{background:var(--line);border-color:transparent;color:var(--sub);font-weight:500}
+.dgp .t-dgp .dgf-tg span:not(.no):not(.ck),.dgp .t-dgp .dgf.home .dgf-p em.rq{background:color-mix(in srgb,var(--c2) 20%,#fff);color:var(--ink)}
+.dgp .t-dgp .dgf.home .dgf-more{border:0;background:#fff;color:var(--ink)}
+
+/* ---------- PC ---------- */
+@media (max-width:899px){
+  /* すぐ下の「問いと答え」と同じ内容なので、スマホの表紙では出さない */
+  .dgp .st:not(.gift):has(.hy):has(~.ans)>.ld{display:none}
+  .dgp .st:not(.gift):has(.hy){margin-top:0;padding-bottom:0}
+}
+@media (min-width:900px){
+  .dgp .st.gift{margin-left:0;margin-right:0;border-radius:24px;padding:48px 18px 44px}
+  .dgp .el-t li,.dgp .el-t li.w{flex-basis:30%;padding:16px 20px 18px}
+  .dgp .el-t li.w{flex-basis:60%}
+  .dgp .el-k,.dgp .el-t .rq .el-k{font-size:.76rem}
+  .dgp .el-v{font-size:1.2rem}
+  .dgp .el-n{font-size:.78rem}
+  .dgp :is(.ans,.sum,.el){margin-top:84px}
+  .dgp .ans h2{font-size:1.6rem}
+}
+@media (min-width:1100px){
+  .dgp .page::before{height:620px;width:100vw}
+  .dgp .st:not(.gift),.dgp .st:not(.gift):has(.st-cv){display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto auto 1fr;column-gap:56px;align-items:start;margin:0;padding:56px 0 0}
+  .dgp .st:not(.gift)>*,.dgp .st:not(.gift):has(.st-cv)>*{grid-column:1}
+  .dgp .st:not(.gift):has(.hy):has(.st-cv)>:is(.ld,.row){grid-column:1;grid-row:3;margin-top:28px;max-width:34em}
+  .dgp .st:not(.gift):has(.st-cv)>.hy,.dgp .st:not(.gift)>.hy{grid-column:2;grid-row:1/span 3;margin:0;padding:8px 28px 22px}
+  .dgp .st:not(.gift) h1 .u{font-size:min(calc(500px / var(--un,6)),6rem)}
+  .dgp .st:not(.gift) h1,.dgp .st:not(.gift) h1.lg,.dgp .st:not(.gift) h1 .u i{font-size:1.7rem}
+  .dgp .nz-lc{grid-column:1}
+  .dgp .page>.toc{margin-top:84px}
+}
+@media (min-width:1280px){.dgp .page::before{width:100vw;left:calc(50% - 115px)}}

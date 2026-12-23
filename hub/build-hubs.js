@@ -93,7 +93,7 @@ const foot = (name, P, M) => `${P ? authorOf(P, M || P) : author}
 <script src="/t.js?v=app2" defer></script>
 <script src="/tabbar.js?v=9kk5ui" defer></script>
 <script src="/kw/data.js?v=4" defer></script>
-<script src="/kw/cols.js?v=49ks" defer></script>
+<script src="/kw/cols.js?v=50pz" defer></script>
 <script src="/kw/colink.js?v=9" defer></script>
 <script src="/kw/inline.js?v=5" defer></script>
 </body>
@@ -281,7 +281,7 @@ ${DAIGAKU.map(p => card(p)).join('')}${card('/hondana/')}
 </ul></div>
 
 <div class="th"><h3>面接・話す力</h3><ul class="shelf">
-${soon('面接の極意', '面接で何を聞かれ、どう答えるか。')}${card('/giho/kincho')}${card('/giho/presentation')}${card('/giho/interview')}
+${soon('面接の極意', '面接で何を聞かれ、どう答えるか。')}${card('/gokui/presentation')}${card('/giho/kincho')}${card('/giho/presentation')}${card('/giho/interview')}
 </ul></div>
 
 <div class="th"><h3>小論文・考える力</h3><ul class="shelf">

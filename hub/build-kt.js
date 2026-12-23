@@ -67,7 +67,7 @@ const SETS = [
   { data: KT.map(d => ({ url: '/keio-tsushin/' + d.slug, og: 'kt-' + d.slug, ...d })), kick: '慶應通信', yr: '2027年度の公式の要項で確認（2026年12月）', cta: CNR,
     crumb: [['大学別', '/kiji?c=daigaku'], ['慶應通信', '/daigaku/keio-tsushin']], parent: ['/daigaku/keio-tsushin', '慶應通信の入試', '出願資格・日程・学費と、書類選考のしくみ'], more: [['/shakaijin', '社会人入試の対策']] },
   { data: SJ, kick: '社会人入試', yr: '2027年度の各大学の要項で確認（2026年12月）', cta: LINE,
-    crumb: [['社会人入試の対策', '/shakaijin']], parent: ['/shakaijin', '社会人入試の対策', '何歳から出せるか。19大学の出願資格と日程'], more: [['/daigaku/keio-tsushin', '慶應通信の入試'], ['/keio-tsushin/shibou', '慶應通信の志望理由書の書き方']] },
+    crumb: [['社会人入試の対策', '/shakaijin']], parent: ['/shakaijin', '社会人入試の対策', '何歳から出せるか。21大学の出願資格と日程'], more: [['/daigaku/keio-tsushin', '慶應通信の入試'], ['/keio-tsushin/shibou', '慶應通信の志望理由書の書き方']] },
 ];
 for (const G of SETS) for (const d of G.data) {
   const { url, og } = d, file = url.slice(1) + '.html';

@@ -8,6 +8,9 @@
      og:image の /og/share/X.jpg から、軽い /og/hero/X.webp（幅760）を作って <img class="st-cv"> で入れる。
   2. 題名（.st h1）と章の見出し（.ch h2）に、言葉の切れ目の <wbr> を入れる（「総合／型選抜」のような折れを防ぐ）。
   3. 英語の小ラベル（SUMMARY・CONTENTS・章番号の横の WHAT IT IS など）を消す。
+大学別ページ（daigaku/*.html）
+  5. body に class="dgp" と --un（大学名の文字数。1行いっぱいの大きさを決める）、/daigaku/dgp.css・dgp.js を入れる。
+     「慶應義塾大学 法学部」のように続く学部名は <i> で小さく分ける。
 全ページ
   4. 共通のCSS・JSの読み込み番号（?v=）を、いまの版にそろえる（古い番号のページが混ざらないように）。
 """
@@ -16,6 +19,8 @@ import os, re, subprocess, sys
 # いまの読み込み番号。共通ファイルを変えたら、ここを上げて実行する
 VERS = {
     '/daigaku/daigaku.css': 'd12',
+    '/daigaku/dgp.css': 'g1',
+    '/daigaku/dgp.js': 'g1',
     '/daigaku/fav.js': 'fv6',
     '/tabbar.js': '9kk6pr',
     '/nzh.css': '6',
@@ -94,6 +99,26 @@ def polish_article(s, page=''):
     return s
 
 
+def polish_daigaku(s):
+    m = re.search(r'(<h1[^>]*><span class="u">)((?:[^<]|<wbr>)*)(</span>|<i>)', s)
+    if not m or '<section class="st"' not in s:
+        return s
+    name, _, rest = m.group(2).replace('<wbr>', '').strip().partition(' ')
+    if m.group(3) == '<i>':
+        rest = ''
+    elif rest or '<wbr>' in m.group(2):
+        s = s[:m.start(2)] + name + ('<i>' + rest + '</i>' if rest else '') + s[m.end(2):]
+    un = sum(0.55 if ord(c) < 0x2000 else 1 for c in name)
+    b = re.search(r'<body[^>]*>', s)
+    st = re.search(r'style="([^"]*)"', b.group(0))
+    css = re.sub(r';?--un:[^;]*', '', st.group(1) if st else '')
+    s = s[:b.start()] + '<body class="dgp" style="%s;--un:%g">' % (css, un) + s[b.end():]
+    if '/daigaku/dgp.css' not in s:
+        s = re.sub(r'(<link rel="stylesheet" href="/nzh\.css\?v=[^"]*">)',
+                   r'\1<link rel="stylesheet" href="/daigaku/dgp.css?v=0"><script src="/daigaku/dgp.js?v=0" defer></script>', s, count=1)
+    return s
+
+
 def bump(s):
     for path, v in VERS.items():
         s = re.sub(r'(["\']' + re.escape(path) + r'\?v=)[0-9A-Za-z_-]+', r'\g<1>' + v, s)
@@ -110,6 +135,8 @@ def main():
         s0 = s = open(p, encoding='utf-8').read()
         if '/daigaku/daigaku.css' in s:
             s = polish_article(s, f)
+            if f.startswith('daigaku/'):
+                s = polish_daigaku(s)
         s = bump(s)
         if s != s0:
             open(p, 'w', encoding='utf-8').write(s)

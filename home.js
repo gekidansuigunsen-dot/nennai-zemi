@@ -46,7 +46,7 @@
     '/gokui/presentation':['gokui-presentation','プレゼンの極意',1],
     '/column/ai':['column-ai','総合型に生成AIは、どこまで使っていいのか。',1],
     '/hyotei-keisan':['keisan','評定平均の計算機',1],
-    '/jisseki-sheet':['jisseki-sheet','活動実績の棚卸しシート',1],'/shoronbun-kakomon':['shoronbun-kakomon','小論文の過去問 貯蔵庫',1],'/shoronbun-odai':['shoronbun-odai','小論文お題ルーレット',1],
+    '/jisseki-sheet':['jisseki-sheet','活動実績の棚卸しシート',1],'/shoronbun-kakomon':['shoronbun-kakomon-2','小論文の過去問 貯蔵庫',1],'/shoronbun-odai':['shoronbun-odai','小論文お題ルーレット',1],
     '/jittai':['jittai','年内入試の実態調査 2027',1],
     '/henko-2028':['henko-2028','2028年度入試の変更点まとめ',1],
     '/toyo-2028':['toyo-2028','東洋大の基礎学力テスト型は2028年度から廃止',1],
@@ -275,7 +275,7 @@
   var PATH={home:'/',shiru:'/shiru',gakubu:'/erabu',kaku:'/kaku',fukameru:'/fukameru',read:'/kiji',tokuten:'/tokuten',shindan:'/shindan-annai'};
   var AL={top:'home',profile:'home',gokui:'read',jiji:'read',news:'read',soudan:'tokuten',asobu:'gakubu',erabu:'gakubu',jiten:'fukameru',kiji:'read',giho:'read',column:'read',daigaku:'read','shindan-annai':'shindan'};
   // キーワードマップ（143KB）は「教養の扉」タブを開いたとき（またはページを読み終えて少したってから）に読む
-  var kwL=false;function loadKw(){if(kwL)return;kwL=true;['/kw/data.js?v=4','/kw/cols.js?v=52ts','/kw/dict.js?v=17'].forEach(function(u){var e=document.createElement('script');e.src=u;e.async=false;document.body.appendChild(e);});}
+  var kwL=false;function loadKw(){if(kwL)return;kwL=true;['/kw/data.js?v=4','/kw/cols.js?v=53ts','/kw/dict.js?v=17'].forEach(function(u){var e=document.createElement('script');e.src=u;e.async=false;document.body.appendChild(e);});}
   addEventListener('load',function(){setTimeout(loadKw,4000);});
   function go(t,push){var o=t,chip={gokui:'gokui',jiji:'jiji',giho:'giho',column:'column',daigaku:'daigaku'}[t];if(AL[t])t=AL[t];if(tabs.indexOf(t)<0)t='home';if(chip&&cur!==chip){cur=chip;render();}var title='';
     [].forEach.call(document.querySelectorAll('.pane'),function(p){var on=p.getAttribute('data-tab')===t;p.classList.toggle('on',on);if(on)title=p.getAttribute('data-title');});

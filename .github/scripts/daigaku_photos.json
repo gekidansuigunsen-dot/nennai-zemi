@@ -10,7 +10,8 @@
   "kwansei": {"cap": "西宮上ケ原キャンパス 時計台", "by": "Miya", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Kwansei_Gakuin_University_ja_01.jpg", "pos": "50% 15%"},
   "doshisha": {"cap": "今出川キャンパス クラーク記念館", "by": "사진사", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:SSdoshisha.jpg", "pos": "50% 12%"},
   "meiji": {"cap": "駿河台キャンパス リバティタワー", "by": "Kakidai", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Meiji_University_Liberty_tower.jpg", "pos": "50% 8%"},
-  "ritsumei-zonshinkan": {"cap": "衣笠キャンパス 存心館", "by": "AngloFrench91", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Zonshinkan_Hall_at_Ritsumeikan_Univ.jpg", "pos": "50% 60%"}
+  "ritsumei-zonshinkan": {"cap": "衣笠キャンパス 存心館", "by": "AngloFrench91", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Zonshinkan_Hall_at_Ritsumeikan_Univ.jpg", "pos": "50% 60%"},
+  "kansai-senriyama": {"cap": "千里山キャンパス", "by": "鉄虫。", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:KansaiUV1.JPG", "pos": "60% 50%"}
  },
  "pages": {
   "aoyama-bun": "aoyama",
@@ -33,6 +34,7 @@
   "hosei-ningen": "hosei-ichigaya",
   "hosei-sougou": "hosei-ichigaya",
   "hosei-sports": "hosei-ichigaya",
+  "kansai-ao": "kansai-senriyama",
   "keio-hou-fit": "keio-mita",
   "keio-sfc": "keio-mita",
   "keio-sougou": "keio-mita",

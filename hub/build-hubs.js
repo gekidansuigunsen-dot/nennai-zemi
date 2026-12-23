@@ -93,7 +93,7 @@ const foot = (name, P, M) => `${P ? authorOf(P, M || P) : author}
 <script src="/t.js?v=app2" defer></script>
 <script src="/tabbar.js?v=9kk5ui" defer></script>
 <script src="/kw/data.js?v=4" defer></script>
-<script src="/kw/cols.js?v=91tg" defer></script>
+<script src="/kw/cols.js?v=92tg" defer></script>
 <script src="/kw/colink.js?v=9" defer></script>
 <script src="/kw/inline.js?v=5" defer></script>
 </body>
@@ -195,7 +195,7 @@ const out = {};
 <li><span class="d">2027年1月16日・17日</span><span>大学入学共通テスト（本試験）</span></li>
 <li><span class="d">2027年2月1日〜3月25日</span><span>一般選抜の個別試験</span></li>
 </ul>
-<p>実際の出願は、大学のウェブ出願の登録が8月中に始まることも多く、<mark>志望理由書は夏休みのうちに仕上がっている</mark>のが目安になります。高2の冬から合格発表までの動きは、月ごとに<a href="/calendar">年内入試カレンダー</a>にまとめています。</p>
+<p>実際の出願は、大学のウェブ出願の登録が8月中に始まることも多く、<mark>志望理由書は夏休みのうちに仕上がっている</mark>のが目安になります。高2の冬から合格発表までの動きは、月ごとに<a href="/calendar">年内入試カレンダー</a>にまとめています。 志望校の日程を1枚に並べるなら → <a href="/nittei">志望校の出願カレンダー</a></p>
 </section>
 
 <section class="ch" id="c4"><p class="no"><b>04</b></p><h2>大学の95%が実施。<br>入学者の、5人に1人。</h2>
@@ -249,6 +249,7 @@ const out = {};
 
 <section class="ch" id="c7"><p class="no"><b>07</b></p><h2>向いている人と、<br>気をつけたいこと。</h2>
 <p class="lead">総合型選抜は、点数で一発勝負する入試ではありません。そのぶん、向き不向きと、早めに知っておきたい落とし穴があります。</p>
+<p class="small">自分が総合型選抜・推薦・一般選抜のどれに向いているかは → <a href="/houshiki-shindan">受験方式タイプ診断（14問・約2分）</a></p>
 <h3>向いている人</h3>
 <ul class="pts">
 <li><b>大学で学びたいことが、ぼんやりとでもある人。</b>志望理由書と面接は、その「なぜ」を深めていく作業です。</li>
@@ -510,6 +511,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 
 <section class="ch" id="c7"><p class="no"><b>07</b></p><h2>向いている人と、<br>気をつけたいこと。</h2>
 <p class="lead">推薦は、高校での3年間の積み重ねがものを言う入試です。だからこそ、向き不向きがはっきりしています。</p>
+<p class="small">自分が推薦に向いているか、総合型選抜や一般選抜のほうが合うかは → <a href="/houshiki-shindan">受験方式タイプ診断（14問・約2分）</a></p>
 <h3>向いている人</h3>
 <ul class="pts">
 <li><b>定期テストで、評定をコツコツ取ってきた人。</b>調査書が主な資料なので、ふだんの成績がいちばんの武器になります。</li>
@@ -648,6 +650,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 
 <section class="ch" id="c4"><p class="no"><b>04</b></p><h2>どちらで行くか、<br>確かめる順番。</h2>
 <p class="lead">どちらが向いているかは、志望校と自分の成績しだいです。決める前に、この順で確かめます。</p>
+<p class="small">まだ迷っているなら、先に自分のタイプを見てみてください。→ <a href="/houshiki-shindan">受験方式タイプ診断（14問・約2分）</a></p>
 <h3>1. 志望校の指定校枠が、自分の高校に来ているか</h3>
 <p>指定校推薦の一覧は、高校の進路の先生が持っています。枠の数、評定などの条件、校内選考の時期と決め方を聞きます。<b>校内選考は、大学の出願よりかなり前に行われます。</b></p>
 <h3>2. 公募推薦の条件を、自分が満たしているか</h3>
@@ -821,7 +824,7 @@ ${row('chuo-keizai', '中央大学 経済学部', '高大接続入試 資格・�
 ${['/daigaku/toyo-sougou', '/daigaku/rissho-sougou', '/daigaku/teikyo-sougou', '/daigaku/daito-sougou', '/daigaku/kanagawa-sougou', '/daigaku/chuo-sougou', '/daigaku/doshisha-sougou', '/daigaku/waseda-sils-ao'].map(p => card(p)).join('')}
 </ul></div>
 
-<p>評定に基準がある入試は、基準の高さでもさがせます → <a href="/joken/hyotei-30">評定3.0で出せる</a>・<a href="/joken/hyotei-35">評定3.5で出せる</a>・<a href="/joken/hyotei-40">評定4.0で出せる</a>総合型選抜</p>
+<p>評定に基準がある入試は、基準の高さでもさがせます → <a href="/joken/hyotei-30">評定3.0で出せる</a>・<a href="/joken/hyotei-35">評定3.5で出せる</a>・<a href="/joken/hyotei-40">評定4.0で出せる</a>総合型選抜。自分の評定平均は → <a href="/hyotei-keisan">評定平均の計算機</a></p>
 
 <div class="th"><h3>あわせて読む</h3><ul class="shelf">
 ${card('/giho/hyotei')}${card('/sogo')}${card('/suisen')}${card('/calendar')}${card('/gokui/shibou')}
@@ -2035,7 +2038,7 @@ ${TBL(['入試', '出願の受付', '合格発表'], [
   ['', '学校推薦型選抜', '2026年11月1日以降', '2026年12月1日以降'],
   ['', '一般選抜（参考）', '共通テストは2027年1月16日・17日', '大学ごとの試験は2月1日〜3月25日'],
 ])}
-<p>この線の中で、日程は大学ごとに決まります。たとえば<b>早稲田大学スポーツ科学部のスポーツ自己推薦</b>は出願が9月15日〜28日、<b>東海大学のスポーツ・音楽自己推薦型</b>（湘南キャンパス）は10月9日〜17日でした。月ごとの準備の流れは → <a href="/calendar">総合型選抜はいつから準備する？</a></p>
+<p>この線の中で、日程は大学ごとに決まります。たとえば<b>早稲田大学スポーツ科学部のスポーツ自己推薦</b>は出願が9月15日〜28日、<b>東海大学のスポーツ・音楽自己推薦型</b>（湘南キャンパス）は10月9日〜17日でした。月ごとの準備の流れは → <a href="/calendar">総合型選抜はいつから準備する？</a> 志望校の日程を1枚に並べるなら → <a href="/nittei">志望校の出願カレンダー</a></p>
 </section>
 
 <section class="ch" id="c2">${NO('02', 'そろえるもの')}<h2>出願までに、<br>何をそろえる？</h2>
@@ -2145,7 +2148,7 @@ ${SHELF('あわせて読む', ['/calendar', '/shiboko', '/heigan', '/eiken', '/o
 <li><b>2. 併願できる入試</b>：本命と日程が重ならず、併願が認められている入試。</li>
 <li><b>3. 学校推薦型選抜・一般選抜</b>：年内に決まらなかったときの道。</li>
 </ol>
-<p>→ <a href="/heigan">併願できる総合型選抜</a>・<a href="/ryoho">総合型と推薦は、両方受けられる？</a>・<a href="/calendar">総合型選抜はいつから準備する？</a></p>
+<p>→ <a href="/heigan">併願できる総合型選抜</a>・<a href="/ryoho">総合型と推薦は、両方受けられる？</a>・<a href="/calendar">総合型選抜はいつから準備する？</a>・<a href="/nittei">志望校の出願カレンダー</a></p>
 </section>
 
 <section class="ch" id="c6">${NO('06', '選考の形')}<h2>選考の形が、<br>自分に合うか。</h2>
@@ -2725,7 +2728,7 @@ ${HOWTO}
 <p>入試ごとの一覧は → <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a></p>
 </section>
 <section class="ch" id="c3"><p class="no"><b>03</b></p><h2>出す前に、<br>確かめること。</h2>
-<h3>1. どの期間・どの教科の評定か</h3><p>多くの入試は「全体の学習成績の状況」（全科目の平均）を使います。理系の学科では、数学や理科だけの評定を別に求めることがあります。</p>
+<h3>1. どの期間・どの教科の評定か</h3><p>多くの入試は「全体の学習成績の状況」（全科目の平均）を使います。理系の学科では、数学や理科だけの評定を別に求めることがあります。自分の数字がわからない人は → <a href="/hyotei-keisan">評定平均の計算機</a></p>
 <h3>2. ほかの出願条件</h3><p>英語資格、現役生だけ、専願（合格したら入学）など、評定のほかにも条件があります。→ <a href="/eiken">総合型選抜の英検の基準一覧</a>・<a href="/heigan">併願できる総合型選抜</a></p>
 <h3>3. 基準ぎりぎりなら</h3><p>評定は出願の条件であると同時に、書類や面接で見られることもあります。いまから上げられる分は上げておきます。→ <a href="/giho/hyotei">評定平均をザクザク稼ぐ方法</a></p>
 ${OTHER(`/joken/hyotei-${k}`)}
@@ -3220,6 +3223,7 @@ ${TBL(['大学・入試', '合格発表'], [
   D('kyushu-sougou', '九州大学 総合型Ⅰ', '12月21日'),
 ])}
 <p>同じ大学でも、<b>学部や方式で発表日が違う</b>ことがあります。明治大学は学部ごとに11月4日から12月8日まで分かれていました。</p>
+<p>志望校の出願・試験・発表の日を並べて見るなら → <a href="/nittei">志望校の出願カレンダー</a></p>
 </section>
 
 <section class="ch" id="c3">${NO('03', '学校推薦型選抜')}<h2>推薦の発表日は？</h2>

@@ -15,11 +15,12 @@ import os, re, subprocess, sys
 
 # いまの読み込み番号。共通ファイルを変えたら、ここを上げて実行する
 VERS = {
-    '/daigaku/daigaku.css': 'd11',
-    '/tabbar.js': '9kk5ui',
+    '/daigaku/daigaku.css': 'd12',
+    '/daigaku/fav.js': 'fv6',
+    '/tabbar.js': '9kk6pr',
     '/nzh.css': '6',
     '/kw/colink.js': '9',
-    '/next.js': 'c91tg',
+    '/next.js': 'c92tg',
 }
 SKIP_DIRS = ('wordpress/', '.github/', 'lab/', 'node_modules/')
 

@@ -17,21 +17,23 @@
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   if (root.dataset.p === 'kakomon') { // ---- 貯蔵庫
-    var secs = $$('.sb-s'), kt = $$('.sb-kt button'), cur = from() || ids[0], kat = '';
+    var secs = $$('.sb-s'), kt = $$('.sb-kt button'), gb = $$('.sb-b button', root), cur = from() || ids[0], kat = '', gen = '';
     var draw = function () {
       var n = 0, has = {}; setKey(cur);
-      $$('#s-' + cur + ' .sb-r').forEach(function (r) { has[r.dataset.k] = 1; });
+      $$('#s-' + cur + ' .sb-r').forEach(function (r) { if (!gen || r.dataset.g === gen) has[r.dataset.k] = 1; });
+      gb.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.g === gen); });
       if (!has[kat]) kat = ''; kt.forEach(function (b) { b.hidden = !has[b.dataset.k]; });
       kt.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === kat); });
       secs.forEach(function (s) {
         var on = s.dataset.s === cur; s.hidden = !on; if (!on) return;
-        $$('.sb-r', s).forEach(function (r) { r.hidden = !!kat && r.dataset.k !== kat; if (!r.hidden) n++; });
+        $$('.sb-r', s).forEach(function (r) { r.hidden = (!!kat && r.dataset.k !== kat) || (!!gen && r.dataset.g !== gen); if (!r.hidden) n++; });
         $('#sb-g').textContent = s.dataset.n;
       });
       $('#sb-n').textContent = n;
-      $('#sb-y').textContent = kat ? '「' + kt.filter(function (b) { return b.dataset.k === kat; })[0].textContent + '」の型だけ' : '下に出しています';
+      $('#sb-y').textContent = kat ? '「' + kt.filter(function (b) { return b.dataset.k === kat; })[0].textContent + '」の型だけ' : n ? '下に出しています' : 'この学部の一般選抜は、まだありません';
     };
     keys.forEach(function (b) { b.addEventListener('click', function () { cur = b.dataset.s; setHash(cur); draw(); setTimeout(function () { $('#s-' + cur).scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); }, 260); }); });
+    gb.forEach(function (b) { b.addEventListener('click', function () { gen = b.dataset.g; draw(); }); });
     kt.forEach(function (b) { b.addEventListener('click', function () { kat = kat === b.dataset.k ? '' : b.dataset.k; draw(); }); });
     addEventListener('hashchange', function () { if (from()) { cur = from(); draw(); } });
     draw(); return;

@@ -293,7 +293,7 @@ ${card('/jiji/')}${card('/kw/')}${card('/jiji/ai')}${card('/jiji/kodomo')}${card
 </ul></div>
 
 <div class="th"><h3>準備とスケジュール</h3><ul class="shelf">
-${card('/suisen')}${card('/calendar')}${card('/giho/hyotei')}${card('/hyotei-nashi')}${card('/column/oya')}${card('/column/juku')}${card('/column/beikoku-ao')}
+${card('/suisen')}${card('/calendar')}${card('/giho/hyotei')}${card('/jisseki-sheet')}${card('/hyotei-nashi')}${card('/column/oya')}${card('/column/juku')}${card('/column/beikoku-ao')}
 </ul></div>
 </section>
 

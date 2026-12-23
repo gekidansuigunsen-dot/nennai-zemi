@@ -314,7 +314,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 /* ================= /gakubu/ 学部別の対策 ================= */
 {
   const url = '/gakubu/';
-  const FAC = NZ.filter(x => x.c === 'gakubu' && x.p.startsWith('/gakubu/') && x.p !== '/gakubu/hayari');
+  const FAC = NZ.filter(x => x.c === 'gakubu' && x.p.startsWith('/gakubu/') && x.p !== '/gakubu/hayari' && x.p !== '/gakubu/mezurashii');
   // 系統でまとめる（学部名で振り分け。新しい学部はどこにも当たらなければ「そのほか」へ）
   const GROUPS = [
     ['法・政治・経済・経営', ['hou', 'keizai', 'keiei']],
@@ -357,7 +357,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 
 <section class="ch" id="c2"><p class="no"><b>02</b></p><h2>まだ決まって<br>いないなら。</h2>
 <p class="lead">学部が決まらないうちは、志望理由書は書けません。まずは自分に近い学部を知るところから。</p>
-<ul class="shelf">${card('/shindan')}${card('/kw/')}</ul>
+<ul class="shelf">${card('/gakubu/mezurashii')}${card('/gakubu/hayari')}${card('/shindan')}${card('/kw/')}</ul>
 </section>
 
 <section class="ch" id="c3"><p class="no"><b>03</b></p><h2>学部の言葉を<br>知っておく。</h2>
@@ -4048,6 +4048,217 @@ ${SHELF('あわせて読む', ['/bairitsu', '/ukariyasui', '/jittai', '/hyotei-n
     src: [], note: '' });
   out['nanido.html'] = out['nanido.html'].replace('<section class="sum"', () => RANK + '\n\n<section class="sum"');
   out['nanido.html'] = out['nanido.html'].replace(/<section class="srcs"[\s\S]*?<\/section>/, SRCS([], 'それぞれの大学の募集要項・入試結果へのリンクは、大学別ページのいちばん下にあります。人数は大学が公表したもので、倍率と点数はこのサイトが計算しました（2026年12月時点）。出願の前には、必ずその年度の募集要項を確認してください。'));
+}
+
+/* ================= 珍しい学部の特集（2026-12-24）： /gakubu/mezurashii =================
+   学部は M、学科は GK に1件ずつ。絵は img/mezurashii/<id>.webp（1000×720、文字はHTMLで重ねる）。
+   作り方と写真の出どころは /mnt/project-files/homepage/eyecatch/source/mezurashii/ */
+{
+  const DATE = '2026-12-24', URL = '/gakubu/mezurashii';
+  const G = [
+    ['chikyu', '地球と生きものを学ぶ学部'],
+    ['mamoru', '守る、つくる、飛ばす学部'],
+    ['kurashi', '暮らしと商売を学ぶ学部'],
+    ['bunka', '描く学部、祈る学部'],
+  ];
+  // [id, グループ, 学部名（折り返しの単位）, 大学, ひとこと, 学ぶこと, 入り方[[見出し, 中身]], リンク[[文字, URL]]]
+  const M = [
+    ['kyoryu', 0, ['恐竜', '学部'], '福井県立大学', '恐竜博物館のとなりに、キャンパスがある。',
+      '2025年度にできた、定員30人の学部です。発掘実習があり、化石をCTや3Dで調べる方法も学びます。3年次に「恐竜・古生物コース」と「地質・古環境コース」に分かれます。恐竜だけでなく、地層や昔の環境まで読む学部です。',
+      [['総合型', '6名（うち2名は福井県内の人の枠）。プレゼンと面接。評定の条件は書かれていない。出願は10月上旬'], ['推薦', '6名。福井県内の現役生だけ。英・数・理・情報の平均が4.0以上']],
+      [['推薦の条件と倍率', '/daigaku/fpu-suisen'], ['大学公式の案内', 'https://www.fpu.ac.jp/pamphlet/fpu_pamphlet_d/fil/daigakuannai2027.pdf']]],
+    ['shigen', 0, ['国際資源', '学部'], '秋田大学', '全員が、海外の現場に約4週間行く。',
+      '石油や鉱物の探し方から、開発、環境、リサイクルまでを学びます。大学は「国内で唯一体系的に学べる」と説明しています。2年次以降の専門科目はすべて英語です。資源政策コースは文系で、資源をめぐる国どうしの交渉や経済を扱います。',
+      [['総合型', '15名（3コースの合計）。小論文90分と面接で、英語の質問がある。評定の条件なし、合格したら入学する約束が必要'], ['推薦', '推薦Ⅱが14名。共通テストと面接']],
+      [['秋田大学の総合型・推薦', '/daigaku/akita-sougou'], ['大学公式の学部ページ', 'https://www.akita-u.ac.jp/shigen/info/faculty.html']]],
+    ['kaiyo', 0, ['海洋政策', '科学部'], '神戸大学', '船の免許をめざすコースと、海の政策を考えるコースがある。',
+      '海の自然科学、海の技術、海のルールづくり（ガバナンス）、航海や機関を1つの学部で学びます。練習船「海神丸」での実習があり、入試は文系でも理系でも受けられます。海の学部では、東海大学 海洋学部（静岡）も有名です。航海学専攻、水産学科、海洋生物学科などがあります。',
+      [['総合型', '「志」特別選抜で15名（海洋政策科学科5・海技ライセンスコース10）。評定4.0以上。模擬講義のレポート、総合問題、プレゼン、面接'], ['東海大の推薦', '海洋学部で合計33名。評定3.5以上の現役生。小論文と面接']],
+      [['東海大学の公募推薦', '/daigaku/tokai-suisen'], ['神戸大学 公式の学部ページ', 'https://www.ocean.kobe-u.ac.jp/undergrad/features/']]],
+    ['suisan', 0, ['水産', '学部'], '長崎大学', '練習船を2隻もつ。海の上が教室になる。',
+      '魚を増やす、守る、加工する、流通させる。海の食べもの全体を学ぶ学部です。長崎丸と鶴洋丸という練習船で、東シナ海や有明海に出て実習します。',
+      [['総合型', '5名。水産や工業などの専門学科・総合学科の生徒が対象'], ['推薦', '25名。学習成績概評B以上（3.5以上）で、共通テストと面接。2026年度は72人が志願して25人合格']],
+      [['大学公式の学部紹介', 'https://voc.nagasaki-u.ac.jp/fish.html']]],
+    ['chikusan', 0, ['畜産', '学部'], '帯広畜産大学', '1年生は全員、馬の世話をして、馬に乗る。',
+      '「全国唯一の国立農学系単科大学」です。1年前期に全員が農場へ出ます。牛の搾乳、羊の毛刈り、豚を育てて肉にし、ソーセージを作るところまで。命と食べもののつながりを、体で知るところから始まります。',
+      [['総合型', '5名。共通テストと面接。数学と情報の履修条件がある'], ['推薦', '55名（畜産科学課程）。うち40名の区分は評定4.0以上。小論文と面接で、共通テストなし']],
+      [['大学公式の実習紹介', 'https://www.obihiro.ac.jp/facility/fcasa/haa-education']]],
+    ['engei', 0, ['園芸', '学部'], '千葉大学', '花の学部ではない。食べものと緑の学部。',
+      '「わが国唯一の国立大学園芸学部」で、始まりは1909年です。野菜や果物の栽培、バイオ、食の経済、公園や街の緑の設計まで、「食と緑」をまるごと扱います。',
+      [['総合型', '園芸5名・応用生命化学4名・緑地環境9名。研究発表会やコンテストに出た経験と、共通テストが必要'], ['もう1つの総合型', '園芸産業創発学プログラムで10名。英検などの英語のスコアが条件']],
+      [['大学公式の学部ページ', 'https://www.h.chiba-u.jp/academics/faculty/f_outline/index.html']]],
+
+    ['kikikanri', 1, ['危機管理', '学部'], '日本大学', '災害、犯罪、テロ、サイバー攻撃。起きる前と、起きたあとを考える。',
+      '災害マネジメント、パブリックセキュリティ、グローバルセキュリティ、情報セキュリティの4つの領域があります。消防の訓練をする学部ではなく、法律や政策、組織の動かし方を学ぶ文系の学部です。千葉科学大学にも危機管理学部があり、「日本初の危機管理学部」として2004年にできました。航空の整備や、動物の学科もあります。',
+      [['日大の総合型', '55名（探究型15・資格型10・キャリア型25・併願できるキャリア型5）。評定の条件なし。総合問題と口頭試問・面接'], ['千葉科学大の総合型', '書類とWeb面接。合格したら入学する約束が必要。2027年2月24日から3月8日まで出願できる回がある']],
+      [['日大 危機管理学部のくわしい対策', '/daigaku/nihon-kikikanri'], ['千葉科学大 公式', 'http://www.cis.ac.jp/academics/crisis-management/']]],
+    ['seni', 1, ['繊維', '学部'], '信州大学', '服だけではない。炭素繊維も、浄水器のフィルターも繊維。',
+      '「日本で唯一の繊維学部」です。先進繊維・感性工学、機械・ロボット、化学・材料、応用生物科学の4学科があり、中身はほぼ工学と生物です。1年次は松本、2年次からは上田で学びます。',
+      [['推薦Ⅰ', '60名。共通テストなし。口頭試問を含む面接。評定の数字の条件なし'], ['推薦Ⅱ', '21名。共通テストあり']],
+      [['信州大学の推薦と倍率', '/daigaku/shinshu-suisen'], ['大学公式の学部ページ', 'https://www.shinshu-u.ac.jp/faculty/textiles/']]],
+    ['geijutsu', 1, ['芸術工', '学部'], '九州大学', '音の設計を学ぶコースがある。',
+      '環境設計、インダストリアルデザイン、未来構想デザイン、メディアデザイン、音響設計の5コースです。芸術と科学と技術をまぜて学ぶのが特徴です。音響設計コースなら、音楽、物理学、心理学、情報学から音を学びます。',
+      [['総合型', '55名。いちばん多いのは音響設計の22名。共通テストのほか、コースごとの実技などがある'], ['推薦', 'インダストリアルデザイン8名、未来構想デザイン5名。未来構想は評定およそ4.0以上']],
+      [['九州大学の総合型・推薦', '/daigaku/kyushu-sougou'], ['大学公式の学部ページ', 'https://www.design.kyushu-u.ac.jp/']]],
+    ['koku', 1, ['航空', '学群'], '桜美林大学', 'パイロットだけではない。管制、整備管理、空港の運営も。',
+      '操縦を学ぶフライト・オペレーションコース（定員40人）と、航空管制・航空機管理・空港管理の3コース（合計100人）に分かれます。パイロットのコースは、航空身体検査の基準を満たすことが必要です。',
+      [['推薦', '3コースで20名（パイロットのコースはない）。評定は専願3.0以上、併願3.3以上。面接と課題図書のリポート'], ['総合型', 'ある。人数と条件は要項で確認']],
+      [['桜美林大学の総合型・推薦', '/daigaku/obirin-sougou']]],
+
+    ['fudosan', 2, ['不動産', '学部'], '明海大学', '土地と建物の、売る・貸す・つくる・値段をつける。',
+      '大学は「不動産学を日本で学べる唯一の大学」と説明しています。流通、金融、開発、投資、管理を学び、宅地建物取引士や不動産鑑定士をめざします。法律、経済、建築がまざった学部です。',
+      [['総合型', '分析力テスト（記述）と面接。評定の条件は書かれていない。第一志望の人が対象'], ['いまから', '最後の回は2027年2月22日から3月3日まで出願、試験は3月13日']],
+      [['大学公式の学部ページ', 'https://www.meikai.ac.jp/lp/real-estate/']]],
+    ['shoku', 2, ['食', 'マネジメント', '学部'], '立命館大学', '料理の学部ではない。食を、経営と文化と科学で見る。',
+      'マネジメント、カルチャー、テクノロジーの3つの領域で食を学びます。食品会社の経営も、世界の食文化も、おいしさの科学も同じ学部の中にあります。',
+      [['総合型', '25名。課題論文などの書類で1次、2次はプレゼン約20分と面接約10分。評定の条件なし']],
+      [['立命館のAO入試', '/daigaku/ritsumei-ao'], ['大学公式の学部ページ', 'https://www.ritsumei.ac.jp/gast/feature/learn/']]],
+    ['kigyo', 2, ['アントレ', 'プレナーシップ', '学部'], '武蔵野大学', '会社や事業を、自分で始める力を学ぶ。',
+      'アントレプレナーシップは、起業家のように自分で課題を見つけて動く力のことです。経営学部とは別に、この名前だけで1つの学部になっています。',
+      [['総合型Ⅰ期', '25名。決められた書式の課題と、グループディスカッション90分、面接20分'], ['総合型Ⅱ期', '5名。どちらも評定の条件なし、他大学と併願できる']],
+      [['課題と倍率のくわしいページ', '/daigaku/musashino-keiei']]],
+    ['wellbeing', 2, ['ウェル', 'ビーイング', '学部'], '武蔵野大学', '「幸せとは何か」を、学部まるごとで考える。',
+      '2024年4月に、大学が「日本初」としてつくった学部です。幸せ、生きがい、福祉、健康、平和などを、いくつもの学問から考えます。国内のフィールドワーク、海外留学、企業との共同プロジェクトもあります。',
+      [['総合型Ⅰ期', '10名。「世界のウェルビーイングをどう向上させたいか」を2,000字で書く'], ['総合型Ⅱ期', '5名。どちらも評定の条件なし、他大学と併願できる']],
+      [['課題と倍率のくわしいページ', '/daigaku/musashino-ningen'], ['大学公式の学部ページ', 'https://www.musashino-u.ac.jp/academics/faculty/well-being/']]],
+
+    ['manga', 3, ['マンガ', '学部'], '京都精華大学', '入試で、ネームを描く。',
+      '大学は「日本で初めて、そして唯一のマンガ学部」と説明しています。マンガ、アニメーション、キャラクターデザインの3学科です。描く技術だけでなく、物語のつくり方や、作品を世に出す方法も学びます。',
+      [['総合型', '体験授業を受けて、課題を提出する。ストーリーマンガは、ネームと下絵。新世代マンガは、SNS向けの4ページ'], ['推薦', '公募制。マンガを描く試験など。評定の最低ラインはなく、評定は点数に換算される']],
+      [['大学公式の学部ページ', 'https://www.kyoto-seika.ac.jp/edu/manga/']]],
+    ['shinto', 3, ['神道文化', '学部'], '國學院大學', '入試の注意に、「コミックのイメージだけで受けないで」とある。',
+      '神道と、世界の宗教や日本の文化を学ぶ学部です。神社を継ぐ人だけの学部ではありません。要項には、マンガや小説のイメージだけで専門の本を1冊も読まずに受ける人は認められない、という趣旨の注意があります。',
+      [['総合型', '公募制自己推薦（AO型）で19名。課題図書2冊から出る筆記、志望理由書、活動レポート、面接。英語検定のスコアは必要だが、級や点は問わない'], ['ほかの方式', '神道・宗教特別選考もある']],
+      [['大学公式の学部ページ', 'https://www.kokugakuin.ac.jp/education/fd/shinto']]],
+  ];
+  const JP = n => n.join('');
+  const poster = m => `<article class="mz" id="${m[0]}">
+<div class="po"><img src="/img/mezurashii/${m[0]}.webp?v=1" width="1000" height="720" alt=""${m[0] === 'kyoryu' ? '' : ' loading="lazy"'} decoding="async"><h3${JP(m[2]).length > 8 ? ' class="lg"' : ''}><small>${m[3]}</small>${m[2].map(w => `<span>${w}</span>`).join('')}</h3></div>
+<p class="hk">${m[4]}</p>
+<p>${m[5]}</p>
+<dl>${m[6].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+<p class="mzl">${m[7].map(([t, u]) => u[0] === '/' ? `<a href="${u}">${t}</a>` : `<a class="ex" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>
+</article>`;
+  const css = `<style>
+.mzi{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mzi a{position:relative;display:flex;align-items:flex-end;aspect-ratio:16/10;border-radius:14px;overflow:hidden;padding:10px 12px;color:#fff;text-decoration:none;font-family:var(--min);font-weight:800;font-size:1.02rem;line-height:1.3;text-shadow:0 1px 12px rgba(20,10,50,.5)}
+.mzi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mzi b{position:relative;font-weight:800}.mzi b span{display:inline-block}
+.mz{margin-top:44px;scroll-margin-top:16px}
+.mz .po{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px -16px rgba(30,20,60,.45)}
+.mz .po img{display:block;width:100%;height:auto;aspect-ratio:1/.86;object-fit:cover}
+.mz h3{position:absolute;border:0;padding:0;left:20px;right:16px;bottom:18px;margin:0;color:#fff;font-family:var(--min);font-weight:800;font-size:clamp(2.5rem,12.4vw,4.6rem);line-height:1.08;letter-spacing:-.02em;text-shadow:0 2px 22px rgba(20,10,50,.42)}
+.mz h3.lg{font-size:clamp(2.1rem,10.7vw,4.6rem)}
+.mz h3 small{display:block;font-family:inherit;font-size:1rem;font-weight:700;letter-spacing:.02em;margin-bottom:10px}.mz h3 span{display:inline-block}
+.mz .hk{font-family:var(--min);font-weight:800;font-size:1.22rem;line-height:1.6;margin-top:18px;text-wrap:balance}
+.mz p{margin-top:10px}
+.mz dl{margin:16px 0 0;border-top:1px solid var(--ink)}.mz dl div{padding:11px 0;border-bottom:1px solid var(--line)}
+.mz dt{font-weight:700;font-size:.84rem}.mz dd{margin:2px 0 0;font-size:.95rem;line-height:1.75}
+.mz .mzl{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:.94rem}.mz .mzl a{padding:6px 0;font-weight:700}.mz .mzl .ex{font-weight:500}
+.gk{margin-top:26px}.gk h3{font-family:var(--min);font-weight:800;font-size:1.3rem;line-height:1.5}.gk h3 small{display:block;font-size:.86rem;font-weight:700;color:var(--sub)}.gk p{margin-top:8px}
+.ntb th,.ntb td{white-space:normal}
+@media (min-width:760px){.mzi{grid-template-columns:repeat(4,1fr)}.mz .po img{aspect-ratio:16/9}.mz h3{left:34px;bottom:30px}.mz dl div{display:grid;grid-template-columns:9.5em 1fr;gap:12px}.mz dd{margin:0}}
+</style>`;
+  const T3 = (cols, rows) => TBL(cols, rows).replace('class="stk"', 'class="ntb"');
+  const GK = [
+    ['文化財学科', '奈良大学 文学部', '発掘された土器、仏像、古い文書、保存の技術を学びます。教材は、奈良の世界遺産や文化財そのもの。AO入試と公募推薦があり、公募推薦に評定の最低ラインはありません。', [['大学公式の学科ページ', 'https://www.nara-u.ac.jp/faculty/cultural/']]],
+    ['醸造科学科', '東京農業大学 応用生物科学部', '酒、味噌、しょうゆ。微生物の力でおいしくなる食べものを科学します。総合型は評定の基準がなく、第一志望の人が対象。2026年度は40人が受けて25人合格でした。', [['東京農業大学の総合型・推薦', '/daigaku/nodai-sougou'], ['大学公式の学科ページ', 'https://www.nodai.ac.jp/academics/app/fer/']]],
+    ['ワイン科学特別コース', '山梨大学 生命環境学部 地域食物科学科', 'ブドウの栽培から醸造までを学ぶ13名のコースです。コースの募集は一般選抜の前期。学科の総合型は2名で、評定3.8以上と共通テストが必要です。', [['大学公式の学科ページ', 'https://www.fp.yamanashi.ac.jp/gaiyo/32/']]],
+    ['禅学科', '駒澤大学 仏教学部', '禅を学科の名前にしています。学部の自己推薦選抜は、2026年度の総合評価型で17人が受けて17人合格、特性評価型で44人が受けて40人合格でした。', [['駒澤大学の自己推薦', '/daigaku/komazawa-jiko']]],
+  ];
+  const FAQ = [
+    ['恐竜を学べる学部は、福井県立大学だけですか？', '「恐竜」が学部の名前に入っているのは、このページで調べた範囲では福井県立大学の恐竜学部だけでした。ただし、化石や地層の研究は、理学部の地球科学や地質の学科がある大学でもできます。恐竜を研究している先生がいるかどうかで選ぶ方法もあります。'],
+    ['珍しい学部は、倍率が低いのですか？', '学部によります。福井県立大学 恐竜学部の推薦は2026年度に7人が受けて6人合格（1.2倍）でしたが、立命館大学 食マネジメント学部の総合型は103人が志願して30人合格（3.4倍）でした。募集人数が少ないので、志願者が数人増えるだけで倍率が大きく変わります。'],
+    ['評定平均が低くても受けられる珍しい学部はありますか？', '日本大学 危機管理学部、秋田大学 国際資源学部、武蔵野大学のアントレプレナーシップ学部とウェルビーイング学部、立命館大学 食マネジメント学部の総合型には、2027年度の要項に評定の条件がありません。反対に、神戸大学 海洋政策科学部の「志」特別選抜は4.0以上が条件です。'],
+    ['珍しい学部は、就職で不利になりませんか？', '学部の名前だけでは決まりません。気になるときは、大学の公式サイトで、その学部の卒業生の就職先と、とれる資格を見てください。恐竜学部やウェルビーイング学部のように新しく、まだ卒業生が出ていない学部もあります。その場合は、何を学び、何ができるようになるかを面接で説明できるようにしておきます。'],
+  ];
+  PAGE4({ url: URL, H: `珍しい学部の特集｜恐竜学部・危機管理学部など${M.length}学部で学ぶことと、総合型・推薦での入り方`, card: '珍しい学部の特集', crumb: '珍しい学部の特集',
+    desc: `恐竜学部、危機管理学部、繊維学部、不動産学部、マンガ学部、神道文化学部など、珍しい学部を${M.length}個集めました。何を学ぶのか、総合型選抜・学校推薦型選抜で何人とるのか、評定の条件はあるのかを、大学の公式の要項で確かめてまとめています。`,
+    kicker: '学部選び', sub: 'そんな学部、あったのか。', og: '/og/share/mezurashii.jpg', theme: '#e8502f', colors: ['#ff8a5c', '#ffd08a', '#8f6bff', '#5fe0c8'], date: DATE, mext: false, parent: ['学部別の攻略法', '/gakubu/'],
+    yr: '2027年度入試の公式の要項で確認（2026年12月）', about: ['大学の学部', '総合型選抜', '学校推薦型選抜'],
+    lead: `恐竜を掘る学部。危機に備える学部。入試でネームを描く学部。<b>${M.length}の珍しい学部</b>を集めて、何を学ぶのかと、総合型・推薦での入り方をまとめました。`,
+    sum: [], toc: [],
+    body: `${css}
+<section class="ch" id="ichiran"><h2>どの学部が気になる？</h2>
+<ul class="mzi">
+${M.map(m => `<li><a href="#${m[0]}"><img src="/img/mezurashii/${m[0]}.webp?v=1" width="1000" height="720" alt="" decoding="async"><b>${m[2].map(w => `<span>${w}</span>`).join('')}</b></a></li>`).join('\n')}
+</ul></section>
+
+${G.map(([id, t], g) => `<section class="ch" id="${id}"><h2>${t}</h2>
+${M.filter(m => m[1] === g).map(poster).join('\n')}
+</section>`).join('\n\n')}
+
+<section class="ch" id="gakka"><h2>学科まで広げると？</h2>
+<p class="lead">学部の名前はふつうでも、その中に珍しい学科が隠れていることがあります。</p>
+${GK.map(([n, u, x, l]) => `<div class="gk"><h3><small>${u}</small>${n}</h3><p>${x}</p><p class="mzl">${l.map(([t, h]) => `<a href="${h}"${h[0] === '/' ? '' : ' target="_blank" rel="noopener"'}>${t}</a>`).join('　')}</p></div>`).join('\n')}
+</section>
+
+<section class="ch" id="bairitsu"><h2>珍しい学部は、穴場なのか？</h2>
+<p class="lead">1.2倍の学部もあれば、3倍を超える学部もあります。<mark>珍しいから入りやすい、とは言えません</mark>。</p>
+${T3(['学部と方式', '人数', '倍率'], [
+  ['', '福井県立 恐竜<br>推薦', '7→6人', '1.2倍'],
+  ['', '信州 繊維<br>推薦Ⅰ（4学科）', '113→67人', '1.7倍'],
+  ['', '武蔵野 ウェルビーイング<br>総合型Ⅰ期', '65→36人', '1.8倍'],
+  ['', '秋田 国際資源<br>総合型Ⅰ（3コース）', '47→20人', '2.4倍'],
+  ['', '日本 危機管理<br>総合型 キャリア型', '70→28人', '2.5倍'],
+  ['', '長崎 水産<br>推薦Ⅱ', '72→25人', '2.9倍'],
+  ['', '武蔵野 アントレプレナーシップ<br>総合型Ⅰ期', '95→31人', '3.1倍'],
+  ['', '九州 芸術工<br>総合型', '166→54人', '3.1倍'],
+  ['', '立命館 食マネジメント<br>総合型', '103→30人', '3.4倍'],
+])}
+<p>2026年度入試の結果です。長崎・九州・立命館・武蔵野は志願者、ほかは受験者を合格者で割りました。信州と秋田、立命館は、大学が分けて発表した人数をこのサイトで足しています。武蔵野は、志願者から最後の合格者までをこのサイトで計算しました（大学別ページの倍率は、2次選考だけの数字です）。数え方が違うので、小さな差は気にしなくて大丈夫です。</p>
+</section>
+
+<section class="ch" id="tashikameru"><h2>選ぶ前に、何を確かめる？</h2>
+<ul class="pts">
+<li><b>時間割</b>：名前から想像した授業と、本当の授業は違うことがあります。1年次と3年次の科目を見てください。繊維学部は、服づくりより工学と生物が中心です。</li>
+<li><b>キャンパスの場所</b>：珍しい学部は、本部から離れた場所にあることがあります。信州大学の繊維学部のように、2年次から別の街に移る学部もあります。</li>
+<li><b>似たことを学べる、ふつうの名前の学部</b>：恐竜なら理学部の地球科学、危機管理なら法学部や政策系の学部。比べると、その学部でなければいけない理由が見つかります。</li>
+<li><b>出願できる人の条件</b>：県内の人だけ、現役だけ、専門学科だけ、という枠があります。</li>
+</ul>
+<h3>志望理由書には、何を書く？</h3>
+<p>珍しい学部では、「珍しいから」「好きだから」だけでは足りません。<mark>好きになったあとに、何を調べたか</mark>が見られます。</p>
+<p>國學院大學の神道文化学部は、課題図書を2冊決めて、そこから筆記試験を出します。福井県立大学の恐竜学部は、プレゼンと面接です。どちらも、入る前に自分で学び始めた人に向いた入試です。</p>
+<p>まず、その分野の入門書を1冊読んでください。次に、その学部の先生が研究していることを1つ、自分の言葉で説明してみる。書き方は → <a href="/gokui/shibou">志望理由書の極意</a></p>
+</section>
+
+<section class="ch" id="ima"><h2>今年度、いまから出せる学部はある？</h2>
+<p class="lead">2026年12月24日の時点で、2027年に入ってから出願できることを要項で確かめたのは、次の2つです。</p>
+${T3(['学部', '出願', '試験'], [
+  ['', '明海大学<br>不動産学部<br>総合型 F日程', '2月22日〜<br>3月3日', '3月13日'],
+  ['', '千葉科学大学<br>危機管理学部<br>総合型 Ⅳ期', '2月24日〜<br>3月8日', '3月15日'],
+])}
+<p>どちらも、合格したら入学する人が対象です。ほかの学部は、一般選抜で受けられるかを確かめてください。</p>
+${SHELF('あわせて読む', ['/gakubu/hayari', '/shindan', '/shiboko', '/madamaniau', '/hyotei-nashi', '/nanido'])}
+</section>`,
+    FAQ, gift: '志望校の総合型選抜', src: [
+      ['福井県立大学 令和9年度 総合型選抜 学生募集要項', 'https://www.fpu.ac.jp/news/q156668_d/fil/1.pdf'],
+      ['福井県立大学 令和9年度 入学者選抜要項など', 'https://www.fpu.ac.jp/press-release/q156700_d/fil/1.pdf'],
+      ['秋田大学 国際資源学部 総合型選抜Ⅰ 募集要項（2027年度）', 'https://www.akita-u.ac.jp/honbu/exam/pdf/2027/2027irs_sg_yoko.pdf'],
+      ['神戸大学 海洋政策科学部「志」特別選抜 募集要項（2027年度）', 'https://www.office.kobe-u.ac.jp/stdnt-examinavi/wp-content/uploads/2026/06/2027kokorozashi_bosyuyoukou.pdf'],
+      ['東海大学 2027年度 公募制学校推薦型選抜 入学試験要項', 'https://www.u-tokai.ac.jp/uploads/2026/06/1151bb64343875d4857d98a45c670f7f.pdf'],
+      ['東海大学 海洋学部', 'https://www.u-tokai.ac.jp/ud-marine-science-and-technology/'],
+      ['長崎大学 令和9年度 総合型選抜 募集要項', 'https://www.nagasaki-u.ac.jp/nyugaku/admission/selection/file/R09/2027_Sougou-Youkou.pdf'],
+      ['長崎大学 令和9年度 入学者選抜の大綱', 'https://www.nagasaki-u.ac.jp/nyugaku/admission/selection/file/R09/R09taiko.pdf'],
+      ['帯広畜産大学 令和9年度 学生募集要項', 'https://www.obihiro.ac.jp/wp/wp-content/uploads/2026/07/R9youkou.pdf'],
+      ['千葉大学 令和9年度 入学者選抜要項', 'https://www.chiba-u.ac.jp/admissions/gakubu/R9senbatsuyoukou.pdf'],
+      ['日本大学 危機管理学部 総合型選抜（2027年度）', 'https://www.nihon-u.ac.jp/assets/sogo_kikikanri_260526.pdf'],
+      ['日本大学 危機管理学部', 'https://www.nihon-u.ac.jp/academics/undergraduate/f_risk_management/'],
+      ['千葉科学大学 2027年度 入学試験要項', 'https://www.cis.ac.jp/ciswp/wp-content/uploads/2026/09/2027honyoko-1.pdf'],
+      ['信州大学 令和9年度 学生募集要項（総合型選抜・学校推薦型選抜）', 'https://www.shinshu-u.ac.jp/ad_portal/selection/uploads/R09gakuseiboshuyoko_sougousuisen.pdf'],
+      ['九州大学 芸術工学部 学部案内', 'https://www.design.kyushu-u.ac.jp/_cms_dir/wp-content/uploads/2023/08/Geiko_prospectus_2023_ja.pdf'],
+      ['九州大学 令和9年度 入学者選抜概要', 'https://www.kyushu-u.ac.jp/f/66626/R9_gaiyo_2-1.pdf'],
+      ['桜美林大学 2027年度 学校推薦型選抜 募集要項', 'https://www.obirin.ac.jp/admissions/undergraduate/u1ta3s000007r2pg-att/yoko_suisen.pdf'],
+      ['明海大学 2027年度 入学者選抜要項', 'https://www.meikai.ac.jp/03applicant/media/admissions_guide_undergraduate_2027_fixed.pdf'],
+      ['立命館大学 2027年度 AO選抜入学試験要項', 'https://admission.ritsumei.ac.jp/assets/file/2027/admission/ao/guidelines/ao-youkou27.pdf'],
+      ['京都精華大学 2027年度 募集要項', 'https://www.kyoto-seika.ac.jp/pdf/2027/youkou.pdf'],
+      ['國學院大學 2027年度 公募制自己推薦（AO型）入試要項', 'https://img-kokugakuin.com/wp/wp-content/uploads/2026/07/5c56f9c03bfdc27f430dd0612084a33e-2.pdf'],
+      ['奈良大学 入試ガイド2027', 'https://www.nara-u.ac.jp/admission/nyushi_guide_2027.pdf'],
+      ['山梨大学 令和9年度 特別選抜 募集要項', 'https://www.yamanashi.ac.jp/wp-content/uploads/2016/01/R09_tokubetsu.pdf'],
+    ], note: '各大学の事実は、それぞれの大学が公開している入学試験要項・公式サイトから書いています（2026年12月24日に確認）。武蔵野大学・東京農業大学・駒澤大学などの出典は、それぞれの大学別ページにあります。「唯一」「初」は大学の説明をそのまま紹介したものです。このページは受験指導のためにまとめたもので、大学の公式の資料ではありません。出願の前には、必ずその年度の募集要項を確認してください。写真: Unsplash（色と質感を加工）。' });
+  const ZM = `<link rel="stylesheet" href="/lc.css?v=4"><aside class="nz-lc zm" aria-label="無料Zoom面談"><span class="nz-lc-top"><span class="nz-lc-av" aria-hidden="true"><img src="/og/soudan-cam.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><b>40<small>分</small></b></span><span><span class="nz-lc-k">無料・1対1</span><b class="nz-lc-h"><span>総合型選抜<wbr>9年目の<wbr>プロに</span><span><mark>直接相談</mark>できる。</span></b><span class="nz-lc-s">珍しい学部が気になるけれど、自分に合うか分からない。どの大学・どの方式で行くか。40分のZoomで一緒に考えます。</span></span></span><a class="nz-lc-btn cal" href="/soudan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zM5 9h14v10H5V9z"/></svg>空いている日時を見て予約する</a></aside>`;
+  const F = 'gakubu/mezurashii.html';
+  // 学部紹介のページなので、冒頭は無料相談の案内にする。要点・目次の代わりに絵の一覧を最初に見せる
+  out[F] = out[F].replace(LC_LINE, () => ZM).replace(/<section class="sum"[\s\S]*?<\/section>\s*<nav class="toc"[\s\S]*?<\/nav>\s*/, '');
 }
 
 /* ---------- /koubo 公募推薦とは（2026-12-23） ---------- */

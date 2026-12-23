@@ -412,7 +412,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 <li>大学が出す条件（推薦要件）を満たした人が出願できます。<b>評定平均を条件にする大学</b>もあります。</li>
 <li>どの高校からでも出せる<b>「公募制」</b>と、大学が指定した高校の生徒だけが出せる<b>「指定校制」</b>があります。</li>
 <li>出願は<b>11月1日から</b>、合格発表は<b>12月1日から</b>。総合型選抜より2か月あとです。</li>
-<li>2026年度の大学入学者のうち<b>33.4%</b>が学校推薦型選抜でした。私立大学では37.8%です。</li>
+<li>2026年度に学校推薦型選抜で入学したのは<b>217,276人</b>で、入学者全体の<b>33.4%</b>です。私立大学では37.8%です。</li>
 <li>大学の<b>99.2%（774校）</b>が学校推薦型選抜を実施しています。私立大学は100%です。</li>
 </ol></section>
 
@@ -482,7 +482,7 @@ ${list.map(x => card(x.p, { t: x.t, h: x.h })).join('')}
 <li><span class="d">2027年2月1日〜3月25日</span><span>一般選抜の個別試験</span></li>
 </ul>
 <ul class="nums">
-<li><span class="v">33.4<small>%</small></span><p><b>2026年度、学校推薦型選抜で入学した人の割合</b>（大学全体、217,276人）。</p></li>
+<li><span class="v">33.4<small>%</small></span><p><b>2026年度の入学者全体のうち、学校推薦型選抜で入学した人の割合。</b>人数は217,276人です。</p></li>
 <li><span class="v">37.8<small>%</small></span><p><b>私立大学では、3人に1人を超えます。</b>国立大学は12.8%です。</p></li>
 <li><span class="v">54.4<small>%</small></span><p><b>総合型選抜（21.0%）と合わせた年内入試の割合。</b>大学に入る人の半分を超えます。</p></li>
 </ul>
@@ -1630,14 +1630,14 @@ ${SHELF('あわせて読む', ['/ryoho', '/bairitsu', '/heigan', '/suisen', '/ca
 <div class="sj-t" id="c1-1"><h3><i>1</i>志望理由書</h3>
 <p>「学び直したい」だけでは足りません。仕事や生活の中で何に引っかかったのか、それを考えるのになぜその学部が要るのか。経歴の説明で終わらせず、<b>経験を問いに変える</b>ところまで書きます。</p>
 <dl><div><dt>慶應通信</dt><dd>720字×2と150字</dd></div><div><dt>同志社 スポーツ健康</dt><dd>1,200字</dd></div><div><dt>京都女子</dt><dd>自己推薦書 1,200字程度</dd></div><div><dt>日本女子</dt><dd>400〜1,000字</dd></div></dl>
-<a class="sj-a" href="/gokui/shibou">志望理由書の極意を読む</a>　<a class="sj-a" href="/keio-tsushin/shibou">慶應通信の志望理由書の書き方</a></div>
+<a class="sj-a" href="/shakaijin-shibou">社会人入試の志望理由書の書き方</a>　<a class="sj-a" href="/keio-tsushin/shibou">慶應通信の志望理由書の書き方</a></div>
 <div class="sj-t" id="c1-2"><h3><i>2</i>小論文</h3>
 <p>試験会場で書く大学と、家で書いて送る大学があります。久しぶりに長い文章を書く人は、<b>時間を計って最後まで書く</b>ところから始めます。</p>
 <dl><div><dt>明治 文</dt><dd>90分</dd></div><div><dt>東洋・神奈川・京都橘</dt><dd>60分</dd></div><div><dt>中央 商</dt><dd>60分（外国語60分も）</dd></div><div><dt>立正 法</dt><dd>事前課題 1,600字</dd></div></dl></div>
 <div class="sj-t" id="c1-3"><h3><i>3</i>面接</h3>
 <p>働いてきたことは、面接でいちばん深く聞かれます。志望理由書に書いたことを自分の言葉で説明し、<b>仕事や家庭と両立できるか</b>にも答えられるようにします。</p>
 <dl><div><dt>武蔵野</dt><dd>口頭試問をふくめて20分</dd></div><div><dt>京都橘</dt><dd>15分</dd></div><div><dt>成蹊 理工</dt><dd>社会での経験と学びたいことを約10分発表</dd></div><div><dt>東洋 社会</dt><dd>小論文と同じ100点</dd></div></dl>
-<a class="sj-a" href="/giho/kincho">面接で緊張しない方法を読む</a></div>
+<a class="sj-a" href="/shakaijin-mensetsu">社会人入試の面接で聞かれること</a>　<a class="sj-a" href="/giho/kincho">面接で緊張しない方法を読む</a></div>
 </section>
 
 <section class="ch" id="c2"><p class="no"><b>02</b></p><h2 id="sjo-h">いまから出せる社会人入試</h2>

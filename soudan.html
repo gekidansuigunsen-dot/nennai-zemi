@@ -81,10 +81,11 @@ h1#h>span{font-size:min(1em,calc((100vw - 72px)/11.8))}
 .flow li{position:relative;padding:0 0 22px 58px}
 .flow li::before{content:"";position:absolute;left:21px;top:40px;bottom:2px;border-left:1px dashed var(--line)}
 .flow li:last-child::before{display:none}
-.flow .m{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--lat);font-size:.8rem;line-height:1;text-align:center}
-.flow .m i{display:block;font-style:normal;font-size:1.15rem}
+.flow .m{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--lat);font-size:.66rem;font-weight:600;letter-spacing:.06em;line-height:1;text-align:center}
+.flow .m>span{display:block}
+.flow .m i{display:block;margin-top:1px;font-family:var(--min);font-style:normal;font-weight:700;font-size:1.12rem;line-height:1;letter-spacing:0}
 .flow b{display:block;font-family:var(--min);font-weight:800;font-size:1.12rem;line-height:1.5;padding-top:2px}
-.flow span{display:block;margin-top:3px;font-size:.88rem;color:var(--sub);line-height:1.75}
+.flow li>span:not(.m){display:block;margin-top:3px;font-size:.88rem;color:var(--sub);line-height:1.75}
 .take{margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .take p.t{font-size:.74rem;font-weight:700;letter-spacing:.14em;color:var(--sub)}
 .take ul{list-style:none;margin-top:6px}

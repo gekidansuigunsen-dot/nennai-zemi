@@ -1106,7 +1106,7 @@ ${TBL(['大学', '入試', '英語の基準'], [
   ['chuo-sougou', '中央大学', '国際経営学部 自己推薦／法学部 英語運用能力特別入試', '国際経営は英検CSE2304以上（準1級以上）、法は英検1級・IELTS 6.0など'],
   ['meiji-sougou', '明治大学 国際日本学部', '特別入試', '英検準1級・TEAP 309・IELTS 5.5など'],
   ['aoyama-jiko', '青山学院大学', '自己推薦（英米文・地球社会共生）', '英検準1級以上・TEAP 300・IELTS 5.5など'],
-  ['doshisha-sougou', '同志社大学', '商学部 AO／法学部 自己推薦', '商はTEAP 280・TOEIC L&R 650・IELTS 5.5など、法は英検準1級・TOEIC 700・IELTS 6.0などのいずれか'],
+  ['doshisha-sougou', '同志社大学', '商学部 AO／法学部 自己推薦', '商はTEAP 280・TOEIC L&R 650・IELTS 5.5など（英検は使えない）、法は英検準1級・TOEIC 700・IELTS 6.0などのいずれか'],
   ['gakushuin-sougou', '学習院大学', '公募推薦（政治）・AO（国際社会科学）', '英検準1級かつCSE2304など'],
   ['kitakyu-suisen', '北九州市立大学 英米学科', '全国推薦', '英検準1級・TOEIC L&R 640・GTEC 1230などのどれか'],
   ['ycu-sougou', '横浜市立大学', '総合型選抜（区分A）・医学部医学科', '区分Aは準1級相当以上。データサイエンスも準1級相当以上'],
@@ -2673,7 +2673,7 @@ ${SHELF('あわせて読む', ['/sogo', '/calendar', '/heigan', '/hyotei-nashi',
    大学別ページを足したら joken_data.py → node hub/build-hubs.js → node hub/link-clusters.js。 */
 {
   const J = JSON.parse(fs.readFileSync(path.join(__dirname, 'joken.json'), 'utf8'));
-  const R = J.rows, U = J.univ;
+  const RA = J.rows, R = RA.filter(r => !r.dup), U = J.univ;   // dup=学部のページと同じ入試（入試の一覧では数えない）
   const yomi = {}; U.forEach(u => yomi[u.s] = u.y || u.u);
   const byY = (a, b) => (yomi[a.s] || '').localeCompare(yomi[b.s] || '', 'ja') || a.s.localeCompare(b.s);
   const nU = rs => new Set(rs.map(r => r.u)).size;
@@ -2684,7 +2684,8 @@ ${SHELF('あわせて読む', ['/sogo', '/calendar', '/heigan', '/hyotei-nashi',
   const cut = (t, n = 40) => { t = String(t || ''); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
   const fx = v => v === '記載なし' ? '要項で確認' : v;
   const val = (x) => x ? esc(fx(x[0])) : '<span style="color:#888">—</span>';
-  const pick = (rs, k) => { const v = [...new Set(rs.filter(r => r[k]).map(r => fx(r[k][0])))]; return v.length ? esc(cut(v.slice(0, 2).join('／') + (v.length > 2 ? ' ほか' : ''), 44)) : '<span style="color:#888">—</span>'; };
+  const hv = r => r.hv ? [r.hv] : r.h;   // 「ひとこと」の欄がない表の評定
+  const pick = (rs, k) => { const v = [...new Set(rs.filter(r => r[k]).map(r => fx((k === 'h' ? hv(r) : r[k])[0])))]; return v.length ? esc(cut(v.slice(0, 2).join('／') + (v.length > 2 ? ' ほか' : ''), 44)) : '<span style="color:#888">—</span>'; };
   const DATE = '2026-12-17';
   const NOTE = '一覧の事実は、このサイトの大学別ページで各大学の公式の入学試験要項・入試サイトから確かめたものです（出典は各大学のページに載せています）。要項が読めなかった項目は一覧に入れていません。このページは受験指導のためにまとめたもので、大学の公式の資料ではありません。出願の前には、必ずその年度の募集要項を確認してください。';
   const BASE = { kicker: '条件でさがす', theme: '#4f6bff', colors: ['#4f6bff', '#ffd36b', '#ff7aa8', '#8ff0d4'], date: DATE, parent: PAR, og: OGJ, gift: '志望校 志望学部 入試の名前', src: [], note: NOTE };
@@ -2756,7 +2757,7 @@ ${OTHER(`/joken/hyotei-${k}`)}
       toc: [['c1', '英検2級以下で出せる入試の一覧'], ['c2', 'スコアの読みかた'], ['c3', '英語の条件がない入試'], ['faq', 'よくある質問']],
       body: () => `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>英検2級以下で<br>出せる入試の一覧。</h2>
 <p class="lead">大学の読みの順に並べています。<mark>準1級以上を求める入試や、基準のスコアが英検2級の合格点を超える入試</mark>は入れていません。</p>
-${TBL(['大学', '入試', '英語の基準', 'ひとこと', '評定'], rs.map(r => [r.s, esc(r.u), esc(cut(r.m, 30)), esc(r.e[0]), esc(r.e[1] || ''), val(r.h)]))}
+${TBL(['大学', '入試', '英語の基準', 'ひとこと', '評定'], rs.map(r => [r.s, esc(r.u), esc(cut(r.m, 30)), esc(r.e[0]), esc(r.e[1] || ''), val(hv(r))]))}
 ${HOWTO}
 </section>
 <section class="ch" id="c2"><p class="no"><b>02</b></p><h2>スコアの<br>読みかた。</h2>
@@ -2798,7 +2799,7 @@ ${OTHER('/joken/eiken-2kyu')}
       toc: [['c1', `${nm}の併願できる入試の一覧`], ['c2', '併願の組みかた'], ['faq', 'よくある質問']],
       body: () => `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>${nm}の、<br>併願できる入試。</h2>
 <p class="lead">大学の読みの順に並べています。順位ではありません。</p>
-${TBL(['大学', '入試', '併願', '評定', '英語'], rs.map(r => [r.s, esc(r.u), esc(cut(r.m, 30)), esc(r.g[0]), val(r.h), val(r.e)]))}
+${TBL(['大学', '入試', '併願', '評定', '英語'], rs.map(r => [r.s, esc(r.u), esc(cut(r.m, 30)), esc(r.g[0]), val(hv(r)), val(r.e)]))}
 ${HOWTO}
 </section>
 <section class="ch" id="c2"><p class="no"><b>02</b></p><h2>併願の、<br>組みかた。</h2>
@@ -2815,7 +2816,7 @@ ${OTHER(`/joken/heigan-${slug}`)}
   // ---- 地域の一覧 ----
   for (const [rg, slug, nm, nm2] of [['関東', 'kanto', '関東', '東京・神奈川・千葉・埼玉など'], ['関西', 'kansai', '関西', '大阪・京都・兵庫・奈良'], ['中部', 'chubu', '東海・中部', '愛知・静岡・長野など'], ['そのほか', 'chiho', '北海道・東北・中国・四国・九州', '']]) {
     const us = U.filter(u => u.r === rg).sort(byY);
-    const rowsOf = s => R.filter(r => r.s === s);
+    const rowsOf = s => RA.filter(r => r.s === s);
     const n = new Set(us.map(u => u.u)).size;
     const ex = [...new Set(us.map(u => u.u))].slice(0, 6).join('・');
     const nk = new Set(us.filter(u => u.k !== 'shi').map(u => u.u)).size;
@@ -2842,7 +2843,7 @@ ${OTHER(`/joken/${slug}`)}
   // ---- 国公立 ----
   {
     const us = U.filter(u => u.k !== 'shi').sort(byY);
-    const rowsOf = s => R.filter(r => r.s === s);
+    const rowsOf = s => RA.filter(r => r.s === s);
     const n = new Set(us.map(u => u.u)).size;
     const ex = [...new Set(us.map(u => u.u))].slice(0, 6).join('・');
     add({ url: '/joken/kokkoritsu', card: '国公立大学の総合型選抜・推薦 一覧', short: `${n}大学・共通テストの有無も`,
@@ -2868,14 +2869,14 @@ ${OTHER('/joken/kokkoritsu')}
 
   // ---- 英検準1級で出せる ----
   {
-    const r2 = R.filter(r => r.e && r.e[2] === '2kyu'), r1 = R.filter(r => r.e && r.e[2] === 'jun1');
+    const r2 = R.filter(r => r.e && /^2kyu/.test(r.e[2])), r1 = R.filter(r => r.e && r.e[2] === 'jun1');
     const rs = r1.concat(r2).sort((a, b) => (a.e[2] === 'jun1' ? 0 : 1) - (b.e[2] === 'jun1' ? 0 : 1) || byY(a, b));
     const ex = [...new Set(r1.map(r => r.u))].slice(0, 5).join('・');
     add({ url: '/joken/eiken-jun1', card: '英検準1級で出せる総合型選抜', short: `英語の基準が英検準1級以下の入試 ${rs.length}件`,
       H: `英検準1級で出せる総合型選抜・推薦｜英語の基準が英検準1級（CEFR B2）以下の大学・入試一覧`, crumb: '英検準1級で出せる', sub: '英語の基準が英検準1級以下の大学・入試一覧',
       desc: `英検準1級（CEFR B2・CSE 2304）で出願の基準を満たせる総合型選抜・学校推薦型選抜を、各大学の公式の入学試験要項で確かめて一覧にしました。準1級を求める${ex}など${nU(r1)}大学・${r1.length}件と、2級以下で出せる${r2.length}件。`,
       about: ['総合型選抜', '英検', '出願資格'],
-      lead: `「英検準1級を取った。どこに出せる？」。大学別ページで要項から確かめた出願資格のうち、<mark>英語の基準が英検準1級（CEFR B2）以下の入試</mark>を集めました。準1級がちょうど求められる入試を先に、2級以下で出せる入試をあとに並べています。`,
+      lead: `「英検準1級を取った。どこに出せる？」。大学別ページで要項から確かめた出願資格のうち、<mark>英語の基準が英検準1級（CEFR B2）以下の入試</mark>を集めました。準1級がちょうど求められる入試を先に、2級以下で出せる入試をあとに並べています。英検を使えない入試は入れていません。`,
       sum: [`英語の基準が<b>英検準1級</b>（CSE 2304・CEFR B2）ちょうどの入試は、このサイトで確かめた範囲で<b>${nU(r1)}大学・${r1.length}件</b>。`,
         `基準が<b>2級以下</b>の入試も${r2.length}件あり、準1級ならどれも満たせる。合わせて<b>${nU(rs)}大学・${rs.length}件</b>。`,
         '準1級を求める入試は、<b>国際系の学部・学科</b>や英語で学ぶコースに多い。',
@@ -2883,7 +2884,7 @@ ${OTHER('/joken/kokkoritsu')}
         '英検1級・IELTS 6.0以上などを求める入試は入れていない。<b>何技能のスコアか、いつまでの受験か</b>も要項で。'],
       toc: [['c1', '英検準1級以下で出せる入試の一覧'], ['c2', 'スコアの読みかた'], ['faq', 'よくある質問']],
       body: () => `<section class="ch" id="c1"><p class="no"><b>01</b>LIST</p><h2>英検準1級以下で<br>出せる入試の一覧。</h2>
-<p class="lead">「基準」の欄が<mark>準1級</mark>の入試を先に、<mark>2級以下</mark>の入試をあとに、それぞれ大学の読みの順に並べています。順位ではありません。</p>
+<p class="lead">「基準」の欄が<mark>準1級</mark>の入試を先に、<mark>2級以下</mark>の入試をあとに、それぞれ大学の読みの順に並べています。順位ではありません。${r2.filter(r => r.e[2] === '2kyu_cse').map(r => r.u + ' ' + r.m).join('、')}は、受ける級が2級でもよいものの、2級の合格だけでは足りず、CSE2200以上が要ります。</p>
 ${TBL(['大学', '入試', '英語の基準', 'ひとこと', '基準'], rs.map(r => [r.s, esc(r.u), esc(cut(r.m, 30)), esc(r.e[0]), esc(r.e[1] || ''), r.e[2] === 'jun1' ? '準1級' : '2級以下']))}
 ${HOWTO}
 </section>
@@ -2923,7 +2924,7 @@ ${OTHER('/joken/eiken-jun1')}
       toc: [['c1', '既卒生も出せる入試の一覧'], ['c2', '現役生だけの入試'], ['c3', '既卒で出すときの準備'], ['faq', 'よくある質問']],
       body: () => `<section class="ch" id="c1"><p class="no"><b>01</b>LIST</p><h2>既卒生も出せる、<br>入試の一覧。</h2>
 <p class="lead">大学の読みの順に並べています。順位ではありません。<mark>「卒業の条件」</mark>の欄で、自分の卒業年が入るかを確かめてください。</p>
-${TBL(['大学', '入試', '卒業の条件', 'ひとこと', '評定'], rs.map(r => [r.s, esc(r.u), esc(cut(r.m, 30)), esc(r.d[0]), esc(r.d[1] || ''), val(r.h)]))}
+${TBL(['大学', '入試', '卒業の条件', 'ひとこと', '評定'], rs.map(r => [r.s, esc(r.u), esc(cut(r.m, 30)), esc(r.d[0]), esc(r.d[1] || ''), val(hv(r))]))}
 ${HOWTO}
 </section>
 <section class="ch" id="c2"><p class="no"><b>02</b>CURRENT ONLY</p><h2>現役生だけの、<br>入試。</h2>
@@ -2958,7 +2959,7 @@ ${OTHER('/joken/kisotsu')}
       toc: [['c1', '共通テストなしの国公立の一覧'], ['faq', 'よくある質問']],
       body: () => `<section class="ch" id="c1"><p class="no"><b>01</b>LIST</p><h2>共通テストなしの、<br>国公立の一覧。</h2>
 <p class="lead">大学の読みの順に並べています。順位ではありません。</p>
-${TBL(['大学', '入試', '共通テスト', '評定', '併願'], rs.map(r => [r.s, esc(r.u) + `（${KOKU[r.k]}）`, esc(cut(r.m, 30)), esc(r.c[0]) + (r.c[1] ? `<br><small>${esc(cut(r.c[1], 40))}</small>` : ''), val(r.h), val(r.g)]))}
+${TBL(['大学', '入試', '共通テスト', '評定', '併願'], rs.map(r => [r.s, esc(r.u) + `（${KOKU[r.k]}）`, esc(cut(r.m, 30)), esc(r.c[0]) + (r.c[1] ? `<br><small>${esc(cut(r.c[1], 40))}</small>` : ''), val(hv(r)), val(r.g)]))}
 ${HOWTO}
 <p>共通テストを課す入試も含めた国公立の一覧は → <a href="/joken/kokkoritsu">国公立大学の総合型選抜・推薦 一覧</a></p>
 ${OTHER('/joken/kyotsu-nashi')}
@@ -2970,7 +2971,7 @@ ${OTHER('/joken/kyotsu-nashi')}
   // ---- 女子大 ----
   {
     const us = U.filter(u => /女子/.test(u.u) || u.u === '津田塾大学').sort(byY);
-    const rowsOf = s => R.filter(r => r.s === s);
+    const rowsOf = s => RA.filter(r => r.s === s);
     const n = new Set(us.map(u => u.u)).size;
     const ex = [...new Set(us.map(u => u.u))].join('・');
     add({ url: '/joken/joshidai', card: '女子大の総合型選抜 一覧', short: `${n}大学の入試と出願資格`,
@@ -3629,7 +3630,7 @@ ${SHELF('あわせて読む', ['/henko-2028', '/daigaku/toyo-sougou', '/heigan',
     const FAQ = [
       ['神戸大学の「志」特別選抜はいつまでですか？', '2027年度入試（2026年度中に実施）が最後です。神戸大学が2026年7月10日に終了を発表しました。いまの高2が受ける2028年度入試では募集がありません。'],
       ['「志」特別選抜の代わりになる入試はありますか？', '2028年度入試から、国際人間科学部 環境共生学科の総合型選抜（10名）、システム情報学部の総合型選抜（5名）、医学部保健学科 看護学専攻の学校推薦型選抜（5名）が新しく始まります。ほかの学部は、一般選抜の募集人員を増やします。'],
-      ['神戸大学の新しい総合型選抜は、共通テストが必要ですか？', '国際人間科学部 環境共生学科の「自然科学研究受験」は共通テスト（3教科4科目）が必要です。「数理・データサイエンス受験」とシステム情報学部の総合型選抜は、発表された選抜方法に共通テストがありません。'],
+      ['神戸大学の新しい総合型選抜は、共通テストが必要ですか？', '国際人間科学部 環境共生学科の「自然科学研究受験」は共通テスト（英語、数学2科目、理科2科目）が必要です。大学の発表には「3教科4科目」とありますが、並んでいる科目は英語、『数学Ⅰ・A』と『数学Ⅱ・B・C』、理科から2科目です。「数理・データサイエンス受験」とシステム情報学部の総合型選抜は、発表された選抜方法に共通テストがありません。'],
       ['神戸大学の新しい入試に評定の条件はありますか？', 'システム情報学部の総合型選抜は、英語4.0以上・数学4.5以上・物理4.5以上です。看護学専攻の学校推薦型選抜は、全体で4.0以上です。環境共生学科の2つの総合型選抜の出願要件には、評定の数字は書かれていません。'],
     ];
     PAGE4(Object.assign({}, BASE, { url: '/kobe-shi-2028', H: '神戸大学「志」特別選抜は2027年度入試で終了｜2028年度から始まる新しい総合型選抜・推薦', card: '神戸大学の「志」特別選抜は終了、新しい総合型選抜へ', crumb: '神戸「志」特別選抜の終了',
@@ -3670,6 +3671,7 @@ ${TB(['項目', '自然科学研究受験', '数理・データサイエンス�
   [null, '合格発表', '2028年2月上旬', '2027年11月下旬'],
 ])}
 <p>どちらも、合格したら入学することを確約できる人が対象です。1次の合格者は募集人員の2倍（自然科学研究受験は2倍程度）が上限とされています。</p>
+<p class="small">自然科学研究受験の共通テストは、大学の発表に「3教科4科目」とありますが、並んでいる科目は英語、『数学Ⅰ・数学A』と『数学Ⅱ・数学B・数学C』、理科（物理・化学・生物・地学）から2科目です。科目の数え方は、これから出る募集要項で確かめてください。</p>
 </section>
 
 <section class="ch" id="c3">${NO('03', 'システム情報学部')}<h2>システム情報学部の<br>総合型選抜は？</h2>

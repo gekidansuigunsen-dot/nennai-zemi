@@ -1,7 +1,7 @@
 /* 併願プランメーカー（/heigan-plan、RYO 2026-12-24「1つくれ」）。
    日程は /daigaku/nt.js（hub/nittei.txt）、専願・併願は /daigaku/hp.js（hub/heigan.txt）。
    えらんだ大学の順番と入試は nz_hplan に [[slug,[番号]]]。足した大学は「志望校の登録」（fav.js の NZ_FAV）にも入る（外しても登録は消さない）。
-   ?p=sophia-koubo.0~seijo-sougou.0.1 で開くと、送られてきた並びを見せる（端末の保存は変えない）。 */
+   ?k=sophia-koubo.0~seijo-sougou.0.1 で開くと、送られてきた並びを見せる（端末の保存は変えない）。?p= は WordPress が記事の番号と読んで消すので使わない。 */
 (function () {
   var U = window.NZ_NT.u, HP = window.NZ_HP, BY = {};
   U = U.filter(function (u) { return HP[u.s]; });
@@ -158,7 +158,7 @@
     return out;
   }
   function init() {
-    var q = (location.search.match(/[?&]p=([^&#]+)/) || [])[1];
+    var q = (location.search.match(/[?&]k=([^&#]+)/) || [])[1];
     if (q) { try { L = parse(decodeURIComponent(q).split('~').map(function (x) { var a = x.split('.'); return [a[0], a.slice(1).map(Number)]; })); } catch (e) { L = []; } if (L.length) { mode = 'sh'; return; } }
     mode = 'my';
     try { L = parse(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) { L = []; }
@@ -303,7 +303,7 @@
     else if (t.id === 'hp-all') { addAll = 1; more(); }
     else if (t.id === 'hp-back') { history.replaceState(null, '', location.pathname); init(); draw(); }
     else if (t.id === 'hp-send') {
-      var url = location.origin + '/heigan-plan?p=' + L.map(function (l) { return [l.s].concat(l.m).join('.'); }).join('~');
+      var url = location.origin + '/heigan-plan?k=' + L.map(function (l) { return [l.s].concat(l.m).join('.'); }).join('~');
       if (navigator.share) navigator.share({ title: '併願プラン', text: L.map(function (l) { return BY[l.s].u; }).join('・') + 'の併願プラン', url: url }).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { say('リンクをコピーしました。'); }, function () { say(url); });
       else say(url);

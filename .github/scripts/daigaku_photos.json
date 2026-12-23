@@ -12,7 +12,7 @@
   "meiji": {"cap": "駿河台キャンパス リバティタワー", "by": "Kakidai", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Meiji_University_Liberty_tower.jpg", "pos": "50% 8%"},
   "ritsumei-zonshinkan": {"cap": "衣笠キャンパス 存心館", "by": "AngloFrench91", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Zonshinkan_Hall_at_Ritsumeikan_Univ.jpg", "pos": "50% 60%"},
   "kansai-senriyama": {"cap": "千里山キャンパス", "by": "鉄虫。", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:KansaiUV1.JPG", "pos": "60% 50%"},
-  "toyo-hakusan": {"cap": "白山キャンパス", "mod": "切り抜き、形を補正して使用", "by": "Eugene Ormandy", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:20260314_JACET_at_Toyo_University,_Tokyo.jpg", "pos": "50% 60%"},
+  "toyo-hakusan": {"cap": "白山キャンパス", "mod": "切り抜き、形を補正して使用", "pc": "--pw:45vw;--pf:14%", "by": "Eugene Ormandy", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:20260314_JACET_at_Toyo_University,_Tokyo.jpg", "pos": "50% 60%"},
   "toyo-akabanedai": {"cap": "赤羽台キャンパス", "by": "Souka Kinmei", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:HELSPO_HUB-3(South).jpg", "pos": "50% 50%"},
   "komazawa": {"cap": "駒沢キャンパス", "by": "ブルーゾンビ", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Komazawa-univ.2.jpg", "pos": "60% 60%"},
   "senshu-ikuta": {"cap": "生田キャンパス 10号館", "by": "Sinet", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Senshu_University_Ikuta_Campus02.jpg", "pos": "50% 20%"},

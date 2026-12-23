@@ -4,15 +4,16 @@
 const fs = require('fs'), path = require('path');
 const { SYS, KATA, PAST, ODAI } = require('./shoronbun-data.js');
 const R = path.join(__dirname, '..'), rd = f => fs.readFileSync(path.join(R, f), 'utf8');
-const KV = 'sb1', ORG = 'https://nennainyushi.com', SITE = '年内入試攻略まるごとゼミ', DATE = '2026-12-24', DJ = '2026年12月24日';
+const KV = 'sb2', ORG = 'https://nennainyushi.com', SITE = '年内入試攻略まるごとゼミ', DATE = '2026-12-24', DJ = '2026年12月24日';
 const BASE = rd('joken/hyotei-35.html');
 const cut = (a, b) => { const x = BASE.indexOf(a), y = BASE.indexOf(b, x); if (x < 0 || y < 0) throw Error('部品が見つからない: ' + a); return BASE.slice(x, y + b.length); };
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const KN = Object.fromEntries(KATA.map(k => [k[0], k[1]])), SN = Object.fromEntries(SYS.map(s => [s[0], s[1]]));
 for (const p of PAST) if (!KN[p.k] || !SN[p.s] || (p.x && !SN[p.x]) || !/^https:/.test(p.l) || (p.d && !fs.existsSync(path.join(R, `daigaku/${p.d}.html`)))) throw Error('データの誤り: ' + p.u + p.t);
 for (const o of ODAI) if (!KN[o[1]] || !SN[o[0]] || o[5].length !== 3 || (o[1] === 'yo') !== !!o[6]) throw Error('お題の誤り: ' + o[2]);
-const REAL = PAST.filter(p => !p.dup), N = REAL.length, U = new Set(REAL.map(p => p.u)).size, M = ODAI.length;
-const of_ = s => PAST.filter(p => p.s === s).concat(PAST.filter(p => p.x === s));
+const REAL = PAST.filter(p => !p.dup), N = REAL.length, U = new Set(REAL.map(p => p.u)).size, M = ODAI.length, G = REAL.filter(p => p.g).length;
+// 同じ大学の問題は続けて並べる
+const of_ = s => { const a = PAST.filter(p => p.s === s).concat(PAST.filter(p => p.x === s)), us = [...new Set(a.map(p => p.u))]; return us.flatMap(u => a.filter(p => p.u === u)); };
 const yr = p => p.y || '2026年度', KEYS = SYS.map(([s, , t], i) => `<button type="button" data-s="${s}" aria-pressed="${!i}">${t}</button>`).join('');
 
 const page = ({ url, name, T, D, FAQ, img, body, main, last }) => {
@@ -66,24 +67,25 @@ ${cut('<aside class="nza"', '</aside>').replace(/<time datetime="[^"]*">[^<]*<\/
 const LC = cut('<link rel="stylesheet" href="/lc.css', '</aside>');
 
 // ---- 貯蔵庫
-const row = p => `<article class="sb-r" data-k="${p.k}"><p class="u"><b>${p.u}</b>${p.f}</p><h3>${p.t}</h3><p class="q">${p.q}</p><p class="m"><b>${KN[p.k]}</b>　${[yr(p), p.m, p.j ? p.j + '分' : '', p.n || ''].filter(Boolean).join('・')}</p><p class="l"><a href="${esc(p.l)}" target="_blank" rel="noopener">${p.i ? '大学の資料（出題意図・解答例）' : '大学のPDFで設問を読む'}</a>${p.d ? `<a href="/daigaku/${p.d}">この大学の入試</a>` : ''}</p></article>`;
+const row = p => `<article class="sb-r" data-k="${p.k}" data-g="${p.g ? 1 : 0}"><p class="u"><b>${p.u}</b>${p.f}</p><h3>${p.t}</h3><p class="q">${p.q}</p><p class="m"><b>${KN[p.k]}</b>　${[yr(p), p.m, p.j ? p.j + '分' : '', p.n || ''].filter(Boolean).join('・')}</p><p class="l"><a href="${esc(p.l)}" target="_blank" rel="noopener">${p.i === 2 ? '大学のページでテーマを見る' : p.i ? '大学の資料（出題意図・解答例）' : '大学のPDFで設問を読む'}</a>${p.d ? `<a href="/daigaku/${p.d}">この大学の入試</a>` : ''}</p></article>`;
 const cnt = KATA.map(k => [...k, REAL.filter(p => p.k === k[0]).length]).sort((a, b) => b[3] - a[3]);
 page({
-  url: '/shoronbun-kakomon', name: '小論文の過去問 貯蔵庫', img: 'shoronbun-kakomon', main: { '@type': 'CollectionPage' },
-  T: `小論文の過去問を学部別に${N}問｜総合型選抜・学校推薦型選抜の貯蔵庫｜${SITE}`,
-  D: `総合型選抜・学校推薦型選抜の小論文で実際に出たテーマを、${U}大学${N}問、15の学部系統に分けて集めました。何を問われたか、字数と時間、大学が公開している過去問へのリンクつき。法・経済・看護・教育・心理・福祉・理工・芸術など。`,
+  url: '/shoronbun-kakomon', name: '小論文の過去問 貯蔵庫', img: 'shoronbun-kakomon-2', main: { '@type': 'CollectionPage' },
+  T: `小論文の過去問を学部別に${N}問｜総合型選抜・推薦・一般選抜の貯蔵庫｜${SITE}`,
+  D: `総合型選抜・学校推薦型選抜・一般選抜の小論文で実際に出たテーマを、${U}大学${N}問、15の学部系統に分けて集めました。何を問われたか、字数と時間、大学が公開している過去問へのリンクつき。法・経済・看護・教育・心理・福祉・理工・芸術など。`,
   FAQ: [
     ['設問や課題文の原文は、読めますか？', '各問の「大学のPDFで設問を読む」から、大学の公式サイトで読めます。設問と課題文は大学や著者の著作物なので、このページにはテーマと問われ方をまとめた文だけを載せています。課題文は、大学側でも伏せられていることがあります。'],
     ['志望校の過去問がありません。どうすればいいですか？', 'まず大学の入試サイトで「過去問題」や「出題意図」を探してください。見つからなければ、オープンキャンパスや入試課で見られるか聞くのが早道です。それでもない場合は、同じ学部系統のほかの大学の問題で練習できます。'],
     ['小論文の過去問は、何年分解けばいいですか？', '志望校で公開されている分は、全部読んでおきたいところです。同じ学部では、テーマが変わっても問い方と字数が似ていることがよくあります。'],
-    ['一般選抜の小論文も入っていますか？', '入れていません。総合型選抜と学校推薦型選抜で出た小論文だけです。'],
+    ['一般選抜の小論文も入っていますか？', `入っています。${N}問のうち${G}問が一般選抜で、国公立大学の後期日程が中心です。画面の「一般選抜」を押すと、それだけに絞れます。総合型選抜や学校推薦型選抜を受ける人にも、同じ学部のよい練習になります。`],
   ],
   body: `
 <section class="sb" id="sb" data-p="kakomon" aria-labelledby="h">
   <h1 id="h">小論文の過去問 貯蔵庫</h1>
-  <p class="sb-l">総合型選抜と学校推薦型選抜で、実際に出たもの。</p>
+  <p class="sb-l">総合型も、推薦も、一般選抜も。実際に出たもの。</p>
   <div class="sb-a"><output class="sb-n" aria-live="polite"><span id="sb-n">${of_('hou').length}</span><small>問</small></output><p class="sb-w"><b id="sb-g">${SN.hou}</b><span id="sb-y">下に出しています</span></p></div>
-  <div class="sb-q"><div class="sb-k" role="group" aria-label="学部系統">${KEYS}</div></div>
+  <div class="sb-q"><div class="sb-b" role="group" aria-label="入試の種類"><button type="button" data-g="" aria-pressed="true">すべて</button><button type="button" data-g="0" aria-pressed="false">総合型・推薦</button><button type="button" data-g="1" aria-pressed="false">一般選抜</button></div>
+  <div class="sb-k" role="group" aria-label="学部系統">${KEYS}</div></div>
 </section>
 <p class="small" style="margin-top:12px">大学が公式サイトで公開している${U}大学${N}問です。設問の原文は載せず、テーマと問われ方をまとめて、大学の過去問へリンクしています。</p>
 <div class="sb-kt" role="group" aria-label="型でしぼる">${KATA.map(k => `<button type="button" data-k="${k[0]}" aria-pressed="false"><span>${k[1]}</span></button>`).join('')}</div>
@@ -108,11 +110,11 @@ ${cnt.map(k => `<tr><th style="min-width:7.6em">${k[1]}</th><td class="n"><b>${k
 
 // ---- ルーレット
 const f = ODAI.find(o => o[0] === 'hou');
-const past = Object.fromEntries(SYS.map(([s]) => [s, of_(s).map(p => [KN[p.k], p.u, p.f, p.t, [yr(p), p.m, p.n || ''].filter(Boolean).join('・')])]));
+const past = Object.fromEntries(SYS.map(([s]) => [s, of_(s).filter((p, i, a) => a.slice(0, i).filter(q => q.k === p.k).length < 3).map(p => [KN[p.k], p.u, p.f, p.t, [yr(p), p.m, p.n || ''].filter(Boolean).join('・')])]));
 page({
   url: '/shoronbun-odai', name: '小論文お題ルーレット', img: 'shoronbun-odai', main: { '@type': 'WebApplication', applicationCategory: 'EducationalApplication', operatingSystem: 'All', offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' } },
   T: `小論文お題ルーレット｜学部を選んで回す、練習用テーマ${M}題｜${SITE}`,
-  D: `学部を選んで回すと、小論文の練習お題が1つ出る無料の道具です。総合型選抜・学校推薦型選抜の過去問${N}問の型をもとに作った${M}題。書く前の手がかり3つと、時間をはかる時計つき。看護・教育・経済・法・心理・福祉・理工など15の学部系統。`,
+  D: `学部を選んで回すと、小論文の練習お題が1つ出る無料の道具です。総合型選抜・学校推薦型選抜・一般選抜の過去問${N}問の型をもとに作った${M}題。書く前の手がかり3つと、時間をはかる時計つき。看護・教育・経済・法・心理・福祉・理工など15の学部系統。`,
   FAQ: [
     ['このお題は、実際に出た入試問題ですか？', `いいえ。大学の過去問${N}問の型をもとに、このサイトで作った練習用のお題です。実際に出た問題は「小論文の過去問 貯蔵庫」にまとめています。`],
     ['1つのお題に、どのくらい時間をかければいいですか？', '本番の時間に合わせるのが基本です。60分で800字なら、最初の15分は書かずに考えて、最後の5分は読み返しに残すと、途中で話がそれにくくなります。'],

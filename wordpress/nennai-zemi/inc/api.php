@@ -213,7 +213,8 @@ function nz_api_stats() {
 	nz_json($out);
 }
 
-/* 「いま見ている人」の中身：5分以内に動きがあった訪問ごとに、たどったページ（新しい順に最大40訪問）。
+/* 「いま見ている人」の中身：5分以内に動きがあった訪問ごとに、たどったページ（新しい順に最大100訪問）。
+   total は上限なしの人数で、一覧に出し切れない分は画面で「ほか○人」と出す。
    直近5分の訪問だけを絞って読む（last と sid の索引を使う）。訪問の番号（sid）は外に出さない。 */
 function nz_api_live() {
 	global $wpdb;
@@ -221,7 +222,8 @@ function nz_api_live() {
 	$hit = get_transient('nz_stats_live');
 	if (is_array($hit)) return nz_json($hit);
 	$now = nz_now_ms();
-	$sids = $wpdb->get_col($wpdb->prepare("SELECT sid FROM $V WHERE last > %d GROUP BY sid ORDER BY MAX(last) DESC LIMIT 40", $now - 5 * 60000));
+	$sids = $wpdb->get_col($wpdb->prepare("SELECT sid FROM $V WHERE last > %d GROUP BY sid ORDER BY MAX(last) DESC LIMIT 100", $now - 5 * 60000));
+	$total = count($sids) < 100 ? count($sids) : (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(DISTINCT sid) FROM $V WHERE last > %d", $now - 5 * 60000));
 	$visits = array();
 	if ($sids) {
 		$in = implode(',', array_fill(0, count($sids), '%s'));
@@ -252,7 +254,7 @@ function nz_api_live() {
 			$visits[] = $v;
 		}
 	}
-	$out = array('now' => $now, 'visits' => $visits);
+	$out = array('now' => $now, 'total' => $total, 'visits' => $visits);
 	set_transient('nz_stats_live', $out, 15);
 	nz_json($out);
 }

@@ -11,15 +11,16 @@
 大学別ページ（daigaku/*.html）
   5. body に class="dgp" と --un（大学名の文字数。1行いっぱいの大きさを決める）、/daigaku/dgp.css・dgp.js を入れる。
      「慶應義塾大学 法学部」のように続く学部名は <i> で小さく分ける。
+  6. daigaku_photos.json にあるページは、表紙にキャンパス写真とクレジットを入れる（<!--ph-->〜<!--/ph-->。消すときは json から外す）。
 全ページ
   4. 共通のCSS・JSの読み込み番号（?v=）を、いまの版にそろえる（古い番号のページが混ざらないように）。
 """
-import os, re, subprocess, sys
+import html, json, os, re, subprocess, sys
 
 # いまの読み込み番号。共通ファイルを変えたら、ここを上げて実行する
 VERS = {
     '/daigaku/daigaku.css': 'd12',
-    '/daigaku/dgp.css': 'g1',
+    '/daigaku/dgp.css': 'g2',
     '/daigaku/dgp.js': 'g1',
     '/daigaku/fav.js': 'fv6',
     '/tabbar.js': '9kk6pr',
@@ -40,6 +41,9 @@ try:
     PARSER = budoux.load_default_japanese_parser()
 except Exception:
     PARSER = None
+
+with open(os.path.join(root, '.github/scripts/daigaku_photos.json'), encoding='utf-8') as _f:
+    PHOTOS = json.load(_f)
 
 ENG = r'[A-Z](?:[A-Z0-9 .,;:·?!\'’/\-]|&amp;)*'
 
@@ -99,7 +103,7 @@ def polish_article(s, page=''):
     return s
 
 
-def polish_daigaku(s):
+def polish_daigaku(s, slug):
     m = re.search(r'(<h1[^>]*><span class="u">)((?:[^<]|<wbr>)*)(</span>|<i>)', s)
     if not m or '<section class="st"' not in s:
         return s
@@ -116,7 +120,36 @@ def polish_daigaku(s):
     if '/daigaku/dgp.css' not in s:
         s = re.sub(r'(<link rel="stylesheet" href="/nzh\.css\?v=[^"]*">)',
                    r'\1<link rel="stylesheet" href="/daigaku/dgp.css?v=0"><script src="/daigaku/dgp.js?v=0" defer></script>', s, count=1)
-    return s
+    return campus_photo(s, slug, name)
+
+
+def cc_url(lic):
+    """'CC BY-SA 4.0' → 使用条件のページ"""
+    if lic == 'CC0':
+        return 'https://creativecommons.org/publicdomain/zero/1.0/deed.ja'
+    m = re.fullmatch(r'CC (BY(?:-SA)?) (\d\.\d)', lic)
+    return 'https://creativecommons.org/licenses/%s/%s/deed.ja' % (m.group(1).lower(), m.group(2)) if m else None
+
+
+def campus_photo(s, slug, univ):
+    """表紙の写真とクレジット。写真は題名の前（スマホはいちばん上、PCは右に大きく）、クレジットは表紙の最後"""
+    s = re.sub(r'\s*<!--ph-->.*?<!--/ph-->', '', s, flags=re.S)
+    name = PHOTOS['pages'].get(slug)
+    if not name:
+        return s
+    f = PHOTOS['photos'][name]
+    e = html.escape
+    img = ('<!--ph--><img class="ph" src="/og/campus/%s.webp" srcset="/og/campus/%s-s.webp 1200w, /og/campus/%s.webp 1600w" '
+           'sizes="(min-width:1100px) 56vw, 100vw" alt="%s" style="object-position:%s" fetchpriority="high" decoding="async"><!--/ph-->'
+           % (name, name, name, e(univ + ' ' + f['cap']), f['pos'] + (';' + f['pc'] if f.get('pc') else '')))
+    url = cc_url(f['lic'])
+    lic = '<a href="%s" target="_blank" rel="noopener license">%s</a>' % (url, e(f['lic'])) if url else 'パブリックドメイン'
+    cr = ('<!--ph--><p class="ph-c">写真：%s <span>撮影 <a href="%s" target="_blank" rel="noopener">%s</a>（%s、切り抜いて使用）</span></p><!--/ph-->'
+          % (e(f['cap']), e(f['page']), e(f['by']), lic))
+    m = re.search(r'<section class="st"[^>]*>', s)
+    end = s.index('</section>', m.end())
+    top = s[m.end():end].replace(' fetchpriority="high"', ' loading="lazy"')
+    return s[:m.end()] + '\n  ' + img + top.rstrip() + '\n  ' + cr + '\n' + s[end:]
 
 
 def bump(s):
@@ -136,7 +169,7 @@ def main():
         if '/daigaku/daigaku.css' in s:
             s = polish_article(s, f)
             if f.startswith('daigaku/'):
-                s = polish_daigaku(s)
+                s = polish_daigaku(s, os.path.basename(f)[:-5])
         s = bump(s)
         if s != s0:
             open(p, 'w', encoding='utf-8').write(s)

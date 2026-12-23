@@ -1,0 +1,99 @@
+/* 英語資格の換算と出願チェック（/eigo-shikaku）。daigaku.css に足して使う。
+   色の面に大きな数字、その下に白い操作盤。押すとボタンがくぼんで色がつく */
+.ek{position:relative;isolation:isolate;overflow:hidden;overflow:clip;margin:12px -8px 0;padding-top:24px;border-radius:28px;background:#187f86;color:#fff;box-shadow:0 26px 50px -28px rgba(20,60,110,.6)}
+.ek::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(120% 60% at 0 0,#13826f 0,transparent 60%),radial-gradient(90% 60% at 100% 6%,#2c62b8 0,transparent 65%),radial-gradient(90% 50% at 60% 48%,#7b4bb5 0,transparent 70%)}
+.ek::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);background-size:180px 180px;mix-blend-mode:soft-light;opacity:.9;pointer-events:none}
+.ek [hidden]{display:none!important}
+.ek h1,.ek-l,.ek-a{padding:0 24px}
+.ek h1{font-family:var(--min);font-weight:700;font-size:1.18rem;line-height:1.5;letter-spacing:.04em}
+.ek-l{font-size:.8rem;line-height:1.7}
+.ek-a{display:flex;align-items:flex-end;gap:18px;margin:24px 0 26px;min-height:7rem}
+.ek-n{flex:none;font-family:var(--min);font-weight:600;font-size:6.6rem;line-height:.95;letter-spacing:-.05em;font-feature-settings:"lnum";white-space:nowrap}
+.ek-n.l{font-size:4.9rem}
+.ek-n.ll{font-size:4rem}
+.ek-n small{display:block;font-size:1.7rem;letter-spacing:.04em;line-height:1.2}
+.ek-w{min-width:0;padding-bottom:8px;font-size:.76rem;line-height:1.75}
+.ek-w b{display:block;font-size:.98rem;font-weight:700;white-space:nowrap}
+.ek-w span{display:block}
+.ek button{font:inherit;color:inherit;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
+.ek-q{padding:18px 18px 22px;border-radius:26px 26px 0 0;background:#fff;color:var(--ink)}
+/* 試験 */
+.ek-t{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;justify-items:start;gap:0 10px;margin:0 6px}
+.ek-t button{min-height:42px;font-size:.95rem;color:var(--sub);background:linear-gradient(var(--mk),var(--mk)) 0 74%/0 34% no-repeat;transition:background-size .22s}
+.ek-t [aria-pressed=true],.ek-t .dn{color:var(--ink);background-size:100% 34%}
+.ek-t [aria-pressed=true]{font-weight:700}
+/* 級 */
+.ek-k{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.ek-k button{height:66px;border-radius:18px;font-family:var(--min);font-weight:700;font-size:1.35rem;line-height:1.1;background:linear-gradient(#fff,#f8f8f4);box-shadow:0 0 0 1px rgba(30,60,80,.07),0 1px 1px rgba(30,60,80,.1),0 10px 18px -8px rgba(30,60,80,.3);transition:transform .28s cubic-bezier(.2,1.5,.4,1),box-shadow .2s,background .2s,color .2s}
+.ek-k small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em}
+.ek-k [aria-pressed=true]{background:linear-gradient(150deg,#147f7a,#4a59bd);color:#fff;box-shadow:0 10px 18px -8px rgba(40,80,170,.65)}
+.ek-k button.dn{transform:scale(.93);background:linear-gradient(150deg,#0e5f5c,#36439a);color:#fff;box-shadow:inset 0 4px 10px rgba(0,20,60,.45);transition-duration:.05s}
+/* 2つから選ぶ */
+.ek-s{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;padding:4px;border-radius:999px;background:#eff0ea}
+.ek-s button{min-height:42px;border-radius:999px;font-size:.86rem;font-weight:700;color:var(--sub);white-space:nowrap;transition:background .2s,transform .12s}
+.ek-s [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(30,50,60,.16)}
+.ek-s button.dn{transform:scale(.95)}
+.ek-c{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 6px 0;font-size:.9rem;font-weight:700}
+.ek-c small{display:block;font-size:.74rem;font-weight:500;color:var(--sub);line-height:1.5}
+.ek-c input{width:9rem;min-height:46px;padding:0 2px;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:none;font-family:var(--min);font-weight:700;font-size:1.4rem;color:inherit;text-align:right}
+.ek-c input::placeholder{font-size:1rem;font-weight:500;color:#7a7f87}
+/* スコア */
+.ek-v{margin-top:16px}
+.ek-v p{margin:0 4px;font-size:.84rem;color:var(--sub);line-height:1.6}
+.ek-v p b{margin-left:.3em;font-family:var(--min);font-size:1.3rem;color:var(--ink);font-feature-settings:"lnum"}
+.ek-r{display:grid;grid-template-columns:54px minmax(0,1fr) 54px;align-items:center;gap:12px;margin-top:6px}
+.ek-r button{height:54px;border-radius:18px;font-size:1.4rem;line-height:1;background:linear-gradient(#fff,#f8f8f4);box-shadow:0 0 0 1px rgba(30,60,80,.07),0 1px 1px rgba(30,60,80,.1),0 10px 18px -8px rgba(30,60,80,.3);transition:transform .28s cubic-bezier(.2,1.5,.4,1),box-shadow .2s,background .2s}
+.ek-r button.dn{transform:scale(.92);background:linear-gradient(150deg,#0e5f5c,#36439a);color:#fff;box-shadow:inset 0 4px 10px rgba(0,20,60,.45);transition-duration:.05s}
+.ek-r input{-webkit-appearance:none;appearance:none;width:100%;height:54px;margin:0;background:none;touch-action:pan-y;cursor:pointer}
+.ek-r input::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#147f7a,#4a59bd) 0/var(--p,50%) 100% no-repeat #e6e8e2}
+.ek-r input::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#147f7a,#4a59bd) 0/var(--p,50%) 100% no-repeat #e6e8e2}
+.ek-r input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(30,60,80,.1),0 4px 12px rgba(30,60,80,.35)}
+.ek-r input::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(30,60,80,.1),0 4px 12px rgba(30,60,80,.35)}
+.ek :is(button,input):focus-visible,.er button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* 出願できる入試 */
+.er{margin-top:48px}
+.er>h2{font-family:var(--min);font-weight:800;font-size:clamp(1.45rem,6.4vw,1.8rem);line-height:1.5;letter-spacing:.02em}
+.er>.small{margin-top:16px}
+.er-f button{min-height:44px;margin-top:6px;padding:0;border:0;background:none;font:inherit;font-size:.88rem;color:var(--sub);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.er-f span{padding:0 .1em;border-bottom:1px solid currentColor;background:linear-gradient(var(--mk),var(--mk)) 0 88%/0 38% no-repeat;transition:background-size .22s}
+.er-f [aria-pressed=true],.er-f .dn{color:var(--ink)}
+.er-f [aria-pressed=true]{font-weight:700}
+.er-f [aria-pressed=true] span,.er-f .dn span{background-size:100% 38%}
+.er h3{margin-top:26px;padding-bottom:8px;border-bottom:1px solid var(--ink);font-size:.95rem;font-weight:700;line-height:1.6}
+.er h3 b{margin:0 .12em;font-family:var(--min);font-size:1.7rem;font-weight:800}
+.er-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;line-height:1.55}
+.er-r b{display:block;font-family:var(--min);font-weight:800;font-size:1.08rem}
+.er-r small{display:block;font-size:.78rem;color:var(--sub);font-weight:500}
+.er-r i{display:block;font-style:normal;font-size:.76rem;margin-top:2px}
+.er-r em{max-width:10.5em;font-style:normal;font-weight:700;font-size:.88rem;text-align:right}
+.hr-m.er-m{display:block;width:100%;min-height:48px;margin-top:14px;border:1px solid var(--ink);border-radius:999px;background:none;font:inherit;font-weight:700;font-size:.9rem;color:inherit;cursor:pointer}
+.er-x{margin-top:16px;font-size:.92rem;line-height:1.85}
+/* ほかの試験での目安 */
+.er-b{margin-top:14px;font-size:.92rem}
+.er-b b{margin-left:.15em;font-family:var(--min);font-size:2.6rem;font-weight:700;line-height:1.2;font-feature-settings:"lnum"}
+.er-t{list-style:none;border-top:1px solid var(--ink);margin-top:4px}
+.er-t li{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.5}
+.er-t small{display:block;font-size:.74rem;color:var(--sub)}
+.er-t b{font-family:var(--min);font-size:1.2rem;font-weight:700;text-align:right;font-feature-settings:"lnum"}
+.er-t .me b{background:linear-gradient(transparent 60%,var(--mk) 60%)}
+/* 対照表と、入試ごとの一覧 */
+.ek-tb table{width:100%;min-width:0!important;table-layout:fixed;border-collapse:collapse;font-size:.8rem}
+.ek-tb th:first-child{width:27%}
+.ek-tb :is(th,td){padding:9px 2px!important;min-width:0!important;text-align:center;line-height:1.4;white-space:normal}
+.ek-tb tbody th{text-align:left;font-size:.78rem}
+.ek-tb th small{display:block;font-size:.66rem;font-weight:500}
+.el-g{margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid var(--line)!important;background:none!important}
+.el-g summary{border:0!important;background:none!important;padding-left:0!important;display:flex;align-items:baseline;justify-content:space-between;min-height:56px;padding:14px 0;font-family:var(--min);font-weight:800;font-size:1.1rem;cursor:pointer;list-style:none}
+.el-g summary::-webkit-details-marker{display:none}
+.el-g summary small{font-family:var(--jp);font-size:.82rem;font-weight:500;color:var(--sub)}
+.el-g summary small::after{content:"＋";margin-left:.6em}
+.el-g[open] summary small::after{content:"−"}
+.el-g ul{list-style:none;padding-bottom:18px}
+.el-g li{padding:12px 0;border-top:1px solid var(--line);font-size:.86rem;line-height:1.7}
+.ch .el-g li p{margin-top:2px}
+.el-g li small{display:block;color:var(--sub);font-size:.78rem}
+@media (prefers-reduced-motion:reduce){.ek button,.er-f span{transition:none!important}}
+@media (min-width:760px){.ek h1,.ek-l,.ek-a{padding:0 32px}.ek-q{padding:22px 30px 28px}}
+@media (max-width:359px){.ek-a{gap:12px}.ek-n{font-size:5.2rem}.ek-n.l{font-size:4rem}.ek-n.ll{font-size:3.2rem}.ek-s button{font-size:.76rem}}
+.ek .ek-c input:focus-visible{outline:0;border-bottom-color:#2f6fd0;box-shadow:0 2px 0 #2f6fd0}

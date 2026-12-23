@@ -45,6 +45,13 @@ NAME['/kobe-shi-2028'] = '神戸大学の「志」特別選抜は終了、新し
 NAME['/happyo'] = '総合型選抜・推薦の合格発表はいつ？';
 NAME['/kokuritsu-suisen-bairitsu'] = '国公立大学の推薦の倍率一覧';
 NAME['/koubo'] = '公募推薦とは？';
+NAME['/tsushinsei'] = '通信制高校からの総合型選抜';
+NAME['/kosotsu-nintei'] = '高卒認定で受ける総合型選抜';
+NAME['/kikokusei'] = '帰国生入試と総合型選抜';
+NAME['/hennyu'] = '大学編入の出願資格';
+// 対象者別ページ（hub/build-kt.js が作る）へのリンクを、近いページの「まとめて読む」の先頭に足す
+const TS = ['/tsushinsei', '/kosotsu-nintei', '/kikokusei', '/hennyu'];
+const EXTRA = { '/joken/kisotsu': TS, '/shakaijin': TS, '/hyotei-nashi': TS, '/henko-2028': ['/kikokusei'], '/eiken': ['/kikokusei'], '/koubo': ['/tsushinsei', '/kosotsu-nintei'], '/shiteiko': ['/tsushinsei'] };
 NAME['/merit-demerit'] = '総合型選抜のメリット・デメリット';
 NAME['/katsudo-hokokusho'] = '活動報告書とは？書き方と、志望理由書との違い';
 NAME['/entry-sheet'] = 'エントリーシートとは？出願との違い';
@@ -110,6 +117,7 @@ for (const c of CL) {
     if (c.nosib) sib = [];  // 大学別：ほかの大学はページ下の大学名タイルで出すので、文字の一覧は出さない（RYO 2026-12-11）
     if (c.pil === 'gakubu') { const g = GKP.find(x => '/gakubu/' + x[3] === p); if (g) sib = [g[0]].concat(sib); }
     sib = sib.concat(c.more || []);
+    sib = (EXTRA[p] || []).concat(sib);
     const box = `<aside class="nzp" aria-label="このテーマをまとめて読む"><p class="nzp-k">${esc(c.label)}をまとめて読む</p><a class="nzp-p" href="${pu}"><b>${esc(pt)}</b><small>${esc(ph)}</small></a><ul>${sib.map(x => `<li><a href="${x}">${esc(title(x))}</a></li>`).join('')}</ul></aside>\n`;
     s = s.replace(/<aside class="nzp"[\s\S]*?<\/aside>\n?/, '');
     if (!s.includes('<aside class="nza"')) { console.warn('no author box', p); continue; }

@@ -15,3 +15,24 @@
 .cn-b small{display:block;margin-top:3px;font-size:.74rem;font-weight:500}
 .cn-t{margin-top:18px;font-weight:700}
 @media (min-width:900px){.cn{margin-left:0;margin-right:0;padding:48px 40px 38px}}
+/* 駆け込みの案内。答えのすぐ下に置く版（/keio-tsushin/ の子ページ）と、.cn の頭に入る残り日数 .kd。日数は /cn.js */
+.cnr{position:relative;overflow:hidden;isolation:isolate;display:block;margin:24px -8px 0;padding:24px 18px 22px;border-radius:24px;color:#fff;text-align:center;text-decoration:none}
+.cnr,.cn.hot{background:#a81c3f}
+.cnr::before,.cn.hot::before{content:"";position:absolute;inset:-40%;z-index:-2;background:radial-gradient(circle at 26% 30%,#e2412a 0,transparent 34%),radial-gradient(circle at 78% 26%,#7a1fa8 0,transparent 36%),radial-gradient(circle at 24% 80%,#6a1a8c 0,transparent 32%),radial-gradient(circle at 76% 78%,#d93a1f 0,transparent 30%),radial-gradient(circle at 52% 52%,#c4215c 0,transparent 46%)}
+.cnr::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);background-size:180px 180px;mix-blend-mode:soft-light;opacity:.95;pointer-events:none}
+.kd{display:block;text-align:center}
+.kd-t{display:block;font-size:1rem;font-weight:900;line-height:1.6}
+.kd-n{display:flex;align-items:baseline;justify-content:center;gap:.08em;margin:2px 0 6px;font-family:var(--min);font-weight:800;line-height:1.05;text-shadow:0 2px 18px rgba(60,5,30,.4)}
+.kd-n i{font-style:normal;font-size:1.7rem}
+.kd-n b{font-size:min(29vw,8.4rem);letter-spacing:-.03em;color:#ffe45c;font-variant-numeric:lining-nums}
+.kd-n.now b{font-size:min(17vw,5rem);letter-spacing:0}
+.kd-s{display:block;font-size:.86rem;font-weight:700;line-height:1.8}
+.kd [hidden],.kd-n[hidden]{display:none}
+.cn .kd{margin:-8px 0 24px;padding:0 0 22px;border-bottom:1px solid rgba(255,255,255,.45)}
+.cnr .go{display:block;margin:16px auto 12px;max-width:420px;padding:17px 12px;border-radius:16px;background:#ffe45c;color:#14171d;font-size:1.3rem;font-weight:900;line-height:1.4}
+.cn.hot .cn-b{background:#ffe45c;font-size:1.25rem}
+.cnr:hover .go,.cn.hot .cn-b:hover{background:#fff}
+.cnr .nt{display:block;font-size:.82rem;line-height:1.8}
+@media (prefers-reduced-motion:no-preference){.cnr .go,.cn.hot .cn-b{animation:cn-go 1.8s ease-in-out infinite}}
+@keyframes cn-go{0%,62%,100%{transform:none}72%{transform:scale(1.035)}80%{transform:scale(.995)}88%{transform:scale(1.02)}}
+@media (min-width:900px){.cnr{margin-left:0;margin-right:0;padding:36px 32px 32px}}

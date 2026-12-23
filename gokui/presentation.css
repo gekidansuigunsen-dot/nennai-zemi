@@ -1,0 +1,73 @@
+/* プレゼンの極意：志望理由書の極意（shibou.css）の型に、スライドの見本だけを足す。
+   見本は画像ではなくHTML。.sl の中の大きさは cqw（スライドの幅を100とする単位）で決めるので、どの幅でも同じ見え方になる */
+.page{--ac:#e8432e}
+.hero.pz{--b:#2f56d9;--c1:#8fe3ff;--c2:#7a4dff;--c3:#ff7fa6}
+.pz h1 .big{font-size:2.1em}
+.o0{--b:#1f3f9c;--c1:#6fd0ff;--c2:#ff7a9a;--c3:#8f6bff}
+.o1{--b:#3d2fd8;--c1:#ff74b2;--c2:#4fc3ff;--c3:#b9f3e1}
+.o2{--b:#ff7a59;--c1:#ffd98a;--c2:#ff3f84;--c3:#7a5cff}
+.o3{--b:#14907d;--c1:#c9f7e6;--c2:#4f6bff;--c3:#ffb38a}
+.o4{--b:#6a2fd0;--c1:#ff8a6b;--c2:#5fd0ff;--c3:#ffc9dc}
+
+.chap h3{font-family:var(--hd);font-weight:900;font-size:20px;line-height:1.55;margin-top:48px}
+.chap h3 i{font-style:normal;font-family:var(--mono);font-size:13px;color:var(--sub);margin-right:10px}
+.chap h3+.t{margin-top:8px}
+.nt{margin-top:12px;font-size:12.5px;line-height:1.8;color:var(--sub)}
+
+/* スライドの見本 */
+.sl{position:relative;display:block;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:#fff;border:1px solid rgba(22,19,31,.2);color:#16131f;font-family:var(--hd);line-height:1.4}
+.sl *{margin:0}
+.sl .a{position:absolute}
+.sl .h{position:absolute;left:7cqw;right:0;top:7.5cqw;font-weight:900;font-size:5.5cqw!important;line-height:1.35;letter-spacing:-.02em;white-space:nowrap}
+.sl .h em,.sl .c em{font-style:normal;color:var(--ac)}
+.sl .c{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 7cqw;font-weight:900;font-size:9.4cqw!important;line-height:1.35;letter-spacing:-.02em}
+.sl .c small{font-size:4.2cqw!important;font-weight:700;letter-spacing:0;color:#6b6678;margin-bottom:2cqw}
+.sl svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.sl svg text{font-family:var(--hd);font-weight:700}
+.sl.dk{background:#1b2a6b;color:#fff;border-color:#1b2a6b}
+.sl.dk .c em{color:#ffd36b}
+.sl.dk .c small{color:#c3cbee}
+.sl .bad-t{position:absolute;left:4cqw;top:3cqw;font-weight:700;font-size:5cqw!important}
+.sl .bad-l{position:absolute;left:4cqw;right:3cqw;top:12.5cqw;font-family:var(--jp);font-size:2.75cqw!important;line-height:1.62}
+.sl .bad-l li{padding-left:3cqw;text-indent:-3cqw}
+.sl .bad-l li::before{content:"・";display:inline-block;width:3cqw;text-indent:0}
+/* tabbar.js が12px未満の文字を引き上げるので、見本の中だけは !important で元の比率を守る */
+.sl [style*="--f"]{font-size:var(--f)!important}
+
+figure.fg{margin-top:28px}
+.fg figcaption{margin-top:8px;font-size:13px;line-height:1.75;color:var(--sub)}
+.fg figcaption b,.lb2{display:inline-block;font-family:var(--hd);font-weight:900;font-size:13px;color:var(--ink);margin-right:8px}
+.fg .stk{display:grid;gap:10px}
+.arr{margin:22px 0 -10px;font-family:var(--hd);font-weight:900;font-size:16px;line-height:1.7}
+
+/* 直す前・直した後を横に並べる */
+.ba{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba>div>p{font-family:var(--hd);font-weight:900;font-size:12.5px;line-height:1.5;margin-bottom:6px}
+.ba>div:first-child>p{color:var(--sub);font-weight:700}
+
+/* 実験の結果 */
+.ex2{margin-top:26px;border-top:1px solid var(--ink)}
+.ex2>div{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.ex2 .q1{font-family:var(--hd);font-weight:900;font-size:15.5px;line-height:1.6}
+.ex2 .q1 small{font-family:var(--jp);font-weight:400;font-size:12px;color:var(--sub);margin-left:6px}
+.ex2 .r{display:grid;grid-template-columns:7.2em 1fr 3em;gap:10px;align-items:center;margin-top:9px;font-size:13px;line-height:1.4}
+.ex2 .r u{display:block;height:14px;background:rgba(22,19,31,.1);text-decoration:none}
+.ex2 .r u i{display:block;height:100%;background:#a9a4b5}
+.ex2 .r b{font-family:var(--hd);font-weight:900;font-size:18px;text-align:right}
+.ex2 .r.w u i{background:var(--ac)}
+.ex2 .r.w span{font-weight:700}
+
+/* 手本の一覧 */
+.who{margin-top:26px;border-top:1px solid var(--ink)}
+.who li{padding:15px 0;border-bottom:1px solid var(--line)}
+.who b{display:block;font-family:var(--hd);font-weight:900;font-size:17px;line-height:1.55}
+.who small{display:block;font-size:12px;line-height:1.7;color:var(--sub)}
+.who span{display:block;margin-top:4px;font-size:14.5px;line-height:1.85}
+
+/* 10枚の並べ方 */
+.tenb{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:20px 10px;counter-reset:tn}
+.tenb li{counter-increment:tn}
+.tenb li>p{margin-top:6px;font-size:12.5px;line-height:1.6}
+.tenb li>p::before{content:counter(tn);font-family:var(--mono);font-size:11px;color:var(--sub);margin-right:7px}
+.tenb li>p b{font-family:var(--hd);font-weight:900}
+@media (min-width:600px){.fg .stk.three{grid-template-columns:1fr}.tenb{gap:24px 16px}.ba{gap:16px}}

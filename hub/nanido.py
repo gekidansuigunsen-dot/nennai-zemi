@@ -64,7 +64,7 @@ for n, line in enumerate(open(os.path.join(ROOT, 'hub/nanido.txt'), encoding='ut
                  'p': {k: round(v, 1) for k, v in pt.items()}, 'total': round(sum(pt.values()), 1)})
 if errors: sys.exit('\n'.join(errors))
 rows.sort(key=lambda r: (-r['total'], -r['a'] / r['b'], r['u'], r['n']))
-for r in rows: r['rank'] = 1 + sum(1 for q in rows if q['total'] > r['total'])
+for i, r in enumerate(rows): r['rank'] = i + 1  # 同じ点なら倍率の高いほうを上に
 out = {'n': len(rows), 'univ': len({r['u'] for r in rows}), 'min': MIN_APPLY,
        'max': {'bairitsu': BAIRITSU_MAX, 'joken': 11 + 8 + 3, 'senko': SENKO_MAX, 'gun': max(GUN.values())}, 'rows': rows}
 rows_json = ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in rows)

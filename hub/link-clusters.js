@@ -32,11 +32,13 @@ NAME['/hyotei-nashi'] = '評定がなくても受けられる総合型選抜';
 NAME['/heigan'] = '併願できる総合型選抜';
 NAME['/eiken'] = '総合型選抜の英検の基準一覧';
 NAME['/ryoho'] = '総合型と推薦は、両方受けられる？';
+NAME['/jisseki-sheet'] = '活動実績の棚卸しシート';
 NAME['/jisseki-nashi'] = '活動実績がない人の総合型選抜';
 NAME['/kou2-jisseki'] = '高2からの実績づくり（保護者の方へ）';
 NAME['/bairitsu'] = '総合型選抜の倍率一覧';
 NAME['/ochitara'] = '総合型選抜に落ちたら、次にやること';
 NAME['/nittei'] = '志望校の出願カレンダー';
+NAME['/heigan-plan'] = '併願プランメーカー';
 NAME['/madamaniau'] = '総合型選抜・推薦は、まだ間に合う？';
 NAME['/jittai'] = '年内入試の実態調査 2027';
 NAME['/henko-2028'] = '2028年度入試の変更点まとめ';
@@ -81,7 +83,7 @@ const title = p => NAME[p] || (by[p] && by[p].t) || p;
 // クラスター：柱、記事、パンくずの親（[名前, URL]）
 const CL = [
   { pil: 'shibou', label: '志望理由書', pages: ['/giho/syllabus', '/giho/ronbun', '/column/kaibou', '/column/gutai-chusho', '/column/ai'], crumb: ['志望理由書の極意', '/gokui/shibou'] },
-  { pil: 'sogo', label: '総合型選抜の準備', pages: ['/calendar', '/nittei', '/giho/hyotei', '/hyotei-keisan', '/joken/', '/hyotei-nashi', '/heigan', '/eiken', '/ryoho', '/jisseki-nashi', '/kou2-jisseki', '/shakaijin', '/bairitsu', '/jittai', '/ukariyasui', '/ochitara', '/madamaniau', '/merit-demerit', '/katsudo-hokokusho', '/entry-sheet', '/happyo', '/henko-2028', '/toyo-2028', '/kobe-shi-2028', '/shiboko', '/shutsugan', '/opencampus', '/admission-policy', '/sports-suisen', '/column/oya', '/column/juku', '/column/beikoku-ao'], crumb: ['総合型選抜とは', '/sogo'] },
+  { pil: 'sogo', label: '総合型選抜の準備', pages: ['/calendar', '/nittei', '/heigan-plan', '/giho/hyotei', '/hyotei-keisan', '/joken/', '/hyotei-nashi', '/heigan', '/eiken', '/ryoho', '/jisseki-nashi', '/jisseki-sheet', '/kou2-jisseki', '/shakaijin', '/bairitsu', '/jittai', '/ukariyasui', '/ochitara', '/madamaniau', '/merit-demerit', '/katsudo-hokokusho', '/entry-sheet', '/happyo', '/henko-2028', '/toyo-2028', '/kobe-shi-2028', '/shiboko', '/shutsugan', '/opencampus', '/admission-policy', '/sports-suisen', '/column/oya', '/column/juku', '/column/beikoku-ao'], crumb: ['総合型選抜とは', '/sogo'] },
   { pil: 'sogo', label: '面接・話す力', pages: ['/gokui/presentation', '/giho/gd', '/giho/kincho', '/giho/presentation', '/giho/interview'] },
   { pil: 'sogo', label: '小論文・考える力', pages: ['/shoronbun-kakomon', '/shoronbun-odai', '/giho/benkyo', '/giho/logic', '/giho/dokusho', '/giho/fukugan'] },
   { pil: 'sogo', label: '教養の扉', pages: ['/column/kenchikuka', '/column/singularity', '/column/doping', '/column/handotai', '/column/doubutsu', '/column/seiyo', '/column/kpop', '/column/sumaho', '/column/sf', '/column/shigoto', '/column/art', '/column/russia', '/jiji/senkyo', '/column/hattatsu', '/column/libertarian', '/column/hiphop', '/column/kodo', '/column/atarashii'], crumb: ['教養の扉', '/kiji?c=column'] },

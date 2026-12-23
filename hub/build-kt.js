@@ -1,4 +1,4 @@
-// 慶應通信の子ページ /keio-tsushin/<slug> を作る（何度流しても同じ結果）。中身は hub/kt-data.js
+// 慶應通信の子ページ /keio-tsushin/<slug> と、社会人入試の子ページ /shakaijin-* を作る（何度流しても同じ結果）。中身は hub/kt-data.js と hub/sj-data.js
 //   node hub/build-kt.js
 // 親は /daigaku/keio-tsushin。親と /shakaijin からのリンクは、それぞれのHTMLに手で入れてある（/shakaijin は build-hubs.js にも）。
 const fs = require('fs'), path = require('path');
@@ -60,25 +60,33 @@ const PUB = { '@type': 'Organization', '@id': ORG + '/#org', name: SITE, url: OR
 const art = (url, og, headline, description) => ({ '@type': 'Article', '@id': `${ORG}${url}#article`, headline, description, url: ORG + url, mainEntityOfPage: ORG + url, inLanguage: 'ja', image: `${ORG}/og/share/${og}.jpg`, datePublished: DATE, dateModified: DATE, author: PERSON, publisher: PUB });
 
 
-const DATA = require('./kt-data.js'), PARENT = '/daigaku/keio-tsushin';
-for (const d of DATA) {
-  const url = '/keio-tsushin/' + d.slug, og = 'kt-' + d.slug;
+const KT = require('./kt-data.js'), SJ = require('./sj-data.js');
+const LINE = `<a class="ln" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">LINEで社会人入試の対策を申し込む<small>友だち追加のあと「社会人入試」と送ってください</small></a>`;
+// 組ごとに違うところ（親ページ・答えの下に置く案内・まとめて読む）
+const SETS = [
+  { data: KT.map(d => ({ url: '/keio-tsushin/' + d.slug, og: 'kt-' + d.slug, ...d })), kick: '慶應通信', yr: '2027年度の公式の要項で確認（2026年12月）', cta: CNR,
+    crumb: [['大学別', '/kiji?c=daigaku'], ['慶應通信', '/daigaku/keio-tsushin']], parent: ['/daigaku/keio-tsushin', '慶應通信の入試', '出願資格・日程・学費と、書類選考のしくみ'], more: [['/shakaijin', '社会人入試の対策']] },
+  { data: SJ, kick: '社会人入試', yr: '2027年度の各大学の要項で確認（2026年12月）', cta: LINE,
+    crumb: [['社会人入試の対策', '/shakaijin']], parent: ['/shakaijin', '社会人入試の対策', '何歳から出せるか。21大学の出願資格と日程'], more: [['/daigaku/keio-tsushin', '慶應通信の入試'], ['/keio-tsushin/shibou', '慶應通信の志望理由書の書き方']] },
+];
+for (const G of SETS) for (const d of G.data) {
+  const { url, og } = d, file = url.slice(1) + '.html';
   const faq = d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } }));
-  fs.mkdirSync(P('keio-tsushin'), { recursive: true });
-  wr(`keio-tsushin/${d.slug}.html`, page({
-    url, og, title: d.title, desc: d.desc, foot: d.name, crumb: [['大学別', '/kiji?c=daigaku'], ['慶應通信', PARENT], [d.name]],
+  fs.mkdirSync(path.dirname(P(file)), { recursive: true });
+  wr(file, page({
+    url, og, title: d.title, desc: d.desc, foot: d.name, crumb: [...G.crumb, [d.name]],
     ld: [art(url, og, d.title, d.desc), { '@type': 'FAQPage', '@id': `${ORG}${url}#faq`, mainEntity: faq }],
     main: `<section class="st" aria-labelledby="h">
   ${hero(og)}
-  <p class="k">慶應通信</p>
+  <p class="k">${G.kick}</p>
   <h1 id="h">${d.h1}</h1>
-  <span class="yr">2027年度の公式の要項で確認（2026年12月）</span>
+  <span class="yr">${G.yr}</span>
   <p class="ld">${d.ld}</p>
 </section>
 
 <section class="ans" aria-labelledby="ans-h"><h2 id="ans-h">${d.q}</h2><p class="a">${d.a}</p><p class="m"><a href="#src-h">出典</a>｜更新 <time datetime="${DATE}">${DJ}</time></p></section>
 
-${CNR}
+${G.cta}
 
 <nav class="toc" aria-label="目次"><p class="kk">目次</p><ol>
 ${d.ch.map(([t], k) => `<li><a href="#c${k + 1}"><i>0${k + 1}</i><span>${t}</span></a></li>`).join('\n')}
@@ -93,10 +101,11 @@ ${d.ch.map(([, h, b], k) => `<section class="ch" id="c${k + 1}"><p class="no"><b
 ${d.src.map(([u, t]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('\n')}
 </ul>
 <p>${d.note}このページは受験指導のためにまとめたもので、大学の公式の資料ではありません。出願の前には、必ずその年度の募集要項を確認してください。</p></section>
-<aside class="nzp" aria-label="このテーマをまとめて読む"><p class="nzp-k">慶應通信の対策をまとめて読む</p><a class="nzp-p" href="${PARENT}"><b>慶應通信の入試</b><small>出願資格・日程・学費と、書類選考のしくみ</small></a><ul>${DATA.filter(x => x !== d).map(x => `<li><a href="/keio-tsushin/${x.slug}">${x.name}</a></li>`).join('')}<li><a href="/shakaijin">社会人入試の対策</a></li></ul></aside>`,
+<aside class="nzp" aria-label="このテーマをまとめて読む"><p class="nzp-k">${G.kick}の対策をまとめて読む</p><a class="nzp-p" href="${G.parent[0]}"><b>${G.parent[1]}</b><small>${G.parent[2]}</small></a><ul>${[...G.data.filter(x => x !== d).map(x => [x.url, x.name]), ...G.more].map(([u, n]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul></aside>`,
   }));
 }
-let sm = rd('sitemap.xml').replace(/  <url><loc>[^<]*\/keio-tsushin\/[^<]*<\/loc>.*?<\/url>\n/g, '');
-sm = sm.replace('</urlset>', DATA.map(d => `  <url><loc>${ORG}/keio-tsushin/${d.slug}</loc><lastmod>${DATE}</lastmod></url>\n`).join('') + '</urlset>');
+const URLS = SETS.flatMap(G => G.data.map(d => d.url));
+let sm = rd('sitemap.xml').replace(/  <url><loc>[^<]*\/(?:keio-tsushin\/|shakaijin-)[^<]*<\/loc>.*?<\/url>\n/g, '');
+sm = sm.replace('</urlset>', URLS.map(u => `  <url><loc>${ORG}${u}</loc><lastmod>${DATE}</lastmod></url>\n`).join('') + '</urlset>');
 wr('sitemap.xml', sm);
-console.log(`慶應通信の子ページ ${DATA.length}`);
+console.log(`慶應通信と社会人入試の子ページ ${URLS.length}`);

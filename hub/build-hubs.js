@@ -93,7 +93,7 @@ const foot = (name, P, M) => `${P ? authorOf(P, M || P) : author}
 <script src="/t.js?v=app2" defer></script>
 <script src="/tabbar.js?v=9kk5ui" defer></script>
 <script src="/kw/data.js?v=4" defer></script>
-<script src="/kw/cols.js?v=49ks" defer></script>
+<script src="/kw/cols.js?v=50pz" defer></script>
 <script src="/kw/colink.js?v=9" defer></script>
 <script src="/kw/inline.js?v=5" defer></script>
 </body>
@@ -281,7 +281,7 @@ ${DAIGAKU.map(p => card(p)).join('')}${card('/hondana/')}
 </ul></div>
 
 <div class="th"><h3>面接・話す力</h3><ul class="shelf">
-${soon('面接の極意', '面接で何を聞かれ、どう答えるか。')}${card('/giho/kincho')}${card('/giho/presentation')}${card('/giho/interview')}
+${soon('面接の極意', '面接で何を聞かれ、どう答えるか。')}${card('/gokui/presentation')}${card('/giho/kincho')}${card('/giho/presentation')}${card('/giho/interview')}
 </ul></div>
 
 <div class="th"><h3>小論文・考える力</h3><ul class="shelf">
@@ -1564,6 +1564,8 @@ ${SHELF('あわせて読む', ['/ryoho', '/bairitsu', '/heigan', '/suisen', '/ca
     ['keio-tsushin', '慶應義塾大学 通信教育課程', '文・経済・法', 18, '高校を卒業した人など。年齢の上限なし', '書類だけ（志望理由書720字×2と150字）', '1月13日〜2月1日', '2027-02-01', '通信'],
     ['nihon-hou', '日本大学 法学部第二部', '法律学科', 18, '仕事をしていて入学後も働く人（有職者選抜）。または2026年4月1日に満22歳以上の人（社会人選抜）', '書類・小論文・口頭試問か面接', '第2期 1月15日〜29日', '2027-01-29', '夜間'],
     ['musashino-sougou', '武蔵野大学', '薬・看護を除く11学部', 22, '2027年4月1日に22歳以上で、フルタイムで1年以上働いている（いた）人', '書類・面接と口頭試問20分', '1月18日〜29日', '2027-01-29', ''],
+    ['', '琉球大学', '工学部', 18, '常勤で3年以上働き、入学後も同じ勤め先で働き続ける人（自営業なども可）', '志願理由書・面接（口頭試問をふくむ）', '1月18日〜22日', '2027-01-22', ''],
+    ['', '高知県立大学 夜間主コース', '文化学部 文化学科', 18, '社会人の経験が1年以上ある人（パートや家事も可）。または働きながら学ぶ意思のある人', '小論文・面接', 'B日程 1月25日〜2月3日', '2027-02-03', '夜間'],
     ['', '静岡大学 夜間主コース', '人文社会科学部 経済学科', 18, '1年以上の職歴がある人（主婦・主夫、退職した人も可）、働いていて続ける人、就職が決まっている人', '小論文・面接', '第2期 2月1日〜5日', '2027-02-05', '夜間'],
     ['toyo-sougou', '東洋大学 第2部・イブニングコース', '文・経済・経営・法・社会・国際', 22, '2027年3月31日までに22歳。社会学科だけは23歳以上、または働いている人', '書類・小論文・面接（経営は小論文なし）', '11月9日〜11日（昼は東洋思想文化学科だけで10月2日〜5日）', '2026-11-11', '夜間'],
     ['kagawa-sougou', '香川大学 夜間主コース', '法・経済', 18, '22歳以上で社会人の経験が2年以上の人、働いていて続ける人など', '小論文・面接', '12月7日〜11日', '2026-12-11', '夜間'],
@@ -1588,6 +1590,8 @@ ${SHELF('あわせて読む', ['/ryoho', '/bairitsu', '/heigan', '/suisen', '/ca
     ['社会人入試（武蔵野大学）', 'https://www.musashino-u.ac.jp/admission/faculty/detail/society.html'],
     ['社会人入試（同志社女子大学）', 'https://www.dwc.doshisha.ac.jp/admissions/exam_information/overview/society'],
     ['令和9年度 社会人選抜 学生募集要項（静岡大学 夜間主コース）', 'https://www.shizuoka.ac.jp/nyushi/guide/boshu/document/09_yoko_shakai.pdf'],
+    ['令和9年度 社会人特別選抜 学生募集要項（琉球大学）', 'https://www.u-ryukyu.ac.jp/wp-content/uploads/2026/09/R9syakaijin.pdf'],
+    ['令和9年度 文化学科 夜間主コース 学生募集要項（高知県立大学）', 'https://www.u-kochi.ac.jp/uploaded/attachment/11302.pdf'],
     ['慶應義塾大学 通信教育課程 2027年度 正科生学生募集要項', 'https://www.tsushin.keio.ac.jp/assets/pdf/application/application/essentials20261117.pdf'],
     ['慶應義塾大学 通信教育課程 学費', 'https://www.tsushin.keio.ac.jp/admissions/tuition.html'],
     ['2027年度 夜間主コース 社会人選抜 学生募集要項（香川大学）', 'https://www.kagawa-u.ac.jp/files/3917/8243/0936/82fba96ce15731d14c05d8f83cec33fa.pdf'],
@@ -1630,20 +1634,20 @@ ${SHELF('あわせて読む', ['/ryoho', '/bairitsu', '/heigan', '/suisen', '/ca
 <div class="sj-t" id="c1-1"><h3><i>1</i>志望理由書</h3>
 <p>「学び直したい」だけでは足りません。仕事や生活の中で何に引っかかったのか、それを考えるのになぜその学部が要るのか。経歴の説明で終わらせず、<b>経験を問いに変える</b>ところまで書きます。</p>
 <dl><div><dt>慶應通信</dt><dd>720字×2と150字</dd></div><div><dt>同志社 スポーツ健康</dt><dd>1,200字</dd></div><div><dt>京都女子</dt><dd>自己推薦書 1,200字程度</dd></div><div><dt>日本女子</dt><dd>400〜1,000字</dd></div></dl>
-<a class="sj-a" href="/gokui/shibou">志望理由書の極意を読む</a>　<a class="sj-a" href="/keio-tsushin/shibou">慶應通信の志望理由書の書き方</a></div>
+<a class="sj-a" href="/shakaijin-shibou">社会人入試の志望理由書の書き方</a>　<a class="sj-a" href="/keio-tsushin/shibou">慶應通信の志望理由書の書き方</a></div>
 <div class="sj-t" id="c1-2"><h3><i>2</i>小論文</h3>
 <p>試験会場で書く大学と、家で書いて送る大学があります。久しぶりに長い文章を書く人は、<b>時間を計って最後まで書く</b>ところから始めます。</p>
 <dl><div><dt>明治 文</dt><dd>90分</dd></div><div><dt>東洋・神奈川・京都橘</dt><dd>60分</dd></div><div><dt>中央 商</dt><dd>60分（外国語60分も）</dd></div><div><dt>立正 法</dt><dd>事前課題 1,600字</dd></div></dl></div>
 <div class="sj-t" id="c1-3"><h3><i>3</i>面接</h3>
 <p>働いてきたことは、面接でいちばん深く聞かれます。志望理由書に書いたことを自分の言葉で説明し、<b>仕事や家庭と両立できるか</b>にも答えられるようにします。</p>
 <dl><div><dt>武蔵野</dt><dd>口頭試問をふくめて20分</dd></div><div><dt>京都橘</dt><dd>15分</dd></div><div><dt>成蹊 理工</dt><dd>社会での経験と学びたいことを約10分発表</dd></div><div><dt>東洋 社会</dt><dd>小論文と同じ100点</dd></div></dl>
-<a class="sj-a" href="/giho/kincho">面接で緊張しない方法を読む</a></div>
+<a class="sj-a" href="/shakaijin-mensetsu">社会人入試の面接で聞かれること</a>　<a class="sj-a" href="/giho/kincho">面接で緊張しない方法を読む</a></div>
 </section>
 
 <section class="ch" id="c2"><p class="no"><b>02</b></p><h2 id="sjo-h">いまから出せる社会人入試</h2>
 <p class="lead" id="sjo-p">2027年4月の入学に、<mark>まだ間に合う入試</mark>です。締切の早い順に並べました。</p>
 <ol class="sj-o">
-${OPEN.map(d => `<li data-end="${d[7]}"><p class="d">${d[6].replace(/^(第.期) (.*)$/, '$2<small>$1</small>')}</p><div><b>${uni(d)}</b><span>${d[2]}${d[8] ? `<i>${d[8]}</i>` : ''}</span><small>${d[5]}</small></div></li>`).join('\n')}
+${OPEN.map(d => `<li data-end="${d[7]}"><p class="d">${d[6].replace(/^(第.期|.日程) (.*)$/, '$2<small>$1</small>')}</p><div><b>${uni(d)}</b><span>${d[2]}${d[8] ? `<i>${d[8]}</i>` : ''}</span><small>${d[5]}</small></div></li>`).join('\n')}
 </ol>
 <p class="sj-n">締切は、郵送の必着か消印かが大学で違います。出す前に要項で確かめてください。</p>
 <!--cn--><link rel="stylesheet" href="/cn.css?v=2"><section class="cn hot" aria-labelledby="cn-h">
@@ -1663,6 +1667,7 @@ ${OPEN.map(d => `<li data-end="${d[7]}"><p class="d">${d[6].replace(/^(第.期) 
 <ul class="sj-l" id="sjl">
 ${D.map(d => `<li data-m="${d[3]}"${d[8] ? ' data-y="1"' : ''} data-end="${d[7]}"><h3>${uni(d)}${d[8] ? `<i>${d[8]}</i>` : ''}</h3><p class="f">${d[2]}</p><dl><div><dt>条件</dt><dd>${d[4]}</dd></div><div><dt>試験</dt><dd>${d[5]}</dd></div><div><dt>出願</dt><dd class="e">${d[6]}</dd></div></dl></li>`).join('\n')}
 </ul>
+<p>国公立だけを見たい人は、滋賀・岡山・愛媛・下関市立などもふくめた<a href="/shakaijin-kokkoritsu">国公立大学の社会人入試（12大学）</a>にまとめています。</p>
 <p class="sj-n">職歴や卒業からの年数など、年齢のほかにも条件があります。受付が終わった大学の日程は、来年度の目安にしてください。</p>
 </section>
 

@@ -1,0 +1,82 @@
+/* 小論文の過去問 貯蔵庫（/shoronbun-kakomon）とお題ルーレット（/shoronbun-odai）。daigaku.css に足して使う。
+   色の面に白い明朝、その下に白い操作盤。評定平均の計算機と同じ作りで、色だけページごとに変える（--g0〜--g3） */
+.sb{--g0:#176a72;--g1:#2f9a6a;--g2:#1f4f9a;--g3:#d08a2a;--on:linear-gradient(150deg,#1f8a74,#1f559c);--dn:linear-gradient(150deg,#14685a,#163f78);
+  position:relative;isolation:isolate;overflow:hidden;overflow:clip;margin:12px -8px 0;border-radius:28px;background:var(--g0);color:#fff;box-shadow:0 26px 50px -28px rgba(20,60,80,.6)}
+.sb.o{--g0:#b8472f;--g1:#d9822b;--g2:#a02d5c;--g3:#4b4aa8;--on:linear-gradient(150deg,#d9652c,#b32f60);--dn:linear-gradient(150deg,#b34c1c,#8c1f49);box-shadow:0 26px 50px -28px rgba(140,40,50,.6)}
+.sb::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(120% 70% at 0 0,var(--g1) 0,transparent 62%),radial-gradient(90% 70% at 100% 0,var(--g2) 0,transparent 66%),radial-gradient(80% 46% at 66% 52%,var(--g3) 0,transparent 72%)}
+.sb::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);background-size:180px 180px;mix-blend-mode:soft-light;opacity:.9;pointer-events:none}
+.sb button,.sb-kt button{font:inherit;color:inherit;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
+.sb h1{padding:24px 24px 0;font-family:var(--min);font-weight:700;font-size:1.18rem;line-height:1.5;letter-spacing:.06em}
+.sb-l{padding:0 24px;font-size:.8rem;line-height:1.7}
+.sb-q{padding:18px 16px 16px;border-radius:26px 26px 0 0;background:#fff;color:var(--ink)}
+/* 貯蔵庫：いま出している問題の数 */
+.sb-a{display:flex;align-items:flex-end;gap:16px;padding:0 24px;margin:20px 0 24px}
+.sb-n{flex:none;font-family:var(--min);font-weight:600;font-size:7rem;line-height:.86;letter-spacing:-.03em;font-feature-settings:"lnum"}
+.sb-n small{font-size:1.5rem;letter-spacing:0;margin-left:.2em}
+.sb-w{min-width:0;padding-bottom:4px;font-size:.8rem;line-height:1.7}
+.sb-w b{display:block;font-family:var(--min);font-size:1.12rem;font-weight:700;line-height:1.5}
+/* 学部系統のキー */
+.sb-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sb-k button{min-height:50px;padding:4px 2px;border-radius:16px;background:linear-gradient(#fff,#faf8f3);box-shadow:0 0 0 1px rgba(80,60,30,.07),0 1px 1px rgba(80,60,30,.1),0 10px 18px -10px rgba(80,60,30,.32);font-family:var(--min);font-weight:700;font-size:.95rem;line-height:1.3;white-space:nowrap;transition:transform .28s cubic-bezier(.2,1.5,.4,1),box-shadow .2s,background .2s,color .2s}
+.sb-k button[aria-pressed=true]{background:var(--on);color:#fff;box-shadow:0 10px 18px -8px rgba(40,60,90,.55)}
+.sb-k button.dn,.sb-go.dn,.sb-b button.dn{transform:scale(.94);background:var(--dn);color:#fff;box-shadow:inset 0 4px 10px rgba(20,10,30,.42);transition-duration:.05s}
+/* ルーレット：お題の窓 */
+.sb-v{position:relative;margin:16px 0 0;padding:0 24px;min-height:212px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.sb-v .g{font-size:.8rem;font-weight:700;letter-spacing:.06em}
+.sb-o{margin-top:8px;font-family:var(--min);font-weight:700;font-size:1.36rem;line-height:1.7;letter-spacing:.02em;line-break:strict}
+.sb-m{margin-top:12px;font-size:.84rem;font-weight:500;line-height:1.6}
+.sb-v.sb-sp>*:not(.rl){visibility:hidden}
+.sb-v .rl{position:absolute;inset:0 24px;-webkit-mask:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
+.sb-v .rl p{height:212px;display:flex;align-items:center;font-family:var(--min);font-weight:700;font-size:1.36rem;line-height:1.7;overflow:hidden}
+.sb-f{padding:18px 24px 24px}
+.sb-go{display:block;width:100%;min-height:64px;border-radius:20px!important;background:linear-gradient(#fff,#faf6ee)!important;color:var(--ink)!important;box-shadow:0 14px 24px -12px rgba(60,10,20,.6);font-family:var(--min)!important;font-weight:700!important;font-size:1.3rem!important;letter-spacing:.12em;transition:transform .28s cubic-bezier(.2,1.5,.4,1),box-shadow .2s}
+.sb-go.dn{background:linear-gradient(#efe6d8,#fff)!important;color:var(--ink)!important;box-shadow:inset 0 5px 12px rgba(80,20,30,.35)}
+.sb-go:disabled{cursor:default}
+.sb-t{margin:0 4px 16px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:.95rem;line-height:1.95}
+.sb-t b{display:block;font-size:.8rem;color:var(--sub);font-weight:500}
+.sb-b{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:999px;background:#f1eee6;margin-bottom:14px}
+.sb-b button{min-height:44px;border-radius:999px;font-size:.88rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;transition:background .2s,transform .12s}
+.sb-b button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px rgba(60,40,20,.14)}
+.sb-h{margin:0 4px 16px;list-style:none;counter-reset:h}
+.sb-h li{position:relative;padding:9px 0 9px 1.9em;border-bottom:1px solid var(--line);font-size:.95rem;line-height:1.75}
+.sb-h li::before{counter-increment:h;content:counter(h);position:absolute;left:.1em;top:7px;font-family:var(--min);font-weight:700;font-size:1.15rem;line-height:1.7;color:#b32f60}
+.sb-c{margin:0 6px 10px;font-size:.8rem;line-height:1.7;color:var(--sub)}
+.sb button:focus-visible,.sb-kt button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* 型でしぼる */
+.sb-kt{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:22px}
+.sb-kt [hidden]{display:none}
+.sb-kt button{min-height:42px;font-size:.92rem;color:var(--sub)}
+.sb-kt span,.sb-r mark{padding:0 .15em;background:linear-gradient(var(--mk),var(--mk)) 0 88%/0 38% no-repeat;transition:background-size .22s}
+.sb-kt [aria-pressed=true]{color:var(--ink);font-weight:700}
+.sb-kt [aria-pressed=true] span,.sb-kt .dn span{background-size:100% 38%}
+/* 過去問の一覧 */
+.sb-s{margin-top:30px;scroll-margin-top:16px}
+.sb-s[hidden],.sb-r[hidden]{display:none}
+.sb-s>h2{font-family:var(--min);font-weight:800;font-size:clamp(1.45rem,6.4vw,1.8rem);line-height:1.5;letter-spacing:.02em}
+.sb-r{padding:20px 0 18px;border-bottom:1px solid var(--line)}
+.sb-s>h2+.sb-r{border-top:1px solid var(--ink);margin-top:12px}
+.sb-r .u{font-size:.84rem;line-height:1.7;color:var(--sub)}
+.sb-r .u b{color:var(--ink);font-weight:700;margin-right:.5em}
+.sb-r h3{margin-top:4px;font-family:var(--min);font-weight:800;font-size:1.22rem;line-height:1.6}
+.sb-r .q{margin-top:6px;font-size:.95rem;line-height:1.85}
+.sb-r .m{margin-top:8px;font-size:.8rem;line-height:1.75;color:var(--sub)}
+.sb-r .m b{color:var(--ink);font-weight:700}
+.sb-r .l{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px;font-size:.88rem;font-weight:700}
+.sb-r .l a{display:inline-flex;align-items:center;min-height:40px;text-underline-offset:4px}
+.sb-x{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:20px;padding:8px 18px;border-radius:18px;background:linear-gradient(150deg,#d9652c,#b32f60);color:#fff;font-family:var(--min);font-weight:700;font-size:1.05rem;line-height:1.5;text-align:center;text-decoration:none;box-shadow:0 14px 22px -14px rgba(180,50,70,.8);transition:transform .28s cubic-bezier(.2,1.5,.4,1)}
+.sb-x.g{background:linear-gradient(150deg,#1f8a74,#1f559c);box-shadow:0 14px 22px -14px rgba(20,70,110,.8)}
+.sb-x:active{transform:scale(.97)}
+/* お題の一覧 */
+.sb-d{border-bottom:1px solid var(--line)}
+.sb-d:first-of-type{border-top:1px solid var(--ink);margin-top:16px}
+.sb-d summary{display:flex;align-items:center;justify-content:space-between;min-height:54px;font-family:var(--min);font-weight:700;font-size:1.08rem;cursor:pointer;list-style:none}
+.sb-d summary::-webkit-details-marker{display:none}
+.sb-d summary::after{content:"＋";font-weight:400;color:var(--sub)}
+.sb-d[open] summary::after{content:"−"}
+.sb-d li{list-style:none;padding:12px 0;border-top:1px solid var(--line);font-size:.95rem;line-height:1.85}
+.sb-d li small{display:block;color:var(--sub);font-size:.8rem}
+.sb-d li q,.sb-d li ul{display:none}
+@media (hover:hover){.sb-k button:not(.dn):not([aria-pressed=true]):hover{background:#fff6cc}}
+@media (min-width:600px){.sb-k{grid-template-columns:repeat(5,1fr)}.sb-q{padding:22px}}
+@media (max-width:359px){.sb-k button{font-size:.84rem}.sb-n{font-size:5.4rem}.sb-o,.sb-v .rl p{font-size:1.2rem}}
+@media (prefers-reduced-motion:reduce){.sb button,.sb-x,.sb-kt span{transition:none!important}}

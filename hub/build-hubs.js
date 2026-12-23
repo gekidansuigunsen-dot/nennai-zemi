@@ -1647,12 +1647,12 @@ ${OPEN.map(d => `<li data-end="${d[7]}"><p class="d">${d[6].replace(/^(第.期) 
 </ol>
 <p class="sj-n">締切は、郵送の必着か消印かが大学で違います。出す前に要項で確かめてください。</p>
 <!--cn--><link rel="stylesheet" href="/cn.css?v=2"><section class="cn hot" aria-labelledby="cn-h">
-<span class="kd"><span class="kd-t">慶應通信 4月入学の出願</span><span class="kd-n" hidden></span><span class="kd-s">受付は1月13日（水）10時から<br>締切は2月1日（月）17時</span></span>
+<span class="kd"><span class="kd-t">慶應通信 2027年4月入学<br>出願の期間</span><span class="kd-n" hidden></span><span class="kd-s">受付は2027年1月13日（水）10時から<br>締切は2027年2月1日（月）17時</span></span>
 <h2 id="cn-h"><b>慶應通信</b>の志望理由書を<br>1対1で完成まで見ます</h2>
 <p>最初にビデオチャットで、志望の動機と経歴、学びたいことを整理します。そのあと構成づくりから添削まで。どこを、なぜ、どう直すかをコメントで返すので、自分の言葉で仕上げられます。下書きがまだ8割まで書けていない人は、申し込む前にココナラで伝えてください。</p>
 <dl><div><dt>料金</dt><dd><span class="big">28,000円</span></dd></div><div><dt>対応</dt><dd>文学部・経済学部・法学部</dd></div><div><dt>評価</dt><dd>4.9（16件、2026年12月23日時点）</dd></div><div><dt>お届け</dt><dd>7日が目安。締切まで日がないときは、申し込む前にココナラで相談してください</dd></div><div><dt>教える人</dt><dd>総合型選抜9年選手</dd></div></dl>
 <a class="cn-b" href="https://coconala.com/services/2199159" target="_blank" rel="noopener">駆け込みはこちら<small>ココナラの申し込みページへ進みます</small></a>
-<script src="/cn.js?v=1" defer></script>
+<script src="/cn.js?v=2" defer></script>
 </section><!--/cn-->
 </section>
 

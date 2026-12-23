@@ -1,0 +1,277 @@
+# 併願プランメーカー（/heigan-plan）の「専願か、併願できるか」。日程は hub/nittei.txt、入試の名前もそちらに合わせる。
+# 元は大学別ページ /daigaku/<slug> の「出願資格」と、大学の2027年度の要項。確かめられないものは ？ にする（推測で埋めない）。
+# 書き方:  @slug 記号 | ひとこと      … その大学の入試ぜんぶ
+#          入試の名前 | 記号 | ひとこと … その入試だけ（上の行より優先）
+# 記号: 専=合格したら入学する約束（専願・入学確約）  一=第一志望であることが条件  約=他大学と併願できるが、合格したら入学が前提
+#       二=2次の出願から専願  禁=ほかの大学の年内入試に出せない  併=併願できる  違=学部・学科で違う  ？=要項で確認  除=この道具では使わない
+# 直したら: python3 hub/build-heigan-plan.py
+@aichi-edu-sougou 専
+@aichi-gakuin-sougou 専
+@aichi-pu-suisen 専
+@aichi-shukutoku-sougou 専
+@aichi-sougou 専
+@aiu-sougou 専
+@akita-sougou 専
+@aomori-pu-suisen 専
+@aoyama-bun 一
+英米文学科 | 併 | 要項に第一志望の条件は書かれていません
+@aoyama-chikyu 一
+@aoyama-community 一
+@aoyama-jiko 一
+英米文・地球社会共生・コミュニティ人間科学 | 違 | 英米文学科は条件なし。ほかの2学部は第一志望が条件
+@apu-sougou 併
+@asia-hou 併
+自己推薦型 | 専
+@asia-keizai 併
+自己推薦型 | 専
+@asia-kokusai 併
+自己推薦型 | 専
+@asia-shakai 併
+自己推薦型 | 専
+@asia-keiei 併
+自己推薦型 | 専
+@asia-kenko 併
+自己推薦型 | 専
+@asia-sougou 併
+自己推薦型 | 専
+@bunkyo-media ？
+@chiba-sougou ？
+教育学部 総合型 | 専
+@chibatech-sougou ？
+@chukyo-sougou 併
+国際 国際思考型 | 専
+国際 事前体験型・経済・文 | 違 | 文学部の事前課題型だけ専願。ほかは併願できる
+公募推薦 | ？
+@chuo-bun 違 | 併願できるが、社会学（資格1・2）と心理学は合格したら入学の約束
+@chuo-gm 併
+@chuo-hou 併
+@chuo-keizai 併 | 自己推薦型と資格・実績評価型の両方には出せない
+@chuo-riko 併
+@chuo-shou 併
+@chuo-sougou 併
+文 自己推薦 | 違 | 併願できるが、社会学（資格1・2）と心理学は合格したら入学の約束
+@daito-sougou 併
+総合型 前期 | 違 | ほとんどの学科は併願できる。スポーツ・健康科学部は専願
+総合型 中期 | 違 | ほとんどの学科は併願できる。書道・歴史文化・経営とスポーツ・健康科学部は専願
+総合型 後期 | 違 | 法律・経営は併願できる。ほかは専願
+@dokkyo-sougou 専
+自己推薦入試 | 違 | 英語B・交流文化Bなど一部のグループは併願できる。ほかは専願
+課外活動推薦入試 | 違 | 経済系の3学科は併願できる。ほかは専願
+@doshisha-sougou 併 | 要項に専願の条件は書かれていません
+@dwc-sougou 専
+推薦入試S | 併
+@ehime-sougou 専
+@eikei-sougou 専
+@fpu-suisen 専
+@fukui-suisen 専
+@fukuoka-suisen 専
+@fukushima-sougou 専
+@fukushima-suisen 専
+@gakugei-suisen 専
+@gakushuin-sougou 専
+AO 国際社会科学部 | 併
+AO 文学部 哲学科 | 併
+AO 英語コミュニケーション学科 | 併
+@gifu-suisen 専
+@gunma-suisen 専
+@hiroshima-sougou 専
+@hokkai-gakuen-sougou 専
+@hokudai-frontier 専
+@hosei-bun 違 | 地理学科は併願できる。哲学・日本文学・英文は専願
+@hosei-career 専
+@hosei-fukushi 併
+@hosei-hou 併
+@hosei-kokubun 専
+@hosei-ningen 専
+@hosei-sougou 併
+@hosei-sports 違 | 理数系は併願できる。アスリート系は専願
+@hyogo-suisen 専
+@hyokyo-suisen 専
+@ibaraki-suisen 専
+@icu-sougou 専 | 一度出願すると、再出願できません
+@iwate-pu-suisen 専
+@iwate-sougou 専
+@juntendo-sougou ？
+スポ健 総合型Ⅰ | 併
+スポ健 学校推薦型 | 併
+スポ健 総合型Ⅱ | 併
+スポ健 総合型Ⅲ | 併
+医療看護 総合型 | 専
+保健看護 総合型Ⅰ | 専
+保健看護 総合型Ⅱ | 専
+国際教養 学校推薦型Ⅰ | 専
+薬 総合型 | 専
+薬 学校推薦型 | 併
+@jwu-sougou 併 | 要項に専願の条件は書かれていません
+@kagawa-sougou ？
+@kamiyama-kosen 除
+@kanagawa-sougou 違 | 学科ごとに、専願か併願できるかが決まっています
+適性検査型 | 併
+@kanazawa-suisen 専
+@kansai-ao ？ | AO入試の中で出せるのは1学部だけ
+@keio-hou-fit 専 | 2028年度からの新しいFIT入試は、その年の要項で確認
+@keio-sfc 約
+@keio-sougou 専
+@keio-tsushin 除
+@kindai-suisen 併
+@kit-suisen 専
+@kitakyu-suisen 専
+@kobe-suisen 専
+@kobegakuin-suisen 併
+@kokugakuin-kanko 併
+@kokushikan-sougou 一
+@komazawa-jiko 専
+@konan-koubo 併
+@kwansei-tankyu 専 | 審査日のあとは辞退できません
+@kyokyo-suisen 専
+@kyosan-koubo 併
+@kyoto-tokushoku 専
+@kyoto-wu-sougou 専
+@kyushu-sougou 専
+総合型選抜Ⅰ（共テなし） | 一
+総合型選抜Ⅱ（共テあり） | 違 | 経済学部は合格したら入学の約束。ほかは要項で確認
+@matsuyama-sougou ？
+@meigaku-fukushi 約
+@meigaku-kokusai 約
+@meiji-bun 約
+@meiji-kokusai 約
+@meiji-nou 専
+@meiji-riko 併
+@meiji-seikei 一 | ほかの大学への出願は禁止されていません
+@meiji-sougou 約
+政治経済 グローバル型 | 一 | ほかの大学への出願は禁止されていません
+理工 自己推薦 | 併
+農 自己推薦 | 専
+@meiji-sousuu 約
+@meijo-koubo ？
+公募制推薦 | 併 | 専願制か併願制かを、出願のときに選ぶ
+@momoyama-sougou 併
+学科別選考［10月］専願 | 専
+@musashi-media 違 | メディア・クリエーション方式は併願できる。ゼミ力重視方式は専願
+@musashino-bun-global 併
+@musashino-hou-keizai 併
+@musashino-iryo 併
+@musashino-keiei 併
+@musashino-kyoiku 併
+@musashino-ningen 併
+@musashino-rikei 併
+@musashino-sougou 併
+@nagoya-suisen 専
+@nanzan-sougou 併
+@nara-wu-sougou 専
+推薦 文学部 子ども教育 | ？
+推薦 生活環境学部 | ？
+@nichigei 専
+@nihon-bunri 違 | 社会学科・情報科学科は併願できる。ほかの12学科は専願
+@nihon-hou 違 | 他大学併願型は併願できる。専願型は専願
+@nihon-keizai 専
+@nihon-kikikanri 違 | キャリア型（併願可）だけ併願できる。ほかの3つの型は専願
+@nihon-shou 専
+@nihon-sougou 専
+法学部 | 違 | 他大学併願型は併願できる。専願型は専願
+文理学部 | 違 | 社会学科・情報科学科は併願できる。ほかの12学科は専願
+@nihon-sports 専
+@nodai-sougou 専
+総合型選抜 | 一 | 生物産業学部には併願できる方式もあります
+@obirin-sougou ？
+@ochanomizu-sougou 専
+@okayama-suisen 専
+@omu-suisen ？
+総合型 工（海洋システム・都市） | 専
+@osaka-sougou 専
+@otemon-sougou 専 | 公募制推薦入試は併願できます
+@rikkyo-gendai 併 | 立教の中で出せるのは1学部・1学科だけ
+@rikkyo-sougou 併 | 立教の中で出せるのは1学部・1学科だけ
+@rissho-bukkyo 併
+@rissho-bun 併
+@rissho-chikyu 併
+@rissho-ds 併
+@rissho-fukushi 併
+@rissho-hou 併
+@rissho-keiei 併
+@rissho-keizai 併
+@rissho-shinri 併
+@rissho-sougou 併
+@ritsumei-ao 一
+@ryukoku-sougou 一
+公募推薦 | 併
+@sanno-sougou 一
+MI Ⅰ期 | 併
+MI Ⅱ期 | 併
+AO Ⅲ期 | 併
+一般推薦（専願型） | 専
+一般推薦（併願型） | 併
+@seijo-sougou 併
+文芸学部 | 併 | マスコミュニケーション学科は、2028年度入試から併願できなくなります
+@seikei-jiko 専
+@senshu-sougou ？
+国際経済・経営 | 違 | 経営学部は併願できる（合格したら入学が前提）。国際経済は要項で確認
+商学部 公募制推薦 | 約
+@setsunan-sougou 併
+総合型選抜 | 二 | 第1次は併願できる
+@shibaura-sougou 専
+@shinshu-suisen 専
+@shizuoka-suisen 専
+@sophia-koubo 専
+@swu-sougou 併
+多面評価型 | 違 | 現代教養・初等教育は専願。ほかは併願できる
+@tachibana-bun 二 | 講座参加方式は、出願のときから専願
+@tachibana-dm 二 | 講座参加方式は、出願のときから専願
+@tachibana-jido 二
+@tachibana-kango 二
+@tachibana-keiei 二
+@tachibana-keizai 二
+@tachibana-kenko 二
+@tachibana-kogaku 二 | 講座参加方式は、出願のときから専願
+@tachibana-kokusai 二
+@tachibana-shinri 二
+@tachibana-sougou 二 | 講座参加方式は、出願のときから専願
+@teikyo-sougou 併 | 医学部の公募制などを除く
+@tmu-suisen 専
+@todai-suisen 専
+@tohoku-ao 専
+@tohoku-gakuin-sougou 専
+@tokai-suisen 一
+@toyama-suisen 専
+@toyo-bun 専
+基礎学力テスト型（この年度で終了） | 併
+@toyo-fukushi 専
+基礎学力テスト型（この年度で終了） | 併
+@toyo-hou 専
+基礎学力テスト型（この年度で終了） | 併
+@toyo-iniad 専
+基礎学力テスト型（この年度で終了） | 併
+@toyo-kanko 専
+基礎学力テスト型（この年度で終了） | 併
+@toyo-keiei 専
+基礎学力テスト型（この年度で終了） | 併
+@toyo-keizai 専
+基礎学力テスト型（この年度で終了） | 併
+@toyo-kokusai 専
+基礎学力テスト型（この年度で終了） | 併
+@toyo-rikei 専
+基礎学力テスト型（この年度で終了） | 併
+@toyo-shakai 専
+基礎学力テスト型（この年度で終了） | 併
+@toyo-sougou 専
+基礎学力テスト型（この年度で終了） | 併
+@toyo-sports 専
+基礎学力テスト型（この年度で終了） | 併
+@tsuda-sougou 専
+情報科学・総合政策 | 違 | 総合政策は他大学と併願できる。情報科学は要項で確認
+@tsukuba-sougou 専
+AC入試（総合型） | 違 | 体育専門学群は合格したら入学の約束。ほかは要項で確認
+@tsuru-suisen 専
+総合型（英文学科） | 禁 | 合格したら入学。ほかの大学の総合型・推薦には出せません
+@tufs-suisen 専 | 出願したら、病気や事故のほかは受験を辞退できません
+@tus-sougou 専
+@twcu-sougou 併 | 要項に専願の条件は書かれていません
+@uec-suisen 専
+@waseda-sils-ao 併
+@waseda-sougou ？
+地域探究・貢献入試 | 併
+@waseda-sps 併
+@yamaguchi-sougou ？
+@ycu-kokusai 専
+@ycu-sougou 専
+@ynu-sougou 専

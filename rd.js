@@ -10,7 +10,7 @@
   var S = {
     shiru: SH.concat(ps(function (x) { return x.c === 'jiji'; })),
     erabu: ps(function (x) { return x.c === 'gakubu'; }),
-    kaku: ['/gokui/shibou'].concat(ps(function (x) { return x.c === 'giho' && SH.indexOf(x.p) < 0; })),
+    kaku: ['/gokui/shibou', '/gokui/presentation'].concat(ps(function (x) { return x.c === 'giho' && SH.indexOf(x.p) < 0; })),
     fukameru: ps(function (x) { return x.c === 'column' && x.p !== '/calendar'; })
   };
   var st = document.createElement('style');

@@ -549,7 +549,8 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
   }
   function renderLive(d){
     var el = $('liveRows'), vs = d.visits || [];
-    $('tLive').innerHTML = fmtN(vs.length) + '<small>人</small>';
+    var total = Math.max(d.total || 0, vs.length);   // 一覧は新しい順に100人まで。人数は上限なし
+    $('tLive').innerHTML = fmtN(total) + '<small>人</small>';
     if (!vs.length) { el.innerHTML = '<li class="empty">いま見ている人はいません</li>'; return; }
     el.innerHTML = vs.map(function(v){
       var t = trailOf(v), now = t.list[t.cur] || {name: '–'};
@@ -560,7 +561,7 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
       if (v.zoom) info.push('<b>相談を押した</b>');
       return '<li><span class="name">' + esc(now.name) + '</span><span class="num"><b>' + ago(d.now - v.last) + '</b></span>' +
         '<span class="trail">' + info.join(' ・ ') + (path ? '<br>' + path : '') + '</span></li>';
-    }).join('');
+    }).join('') + (total > vs.length ? '<li class="empty">ほか' + fmtN(total - vs.length) + '人（一覧は動きが新しい順に' + fmtN(vs.length) + '人まで）</li>' : '');
   }
   function loadLive(){
     if (!key) return;

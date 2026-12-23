@@ -8,6 +8,7 @@
   var EX = [[1, '443434544344'], [2, '434434544434'], [3, '4434']];
   var $ = function (id) { return document.getElementById(id); }, box = $('hk');
   if (!box) return;
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.__nzx = 1; // 記事用のしおりと要点カード（nzx.js）は、計算機に重なるので出さない
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -27,18 +28,18 @@
 
   function draw(last, topOnly) { // topOnly：例の再生中。上の計算機だけ動かし、下の一覧はそのまま
     var n = G.length, s = sum(G), a = n ? avg10(s, n) : 0;
-    box.classList.toggle('ex', ex);
-    $('hk-n').textContent = n ? f1(a) : '–.–';
-    if (!n) $('hk-w').innerHTML = '<b>下の5〜1を押してください</b><span>成績表の上から順に、科目の数だけ</span>';
+    box.classList.toggle('ex', ex); box.classList.toggle('mt', !n);
+    $('hk-n').textContent = n ? f1(a) : '0.0';
+    if (!n) $('hk-w').innerHTML = '<b>5〜1を押す</b><span>成績表の上から順に</span>';
     else {
       var raw = Math.floor(s * 1000 / n) / 1000, cut = s * 1000 % n === 0;
-      $('hk-w').innerHTML = '<b>' + (ex ? '例：' : '') + n + '科目、合計 ' + s + '</b><span>' + s + ' ÷ ' + n + ' = ' + (cut ? String(raw) : raw.toFixed(3) + '…') + '</span><br><span>学習成績概評 ' + (a >= 43 ? 'A' : a >= 35 ? 'B' : a >= 27 ? 'C' : a >= 19 ? 'D' : 'E') + '</span>';
+      $('hk-w').innerHTML = '<b>' + n + '科目' + (ex ? 'の例' : '') + '</b><span>' + s + ' ÷ ' + n + ' = ' + (cut ? String(raw) : raw.toFixed(3) + '…') + '</span><span>学習成績概評 ' + (a >= 43 ? 'A' : a >= 35 ? 'B' : a >= 27 ? 'C' : a >= 19 ? 'D' : 'E') + '</span>';
     }
     [].forEach.call($('hk-y').children, function (b) {
       var y = +b.getAttribute('data-y'), c = G.filter(function (g) { return g[0] === y; }).length;
       b.setAttribute('aria-pressed', y === year); b.lastChild.textContent = c ? c + '科目' : '';
     });
-    $('hk-h').textContent = year === 3 ? '高3は、1学期（前期）の成績表の評定を。まだなら空のままで大丈夫です。' : '高' + year + 'は、学年末の成績表の評定を。学年の途中なら、いちばん新しい評定を。';
+    $('hk-h').textContent = ex ? 'これは例です。押すと、自分の計算が始まります。' : year === 3 ? '1学期（前期）の評定を。まだなら空のままで。' : '学年末の評定を。途中なら最新のものを。';
     var h = '';
     G.forEach(function (g, i) { if (g[0] === year) h += '<button type="button" data-i="' + i + '"' + (!ex && i === n - 1 ? ' class="last' + (last ? ' pop' : '') + '"' : last && i === n - 1 ? ' class="pop"' : '') + ' aria-label="' + (g[2] >= 0 ? SUB[g[2]] + 'の' : '') + '評定' + g[1] + 'を消す">' + g[1] + (g[2] >= 0 ? '<small>' + SUB[g[2]].slice(0, 2) + '</small>' : '') + '</button>'; });
     $('hk-c').innerHTML = h + (ex ? '' : '<i aria-hidden="true"></i>');
@@ -105,13 +106,12 @@
     $('hr-j').innerHTML = J2 ? '一覧の表で見くらべたい人は → <a href="/joken/hyotei-' + J2[0] + '">評定' + J2[1] + 'で出せる総合型選抜</a>' : '評定の条件がない入試をまとめて見る → <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a>';
   }
 
-  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // 押した数字が、ボタンから上の列へ飛んでいく
+  // 押した数字が、ボタンから下の列へ飛んでいく
   function fly(v, from) {
     var to = $('hk-c').querySelector('.last'); if (RM || !to || !to.animate) return;
     var a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), e = document.createElement('span');
     e.className = 'hk-fly'; e.textContent = v; e.setAttribute('aria-hidden', 'true');
-    e.style.left = a.left + a.width / 2 - 9 + 'px'; e.style.top = a.top + 14 + 'px'; box.appendChild(e);
+    e.style.left = a.left + a.width / 2 - 10 + 'px'; e.style.top = a.top + 14 + 'px'; box.appendChild(e);
     e.animate([{ transform: 'none' }, { transform: 'translate(' + (b.left + b.width / 2 - a.left - a.width / 2) + 'px,' + (b.top - a.top) + 'px) scale(.7)', opacity: .5 }], { duration: 240, easing: 'cubic-bezier(.3,.7,.3,1)' }).onfinish = function () { e.remove(); };
   }
   $('hk-k').addEventListener('click', function (e) {

@@ -36,7 +36,10 @@
   "kyushu-ito": {"cap": "伊都キャンパス センター1号館・2号館", "by": "そらみみ", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Center_buildings_of_Ito_Campus_of_Kyushu_University_2.JPG", "pos": "50% 50%"},
   "kindai": {"cap": "東大阪キャンパス", "by": "Hasec", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Kinki-Univ-MainCampus-Bldg-B_01.jpg", "pos": "50% 30%"},
   "teikyo": {"cap": "八王子キャンパス ソラティオスクエア", "by": "Totaltouch", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%B8%9D%E4%BA%AC%E5%A4%A7%E5%AD%A6_%E3%82%BD%E3%83%A9%E3%83%86%E3%82%A3%E3%82%AA%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%E2%85%A0.jpg", "pos": "50% 30%"},
-  "ehime": {"cap": "城北キャンパス", "by": "CT-May", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Ehime_University_20240425_%282%29.jpg", "pos": "50% 50%"}
+  "ehime": {"cap": "城北キャンパス", "by": "CT-May", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Ehime_University_20240425_%282%29.jpg", "pos": "50% 50%"},
+  "hokudai": {"cap": "総合博物館", "by": "t-konno", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E6%B5%B7%E9%81%93%E5%A4%A7%E5%AD%A6%EF%BC%88Hokkaido_University%EF%BC%89_-_panoramio_%281%29.jpg", "pos": "50% 50%"},
+  "gakushuin": {"cap": "目白キャンパス 中央教育研究棟", "mod": "切り抜き、形を補正して使用", "by": "phosphor", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Sqare_in_front_of_the_Center_for_Research_and_Education_%28%E4%B8%AD%E5%A4%AE%E6%95%99%E8%82%B2%E7%A0%94%E7%A9%B6%E6%A3%9F%29_in_Gakushuin_University_%28%E5%AD%A6%E7%BF%92%E9%99%A2%E5%A4%A7%E5%AD%A6%29_-_panoramio.jpg", "pos": "50% 40%"},
+  "meijo": {"cap": "天白キャンパス 共通講義棟（北）", "by": "A301m089", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:%E5%85%B1%E9%80%9A%E8%AC%9B%E7%BE%A9%E6%A3%9F%EF%BC%88%E5%8C%97%EF%BC%89.JPG", "pos": "60% 20%"}
  },
  "pages": {
   "aichi-edu-sougou": "aichi-edu",
@@ -54,6 +57,8 @@
   "chuo-sougou": "chuo",
   "doshisha-sougou": "doshisha",
   "ehime-sougou": "ehime",
+  "gakushuin-sougou": "gakushuin",
+  "hokudai-frontier": "hokudai",
   "hosei-bun": "hosei-ichigaya",
   "hosei-career": "hosei-ichigaya",
   "hosei-fukushi": "hosei-ichigaya",
@@ -85,6 +90,7 @@
   "meiji-seikei": "meiji",
   "meiji-sougou": "meiji",
   "meiji-sousuu": "meiji",
+  "meijo-koubo": "meijo",
   "musashino-sougou": "musashino-ariake",
   "nichigei": "nihon-ekoda",
   "nihon-kikikanri": "nihon-sangenjaya",

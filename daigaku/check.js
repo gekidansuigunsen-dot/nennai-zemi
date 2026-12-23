@@ -91,7 +91,7 @@
       '<label class="ck-q"><span>評定平均</span><span class="ck-sel"><select aria-label="評定平均">' + opts + '</select></span></label>' +
       '<p class="ck-nt ck-ks">評定平均がわからない人は → <a href="/hyotei-keisan">評定平均の計算機</a></p>' +
       '<div class="ck-q"><span>英検</span><div class="ck-ev" role="group" aria-label="英検">' + EL.map(function (l, i) { return '<button type="button" data-e="' + i + '">' + l + '</button>'; }).join('') + '</div></div>' +
-      '<p class="ck-nt">GTEC・TEAP・IELTSなどは、英検の同じくらいの級で。</p>' +
+      '<p class="ck-nt">GTEC・TEAP・IELTS・TOEFLなどのスコアがある人は → <a href="/eigo-shikaku">英語資格の換算と出願チェック</a></p>' +
       '<div class="ck-r" aria-live="polite"></div>' +
       '<p class="ck-ft">大学の募集要項にある「出願資格」だけを照らし合わせています。評定は全体の評定平均で見ています。科目ごとの評定・活動実績・卒業年などの条件と最新の要項は、各大学のページで確かめてください。</p>' +
       '</div></div>';

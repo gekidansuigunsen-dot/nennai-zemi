@@ -1,0 +1,78 @@
+/* 活動実績の棚卸しシート（/jisseki-sheet）。daigaku.css に足して使う。
+   色の面に白い明朝、その下に白い操作盤。小論文の貯蔵庫・評定平均の計算機と同じ作りで、色だけ変える */
+.ts{--on:linear-gradient(150deg,#7d7420,#2f6a48);--dn:linear-gradient(150deg,#5f5715,#1f4f35);
+  position:relative;isolation:isolate;overflow:hidden;overflow:clip;margin:12px -8px 0;border-radius:28px;background:#4d6427;color:#fff;box-shadow:0 26px 50px -28px rgba(50,60,20,.65);scroll-margin-top:10px}
+.ts::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(110% 70% at 100% 0,#a8741a 0,transparent 64%),radial-gradient(90% 80% at 0 0,#2a6a4c 0,transparent 66%),radial-gradient(80% 50% at 60% 52%,#b0532c 0,transparent 74%)}
+.ts::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);background-size:180px 180px;mix-blend-mode:soft-light;opacity:.9;pointer-events:none}
+.ts button,.ts-s button{font:inherit;color:inherit;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+.ts [hidden],.ts-s [hidden]{display:none!important}
+.ts h1{padding:24px 24px 0;font-family:var(--min);font-weight:700;font-size:1.18rem;line-height:1.5;letter-spacing:.06em}
+.ts-l{padding:0 24px;font-size:.8rem;line-height:1.7}
+.ts-q{padding:18px 16px 18px;border-radius:26px 26px 0 0;background:#fff;color:var(--ink)}
+/* 思い出す：出てきた材料の数 */
+.ts-a{display:flex;align-items:flex-end;gap:16px;padding:0 24px;margin:20px 0 24px}
+.ts-n{flex:none;font-family:var(--min);font-weight:600;font-size:7rem;line-height:.86;letter-spacing:-.03em;font-feature-settings:"lnum"}
+.ts-n small{font-size:1.5rem;letter-spacing:0;margin-left:.2em}
+.ts-n.pop span{display:inline-block;animation:tspop .36s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tspop{from{transform:scale(1.22)}to{transform:none}}
+.ts-w{min-width:0;padding-bottom:4px;font-size:.8rem;line-height:1.7}
+.ts-w b{display:block;font-family:var(--min);font-size:1.12rem;font-weight:700;line-height:1.5}
+.ts-g{margin:14px 6px 8px;font-size:.8rem;line-height:1.6;color:var(--sub)}
+.ts-g:first-child{margin-top:0}
+.ts-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ts-k button,.ts-c button{min-height:50px;padding:4px 2px;border-radius:16px;background:linear-gradient(#fff,#faf8f3);box-shadow:0 0 0 1px rgba(80,60,30,.07),0 1px 1px rgba(80,60,30,.1),0 10px 18px -10px rgba(80,60,30,.32);font-family:var(--min);font-weight:700;font-size:.95rem;line-height:1.3;white-space:nowrap;user-select:none;-webkit-user-select:none;transition:transform .28s cubic-bezier(.2,1.5,.4,1),box-shadow .2s,background .2s,color .2s}
+.ts-k button[aria-pressed=true],.ts-c button[aria-pressed=true]{background:var(--on);color:#fff;box-shadow:0 10px 18px -8px rgba(60,70,30,.55)}
+.ts-k button.dn,.ts-c button.dn,.ts-go.dn{transform:scale(.94);background:var(--dn);color:#fff;box-shadow:inset 0 4px 10px rgba(20,25,5,.42);transition-duration:.05s}
+.ts-go{display:block;width:100%;min-height:60px;margin-top:18px;border-radius:20px!important;background:var(--on)!important;color:#fff!important;box-shadow:0 14px 24px -12px rgba(60,70,20,.75);font-family:var(--min)!important;font-weight:700!important;font-size:1.15rem!important;letter-spacing:.06em;transition:transform .28s cubic-bezier(.2,1.5,.4,1),opacity .2s}
+.ts-go.w{margin-top:12px;background:linear-gradient(#fff,#faf8f3)!important;color:var(--ink)!important;box-shadow:0 0 0 1px rgba(80,60,30,.1),0 10px 18px -10px rgba(80,60,30,.4)}
+.ts-go:disabled{opacity:.38;cursor:default;box-shadow:none}
+/* 1問ずつ答える */
+.ts-v{padding:18px 24px 22px;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.ts-v .g{display:flex;justify-content:space-between;gap:12px;font-size:.8rem;font-weight:700;line-height:1.6}
+.ts-v .g span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ts-v .g span:last-child{flex:none;font-variant-numeric:tabular-nums}
+.ts-o{margin-top:10px;font-family:var(--min);font-weight:700;font-size:1.42rem;line-height:1.6;letter-spacing:.02em;outline:0}
+.ts-m{margin-top:8px;font-size:.88rem;line-height:1.75}
+.ts textarea,.ts select{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.8;color:inherit;border:1px solid #cfc9ba;border-radius:16px;background:#fdfcf9}
+.ts textarea{min-height:128px;padding:12px 14px;resize:vertical}
+.ts textarea::placeholder{color:#7a776d}
+.ts-t{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ts-t label{font-size:.8rem;color:var(--sub);line-height:1.9}
+.ts select{min-height:50px;padding:8px 10px;color:var(--ink)}
+.ts-c{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ts-b{display:flex;justify-content:space-between;gap:16px;margin:10px 6px 0}
+.ts-b button,.ts-s .l button{min-height:44px;font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aaa593}
+.ts-h{margin:12px 6px 0;font-size:.8rem;line-height:1.7;color:var(--sub)}
+.ts button:focus-visible,.ts-s button:focus-visible,.ts textarea:focus-visible,.ts select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* シート */
+.ts-s{margin-top:38px;scroll-margin-top:16px}
+.ts-s>h2{font-family:var(--min);font-weight:800;font-size:clamp(1.45rem,6.4vw,1.8rem);line-height:1.5;letter-spacing:.02em}
+.ts-s>.d{margin-top:6px;font-size:.92rem;line-height:1.85}
+.ts-s h3{margin-top:30px;padding-bottom:8px;border-bottom:1px solid var(--ink);font-size:.92rem;font-weight:700;line-height:1.6}
+.ts-r{padding:20px 0 14px;border-bottom:1px solid var(--line)}
+.ts-r .u{font-size:.84rem;line-height:1.7;color:var(--sub)}
+.ts-r h4{margin-top:2px;font-family:var(--min);font-weight:800;font-size:1.22rem;line-height:1.6;overflow-wrap:anywhere}
+.ts-r.ok h4 span{background:linear-gradient(var(--mk),var(--mk)) 0 88%/100% 38% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ts-r dl{margin-top:10px}
+.ts-r dl div{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:0 10px;padding:5px 0;font-size:.95rem;line-height:1.8}
+.ts-r dt{font-size:.84rem;line-height:2.03;color:var(--sub)}
+.ts-r dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ts-r dd button{min-height:32px;color:var(--sub);text-decoration:underline dotted;text-underline-offset:4px}
+.ts-r .m{margin-top:6px;font-size:.8rem;line-height:1.75;color:var(--sub)}
+.ts-r .l{display:flex;gap:22px}
+.ts-e{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.ts-e button{min-height:54px;border-radius:18px;background:linear-gradient(#fff,#faf8f3);box-shadow:0 0 0 1px rgba(80,60,30,.1),0 10px 18px -10px rgba(80,60,30,.4);font-family:var(--min);font-weight:700;font-size:1.02rem;transition:transform .28s cubic-bezier(.2,1.5,.4,1)}
+.ts-e button:active{transform:scale(.96)}
+.ts-f{min-height:44px;margin-top:8px;font-size:.84rem!important;color:var(--sub)!important;text-decoration:underline;text-underline-offset:4px}
+.ts-i{font-size:.84rem;line-height:1.7;min-height:1.7em;margin-top:10px}
+.ts-x{display:block;margin-top:34px;padding:22px 22px 24px;border-radius:22px;background:linear-gradient(150deg,#7d6a1c,#2f6a48);color:#fff;text-decoration:none;box-shadow:0 18px 30px -18px rgba(60,70,20,.8);transition:transform .28s cubic-bezier(.2,1.5,.4,1)}
+.ts-x:active{transform:scale(.98)}
+.ts-x b{display:block;font-family:var(--min);font-weight:700;font-size:1.22rem;line-height:1.6}
+.ts-x span{display:block;margin-top:4px;font-size:.9rem;line-height:1.8}
+.ts-x em{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:14px;border-radius:16px;background:#fff;color:var(--ink);font-style:normal;font-weight:700;font-size:.95rem}
+@media (hover:hover){.ts-k button:not(.dn):not([aria-pressed=true]):hover,.ts-c button:not(.dn):not([aria-pressed=true]):hover{background:#fff6cc}}
+@media (min-width:600px){.ts-k{grid-template-columns:repeat(6,1fr)}.ts-c{grid-template-columns:repeat(4,1fr)}.ts-q{padding:22px}}
+@media (max-width:359px){.ts-k button{font-size:.84rem}.ts-n{font-size:5.4rem}.ts-o{font-size:1.24rem}.ts-r dl div{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ts button,.ts-e button,.ts-x{transition:none!important}.ts-n.pop span{animation:none}}
+/* 印刷・PDFではシートだけを出す */
+@media print{body>*:not(main),main>*:not(#ts-s),#ts-s .l,#ts-s .ts-e,#ts-s .ts-f,#ts-s .ts-i,#ts-s dd button{display:none!important}body,main{background:#fff!important;box-shadow:none!important;margin:0!important;padding:0!important}.ts-r{break-inside:avoid}}

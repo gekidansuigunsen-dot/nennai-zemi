@@ -83,6 +83,12 @@ def hyotei(h):
     return out
 
 
+def alt(h):
+    """最初の評定のタイルのひとことが「または〜」なら、それ（かっこの中は省く）"""
+    m = re.search(r'<i class="vh">[^<]*</i></p><p class="el-v">[^<]*</p><p class="el-n">(または[^<（]*)', next((x for x in re.findall(r'<li class="[^"]*">.*?</li>', h, re.S) if '>評定平均<' in x), ''))
+    return text(m.group(1)) if m else ''
+
+
 def toc_id(h, words):
     toc = re.search(r'<nav class="toc".*?</nav>', h, re.S).group(0)
     for w in words:
@@ -120,7 +126,7 @@ def block(slug, h, R, N):
         if len(v) > 24:
             v = v.split('（')[0]
         rows.append(row('#elig', '評定', '', big(v) + (' <i>%s</i>' % e(name) if name else ''),
-                        '%s %s' % (e(diff[0][0]), e(diff[0][1])) + (' ほか' if len(diff) > 1 else '') if diff else ''))
+                        '%s %s' % (e(diff[0][0]), e(diff[0][1])) + (' ほか' if len(diff) > 1 else '') if diff else e(alt(h))))
     n = N.get(slug)
     if n:
         # 出願の日があって、いちばん早く始まる方式を先に

@@ -264,3 +264,18 @@ figure{margin:0}
   .cover .ttl,.hn{left:max(236px,calc(50% - 560px))}
   .hc{padding-left:max(236px,calc(50% - 560px))}
 }
+
+/* しくみの挿絵と読みもの */
+.il,.qs{padding-left:max(var(--g),calc(50% - var(--m)/2));padding-right:max(var(--g),calc(50% - var(--m)/2))}
+.il{padding-top:52px}
+.il h3,.qs h3{font-size:22px;line-height:1.45;margin:0 0 14px}
+.il figure{margin:0 calc(var(--g)*-1) 22px}
+.il img{width:100%;height:auto}
+.il figcaption{font-size:12.5px;line-height:1.7;color:var(--sub);padding:10px var(--g) 0}
+.il p:last-child{margin-bottom:0}
+.qs{padding-top:104px}
+.qs h2{font-size:27px;line-height:1.4;margin-bottom:18px}
+.qs h3{margin-top:44px;padding-top:22px;border-top:1px solid var(--rule)}
+.qh{display:flex;gap:10px;margin:0 0 14px}
+.qh img{width:60px;height:78px;object-fit:contain;object-position:50% 100%}
+@media(min-width:760px){.il figure{margin-left:0;margin-right:0}.il figcaption{padding-left:0}}

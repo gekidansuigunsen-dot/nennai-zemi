@@ -14,7 +14,7 @@ const HEADER = cut('<header class="nzh">', '</header>');
 const AUTHOR = cut('<aside class="nza"', '</aside>').replace(/<time datetime="[^"]*">[^<]*<\/time>/g, `<time datetime="${DATE}">${DJ}</time>`);
 const TAIL = BASE.slice(BASE.indexOf('<nav class="sitelinks"'));
 const CN = (() => { const k = rd('daigaku/keio-tsushin.html'), x = k.indexOf('<!--cn-->'), y = k.indexOf('<!--/cn-->'); if (x < 0 || y < 0) throw Error('ココナラの案内が見つからない'); return k.slice(x, y + 10); })(); // 料金・評価は親ページを直して流し直せばそろう
-const CNR = `<link rel="stylesheet" href="/cn.css?v=2"><a class="cnr" href="https://coconala.com/services/2199159" target="_blank" rel="noopener"><span class="kd"><span class="kd-t">慶應通信 4月入学の出願</span><span class="kd-n" hidden></span><span class="kd-s">受付は1月13日（水）10時から<br>締切は2月1日（月）17時</span></span><span class="go">駆け込みはこちら</span><span class="nt">慶應通信の志望理由書を、総合型選抜9年選手が<br>1対1で完成まで見ます（ココナラ・28,000円）</span></a>`;
+const CNR = `<link rel="stylesheet" href="/cn.css?v=2"><a class="cnr" href="https://coconala.com/services/2199159" target="_blank" rel="noopener"><span class="kd"><span class="kd-t">慶應通信 2027年4月入学<br>出願の期間</span><span class="kd-n" hidden></span><span class="kd-s">受付は2027年1月13日（水）10時から<br>締切は2027年2月1日（月）17時</span></span><span class="go">駆け込みはこちら</span><span class="nt">慶應通信の志望理由書を、総合型選抜9年選手が<br>1対1で完成まで見ます（ココナラ・28,000円）</span></a>`;
 // 表紙絵。og/hero の webp は .github/scripts/nz_polish.py が作る
 const hero = og => `<img class="st-cv" src="/og/hero/${og}.webp" width="760" height="399" alt="" fetchpriority="high" decoding="async">`;
 const strip = h => h.replace(/<[^>]+>/g, '');

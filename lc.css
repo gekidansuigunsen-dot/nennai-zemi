@@ -28,9 +28,9 @@
 @container (max-width:262px){.nz-lc .nz-lc-h{font-size:14.5px}}
 @container (max-width:310px){.nz-lc .nz-lc-av{width:80px;height:84px}.nz-lc .nz-lc-av img{width:72px!important;height:72px!important}.nz-lc .nz-lc-av b{width:38px;height:38px;font-size:15px}}
 .nz-lc .nz-lc-btn.cal{background-color:#16130f}
-/* 相談カードの絵：1対1のビデオ通話の画面（人は出さない）。見出しは語の切れ目でだけ折り返す */
-.nz-lc.zm .nz-lc-av img{width:96px!important;height:80px!important;margin:4px 0 0!important;border:0;border-radius:11px;object-fit:fill;box-shadow:0 10px 18px -12px rgba(20,23,31,.6)}
-.nz-lc.zm .nz-lc-av b{right:-6px}
+/* 相談カードの絵：ビデオカメラの印（人は出さない）。見出しは語の切れ目でだけ折り返す */
+.nz-lc.zm .nz-lc-av img{width:92px!important;height:92px!important;margin:2px!important;border:0;border-radius:50%;box-shadow:none}
+.nz-lc.zm .nz-lc-av b{background:#14171d;box-shadow:none}
 .nz-lc.zm .nz-lc-h>span{word-break:keep-all}
 @container (max-width:345px){.dgp .nz-lc.zm .nz-lc-h{font-size:17.5px}}
-@container (max-width:310px){.nz-lc.zm .nz-lc-av img{width:80px!important;height:67px!important}.dgp .nz-lc.zm .nz-lc-h{font-size:15.5px}}
+@container (max-width:310px){.nz-lc.zm .nz-lc-av img{width:76px!important;height:76px!important}.dgp .nz-lc.zm .nz-lc-h{font-size:15.5px}}

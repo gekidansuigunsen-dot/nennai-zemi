@@ -42,6 +42,7 @@ NAME['/toyo-2028'] = '東洋大の基礎学力テスト型は2028年度から廃
 NAME['/kobe-shi-2028'] = '神戸大学の「志」特別選抜は終了、新しい総合型選抜へ';
 NAME['/happyo'] = '総合型選抜・推薦の合格発表はいつ？';
 NAME['/kokuritsu-suisen-bairitsu'] = '国公立大学の推薦の倍率一覧';
+NAME['/koubo'] = '公募推薦とは？';
 NAME['/merit-demerit'] = '総合型選抜のメリット・デメリット';
 NAME['/katsudo-hokokusho'] = '活動報告書とは？書き方と、志望理由書との違い';
 NAME['/entry-sheet'] = 'エントリーシートとは？出願との違い';
@@ -86,7 +87,7 @@ const CL = [
   { pil: 'gakubu', label: '学部別の対策', pages: window.NZ.filter(x => x.c === 'gakubu' && x.p.startsWith('/gakubu/')).map(x => x.p), crumb: ['学部別の対策', '/gakubu/'], few: true, more: ['/shindan', '/kw/'] },
   { pil: 'sogo', label: '大学別の対策', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html') && !f.endsWith('-suisen.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/hondana/'], nosib: true },
   { pil: 'sogo', label: '条件でさがす総合型選抜', pages: ['/joken/chiho', '/joken/chubu', '/joken/eiken-2kyu', '/joken/heigan-kansai', '/joken/heigan-kanto', '/joken/hyotei-30', '/joken/hyotei-35', '/joken/hyotei-40', '/joken/kansai', '/joken/kanto', '/joken/kokkoritsu', '/joken/eiken-jun1', '/joken/kisotsu', '/joken/kyotsu-nashi', '/joken/joshidai', '/joken/mensetsu-dake', '/joken/shoronbun-nashi', ...GKP.map(x => x[0])], crumb: ['条件でさがす総合型選抜', '/joken/'], nosib: true, more: ['/joken/', '/hyotei-nashi', '/eiken', '/heigan'] },
-  { pil: 'suisen', label: '学校推薦型選抜の準備', pages: ['/kyotsu-suisen', '/shiteiko', '/kokuritsu-suisen-bairitsu'], crumb: ['学校推薦型選抜とは', '/suisen'] },
+  { pil: 'suisen', label: '学校推薦型選抜の準備', pages: ['/kyotsu-suisen', '/shiteiko', '/koubo', '/kokuritsu-suisen-bairitsu'], crumb: ['学校推薦型選抜とは', '/suisen'] },
   { pil: 'suisen', label: '国公立大学の学校推薦型選抜', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('-suisen.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/shiteiko', '/kyotsu-suisen', '/hondana/'], nosib: true },
   // 柱どうし：志望理由書の極意と時事のまとめは、総合型選抜とはにつなぐ
   { pil: 'sogo', label: '総合型選抜の全体', pages: ['/gokui/shibou'], crumb: ['総合型選抜とは', '/sogo'], kids: ['/column/kaibou', '/column/gutai-chusho', '/column/ai'] },

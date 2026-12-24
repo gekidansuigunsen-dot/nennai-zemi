@@ -72,4 +72,18 @@
   // 大学別ページからは /nanido?q=大学名 で来る
   var m = location.search.match(/[?&]q=([^&]{1,120})/);
   if (m) { try { inp.value = q = decodeURIComponent(m[1]).trim(); draw(); setTimeout(function () { document.getElementById('ranking').scrollIntoView(); }, 200); } catch (e) { q = ''; } }
+
+  // 順位を1枚の画像にする（share-card.js）
+  var BY = { t: '', n: '・学力帯なし', r: '・倍率順', j: '・出願条件順', s: '・選考順' };
+  var COL = [['#d8345f', '#f08a2c', '#c22f6d', '#8a2fc4'], ['#5138c4', '#2f7fd8', '#7a4be0', '#b0398f'], ['#157a86', '#23906f', '#2f8fd0', '#4a49c9']];
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('.nzc-b'); if (!b || !window.NZ_CARD) return;
+    var li = b.closest('li'), rk = li.querySelector('.rk b').textContent, pt = li.querySelector('.pt').textContent, nm = li.querySelector('.nm strong').textContent.trim(), u = li.querySelector('.nm small').textContent;
+    var on = rows.filter(function (x) { return !kind || x.getAttribute('data-k') === kind; }).length;
+    // 長い名前は、切れ目（空き）で2行に分ける
+    var ws = nm.split(' '), t = nm.length > 14 && ws.length > 1 ? [ws.slice(0, Math.ceil(ws.length / 2)).join(' '), ws.slice(Math.ceil(ws.length / 2)).join(' ')] : [nm];
+    window.NZ_CARD({ c: COL[+rk <= 3 ? rk - 1 : 1], k: '総合型選抜の難易度ランキング' + BY[order] + (kind ? (kind === 'pub' ? '（国公立）' : '（私立）') : ''), big: rk, unit: '位', t: [u].concat(t),
+      s: [on + '件中 ' + pt + (order === 'r' ? '' : '　' + li.querySelector('.nm em').textContent)], note: '公式の数字ではなく、倍率・出願条件・選考・学力帯から計算した目安です。', url: 'nennainyushi.com/nanido', name: 'nanido-' + rk,
+      text: u + ' ' + nm + 'は、総合型選抜の難易度ランキング' + BY[order] + 'で' + rk + '位。 https://nennainyushi.com/nanido' }, b);
+  });
 })();

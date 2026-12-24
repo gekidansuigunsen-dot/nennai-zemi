@@ -6,7 +6,7 @@
   if (!D || (!homes.length && !oth)) return;
   var here = (location.pathname.match(/daigaku\/([^/.?#]+)/) || [])[1] || '';
   var LINE = 'https://lin.ee/QtevyPN';
-  var SOTOV = 's1'; // /daigaku/soto.js の番号。中身を変えたら上げる
+  var SOTOV = 's2'; // /daigaku/soto.js の番号。中身を変えたら上げる
   var PAGEV = 'b'; // 大学別ページ下の形：a=検索窓と大学群ボタンあり、b=タイルだけ
   var css = '' +
   '.dgf{margin-top:56px;padding:26px 18px 22px;border-radius:22px;background:var(--c1,#1d2440);color:#fff;position:relative;overflow:hidden}' +

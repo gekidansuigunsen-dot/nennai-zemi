@@ -912,6 +912,9 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 const TBL = (cols, rows) => `<div class="tw"><table class="stk"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>
 ${rows.map(([s, n, ...c]) => `<tr><th>${s ? `<a href="/daigaku/${s}">${n}</a>` : n}</th>${c.map((v, i) => v ? `<td data-l="${cols[i + 1]}">${v}</td>` : '<td data-l=""></td>').join('')}</tr>`).join('\n')}
 </tbody></table></div>`;
+// 「この表を引用する」（/inyo.js）をつける表：題名と、画像の下に添える注意
+const IQJS = '<script src="/inyo.js?v=i1" defer></script>';
+const IQ = (table, title, note = '') => table.replace('<div class="tw">', `<div class="tw" data-iq="${title}"${note ? ` data-iqn="${note}"` : ''}>`);
 const PAGE4 = ({ url, H, card, desc, kicker, sub, theme, colors, crumb, lead, sum, toc, body, FAQ, gift, src, about, note, date = '2026-12-11', parent = ['総合型選抜とは', '/sogo'], og, yr = '2027年度入試の公式の要項で確認（2026年12月）', mext = true, hero, flow = '', mod = date }) => {
   const OG = og || '/og/share/' + url.slice(1) + '.jpg';
   const FILE = url.endsWith('/') ? url.slice(1) + 'index.html' : url.slice(1) + '.html';
@@ -1362,9 +1365,10 @@ const SRC_O = [
       '倍率のほかに、<b>書類（1次）を通る割合</b>、<b>合格者と募集人員の差</b>、<b>年ごとの動き</b>を見る。',
       '受かりやすさは、<b>自分の強みが評価される入試かどうか</b>で決まる。'],
     toc: [['c1', '倍率の3つの数え方'], ['c2', '公式の入試結果で見る倍率'], ['c3', '倍率が低い＝受かりやすい、ではない'], ['c4', '倍率のほかに見る数字'], ['c5', '「受かりやすい入試」の見つけ方'], ['faq', 'よくある質問']],
-    body: `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>倍率の、<br>3つの数え方。</h2>
+    body: `${IQJS}
+<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>倍率の、<br>3つの数え方。</h2>
 <p class="lead">同じ入試でも、<mark>何で割るかによって倍率の数字が変わります</mark>。大学の資料や受験情報サイトを見るときは、まず割り方を確かめます。</p>
-<div class="tw"><table class="vs"><thead><tr><th>呼び方</th><th>計算</th><th>特徴</th></tr></thead><tbody>
+<div class="tw" data-iq="倍率の3つの数え方"><table class="vs"><thead><tr><th>呼び方</th><th>計算</th><th>特徴</th></tr></thead><tbody>
 <tr><td>志願倍率</td><td>志願者数 ÷ 合格者数</td><td>出願したのに受けなかった人も入るので、少し高めに出る</td></tr>
 <tr><td>実質倍率（競争率）</td><td>受験者数 ÷ 合格者数</td><td>実際に試験を受けた人の中での倍率。帝京大学の発表はこの数え方</td></tr>
 <tr><td>募集人員に対する倍率</td><td>志願者数 ÷ 募集人員</td><td>合格者が募集人員より多い入試では、実際より高く見える</td></tr>
@@ -1374,7 +1378,7 @@ const SRC_O = [
 
 <section class="ch" id="c2"><p class="no"><b>02</b></p><h2>公式の入試結果で見る、<br>倍率。</h2>
 <p class="lead">大学が公表している入試結果から、このサイトの大学別ページで確かめた数字を並べました。大学名の五十音順で、<mark>倍率の高さ・低さで並べた順位ではありません</mark>。</p>
-${TBL(['大学', '入試', '年度', '人数', '倍率'], [
+${IQ(TBL(['大学', '入試', '年度', '人数', '倍率'], [
   ['aichi-gakuin-sougou', '愛知学院大学', '総合型選抜（AO・高大接続型）（全体）', '2026', '志願403→139人', '2.9倍'],
   ['aichi-shukutoku-sougou', '愛知淑徳大学', '学科・専攻適性入試／大学理念入試（全体）', '2026', '受験897→444人／志願361→65人', '2.0倍／5.6倍'],
   ['aichi-sougou', '愛知大学', '学部ごとの総合型選抜（特別入試）（全体）', '2026', '受験102→62人', '1.6倍（実質）'],
@@ -1491,7 +1495,7 @@ ${TBL(['大学', '入試', '年度', '人数', '倍率'], [
   ['apu-sougou', '立命館アジア太平洋大学（APU）', '活動アピール方式（4月入学・全体）', '2026', '志願890→281人', '3.2倍'],
   ['ryukoku-sougou', '龍谷大学', '総合型選抜 学部独自方式（全体）', '2027', '志願175→71人', '2.5倍'],
   ['waseda-sils-ao', '早稲田大学 国際教養学部', 'AO入試', '2026', '筆記受験668→合格150人', '4.5倍（実質）'],
-])}
+]), '総合型選抜・推薦の倍率一覧', '大学名の五十音順で、倍率の順位ではありません。割り方（志願者・受験者・募集人員）は大学ごとに違います。')}
 <p class="small">「→」の左が志願者数（「受験」とあるものは受験者数）、右が合格者数です。倍率は、大学が倍率を発表していない場合は志願者数÷合格者数で計算し、「実質」とあるものは受験者数÷合格者数です。年度は入学する年度で、2026年度は2025年に行われた入試です。学科・学部ごとの細かい数字は、各大学のページで見られます。</p>
 <p>学科・入試ごとの倍率は、大学のページにまとめています。→ <a href="/daigaku/toyo-sougou#c5">東洋大学</a>　<a href="/daigaku/teikyo-sougou#c4">帝京大学</a>　<a href="/daigaku/musashino-sougou#c4">武蔵野大学</a>　<a href="/daigaku/aoyama-jiko#c4">青山学院大学</a>　<a href="/daigaku/chuo-sougou#c4">中央大学</a>　<a href="/daigaku/rissho-sougou#c4">立正大学</a>　<a href="/daigaku/okayama-suisen#c5">岡山大学</a>　<a href="/daigaku/shinshu-suisen#c5">信州大学</a>　<a href="/daigaku/kobe-suisen#c5">神戸大学</a>　<a href="/daigaku/yamaguchi-sougou#c4">山口大学</a>　<a href="/daigaku/iwate-sougou#c4">岩手大学</a>　<a href="/daigaku/ehime-sougou#c4">愛媛大学</a>　<a href="/daigaku/ibaraki-suisen#c5">茨城大学</a>　<a href="/daigaku/gunma-suisen#c5">群馬大学</a>　<a href="/daigaku/dokkyo-sougou#c4">獨協大学</a>　<a href="/daigaku/nanzan-sougou#c4">南山大学</a>　<a href="/daigaku/tsukuba-sougou#c4">筑波大学</a>　<a href="/daigaku/seijo-sougou#c3">成城大学</a>　<a href="/daigaku/kokushikan-sougou#c3">国士舘大学</a>　<a href="/daigaku/nihon-sougou#c4">日本大学</a>　<a href="/daigaku/nodai-sougou#c3">東京農業大学</a>　<a href="/daigaku/tus-sougou#c4">東京理科大学</a>　<a href="/daigaku/nagoya-suisen#c4">名古屋大学</a>　<a href="/daigaku/ynu-sougou#c4">横浜国立大学</a>　<a href="/daigaku/matsuyama-sougou#c3">松山大学</a>　<a href="/daigaku/meijo-koubo#c3">名城大学</a>　<a href="/daigaku/otemon-sougou#c4">追手門学院大学</a>　<a href="/daigaku/kyosan-koubo#c4">京都産業大学</a>　<a href="/daigaku/asia-sougou#c3">亜細亜大学</a>　<a href="/daigaku/doshisha-sougou#c4">同志社大学</a>　<a href="/daigaku/kansai-ao#c5">関西大学</a>　<a href="/daigaku/gakugei-suisen#c2">東京学芸大学</a>　<a href="/daigaku/eikei-sougou#c4">叡啓大学</a>　<a href="/daigaku/hokkai-gakuen-sougou#c3">北海学園大学</a>　<a href="/daigaku/tmu-suisen#c4">東京都立大学</a>　<a href="/daigaku/kagawa-sougou#c4">香川大学</a>　<a href="/daigaku/apu-sougou#c4">立命館アジア太平洋大学（APU）</a>　<a href="/daigaku/dwc-sougou#c4">同志社女子大学</a>　<a href="/daigaku/tsuda-sougou#c4">津田塾大学</a>　<a href="/daigaku/fukuoka-suisen#c3">福岡大学</a>　<a href="/daigaku/kyushu-sougou#c5">九州大学</a>　<a href="/daigaku/kwansei-tankyu#c4">関西学院大学</a>　<a href="/daigaku/hiroshima-sougou#c4">広島大学</a>　<a href="/daigaku/kobegakuin-suisen#c3">神戸学院大学</a>　<a href="/daigaku/obirin-sougou#c4">桜美林大学</a>　<a href="/daigaku/jwu-sougou#c4">日本女子大学</a>　<a href="/daigaku/ycu-sougou#c4">横浜市立大学</a>　<a href="/daigaku/setsunan-sougou#c4">摂南大学</a>　<a href="/daigaku/kokugakuin-kanko#c3">國學院大學</a>　<a href="/daigaku/chukyo-sougou#c3">中京大学</a>　<a href="/daigaku/nichigei#c4">日本大学 芸術学部</a>　<a href="/daigaku/hokudai-frontier#c4">北海道大学</a>　<a href="/daigaku/kanagawa-sougou#c4">神奈川大学</a>　<a href="/daigaku/daito-sougou#c4">大東文化大学</a>　<a href="/daigaku/tachibana-sougou#c5">京都橘大学</a>　<a href="/daigaku/komazawa-jiko#c3">駒澤大学</a>　<a href="/daigaku/aichi-shukutoku-sougou#c5">愛知淑徳大学</a>　<a href="/daigaku/akita-sougou#c4">秋田大学</a>　<a href="/daigaku/aichi-sougou#c3">愛知大学</a>　<a href="/daigaku/kyoto-tokushoku#c3">京都大学</a>　<a href="/daigaku/aichi-gakuin-sougou#c3">愛知学院大学</a>　<a href="/daigaku/ryukoku-sougou#c5">龍谷大学</a>　<a href="/daigaku/swu-sougou#c3">昭和女子大学</a>　<a href="/daigaku/musashi-media#c3">武蔵大学</a>　<a href="/daigaku/ochanomizu-sougou#c5">お茶の水女子大学</a></p>
 </section>
@@ -3531,9 +3535,10 @@ ${SHELF('あわせて読む', ['/ochitara', '/madamaniau', '/bairitsu', '/ryoho'
       '同じ大学でも学科で大きく違う。茨城の教育実践科学コースは<b>7.6倍</b>（2027年度）。',
       '倍率は<b>受験者数÷合格者数</b>か<b>志願者数÷合格者数</b>。表に計算のしかたを書いている。'],
     toc: [['c1', '国公立の推薦の倍率は？'], ['c2', '共通テストあり・なしで違う？'], ['c3', '学科ごとの差は？'], ['c4', '倍率はどう見る？'], ['faq', 'よくある質問']],
-    body: `<section class="ch" id="c1">${NO('01', '一覧')}<h2>国公立の推薦の<br>倍率は？</h2>
+    body: `${IQJS}
+<section class="ch" id="c1">${NO('01', '一覧')}<h2>国公立の推薦の<br>倍率は？</h2>
 <p class="lead">各大学の公式の入試結果から、<mark>学校推薦型選抜の全体の倍率</mark>を並べました。2026年度の数字です（茨城大学だけ2027年度）。大学名から、学部・学科ごとの数字と出典がある大学別ページに進めます。</p>
-${TBL(['大学', '入試', '人数', '倍率'], [
+${IQ(TBL(['大学', '入試', '人数', '倍率'], [
   R('gunma-suisen', '群馬大学', '推薦 全体（受験→合格）', '681', '363', '1.9'),
   R('akita-sougou', '秋田大学', '推薦Ⅱ（受験→合格）', '279', '110', '2.5'),
   R('iwate-sougou', '岩手大学', '推薦 全体（受験→合格）', '519', '242', '2.1'),
@@ -3555,25 +3560,25 @@ ${TBL(['大学', '入試', '人数', '倍率'], [
   R('kagawa-sougou', '香川大学', '推薦 全体（出願→合格）', '916', '289', '3.2'),
   R('ehime-sougou', '愛媛大学', '推薦Ⅰ（受験→合格）', '271', '116', '2.3'),
   R('kyushu-sougou', '九州大学', '推薦 全体（出願→合格）', '124', '44', '2.8'),
-])}
+]), '国公立大学の推薦の倍率', '2026年度の結果（茨城大学だけ2027年度）。受験者数か出願者数を、合格者数で割っています。')}
 <p>私立大学もふくめた総合型選抜の倍率は → <a href="/bairitsu">総合型選抜の倍率一覧</a></p>
 </section>
 
 <section class="ch" id="c2">${NO('02', '共通テスト')}<h2>共通テストあり・なしで<br>違う？</h2>
 <p class="lead">推薦を<mark>共通テストなし（Ⅰ）とあり（Ⅱ）</mark>に分けている大学では、2026年度はどれもⅡのほうが倍率が高くなっていました。</p>
-${TBL(['大学', '推薦Ⅰ（共通テストなし）', '推薦Ⅱ（共通テストあり）'], [
+${IQ(TBL(['大学', '推薦Ⅰ（共通テストなし）', '推薦Ⅱ（共通テストあり）'], [
   ['okayama-suisen', '岡山大学', '566→242人 <b>2.3倍</b>', '431→169人 <b>2.6倍</b>'],
   ['shinshu-suisen', '信州大学', '474→206人 <b>2.3倍</b>', '600→180人 <b>3.3倍</b>'],
   ['yamaguchi-sougou', '山口大学', '320→134人 <b>2.4倍</b>', '434→147人 <b>3.0倍</b>'],
   ['akita-sougou', '秋田大学', '22→11人 <b>2.0倍</b>', '279→110人 <b>2.5倍</b>'],
   ['ehime-sougou', '愛媛大学', '271→116人 <b>2.3倍</b>', '344→143人 <b>2.4倍</b>'],
-])}
+]), '国公立の推薦 共通テストなし・ありの倍率', '2026年度の結果。人数は受験者数→合格者数です。')}
 <p>人数はどれも受験者数→合格者数です。共通テストありの推薦は、<b>1月の共通テストまで勉強を続けながら</b>受ける入試です。しくみは → <a href="/kyotsu-suisen">共通テストありの推薦・なしの推薦</a></p>
 </section>
 
 <section class="ch" id="c3">${NO('03', '学科の差')}<h2>学科ごとの差は？</h2>
 <p class="lead">全体の倍率が2倍台でも、<mark>学科によっては5倍以上</mark>になります。</p>
-${TBL(['大学・学科', '人数', '倍率'], [
+${IQ(TBL(['大学・学科', '人数', '倍率'], [
   ['ibaraki-suisen', '茨城大学 教育学部 教育実践科学コース（2027年度）', '38→5人', '<b>7.6倍</b>'],
   ['okayama-suisen', '岡山大学 推薦Ⅱ 医学部 地域枠（岡山県）', '21→3人', '<b>7.0倍</b>'],
   ['tmu-suisen', '東京都立大学 一般推薦 人文社会学部', '118→18人（出願）', '<b>6.6倍</b>'],
@@ -3581,7 +3586,7 @@ ${TBL(['大学・学科', '人数', '倍率'], [
   ['kagawa-sougou', '香川大学 医学部 医学科', '168→30人（出願）', '<b>5.6倍</b>'],
   ['ehime-sougou', '愛媛大学 推薦Ⅰ 工学部 建築・社会デザインコース', '22→4人', '<b>5.5倍</b>'],
   ['ibaraki-suisen', '茨城大学 工学部 物質科学工学科（2027年度）', '20→16人', '<b>1.3倍</b>'],
-])}
+]), '国公立の推薦 学科ごとの倍率の例', '2026年度の結果（茨城大学は2027年度）。人数は受験者数→合格者数（「出願」とあるものは出願者数）です。')}
 <p>受験者が数十人の学科は、<b>数人の増減で倍率が大きく動きます</b>。1年分の数字だけで決めず、志望する学科の数字を大学別ページで確かめてください。</p>
 </section>
 
@@ -4002,10 +4007,11 @@ ${SHELF('あわせて読む', ['/henko-2028', '/daigaku/kobe-suisen', '/kokurits
     ],
     toc: [['hyotei', '評定'], ['kyotsu', '共通テスト'], ['heigan', '併願'], ['eiken', '英語の検定'], ['senko', '面接と小論文'], ['bairitsu', '倍率'], ['zennen', '前の年との比較'], ['shirabe', '調べ方と、数字の限界'], ['inyo', '引用するときは'], ['faq', 'よくある質問']],
     body: `${css}
+${IQJS}
 <section class="ch" id="hyotei">${NO('01', '')}<h2>評定がなくても、出せる大学は？</h2>
 ${BIG(H1.n, '大学', `評定の基準を確かめられた${H1.of}大学のうち、条件なしで出せる入試がある大学（${pc([H1.n, H1.of])}）`)}
 <p>約半分の大学に、評定平均の数字を条件にしない総合型選抜・推薦があります。ただし、<mark>国公立と私立で大きく違います</mark>。</p>
-${SPLIT(H1, '評定の条件なしの入試がある')}
+${IQ(SPLIT(H1, '評定の条件なしの入試がある'), '評定の条件なしで出せる入試がある大学', `評定の基準を確かめられた${H1.of}大学を数えた結果です。日本の全部の大学ではありません。`)}
 <p>評定の基準がある大学で、その中のいちばん低い基準を見ると、国公立は${lowPub[1]}大学中${lowPub[0]}大学が<b>3.8以上</b>。私立で3.8以上は${lowPri[1]}大学中${lowPri[0]}大学だけです。国公立を考えるなら、評定は早くから上げておくほうがいい、ということになります。</p>
 ${LIST(H1, '評定の条件なしの入試がある大学')}
 <p>くわしくは → <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a></p>
@@ -4047,7 +4053,7 @@ ${LIST(MD, '当日の試験が面接だけの入試がある大学')}
 <section class="ch" id="bairitsu">${NO('06', '')}<h2>倍率は、どのくらい？</h2>
 ${BIG(BR.med, '倍', `${BR.univ}大学・${BR.n}入試の、大学全体の倍率の真ん中の値（中央値）`)}
 <p>${BR.n}の入試を倍率の低い順に並べたとき、ちょうど真ん中が${BR.med}倍でした。国公立は<b>${BR.pub.toFixed(1)}倍</b>（${BR.npub}入試）、私立は<b>${BR.pri.toFixed(1)}倍</b>（${BR.npri}入試）です。</p>
-${T3(['倍率', '入試の数', '割合'], ['2倍未満', '2倍台', '3倍台', '4倍以上'].map((t, i) => ['', t, `${BR.bands[i]}入試`, pc([BR.bands[i], BR.n])]))}
+${IQ(T3(['倍率', '入試の数', '割合'], ['2倍未満', '2倍台', '3倍台', '4倍以上'].map((t, i) => ['', t, `${BR.bands[i]}入試`, pc([BR.bands[i], BR.n])])), '総合型選抜・推薦の倍率の分布', `${BR.univ}大学・${BR.n}入試の、大学全体の倍率を数えた結果です。日本の全部の大学ではありません。`)}
 <p><mark>${BR.n}のうち${under3[0]}が3倍未満</mark>です。ただ、倍率が低い入試は、評定や活動の条件が厳しくて出せる人が少ないこともあります。倍率だけで「受かりやすい」とは言えません。</p>
 <p>ひとつずつの倍率は → <a href="/bairitsu">総合型選抜の倍率一覧</a></p>
 </section>
@@ -4055,8 +4061,8 @@ ${T3(['倍率', '入試の数', '割合'], ['2倍未満', '2倍台', '3倍台', 
 <section class="ch" id="zennen">${NO('07', '')}<h2>前の年より、難しくなった？</h2>
 ${BIG(NH.up, '入試', `前の年と比べられた${NH.n}の入試・学科のうち、倍率が上がった数（${pc([NH.up, NH.n])}）`)}
 <p>下がったのは${NH.down}、同じだったのは${NH.same}。<mark>上がったところのほうが多い</mark>結果です。ただし、2年分の人数が公式に出ていて、両方の年とも50人以上が受けた入試・学科に限った数字で、大学も${NH.by.length}校にかたよっています。</p>
-<div class="th"><h3>上がり方が大きかった入試・学科</h3>${MOVE(NH.tup.slice(0, 6))}</div>
-<div class="th"><h3>下がり方が大きかった入試・学科</h3>${MOVE(NH.tdn.slice(0, 6))}</div>
+<div class="th"><h3>上がり方が大きかった入試・学科</h3>${IQ(MOVE(NH.tup.slice(0, 6)), '倍率の上がり方が大きかった入試・学科', `2年分の人数が公式に出ていて、両方の年とも50人以上が受けた${NH.n}入試・学科（${NH.by.length}大学）の中での結果です。`)}</div>
+<div class="th"><h3>下がり方が大きかった入試・学科</h3>${IQ(MOVE(NH.tdn.slice(0, 6)), '倍率の下がり方が大きかった入試・学科', `2年分の人数が公式に出ていて、両方の年とも50人以上が受けた${NH.n}入試・学科（${NH.by.length}大学）の中での結果です。`)}</div>
 <p>大きく動いた入試は、次の年に反対へ動くこともあります。前の年の倍率を見て志望校を決めるのは、おすすめしません。</p>
 <div class="faq jl"><details><summary>大学ごとの内訳（${NH.by.length}大学）</summary>${T3(['大学', '比べた数', '上がった', '下がった', '同じ'], NH.by.map(([u, n, a, b]) => ['', u, String(n), String(a), String(b), String(n - a - b)]))}</details></div>
 </section>
@@ -4077,6 +4083,8 @@ ${BIG(NH.up, '入試', `前の年と比べられた${NH.n}の入試・学科の�
 <p>レポート、記事、SNS、授業の資料に、このページの数字を使えます。事前の連絡はいりません。出典に、次の一文を入れてください。</p>
 <p class="jq">総合型選抜9年選手「${NAME_}」（年内入試攻略まるごとゼミ、${AT}）${URL_}</p>
 <p>章ごとのURLもあります。たとえば倍率の章は <b>nennainyushi.com/jittai#bairitsu</b> です。数字は毎年この場所で更新するので、年度と時点も一緒に書くと正確です。</p>
+<p>表の下の「この表を引用する」を押すと、出典の入った画像と、リンクつきの文をコピーできます。調査のおもな結果は、ここから1枚にまとめて持っていけます。</p>
+<div data-iq="${NAME_} おもな結果" data-iqj data-iqn="このサイトに大学別ページがある${ALL.univ}大学の要項と入試結果を数えた結果です。日本の全部の大学ではありません。"></div>
 ${SHELF('あわせて読む', ['/nanido', '/bairitsu', '/hyotei-nashi', '/heigan', '/eiken', '/henko-2028'])}
 </section>`,
     FAQ, gift: '志望校の総合型選抜',
@@ -4165,9 +4173,11 @@ ${SHELF('あわせて読む', ['/nanido', '/bairitsu', '/hyotei-nashi', '/heigan
 ${R.map(row).join('\n')}
 </ol>
 <button type="button" class="nm-b" id="nmore">残りも全部見る</button>
+<button type="button" class="iq-b" id="niq">この順位表を引用する</button>
 <script>window.NZ_NU=${JSON.stringify(NU)}</script>
 <script src="/share-card.js?v=s1" defer></script>
-<script src="/daigaku/nanido.js?v=n7" defer></script>
+<script src="/inyo.js?v=i1" defer></script>
+<script src="/daigaku/nanido.js?v=n8" defer></script>
 </section>`;
   PAGE4({ url: '/nanido', H: `総合型選抜・推薦の難易度ランキング｜倍率・出願条件・選考で${J.univ}大学${J.n}入試を点数に`, card: '総合型選抜・推薦の難易度ランキング', crumb: '難易度ランキング',
     desc: `総合型選抜と学校推薦型選抜（公募）の難易度を、倍率だけでなく出願条件（評定・英検・実績）、選考の重さ、大学の学力帯の4つで点数にしたランキング。${J.univ}大学${J.n}入試を学部・方式ごとに比べ、文系・理系で分けたり、倍率順や出願条件の厳しい順に並べ替えたりできます。`,

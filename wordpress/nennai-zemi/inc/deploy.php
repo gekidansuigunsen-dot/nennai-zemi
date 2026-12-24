@@ -79,6 +79,11 @@ function nz_deploy_ok($data) {
 function nz_deploy_handle(WP_REST_Request $req) {
 	@set_time_limit(120);
 	nocache_headers();
+	/* 「重大なエラー」で止まったとき、GitHub の記録に本当の理由を残す（合言葉を通った呼び出しにだけ返る。サーバーのフォルダ名は出さない） */
+	add_filter('wp_php_error_message', function ($message, $error) {
+		$why = strtok((string) $error['message'], "\n") . '（' . basename((string) $error['file']) . ':' . (int) $error['line'] . '）';
+		return str_replace(array(ABSPATH, dirname(untrailingslashit(ABSPATH)) . '/'), '', $why);
+	}, 10, 2);
 	$step = (string) $req->get_param('step');
 	$ref = strtolower((string) $req->get_param('ref'));
 	if ($step === 'status') return nz_deploy_ok(nz_deploy_status());

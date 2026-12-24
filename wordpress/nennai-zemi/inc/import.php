@@ -114,8 +114,15 @@ function nz_import_pages($data = null) {
 	if ($data === null) $data = nz_data('pages');
 	kses_remove_filters();
 	global $wpdb;
-	$made = 0; $upd = 0; $new = array();
+	/* 取り込みでは変更履歴（リビジョン）を作らない。元の版は GitHub に残っている。
+	   履歴を作ると、保存のたびにそのページの過去の履歴が全部メモリに読みこまれ、公開を重ねるほど増えて、
+	   最後はメモリ不足で止まる（2026-12-24）。管理画面で人が編集したときの履歴は、今までどおり残る */
+	remove_action('post_updated', 'wp_save_post_revision', 10);
+	remove_action('wp_after_insert_post', 'wp_save_post_revision_on_insert', 9);
+	$made = 0; $upd = 0; $new = array(); $n = 0;
 	foreach ($data['pages'] as $p) {
+		/* 書きこんだページの控えをためない（ページ数が増えても、使うメモリが増えないように） */
+		if (++$n % 20 === 0) wp_cache_flush_runtime();
 		$id = (int) $wpdb->get_var($wpdb->prepare("SELECT m.post_id FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = 'nz_path' AND m.meta_value = %s AND p.post_type = %s AND p.post_status NOT IN ('trash','auto-draft') LIMIT 1", $p['path'], $p['type']));
 		$slug = trim(preg_replace('#[^a-z0-9]+#', '-', strtolower($p['path'])), '-');
 		$arr = array(
@@ -158,8 +165,10 @@ function nz_import_pages($data = null) {
 	delete_transient('nz_pathmap');
 	delete_transient('nz_catalog');
 	$GLOBALS['nz_import_result'] = array('made' => $made, 'updated' => $upd, 'trashed' => $gone, 'new' => $new, 'unshadowed' => $shadow);
+	$revs = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'revision'");
 	return sprintf('完了。新しく %d 本、上書き %d 本、なくなったページ %d 本はゴミ箱へ。', $made, $upd, $gone)
-		. ($shadow ? sprintf(' 記事を隠していた古いファイル %d 個を退避。', count($shadow)) : '');
+		. ($shadow ? sprintf(' 記事を隠していた古いファイル %d 個を退避。', count($shadow)) : '')
+		. sprintf('（メモリ 最大 %dMB／上限 %s、たまっている変更履歴 %d 件）', memory_get_peak_usage(true) / 1048576, ini_get('memory_limit'), $revs);
 }
 
 /* 記事として取り込んだURLと同じ名前の .html が nz-static に残っていると、.htaccess がそちらを先に出してしまい、

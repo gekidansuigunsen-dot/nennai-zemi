@@ -80,7 +80,7 @@ const head = ({ url, title, desc, og, ld, theme }) => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
 <link rel="stylesheet" href="/daigaku/daigaku.css?v=d11">
-<link rel="stylesheet" href="/hub/hub.css?v=1">
+<link rel="stylesheet" href="/hub/hub.css?v=2">
 <link rel="stylesheet" href="/nzh.css?v=6">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
@@ -911,7 +911,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 const TBL = (cols, rows) => `<div class="tw"><table class="stk"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>
 ${rows.map(([s, n, ...c]) => `<tr><th>${s ? `<a href="/daigaku/${s}">${n}</a>` : n}</th>${c.map((v, i) => v ? `<td data-l="${cols[i + 1]}">${v}</td>` : '<td data-l=""></td>').join('')}</tr>`).join('\n')}
 </tbody></table></div>`;
-const PAGE4 = ({ url, H, card, desc, kicker, sub, theme, colors, crumb, lead, sum, toc, body, FAQ, gift, src, about, note, date = '2026-12-11', parent = ['総合型選抜とは', '/sogo'], og, yr = '2027年度入試の公式の要項で確認（2026年12月）', mext = true, hero, mod = date }) => {
+const PAGE4 = ({ url, H, card, desc, kicker, sub, theme, colors, crumb, lead, sum, toc, body, FAQ, gift, src, about, note, date = '2026-12-11', parent = ['総合型選抜とは', '/sogo'], og, yr = '2027年度入試の公式の要項で確認（2026年12月）', mext = true, hero, flow = '', mod = date }) => {
   const OG = og || '/og/share/' + url.slice(1) + '.jpg';
   const FILE = url.endsWith('/') ? url.slice(1) + 'index.html' : url.slice(1) + '.html';
   const ld = { '@context': 'https://schema.org', '@graph': [
@@ -938,7 +938,7 @@ ${LC_LINE}
 ${sum.map(x => `<li>${x}</li>`).join('\n')}
 </ol></section>
 
-<nav class="toc" aria-label="目次"><p class="kk">目次</p><ol>
+${flow}<nav class="toc" aria-label="目次"><p class="kk">目次</p><ol>
 ${toc.map(([id, t], i) => `<li><a href="#${id}"><i>${id === 'faq' ? 'Q' : String(i + 1).padStart(2, '0')}</i><span>${t}</span></a></li>`).join('\n')}
 </ol></nav>`}
 
@@ -2407,7 +2407,8 @@ ${SHELF('あわせて読む', ['/daigaku/waseda-sps', '/daigaku/tokai-suisen', '
     FAQ, gift: '早稲田 スポーツ科学部 スポーツ自己推薦', src: [SRC_WSPS, SRC_RIKKYO_A, SRC_TOKAI], note: NOTE_KISO });
 }
 
-/* ================= /madamaniau まだ間に合う総合型・推薦（2026-12-17、年明けの検索の山に向けて） ================= */
+/* ================= /madamaniau まだ間に合う総合型・推薦（2026-12-17、年明けの検索の山に向けて。2026-12-24 私立を足した） =================
+   締切を過ぎた行は madamaniau.js が表の下の「もう締め切られた入試」へ移す。来年度は ROWS の日付を要項で確かめて入れ直す。 */
 {
   const SRC_M = [
     ['国士舘大学 入学試験ガイドブック（令和9年度）', 'https://www.kokushikan.ac.jp/admission/undergraduate/guidebook/docs/guidebook_R9.pdf'],
@@ -2415,38 +2416,89 @@ ${SHELF('あわせて読む', ['/daigaku/waseda-sps', '/daigaku/tokai-suisen', '
     ['立正大学 総合型選抜（入試サイト）', 'https://admissions.ris.ac.jp/examination/undergraduate/sogo/index.html'],
     ['横浜市立大学 2027年度 入学者選抜要項', 'https://www.yokohama-cu.ac.jp/admissions/admissions/documents/j8907d00000005zj-att/2027senbatsuyoukou_20260702.pdf'],
     ['信州大学 令和9年度 学生募集要項（総合型選抜・学校推薦型選抜）', 'https://www.shinshu-u.ac.jp/ad_portal/selection/uploads/R09gakuseiboshuyoko_sougousuisen.pdf'],
+    ['高千穂大学 総合型選抜（2027年度）', 'https://www.takachiho.jp/exam/comprehensive-selection/'],
+    ['城西大学 総合型選抜 入試日程', 'https://admission.josai.ac.jp/examination/schedule/economics-47849-70781/'],
+    ['多摩大学 グローバルスタディーズ学部 総合型選抜', 'https://www.tama.ac.jp/admissions/exam/gs-comprehensive/'],
+    ['東洋英和女学院大学 2027年度 入学試験要項', 'https://www.toyoeiwa.ac.jp/daigaku/prospect/nyushi/data/nyugakusikenyoukou2027.pdf'],
+    ['デジタルハリウッド大学 2027年度 学生募集要項', 'https://www.dhw.ac.jp/wp/wp-content/uploads/2026/10/DHU_2027GFA_SinglePage_final_1020.pdf'],
+    ['大阪学院大学 入試ガイド2027', 'https://www.ogu.ac.jp/admissions/assets/files/admission/seido/2027/guide.pdf'],
+    ['関西国際大学 2027年度 学生募集要項', 'https://www.kuins.ac.jp/admission/assets/2689ce76d1bb0c364500d1a99a17fb643b62d1a8.pdf'],
+    ['淑徳大学 入試ガイド2027', 'https://www.shukutoku.ac.jp/extra/pdf/Shukutokunyushiguide2027.pdf'],
+    ['江戸川大学 総合型選抜', 'https://www.edogawa-u.ac.jp/jukensei/nyuushi/highschool/sougou.html'],
+    ['玉川大学 総合型入学審査（Ⅲ期）', 'https://www.tamagawa.jp/uni_admission/examination/ao/ao07.html'],
+    ['聖徳大学 2027年度 総合型選抜 入学試験要項', 'https://ouen.seitoku.ac.jp/exam/cmn/pdf/entrance_exam_guide/2027/entrance_exam_guide14_yoko.pdf'],
+    ['明海大学 2027年度 入学者選抜要項', 'https://www.meikai.ac.jp/03applicant/media/admissions_guide_undergraduate_2027_fixed.pdf'],
+    ['帝塚山大学 総合型選抜 3月自由応募型', 'https://www.tezukayama-u.ac.jp/admission/admissions/admissions_office_ao03/'],
     ['慶應義塾大学 通信教育課程 2027年度 正科生学生募集要項', 'https://www.tsushin.keio.ac.jp/assets/pdf/application/application/essentials20261117.pdf'],
   ];
   const FAQ = [
-    ['総合型選抜は、12月からでもまだ間に合いますか？', '間に合う入試があります。2027年度入試では、桜美林大学の総合型選抜 第4回（出願12月22日〜2月18日）、国士舘大学のAO選抜Ⅲ期（1月5日〜13日）とⅣ期（2月16日〜19日）、立正大学の探究実践型 後期（2月17日〜24日）など、年明けに出願できる総合型選抜があります。'],
-    ['3月に試験がある総合型選抜はありますか？', 'あります。2027年度入試では、国士舘大学のAO選抜Ⅳ期（試験3月2日）、立正大学の探究実践型 後期（試験3月6日）、桜美林大学の総合型選抜 第4回（試験3月10日）が3月に試験です。'],
+    ['総合型選抜は、12月からでもまだ間に合いますか？', '間に合う入試があります。2027年度入試では、玉川大学の総合型入学審査Ⅲ期（2月8日〜18日）、淑徳大学の総合型選抜 3月（2月18日〜3月4日）、桜美林大学の総合型選抜 第4回（出願12月22日〜2月18日）、国士舘大学のAO選抜Ⅲ期（1月5日〜13日）とⅣ期（2月16日〜19日）、立正大学の探究実践型 後期（2月17日〜24日）など、年明けに出願できる総合型選抜があります。'],
+    ['3月に試験がある総合型選抜はありますか？', 'あります。2027年度入試では、玉川大学のⅢ期（面接3月4日・5日）、城西大学のD日程（試験3月10日）、高千穂大学の第7回（試験3月17日）、国士舘大学のAO選抜Ⅳ期（試験3月2日）、立正大学の探究実践型 後期（試験3月6日）、桜美林大学の総合型選抜 第4回（試験3月10日）が3月に試験です。'],
     ['共通テストを受けてから出せる推薦はありますか？', 'あります。京都工芸繊維大学（出願1月20日〜27日）、名古屋大学（文学部以外、1月19日〜22日）、横浜市立大学の公募制推薦（1月5日〜22日）、静岡大学（1月25日〜29日）などです。共通テストに出願していることと、高校の校長の推薦が必要です。'],
     ['年明けの総合型選抜は、受かりにくいですか？', '回によって違います。国士舘大学のAO選抜Ⅲ期は2026年度に94人が受けて24人が合格（3.9倍）で、Ⅰ期の2.0倍より高くなりました。立正大学の探究実践型 後期は1人が受けて1人が合格でした。募集人員が少ない回が多いので、大学の公表している入試結果で確かめます。'],
   ];
+  // [受付の始まり, 締切, 国公立pub/私立pri, 大学別ページか公式ページ, 大学, 入試, 出願, 試験・発表, 主な条件]。締切の早い順
   const ROWS = [
-    ['shinshu-suisen', '信州大学 経法学部', '学校推薦型選抜Ⅱ（共通テストあり）', '12月17日〜22日（必着）', '発表 2月10日', '校長の推薦、合格したら入学'],
-    ['nara-wu-sougou', '奈良女子大学 理・生活環境・工学部', '学校推薦型選抜（共通テストあり）', '12月16日〜23日', '生活環境は面接 1月31日、発表 2月5日', '校長の推薦'],
-    ['obirin-sougou', '桜美林大学', '総合型選抜 第4回（総合評価方式・探究入試 ディスカバ！育成型）', '12月22日〜2月18日', '試験 3月10日、発表 3月15日', '評定の基準なし'],
-    ['kokushikan-sougou', '国士舘大学 政経・理工・法・文・21世紀アジア学部', 'AO選抜Ⅲ期', '1月5日〜13日', '試験 1月31日、発表 2月12日', '国士舘が第一志望'],
-    ['ycu-sougou', '横浜市立大学 国際教養・国際商・理・データサイエンス学部', '公募制学校推薦型選抜（共通テストあり）', '1月5日〜22日（必着）', '発表 2月10日', '校長の推薦、第1志望'],
-    ['keio-tsushin', '慶應義塾大学 通信教育課程（4月入学）', '書類選考（志望理由書・書評）', '1月13日〜2月1日', '結果 3月中旬', '試験・面接なし'],
-    ['okayama-suisen', '岡山大学 経済学部', '学校推薦型選抜Ⅱ（共通テストあり）', '1月18日〜22日（必着）', '面接 1月30日、発表 2月10日', '評定4.3以上、合格したら入学'],
-    ['hyogo-suisen', '兵庫県立大学 工学部', '学校推薦型選抜（1月出願、共通テストあり）', 'ネット登録 1月18日〜22日', '面接 2月9日、発表 2月10日', '校長の推薦、合格したら入学'],
-    ['nagoya-suisen', '名古屋大学 文学部以外', '学校推薦型選抜（共通テストあり）', '1月19日〜22日', '2次 2月8日、発表 2月10日', '校長の推薦'],
-    ['tohoku-ao', '東北大学 文・法・経済・理・医・歯・薬・工・農', 'AO入試Ⅲ期（共通テストあり）', '1月19日〜22日（郵送必着）', '発表 2月10日', '合格したら入学'],
-    ['kit-suisen', '京都工芸繊維大学', '学校推薦型選抜（共通テストあり）', '1月20日〜27日（消印有効）', '面接なし、発表 2月10日', '評定の基準なし、合格したら入学'],
-    ['musashino-sougou', '武蔵野大学 データサイエンス学科（通信制）', '総合型選抜Ⅲ期（オンライン面接型）', '1月18日〜29日', '試験 2月21日、発表 3月3日', '通信制の学科だけ'],
-    ['shizuoka-suisen', '静岡大学 教育・情報・理・工・農・グローバル共創科学部', '学校推薦型選抜（共通テストを課す、1月出願）', '1月25日〜29日（17時必着）', '試験 2月6日', '校長の推薦、合格したら入学'],
-    ['kokushikan-sougou', '国士舘大学 政経・21世紀アジア学部', 'AO選抜Ⅳ期', '2月16日〜19日', '試験 3月2日、発表 3月8日', '国士舘が第一志望'],
-    ['rissho-sougou', '立正大学 仏教・データサイエンス・地球環境科学部（環境システム学科）', '総合型選抜 探究実践型 後期', '2月17日〜24日', '試験 3月6日、発表 3月12日', '評定の基準なし、併願できる'],
+    ['2026-12-17', '2026-12-22', 'pub', 'shinshu-suisen', '信州大学 経法学部', '学校推薦型選抜Ⅱ（共通テストあり）', '12月17日〜22日（必着）', '発表 2月10日', '校長の推薦、合格したら入学'],
+    ['2026-12-16', '2026-12-23', 'pub', 'nara-wu-sougou', '奈良女子大学 理・生活環境・工学部', '学校推薦型選抜（共通テストあり）', '12月16日〜23日', '生活環境は面接 1月31日、発表 2月5日', '校長の推薦'],
+    ['2026-09-01', '2027-01-12', 'pri', 'https://www.dhw.ac.jp/wp/wp-content/uploads/2026/10/DHU_2027GFA_SinglePage_final_1020.pdf', 'デジタルハリウッド大学', '総合型選抜 コア選考 3期', '9月1日〜1月12日（消印有効）', '試験 1月24日、発表 1月29日', '専願'],
+    ['2027-01-05', '2027-01-13', 'pri', 'kokushikan-sougou', '国士舘大学 政経・理工・法・文・21世紀アジア学部', 'AO選抜Ⅲ期', '1月5日〜13日', '試験 1月31日、発表 2月12日', '国士舘が第一志望'],
+    ['2027-01-04', '2027-01-14', 'pri', 'https://admission.josai.ac.jp/examination/schedule/economics-47849-70781/', '城西大学 経済・総合政策・経営・理（化学・生命科学科）・薬学部', '総合型選抜 C日程（面接型）', '1月4日〜14日（消印有効）', '試験 1月22日、発表 1月29日', '併願できる'],
+    ['2026-12-15', '2027-01-18', 'pri', 'https://www.takachiho.jp/exam/comprehensive-selection/', '高千穂大学', '総合型選抜 小論文提出型・高校生活PR型 第4回', '12月15日〜1月18日（消印有効）', '試験 1月25日、結果 1月30日', '専願。評定の最低基準なし'],
+    ['2026-12-21', '2027-01-19', 'pri', 'https://www.ogu.ac.jp/admissions/assets/files/admission/seido/2027/guide.pdf', '大阪学院大学', '総合型選抜 自己PR型（後期）', '12月21日〜1月19日（消印有効）', '試験 1月28日、発表 2月4日', '併願できる。活動や資格の実績'],
+    ['2027-01-12', '2027-01-20', 'pri', 'https://www.toyoeiwa.ac.jp/daigaku/prospect/nyushi/data/nyugakusikenyoukou2027.pdf', '東洋英和女学院大学 人間社会学部', '総合型選抜 自己推薦 活動評価型（1月）', '1月12日〜20日（消印有効）', '試験 1月24日、発表 1月27日', '女子。併願できる。顧問やコーチなどの推薦'],
+    ['2027-01-05', '2027-01-22', 'pub', 'ycu-sougou', '横浜市立大学 国際教養・国際商・理・データサイエンス学部', '公募制学校推薦型選抜（共通テストあり）', '1月5日〜22日（必着）', '発表 2月10日', '校長の推薦、第1志望'],
+    ['2027-01-18', '2027-01-22', 'pub', 'okayama-suisen', '岡山大学 経済学部', '学校推薦型選抜Ⅱ（共通テストあり）', '1月18日〜22日（必着）', '面接 1月30日、発表 2月10日', '評定4.3以上、合格したら入学'],
+    ['2027-01-18', '2027-01-22', 'pub', 'hyogo-suisen', '兵庫県立大学 工学部', '学校推薦型選抜（1月出願、共通テストあり）', 'ネット登録 1月18日〜22日', '面接 2月9日、発表 2月10日', '校長の推薦、合格したら入学'],
+    ['2027-01-19', '2027-01-22', 'pub', 'nagoya-suisen', '名古屋大学 文学部以外', '学校推薦型選抜（共通テストあり）', '1月19日〜22日', '2次 2月8日、発表 2月10日', '校長の推薦'],
+    ['2027-01-19', '2027-01-22', 'pub', 'tohoku-ao', '東北大学 文・法・経済・理・医・歯・薬・工・農', 'AO入試Ⅲ期（共通テストあり）', '1月19日〜22日（郵送必着）', '発表 2月10日', '合格したら入学'],
+    ['2027-01-19', '2027-01-22', 'pub', 'gifu-suisen', '岐阜大学 医学部医学科・工学部', '学校推薦型選抜Ⅱ（共通テストあり）', '1月19日〜22日', '試験 1月28日〜30日、発表 2月8日', '校長の推薦'],
+    ['2027-01-20', '2027-01-27', 'pub', 'kit-suisen', '京都工芸繊維大学', '学校推薦型選抜（共通テストあり）', '1月20日〜27日（消印有効）', '面接なし、発表 2月10日', '評定の基準なし、合格したら入学'],
+    ['2026-12-19', '2027-01-29', 'pri', 'https://www.tama.ac.jp/admissions/exam/gs-comprehensive/', '多摩大学 グローバルスタディーズ学部', '総合型選抜 Ⅳ期（コミュニケーション方式）', '12月19日〜1月29日（消印有効）', '出願の前に面談、発表 2月5日', '併願できる'],
+    ['2027-01-18', '2027-01-29', 'pri', 'musashino-sougou', '武蔵野大学 データサイエンス学科（通信制）', '総合型選抜Ⅲ期（オンライン面接型）', '1月18日〜29日', '試験 2月21日、発表 3月3日', '通信制の学科だけ'],
+    ['2027-01-25', '2027-01-29', 'pub', 'shizuoka-suisen', '静岡大学 教育・情報・理・工・農・グローバル共創科学部', '学校推薦型選抜（共通テストを課す、1月出願）', '1月25日〜29日（17時必着）', '試験 2月6日', '校長の推薦、合格したら入学'],
+    ['2027-01-13', '2027-02-01', 'pri', 'keio-tsushin', '慶應義塾大学 通信教育課程（4月入学）', '書類選考（志望理由書・書評）', '1月13日〜2月1日', '結果 3月中旬', '試験・面接なし'],
+    ['2027-01-19', '2027-02-10', 'pri', 'https://www.takachiho.jp/exam/comprehensive-selection/', '高千穂大学', '総合型選抜 小論文提出型・高校生活PR型 第5回', '1月19日〜2月10日（消印有効）', '試験 2月17日、結果 2月22日', '専願。評定の最低基準なし'],
+    ['2027-02-01', '2027-02-10', 'pri', 'https://ouen.seitoku.ac.jp/exam/cmn/pdf/entrance_exam_guide/2027/entrance_exam_guide14_yoko.pdf', '聖徳大学 教育・心理・福祉・文・人間栄養・音楽学部', '総合型選抜 面接方式 併願制Ⅰ期', '2月1日〜10日', '試験 2月16日、発表 2月20日', '併願できる。成績の条件なし'],
+    ['2027-02-08', '2027-02-12', 'pri', 'https://www.edogawa-u.ac.jp/jukensei/nyuushi/highschool/sougou.html', '江戸川大学 マス・コミュニケーション学科、こどもコミュニケーション学科', '総合型選抜 3期（総合評価型）', '2月8日〜12日（必着）', '試験 2月20日・27日、発表 3月9日', '併願できる'],
+    ['2027-01-18', '2027-02-16', 'pri', 'https://www.kuins.ac.jp/admission/assets/2689ce76d1bb0c364500d1a99a17fb643b62d1a8.pdf', '関西国際大学 情報・グローバル・心理・教育・経営学部', '総合型選抜 後期A日程', '1月18日〜2月16日', '面接 2月21日、発表 3月2日', '併願できる。成績の条件なし'],
+    ['2027-01-28', '2027-02-16', 'pri', 'https://www.shukutoku.ac.jp/extra/pdf/Shukutokunyushiguide2027.pdf', '淑徳大学 看護栄養学部以外の学部', '総合型選抜 2月', '1月28日〜2月16日（書類は17日必着）', '試験 2月25日、発表 3月3日', '専願と併願を選べる'],
+    ['2026-12-22', '2027-02-18', 'pri', 'obirin-sougou', '桜美林大学', '総合型選抜 第4回（総合評価方式・探究入試 ディスカバ！育成型）', '12月22日〜2月18日', '試験 3月10日、発表 3月15日', '評定の基準なし'],
+    ['2027-02-08', '2027-02-18', 'pri', 'https://www.tamagawa.jp/uni_admission/examination/ao/ao07.html', '玉川大学', '総合型入学審査 Ⅲ期', '2月8日〜18日（消印有効）', '面接 3月4日・5日、発表 3月12日', '併願できる。行う学科は要項で確認'],
+    ['2027-02-16', '2027-02-19', 'pri', 'kokushikan-sougou', '国士舘大学 政経・21世紀アジア学部', 'AO選抜Ⅳ期', '2月16日〜19日', '試験 3月2日、発表 3月8日', '国士舘が第一志望'],
+    ['2027-02-17', '2027-02-24', 'pri', 'rissho-sougou', '立正大学 仏教・データサイエンス・地球環境科学部（環境システム学科）', '総合型選抜 探究実践型 後期', '2月17日〜24日', '試験 3月6日、発表 3月12日', '評定の基準なし、併願できる'],
+    ['2027-02-16', '2027-02-25', 'pri', 'juntendo-sougou', '順天堂大学 スポーツ健康科学部', '総合型選抜Ⅲ（オンライン）', '2月16日〜25日', '試験 3月3日、発表 3月10日', '募集5人。数値の基準なし'],
+    ['2027-02-12', '2027-02-27', 'pri', 'https://www.takachiho.jp/exam/comprehensive-selection/', '高千穂大学', '総合型選抜 小論文提出型・高校生活PR型 第6回', '2月12日〜27日（消印有効）', '試験 3月5日、結果 3月9日', '専願。評定の最低基準なし'],
+    ['2027-02-04', '2027-03-01', 'pri', 'https://www.tama.ac.jp/admissions/exam/gs-comprehensive/', '多摩大学 グローバルスタディーズ学部', '総合型選抜 Ⅴ期（コミュニケーション方式）', '2月4日〜3月1日（消印有効）', '出願の前に面談、発表 3月5日', '併願できる'],
+    ['2026-09-01', '2027-03-02', 'pri', 'https://www.dhw.ac.jp/wp/wp-content/uploads/2026/10/DHU_2027GFA_SinglePage_final_1020.pdf', 'デジタルハリウッド大学', '総合型選抜 コア選考 4期', '9月1日〜3月2日（必着）', '試験 3月9日、発表 3月12日', '専願'],
+    ['2027-02-17', '2027-03-02', 'pri', 'https://www.kuins.ac.jp/admission/assets/2689ce76d1bb0c364500d1a99a17fb643b62d1a8.pdf', '関西国際大学 情報・グローバル・心理・教育・経営学部', '総合型選抜 後期B日程', '2月17日〜3月2日', '面接 3月7日、発表 3月13日', '併願できる。成績の条件なし'],
+    ['2027-02-22', '2027-03-03', 'pri', 'https://www.meikai.ac.jp/03applicant/media/admissions_guide_undergraduate_2027_fixed.pdf', '明海大学 外国語・経済・不動産・ホスピタリティ・ツーリズム学部', '総合型選抜（AO）F日程', '2月22日〜3月3日（必着）', '試験 3月13日、発表 3月16日', '第一志望'],
+    ['2027-02-18', '2027-03-04', 'pri', 'https://www.shukutoku.ac.jp/extra/pdf/Shukutokunyushiguide2027.pdf', '淑徳大学', '総合型選抜 3月', '2月18日〜3月4日（書類は5日必着）', '試験 3月11日、発表 3月18日', '専願と併願を選べる'],
+    ['2027-02-18', '2027-03-04', 'pri', 'https://ouen.seitoku.ac.jp/exam/cmn/pdf/entrance_exam_guide/2027/entrance_exam_guide14_yoko.pdf', '聖徳大学 教育・心理・福祉・文・人間栄養・音楽学部', '総合型選抜 面接方式 併願制Ⅱ期', '2月18日〜3月4日', '試験 3月9日、発表 3月12日', '併願できる。心理学科は要項で確認'],
+    ['2027-02-22', '2027-03-04', 'pri', 'https://admission.josai.ac.jp/examination/schedule/economics-47849-70781/', '城西大学 経済・総合政策・経営・理（化学・生命科学科）・薬学部', '総合型選抜 D日程', '2月22日〜3月4日（必着）', '試験 3月10日、発表 3月13日', '専願'],
+    ['2027-02-22', '2027-03-09', 'pri', 'https://www.tezukayama-u.ac.jp/admission/admissions/admissions_office_ao03/', '帝塚山大学', '総合型選抜 3月自由応募型', '2月22日〜3月9日（消印有効）', '試験 3月13日、発表 3月14日', '専願'],
+    ['2027-03-01', '2027-03-11', 'pri', 'https://www.takachiho.jp/exam/comprehensive-selection/', '高千穂大学', '総合型選抜 小論文提出型・高校生活PR型 第7回', '3月1日〜11日（消印有効）', '試験 3月17日、結果 3月19日', '専願。評定の最低基準なし'],
+    ['2027-03-08', '2027-03-12', 'pri', 'https://www.toyoeiwa.ac.jp/daigaku/prospect/nyushi/data/nyugakusikenyoukou2027.pdf', '東洋英和女学院大学 人間社会学部', '総合型選抜 専願3期', '3月8日〜12日（消印有効）', '試験 3月16日、発表 3月18日', '女子。専願'],
+    ['2027-03-04', '2027-03-15', 'pri', 'https://www.tama.ac.jp/admissions/exam/gs-comprehensive/', '多摩大学 グローバルスタディーズ学部', '総合型選抜 Ⅵ期（コミュニケーション方式）', '3月4日〜15日（消印有効）', '出願の前に面談、発表 3月19日', '併願できる'],
   ];
-  PAGE4({ url: '/madamaniau', date: '2026-12-17', H: '総合型選抜・推薦はまだ間に合う？｜1月・2月・3月に出願できる大学の一覧（2027年度）', card: '総合型選抜・推薦は、まだ間に合う？', crumb: 'まだ間に合う総合型・推薦',
-    desc: '12月からでも、まだ間に合う総合型選抜・学校推薦型選抜はあります。2027年度入試で1月・2月・3月に出願できる入試（桜美林 第4回、国士舘 AO選抜Ⅲ期・Ⅳ期、立正 探究実践型 後期、共通テストを使う国公立の推薦など）を、大学の公式の要項で確かめて締切順に一覧にしました。',
+  const NPRI = new Set(ROWS.filter(r => r[2] === 'pri').map(r => r[4].split(' ')[0])).size, COLS = ['大学', '入試', '出願', '試験・発表', '主な条件'];
+  const MTB = `<style>.ns{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.ns button{font:inherit;font-size:.84rem;font-weight:700;line-height:1.4;padding:10px 16px;border:0;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);cursor:pointer}.ns button[aria-pressed=true]{background:var(--mk);box-shadow:none}
+.md tr[hidden]{display:none}@media (max-width:640px){.md .stk th{width:auto;max-width:none}.md .stk td em{grid-column:2}}@media (min-width:641px){.md .stk th{white-space:normal;min-width:9em}.md .stk td{min-width:8em}}.md td em{display:block;width:max-content;font-style:normal;font-weight:700;background:linear-gradient(var(--mk),var(--mk)) 0 90%/100% 38% no-repeat}.md .off td,.md .off th{opacity:.6}
+.md-m{display:block;width:100%;margin:18px 0 5px;min-height:50px;border:1px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;box-shadow:0 5px 0 var(--ink)}.md-m[hidden]{display:none}.md-x{margin-top:22px}.md-x summary{cursor:pointer;font-weight:700;padding:10px 0}</style>
+<div class="ns" id="md-k" role="group" aria-label="国公立・私立"><button type="button" data-k="" aria-pressed="true">すべて</button><button type="button" data-k="pri" aria-pressed="false">私立</button><button type="button" data-k="pub" aria-pressed="false">国公立</button></div>
+<div class="tw md"><table class="stk" id="md-t"><thead><tr>${COLS.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>
+${ROWS.map(([a, z, k, s, n, ...c]) => `<tr data-a="${a}" data-e="${z}" data-k="${k}"><th><a href="${/^http/.test(s) ? s + '" target="_blank" rel="noopener' : '/daigaku/' + s}">${n}</a></th>${c.map((v, i) => `<td data-l="${COLS[i + 1]}">${v}</td>`).join('')}</tr>`).join('\n')}
+</tbody></table></div>
+<button type="button" class="md-m" id="md-m" hidden></button>
+<details class="md-x" id="md-x" hidden><summary></summary><div class="tw md"><table class="stk"><tbody></tbody></table></div></details>
+<script src="/madamaniau.js?v=m1" defer></script>`;
+  PAGE4({ url: '/madamaniau', date: '2026-12-17', mod: '2026-12-24', H: '総合型選抜・推薦はまだ間に合う？｜1月・2月・3月に出願できる大学の一覧（2027年度）', card: '総合型選抜・推薦は、まだ間に合う？', crumb: 'まだ間に合う総合型・推薦',
+    desc: '12月からでも、まだ間に合う総合型選抜・学校推薦型選抜はあります。2027年度入試で1月・2月・3月に出願できる入試（桜美林・国士舘・玉川・城西・淑徳・高千穂などの私立と、共通テストを使う国公立の推薦）を、大学の公式の要項で確かめて締切順に一覧にしました。',
     kicker: '年明けの出願', sub: '1月・2月・3月に出願できる大学の一覧', theme: '#2a1f6c', colors: ['#2a1f6c', '#ff7a59', '#8f6bff', '#2fd1c5'],
     about: ['総合型選抜', '学校推薦型選抜', '入試日程'],
     lead: '総合型選抜は秋に終わる、と思われがちです。でも2027年度入試の要項を見ていくと、<mark>年明けに出願できる総合型選抜や推薦</mark>が、私立にも国公立にもあります。締切の早い順に並べました。',
     sum: ['12月からでも出せる総合型・推薦は<b>ある</b>。私立は<b>後期・Ⅲ期・第4回</b>、国公立は<b>共通テストを使う推薦</b>が中心。',
-      '<b>3月に試験</b>がある総合型もある（国士舘 AOⅣ期 3月2日、立正 探究実践型 後期 3月6日、桜美林 第4回 3月10日）。',
+      '<b>3月に試験</b>がある総合型もある（国士舘 AOⅣ期、玉川 Ⅲ期、立正 探究実践型 後期、桜美林 第4回など）。',
       '国公立の1月出願の推薦は、<b>共通テストに出願している人だけ</b>。校長の推薦と、合格したら入学する確約も要る。',
       '年明けの回は<b>募集人員が少ない</b>。国士舘のAO選抜Ⅲ期は2026年度に3.9倍だった。',
       '準備の時間は短い。<b>出願書類→高校の書類→試験の準備</b>の順に、締切から逆算する。'],
@@ -2454,7 +2506,7 @@ ${SHELF('あわせて読む', ['/daigaku/waseda-sps', '/daigaku/tokai-suisen', '
     body: `<section class="ch" id="c1"><p class="no"><b>01</b></p><h2>年明けに出せる入試は、<br>3つの型。</h2>
 <p class="lead">「まだ間に合う」入試は、ばらばらに見えて、<mark>3つの型</mark>に分けられます。どの型かで、準備することが変わります。</p>
 ${TBL(['型', 'どんな入試か', '例（2027年度）'], [
-  [null, '私立の後期・Ⅲ期・第4回', '秋の総合型選抜と同じ方式を、年明けにもう一度行う。募集人員は少なめ', '桜美林 第4回、国士舘 AO選抜Ⅲ期・Ⅳ期、立正 探究実践型 後期'],
+  [null, '私立の後期・Ⅲ期・第4回', '秋の総合型選抜と同じ方式を、年明けにもう一度行う。募集人員は少なめ', '桜美林 第4回、国士舘 AO選抜Ⅲ期・Ⅳ期、玉川 Ⅲ期、淑徳 2月・3月、高千穂 第4〜7回'],
   [null, '共通テストを使う国公立の推薦・総合型', '共通テスト（1月16日・17日）のあとに出願し、共通テストと書類・面接で決まる', '京都工芸繊維、名古屋、東北 AOⅢ期、横浜市立、岡山 経済Ⅱ、静岡'],
   [null, '書類だけで選ぶ通信教育課程', '学力試験も面接もなく、志望理由書などの書類で選考する', '慶應義塾大学 通信教育課程（4月入学）'],
 ])}
@@ -2462,8 +2514,8 @@ ${TBL(['型', 'どんな入試か', '例（2027年度）'], [
 </section>
 
 <section class="ch" id="c2"><p class="no"><b>02</b></p><h2>締切順の一覧。<br>2027年度入試。</h2>
-<p class="lead">このサイトの大学別ページで、<mark>公式の要項から日程を確かめた入試</mark>だけを、出願の締切が早い順に並べました。</p>
-${TBL(['大学', '入試', '出願', '試験・発表', '主な条件'], ROWS)}
+<p class="lead"><mark>公式の要項や入試サイトで日程を確かめた入試</mark>だけを、出願の締切が早い順に並べました。私立は${NPRI}大学あります。締切を過ぎた入試は、自動で表の下に移ります。</p>
+${MTB}
 <p class="small">日付は2027年度入試（2026〜2027年実施）の要項によります。出願は「必着」と「消印有効」で出す日が変わります。学部・学科で出せる入試や条件が違うので、出願の前に必ず要項で確かめてください。このほかの大学にも、年明けに出願できる入試はあります。</p>
 <p>山口大学の推薦Ⅱ（共通テストあり）は12月11日〜17日、産業能率大学のAO方式Ⅲ期は12月1日〜16日が出願で、もう締め切られています。</p>
 </section>
@@ -2495,7 +2547,7 @@ ${TBL(['大学', '入試', '出願', '試験・発表', '主な条件'], ROWS)}
 ${SHELF('あわせて読む', ['/ochitara', '/kyotsu-suisen', '/bairitsu', '/hyotei-nashi', '/calendar'])}
 </section>`,
     FAQ, gift: '国士舘 政経学部 AO選抜Ⅲ期', src: SRC_M,
-    note: '各大学の事実は、それぞれの大学が公開している入学試験要項・入試サイトから書いています（2026年12月9日〜17日に確認。表の各大学の出典は、リンク先の大学別ページにあります）。このページは受験指導のためにまとめたもので、大学の公式の資料ではありません。出願の前には、必ずその年度の募集要項を確認してください。' });
+    note: '各大学の事実は、それぞれの大学が公開している入学試験要項・入試サイトから書いています（2026年12月9日〜17日に確認。私立の追加分は12月24日に確認。表の各大学の出典は、リンク先の大学別ページか公式サイトにあります）。このページは受験指導のためにまとめたもので、大学の公式の資料ではありません。出願の前には、必ずその年度の募集要項を確認してください。' });
 }
 
 /* ================= 春の基本ページ（2026-12-17、4〜7月の検索の山に向けて） ================= */
@@ -2754,6 +2806,22 @@ ${PAGES.filter(p => p[0] !== url).map(([u, t, h]) => `<li><a href="${u}">${esc(t
 <li>同じ大学でも、学部・学科・方式ごとに条件が違うことがあります。「ひとこと」の欄と、大学別ページの「出願資格」まで確かめてください。</li>
 <li>2027年度入試（2026年実施）の要項にもとづきます。条件は年度ごとに変わります。</li></ul>`;
 
+  // 評定3.0の悩みに答える既存の道具と記事を、やる順に束ねた棚（要点のすぐ下に出す）
+  const FLOW30 = none => `<section class="flow" aria-labelledby="flow-h"><div class="th"><h3 id="flow-h"><span>評定3.0から</span><span>出願までにやること</span></h3>
+<p>評定のほかに要る準備を、やる順に並べました。気になるところからで大丈夫です。</p>
+<ol class="shelf">
+${[
+    ['/hyotei-keisan', '自分の評定を計算する', '成績表の5〜1を押すと、評定平均と、出せる入試が出ます。'],
+    ['/hyotei-nashi', '評定の条件がない入試も見る', `3.0に届かなくても出せる入試が${none}件あります。`],
+    ['/giho/hyotei', '評定をいまから上げる', '高1・高2なら、まだ間に合います。'],
+    ['/jisseki-sheet', '活動実績を書き出す', '質問に答えると、書類に書ける材料が並びます。'],
+    ['/nittei', '出願と試験の日を並べる', '志望校を選ぶと、1枚のカレンダーになります。'],
+    ['/heigan-plan', '併願の順番を決める', '試験日がぶつからない組み合わせを出します。'],
+  ].map(([p, t, h], i) => card(p, { t: `${i + 1}. ${t}`, h })).join('\n')}
+</ol></div></section>
+
+`;
+
   // ---- 評定 X で出せる ----
   for (const X of [3.0, 3.5, 4.0]) {
     const k = X.toFixed(1).replace('.', '');
@@ -2762,6 +2830,7 @@ ${PAGES.filter(p => p[0] !== url).map(([u, t, h]) => `<li><a href="${u}">${esc(t
     const ex = [...new Set(rs.map(r => r.u))].slice(0, 5).join('・');
     add({ url: `/joken/hyotei-${k}`, card: `評定${X.toFixed(1)}で出せる総合型選抜`, short: `評定の基準が${X.toFixed(1)}以下の入試 ${rs.length}件`,
       H: `評定${X.toFixed(1)}で出せる総合型選抜・推薦｜評定平均の基準が${X.toFixed(1)}以下の大学・入試一覧（${nU(rs)}大学）`,
+      flow: X === 3 ? FLOW30(none.length) : '',
       crumb: `評定${X.toFixed(1)}で出せる`, sub: `評定平均の基準が${X.toFixed(1)}以下の大学・入試一覧`,
       desc: `評定平均${X.toFixed(1)}で出願できる総合型選抜・学校推薦型選抜を、各大学の公式の入学試験要項で確かめて一覧にしました。${ex}など${nU(rs)}大学・${rs.length}件。評定の条件がない入試${none.length}件への案内も。`,
       about: ['総合型選抜', '評定平均', '出願資格'],
@@ -3951,7 +4020,14 @@ ${SHELF('あわせて読む', ['/nanido', '/bairitsu', '/hyotei-nashi', '/heigan
   const TIER = i => i < 3 ? `top t${i + 1}` : i < 10 ? 'ten' : i >= FIRST ? 'more' : '';
   const row = (r, i) => `<li class="${TIER(i)}" data-t="${r.total}" data-r="${(r.a / r.b).toFixed(3)}" data-b="${r.p.bairitsu}" data-j="${r.p.joken}" data-s="${r.p.senko}" data-g="${r.p.gun}" data-k="${PUBLIC.test(r.u) ? 'pub' : 'pri'}"><details><summary><span class="rk"><b>${r.rank}</b>位</span><span class="nm"><small>${r.u}</small><strong>${r.n.split(' ').map(w => `<i>${w}</i>`).join(' ')}</strong><em>倍率${r.r}倍</em></span><span class="pt"><b>${pt(r.total)}</b>点</span><span class="why">${r.x}</span></summary>
 <div class="dt"><p class="x">${r.x}</p><dl><div><dt>倍率</dt><dd>${pt(r.p.bairitsu)}<small>/${M.bairitsu}</small></dd></div><div><dt>出願条件</dt><dd>${pt(r.p.joken)}<small>/${M.joken}</small></dd></div><div><dt>選考</dt><dd>${pt(r.p.senko)}<small>/${M.senko}</small></dd></div><div><dt>学力帯</dt><dd>${pt(r.p.gun)}<small>/${M.gun}</small></dd></div></dl>
-<p class="s">${r.y}年度 ${r.kind === '受' ? '受験' : '志願'}${r.a.toLocaleString('en-US')}人→合格${r.b.toLocaleString('en-US')}人${r.b < 5 ? '。合格者が少なく、1人の差で倍率が大きく動きます' : ''}</p><p><a href="/daigaku/${r.s}">この入試のくわしいページ</a></p></div></details></li>`;
+<p class="s">${r.y}年度 ${r.kind === '受' ? '受験' : '志願'}${r.a.toLocaleString('en-US')}人→合格${r.b.toLocaleString('en-US')}人${r.b < 5 ? '。合格者が少なく、1人の差で倍率が大きく動きます' : ''}</p><a class="go" href="/daigaku/${r.s}">${r.u.replace(/（.*）$/, '')}のページを見る</a><button type="button" class="nzc-b">この順位を画像にする</button></div></details></li>`;
+  // 「自分の大学をさがす」：読みと略称は daigaku/list.js から。ランキングに無い大学も、大学別ページへ案内する
+  const NU = (() => {
+    const L = JSON.parse(fs.readFileSync(path.join(__dirname, '../daigaku/list.js'), 'utf8').match(/window\.NZ_DG=(\[.*\]);?\s*$/s)[1]), U = new Map();
+    // 学部のページの略称（「日藝」「SFC」など）も、その大学の読みに足す
+    L.forEach(d => { const u = d.u.replace(/（.*）$/, ''), o = U.get(u) || [d.s, new Set()]; [d.y, ...String(d.k || '').split(/\s+/)].forEach(w => w && o[1].add(w)); U.set(u, o); });
+    return [...U].filter(([u]) => /大学|大學/.test(u)).map(([u, [s, w]]) => [u, s, [...w].join(' ')]);
+  })();
   const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
   const css = `<style>
 .ch#ranking{margin-top:44px}
@@ -3975,7 +4051,14 @@ ${SHELF('あわせて読む', ['/nanido', '/bairitsu', '/hyotei-nashi', '/heigan
 .nl .top .nm{grid-column:1/-1;grid-row:2;margin-top:16px}.nl .top .nm small{font-size:.98rem;font-weight:700;color:#fff}.nl .top .nm strong{font-family:var(--min);font-weight:800;font-size:1.35rem;line-height:1.45}.nl .t1 .nm strong{font-size:1.75rem}.nl .top .nm em{font-size:.9rem;font-weight:700;color:#fff;margin-top:4px}
 .nl .top .why{display:block;grid-column:1/-1;grid-row:3;margin-top:6px;font-size:.86rem;line-height:1.7}
 .nl .dt{padding:0 0 20px;font-size:.9rem}.nl .dt p{margin:0;line-height:1.8}.nl .dt dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px;margin:12px 0}.nl .dt dt{font-size:.74rem;color:var(--sub)}.nl .dt dd{margin:0;font-family:var(--min);font-weight:800;font-size:1.15rem;font-variant-numeric:lining-nums}.nl .dt dd small{font-size:.62em;font-weight:500}.nl .dt .s{font-size:.8rem;color:var(--sub)}
-.nl .top .dt{padding:0 22px 22px}.nl .top .dt .x{display:none}.nl .top .dt dl{margin-top:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.5)}.nl .top .dt dt,.nl .top .dt .s,.nl .top .dt a{color:#fff}
+.nl .top .dt{padding:0 22px 22px}.nl .top .dt .x{display:none}.nl .top .dt dl{margin-top:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.5)}.nl .top .dt dt,.nl .top .dt .s{color:#fff}
+.nq{margin-top:20px}.nq label{display:block;font-weight:700;font-size:.92rem}.nq .bx{display:flex;align-items:center;gap:8px;margin-top:8px;padding:0 8px 0 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}.nq .bx:focus-within{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.nq input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;padding:14px 0;color:var(--ink)}.nq input::-webkit-search-cancel-button{display:none}
+.nq button{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:#eceae4;color:var(--ink);font:inherit;font-size:1rem;line-height:1;cursor:pointer}.nq button[hidden]{display:none}
+.nq p{margin:14px 0 0;font-size:.92rem;line-height:1.8}.nq p:empty{display:none}.nq p b{font-family:var(--min);font-weight:800;font-size:1.5rem;margin:0 .08em}
+.nl.fd{margin-top:14px}.nl.fd .more{display:block}
+.nl .go{display:block;margin-top:16px;padding:14px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:.96rem;line-height:1.5;text-align:center;text-decoration:none;text-shadow:none}.nl .top .go{background:#fff;color:var(--ink);--nz-e:rgba(20,10,50,.45)}
+.nl .nzc-b{margin-top:14px}
 .nm-b{display:block;width:100%;margin-top:20px;padding:15px;border:0;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-weight:700;color:var(--ink);cursor:pointer}.nm-b[hidden]{display:none}
 .ntb th,.ntb td{white-space:normal}
 </style>`;
@@ -3989,13 +4072,16 @@ ${SHELF('あわせて読む', ['/nanido', '/bairitsu', '/hyotei-nashi', '/heigan
   const RANK = `${css}
 <section class="ch" id="ranking"><h2>いちばん難しい入試は？</h2>
 <p>学部・学科・方式ごとの順位です。押すと点数の内訳が開きます。</p>
+<div class="nq" id="nq" role="search"><label for="nqi">自分の大学をさがす</label><div class="bx"><input type="search" id="nqi" placeholder="早稲田、日大、看護 など" autocomplete="off" enterkeyhint="search"><button type="button" id="nqx" aria-label="消す" hidden>×</button></div><p id="nqr" aria-live="polite"></p></div>
 <div class="ns" id="nsort" role="group" aria-label="並べ替え"><button type="button" data-o="t" aria-pressed="true">総合</button><button type="button" data-o="n" aria-pressed="false">学力帯なし</button><button type="button" data-o="r" aria-pressed="false">倍率</button><button type="button" data-o="j" aria-pressed="false">出願条件</button><button type="button" data-o="s" aria-pressed="false">選考</button></div>
 <div class="ns" id="nkind" role="group" aria-label="国公立・私立"><button type="button" data-k="" aria-pressed="true">すべて</button><button type="button" data-k="pub" aria-pressed="false">国公立</button><button type="button" data-k="pri" aria-pressed="false">私立</button></div>
 <ol class="nl" id="nlist">
 ${R.map(row).join('\n')}
 </ol>
 <button type="button" class="nm-b" id="nmore">残りも全部見る</button>
-<script src="/daigaku/nanido.js?v=n2" defer></script>
+<script>window.NZ_NU=${JSON.stringify(NU)}</script>
+<script src="/share-card.js?v=s1" defer></script>
+<script src="/daigaku/nanido.js?v=n4" defer></script>
 </section>`;
   PAGE4({ url: '/nanido', H: `総合型選抜の難易度ランキング｜倍率・出願条件・選考で${J.univ}大学${J.n}入試を点数に`, card: '総合型選抜の難易度ランキング', crumb: '難易度ランキング',
     desc: `総合型選抜の難易度を、倍率だけでなく出願条件（評定・英検・実績）、選考の重さ、大学の学力帯の4つで点数にしたランキング。${J.univ}大学${J.n}入試を学部・方式ごとに比べ、倍率順や出願条件の厳しい順にも並べ替えられます。`,

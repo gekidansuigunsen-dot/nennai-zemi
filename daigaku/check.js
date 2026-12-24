@@ -12,7 +12,7 @@
   function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
 
   var css = '' +
-  '.t-ck .t-body{padding-top:22px}' +
+  '.t-ck .t-body{padding-top:22px}.t-ck h2{font-size:clamp(1.6rem,8.2vw,2.7rem)}.t-ck .t-s{text-wrap:balance}' +
   '.ck-w{max-width:560px;margin:0 auto;text-align:left}' +
   '.ck-q{display:flex;align-items:center;gap:12px;margin:0 0 12px}' +
   '.ck-q>span:first-child{flex:none;width:4.6em;font-size:.74rem;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.9)}' +
@@ -73,7 +73,7 @@
   }
 
   mounts.forEach(function (m) {
-    var saved = load() || {}, h = parseFloat(saved.h) || 3.5, e = typeof saved.e === 'number' ? saved.e : 2, first = !load();
+    var saved = load() || {}, h = parseFloat(saved.h) || 3.5, e = typeof saved.e === 'number' ? saved.e : 0, first = !load();
     var U = {}; D.forEach(function (d) { U[d.u] = 1; });
     var opts = ''; for (var x = 50; x >= 25; x--) opts += '<option value="' + (x / 10).toFixed(1) + '">' + (x === 25 ? '2.5以下' : (x / 10).toFixed(1)) + '</option>';
     var t = document.createElement('section');

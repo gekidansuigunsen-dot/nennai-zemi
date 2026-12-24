@@ -44,7 +44,7 @@
   '.dgf-bk{display:block;margin-top:14px;color:#fff;font-size:.85rem;opacity:.85}' +
   /* ホーム・遊ぶ：サイトの目玉タイル（.tile）と同じ面に載せる */
   '.c5{--b:#7d1d4c;--x1:#ff4f8b;--x2:#ffb14a;--x3:#ff8fc4;--x4:#7a5cff;--x5:#e0306a}' +
-  '.t-dg .t-head{padding-bottom:0}' +
+  '.t-dg .t-head{padding-bottom:0}.t-dg h2{font-size:clamp(1.6rem,8.2vw,2.7rem)}.t-dg .t-s{text-wrap:balance}' +
   '.dgf.home{margin:0;padding:0;background:none;color:#fff;border-radius:0;overflow:visible;text-align:left;max-width:560px;margin:0 auto}' +
   '.dgf.home:before,.dgf.home:after{display:none}' +
   '.dgf.home .dgf-box{background:#fff;border-radius:999px;box-shadow:0 10px 26px -8px rgba(40,0,30,.45);padding:0 8px 0 18px}' +
@@ -290,6 +290,8 @@
   }
   var dgk = document.getElementById('dgk');
   if (dgk) { var uu = {}; D.forEach(function (d) { uu[d.u] = 1; }); dgk.textContent = Object.keys(uu).length + '大学・' + D.length + 'の入試'; }
+  // 文章の中の大学の数（<span data-dgu>）は、いつも実際の数にそろえる
+  [].forEach.call(document.querySelectorAll('[data-dgu]'), function (x) { var u = {}; D.forEach(function (d) { u[d.u] = 1; }); x.textContent = Object.keys(u).length; });
   homes.forEach(function (m) { make(m, true); });
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-dgopen]'); if (!b) return;

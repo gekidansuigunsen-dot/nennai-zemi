@@ -4009,21 +4009,22 @@ ${SHELF('あわせて読む', ['/nanido', '/bairitsu', '/hyotei-nashi', '/heigan
     .replace('"@graph":[', '"@graph":[' + JSON.stringify({ '@type': 'Dataset', '@id': URL_ + '#data', name: NAME_, description: `総合型選抜・学校推薦型選抜の評定の条件、共通テストの有無、併願、英語の検定、選考方法、倍率を、国公立${ALL.pub}・私立${ALL.pri}の計${ALL.univ}大学の公式資料から数えた調査。${AT}時点。`, url: URL_, inLanguage: 'ja', creator: AUTHOR, publisher: PUB, datePublished: DATE, dateModified: DATE, isAccessibleForFree: true, spatialCoverage: '日本', variableMeasured: ['評定平均の条件がない入試がある大学の数', '共通テストなしで受けられる入試がある国公立大学の数', '他大学と併願できる入試がある大学の数', '英語の検定の基準', '面接・小論文の有無', '倍率の中央値', '倍率の前年比較'] }) + ',');
 }
 
-/* ================= 総合型選抜の難易度ランキング（2026-12-24）： /nanido =================
+/* ================= 総合型選抜・学校推薦型選抜の難易度ランキング（2026-12-24）： /nanido =================
    点数と順位は hub/nanido.json から（python3 hub/nanido.py で作り直す。元データは hub/nanido.txt）。並べ替えは daigaku/nanido.js。 */
 {
   const J = JSON.parse(fs.readFileSync(path.join(__dirname, 'nanido.json'), 'utf8'));
   const R = J.rows, M = J.max, DATE = '2026-12-24', FIRST = 30;
-  const PUBLIC = /^(京都|東北|九州|北海道|筑波|横浜国立|お茶の水女子|奈良女子|横浜市立|国際教養|東京学芸)大学/;
+  const PUBLIC = /^(東京|京都|一橋|名古屋|大阪|神戸|東北|九州|北海道|筑波|横浜国立|お茶の水女子|奈良女子|横浜市立|国際教養|東京学芸|東京都立|東京外国語)大学/;
   const pt = v => Number(v).toFixed(1).replace(/\.0$/, '');
   const nm = r => `${r.u.replace(/（.*）$/, '')} ${r.n}`;
   const T3 = (cols, rows) => TBL(cols, rows).replace('class="stk"', 'class="ntb"');
   const byR = [...R].sort((x, y) => y.a / y.b - x.a / x.b);
-  const topR = byR[0], first = R[0];
+  const topR = byR[0], first = R[0], SUI = R.filter(r => r.t === '推'), hit = R.find(r => r.u === '一橋大学');
+  const TYPE = r => r.t === '推' ? '推薦' : '総合型', AB = { 志: ['志願', '合格'], 受: ['受験', '合格'], 入: ['志願', '入学'] };
   const TIER = i => i < 3 ? `top t${i + 1}` : i < 10 ? 'ten' : i >= FIRST ? 'more' : '';
-  const row = (r, i) => `<li class="${TIER(i)}" data-t="${r.total}" data-r="${(r.a / r.b).toFixed(3)}" data-b="${r.p.bairitsu}" data-j="${r.p.joken}" data-s="${r.p.senko}" data-g="${r.p.gun}" data-k="${PUBLIC.test(r.u) ? 'pub' : 'pri'}"><details><summary><span class="rk"><b>${r.rank}</b>位</span><span class="nm"><small>${r.u}</small><strong>${r.n.split(' ').map(w => `<i>${w}</i>`).join(' ')}</strong><em>倍率${r.r}倍</em></span><span class="pt"><b>${pt(r.total)}</b>点</span><span class="why">${r.x}</span></summary>
+  const row = (r, i) => `<li class="${TIER(i)}" data-t="${r.total}" data-r="${(r.a / r.b).toFixed(3)}" data-b="${r.p.bairitsu}" data-j="${r.p.joken}" data-s="${r.p.senko}" data-g="${r.p.gun}" data-k="${PUBLIC.test(r.u) ? 'pub' : 'pri'}" data-y="${r.t === '推' ? 'sui' : 'sou'}"><details><summary><span class="rk"><b>${r.rank}</b>位</span><span class="nm"><small>${r.u}</small><strong>${r.n.split(' ').map(w => `<i>${w}</i>`).join(' ')}</strong><em><span class="ty">${TYPE(r)}</span>倍率${r.r}倍</em></span><span class="pt"><b>${pt(r.total)}</b>点</span><span class="why">${r.x}</span></summary>
 <div class="dt"><p class="x">${r.x}</p><dl><div><dt>倍率</dt><dd>${pt(r.p.bairitsu)}<small>/${M.bairitsu}</small></dd></div><div><dt>出願条件</dt><dd>${pt(r.p.joken)}<small>/${M.joken}</small></dd></div><div><dt>選考</dt><dd>${pt(r.p.senko)}<small>/${M.senko}</small></dd></div><div><dt>学力帯</dt><dd>${pt(r.p.gun)}<small>/${M.gun}</small></dd></div></dl>
-<p class="s">${r.y}年度 ${r.kind === '受' ? '受験' : '志願'}${r.a.toLocaleString('en-US')}人→合格${r.b.toLocaleString('en-US')}人${r.b < 5 ? '。合格者が少なく、1人の差で倍率が大きく動きます' : ''}</p><a class="go" href="/daigaku/${r.s}">${r.u.replace(/（.*）$/, '')}のページを見る</a><button type="button" class="nzc-b">この順位を画像にする</button></div></details></li>`;
+<p class="s">${r.y}年度${/〜/.test(r.y) ? 'の合計' : ''} ${AB[r.kind][0]}${r.a.toLocaleString('en-US')}人→${AB[r.kind][1]}${r.b.toLocaleString('en-US')}人${r.kind === '入' ? '（大学が合格者数を出していないため、入学者数で計算）' : ''}${r.b < 5 ? '。人数が少なく、1人の差で倍率が大きく動きます' : ''}</p><a class="go" href="/daigaku/${r.s}">${r.u.replace(/（.*）$/, '')}のページを見る</a><button type="button" class="nzc-b">この順位を画像にする</button></div></details></li>`;
   // 「自分の大学をさがす」：読みと略称は daigaku/list.js から。ランキングに無い大学も、大学別ページへ案内する
   const NU = (() => {
     const L = JSON.parse(fs.readFileSync(path.join(__dirname, '../daigaku/list.js'), 'utf8').match(/window\.NZ_DG=(\[.*\]);?\s*$/s)[1]), U = new Map();
@@ -4034,13 +4035,14 @@ ${SHELF('あわせて読む', ['/nanido', '/bairitsu', '/hyotei-nashi', '/heigan
   const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
   const css = `<style>
 .ch#ranking{margin-top:44px}
-.ns{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.ns button{font:inherit;font-size:.8rem;font-weight:700;line-height:1.4;padding:10px 11px;border:0;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);cursor:pointer}.ns button[aria-pressed=true]{background:var(--mk);box-shadow:none}.ns+.ns{margin-top:8px}
+.ns{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.ns button{font:inherit;font-size:.8rem;font-weight:700;line-height:1.4;padding:10px 11px;border:0;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);cursor:pointer}.ns button[aria-pressed=true]{background:var(--mk);box-shadow:none}.ns+.ns{margin-top:8px}.ns.big{gap:0;padding:4px;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px var(--line)}.ns.big button{flex:1;padding:12px 6px;font-size:.95rem;background:none;box-shadow:none}.ns.big button[aria-pressed=true]{background:var(--mk)}
 .nl{list-style:none;margin:22px 0 0;padding:0}.nl:not(.all) .more{display:none}.nl li[hidden]{display:none}
 .nl li{border-bottom:1px solid var(--line)}
 .nl summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.7rem 1fr auto;column-gap:10px;align-items:center;padding:16px 0}.nl summary::-webkit-details-marker{display:none}
 .nl .rk{font-family:var(--min);font-weight:800;font-size:.76rem;white-space:nowrap}.nl .rk b{font-size:1.7rem;line-height:1;letter-spacing:-.03em;margin-right:.06em;font-variant-numeric:lining-nums}
 .nl .nm small{display:block;font-size:.78rem;font-weight:500;color:var(--sub)}.nl .nm strong{display:block;font-size:.96rem;font-weight:700;line-height:1.5}.nl .nm em{display:block;font-style:normal;font-size:.78rem;color:var(--sub)}
 .nl .pt{font-size:.76rem;white-space:nowrap}.nl .pt b{font-family:var(--min);font-size:1.3rem;font-weight:800;margin-right:.1em;font-variant-numeric:lining-nums}
+.nl .ty{display:inline-block;margin-right:.7em;padding:0 .6em;border:1px solid currentColor;border-radius:999px;font-size:.92em;line-height:1.55}
 .nl .nm i{font-style:normal;display:inline-block}.nl .why{display:none}
 .nl .ten summary{grid-template-columns:4.7rem 1fr auto;padding:22px 0}.nl .ten .rk b{font-size:3.1rem}.nl .ten .nm strong{font-family:var(--min);font-weight:800;font-size:1.1rem}.nl .ten .pt b{font-size:1.6rem}
 .nl .top{position:relative;overflow:hidden;isolation:isolate;border:0;border-radius:22px;color:#fff;margin-bottom:14px;box-shadow:0 14px 30px -16px rgba(30,20,60,.45)}
@@ -4066,35 +4068,37 @@ ${SHELF('あわせて読む', ['/nanido', '/bairitsu', '/hyotei-nashi', '/heigan
 .ntb th,.ntb td{white-space:normal}
 </style>`;
   const FAQ = [
-    ['総合型選抜でいちばん難しい入試はどこですか？', `このランキングでは${nm(first)}が${pt(first.total)}点で1位です。倍率${first.r}倍に加えて、評定平均4.3以上と共通テストの目安があるためです。倍率だけなら${nm(topR)}の${topR.r}倍（志願${topR.a}人→合格${topR.b}人）がいちばん高い数字でした。`],
-    ['これは公式の難易度や偏差値ですか？', 'いいえ。大学や予備校が出している数字ではなく、このサイトが公式の人数と募集要項をもとに計算した目安です。総合型選抜は一人ひとりの活動や志望理由で決まるので、点数が高い入試でも合う人には受かりやすく、低い入試でも準備がなければ落ちます。'],
-    ['東京大学や早稲田大学の地域探究・貢献入試がないのはなぜですか？', '東京大学は学校推薦型選抜なので、総合型選抜だけを並べたこのページには入れていません。学部・方式ごとの志願者数と合格者数、または出願条件のどちらかを確かめられなかった入試も、推測で埋めずに外しました。'],
-    ['点数が低い入試は、受かりやすいのですか？', 'そうとは限りません。点数は同じ物差しで並べるためのものです。合格率の数字は「総合型選抜で受かりやすい大学は？」のページで、受かりやすい入試の条件と一緒にまとめています。'],
+    ['総合型選抜や推薦で、いちばん難しい入試はどこですか？', `このランキングでは${nm(first)}（${TYPE(first)}）が${pt(first.total)}点で1位です。倍率${first.r}倍に加えて、${first.x.replace(/。/g, '、')}がそろうためです。総合型選抜だけなら${nm(R.find(r => r.t === '総'))}が1位です。倍率だけなら${nm(topR)}の${topR.r}倍（志願${topR.a}人→合格${topR.b}人）がいちばん高い数字でした。`],
+    ['これは公式の難易度や偏差値ですか？', 'いいえ。大学や予備校が出している数字ではなく、このサイトが公式の人数と募集要項をもとに計算した目安です。総合型選抜や推薦は、一人ひとりの活動や志望理由も見て決まるので、点数が高い入試でも合う人には受かりやすく、低い入試でも準備がなければ落ちます。'],
+    ['倍率が2倍台の一橋大学が、上のほうにあるのはなぜですか？', `一橋大学の学校推薦型選抜は、出願に英検1級・IELTS 6.5などの資格が要り、そのうえで共通テスト・小論文・面接があるからです。出願できる人が限られるので、倍率は低く見えます。このランキングでは${nm(hit)}が${pt(hit.total)}点で${hit.rank}位です。`],
+    ['早稲田大学の地域探究・貢献入試や、私立の公募推薦がないのはなぜですか？', '学部・方式ごとの志願者数と合格者数、または出願条件のどちらかを確かめられなかった入試は、推測で埋めずに外しています。学校推薦型選抜は国公立の難関から入れました。残りの大学は、公式の数字を確かめられたものから足します。'],
+    ['点数が低い入試は、受かりやすいのですか？', 'そうとは限りません。点数は同じ物差しで並べるためのものです。総合型選抜の合格率は「総合型選抜で受かりやすい大学は？」のページで、受かりやすい入試の条件と一緒にまとめています。'],
   ];
   // ランキングは表紙のすぐ下に置く（PAGE4 の要点・目次より先）
   const RANK = `${css}
 <section class="ch" id="ranking"><h2>いちばん難しい入試は？</h2>
 <p>学部・学科・方式ごとの順位です。押すと点数の内訳が開きます。</p>
+<div class="ns big" id="ntype" role="group" aria-label="入試の種類"><button type="button" data-y="" aria-pressed="true">すべて</button><button type="button" data-y="sou" aria-pressed="false">総合型</button><button type="button" data-y="sui" aria-pressed="false">推薦</button></div>
 <div class="nq" id="nq" role="search"><label for="nqi">自分の大学をさがす</label><div class="bx"><input type="search" id="nqi" placeholder="早稲田、日大、看護 など" autocomplete="off" enterkeyhint="search"><button type="button" id="nqx" aria-label="消す" hidden>×</button></div><p id="nqr" aria-live="polite"></p></div>
 <div class="ns" id="nsort" role="group" aria-label="並べ替え"><button type="button" data-o="t" aria-pressed="true">総合</button><button type="button" data-o="n" aria-pressed="false">学力帯なし</button><button type="button" data-o="r" aria-pressed="false">倍率</button><button type="button" data-o="j" aria-pressed="false">出願条件</button><button type="button" data-o="s" aria-pressed="false">選考</button></div>
-<div class="ns" id="nkind" role="group" aria-label="国公立・私立"><button type="button" data-k="" aria-pressed="true">すべて</button><button type="button" data-k="pub" aria-pressed="false">国公立</button><button type="button" data-k="pri" aria-pressed="false">私立</button></div>
+<div class="ns" id="nkind" role="group" aria-label="国公立・私立"><button type="button" data-k="" aria-pressed="true">国公立＋私立</button><button type="button" data-k="pub" aria-pressed="false">国公立</button><button type="button" data-k="pri" aria-pressed="false">私立</button></div>
 <ol class="nl" id="nlist">
 ${R.map(row).join('\n')}
 </ol>
 <button type="button" class="nm-b" id="nmore">残りも全部見る</button>
 <script>window.NZ_NU=${JSON.stringify(NU)}</script>
 <script src="/share-card.js?v=s1" defer></script>
-<script src="/daigaku/nanido.js?v=n4" defer></script>
+<script src="/daigaku/nanido.js?v=n5" defer></script>
 </section>`;
-  PAGE4({ url: '/nanido', H: `総合型選抜の難易度ランキング｜倍率・出願条件・選考で${J.univ}大学${J.n}入試を点数に`, card: '総合型選抜の難易度ランキング', crumb: '難易度ランキング',
-    desc: `総合型選抜の難易度を、倍率だけでなく出願条件（評定・英検・実績）、選考の重さ、大学の学力帯の4つで点数にしたランキング。${J.univ}大学${J.n}入試を学部・方式ごとに比べ、倍率順や出願条件の厳しい順にも並べ替えられます。`,
+  PAGE4({ url: '/nanido', H: `総合型選抜・推薦の難易度ランキング｜倍率・出願条件・選考で${J.univ}大学${J.n}入試を点数に`, card: '総合型選抜・推薦の難易度ランキング', crumb: '難易度ランキング',
+    desc: `総合型選抜と国公立の学校推薦型選抜の難易度を、倍率だけでなく出願条件（評定・英検・実績）、選考の重さ、大学の学力帯の4つで点数にしたランキング。${J.univ}大学${J.n}入試を学部・方式ごとに比べ、倍率順や出願条件の厳しい順にも並べ替えられます。`,
     kicker: '独自調査', sub: '倍率だけでは、見えない。', theme: '#c93f6b', colors: ['#e85a8c', '#ffc07a', '#8f6bff', '#5fe0c8'], date: DATE, mext: false,
-    yr: '倍率は2026・2027年度、条件は2027年度', about: ['総合型選抜', '倍率', '出願資格'],
-    lead: `倍率が高い入試と、難しい入試は同じではありません。<b>倍率・出願条件・選考・学力帯</b>を点数にして、${J.univ}大学${J.n}入試に順位をつけました。`,
+    yr: '倍率は2026・2027年度、条件は2027年度', about: ['総合型選抜', '学校推薦型選抜', '倍率', '出願資格'],
+    lead: `倍率が高い入試と、難しい入試は同じではありません。<b>倍率・出願条件・選考・学力帯</b>を点数にして、${J.univ}大学${J.n}入試に順位をつけました。総合型${J.sou}入試と、国公立の学校推薦型${J.sui}入試です。`,
     sum: [
-      `1位は<mark>${nm(first)}（${pt(first.total)}点）</mark>。倍率${first.r}倍に、評定4.3以上と共通テストが重なる。`,
-      `倍率がいちばん高いのは${nm(topR)}の${topR.r}倍。<mark>条件や選考も入れると${topR.rank}位</mark>。`,
-      '東北大学のAOⅡ期は、倍率4倍台の学部でも30位以内に入る。<b>どの学部も学習成績概評A（評定4.3以上）が条件</b>で、筆記試験もあるから。',
+      `1位は<mark>${nm(first)}の${TYPE(first)}（${pt(first.total)}点）</mark>。倍率${first.r}倍に、評定4.3以上・共通テスト・小論文・面接が重なる。`,
+      `一橋は倍率2倍台でも、いちばん上の学部が${hit.rank}位。<mark>英検1級などを持っていないと、そもそも出願できない</mark>から。`,
+      `倍率がいちばん高いのは${nm(topR)}の${topR.r}倍。<b>条件や選考も入れると${topR.rank}位</b>。`,
       '公式の難易度や偏差値ではなく、<b>このサイトが計算した目安</b>。点数のつけ方は全部このページに書いた。',
     ],
     toc: [['tsukekata', '点数のつけ方'], ['yomikata', '読むときの注意'], ['nai', '入れていない入試'], ['faq', 'よくある質問']],
@@ -4102,9 +4106,9 @@ ${R.map(row).join('\n')}
 <p class="lead">100点満点です。どの入試も同じ決まりで計算し、手で順位を動かしてはいません。同じ点なら、倍率の高いほうを上にしました。</p>
 ${T3(['見るものと満点', '点のつけ方'], [
   ['', `倍率<br>${M.bairitsu}点`, '1倍で0点、10倍以上で満点。2倍が4倍になるときと、4倍が8倍になるときで、同じだけ点が増えるようにした'],
-  ['', `出願条件<br>${M.joken}点`, '評定は4.3以上で11点、4.0で9点、3.8で7点、3.5で5点、3.0で2点。英語は準1級くらいで8点、2級の上のほうで6点、2級で4点、準2級か基準なしの提出で1点。活動の実績が必ず要るなら3点'],
+  ['', `出願条件<br>${M.joken}点`, '評定は4.3以上で11点、4.0で9点、3.8で7点、3.5で5点、3.0で2点。英語は準1級くらいで8点、2級の上のほうで6点、2級で4点、準2級か基準なしの提出で1点。1級・IELTS 6.5くらいは11点。活動の実績が必ず要るなら3点。校長の推薦で1校から出せる人数に上限があるなら3点（校内でも選ばれるため）。足して22点を超えたら22点'],
   ['', `選考の重さ<br>${M.senko}点`, '共通テスト8点、学力・筆記の試験5点、小論文4点、面接・プレゼン・討論・実技は3点ずつ、出願時の長い課題2点。足して15点を超えたら15点'],
-  ['', `大学の学力帯<br>${M.gun}点`, '京大と医学科25点、旧帝大・早慶・ICUなど20点、筑波・横国・お茶の水・MARCH・関関同立など15点、ほかの国公立・成城・日本女子など10点、日東駒専・神奈川・順天堂など5点'],
+  ['', `大学の学力帯<br>${M.gun}点`, '東大・京大・一橋と医学科25点、旧帝大・早慶・ICUなど20点、筑波・横国・お茶の水・MARCH・関関同立など15点、ほかの国公立・成城・日本女子など10点、日東駒専・神奈川・順天堂など5点'],
 ])}
 <p>ほかの条件でも代えられるとき、「望ましい」と書いてあるとき、一部の型だけの条件のときは、その条件の点を半分にしました。</p>
 <p><mark>学力帯は、よく使われる大学群をもとにこのサイトが決めた目安</mark>です。公式の数字ではありません。これを入れない順位は、ランキングの上の「学力帯なし」で見られます。</p>
@@ -4113,9 +4117,10 @@ ${T3(['見るものと満点', '点のつけ方'], [
 <section class="ch" id="yomikata">${NO('02', '')}<h2>読むときに、<br>気をつけること。</h2>
 <ul class="pts">
 <li><b>数点の差は、ほぼ同じ</b>：配点を少し変えれば入れ替わります。</li>
-<li><b>人数の少ない入試は動きやすい</b>：志願20人未満の入試は外しました。それでも合格者が数人の入試は、来年の倍率が大きく変わります。</li>
+<li><b>人数の少ない入試は動きやすい</b>：志願20人未満の入試は外しました。一橋の経済・法と東大の経済・文・教育・医学科は、1年の志願が20人に届かないので、直近3年分を足して計算しました。それでも合格者が数人の入試は、来年の倍率が大きく変わります。</li>
 <li><b>年度がそろっていない</b>：倍率は公表されている新しい結果（2026年度か2027年度）、出願条件は2027年度の要項です。</li>
-<li><b>志願者で割った倍率と、受験者で割った倍率がある</b>：大学が公表した人数に合わせました。内訳にどちらかを書いています。</li>
+<li><b>倍率の割り方がそろっていない</b>：志願者で割るか、受験者で割るかは、大学が公表した人数に合わせました。大阪大と東京外大は合格者数を出していないので、入学者数で割っています（どちらも、合格したら必ず入学する入試です）。</li>
+<li><b>推薦は、出願する人がもともとしぼられている</b>：校長の推薦や評定の条件があるので、倍率が低くてもやさしいとは限りません。</li>
 <li><b>活動や志望理由の深さは、点数にできない</b>：いちばん差がつくところですが、数字では比べられません。</li>
 </ul>
 <p>倍率の数え方の違いは → <a href="/bairitsu">総合型選抜の倍率一覧</a>。合格率の高い入試を知りたい人は → <a href="/ukariyasui">総合型選抜で受かりやすい大学は？</a></p>
@@ -4124,16 +4129,16 @@ ${T3(['見るものと満点', '点のつけ方'], [
 <section class="ch" id="nai">${NO('03', '')}<h2>入れていない入試。</h2>
 <p class="lead">ここにないからといって、やさしいわけではありません。<mark>数字か条件を確かめられない入試は、推測で点をつけずに外しました</mark>。</p>
 <ul class="pts">
-<li><b>学校推薦型選抜</b>：東京大学などの推薦は、総合型選抜と決まりが違うので入れていません。→ <a href="/kokuritsu-suisen-bairitsu">国公立大学の推薦の倍率一覧</a></li>
-<li><b>データが足りない大学</b>：立教・上智・法政・学習院・専修・成蹊・武蔵・東京女子・芝浦工業・千葉・大阪・大阪公立・兵庫県立・京都女子など。学部や方式ごとの人数、または出願条件を確かめられていません。</li>
-<li><b>一部の学部だけ外した大学</b>：早稲田（社会科学・スポーツ科学など）、横浜国立（教育学部以外）、駒澤、國學院、同志社の神学部など。</li>
+<li><b>私立の公募推薦と、ほかの国公立の推薦</b>：公式の数字を確かめられたものから足していきます。指定校推薦は、出せる高校が決まっているので入れません。→ <a href="/kokuritsu-suisen-bairitsu">国公立大学の推薦の倍率一覧</a></li>
+<li><b>データが足りない大学</b>：立教・上智・法政・学習院・専修・成蹊・武蔵・東京女子・芝浦工業・千葉・大阪公立・兵庫県立・京都女子など。学部や方式ごとの人数、または出願条件を確かめられていません。</li>
+<li><b>一部の学部だけ外した大学</b>：早稲田（社会科学・スポーツ科学など）、横浜国立の総合型（教育学部以外）、駒澤、國學院、同志社の神学部など。一橋のソーシャル・データサイエンス学部、東大の薬学部、京大の建築・電気電子は、志願の人数が少ないため外しました。</li>
 <li><b>学力テストの点だけで決まる方式</b>：東洋の基礎学力テスト型、神奈川の適性検査型など。一般選抜に近いので分けました。</li>
-<li><b>女子枠</b>：対象が限られるため入れていません。</li>
+<li><b>女子枠・地域枠</b>：対象が限られるため入れていません（京大の工学部は、女性枠を含む人数しか公表されていません）。</li>
 </ul>
 <p>数字がそろった入試から足していきます。</p>
 ${SHELF('あわせて読む', ['/bairitsu', '/ukariyasui', '/jittai', '/hyotei-nashi', '/eiken'])}
 </section>`,
-    FAQ, gift: '志望校の総合型選抜',
+    FAQ, gift: '志望校の総合型選抜・推薦',
     src: [], note: '' });
   out['nanido.html'] = out['nanido.html'].replace('<section class="sum"', () => RANK + '\n\n<section class="sum"');
   out['nanido.html'] = out['nanido.html'].replace(/<section class="srcs"[\s\S]*?<\/section>/, SRCS([], 'それぞれの大学の募集要項・入試結果へのリンクは、大学別ページのいちばん下にあります。人数は大学が公表したもので、倍率と点数はこのサイトが計算しました（2026年12月時点）。出願の前には、必ずその年度の募集要項を確認してください。'));

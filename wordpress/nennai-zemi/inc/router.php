@@ -59,6 +59,7 @@ function nz_gone_paths() {
 		'/column/cool-japan' => '/gakubu/kokusai',
 		'/column/okane' => '/gakubu/keizai',
 		'/column/food-loss' => '/gakubu/nogaku',
+		'/column/doping' => '/gakubu/sports',
 	);
 }
 

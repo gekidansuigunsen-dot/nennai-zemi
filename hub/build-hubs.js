@@ -80,7 +80,7 @@ const head = ({ url, title, desc, og, ld, theme }) => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
 <link rel="stylesheet" href="/daigaku/daigaku.css?v=d11">
-<link rel="stylesheet" href="/hub/hub.css?v=1">
+<link rel="stylesheet" href="/hub/hub.css?v=2">
 <link rel="stylesheet" href="/nzh.css?v=6">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
@@ -911,7 +911,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 const TBL = (cols, rows) => `<div class="tw"><table class="stk"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>
 ${rows.map(([s, n, ...c]) => `<tr><th>${s ? `<a href="/daigaku/${s}">${n}</a>` : n}</th>${c.map((v, i) => v ? `<td data-l="${cols[i + 1]}">${v}</td>` : '<td data-l=""></td>').join('')}</tr>`).join('\n')}
 </tbody></table></div>`;
-const PAGE4 = ({ url, H, card, desc, kicker, sub, theme, colors, crumb, lead, sum, toc, body, FAQ, gift, src, about, note, date = '2026-12-11', parent = ['総合型選抜とは', '/sogo'], og, yr = '2027年度入試の公式の要項で確認（2026年12月）', mext = true, hero, mod = date }) => {
+const PAGE4 = ({ url, H, card, desc, kicker, sub, theme, colors, crumb, lead, sum, toc, body, FAQ, gift, src, about, note, date = '2026-12-11', parent = ['総合型選抜とは', '/sogo'], og, yr = '2027年度入試の公式の要項で確認（2026年12月）', mext = true, hero, flow = '', mod = date }) => {
   const OG = og || '/og/share/' + url.slice(1) + '.jpg';
   const FILE = url.endsWith('/') ? url.slice(1) + 'index.html' : url.slice(1) + '.html';
   const ld = { '@context': 'https://schema.org', '@graph': [
@@ -938,7 +938,7 @@ ${LC_LINE}
 ${sum.map(x => `<li>${x}</li>`).join('\n')}
 </ol></section>
 
-<nav class="toc" aria-label="目次"><p class="kk">目次</p><ol>
+${flow}<nav class="toc" aria-label="目次"><p class="kk">目次</p><ol>
 ${toc.map(([id, t], i) => `<li><a href="#${id}"><i>${id === 'faq' ? 'Q' : String(i + 1).padStart(2, '0')}</i><span>${t}</span></a></li>`).join('\n')}
 </ol></nav>`}
 
@@ -2754,6 +2754,22 @@ ${PAGES.filter(p => p[0] !== url).map(([u, t, h]) => `<li><a href="${u}">${esc(t
 <li>同じ大学でも、学部・学科・方式ごとに条件が違うことがあります。「ひとこと」の欄と、大学別ページの「出願資格」まで確かめてください。</li>
 <li>2027年度入試（2026年実施）の要項にもとづきます。条件は年度ごとに変わります。</li></ul>`;
 
+  // 評定3.0の悩みに答える既存の道具と記事を、やる順に束ねた棚（要点のすぐ下に出す）
+  const FLOW30 = none => `<section class="flow" aria-labelledby="flow-h"><div class="th"><h3 id="flow-h"><span>評定3.0から</span><span>出願までにやること</span></h3>
+<p>評定のほかに要る準備を、やる順に並べました。気になるところからで大丈夫です。</p>
+<ol class="shelf">
+${[
+    ['/hyotei-keisan', '自分の評定を計算する', '成績表の5〜1を押すと、評定平均と、出せる入試が出ます。'],
+    ['/hyotei-nashi', '評定の条件がない入試も見る', `3.0に届かなくても出せる入試が${none}件あります。`],
+    ['/giho/hyotei', '評定をいまから上げる', '高1・高2なら、まだ間に合います。'],
+    ['/jisseki-sheet', '活動実績を書き出す', '質問に答えると、書類に書ける材料が並びます。'],
+    ['/nittei', '出願と試験の日を並べる', '志望校を選ぶと、1枚のカレンダーになります。'],
+    ['/heigan-plan', '併願の順番を決める', '試験日がぶつからない組み合わせを出します。'],
+  ].map(([p, t, h], i) => card(p, { t: `${i + 1}. ${t}`, h })).join('\n')}
+</ol></div></section>
+
+`;
+
   // ---- 評定 X で出せる ----
   for (const X of [3.0, 3.5, 4.0]) {
     const k = X.toFixed(1).replace('.', '');
@@ -2762,6 +2778,7 @@ ${PAGES.filter(p => p[0] !== url).map(([u, t, h]) => `<li><a href="${u}">${esc(t
     const ex = [...new Set(rs.map(r => r.u))].slice(0, 5).join('・');
     add({ url: `/joken/hyotei-${k}`, card: `評定${X.toFixed(1)}で出せる総合型選抜`, short: `評定の基準が${X.toFixed(1)}以下の入試 ${rs.length}件`,
       H: `評定${X.toFixed(1)}で出せる総合型選抜・推薦｜評定平均の基準が${X.toFixed(1)}以下の大学・入試一覧（${nU(rs)}大学）`,
+      flow: X === 3 ? FLOW30(none.length) : '',
       crumb: `評定${X.toFixed(1)}で出せる`, sub: `評定平均の基準が${X.toFixed(1)}以下の大学・入試一覧`,
       desc: `評定平均${X.toFixed(1)}で出願できる総合型選抜・学校推薦型選抜を、各大学の公式の入学試験要項で確かめて一覧にしました。${ex}など${nU(rs)}大学・${rs.length}件。評定の条件がない入試${none.length}件への案内も。`,
       about: ['総合型選抜', '評定平均', '出願資格'],

@@ -18,3 +18,9 @@
 .kwl{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
 .kwl a{display:block;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid rgba(20,23,31,.14);font-size:13.5px;text-decoration:none;color:inherit}
 .kwl a:hover{border-color:currentColor}
+/* 悩みごとの棚（/joken/hyotei-30 の「やること」） */
+.flow{margin-top:44px;border-top:2px solid var(--ink);padding-top:22px}
+.flow .th{margin:0}
+.flow .shelf b,.flow .shelf small,.flow p{word-break:auto-phrase}
+.flow .th h3 span{display:inline-block}
+.flow .th h3{display:block;font-size:1.5rem;font-weight:800;line-height:1.4;letter-spacing:.02em}

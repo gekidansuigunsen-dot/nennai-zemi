@@ -69,6 +69,9 @@
 .hk-b{padding:0 6px}
 
 /* その評定で出せる入試 */
+.hr-f{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.hr-f>.hr-g{margin-top:0;font-size:.8rem}.hr-f>.hr-g>span{color:var(--sub)}.hr-f>.hr-g>select{flex:1;min-width:0;max-width:20em}
+.hr .nzc-b{margin-top:24px}
 .hr{margin-top:44px}
 .hr>h2{font-family:var(--min);font-weight:800;font-size:clamp(1.45rem,6.4vw,1.8rem);line-height:1.5;letter-spacing:.02em}
 .hr>h2 i{font-style:normal}

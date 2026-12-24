@@ -1,9 +1,9 @@
 // 評定平均の計算機 /hyotei-keisan を作る。
 //   node hub/build-keisan.js      何度流しても同じ結果。計算の中身は /keisan.js、見た目は /keisan.css
-// 読み込み番号（KV）は、keisan.js か keisan.css を変えたら上げる。check.js・ck.js の番号は index.html から借りる。
+// 読み込み番号（KV）は、keisan.js か keisan.css を変えたら上げる。FV は daigaku/ckf.js（python3 -I hub/build-ckf.py で作る）、SV は share-card.js。check.js・ck.js の番号は index.html から借りる。
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..'), rd = f => fs.readFileSync(path.join(R, f), 'utf8');
-const KV = 'k4', ORG = 'https://nennainyushi.com', SITE = '年内入試攻略まるごとゼミ', URL_ = '/hyotei-keisan', DATE = '2026-12-23', DJ = '2026年12月23日';
+const KV = 'k5', FV = 'f2', SV = 's1', ORG = 'https://nennainyushi.com', SITE = '年内入試攻略まるごとゼミ', URL_ = '/hyotei-keisan', DATE = '2026-12-23', DJ = '2026年12月23日';
 const BASE = rd('joken/hyotei-35.html'), IDX = rd('index.html');
 const cut = (a, b) => { const x = BASE.indexOf(a), y = BASE.indexOf(b, x); if (x < 0 || y < 0) throw Error('部品が見つからない: ' + a); return BASE.slice(x, y + b.length); };
 const ver = f => { const m = IDX.match(new RegExp(`${f.replace(/[/.]/g, '\\$&')}\\?v=[\\w-]+`)); if (!m) throw Error('番号が見つからない: ' + f); return m[0]; };
@@ -76,9 +76,15 @@ ${cut('<header class="nzh">', '</header>')}
 <section class="hr" aria-labelledby="hr-h" data-clarity-mask="true">
   <h2 id="hr-h"><mark id="hr-n">その評定</mark>で、<br>出願できる入試。</h2>
   <div class="hr-e" id="hr-e" role="group" aria-label="英検"><span>英検</span>${EL}</div>
+  <div class="hr-f" id="hr-f">
+    <label class="hr-g"><span>学部</span><select id="hr-ff" aria-label="学部で絞る"><option value="">すべての学部</option></select></label>
+    <div class="hr-e" id="hr-fr" role="group" aria-label="地域で絞る"><span>地域</span>${[['', 'すべて'], ['関東', '関東'], ['関西', '関西'], ['中部', '中部'], ['そのほか', 'そのほか']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${!v}"><span>${l}</span></button>`).join('')}</div>
+    <div class="hr-e" id="hr-fk" role="group" aria-label="国公立・私立で絞る"><span>国公立・私立</span>${[['', 'すべて'], ['pub', '国公立'], ['pri', '私立']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${!v}"><span>${l}</span></button>`).join('')}</div>
+  </div>
   <div id="hr-l"></div>
+  <button type="button" class="nzc-b" id="hr-c" hidden>この結果を画像にする</button>
   <p class="hr-x" id="hr-j">一覧の表で見くらべたい人は → <a href="/joken/hyotei-35">評定3.5で出せる総合型選抜</a></p>
-  <p class="small">大学別ページで要項を確かめた入試の「出願資格」と照らし合わせています。評定は全体の評定平均で見ています。教科ごとの評定・活動実績・卒業年などの条件と最新の要項は、各大学のページで確かめてください。→ <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a></p>
+  <p class="small">大学別ページで要項を確かめた入試の「出願資格」と照らし合わせています。評定は全体の評定平均で見ています。学部は、ページに出てくる学部・学科の名前で分けた目安です。入試の回や方式によって募集しない学部もあります。教科ごとの評定・活動実績・卒業年などの条件と最新の要項は、各大学のページで確かめてください。→ <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a></p>
 </section>
 
 ${cut('<link rel="stylesheet" href="/lc.css', '</aside>')}
@@ -124,6 +130,6 @@ ${cut('<link rel="stylesheet" href="/gift7.css', '</section>')}
 <p>大学ごとの出願資格は、このサイトの大学別ページで公式の入学試験要項から確かめたものです。このページは受験指導のためにまとめたもので、大学の公式の資料ではありません。出願の前には、必ずその年度の募集要項を確認してください。</p></section>
 ${cut('<aside class="nza"', '</aside>').replace(/<time datetime="[^"]*">[^<]*<\/time>/g, `<time datetime="${DATE}">${DJ}</time>`)}
 </main>
-<footer>評定平均の計算機<br>監修｜総合型選抜9年選手${BASE.slice(BASE.indexOf('<nav class="sitelinks"')).replace('<script src="/t.js', `<script src="${ver('/daigaku/ck.js')}" defer></script>\n<script src="${ver('/daigaku/check.js')}" defer></script>\n<script src="/keisan.js?v=${KV}" defer></script>\n<script src="/t.js`)}`;
+<footer>評定平均の計算機<br>監修｜総合型選抜9年選手${BASE.slice(BASE.indexOf('<nav class="sitelinks"')).replace('<script src="/t.js', `<script src="${ver('/daigaku/ck.js')}" defer></script>\n<script src="${ver('/daigaku/check.js')}" defer></script>\n<script src="/daigaku/ckf.js?v=${FV}" defer></script>\n<script src="/share-card.js?v=${SV}" defer></script>\n<script src="/keisan.js?v=${KV}" defer></script>\n<script src="/t.js`)}`;
 fs.writeFileSync(path.join(R, 'hyotei-keisan.html'), out);
 console.log('hyotei-keisan.html', out.length);

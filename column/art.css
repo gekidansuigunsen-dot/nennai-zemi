@@ -1,13 +1,13 @@
 /* 教養の扉「マルセル・デュシャンの開いた扉」現代アート入門　2026-12 作り直し版
-   展覧会の図録の組み：図録の紙（#f6f5f1）× 墨 × リソグラフのティール（#17b2a8）。
+   展覧会の図録の組み：図録の紙（#f6f5f1）× 墨 × 版画のグレー（#8c8a84）。色はほぼ使わない。
    主役は図版。作家と記録写真を大きく、余白をとって載せ、すべてに図版番号とキャプションをつける。
-   ティールは写真の2版目と、番号の小さな文字にだけ使う。色の面・斜めの切りこみ・丸い顔の列は使わない。
-   見出しは明朝、番号は Archivo。挿絵は紙を切り貼りしたコラージュ（Gemini）。 */
+   グレーは写真の2版目と、番号の小さな文字にだけ使う。色の面・斜めの切りこみ・丸い顔の列は使わない。
+   見出しは Zen Kaku Gothic New の太字、番号は Archivo。挿絵は紙を切り貼りしたコラージュ（Gemini）。 */
 :root{
   --wall:#f6f5f1;--wall2:#ecebe5;--ink:#141414;--sub:#5f5d58;--rule:#d8d6cf;--gray:#a09d95;
-  --y:#17b2a8;--y2:#bfe5e1;--t:#17b2a8;--tD:#0b6e68;
+  --y:#8c8a84;--y2:#dddbd5;--t:#8c8a84;--tD:#141414;
   --jp:"Noto Sans JP",system-ui,sans-serif;
-  --mc:"Noto Serif JP","Hiragino Mincho ProN",serif;
+  --mc:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
   --num:"Archivo","Noto Sans JP",system-ui,sans-serif;
 }
 *{box-sizing:border-box}

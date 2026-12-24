@@ -23,8 +23,8 @@
 <meta name="twitter:image" content="https://nennainyushi.com/og/share/column-art.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Archivo:wght@400;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Archivo:wght@400;800&display=swap"></noscript>
-<link rel="stylesheet" href="art.css?v=6">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Inter+Tight:wght@300;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Inter+Tight:wght@300;500&display=swap"></noscript>
+<link rel="stylesheet" href="art.css?v=7">
 <link rel="stylesheet" href="/sheet.css?v=2">
 <link rel="stylesheet" href="/next.css?v=2">
 <link rel="stylesheet" href="/nzh.css?v=6">
@@ -36,15 +36,13 @@
 <div class="progress" id="progress"></div>
 <div class="page" id="top">
 
-<section class="cover">
-  <p class="ct"><span>教養の扉 ／ 現代アート入門</span><span>2026年12月 改訂</span></p>
-  <figure class="silk" data-y="135,205" data-n="150">
-    <div class="pl"><img src="img/art/fountain.jpg" width="615" height="812" alt="台の上に置かれた白い陶器の小便器。縁に黒い字で「R. MUTT 1917」と書かれ、荷札がついている" decoding="async"></div>
-    <figcaption><b class="pn">図版 1</b>1917年、スティーグリッツが撮った《泉》。もとの便器は失われ、残ったのはこの写真です。後ろの絵は、マースデン・ハートリーの《戦士たち》。<span class="cr">撮影 アルフレッド・スティーグリッツ／パブリック・ドメイン／<a href="https://commons.wikimedia.org/wiki/File:Marcel_Duchamp%2C_1917%2C_Fountain%2C_photograph_by_Alfred_Stieglitz.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>（白黒の網点に加工）</span></figcaption>
-  </figure>
-  <h1><small>現代アートってなに？</small><span>マルセル・</span><span>デュシャンの</span><span>開いた扉</span></h1>
-  <p class="sub">便器から、スープ缶、サメ、フィギュア、地下鉄の落書き、裁断された絵、壁のバナナまで。現代アートを、人の名前でたどる。</p>
-  <p class="artists"><b>この記事に出てくる作家</b>マルセル・デュシャン／アンディ・ウォーホル／ヨーゼフ・ボイス／ダミアン・ハースト／村上隆／キース・ヘリング／ジャン＝ミシェル・バスキア／バンクシー／マウリツィオ・カテラン</p>
+<section class="cover" id="cv">
+  <div class="stage">
+    <p class="top"><span>教養の扉</span><span>現代アート入門</span></p>
+    <p class="hint">近づいて見る ↓</p>
+    <div class="work" id="cw" style="top:36%"><img src="img/art/fountain.jpg" width="615" height="812" alt="1917年にアルフレッド・スティーグリッツが撮った《泉》の写真"></div>
+    <div class="label"><b>総合型選抜9年選手</b><span>2026年</span><h1><small>現代アートってなに？</small>マルセル・デュシャンの<br>開いた扉</h1><span>便器、スープ缶、7000本の木、サメ、千円札、地下鉄の落書き、裁断された絵、壁のバナナ。11の部屋をめぐって、何がアートになったのかを見ていく。</span><span style="margin-top:6px">写真　アルフレッド・スティーグリッツ《泉》1917年／パブリック・ドメイン／Wikimedia Commons</span></div>
+  </div>
 </section>
 
 <p class="byline"><span>文 <b>総合型選抜9年選手</b></span><span>挿画・似顔絵 画像生成AI（Gemini）</span><span>更新 2026.12.24</span></p>
@@ -66,20 +64,25 @@
   <p>載せた写真は3種類です。権利の切れた1917年の《泉》の記録写真。自由に使ってよい条件（パブリック・ドメインやクリエイティブ・コモンズ）で公開されている、作家本人と1970年代の地下鉄の写真。そして、作品とは関係のない、ふつうの風景です。写真の下には、撮影者と使用の条件を書きました。正体を明かしていないバンクシーと、使える写真が見つからなかったカテランは、本人の写真がありません。</p>
 </aside>
 
-<nav class="index" aria-label="目次">
-  <h2>目次<small>出品目録のように</small></h2>
+<nav class="index" aria-label="館内図">
+  <h2>館内図</h2>
+  <svg viewBox="0 0 340 150" role="img" aria-label="11の部屋の館内図">
+    <a href="#r1"><rect x="1" y="1" width="80" height="60"/><text x="8" y="17">1</text></a><a href="#r2"><rect x="81" y="1" width="60" height="60"/><text x="88" y="17">2</text></a><a href="#r3"><rect x="141" y="1" width="60" height="60"/><text x="148" y="17">3</text></a><a href="#r4"><rect x="201" y="1" width="70" height="60"/><text x="208" y="17">4</text></a><a href="#r5"><rect x="271" y="1" width="68" height="60"/><text x="278" y="17">5</text></a>
+    <a href="#ra"><rect x="271" y="61" width="68" height="44"/><text x="278" y="77">6</text></a><a href="#rg"><rect x="181" y="61" width="90" height="88"/><text x="188" y="77">7</text></a><a href="#r6"><rect x="101" y="61" width="80" height="88"/><text x="108" y="77">8</text></a><a href="#r7"><rect x="1" y="61" width="100" height="50"/><text x="8" y="77">出口</text></a><a href="#r8"><rect x="1" y="111" width="100" height="38"/><text x="8" y="127">別館</text></a>
+  </svg>
   <ol>
-<li><a href="#r1"><span class="n">01</span><b>マルセル・デュシャン<small>「作る」から「選ぶ」へ</small></b><span class="y">1887–1968</span></a></li>
-<li><a href="#r2"><span class="n">02</span><b>アンディ・ウォーホル<small>スーパーの棚を、画廊に</small></b><span class="y">1928–1987</span></a></li>
-<li><a href="#r3"><span class="n">03</span><b>ヨーゼフ・ボイス<small>美術館の外に、7000本の木</small></b><span class="y">1921–1986</span></a></li>
-<li><a href="#r4"><span class="n">04</span><b>ダミアン・ハースト<small>サメと、値札</small></b><span class="y">1965–</span></a></li>
-<li><a href="#r5"><span class="n">05</span><b>村上隆<small>上も下もない、平らな日本</small></b><span class="y">1962–</span></a></li>
-<li><a href="#rg"><span class="n">06</span><b>壁の落書きが、アートになった<small>地下鉄とヒップホップ、ヘリングとバスキア</small></b><span class="y">1971–1989</span></a></li>
-<li><a href="#r6"><span class="n">07</span><b>バンクシー<small>落札の瞬間に、切れた絵</small></b><span class="y">非公表</span></a></li>
-<li><a href="#r7"><span class="n">出口</span><b>マウリツィオ・カテラン<small>壁のバナナと、金の便器</small></b><span class="y">1960–</span></a></li>
-<li><a href="#r8"><span class="n">別館</span><b>AIが描いた絵は、だれの作品か<small>「選んだ」のはだれか</small></b><span class="y">2018–</span></a></li>
-<li><a href="#go"><span class="n">館外</span><b>実物を、見に行こう<small>京都の《泉》、金沢、直島</small></b><span class="y"></span></a></li>
-<li><a href="#r9"><span class="n">最後</span><b>8つの「これはアート？」<small>面接・小論文の問いと、読んでおきたい本</small></b><span class="y"></span></a></li>
+<li><a href="#r1"><span class="n">01</span><b>マルセル・デュシャン<small>「作る」から「選ぶ」へ</small></b></a></li>
+<li><a href="#r2"><span class="n">02</span><b>アンディ・ウォーホル<small>スーパーの棚を、画廊に</small></b></a></li>
+<li><a href="#r3"><span class="n">03</span><b>ヨーゼフ・ボイス<small>美術館の外に、7000本の木</small></b></a></li>
+<li><a href="#r4"><span class="n">04</span><b>ダミアン・ハースト<small>サメと、値札</small></b></a></li>
+<li><a href="#r5"><span class="n">05</span><b>村上隆<small>上も下もない、平らな日本</small></b></a></li>
+<li><a href="#ra"><span class="n">06</span><b>赤瀬川原平<small>千円札と、どこにも行けない階段</small></b></a></li>
+<li><a href="#rg"><span class="n">07</span><b>壁の落書きが、アートになった<small>地下鉄とヒップホップ、ヘリングとバスキア</small></b></a></li>
+<li><a href="#r6"><span class="n">08</span><b>バンクシー<small>落札の瞬間に、切れた絵</small></b></a></li>
+<li><a href="#r7"><span class="n">出口</span><b>マウリツィオ・カテラン<small>壁のバナナと、金の便器</small></b></a></li>
+<li><a href="#r8"><span class="n">別館</span><b>AIが描いた絵は、だれの作品か<small>「選んだ」のはだれか</small></b></a></li>
+<li><a href="#go"><span class="n">館外</span><b>実物を、見に行こう<small>京都の《泉》、金沢、直島</small></b></a></li>
+<li><a href="#r9"><span class="n">最後</span><b>8つの「これはアート？」<small>面接・小論文の問いと、読んでおきたい本</small></b></a></li>
   </ol>
 </nav>
 
@@ -90,9 +93,11 @@
     <li><b>1913</b><span>デュシャン、台所の椅子に自転車の車輪をとりつける</span></li>
     <li class="big"><b>1917</b><span>デュシャン、「R. Mutt」の名で便器を展覧会に出す。《泉》</span></li>
     <li><b>1962</b><span>ウォーホル、32枚のスープ缶の絵をロサンゼルスの画廊の棚に並べる</span></li>
+    <li><b>1963</b><span>赤瀬川原平、千円札の表を1色刷りにした案内状を送る。のちに起訴され、1970年に有罪が確定</span></li>
     <li><b>1964</b><span>ウォーホルの《ブリロ・ボックス》。哲学者ダントーが「アートワールド」を書く／ボイス、テレビで「デュシャンの沈黙は過大評価されている」</span></li>
     <li><b>1969</b><span>デュシャンが20年かけてひそかに作った最後の作品が、死後に公開される</span></li>
     <li><b>1971</b><span>ニューヨーク・タイムズが、街に名前を書く少年「TAKI 183」を記事にする</span></li>
+    <li><b>1972</b><span>赤瀬川原平らが東京・四谷で、のぼって下りるだけの「純粋階段」を見つける</span></li>
     <li><b>1973</b><span>ブロンクスのアパートの集会室でパーティー。のちに「ヒップホップの誕生日」と呼ばれる</span></li>
     <li><b>1982</b><span>ボイス、ドイツのカッセルで7000本の木を植えはじめる</span></li>
     <li><b>1983</b><span>映画『ワイルド・スタイル』公開。バスキア、ラップのレコードをプロデュース</span></li>
@@ -114,11 +119,12 @@
   <header class="opener"><p class="rn"><span>第1室</span><b>01</b></p><h2><span>マルセル・</span><span>デュシャン</span></h2><p class="yr">1887–1968</p><p class="rs">「作る」から「選ぶ」へ</p></header>
   <figure class="silk por" data-y="135,205" data-n="150">
     <div class="pl"><img src="img/art/duchamp.jpg" width="545" height="812" alt="製図板を膝にのせて椅子に座り、こちらを見る若い男性。背後に絵が立てかけてある" loading="lazy" decoding="async"></div>
-    <figcaption><b class="pn">図版 2</b>マルセル・デュシャン。1917年、ニューヨークのアトリエで。雑誌『エヴリ・ウィーク』1917年4月2日号に載った写真の一部です。<span class="cr">撮影 ポール・トンプソン／パブリック・ドメイン／<a href="https://commons.wikimedia.org/wiki/File:Albert_Gleizes%2C_Marcel_Duchamp%2C_Jean_Crotti%2C_Hugo_Robus%2C_Stanton_MacDonald-Wright%2C_Frances_Simpson_Stevens%2C_Every_Week%2C_No._14%2C_April_2%2C_1917.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>（白黒の網点に加工）</span></figcaption>
+    <figcaption><b class="pn">図版 1</b>マルセル・デュシャン。1917年、ニューヨークのアトリエで。雑誌『エヴリ・ウィーク』1917年4月2日号に載った写真の一部です。<span class="cr">撮影 ポール・トンプソン／パブリック・ドメイン／<a href="https://commons.wikimedia.org/wiki/File:Albert_Gleizes%2C_Marcel_Duchamp%2C_Jean_Crotti%2C_Hugo_Robus%2C_Stanton_MacDonald-Wright%2C_Frances_Simpson_Stevens%2C_Every_Week%2C_No._14%2C_April_2%2C_1917.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>（白黒の網点に加工）</span></figcaption>
   </figure>
 
   <p class="lead">1917年4月、ニューヨーク。新しくできた「独立芸術家協会」が、大きな展覧会を開きました。会費を払えば、だれの作品でも審査なしで展示する、という約束の展覧会です。</p>
   <p>そこに、「R. Mutt（リチャード・マット）」という名前で、ひとつの作品が届きます。店で売られている陶器の小便器を、ふつうとは違う向きに寝かせ、黒い絵の具で「R. MUTT 1917」と署名しただけのものでした。題は《泉》。</p>
+  <figure class="rotf" aria-label="《泉》"><div class="rw"><img id="rot" src="img/art/fountain.jpg" width="615" height="812" alt="スティーグリッツが撮った《泉》。スクロールすると、デュシャンが寝かせた向きに90度回る" loading="lazy"></div><figcaption><b class="pn">図版 2</b>マルセル・デュシャン《泉》1917年（原物は失われた）。陶器の小便器、黒の絵の具で署名。店では壁に立てて使う便器を、デュシャンは寝かせて出した。写真 アルフレッド・スティーグリッツ／パブリック・ドメイン</figcaption></figure>
   <p>協会の理事会は、これを展示しないと決めました。理由は、下品であること、そして「どう見ても芸術作品ではない」こと。この決定に抗議して、理事を辞めた人が二人いました。そのうちの一人が、R. Mutt を名のって便器を出した本人、フランス生まれの画家マルセル・デュシャンです。</p>
 
   <h3>油絵の名手が、絵をやめた</h3>
@@ -134,7 +140,7 @@
   <h3>「彼は、それを選んだ」</h3>
   <p>展示されなかった《泉》は、写真家アルフレッド・スティーグリッツが撮った1枚の写真だけを残して、まもなく行方がわからなくなります。いま世界の美術館にある《泉》は、すべて、のちにデュシャンの了解のもとで作られた複製です。それでも《泉》は、2004年にイギリスで美術の専門家500人に聞いた調査で、「20世紀でもっとも影響力のある現代美術の作品」の1位に選ばれました。2位はピカソ、3位はウォーホルのマリリン・モンローでした。</p>
 
-  <p>表紙の写真が、そのスティーグリッツの1枚です。なぜ、なくなった便器がそこまで重要なのか。答えは、1917年5月、デュシャンの仲間が作った小さな雑誌『ザ・ブラインド・マン』に載った文章にあります。</p>
+  <p>表紙と、この部屋の上に掛けた写真が、そのスティーグリッツの1枚です。なぜ、なくなった便器がそこまで重要なのか。答えは、1917年5月、デュシャンの仲間が作った小さな雑誌『ザ・ブラインド・マン』に載った文章にあります。</p>
   <blockquote class="q"><p>マット氏が自分の手でこの泉を作ったかどうかは、重要ではない。彼は、それを選んだのだ。</p><cite>『ザ・ブラインド・マン』第2号（1917年5月）の無署名の論説。筆者は、デュシャンの友人ベアトリス・ウッドとされる（フィラデルフィア美術館）</cite></blockquote>
   <p>絵がうまいこと、手間をかけたこと、見て美しいこと。それまで芸術作品の条件だと思われていたものを、《泉》はひとつも満たしていません。残っているのは「選んだ」「置いた」「名前をつけた」という、アーティストの考えだけです。MoMAはこれを、作品の土台が技術や見た目の美しさではなく、考え（アイデア）でもありうると示した、とまとめています。</p>
 
@@ -316,7 +322,7 @@
       <li><p class="lb">ハースト《サメ》<small>1991年の制作費5万ポンド → 2004年の売値（報道）約650万ポンド</small></p><div class="track"><span class="bar" style="width:70.5%"></span><span class="x" style="left:70.5%">約130倍</span></div></li>
       <li><p class="lb">カテラン《コメディアン》（出口で紹介）<small>2019年の販売価格12万〜15万ドル → 2024年の落札620万ドル</small></p><div class="track"><span class="bar" style="width:53.8%"></span><span class="bar rng" style="left:53.8%;width:3.4%"></span><span class="x" style="left:57.2%">約41〜52倍</span></div></li>
       <li><p class="lb">AIの肖像画（別館で紹介）<small>2018年の予想価格の上限1万ドル → 落札43万2500ドル</small></p><div class="track"><span class="bar" style="width:54.5%"></span><span class="x" style="left:54.5%">約43倍</span></div></li>
-      <li><p class="lb">バンクシー（第7室で紹介）<small>2018年の落札104万2000ポンド → 2021年の落札1858万2000ポンド</small></p><div class="track"><span class="bar" style="width:41.7%"></span><span class="x" style="left:41.7%">約18倍</span></div></li>
+      <li><p class="lb">バンクシー（第8室で紹介）<small>2018年の落札104万2000ポンド → 2021年の落札1858万2000ポンド</small></p><div class="track"><span class="bar" style="width:41.7%"></span><span class="x" style="left:41.7%">約18倍</span></div></li>
       <li><p class="lb">村上隆《マイ・ロンサム・カウボーイ》（第5室で紹介）<small>2008年の予想価格300万〜500万ドル → 落札1516万ドル</small></p><div class="track"><span class="bar" style="width:15.9%"></span><span class="bar rng" style="left:15.9%;width:7.4%"></span><span class="x" style="left:23.3%">約3〜5倍</span></div></li>
     </ul>
     <div class="axis" aria-hidden="true"><span style="left:0">1倍</span><span style="left:33.3%">10倍</span><span style="left:66.7%">100倍</span><span style="left:100%">1000倍</span></div>
@@ -372,9 +378,35 @@
   <p>ウォーホルも1975年の本で「ビジネスがうまいことは、いちばん魅力的な種類の芸術だ」という意味のことを書いています。デュシャンが作品を「選ぶ」ことに変えたとすれば、ウォーホルと村上は、作品が売られ、広まり、値段がつくところまでを、作品づくりの一部に入れました。</p>
 </section>
 
-<!-- 第6室 グラフィティ -->
+<!-- 第6室 赤瀬川原平 -->
+<section class="room" id="ra">
+  <header class="opener"><p class="rn"><span>第6室</span><b>06</b></p><h2><span>赤瀬川原平</span></h2><p class="yr">1937–2014</p><p class="rs">千円札と、どこにも行けない階段</p><figure class="pen"><img src="img/art/f/akasegawa.png" width="480" height="588" alt="赤瀬川原平の似顔絵"><figcaption><b class="pn">似顔絵</b>赤瀬川原平。使える写真が見つからなかったため、画像生成AI（Gemini）で描きました。</figcaption></figure></header>
+  <p class="lead">デュシャンが便器を「選んだ」とき、展覧会はそれを断りました。日本では、千円札を刷った美術家が、裁判所で「芸術か、偽札か」を問われることになります。</p>
+  <p>1963年、東京。美術家の赤瀬川原平は、個展「あいまいな海について」の案内状を作りました。紙の片面に、千円札の表側を、実物と同じ大きさで1色だけ刷ったものです。これを現金書留の封筒に入れて、知り合いに送りました。</p>
+  <p>赤瀬川は少し前から、千円札を作品にしていました。拡大して手で描き写した千円札や、印刷した千円札で身のまわりの物を包んだ作品を、展覧会に出していたのです。本人はこれを「模型千円札」と呼びました。片面だけの1色刷りで、お金として使えるものではありません。同じ年、赤瀬川は高松次郎、中西夏之と「ハイレッド・センター」を結成し、街なかで予告なしの行為を見せる活動も始めています。名前は3人の名字の頭の字、高（ハイ）・赤（レッド）・中（センター）からとりました。</p>
+  <h3>「芸術か、偽札か」の裁判</h3>
+  <p>ところが当時、本物そっくりの偽千円札が出回る事件が世間を騒がせていました。別の件で押収された本に、彼の千円札の図版が載っていたことから警察の目にとまり、赤瀬川は1964年に取り調べを受けます。そして1965年11月、印刷を引き受けた2人とともに、通貨及証券模造取締法の違反で起訴されました。お金にまぎらわしい物を作ったり売ったりすることを禁じた法律です。</p>
+  <p>裁判では、美術評論家の瀧口修造、中原佑介、針生一郎が特別弁護人になり、多くの美術家や批評家がかかわりました。弁護側の主張は「これは芸術作品であり、偽札ではない」。法廷が、芸術とは何かを言葉で争う場所になったのです。</p>
+  <p>判決は有罪でした。1967年6月に東京地方裁判所、1968年11月に東京高等裁判所、そして1970年4月に最高裁判所が上告を退け、執行猶予のついた有罪が確定します。芸術だという主張は、認められませんでした。</p>
+  <figure class="ill"><img src="img/art/i/tomason.jpg" width="1200" height="900" alt="コラージュの挿画。白い壁に、のぼった先が壁でふさがれた数段の階段がついていて、影絵の人がそれを見上げている" loading="lazy" decoding="async"></figure>
+<h3>どこにも行けない階段</h3>
+  <p>1972年、赤瀬川は友人の南伸坊、松田哲夫と東京・四谷を歩いていて、奇妙な階段に出会います。のぼった先に入り口がなく、そのまま下りてくるしかない階段です。彼らはこれを「四谷の純粋階段」と名づけました。</p>
+  <p>建物の建て替えや改装で役目をなくしたのに、なぜか取り壊されずに残り、手入れまでされている。ふさがれた窓、どこにも通じない門、隣の家がなくなって壁に残った家の形。赤瀬川はこういうものを街で探して集め、「超芸術トマソン」と呼びました。四谷の階段が、その第1号です。</p>
+  <p>名前の由来は、プロ野球の読売ジャイアンツが1981年に大きな契約で迎えた元大リーガー、ゲーリー・トマソンです。この年、彼はリーグでいちばん多い132個の三振を記録し、翌年は不振とけがでほとんど活躍できないまま引退しました。役に立たないのに、大事に置かれている。その姿を、街の階段に重ねたのです。この観察は、1985年に本『超芸術トマソン』にまとめられました。</p>
+  <p>トマソンは、だれかが作品として作ったものではありません。それでも、見つけた人が面白がって名前をつけたとたん、ただの階段が、わざわざ見に行くものに変わります。デュシャンが店の便器を選んだのとよく似ていますが、トマソンには作者がいません。芸術家さえ作っていないのに芸術のように見える。赤瀬川が「超」芸術と呼んだのは、そのためでした。</p>
+  <p>1986年6月には、建築史家の藤森照信、イラストレーターの南伸坊、編集者の松田哲夫らと「路上観察学会」を結成します。マンホールのふた、古い看板、街に残った不思議なものを、歩いて見つけ、写真にとり、名前をつける。この遊びは本を通じて広まり、2026年でちょうど40年になりました。</p>
+  <p>赤瀬川は小説家でもありました。1981年には尾辻克彦の名で書いた「父が消えた」で芥川賞を受けています。1998年の『老人力』は、もの忘れを「老人力がついてきた」と言いかえてみせた本で、ベストセラーになり、その年の流行語にもなりました。2014年10月26日、77歳で亡くなります。千葉市美術館で回顧展「赤瀬川原平の芸術原論」が始まる、2日前のことでした。</p>
+  <p class="note">通学路や駅のまわりにも、どこにも通じない階段や、ふさがれたドアがあるかもしれません。見つけたら写真にとって、自分で名前をつけてみてください。それだけで、赤瀬川と同じことをしています。</p>
+  <div class="wl"><p class="wk">この部屋の作品</p><dl>
+    <dt>《模型千円札》1963年ごろ</dt><dd>千円札の表を実物大で1色刷りにした案内状など。この作品をめぐって「千円札裁判」が起きた。</dd>
+    <dt>四谷の純粋階段　1972年に発見</dt><dd>東京・四谷。のぼって下りるだけの階段。超芸術トマソンの第1号。</dd>
+    <dt>『超芸術トマソン』1985年</dt><dd>赤瀬川原平の本。いまはちくま文庫で読める。</dd>
+  </dl></div>
+</section>
+
+<!-- 第7室 グラフィティ -->
 <section class="room" id="rg">
-  <header class="opener"><p class="rn"><span>第6室</span><b>06</b></p><h2><span>壁の落書きが、</span><span>アートになった</span></h2><p class="yr">1971–1989</p><p class="rs">地下鉄とヒップホップ、ヘリングとバスキア</p></header>
+  <header class="opener"><p class="rn"><span>第7室</span><b>07</b></p><h2><span>壁の落書きが、</span><span>アートになった</span></h2><p class="yr">1971–1989</p><p class="rs">地下鉄とヒップホップ、ヘリングとバスキア</p></header>
 
   <p class="lead">1971年7月21日、ニューヨーク・タイムズに小さな記事が載りました。題は「『TAKI 183』がペンフレンドを生む」。街の壁や地下鉄の駅に、自分の名前を書いてまわる若者がいる、という記事です。</p>
   <p>書いていたのは、マンハッタンのワシントン・ハイツ、183丁目に住むギリシャ系の少年でした。TAKIは本名デメトリオスの愛称、183は通りの番号です。仕事は、街じゅうを歩いて書類を届けるメッセンジャー。記事が出ると、まねをする若者が何百人もあらわれます。名前を書く遊びは、やがて、街じゅうを走る地下鉄の車両を舞台にした競争になりました。</p>
@@ -428,7 +460,7 @@
 
 <!-- 第7室 -->
 <section class="room" id="r6">
-  <header class="opener"><p class="rn"><span>第7室</span><b>07</b></p><h2><span>バンクシー</span></h2><p class="yr">生年・本名ともに非公表</p><p class="rs">落札の瞬間に、切れた絵</p></header>
+  <header class="opener"><p class="rn"><span>第8室</span><b>08</b></p><h2><span>バンクシー</span></h2><p class="yr">生年・本名ともに非公表</p><p class="rs">落札の瞬間に、切れた絵</p></header>
 
   <p class="lead">2018年10月5日、ロンドンのサザビーズ。夜のオークションの最後の1点、赤い風船に手をのばす少女を描いたバンクシーの絵《風船と少女》が、104万2000ポンドで落札されました。</p>
   <p>ハンマーが打たれた直後、会場に警報のような音が鳴り、絵がゆっくりと額の下へずり落ちはじめます。額の中に、シュレッダーが隠されていたのです。絵は下半分が細い短冊になったところで止まりました。</p>
@@ -609,10 +641,14 @@
     <li><a href="https://www.theartnewspaper.com/2026/02/17/sothebys-adjusts-buyers-premiums-fee-structures-securitisation" target="_blank" rel="noopener">The Art Newspaper（2026年2月17日）</a>：サザビーズの買い手手数料（28%・22%・15%）／<a href="https://hyperallergic.com/1034068/its-time-rethink-the-50-50-split-with-art-galleries/" target="_blank" rel="noopener">Hyperallergic "It's Time to Rethink the 50/50 Split With Art Galleries"（2025年8月14日）</a>：画廊と作家の取り分</li>
     <li><a href="https://www.theartnewspaper.com/2025/09/08/new-banksy-showing-judge-beating-protestor-covered-within-hours" target="_blank" rel="noopener">The Art Newspaper（2025年9月8日）</a>／<a href="https://www.aljazeera.com/news/2025/9/10/banksy-mural-of-uk-judge-hitting-protester-scrubbed-from-london-court-wall" target="_blank" rel="noopener">Al Jazeera（2025年9月10日）</a>：王立裁判所の壁の絵／<a href="https://www.theartnewspaper.com/2026/08/10/uk-ministry-of-justice-spent-more-than-%C2%A385000-removing-banksy-mural-from-the-royal-courts-of-justice" target="_blank" rel="noopener">同（2026年8月10日）</a>：消去と警備の費用8万5300ポンド（BBCの情報公開請求）</li>
     <li><a href="https://bijutsutecho.com/artwiki/23" target="_blank" rel="noopener">美術手帖 ARTWiki「金沢21世紀美術館」</a>／<a href="https://bijutsutecho.com/artwiki/24" target="_blank" rel="noopener">同「地中美術館」</a>：開館年、設計者、常設の作品</li>
+    <li><a href="https://artscape.jp/artword/6202/" target="_blank" rel="noopener">artscape 現代美術用語辞典「千円札裁判」</a>／<a href="https://bijutsutecho.com/artwiki/126" target="_blank" rel="noopener">美術手帖 ARTWiki「千円札裁判」</a>：1963年の案内状、1965年11月の起訴、1967年6月の一審有罪、1968年11月の控訴棄却、1970年4月の上告棄却、特別弁護人</li>
+    <li><a href="https://bijutsutecho.com/artwiki/45" target="_blank" rel="noopener">美術手帖 ARTWiki「超芸術トマソン」</a>／<a href="https://www.baseball-reference.com/bullpen/Gary_Thomasson" target="_blank" rel="noopener">BR Bullpen「Gary Thomasson」</a>：1972年の四谷の純粋階段、名前の由来、1981年の132三振</li>
+    <li><a href="https://bijutsutecho.com/artwiki/46" target="_blank" rel="noopener">美術手帖 ARTWiki「路上観察学会」</a>／<a href="https://artscape.jp/article/58636/" target="_blank" rel="noopener">artscape（路上観察学会の40年）</a>：1986年6月10日の発足とメンバー</li>
+    <li><a href="https://www.museum.or.jp/report/552" target="_blank" rel="noopener">インターネットミュージアム「赤瀬川原平の芸術原論」</a>／<a href="https://www.j-cast.com/2014/10/27219313.html" target="_blank" rel="noopener">J-CASTニュース（2014年10月27日）</a>：経歴、ハイレッド・センター、芥川賞、『老人力』、2014年10月26日の死去と千葉市美術館の回顧展
     <li>作家と《泉》と地下鉄の写真：Wikimedia Commons（各写真の下に撮影者とライセンスとリンク）。白黒の網点とグレーの版に加工しています。</li>
     <li>風景の写真：<a href="https://unsplash.com/photos/campbells-soup-cans-on-supermarket-shelves-Kut0ioJHWhI" target="_blank" rel="noopener">Branislav Rodman</a>、<a href="https://unsplash.com/photos/two-large-oak-trees-with-textured-bark-line-a-sidewalk-o6z6T3K4EMs" target="_blank" rel="noopener">Julia</a>、<a href="https://unsplash.com/photos/black-shark-underwater-photo-GBDkr3k96DE" target="_blank" rel="noopener">Gerald Schömbs</a>、<a href="https://unsplash.com/photos/a-city-street-filled-with-lots-of-tall-buildings-F_YCg9VmAhc" target="_blank" rel="noopener">Jezael Melgoza</a>、<a href="https://unsplash.com/photos/a-pile-of-white-shredded-paper-sitting-on-top-of-a-table-DQHT-HrfiiQ" target="_blank" rel="noopener">Mahen Rin</a>、<a href="https://unsplash.com/photos/yellow-banana-on-white-background-Kl3467edwsE" target="_blank" rel="noopener">Mockup Graphics</a>（いずれも Unsplash。グレーと墨の2色の網点に加工）</li>
   </ol>
-  <p>※作品の写真は、著作権の切れた《泉》の記録写真のほかは載せていません。作家の写真の背後に作品が写っているものは、本人を写した写真として使っています。作品名の日本語訳は、定着した訳があるものはそれに、ないものは当サイトの訳によります。英語の資料の訳と要約は当サイトによるものです。円での金額は、取引当時の為替でのおよその値です。図はこの記事のために描いたもので、図1・図3・図5・図6は模式図です。挿画は画像生成AI（Gemini）で描いたもので、実在の作品を写したものではありません。カテランの似顔絵も同じです。情報は2026年12月24日時点のものです。</p>
+  <p>※作品の写真は、著作権の切れた《泉》の記録写真のほかは載せていません。作家の写真の背後に作品が写っているものは、本人を写した写真として使っています。作品名の日本語訳は、定着した訳があるものはそれに、ないものは当サイトの訳によります。英語の資料の訳と要約は当サイトによるものです。円での金額は、取引当時の為替でのおよその値です。図はこの記事のために描いたもので、図1・図3・図5・図6は模式図です。挿画は画像生成AI（Gemini）で描いたもので、実在の作品を写したものではありません。カテランと赤瀬川原平の似顔絵も同じです。情報は2026年12月24日時点のものです。</p>
 </section>
 <div class="backs"><a class="btn ghost" href="/kiji?c=column">教養の扉へ戻る →</a></div>
 
@@ -725,65 +761,18 @@
 })();
 </script>
 <script>
-/* 写真をグレーと墨の2版刷り（網点）にする。スクロールの速さでグレーの版がずれる。写真だけ。文字や図にはかけない */
+/* ホワイトキューブの動き：表紙は近づくと作品が大きくなる。第1室の《泉》はスクロールで90度寝る */
 (function(){
-  var figs=[].slice.call(document.querySelectorAll('.silk'));
-  if(!figs.length)return;
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var PAPER='#f6f5f1',INK='#141414',YEL='#8c8a84',items=[];
-  function build(it){
-    var img=it.img,f=it.f,dpr=Math.min(2,window.devicePixelRatio||1);
-    var W=Math.round(Math.min(1100,(f.clientWidth||img.clientWidth||700)*dpr)),H=Math.round(W*img.naturalHeight/img.naturalWidth);
-    var src=document.createElement('canvas');src.width=W;src.height=H;var sx=src.getContext('2d');sx.drawImage(img,0,0,W,H);
-    var px=sx.getImageData(0,0,W,H).data,lum=new Uint8ClampedArray(W*H);
-    for(var i=0,j=0;i<px.length;i+=4,j++)lum[j]=px[i]*.299+px[i+1]*.587+px[i+2]*.114;
-    var th=(f.getAttribute('data-y')||'70,170').split(',').map(Number);
-    /* グレーの版：中間の明るさの部分を平らに塗る */
-    var yc=document.createElement('canvas');yc.width=W;yc.height=H;var yx=yc.getContext('2d'),yd=yx.createImageData(W,H),ya=yd.data;
-    for(var k=0;k<lum.length;k++){if(lum[k]>th[0]&&lum[k]<th[1]){var o=k*4;ya[o]=176;ya[o+1]=173;ya[o+2]=166;ya[o+3]=255;}}
-    yx.putImageData(yd,0,0);
-    /* 墨の版：45度の網点 */
-    var ic=document.createElement('canvas');ic.width=W;ic.height=H;var ix=ic.getContext('2d');ix.fillStyle=INK;
-    var cell=Math.max(3,Math.round(W/(+f.getAttribute('data-n')||125))),ca=Math.SQRT1_2,diag=Math.ceil(Math.hypot(W,H)/cell)+2,cx0=W/2,cy0=H/2;
-    ix.beginPath();
-    for(var u=-diag/2;u<diag/2;u++)for(var v=-diag/2;v<diag/2;v++){
-      var a=(u+.5)*cell,b=(v+.5)*cell,x=cx0+(a-b)*ca,y=cy0+(a+b)*ca;
-      if(x<-cell||y<-cell||x>W+cell||y>H+cell)continue;
-      var xi=Math.min(W-1,Math.max(0,x|0)),yi=Math.min(H-1,Math.max(0,y|0));
-      var dark=1-lum[yi*W+xi]/255,r=cell*Math.sqrt(dark/Math.PI)*1.08;
-      if(r>.35){ix.moveTo(x+r,y);ix.arc(x,y,r,0,6.2832);}
-    }
-    ix.fill();
-    it.W=W;it.H=H;it.yc=yc;it.ic=ic;it.cv.width=W;it.cv.height=H;it.u=W/700;
-    draw(it,0);f.classList.add('on');
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var cv=document.getElementById('cv'),cw=document.getElementById('cw'),rot=document.getElementById('rot'),run=false;
+  function f(){
+    if(cv&&cw){var r=cv.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,cv.offsetHeight-innerHeight)));
+      cw.style.transform='translate(-50%,-50%) translateY('+(-p*10)+'vh) scale('+(1+p*(innerWidth<700?0.95:1.4))+')';}
+    if(rot){var q=rot.getBoundingClientRect(),c=(q.top+q.height/2)/innerHeight,t=Math.min(1,Math.max(0,(0.95-c)/0.45));
+      rot.style.transform='rotate('+(-90*t)+'deg) scale('+(1-0.22*t)+')';}
+    run=false;
   }
-  function draw(it,amt){
-    if(!it.ic)return;var c=it.cx;
-    c.globalCompositeOperation='source-over';c.fillStyle=PAPER;c.fillRect(0,0,it.W,it.H);
-    var dx=(5+amt*22)*it.u,dy=(-3-amt*6)*it.u;
-    c.drawImage(it.yc,dx,dy);
-    c.globalCompositeOperation='multiply';c.drawImage(it.ic,0,0);
-    c.globalCompositeOperation='source-over';
-  }
-  figs.forEach(function(f){
-    var img=f.querySelector('img');if(!img)return;
-    var cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');img.parentNode.appendChild(cv);
-    var it={f:f,img:img,cv:cv,cx:cv.getContext('2d'),vis:false};items.push(it);
-    function ready(){try{build(it);}catch(e){}}
-    if(img.complete&&img.naturalWidth)ready();else img.addEventListener('load',ready);
-  });
-  var rw;addEventListener('resize',function(){clearTimeout(rw);rw=setTimeout(function(){items.forEach(function(it){if(it.ic&&Math.abs((it.f.clientWidth*Math.min(2,window.devicePixelRatio||1))-it.W)>80){try{build(it);}catch(e){}}});},300);});
-  if(reduce||!('IntersectionObserver' in window))return;
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){items.forEach(function(it){if(it.f===e.target)it.vis=e.isIntersecting;});});},{rootMargin:'80px 0px'});
-  items.forEach(function(it){io.observe(it.f);});
-  var lastY=window.scrollY,vel=0,amt=0,run=false;
-  function loop(){
-    var y=window.scrollY,dy=Math.abs(y-lastY);lastY=y;
-    vel=vel*.8+dy*.2;var target=Math.min(1,vel/40);amt+=(target-amt)*.25;
-    var any=false;items.forEach(function(it){if(it.vis){any=true;draw(it,amt);}});
-    if(any&&(vel>.2||amt>.01)){requestAnimationFrame(loop);}else{run=false;items.forEach(function(it){if(it.vis)draw(it,0);});}
-  }
-  addEventListener('scroll',function(){if(!run){run=true;requestAnimationFrame(loop);}},{passive:true});
+  addEventListener('scroll',function(){if(!run){run=true;requestAnimationFrame(f)}},{passive:true});f();
 })();
 </script>
 <script src="/next.js?v=c89jk" defer></script>

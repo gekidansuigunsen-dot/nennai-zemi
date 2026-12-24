@@ -98,7 +98,8 @@
   "hokkaigakuen": {"cap": "豊平キャンパス", "by": "Pusf.smbd", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Hokkai_Gakuen_campus_November_2025.jpg", "pos": "60% 50%"},
   "fukuoka": {"cap": "七隈キャンパス", "by": "Pgm800", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:%E7%A6%8F%E5%B2%A1%E5%A4%A7%E5%AD%A6%E4%BA%BA%E5%B7%A5%E8%8A%9D%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E5%A0%B4.jpg", "pos": "50% 60%"},
   "tmu": {"cap": "南大沢キャンパス 光の塔", "by": "Mytho88", "lic": "CC BY-SA 2.5", "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Metropolitan_University_01.jpg", "pos": "50% 50%"},
-  "aichipu": {"cap": "守山キャンパス", "by": "Tomio344456", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Distant_View_of_Aichi_Prefectural_University_Moriyama_Campus%2C_Togoku_Kamishidami_Moriyama_Ward_Nagoya_2022.jpg", "pos": "50% 50%"}
+  "aichipu": {"cap": "守山キャンパス", "by": "Tomio344456", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Distant_View_of_Aichi_Prefectural_University_Moriyama_Campus%2C_Togoku_Kamishidami_Moriyama_Ward_Nagoya_2022.jpg", "pos": "50% 50%"},
+  "obirin": {"cap": "町田キャンパス", "by": "machiro", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:J.F.OberlinUniversity.jpg", "pos": "50% 50%"}
  },
  "pages": {
   "aichi-edu-sougou": "aichi-edu",
@@ -188,6 +189,12 @@
   "meijo-koubo": "meijo",
   "momoyama-sougou": "momoyama",
   "musashi-media": "musashi",
+  "musashino-bun-global": "musashino-ariake",
+  "musashino-hou-keizai": "musashino-ariake",
+  "musashino-iryo": "musashino-ariake",
+  "musashino-keiei": "musashino-ariake",
+  "musashino-ningen": "musashino-ariake",
+  "musashino-rikei": "musashino-ariake",
   "musashino-sougou": "musashino-ariake",
   "nagoya-suisen": "nagoya",
   "nanzan-sougou": "nanzan",
@@ -198,6 +205,7 @@
   "nihon-sougou": "nihon-ekoda",
   "nihon-sports": "nihon-sangenjaya",
   "nodai-sougou": "nodai",
+  "obirin-sougou": "obirin",
   "ochanomizu-sougou": "ochanomizu",
   "okayama-suisen": "okayama",
   "omu-suisen": "omu",

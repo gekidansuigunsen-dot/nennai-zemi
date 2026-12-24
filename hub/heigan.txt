@@ -229,6 +229,7 @@ AO Ⅲ期 | 併
 @teikyo-sougou 併 | 医学部の公募制などを除く
 @tmu-suisen 専
 @todai-suisen 専
+@hitotsubashi-suisen 専 | 一橋の一般選抜（前期・後期）には別に出せます
 @tohoku-ao 専
 @tohoku-gakuin-sougou 専
 @tokai-suisen 一

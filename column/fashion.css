@@ -1,0 +1,231 @@
+/* 教養の扉「ファッションってなに？」
+   ルックブックの組み：まっ白な紙に、筆と墨のファッション画を大きく立たせる。
+   色は墨・ボルドー・パウダーブルーの3つだけで、挿絵の色とそろえる。色の面、箱、影、角丸は使わない。
+   ブランド名は欧文のディドネ体（Bodoni Moda）で大きく組み、挿絵を上に重ねる（挿絵の白地は multiply で消える）。 */
+:root{
+  --paper:#fff;--ink:#0c0c0c;--sub:#5d5d5d;--rule:#d9d9d9;
+  --bo:#7b1431;--po:#a9c4dd;
+  --jp:"Noto Sans JP",system-ui,sans-serif;
+  --mi:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --di:"Bodoni Moda","Didot","Bodoni MT",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;color:var(--ink);font-family:var(--jp);font-size:16px;line-height:1.95;-webkit-text-size-adjust:100%}
+.page{background:var(--paper);max-width:1060px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+p{margin:0}
+strong{font-weight:700}
+h1,h2,h3{font-family:var(--mi);font-feature-settings:"palt" 1;margin:0;font-weight:900}
+.progress{position:fixed;left:0;top:0;height:2px;width:0;z-index:50;background:var(--bo)}
+.art img{mix-blend-mode:multiply}
+
+/* 表紙：年代順の行列 */
+.cover{padding:30px 0 58px;overflow:hidden}
+.kicker{margin:0 22px;font:500 13px/1 var(--jp);letter-spacing:.08em}
+.cover h1{margin:18px 20px 0;font-size:clamp(43px,13.4vw,118px);line-height:1.08;letter-spacing:-.045em}
+.cover h1 span{display:block}
+.cover .sub{margin:14px 22px 0;font:600 16px/1.6 var(--mi);font-feature-settings:"palt" 1}
+.cover .sub span{display:inline-block}
+.run{display:flex;justify-content:center;align-items:flex-end;margin:22px -40px 0;border-bottom:1px solid var(--ink)}
+.run figure{margin:0;position:relative;flex:none}
+.run img{height:min(53.5vw,226px);width:auto;max-width:none;mix-blend-mode:multiply}
+.run figcaption{position:absolute;left:50%;top:calc(100% + 9px);transform:translateX(-50%);white-space:nowrap;text-align:center;font-size:10.5px;line-height:1.35;color:var(--sub)}
+.run figcaption b{display:block;font:500 18px/1.1 var(--di);color:var(--ink)}
+.run .w-jil,.run .w-yohji,.run .w-chanel{display:none}
+.run .w-dior{margin-right:-20px}.run .w-cdg{margin-right:-24px}.run .w-issey{margin-right:-10px}
+.byline{display:flex;flex-wrap:wrap;gap:0 14px;margin:0 22px;font-size:12px;color:var(--sub)}
+.byline b{color:var(--ink);font-weight:700}
+
+/* 書き出し */
+.open{padding:26px 22px 0}
+.open .art{float:right;width:27%;margin:6px -6px 4px 14px}
+.open p{margin:0 0 1.15em}
+.open .dek{font:700 21px/1.65 var(--mi);font-feature-settings:"palt" 1}
+.open .meta{font-size:13px;color:var(--sub);clear:both}
+
+/* 目次：ブランド名だけを並べる */
+.names{margin:26px 0 0;padding:24px 20px 28px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+.names a{text-decoration:none;display:inline-block;padding:3px 0}
+.names span{display:block;font:400 clamp(29px,8.3vw,58px)/1.05 var(--di);letter-spacing:-.025em}
+.names small{display:block;font-size:11px;line-height:1.5;color:var(--sub)}
+.names .oth{flex-basis:100%;border-top:1px solid var(--rule);margin-top:4px;padding-top:10px}
+.names .oth+.oth{margin-top:0}
+.names .oth small{font:700 16px/1.6 var(--mi);color:var(--ink)}
+@media (hover:hover){.names a:hover span,.names a:hover small{color:var(--bo)}}
+
+/* 章の始まり */
+.ch{padding:96px 22px 0}
+.ch h2{font-size:clamp(30px,8.6vw,60px);line-height:1.25;letter-spacing:-.03em;text-wrap:balance;word-break:auto-phrase}
+.ch p{margin-top:18px;max-width:38em}
+
+/* ブランド */
+.br{padding:74px 22px 0;position:relative}
+.br header{position:relative}
+.br .en{font:400 min(18.5vw,176px)/.86 var(--di);letter-spacing:-.045em;color:var(--bo);margin-left:-.03em}
+.b-vuitton .en,.b-prada .en,.b-chanel .en,.b-jil .en,.b-uniqlo .en{color:var(--ink)}
+.b-miyake .en,.b-hermes .en,.b-shein .en{color:var(--po)}
+.br h3{margin-top:14px;font-size:25px;line-height:1.42;letter-spacing:-.02em;text-wrap:balance;word-break:auto-phrase}
+.br h3 small{display:block;font:500 13px/1.6 var(--jp);letter-spacing:.02em;color:var(--sub)}
+.br .art{margin:18px 0 6px}
+.br .art img{margin:0 auto;max-height:560px;width:auto}
+.br .tx p{margin:0 0 1.15em}
+.idc{display:grid;grid-template-columns:96px 1fr;gap:0 16px;margin:10px 0 24px;padding:14px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);align-items:start}
+.idc>dl:only-child{grid-column:1/-1}
+.who{margin:0}
+.who img,.who .blank{display:block;width:96px;height:96px;object-fit:cover}
+.who .blank{position:relative;background:#fff;border:1px solid var(--rule)}
+.who .blank u{position:absolute;width:11px;height:2px;background:var(--ink)}
+.who .blank u:nth-child(1){left:14px;top:18px;transform:rotate(-40deg)}
+.who .blank u:nth-child(2){right:14px;top:18px;transform:rotate(38deg)}
+.who .blank u:nth-child(3){left:14px;bottom:18px;transform:rotate(42deg)}
+.who .blank u:nth-child(4){right:14px;bottom:18px;transform:rotate(-37deg)}
+.who figcaption{margin-top:5px;font-size:10.5px;line-height:1.45;color:var(--sub)}
+.idc dl{margin:0;font-size:13.5px;line-height:1.65}
+.idc dl div+div{margin-top:7px}
+.idc dt{font-size:11.5px;color:var(--bo);font-weight:700;line-height:1.5}
+.idc dd{margin:0}
+.ph{margin:14px 0 0}
+.ph.wide{margin-left:-22px;margin-right:-22px}
+.ph.wide figcaption{margin-left:22px;margin-right:22px}
+.ph.wide img{width:100%}
+.ph.nar{width:74%;margin-left:auto}
+.ph figcaption{margin-top:7px;font-size:12px;line-height:1.65;color:var(--sub)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:14px}
+.duo .ph{margin:0}.duo img{width:100%;aspect-ratio:3/4.4;object-fit:cover;object-position:50% 20%}
+/* 人物が歩いてくるブランドは、名前に少し重ねる */
+.b-chanel .art,.b-dior .art,.b-yohji .art,.b-abloh .art,.b-jil .art{margin-top:-6px}
+/* マルジェラ：足あとが紙のはしから出ていく */
+.b-margiela .art{margin-left:-22px}
+.b-margiela .art img{margin:0;max-height:none;width:88%}
+
+/* 3社の比較 */
+.cmp{padding:70px 22px 0}
+.cmp h3{font-size:25px;line-height:1.45;letter-spacing:-.02em}
+.cmp p{margin-top:12px;max-width:40em}
+.rails{margin:26px 0 24px}
+.rl{padding:0 0 20px}
+.rl p{margin:0;display:flex;justify-content:space-between;align-items:baseline;font-size:14px;max-width:none}
+.rl b{font-weight:700}
+.rl i{font:400 40px/1 var(--di);font-style:normal;margin-right:3px}
+.bar{display:flex;border-top:3px solid var(--ink);margin-top:4px}
+.bar svg{width:8.7%;max-width:58px;margin-top:-4px;margin-right:.35%}
+.tb{margin-top:34px}
+.tb table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6;table-layout:fixed}
+.tb th,.tb td{text-align:left;vertical-align:top;padding:10px 8px 10px 0;border-bottom:1px solid var(--rule);font-weight:400}
+.tb thead th{font:700 15px/1.4 var(--mi);border-bottom:1px solid var(--ink)}
+.tb tbody th{font-size:11.5px;color:var(--bo);font-weight:700}
+.tb th:first-child{width:19%}
+
+/* 持ち主 */
+.own{list-style:none;margin:28px 22px 0;padding:0;border-top:1px solid var(--ink)}
+.own li{padding:16px 0 18px;border-bottom:1px solid var(--rule)}
+.own .g{font-weight:700;font-size:14px;line-height:1.5}
+.own .g small{font-weight:400;font-size:12px;color:var(--sub);margin-left:8px}
+.own .n{font:400 clamp(27px,7.6vw,50px)/1.12 var(--di);letter-spacing:-.03em;margin:5px 0 7px}
+.own .d{font-size:13.5px;line-height:1.75;color:#333}
+.ot{padding:26px 22px 0}
+.ot>p{margin:0 0 1.15em;max-width:40em}
+.ot .ph{margin:4px 0 24px}
+.pile{margin:26px 0 0}
+.pile img{width:100%}
+
+/* クイズ */
+.quiz{padding:96px 22px 0}
+.quiz h2,.final h2,.bks h2{font-size:clamp(28px,7.8vw,46px);line-height:1.3;letter-spacing:-.03em}
+.quiz>p{margin-top:10px}
+.quiz ol{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:30px}
+.quiz li{display:grid;grid-template-columns:38% 1fr;gap:0 16px;align-items:start}
+.quiz img{width:100%}
+.quiz li p{font-size:14.5px;line-height:1.7;font-weight:700}
+.quiz .op{display:grid;margin-top:8px}
+.quiz button{appearance:none;background:none;border:0;border-top:1px solid var(--rule);text-align:left;font:500 14.5px/1.4 var(--jp);color:var(--ink);padding:12px 0;min-height:44px;cursor:pointer;border-radius:0}
+.quiz button.ok{color:var(--bo);font-weight:700}
+.quiz button.ng{text-decoration:line-through;color:#777}
+.quiz li:not(.dn) button:active{color:var(--bo)}
+.quiz li .an{font-weight:400;font-size:13.5px;margin-top:8px;border-top:1px solid var(--ink);padding-top:9px}
+.quiz .sc{font:700 18px/1.7 var(--mi);min-height:1.7em;margin-top:18px}
+
+.final{padding:84px 22px 0}
+.final ol{margin:22px 0 0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.final li{padding:16px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.final li b{display:block;font:700 19px/1.55 var(--mi);font-feature-settings:"palt" 1;margin-bottom:4px}
+.final>p{margin-top:20px;max-width:40em}
+.bks{padding:76px 22px 0}
+.books{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:24px}
+.books li{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:start}
+.books b{display:block;font-size:15.5px;line-height:1.5}
+.books small{font-size:12px;color:var(--sub)}
+.books p{font-size:14px;line-height:1.8;margin-top:4px}
+.amz{font-size:13.5px;font-weight:700}
+
+.cta{margin:70px 22px 0;padding:26px 0 0;border-top:1px solid var(--ink)}
+.cta h2{font-size:23px;line-height:1.45}
+.cta p{font-size:14.5px;margin:8px 0 16px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:12px 18px}
+.btn.line{background:#06c755;color:#fff}
+.btn.ghost{border:1px solid var(--ink)}
+.sources{padding:46px 22px 10px;font-size:12px;line-height:1.75;color:#444}
+.sources h2{font-size:17px;margin:0 0 10px}
+.sources ol{padding-left:1.5em;margin:0}
+.sources li{margin:6px 0;overflow-wrap:anywhere}
+.sources p{margin-top:12px}
+.backs{padding:18px 22px}
+footer.end{padding:34px 22px 40px;font-size:12.5px;line-height:1.9;border-top:1px solid var(--rule)}
+footer.end b{display:block;font-size:14px}
+.nzw{margin-left:22px;margin-right:22px;margin-top:56px}
+
+@media (min-width:760px){
+  .kicker,.cover .sub,.byline{margin-left:56px;margin-right:56px}
+  .cover{padding-top:44px}
+  .cover h1{margin:22px 50px 0;font-size:min(12.6vw,132px)}
+  .cover .sub{font-size:21px;margin-top:20px}
+  .run{margin:30px 0 0;padding:0 20px;justify-content:space-between}
+  .run .w-jil,.run .w-yohji,.run .w-chanel{display:block}
+  .run img{height:min(26.5vw,294px)}
+  .run figure{margin:0!important}
+  .run figcaption{font-size:12px}.run figcaption b{font-size:23px}
+  .cover{padding-bottom:66px}
+  .open{padding:46px 56px 0;display:grid;grid-template-columns:240px 1fr;gap:0 56px;align-items:start}
+  .open .art{float:none;width:auto;margin:0}.open .art img{max-height:640px;width:auto;margin:0 auto}
+  .open .dek{font-size:27px}
+  .names{padding:34px 54px 40px;margin-top:46px;gap:10px 34px}
+  .names .oth{flex-basis:auto;border-top:0;margin-top:8px}.names .brk{flex-basis:100%;height:0}
+  .ch{padding:140px 56px 0}
+  .ch p{margin-top:24px;font-size:17px}
+  .br{padding:110px 56px 0;display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px}
+  .br header{grid-column:1/-1;grid-row:1}
+  .br h3{font-size:34px;margin-top:22px}
+  .br h3 small{font-size:14px}
+  .br .art{grid-row:2;margin:34px 0 0!important;align-self:start}
+  .br .art img{max-height:760px}
+  .br .tx{grid-row:2;margin-top:34px}
+  .br.r .art{grid-column:8/-1}.br.r .tx{grid-column:1/8;margin-right:24px}
+  .br.l .art{grid-column:1/6}.br.l .tx{grid-column:6/-1;margin-left:24px}
+  /* 人物は見出しの高さまで立ち上がる */
+  .br.r.b-chanel header,.br.r.b-yohji header,.br.r.b-abloh header,.br.r.b-miyake header{padding-right:30%}
+  .b-chanel .art,.b-yohji .art,.b-abloh .art,.b-miyake .art{grid-row:1/3;margin-top:70px!important}
+  .b-margiela .art{grid-column:1/7;margin-left:-56px!important}.b-margiela .art img{width:100%}
+  .b-margiela .tx{grid-column:7/-1}
+  .br>.ph,.br>.duo{grid-column:1/-1;margin-top:40px}
+  .br>.ph.wide{margin-left:-56px;margin-right:-56px}.br>.ph.wide figcaption{margin-left:56px}
+  .br>.ph.nar{grid-column:4/-1;width:auto;display:grid;grid-template-columns:1fr 200px;gap:0 20px;align-items:end}
+  .br>.duo{grid-column:1/-1;gap:0 24px;max-width:760px}
+  .idc{grid-template-columns:128px 1fr;gap:0 22px}
+  .who img,.who .blank{width:128px;height:128px}
+  .idc dl{font-size:14.5px}
+  .cmp,.quiz{padding:110px 56px 0}
+  .cmp h3{font-size:36px}
+  .tb table{font-size:14.5px}
+  .rl i{font-size:58px}
+  .own{margin:36px 56px 0}
+  .own li{display:grid;grid-template-columns:150px 1fr;gap:0 24px}.own .g small{display:block;margin:0}.own .n{margin-top:0}.own .d{grid-column:2}
+  .ot{padding:36px 56px 0 230px}
+  .quiz ol{grid-template-columns:1fr 1fr;gap:44px 34px}
+  .final,.bks{padding:110px 56px 0}
+  .books{grid-template-columns:repeat(3,1fr);gap:26px}
+  .cta{margin:90px 56px 0}
+  .sources{padding:56px 56px 10px}.backs,footer.end{padding-left:56px;padding-right:56px}
+  .nzw{margin-left:auto;margin-right:auto;margin-top:80px}
+}

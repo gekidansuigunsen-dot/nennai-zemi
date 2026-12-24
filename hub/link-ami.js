@@ -103,7 +103,8 @@ const A1 = '<a href="(?:https://nennainyushi\\.com)?/(?!/)[^"]*"[^>]*>(?:(?!</a>
 const GRP = new RegExp('→\\s*(' + A1 + '(?:[\\s・、／]*' + A1 + ')*)', 'g');
 function arrows(s) {
   return s.replace(/<(p|li)\b([^>]*)>((?:(?!<\/?(?:p|li|ul|ol|table|div|section|dl)\b)[\s\S])*?)<\/\1>/g, (all, tag, attr, h) => {
-    if (!h.includes('→') || /\bclass="(?:l|crumb|nz)/.test(attr)) return all;
+    // id のある段落は、道具のプログラムが中身を書きかえる場所なので触らない
+    if (!h.includes('→') || /\bclass="(?:l|crumb|nz)|\bid=/.test(attr)) return all;
     let rest = '', i = 0, m; const cards = [];
     GRP.lastIndex = 0;
     while ((m = GRP.exec(h))) {

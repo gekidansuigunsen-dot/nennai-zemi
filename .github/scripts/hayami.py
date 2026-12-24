@@ -89,6 +89,15 @@ def alt(h):
     return text(m.group(1)) if m else ''
 
 
+def exc(h):
+    """評定が「なし」のタイルのひとことに、一部だけの条件が書いてあれば、その一文"""
+    for x in re.findall(r'<li class="[^"]*">.*?</li>', h, re.S):
+        m = re.search(r'<p class="el-v">なし</p><p class="el-n">(例外は[^<。]*|[^<。]*だけ[^<。]*\d\.\d[^<。]*)', x)
+        if '>評定平均<' in x and m:
+            return text(m.group(1))
+    return ''
+
+
 def toc_id(h, words):
     toc = re.search(r'<nav class="toc".*?</nav>', h, re.S).group(0)
     for w in words:
@@ -123,10 +132,13 @@ def block(slug, h, R, N):
         diff = [x for x in hy[1:] if x[1] != v]
         groups = len(re.findall('class="el-g"', re.search(r'<!--el-->.*?<!--/el-->', h, re.S).group(0)))
         name = '' if groups < 2 else 'どの方式も' if not diff and len(hy) == groups else g
+        ex = '' if diff else exc(h)
+        if ex and name:
+            name = 'ほとんどの方式'
         if len(v) > 24:
             v = v.split('（')[0]
         rows.append(row('#elig', '評定', '', big(v) + (' <i>%s</i>' % e(name) if name else ''),
-                        '%s %s' % (e(diff[0][0]), e(diff[0][1])) + (' ほか' if len(diff) > 1 else '') if diff else e(alt(h))))
+                        '%s %s' % (e(diff[0][0]), e(diff[0][1])) + (' ほか' if len(diff) > 1 else '') if diff else e(ex or alt(h))))
     n = N.get(slug)
     if n:
         # 出願の日があって、いちばん早く始まる方式を先に

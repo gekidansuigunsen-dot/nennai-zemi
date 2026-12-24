@@ -3962,7 +3962,7 @@ ${SHELF('あわせて読む', ['/henko-2028', '/daigaku/kobe-suisen', '/kokurits
    数字は全部 hub/jittai.json から出す（python3 .github/scripts/jittai.py で作り直す）。毎年この URL のまま更新する。 */
 {
   const J = JSON.parse(fs.readFileSync(path.join(__dirname, 'jittai.json'), 'utf8'));
-  const YEAR = '2027', DATE = '2026-12-23', AT = '2026年12月';
+  const YEAR = '2027', DATE = '2026-12-23', MOD = '2026-12-24', AT = '2026年12月';
   const pc = ([n, of]) => Math.round(n / of * 100) + '%';
   const num = n => n.toLocaleString('en-US');
   // 列が短い表なので、スマホでも縦に積まずに3列のまま見せる
@@ -3991,7 +3991,7 @@ ${SHELF('あわせて読む', ['/henko-2028', '/daigaku/kobe-suisen', '/kokurits
   PAGE4({ url: '/jittai', H: `${NAME_}｜評定・共通テスト・併願・倍率を${ALL.univ}大学で数えた`, card: NAME_, crumb: '年内入試の実態調査',
     desc: `総合型選抜・学校推薦型選抜を${ALL.univ}大学（国公立${ALL.pub}・私立${ALL.pri}）で数えた独自調査。評定の条件がない入試がある大学は${pc([H1.n, H1.of])}、共通テストなしで受けられる国公立は${KT.of}大学中${KT.n}大学、倍率の中央値は${BR.med}倍。`,
     kicker: '独自調査', sub: `${ALL.univ}大学の要項を読んで、数えた。`, theme: '#4b3bd6', colors: ['#6a4dff', '#ff8f73', '#4fc3ff', '#ffd9a8'],
-    date: DATE, yr: `${YEAR}年度入試・${AT}時点`, mext: false, og: '/og/share/jittai.jpg',
+    date: DATE, mod: MOD, yr: `${YEAR}年度入試・${AT}時点`, mext: false, og: '/og/share/jittai.jpg',
     about: ['総合型選抜', '学校推薦型選抜', '入学者選抜', '倍率'],
     lead: `「総合型は評定がないと無理」「国公立は共通テストがいる」。よく聞く話は、どこまで本当なのか。このサイトの大学別ページで調べた<b>${ALL.univ}大学（国公立${ALL.pub}・私立${ALL.pri}）</b>の総合型選抜・学校推薦型選抜を、ひとつずつ数えました。評定の条件なしで出せる入試があるのは<mark>${H1.of}大学中${H1.n}大学（${pc([H1.n, H1.of])}）</mark>、倍率の真ん中の値は<mark>${BR.med}倍</mark>でした。`,
     sum: [
@@ -4068,7 +4068,7 @@ ${BIG(NH.up, '入試', `前の年と比べられた${NH.n}の入試・学科の�
 <li><b>数え方</b>：学部ごとにページが分かれている大学も、1大学として数えました。条件に合う入試が大学の中にひとつでもあれば「ある」としています。</li>
 <li><b>わからない大学</b>：要項で確かめられなかった大学は、その項目の分母から外しました。項目ごとに分母が違うのは、このためです。</li>
 <li><b>「少なくとも」</b>：載っていない大学に「ない」とは言えません。まだ確かめていない学部や方式があるからです。</li>
-<li><b>倍率</b>：多くは2026年度入試の結果で、一部は2027年度入試です。志願者÷合格者と、受験者÷合格者の両方が混ざっています（大学が公表している人数に合わせたため）。</li>
+<li><b>倍率</b>：多くは2026年度入試の結果で、一部は2027年度入試です。志願者÷合格者と、受験者÷合格者の両方が混ざっています（大学が公表している人数に合わせたため）。1人が何回も出せる公募推薦では、のべ人数の倍率です。募集人員に対する倍率しか出していない大学は、数えていません。</li>
 </ul>
 <p>間違いを見つけたら、<a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">LINE</a>で教えてください。確かめて直します。</p>
 </section>
@@ -4083,7 +4083,7 @@ ${SHELF('あわせて読む', ['/nanido', '/bairitsu', '/hyotei-nashi', '/heigan
     src: [], note: '' });
   // 出典は大学別ページに1校ずつある。ここには共通の決まり（文科省の実施要項）だけを置く
   out['jittai.html'] = out['jittai.html'].replace(/<section class="srcs"[\s\S]*?<\/section>/, SRCS([], `それぞれの大学の募集要項・入試結果へのリンクは、大学別ページのいちばん下にあります。このページの数字は、その内容をこのサイトが数えたものです（${AT}時点）。大学の公式の集計ではありません。出願の前には、必ずその年度の募集要項を確認してください。`))
-    .replace('"@graph":[', '"@graph":[' + JSON.stringify({ '@type': 'Dataset', '@id': URL_ + '#data', name: NAME_, description: `総合型選抜・学校推薦型選抜の評定の条件、共通テストの有無、併願、英語の検定、選考方法、倍率を、国公立${ALL.pub}・私立${ALL.pri}の計${ALL.univ}大学の公式資料から数えた調査。${AT}時点。`, url: URL_, inLanguage: 'ja', creator: AUTHOR, publisher: PUB, datePublished: DATE, dateModified: DATE, isAccessibleForFree: true, spatialCoverage: '日本', variableMeasured: ['評定平均の条件がない入試がある大学の数', '共通テストなしで受けられる入試がある国公立大学の数', '他大学と併願できる入試がある大学の数', '英語の検定の基準', '面接・小論文の有無', '倍率の中央値', '倍率の前年比較'] }) + ',');
+    .replace('"@graph":[', '"@graph":[' + JSON.stringify({ '@type': 'Dataset', '@id': URL_ + '#data', name: NAME_, description: `総合型選抜・学校推薦型選抜の評定の条件、共通テストの有無、併願、英語の検定、選考方法、倍率を、国公立${ALL.pub}・私立${ALL.pri}の計${ALL.univ}大学の公式資料から数えた調査。${AT}時点。`, url: URL_, inLanguage: 'ja', creator: AUTHOR, publisher: PUB, datePublished: DATE, dateModified: MOD, isAccessibleForFree: true, spatialCoverage: '日本', variableMeasured: ['評定平均の条件がない入試がある大学の数', '共通テストなしで受けられる入試がある国公立大学の数', '他大学と併願できる入試がある大学の数', '英語の検定の基準', '面接・小論文の有無', '倍率の中央値', '倍率の前年比較'] }) + ',');
 }
 
 /* ================= 総合型選抜・学校推薦型選抜の難易度ランキング（2026-12-24）： /nanido =================

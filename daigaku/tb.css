@@ -8,7 +8,6 @@
 .tbp-ph.b{transform:rotate(4deg)}
 .tbp-ph .scr{display:block;height:100%;overflow:hidden;border-radius:23px;background:#fff}
 .tbp-ph.a .scr{background:var(--tb,#fff)}
-.tbp-ph .scr img{display:block;width:100%;height:auto}
-.tbp-ph.a .scr img{margin-top:26%}
-.tbp-ph.b .scr img{margin-top:16%}
+/* 画像は画面と同じ縦長（600×1320）で作ってあるので、余白なしで画面いっぱいに出す */
+.tbp-ph .scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .tbp figcaption{font-size:.8rem;line-height:1.9;color:var(--ink-2,#4a4f5c)}

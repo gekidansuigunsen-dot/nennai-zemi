@@ -45,7 +45,7 @@
     rows.forEach(function (li) { li.hidden = on.indexOf(li) < 0 || !!(f && f.hit.indexOf(li) < 0); });
     list.classList.toggle('fd', !!f);
     more.hidden = !!f || list.classList.contains('all') || on.length <= FIRST;
-    clr.hidden = !q; res.innerHTML = !on.length ? '私立の推薦は、まだ入っていません。学校推薦型選抜は、国公立の難関から入れています。' : f ? say(f, on.filter(function (li) { return !li.hidden; }), on.length) : '';
+    clr.hidden = !q; res.innerHTML = !on.length ? 'この組み合わせに当てはまる入試は、まだ入っていません。' : f ? say(f, on.filter(function (li) { return !li.hidden; }), on.length) : '';
   }
   function say(f, show, all) {
     var out = f.us.filter(function (u) { return !rows.some(function (li) { return univ(li) === u[0]; }); });

@@ -51,7 +51,7 @@
     var h = '';
     if (show.length) h = (f.us.length === 1 ? esc(f.us[0][0]) : '「' + esc(q) + '」') + 'は<b>' + show.length + '</b>件。いちばん上は' + all + '件中<b>' + show[0].querySelector('.rk b').textContent + '</b>位です。';
     else if (f.hit.length) h = 'この絞り込みの中にはありません。「すべて」に戻すと出ます。';
-    if (out.length && out.length <= 4) h += (h ? '<br>' : '') + out.map(function (u) { return '<a href="/daigaku/' + u[1] + '">' + esc(u[0]) + '</a>'; }).join('・') + 'は、学部ごとの人数か出願条件を確かめきれず、まだ順位をつけていません。倍率や条件は大学のページで見られます。';
+    if (out.length && out.length <= 4) h += (h ? '<br>' : '') + out.map(function (u) { return '<a href="/daigaku/' + u[1] + '">' + esc(u[0]) + '</a>'; }).join('・') + 'は、このランキングに入っていません。総合型選抜のうち、人数と出願条件を公式の資料で確かめられた入試だけを並べています。倍率や条件は大学のページで見られます。';
     return h || '「' + esc(q) + '」は見つかりませんでした。大学の正式な名前か、ひらがなでも試してください。';
   }
   function group(id, attr, set) {

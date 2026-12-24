@@ -45,9 +45,9 @@ for n, line in enumerate(open(os.path.join(ROOT, 'hub/nanido.txt'), encoding='ut
     line = line.strip()
     if not line or line.startswith('#'): continue
     f = line.split('|')
-    if len(f) != 14: sys.exit(f'nanido.txt {n}行目: 項目が14個ではない: {line}')
-    univ, name, sk, slug, gun, a, b, kind, year, h, e, j, s, note = f
-    if sk not in ('総', '推') or kind not in ('志', '受', '入'): sys.exit(f'nanido.txt {n}行目: 区分が違う: {line}')
+    if len(f) != 15: sys.exit(f'nanido.txt {n}行目: 項目が15個ではない: {line}')
+    univ, name, sk, bunri, slug, gun, a, b, kind, year, h, e, j, s, note = f
+    if bunri not in ('文', '理', '両') or sk not in ('総', '推') or kind not in ('志', '受', '入'): sys.exit(f'nanido.txt {n}行目: 区分が違う: {line}')
     years = list(zip([int(x) for x in a.split('+')], [int(x) for x in b.split('+')], strict=True))  # 3年分を足した入試は「9+12+10」
     a, b = sum(x for x, _ in years), sum(y for _, y in years)
     if (univ, name, sk) in seen: errors.append(f'{n}: 同じ入試が2つある {univ} {name}')
@@ -66,7 +66,7 @@ for n, line in enumerate(open(os.path.join(ROOT, 'hub/nanido.txt'), encoding='ut
     joken = min(JOKEN_MAX, hyotei(h) + eigo(e) + JISSEKI[j.replace('Q', '') or '-'] + ('Q' in j) * GENTEI)
     pt = {'bairitsu': min(BAIRITSU_MAX, BAIRITSU_MAX * math.log10(a / b) / math.log10(BAIRITSU_CAP)),
           'joken': joken, 'senko': min(SENKO_MAX, sum(SENKO[c] for c in s)), 'gun': GUN[gun]}
-    rows.append({'u': univ, 'n': name, 't': sk, 's': slug, 'a': a, 'b': b, 'kind': kind, 'y': year.replace('-', '〜'), 'r': bairitsu(a, b), 'x': note,
+    rows.append({'u': univ, 'n': name, 't': sk, 'f': bunri, 's': slug, 'a': a, 'b': b, 'kind': kind, 'y': year.replace('-', '〜'), 'r': bairitsu(a, b), 'x': note,
                  'p': {k: round(v, 1) for k, v in pt.items()}, 'total': round(sum(pt.values()), 1)})
 if errors: sys.exit('\n'.join(errors))
 rows.sort(key=lambda r: (-r['total'], -r['a'] / r['b'], r['u'], r['n']))

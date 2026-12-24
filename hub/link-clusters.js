@@ -41,7 +41,7 @@ NAME['/ochitara'] = '総合型選抜に落ちたら、次にやること';
 NAME['/nittei'] = '志望校の出願カレンダー';
 NAME['/heigan-plan'] = '併願プランメーカー';
 NAME['/madamaniau'] = '総合型選抜・推薦は、まだ間に合う？';
-NAME['/nanido'] = '総合型選抜の難易度ランキング';
+NAME['/nanido'] = '総合型選抜・推薦の難易度ランキング';
 NAME['/jittai'] = '年内入試の実態調査 2027';
 NAME['/henko-2028'] = '2028年度入試の変更点まとめ';
 NAME['/toyo-2028'] = '東洋大の基礎学力テスト型は2028年度から廃止';
@@ -89,13 +89,17 @@ const GKP = fs.existsSync(path.join(__dirname, 'gakubu-pages.json')) ? JSON.pars
 for (const [u, t] of GKP) NAME[u] = t;
 const title = p => NAME[p] || (by[p] && by[p].t) || p;
 
+// 題名の表は hub/link-ami.js（章の終わりのリンク）も使う。読み込まれただけのときは、ここで終わる
+module.exports = { title, GKP };
+if (require.main !== module) return;
+
 // クラスター：柱、記事、パンくずの親（[名前, URL]）
 const CL = [
   { pil: 'shibou', label: '志望理由書', pages: ['/giho/syllabus', '/giho/ronbun', '/column/kaibou', '/column/gutai-chusho', '/column/ai'], crumb: ['志望理由書の極意', '/gokui/shibou'] },
   { pil: 'sogo', label: '総合型選抜の準備', pages: ['/calendar', '/nittei', '/heigan-plan', '/giho/hyotei', '/hyotei-keisan', '/eigo-shikaku', '/joken/', '/hyotei-nashi', '/heigan', '/eiken', '/ryoho', '/jisseki-nashi', '/jisseki-sheet', '/kou2-jisseki', '/shakaijin', '/bairitsu', '/nanido', '/jittai', '/ukariyasui', '/ochitara', '/madamaniau', '/merit-demerit', '/katsudo-hokokusho', '/entry-sheet', '/happyo', '/henko-2028', '/toyo-2028', '/kobe-shi-2028', '/shiboko', '/shutsugan', '/opencampus', '/admission-policy', '/sports-suisen', '/column/oya', '/column/juku', '/column/beikoku-ao'], crumb: ['総合型選抜とは', '/sogo'] },
   { pil: 'sogo', label: '面接・話す力', pages: ['/gokui/presentation', '/giho/gd', '/giho/kincho', '/giho/presentation', '/giho/interview'] },
   { pil: 'sogo', label: '小論文・考える力', pages: ['/shoronbun-kakomon', '/shoronbun-odai', '/giho/benkyo', '/giho/logic', '/giho/dokusho', '/giho/fukugan'] },
-  { pil: 'sogo', label: '教養の扉', pages: ['/column/kenchikuka', '/column/singularity', '/column/doping', '/column/handotai', '/column/doubutsu', '/column/seiyo', '/column/kpop', '/column/sumaho', '/column/sf', '/column/shigoto', '/column/art', '/column/russia', '/jiji/senkyo', '/column/hattatsu', '/column/libertarian', '/column/hiphop', '/column/kodo', '/column/atarashii'], crumb: ['教養の扉', '/kiji?c=column'] },
+  { pil: 'sogo', label: '教養の扉', pages: ['/column/fashion', '/column/kenchikuka', '/column/singularity', '/column/handotai', '/column/doubutsu', '/column/seiyo', '/column/kpop', '/column/sumaho', '/column/sf', '/column/shigoto', '/column/art', '/column/russia', '/jiji/senkyo', '/column/hattatsu', '/column/libertarian', '/column/hiphop', '/column/kodo', '/column/atarashii'], crumb: ['教養の扉', '/kiji?c=column'] },
   { pil: 'jiji', label: '時事', pages: ['/jiji/ai', '/jiji/kodomo', '/jiji/jinko', '/jiji/gender', '/jiji/kiko', '/jiji/sensou'], more: ['/kw/'] },
   { pil: 'gakubu', label: '学部別の対策', pages: window.NZ.filter(x => x.c === 'gakubu' && x.p.startsWith('/gakubu/')).map(x => x.p), crumb: ['学部別の対策', '/gakubu/'], few: true, more: ['/shindan', '/kw/'] },
   { pil: 'sogo', label: '大学別の対策', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html') && !f.endsWith('-suisen.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/hondana/'], nosib: true },
@@ -106,6 +110,32 @@ const CL = [
   { pil: 'sogo', label: '総合型選抜の全体', pages: ['/gokui/shibou'], crumb: ['総合型選抜とは', '/sogo'], kids: ['/column/kaibou', '/column/gutai-chusho', '/column/ai'] },
   { pil: 'sogo', label: '総合型選抜の全体', pages: ['/jiji/'], kids: ['/kw/'] },
 ];
+
+// スマホでもPCでも先頭の6本しか見えない（nzh.css）。どのページでも同じ6本にならないように、
+// 近い話の記事を4本、残りはページごとにずらして2本、先頭に出す（2026-12-24 RYO「網の目構造で」）
+const NEAR = [
+  ['/giho/hyotei', '/hyotei-keisan', '/hyotei-nashi', '/eiken', '/eigo-shikaku', '/joken/', '/ukariyasui'],
+  ['/jisseki-nashi', '/jisseki-sheet', '/katsudo-hokokusho', '/entry-sheet', '/kou2-jisseki', '/sports-suisen'],
+  ['/calendar', '/nittei', '/heigan-plan', '/heigan', '/ryoho', '/madamaniau', '/shutsugan', '/happyo'],
+  ['/bairitsu', '/nanido', '/jittai', '/ukariyasui', '/ochitara', '/merit-demerit'],
+  ['/shiboko', '/opencampus', '/admission-policy', '/shakaijin', '/merit-demerit'],
+  ['/henko-2028', '/toyo-2028', '/kobe-shi-2028', '/calendar', '/happyo'],
+  ['/kou2-jisseki', '/column/oya', '/column/juku', '/column/beikoku-ao'],
+  ['/column/fashion', '/column/kenchikuka', '/column/art', '/column/seiyo', '/column/sf', '/column/hiphop', '/column/kpop'],
+  ['/column/singularity', '/column/shigoto', '/column/handotai', '/column/libertarian', '/column/sumaho'],
+  ['/column/doubutsu', '/column/russia', '/jiji/senkyo', '/column/kodo'],
+  ['/column/hattatsu', '/column/atarashii', '/column/sumaho', '/column/kodo'],
+];
+function nearFirst(p, sib, pages) {
+  const from = (a, i) => a.slice(i + 1).concat(a.slice(0, i));
+  const g = NEAR.find(x => x.includes(p));
+  const near = g ? from(g, g.indexOf(p)).filter(x => sib.includes(x)).slice(0, 4) : [];
+  const rest = from(pages, pages.indexOf(p)).filter(x => sib.includes(x) && !near.includes(x));
+  const step = Math.max(1, Math.floor(rest.length / 3));
+  const far = near.length ? [rest[step], rest[step * 2]].filter(Boolean) : [];
+  const top = near.concat(far);
+  return top.concat(rest.filter(x => !top.includes(x)));
+}
 
 const fileOf = p => { const f = p.endsWith('/') ? p + 'index.html' : p + '.html'; return path.join(ROOT, f.slice(1)); };
 let n = 0;
@@ -118,6 +148,7 @@ for (const c of CL) {
     // 兄弟（同じクラスターのほかの記事）。学部は多いので数を絞る
     let sib = c.kids || c.pages.filter(x => x !== p);
     if (c.few) { const i = c.pages.indexOf(p); sib = [1, 2, 3].map(k => c.pages[(i + k) % c.pages.length]).filter(x => x !== p); }
+    else if (!c.kids) sib = nearFirst(p, sib, c.pages);
     if (c.nosib) sib = [];  // 大学別：ほかの大学はページ下の大学名タイルで出すので、文字の一覧は出さない（RYO 2026-12-11）
     if (c.pil === 'gakubu') { const g = GKP.find(x => '/gakubu/' + x[3] === p); if (g) sib = [g[0]].concat(sib); }
     sib = sib.concat(c.more || []);

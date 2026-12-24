@@ -10,6 +10,7 @@ require('./data.js');
 const { KG, KW } = window;
 require('./cols.js');
 require('../catalog.js');
+const MORE = require('./more.js');
 const KCOL = window.KCOL || [], NZ = window.NZ || [];
 // 1語1ページのURL（/kw/t/<番号>）。番号は kw/ids.json に残し、data.js の並びが変わっても同じ言葉は同じURLのままにする
 const idsPath = path.join(__dirname, 'ids.json');
@@ -144,7 +145,7 @@ const foot = `</main>
 <aside class="nza" aria-label="執筆者"><p class="nza-k">執筆者</p><div class="nza-in"><img src="/favicon.png" alt="" width="56" height="56" loading="lazy"><div><b>総合型選抜9年選手</b><small>年内入試攻略まるごとゼミ 運営</small><p class="nza-d">執筆日 <time datetime="2026-12-08">2026年12月8日</time><span>更新日 <time datetime="2026-12-08">2026年12月8日</time></span></p><p>総合型選抜専門塾のトップ講師として8年勤務。1,000人以上の授業を行い、合格をサポートしてきた。総合型選抜がAO入試と呼ばれていた時代からの老害。</p><a href="/about">プロフィールを見る →</a></div></div></aside>
 <footer class="kwf"><div class="nzf"><small>© 2026 年内入試攻略まるごとゼミ</small><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">お問い合わせ</a></div></footer>
 <script src="/t.js?v=app2" defer></script>
-<script src="/tabbar.js?v=9kk5ui" defer></script>
+<script src="/tabbar.js?v=9kk7fs" defer></script>
 </body>
 </html>
 `;
@@ -247,6 +248,11 @@ KW.forEach((w, i) => {
 <h1>${esc(w[0])}とは<small>総合型選抜キーワードマップ</small></h1>
 <div class="def"><p>${esc(w[3])}</p></div>
 <p class="lv"><span class="s" aria-label="重要度${w[1]}">${stars(w[1])}</span>${LV[w[1]]}</p>
+`;
+  const mo = MORE[w[0]];
+  if (mo) h += `<h2>${esc(w[0])}を、もう少しくわしく</h2>
+${mo.p.map(x => `<p>${esc(x)}</p>`).join('\n')}
+<p class="note">出典：${mo.src.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join('、')}</p>
 `;
   if (rel.length) h += `<h2>つながる言葉<small>${rel.length}語</small></h2>
 <p class="note">「${esc(w[0])}」を説明するときは、つながる言葉と比べたり、組み合わせたりすると、話に筋が通ります。</p>

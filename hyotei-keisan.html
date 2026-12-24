@@ -24,9 +24,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
 <link rel="stylesheet" href="/daigaku/daigaku.css?v=d12">
-<link rel="stylesheet" href="/hub/hub.css?v=1">
+<link rel="stylesheet" href="/hub/hub.css?v=2">
 <link rel="stylesheet" href="/nzh.css?v=6">
-<link rel="stylesheet" href="/keisan.css?v=k4">
+<link rel="stylesheet" href="/keisan.css?v=k5">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nennainyushi.com/hyotei-keisan#app","name":"評定平均の計算機","description":"高校の評定平均（全体の学習成績の状況）を計算する無料の道具です。成績表の5〜1を順に押すだけで、小数第2位を四捨五入した評定平均と、その評定で出願できる総合型選抜・学校推薦型選抜がすぐに出ます。計算のしかたと、いつまでの成績が入るかも解説。","url":"https://nennainyushi.com/hyotei-keisan","inLanguage":"ja","applicationCategory":"EducationalApplication","operatingSystem":"All","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"image":"https://nennainyushi.com/og/share/keisan.jpg","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","@id":"https://nennainyushi.com/about#person","name":"総合型選抜9年選手","url":"https://nennainyushi.com/about"},"publisher":{"@type":"Organization","@id":"https://nennainyushi.com/#org","name":"年内入試攻略まるごとゼミ","url":"https://nennainyushi.com/"}},{"@type":"FAQPage","@id":"https://nennainyushi.com/hyotei-keisan#faq","mainEntity":[{"@type":"Question","name":"評定平均は、どうやって計算しますか？","acceptedAnswer":{"@type":"Answer","text":"高校で受けたすべての科目の評定（5〜1）を足して、評定の数で割り、小数第2位を四捨五入します。たとえば評定の合計が120、評定の数が31なら、120÷31＝3.87…で、評定平均は3.9です。"}},{"@type":"Question","name":"評定平均には、いつまでの成績が入りますか？","acceptedAnswer":{"@type":"Answer","text":"高1と高2は学年末の評定、高3は出願までに学校が出した評定が入ります。秋に出願する総合型選抜や学校推薦型選抜では、ふつう高3の1学期（前期）までです。"}},{"@type":"Question","name":"音楽や体育、家庭科も入りますか？","acceptedAnswer":{"@type":"Answer","text":"入ります。5〜1の評定がついた科目は、どれも同じ1科目として数えます。保健体育のように何年も続く科目は、学年ごとに1科目として数えます。"}},{"@type":"Question","name":"評定平均3.45は、3.5になりますか？","acceptedAnswer":{"@type":"Answer","text":"なります。小数第2位を四捨五入するので、3.45は3.5、3.44は3.4です。出願資格が3.5以上なら、3.45から届きます。"}},{"@type":"Question","name":"成績が10段階の学校は、どうしますか？","acceptedAnswer":{"@type":"Answer","text":"調査書には5段階に直した評定が書かれます。直し方は学校ごとに違うので、担任か進路の先生に「5段階だといくつですか」と聞いてから入れてください。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type": "ListItem", "position": 1,"name": "トップ", "item": "https://nennainyushi.com/"}, {"@type": "ListItem", "position": 2,"name": "総合型選抜とは", "item": "https://nennainyushi.com/sogo"}, {"@type": "ListItem", "position": 3,"name": "評定平均の計算機", "item": "https://nennainyushi.com/hyotei-keisan"}]}]}</script>
 </head>
 <body style="--c1:#ff7a59;--c2:#ffd36b;--c3:#ff6fa3;--c4:#7a8bff">
@@ -53,9 +53,15 @@
 <section class="hr" aria-labelledby="hr-h" data-clarity-mask="true">
   <h2 id="hr-h"><mark id="hr-n">その評定</mark>で、<br>出願できる入試。</h2>
   <div class="hr-e" id="hr-e" role="group" aria-label="英検"><span>英検</span><button type="button" data-e="0"><span>なし</span></button><button type="button" data-e="1"><span>3級</span></button><button type="button" data-e="2"><span>準2級</span></button><button type="button" data-e="3"><span>2級</span></button><button type="button" data-e="4"><span>準1級</span></button><button type="button" data-e="5"><span>1級</span></button></div>
+  <div class="hr-f" id="hr-f">
+    <label class="hr-g"><span>学部</span><select id="hr-ff" aria-label="学部で絞る"><option value="">すべての学部</option></select></label>
+    <div class="hr-e" id="hr-fr" role="group" aria-label="地域で絞る"><span>地域</span><button type="button" data-v="" aria-pressed="true"><span>すべて</span></button><button type="button" data-v="関東" aria-pressed="false"><span>関東</span></button><button type="button" data-v="関西" aria-pressed="false"><span>関西</span></button><button type="button" data-v="中部" aria-pressed="false"><span>中部</span></button><button type="button" data-v="そのほか" aria-pressed="false"><span>そのほか</span></button></div>
+    <div class="hr-e" id="hr-fk" role="group" aria-label="国公立・私立で絞る"><span>国公立・私立</span><button type="button" data-v="" aria-pressed="true"><span>すべて</span></button><button type="button" data-v="pub" aria-pressed="false"><span>国公立</span></button><button type="button" data-v="pri" aria-pressed="false"><span>私立</span></button></div>
+  </div>
   <div id="hr-l"></div>
+  <button type="button" class="nzc-b" id="hr-c" hidden>この結果を画像にする</button>
   <p class="hr-x" id="hr-j">一覧の表で見くらべたい人は → <a href="/joken/hyotei-35">評定3.5で出せる総合型選抜</a></p>
-  <p class="small">大学別ページで要項を確かめた入試の「出願資格」と照らし合わせています。評定は全体の評定平均で見ています。教科ごとの評定・活動実績・卒業年などの条件と最新の要項は、各大学のページで確かめてください。→ <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a></p>
+  <p class="small">大学別ページで要項を確かめた入試の「出願資格」と照らし合わせています。評定は全体の評定平均で見ています。学部は、ページに出てくる学部・学科の名前で分けた目安です。入試の回や方式によって募集しない学部もあります。教科ごとの評定・活動実績・卒業年などの条件と最新の要項は、各大学のページで確かめてください。→ <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a></p>
 </section>
 
 <link rel="stylesheet" href="/lc.css?v=2"><aside class="nz-lc" aria-label="無料特典"><span class="nz-lc-top"><span class="nz-lc-fan" aria-hidden="true"><img src="/hondana/covers/waseda-sils.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"><img src="/hondana/covers/icu.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"><img src="/hondana/covers/keio-hou.jpg" width="480" height="680" alt="" loading="lazy" decoding="async"></span><span><span class="nz-lc-k">無料特典</span><b class="nz-lc-h"><span>あなたの志望校の</span><span><mark>「攻略の手引き」</mark>を、</span><span>無料で。</span></b><span class="nz-lc-s">大学・学部・受験方式に合わせて、ひとりずつ作ります。</span></span></span><a class="nz-lc-btn" href="https://lin.ee/QtevyPN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.3-.2.9-.7 2.4-1.6 3.4 0 0 2.9-.3 5.2-2.1.8.2 1.6.3 2.4.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>LINEで受け取る<small>（無料）</small></a></aside>
@@ -125,7 +131,9 @@
 <footer>評定平均の計算機<br>監修｜総合型選抜9年選手<nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/shiru">はじめて</a><a href="/erabu">学部選び</a><a href="/kaku">攻略</a><a href="/fukameru">教養の扉</a><a href="/tokuten">無料特典・相談</a></nav><div class="nzf"><small>© 2026 年内入試攻略まるごとゼミ</small><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">お問い合わせ</a></div></footer>
 <script src="/daigaku/ck.js?v=ck12kz" defer></script>
 <script src="/daigaku/check.js?v=ck13ei" defer></script>
-<script src="/keisan.js?v=k4" defer></script>
+<script src="/daigaku/ckf.js?v=f1" defer></script>
+<script src="/share-card.js?v=s1" defer></script>
+<script src="/keisan.js?v=k5" defer></script>
 <script src="/t.js?v=app2" defer></script>
 <script src="/tabbar.js?v=9kk6pr" defer></script>
 <script src="/kw/data.js?v=4" defer></script>

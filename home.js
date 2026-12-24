@@ -103,11 +103,14 @@
   // 記事を足して公開した直後は、この表と catalog.js の片方だけ新しいことがある。一覧にまだない記事は飛ばす（ここで止まるとトップ全体が動かなくなる）
   Object.keys(F).forEach(function(p){if(!by[p])delete F[p];});
   var POP=['/gokui/shibou','/gakubu/keizai','/giho/dokusho','/jiji/ai','/giho/hyotei'];
+  // 人気ランキングにだけ出すページ（条件でさがす一覧 /joken/…）。catalog.js に足すと記事の一覧にも並ぶので、ここだけで持つ
+  var JK={"hyotei-30":"評定3.0で出せる総合型選抜","hyotei-35":"評定3.5で出せる総合型選抜","hyotei-40":"評定4.0で出せる総合型選抜","eiken-2kyu":"英検2級で出せる総合型選抜","eiken-jun1":"英検準1級で出せる総合型選抜","heigan-kanto":"併願できる総合型選抜（関東）","heigan-kansai":"併願できる総合型選抜（関西）","kisotsu":"浪人（既卒）でも出せる総合型選抜","kokkoritsu":"国公立大学の総合型選抜・推薦 一覧","kyotsu-nashi":"共通テストなしの国公立 総合型・推薦","mensetsu-dake":"当日の試験が面接だけの総合型選抜","shoronbun-nashi":"小論文なしの総合型選抜","kanto":"関東の総合型選抜 大学一覧","kansai":"関西の総合型選抜 大学一覧","chubu":"東海・中部の総合型選抜 大学一覧","chiho":"北海道・東北・中国・四国・九州の総合型選抜","joshidai":"女子大の総合型選抜 一覧","gakubu-kango":"看護学部の総合型選抜がある大学","gakubu-shinri":"心理学部の総合型選抜がある大学","gakubu-kyoiku":"教育学部の総合型選抜がある大学","gakubu-hou":"法学部の総合型選抜がある大学","gakubu-keizai":"経済学部の総合型選抜がある大学","gakubu-keiei":"経営学部・商学部の総合型選抜がある大学","gakubu-bun":"文学部の総合型選抜がある大学","gakubu-kokusai":"国際系の学部の総合型選抜がある大学","gakubu-gaikokugo":"外国語・英語系の学部の総合型選抜がある大学","gakubu-shakai":"社会学部の総合型選抜がある大学","gakubu-fukushi":"福祉系の学部の総合型選抜がある大学","gakubu-media":"メディア系の学部の総合型選抜がある大学","gakubu-ds":"情報・データサイエンス系の学部の総合型選抜がある大学","gakubu-riko":"理工・工学系の学部の総合型選抜がある大学","gakubu-kenchiku":"建築系の学部・学科の総合型選抜がある大学","gakubu-nogaku":"農学・生命科学系の学部の総合型選抜がある大学","gakubu-yakugaku":"薬学部の総合型選抜がある大学","gakubu-eiyo":"栄養・食物系の学部の総合型選抜がある大学","gakubu-sports":"スポーツ系の学部の総合型選抜がある大学","gakubu-design":"デザイン・芸術系の学部の総合型選抜がある大学","gakubu-kankyo":"環境系の学部の総合型選抜がある大学","gakubu-seisaku":"総合政策・政策系の学部の総合型選抜がある大学"};
+  function pg(p){var k=(p.match(/^\/joken\/([\w-]+)$/)||[])[1];return by[p]||(k&&JK[k]?{t:JK[k],m:'一覧',c:'giho',th:'joken'}:null);}
   var FAC=NZ.filter(function(x){return x.c==='gakubu'&&x.p!=='/shindan'&&x.p!=='/gakubu/hayari'&&x.p!=='/gakubu/mezurashii';});
   var seen=Array.isArray(window.NZ_SEEN)?NZ_SEEN:[];
   [].forEach.call(document.querySelectorAll('[data-line]'),function(a){a.href=NZ_LINE;a.target='_blank';a.rel='noopener';});
-  function cover(p){return F[p]?'/og/cover/'+F[p][0]+'.jpg':(by[p].c==='gakubu'?'/og/cover/'+by[p].th+'.jpg':'/og/thumb/'+by[p].th+'.jpg');}
-  function head(p){if(F[p])return F[p][1];var it=by[p];return it.c==='gakubu'?'<span class="wb">'+it.t.split(' ')[0]+'って</span><span class="wb">何するところ？</span>':it.t;}
+  function cover(p){var it=pg(p);return F[p]?'/og/cover/'+F[p][0]+'.jpg':'/og/'+(it.c==='gakubu'?'cover/':'thumb/')+it.th+'.jpg';}
+  function head(p){if(F[p])return F[p][1];var it=pg(p);return it.c==='gakubu'?'<span class="wb">'+it.t.split(' ')[0]+'って</span><span class="wb">何するところ？</span>':it.t;}
   function meta(p){var it=by[p],r=POP.indexOf(p);return '<span class="mt">'+(r>=0?'<b>いま'+(r+1)+'位</b>・':'')+NZ_CAT[it.c]+'・'+it.m+(seen.indexOf(p)>=0?'<span class="rd">読んだ</span>':'')+'</span>';}
   // 新着：赤いNEWバッジはやめ、いちばん新しい3本（公開から5日以内）だけ小さく「新着」（日付は下の NW の棚と同じ）
   function isNew(p){if(typeof NW==='undefined'||!NW)return false;for(var k=0;k<3&&k<NW.length;k++)if(NW[k][0]===p){return (Date.now()-new Date(NW[k][1]).getTime())<5*864e5;}return false;}
@@ -119,10 +122,10 @@
   // ホーム：人気1位を大きく、続いて新着、人気の残り
   var NEWS=Object.keys(F).filter(function(p){return F[p][2];});
   function rank(list){var h=rkHtml(list);document.getElementById('rank').innerHTML=rkHtml(list.slice(0,3));var pr=document.getElementById('pprk');if(pr)pr.innerHTML=h;}
-  function rkHtml(list){return list.filter(function(p){return by[p];}).slice(0,5).map(function(p,i){return '<a href="'+p+'"><span class="n">'+(i+1)+'</span><img src="'+cover(p)+'" alt="" width="960" height="504" loading="lazy"><span><b>'+head(p)+'</b><small>'+NZ_CAT[by[p].c]+'・'+by[p].m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}).join('');}
+  function rkHtml(list){return list.filter(pg).slice(0,5).map(function(p,i){return '<a href="'+p+'"><span class="n">'+(i+1)+'</span><img src="'+cover(p)+'" alt="" width="960" height="504" loading="lazy"><span><b>'+head(p)+'</b><small>'+NZ_CAT[pg(p).c]+'・'+pg(p).m+(seen.indexOf(p)>=0?'・読んだ':'')+'</small></span></a>';}).join('');}
   rank(POP);
-  // 直近7日の実数で並べ替え（取れなければ上の並びのまま）
-  if(window.fetch)fetch('/api/popular').then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.paths)return;var l=d.paths.filter(function(p){return by[p]&&p!=='/shindan'&&p!=='/hondana/';});if(l.length>=5){POP=l.slice(0,5);rank(POP);if((PPB&&PPB.parentNode&&cur==='all')||cur==='column')render();fillFukameru();}}).catch(function(){});
+  // 直近7日の実数で並べ替え（取れなければ上の並びのまま、5本に足りなければ上の並びで埋める）
+  if(window.fetch)fetch('/api/popular').then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.paths)return;var l=d.paths.filter(function(p){return pg(p)&&p!=='/shindan'&&p!=='/hondana/';});if(l.length){POP=l.concat(POP.filter(function(p){return l.indexOf(p)<0;})).slice(0,5);rank(POP);if((PPB&&PPB.parentNode&&cur==='all')||cur==='column')render();fillFukameru();}}).catch(function(){});
   try{var L=JSON.parse(localStorage.getItem('nz_last')||'null');
     if(L&&by[L.p]&&L.d>=10&&L.d<90){var c=document.getElementById('cont');c.innerHTML='<h2>前回の続きから<small>'+L.d+'%まで読みました</small></h2>'+item(L.p,true,9);c.hidden=false;}}catch(e){}
 

@@ -49,7 +49,7 @@
     '/hyotei-keisan':['keisan','評定平均の計算機',1],
     '/eigo-shikaku':['eigo-shikaku','英語資格の換算と出願チェック',1],
     '/jisseki-sheet':['jisseki-sheet','活動実績の棚卸しシート',1],'/shoronbun-kakomon':['shoronbun-kakomon-2','小論文の過去問 貯蔵庫',1],'/shoronbun-odai':['shoronbun-odai','小論文お題ルーレット',1],
-    '/nanido':['nanido','総合型選抜の難易度ランキング',1],
+    '/nanido':['nanido','総合型選抜・推薦の難易度ランキング',1],
     '/jittai':['jittai','年内入試の実態調査 2027',1],
     '/henko-2028':['henko-2028','2028年度入試の変更点まとめ',1],
     '/toyo-2028':['toyo-2028','東洋大の基礎学力テスト型は2028年度から廃止',1],

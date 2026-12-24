@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>案A ホワイトキューブ｜現代アートってなに？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Inter+Tight:wght@300;500&display=swap" rel="stylesheet">
+<style>
+/* 案A「ホワイトキューブ」：ページを美術館の白い展示室にする。
+   作品（写真）は広い白壁にぽつんと掛け、文字は壁の解説パネルとキャプションの大きさ。色は使わない。
+   動き：表紙は近づくと作品が大きくなる。第1室では《泉》がスクロールで90度寝る（デュシャンが便器を寝かせた向き）。 */
+:root{--w:#ffffff;--ink:#111;--sub:#77756f;--rule:#e4e2dd;--jp:"Noto Sans JP",system-ui,sans-serif;--en:"Inter Tight","Noto Sans JP",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--w);color:var(--ink)}
+body{font-family:var(--jp);font-weight:400;font-size:16px;line-height:2;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.mock{position:absolute;top:10px;left:12px;z-index:5;font:500 11px/1 var(--jp);letter-spacing:.1em;color:var(--sub)}
+/* 表紙 */
+.cover{height:190vh;position:relative}
+.cover .stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cover .work{width:34vw;max-width:300px;min-width:150px;transform-origin:50% 50%;will-change:transform}
+.cover .work img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.05)}
+.cover .label{position:absolute;right:7vw;bottom:7vh;z-index:2;background:#fff;padding:12px 0 0 14px;width:min(250px,66vw);font-size:11px;line-height:1.75;color:var(--ink);transition:none}
+.cover .label b{display:block;font-weight:700;font-size:13px;letter-spacing:.02em;margin-bottom:2px}
+.cover .label .t{display:block;font-weight:500;font-size:20px;line-height:1.45;margin:6px 0 8px;letter-spacing:.02em}
+.cover .label span{display:block;color:var(--sub)}
+.cover .top{position:absolute;top:34px;left:7vw;right:7vw;display:flex;justify-content:space-between;font:300 11px/1.6 var(--en);letter-spacing:.14em;color:var(--sub)}
+.cover .hint{position:absolute;left:7vw;top:64px;font-size:11px;color:var(--sub);letter-spacing:.12em}
+/* 館内図 */
+.plan{padding:18vh 7vw 14vh;max-width:1100px;margin:0 auto}
+.plan h2{font-weight:300;font-size:13px;letter-spacing:.3em;margin:0 0 28px;color:var(--sub)}
+.plan svg{width:100%;height:auto;display:block}
+.plan svg rect{fill:none;stroke:#111;stroke-width:1}
+.plan svg .on{fill:#111}
+.plan svg text{font:300 11px "Inter Tight",var(--jp);fill:#111}
+.plan svg .on+text{fill:#fff}
+.plan ol{list-style:none;margin:30px 0 0;padding:0;columns:2;column-gap:28px;font-size:12px;line-height:1.7}
+.plan li{break-inside:avoid;margin-bottom:10px}
+.plan li i{font:300 11px var(--en);font-style:normal;color:var(--sub);margin-right:8px}
+/* 部屋 */
+.room{padding:12vh 7vw 18vh;max-width:1100px;margin:0 auto}
+.wall{border-top:1px solid var(--ink);padding-top:18px;display:grid;grid-template-columns:1fr;gap:6px}
+.wall .no{font:300 12px/1 var(--en);letter-spacing:.3em;color:var(--sub)}
+.wall h2{font-weight:300;font-size:clamp(40px,12vw,96px);line-height:1.15;letter-spacing:-.01em;margin:20px 0 4px}
+.wall .yr{font:300 15px var(--en);letter-spacing:.08em}
+.wall .rs{font-size:14px;color:var(--sub);margin-top:4px}
+.panel{max-width:30em;margin:12vh 0 0}
+.panel p{margin:0 0 1.4em;font-size:15px;line-height:2.15}
+.hang{margin:16vh auto;display:flex;flex-direction:column;align-items:center}
+.hang .frame{width:min(58vw,360px);aspect-ratio:615/812;display:flex;align-items:center;justify-content:center}
+.hang img{display:block;width:100%;height:auto;filter:grayscale(1);will-change:transform}
+.wl{align-self:flex-end;width:min(240px,64vw);margin-top:9vh;font-size:11px;line-height:1.75}
+.wl b{display:block;font-size:12.5px}
+.wl span{display:block;color:var(--sub)}
+.quote{margin:20vh 0;font-weight:300;font-size:clamp(26px,7.4vw,52px);line-height:1.6;letter-spacing:.02em}
+.quote small{display:block;margin-top:24px;font-size:11px;line-height:1.8;color:var(--sub);max-width:28em}
+@media(min-width:900px){
+  .panel{margin-left:42%}
+  .room .duo{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:end}
+}
+</style>
+</head>
+<body>
+<p class="mock">案A　ホワイトキューブ</p>
+
+<section class="cover" id="cv">
+  <div class="stage">
+    <div class="top"><span>教養の扉</span><span>現代アート入門</span></div>
+    <div class="work" id="cw"><img src="../img/art/fountain.jpg" width="615" height="812" alt="1917年にスティーグリッツが撮った《泉》の写真"></div>
+    <p class="hint">近づいて見る ↓</p>
+    <p class="label"><b>総合型選抜9年選手</b><span>2026年</span><span class="t">現代アートってなに？<br>マルセル・デュシャンの開いた扉</span><span>便器、スープ缶、サメ、千円札、壁の落書き、バナナ。10の部屋をめぐって、何がアートになったのかを見ていく。</span><span>ウェブ、文字と写真　約25分</span></p>
+  </div>
+</section>
+
+<section class="plan">
+  <h2>館内図</h2>
+  <svg viewBox="0 0 340 150" role="img" aria-label="10の部屋の配置図。いまいるのは第1室">
+    <rect class="on" x="1" y="1" width="80" height="60"/><text x="10" y="18">1</text>
+    <rect x="81" y="1" width="60" height="60"/><text x="88" y="18">2</text>
+    <rect x="141" y="1" width="60" height="60"/><text x="148" y="18">3</text>
+    <rect x="201" y="1" width="70" height="60"/><text x="208" y="18">4</text>
+    <rect x="271" y="1" width="68" height="60"/><text x="278" y="18">5</text>
+    <rect x="271" y="61" width="68" height="44"/><text x="278" y="78">6</text>
+    <rect x="181" y="61" width="90" height="88"/><text x="188" y="78">7</text>
+    <rect x="101" y="61" width="80" height="88"/><text x="108" y="78">8</text>
+    <rect x="1" y="61" width="100" height="50"/><text x="10" y="78">出口</text>
+    <rect x="1" y="111" width="100" height="38"/><text x="10" y="128">別館</text>
+  </svg>
+  <ol>
+    <li><i>01</i>マルセル・デュシャン</li><li><i>02</i>アンディ・ウォーホル</li><li><i>03</i>ヨーゼフ・ボイス</li><li><i>04</i>ダミアン・ハースト</li><li><i>05</i>村上隆</li><li><i>06</i>赤瀬川原平</li><li><i>07</i>壁の落書き</li><li><i>08</i>バンクシー</li><li><i>出口</i>カテラン</li><li><i>別館</i>AIの絵</li>
+  </ol>
+</section>
+
+<section class="room">
+  <header class="wall"><span class="no">第1室</span><h2>マルセル・<br>デュシャン</h2><span class="yr">1887 — 1968</span><span class="rs">「作る」から「選ぶ」へ</span></header>
+  <div class="panel">
+    <p>1917年4月、ニューヨーク。新しくできた「独立芸術家協会」が、大きな展覧会を開きました。会費を払えば、だれの作品でも審査なしで展示する、という約束の展覧会です。</p>
+    <p>そこに、「R. Mutt（リチャード・マット）」という名前で、ひとつの作品が届きます。店で売られている陶器の小便器を、ふつうとは違う向きに寝かせ、黒い絵の具で「R. MUTT 1917」と署名しただけのものでした。題は《泉》。</p>
+  </div>
+  <figure class="hang">
+    <div class="frame"><img id="rot" src="../img/art/fountain.jpg" width="615" height="812" alt="スティーグリッツが撮った《泉》"></div>
+    <figcaption class="wl"><b>マルセル・デュシャン《泉》</b><span>1917年（原物は失われた）</span><span>陶器の小便器、黒の絵の具で署名</span><span style="margin-top:6px">写真 アルフレッド・スティーグリッツ／パブリック・ドメイン</span></figcaption>
+  </figure>
+  <div class="panel">
+    <p>協会の理事会は、これを展示しないと決めました。理由は、下品であること、そして「どう見ても芸術作品ではない」こと。この決定に抗議して理事を辞めた一人が、R. Mutt を名のって便器を出した本人、マルセル・デュシャンです。</p>
+    <p>自分で形を作らない。すでにある量産品を選び、署名し、題をつける。これがデュシャンの「レディメイド」です。</p>
+  </div>
+  <p class="quote">マット氏が自分の手でこの泉を作ったかどうかは、重要ではない。<br>彼は、それを選んだのだ。<small>『ザ・ブラインド・マン』第2号（1917年5月）の無署名の論説。筆者はデュシャンの友人ベアトリス・ウッドとされる</small></p>
+</section>
+
+<script>
+(function(){
+  var cv=document.getElementById('cv'),cw=document.getElementById('cw'),rot=document.getElementById('rot');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)return;
+  function f(){
+    var r=cv.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(cv.offsetHeight-innerHeight)));
+    cw.style.transform='translateY('+(-p*14)+'vh) scale('+(1+p*(innerWidth<700?0.9:1.6))+')';
+    var q=rot.getBoundingClientRect(),c=(q.top+q.height/2)/innerHeight; /* 画面の下→中央で 0→90度 */
+    var t=Math.min(1,Math.max(0,(0.95-c)/0.45));
+    rot.style.transform='rotate('+(-90*t)+'deg) scale('+(1-0.22*t)+')';
+    run=false;
+  }
+  var run=false;addEventListener('scroll',function(){if(!run){run=true;requestAnimationFrame(f)}},{passive:true});f();
+})();
+</script>
+</body>
+</html>

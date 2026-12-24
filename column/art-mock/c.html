@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>案C 作家の手口で組む｜現代アートってなに？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;800&family=Noto+Sans+JP:wght@400;700;900&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+/* 案C「作家の手口で組む」：部屋ごとに、その作家のやり方でページを組む。
+   表紙はデュシャン：ページ自体を「既製品」にする。ありふれた商品ラベルを選んで、署名するだけ。
+   第2室はウォーホル：銀紙の壁に、同じ写真を版ずれのシルクスクリーンで9回刷る。スクロールで墨の版がずれる。
+   （第6室の赤瀬川は梱包とトマソン、第8室のバンクシーは裁断、など部屋ごとに変える） */
+:root{--ink:#111;--jp:"Noto Sans JP",system-ui,sans-serif;--en:"Archivo","Noto Sans JP",sans-serif;--blk:"Archivo Black","Noto Sans JP",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--ink);background:#f4f3ef}
+body{font-family:var(--jp);font-size:16px;line-height:2;overflow-x:clip;-webkit-text-size-adjust:100%}
+.mock{position:absolute;top:8px;left:12px;z-index:9;font:700 11px/1 var(--jp);color:#77756f}
+/* 表紙：商品ラベル */
+.cover{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:60px 18px;background:#f4f3ef}
+.tag{position:relative;width:min(560px,100%);background:#fff;border:2px solid var(--ink);padding:18px 18px 22px;box-shadow:0 1px 0 #d9d7d0}
+.tag .row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px;font:800 11px/1.4 var(--en);letter-spacing:.06em}
+.tag .k{font:700 10.5px/1.5 var(--jp);color:#555;margin:14px 0 0}
+.tag h1{margin:2px 0 0;font:900 clamp(34px,10.6vw,58px)/1.18 var(--jp);letter-spacing:-.02em;font-feature-settings:"palt" 1}
+.tag h1 small{display:block;font:700 clamp(15px,4.4vw,20px)/1.5 var(--jp);letter-spacing:0;margin-bottom:4px}
+.tag .grid{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:16px 0 0;font-size:12.5px;line-height:1.75;border-top:1px solid var(--ink);padding-top:10px}
+.tag .grid dt{font-weight:700}
+.tag .grid dd{margin:0}
+.tag .bot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;gap:14px}
+.bar{display:flex;align-items:flex-end;gap:0;height:58px}
+.bar i{display:block;background:var(--ink);height:100%}
+.price{font:400 clamp(44px,14vw,74px)/1 var(--blk);letter-spacing:-.04em;text-align:right}
+.price small{display:block;font:700 11px/1.5 var(--jp);letter-spacing:0}
+.sig{position:absolute;right:-2%;top:63%;width:74%;transform:rotate(-9deg);pointer-events:none}
+.sig svg{display:block;width:100%;height:auto;overflow:visible}
+.sig path{stroke-dasharray:1;stroke-dashoffset:1}
+.sig text{font-family:"Caveat Brush",cursive}
+.cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:11px;color:#77756f}
+/* 第2室：銀の壁 */
+.silver{background:linear-gradient(160deg,#c9ccce 0%,#eef0f1 22%,#b4b8bb 40%,#e3e5e6 58%,#a9adb0 78%,#d7dadc 100%);padding:60px 18px 80px;position:relative}
+.silver::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.08) 0 2px,transparent 2px 11px);pointer-events:none}
+.in{max-width:980px;margin:0 auto;position:relative}
+.rno{display:flex;justify-content:space-between;font:800 12px/1 var(--en);letter-spacing:.1em;border-top:3px solid var(--ink);padding-top:8px}
+.rep{margin:18px 0 0;font:900 clamp(38px,12.4vw,96px)/1.08 var(--jp);letter-spacing:-.04em;font-feature-settings:"palt" 1}
+.rep span{display:block;white-space:nowrap}
+.rep span:nth-child(1){color:var(--ink)}
+.rep span:nth-child(2){color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.rep span:nth-child(3){color:#e10600}
+.rep span:nth-child(4){color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.rsub{font:900 20px/1.5 var(--jp);margin:14px 0 0}
+.rsub i{font:800 14px var(--en);font-style:normal;margin-left:10px}
+.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:34px 0 8px}
+.nine canvas{display:block;width:100%;height:auto;aspect-ratio:535/752}
+.ncap{font-size:11px;line-height:1.7;color:#333}
+.body{max-width:34em;margin:34px 0 0}
+.body p{margin:0 0 1.2em;font-size:15.5px;line-height:2.05}
+.shelf{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:30px 0 6px}
+.shelf b{display:flex;align-items:flex-end;justify-content:center;aspect-ratio:1/1.35;background:#fff;border:1.5px solid var(--ink);border-top:9px solid #e10600;font:700 7px/1.2 var(--jp);padding-bottom:3px}
+.next{margin:44px 0 0;border-top:3px solid var(--ink);padding-top:10px}
+.next h3{margin:0 0 6px;font:900 15px/1.6 var(--jp)}
+.next ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.8}
+.next li{display:grid;grid-template-columns:8.2em 1fr;border-bottom:1px solid rgba(0,0,0,.25);padding:6px 0}
+.next li b{font-weight:900}
+@media(min-width:900px){.nine{gap:10px}.shelf{grid-template-columns:repeat(16,1fr)}}
+</style>
+</head>
+<body>
+<p class="mock">案C　作家の手口で組む</p>
+
+<section class="cover">
+  <div class="tag">
+    <div class="row"><span>教養の扉</span><span>No. 1917</span></div>
+    <p class="k">品名</p>
+    <h1><small>現代アートってなに？</small>マルセル・<br>デュシャンの<br>開いた扉</h1>
+    <dl class="grid">
+      <dt>内容</dt><dd>便器、スープ缶、7000本の木、サメ、千円札、壁の落書き、バナナ</dd>
+      <dt>部屋数</dt><dd>10室＋別館</dd>
+      <dt>製造</dt><dd>総合型選抜9年選手</dd>
+      <dt>所要</dt><dd>約25分</dd>
+    </dl>
+    <div class="bot"><div class="bar" id="bar" aria-hidden="true"></div><p class="price"><small>入館料</small>¥0</p></div>
+    <div class="sig" aria-hidden="true"><svg viewBox="0 0 400 120"><text x="10" y="80" font-size="84" fill="none" stroke="#111" stroke-width="2.2" id="sg">R. Mutt 1917</text><text x="10" y="80" font-size="84" fill="#111" id="sgf" opacity="0">R. Mutt 1917</text></svg></div>
+  </div>
+  <p class="cap">ありふれた商品ラベルを選び、署名した。この表紙はそれだけでできています。</p>
+</section>
+
+<section class="silver">
+  <div class="in">
+    <div class="rno"><span>第2室</span><span>1928—1987</span></div>
+    <h2 class="rep" aria-label="アンディ・ウォーホル"><span>アンディ・</span><span>ウォーホル</span><span>ウォーホル</span><span>ウォーホル</span></h2>
+    <p class="rsub">スーパーの棚を、画廊に</p>
+    <div class="nine" id="nine" role="img" aria-label="ウォーホルの写真を9色で刷ったように並べたもの"></div>
+    <p class="ncap">アンディ・ウォーホル、1980年。撮影 バーナード・ゴットフリード（米国議会図書館）／パブリック・ドメイン。同じ写真を、当サイトが9色の版ずれ風に加工して並べました。</p>
+    <div class="body">
+      <p>1962年7月、ロサンゼルスのフェラス画廊。壁にとりつけた細い棚の上に、32枚の小さな絵が一列に並びました。描かれているのは、どれもキャンベル社のスープ缶。トマト、野菜、ビーフヌードル。味の名前だけが違う、同じ形の缶が32枚です。</p>
+    </div>
+    <div class="shelf" id="shelf" aria-hidden="true"></div>
+    <div class="body">
+      <p>描いたのは、ピッツバーグ生まれのアンディ・ウォーホル。靴の広告などで売れっ子になった商業イラストレーターでした。なぜスープ缶なのかと聞かれた彼は、「20年くらい、毎日同じお昼ごはんだった」と答えています。32枚なのは、当時のキャンベルのスープが32種類あったからです。</p>
+      <p>1962年8月にマリリン・モンローが亡くなると、ウォーホルは彼女の宣伝写真を使って、何枚もの肖像を刷りました。同じ顔が、色だけを変えて並ぶ。スーパーの棚と同じやり方で、スターの顔も並べたのです。</p>
+    </div>
+    <div class="next"><h3>ほかの部屋の組み方（予定）</h3><ul>
+      <li><b>第3室 ボイス</b><span>ページの余白に、読むほど木が植わっていく</span></li>
+      <li><b>第4室 ハースト</b><span>本文が水槽のガラス越しに見える。値札だけが動く</span></li>
+      <li><b>第6室 赤瀬川</b><span>部屋が紐で梱包されていて、ほどくと読める。途中に、どこにも行けない「純粋階段」</span></li>
+      <li><b>第8室 バンクシー</b><span>額の下を通ると、写真が細く裁断されて落ちていく</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<script>
+(function(){
+  /* バーコード */
+  var bar=document.getElementById('bar'),w=[2,1,1,3,1,2,1,1,2,3,1,1,2,1,3,1,1,2,2,1,1,3,1,2,1,1,3,2,1,1,2,1],h='';
+  w.forEach(function(x,i){h+='<i style="width:'+x*1.6+'px;margin-right:'+((i%3)+1)*1.4+'px;height:'+(i%11==0?100:86)+'%"></i>'});bar.innerHTML=h;
+  /* 署名：書きこむように */
+  var sg=document.getElementById('sg'),sgf=document.getElementById('sgf');
+  try{var L=1200;sg.style.strokeDasharray=L;sg.style.strokeDashoffset=L;sg.style.transition='stroke-dashoffset 2.2s ease .4s';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){sg.style.strokeDashoffset=0})});
+    setTimeout(function(){sgf.style.transition='opacity .6s';sgf.setAttribute('opacity','1')},2300)}catch(e){sgf.setAttribute('opacity','1')}
+  /* 棚の缶 32個 */
+  var names=['トマト','オニオン','ビーフ','豆','クラム','野菜','チーズ','セロリ'],s='';for(var i=0;i<32;i++)s+='<b>'+names[i%8]+'</b>';document.getElementById('shelf').innerHTML=s;
+  /* 9色のシルクスクリーン */
+  var P=[['#ffd400','#e10600'],['#00b5e2','#ff6a13'],['#ff6a13','#00b5e2'],['#9bd21b','#ffd400'],['#e10600','#ffd400'],['#ffffff','#00b5e2'],['#00b5e2','#ffd400'],['#ffd400','#9bd21b'],['#ff6a13','#ffffff']];
+  var img=new Image();img.src='../img/art/warhol.jpg';var cells=[];
+  img.onload=function(){
+    var W=270,H=Math.round(W*img.naturalHeight/img.naturalWidth),src=document.createElement('canvas');src.width=W;src.height=H;var sx=src.getContext('2d');sx.drawImage(img,0,0,W,H);
+    var d=sx.getImageData(0,0,W,H).data,lum=new Uint8ClampedArray(W*H);for(var i=0,j=0;i<d.length;i+=4,j++)lum[j]=d[i]*.3+d[i+1]*.59+d[i+2]*.11;
+    var host=document.getElementById('nine');
+    P.forEach(function(pp,k){
+      var c=document.createElement('canvas');c.width=W;c.height=H;host.appendChild(c);
+      var ink=document.createElement('canvas');ink.width=W;ink.height=H;var ix=ink.getContext('2d'),id=ix.createImageData(W,H),a=id.data;
+      var th=78+(k%3)*14;for(var q=0;q<lum.length;q++){if(lum[q]<th){var o=q*4;a[o]=a[o+1]=a[o+2]=17;a[o+3]=255}}ix.putImageData(id,0,0);
+      var col=document.createElement('canvas');col.width=W;col.height=H;var cx=col.getContext('2d'),cd=cx.createImageData(W,H),b=cd.data,rgb=hex(pp[1]);
+      for(var q=0;q<lum.length;q++){if(lum[q]>=th-30&&lum[q]<190){var o=q*4;b[o]=rgb[0];b[o+1]=rgb[1];b[o+2]=rgb[2];b[o+3]=255}}cx.putImageData(cd,0,0);
+      cells.push({c:c,ink:ink,col:col,bg:pp[0],k:k});
+    });
+    draw();
+  };
+  function hex(h){return[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
+  var last=scrollY,v=0;
+  function draw(){cells.forEach(function(e){var x=e.c.getContext('2d'),W=e.c.width,H=e.c.height;x.fillStyle=e.bg;x.fillRect(0,0,W,H);
+      var dx=Math.sin(e.k*1.7)*(4+v),dy=Math.cos(e.k*2.3)*(3+v*.6);x.drawImage(e.col,dx,dy);x.drawImage(e.ink,0,0)})}
+  var run=false;
+  addEventListener('scroll',function(){if(run)return;run=true;requestAnimationFrame(function(){var y=scrollY;v=Math.min(18,Math.abs(y-last)*.25);last=y;draw();run=false;
+    clearTimeout(window._t);window._t=setTimeout(function(){v=0;draw()},140)})},{passive:true});
+})();
+</script>
+</body>
+</html>

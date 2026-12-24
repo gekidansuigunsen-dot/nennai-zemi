@@ -1,6 +1,7 @@
 /* 出願できる大学チェック（学部選びタブ・.dgc-mount）。データは /daigaku/ck.js（window.NZ_CK、dg_check.py が elig.py から生成）。
    評定平均と英検を選ぶと、各入試の出願資格と照らし合わせて「満たす／学科・方式による／届かない」に分ける。
-   選んだ値は localStorage の nz_ck に {h:"3.8",e:3} で残す（ほかのキー nz_seen・nz_back などとは別）。 */
+   学部・地域・併願のしぼり込みは /daigaku/ckf.js（window.NZ_CKF、hub/build-ckf.py が生成）を使う。無ければ、しぼり込みは出ない。
+   選んだ値は localStorage の nz_ck に {h:"3.8",e:3,f:"keizai",r:"関東",g:1} で残す（f・r・g はしぼり込み。ほかのキー nz_seen・nz_back などとは別）。 */
 (function () {
   var D = window.NZ_CK, mounts = [].slice.call(document.querySelectorAll('.dgc-mount'));
   var EL = ['なし', '3級', '準2級', '2級', '準1級', '1級'];
@@ -12,7 +13,7 @@
   function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
 
   var css = '' +
-  '.t-ck .t-body{padding-top:22px}.t-ck h2{font-size:clamp(1.6rem,8.2vw,2.7rem)}.t-ck .t-s{text-wrap:balance}' +
+  '.t-ck::before{inset:-40% -110%}.t-ck .t-body{padding-top:22px}.t-ck h2{font-size:clamp(1.6rem,8.2vw,2.7rem)}.t-ck .t-s{text-wrap:balance}' +
   '.ck-w{max-width:560px;margin:0 auto;text-align:left}' +
   '.ck-q{display:flex;align-items:center;gap:12px;margin:0 0 12px}' +
   '.ck-q>span:first-child{flex:none;width:4.6em;font-size:.74rem;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.9)}' +
@@ -24,6 +25,8 @@
   '.ck-ev button[aria-pressed=true]{background:#fff;color:var(--b);border-color:#fff}' +
   '.ck-nt{margin:2px 0 0 calc(4.6em + 12px);font-size:.7rem;line-height:1.6;color:rgba(255,255,255,.75)}' +
   '.ck-ks{margin:-4px 0 12px calc(4.6em + 12px)}.ck-ks a{display:inline-block;color:#fff;font-weight:700;text-underline-offset:3px}' +
+  '.ck-fl{margin:22px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.35)}' +
+  '.ck-now{margin:20px 0 -14px;font-size:.8rem;line-height:1.7;text-align:center;color:#fff}.ck-now button{margin-left:.8em;padding:4px 0;border:0;background:none;font:inherit;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px;cursor:pointer}' +
   '.ck-h{margin:28px 0 10px;font-size:.74rem;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.9);text-align:center}' +
   '.ck-h b{font-family:var(--f-min,serif);font-size:1.5rem;font-weight:600;letter-spacing:.02em;margin:0 3px;color:#fff}' +
   '.ck-rw{display:block;margin:0 0 10px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-decoration:none;line-height:1.5}' +
@@ -72,8 +75,21 @@
     return '<a class="ck-rw" href="/daigaku/' + d.s + '"><b>' + esc(d.u) + '</b><small>' + esc(d.m) + '</small><span class="ck-tg">' + tg + '</span></a>';
   }
 
+  var CF = window.NZ_CKF, RG = ['関東', '関西', '中部', 'そのほか'];
+  // しぼり込み：選んだ学部・地域でなければ外す。併願は、専願を外し、学科・方式で違うものは「学科・方式による」に回す
+  function pick(d, F) {
+    var k = d.s + '#' + d.m;
+    return (!F.r || d.r === F.r) && (!F.f || (CF.f[k] || '').split(' ').indexOf(F.f) >= 0) && (!F.g || !!CF.h[k]);
+  }
+  function hei(d, j) {
+    if (CF.h[d.s + '#' + d.m] === 'o') return j;
+    var t = (d.z || []).filter(function (z) { return z && z[0] === '併願'; })[0];
+    return { v: j.v === 'ok' ? 'mb' : j.v, why: j.why.concat([['q', '併願 ' + (t ? t[1] : '要項で確認')]]) };
+  }
+
   mounts.forEach(function (m) {
     var saved = load() || {}, h = parseFloat(saved.h) || 3.5, e = typeof saved.e === 'number' ? saved.e : 0, first = !load();
+    var F = { f: CF && CF.n.some(function (z) { return z[0] === saved.f; }) ? saved.f : '', r: CF && RG.indexOf(saved.r) >= 0 ? saved.r : '', g: CF && saved.g ? 1 : 0 };
     var U = {}; D.forEach(function (d) { U[d.u] = 1; });
     var opts = ''; for (var x = 50; x >= 25; x--) opts += '<option value="' + (x / 10).toFixed(1) + '">' + (x === 25 ? '2.5以下' : (x / 10).toFixed(1)) + '</option>';
     var t = document.createElement('section');
@@ -92,17 +108,29 @@
       '<p class="ck-nt ck-ks">評定平均がわからない人は → <a href="/hyotei-keisan">評定平均の計算機</a></p>' +
       '<div class="ck-q"><span>英検</span><div class="ck-ev" role="group" aria-label="英検">' + EL.map(function (l, i) { return '<button type="button" data-e="' + i + '">' + l + '</button>'; }).join('') + '</div></div>' +
       '<p class="ck-nt">GTEC・TEAP・IELTS・TOEFLなどのスコアがある人は → <a href="/eigo-shikaku">英語資格の換算と出願チェック</a></p>' +
+      (CF ? '<div class="ck-fl"><label class="ck-q"><span>学部</span><span class="ck-sel"><select data-f aria-label="学部でしぼる"><option value="">すべての学部</option>' +
+        CF.n.map(function (z) { return '<option value="' + z[0] + '">' + esc(z[1]) + '</option>'; }).join('') + '</select></span></label>' +
+        '<div class="ck-q"><span>地域</span><div class="ck-ev ck-rg" role="group" aria-label="地域でしぼる">' + [''].concat(RG).map(function (r) { return '<button type="button" data-r="' + r + '">' + (r || 'すべて') + '</button>'; }).join('') + '</div></div>' +
+        '<div class="ck-q"><span>併願</span><div class="ck-ev ck-hg" role="group" aria-label="併願でしぼる"><button type="button" data-g="0">すべて</button><button type="button" data-g="1">併願できる入試だけ</button></div></div></div>' : '') +
       '<div class="ck-r" aria-live="polite"></div>' +
       '<p class="ck-ft">大学の募集要項にある「出願資格」だけを照らし合わせています。評定は全体の評定平均で見ています。科目ごとの評定・活動実績・卒業年などの条件と最新の要項は、各大学のページで確かめてください。</p>' +
       '</div></div>';
     m.replaceWith(t);
-    var sel = t.querySelector('select'), evb = [].slice.call(t.querySelectorAll('.ck-ev button')), out = t.querySelector('.ck-r');
+    var sel = t.querySelector('select'), evb = [].slice.call(t.querySelectorAll('.ck-ev button[data-e]')), fs = t.querySelector('select[data-f]'), rgb = [].slice.call(t.querySelectorAll('[data-r]')), hgb = [].slice.call(t.querySelectorAll('[data-g]')), out = t.querySelector('.ck-r');
     sel.value = (Math.max(2.5, Math.min(5, h))).toFixed(1);
+    if (fs) fs.value = F.f;
     var open = { ok: false, mb: false, ng: false };
+    function keep() { first = false; open = { ok: false, mb: false, ng: false }; var v = { h: sel.value, e: e }; ['f', 'r', 'g'].forEach(function (k) { if (F[k]) v[k] = F[k]; }); save(v); draw(); }
+    function now() { // いま効いているしぼり込み
+      var w = [F.f ? fs.options[fs.selectedIndex].text : '', F.r === 'そのほか' ? '関東・関西・中部のほか' : F.r, F.g ? '併願できる' : ''].filter(Boolean);
+      return w.length ? '<p class="ck-now">' + esc(w.join('・')) + ' でしぼり込み中<button type="button" data-clr>すべてに戻す</button></p>' : '';
+    }
     function draw() {
       h = parseFloat(sel.value); evb.forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-e') === e); });
+      rgb.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-r') === F.r); });
+      hgb.forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-g') === F.g); });
       var G = { ok: [], mb: [], ng: [] };
-      D.forEach(function (d) { var j = judge(d, h, e); G[j.v].push([d, j]); });
+      D.forEach(function (d) { if (CF && !pick(d, F)) return; var j = judge(d, h, e); if (F.g) j = hei(d, j); G[j.v].push([d, j]); });
       G.ok.sort(function (a, b) { return req(b[0]) - req(a[0]); });
       function nc(d) { return (d.h[0] === 'c') + (d.e[0] === 'c'); }
       G.mb.sort(function (a, b) { return nc(a[0]) - nc(b[0]); });
@@ -112,13 +140,16 @@
         return '<p class="ck-h">' + title + '<b>' + L.length + '</b>件</p>' + L.slice(0, n).map(function (z) { return card(z[0], z[1]); }).join('') +
           (L.length > n ? '<button type="button" class="ck-more" data-k="' + k + '">あと' + (L.length - n) + '件を見る</button>' : '');
       }
-      out.innerHTML = (first ? '<p class="ck-h" style="margin-top:22px">たとえば 評定' + sel.value + '・英検' + EL[e] + 'なら</p>' : '') +
-        (G.ok.length ? '' : '<p class="ck-h">出願資格を満たす<b>0</b>件</p><p class="ck-0">評定や英検の条件がそろう入試は、まだ見つかりませんでした。条件のない入試は「学科・方式による」の中にもあります。</p>') +
+      out.innerHTML = now() + (first ? '<p class="ck-h" style="margin-top:22px">たとえば 評定' + sel.value + '・英検' + EL[e] + 'なら</p>' : '') +
+        (G.ok.length ? '' : '<p class="ck-h">出願資格を満たす<b>0</b>件</p><p class="ck-0">評定や英検の条件がそろう入試は、まだ見つかりませんでした。' + (G.mb.length ? '「学科・方式によっては出せる」の中にもあります。' : now() ? 'しぼり込みを1つゆるめてみてください。' : '') + '</p>') +
         sec('ok', '出願資格を満たす', 6) + sec('mb', '学科・方式によっては出せる', 3) + sec('ng', 'あと一歩', 3);
     }
-    sel.addEventListener('change', function () { first = false; save({ h: sel.value, e: e }); draw(); });
-    evb.forEach(function (b) { b.addEventListener('click', function () { first = false; e = +b.getAttribute('data-e'); save({ h: sel.value, e: e }); draw(); }); });
-    out.addEventListener('click', function (ev) { var b = ev.target.closest('.ck-more'); if (b) { open[b.getAttribute('data-k')] = true; draw(); } });
+    sel.addEventListener('change', function () { keep(); });
+    evb.forEach(function (b) { b.addEventListener('click', function () { e = +b.getAttribute('data-e'); keep(); }); });
+    if (fs) fs.addEventListener('change', function () { F.f = fs.value; keep(); });
+    rgb.forEach(function (b) { b.addEventListener('click', function () { F.r = b.getAttribute('data-r'); keep(); }); });
+    hgb.forEach(function (b) { b.addEventListener('click', function () { F.g = +b.getAttribute('data-g'); keep(); }); });
+    out.addEventListener('click', function (ev) { if (ev.target.closest('[data-clr]')) { F = { f: '', r: '', g: 0 }; fs.value = ''; keep(); return; } var b = ev.target.closest('.ck-more'); if (b) { open[b.getAttribute('data-k')] = true; draw(); } });
     draw();
     if (location.hash === '#ck') setTimeout(function () { t.scrollIntoView(); }, 300);
   });

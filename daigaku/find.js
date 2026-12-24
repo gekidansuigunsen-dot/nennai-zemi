@@ -6,6 +6,7 @@
   if (!D || (!homes.length && !oth)) return;
   var here = (location.pathname.match(/daigaku\/([^/.?#]+)/) || [])[1] || '';
   var LINE = 'https://lin.ee/QtevyPN';
+  var SOTOV = 's2'; // /daigaku/soto.js の番号。中身を変えたら上げる
   var PAGEV = 'b'; // 大学別ページ下の形：a=検索窓と大学群ボタンあり、b=タイルだけ
   var css = '' +
   '.dgf{margin-top:56px;padding:26px 18px 22px;border-radius:22px;background:var(--c1,#1d2440);color:#fff;position:relative;overflow:hidden}' +
@@ -41,10 +42,11 @@
   '.dgf-more{display:block;width:100%;margin-top:10px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:999px;padding:11px;font-size:.88rem;font-family:inherit;cursor:pointer}' +
   '.dgf-0{background:#fff;color:#111;border-radius:16px;padding:16px;margin-top:4px;font-size:.9rem;line-height:1.7}' +
   '.dgf-0 a{display:inline-block;margin-top:8px;background:#06c755;color:#fff;border-radius:999px;padding:9px 16px;text-decoration:none;font-weight:700}' +
+  '.dgf-so{margin-top:18px}.dgf-so>p{margin:0 0 10px;font-size:.84rem;font-weight:700;line-height:1.6}.dgf-so .dgf-m{white-space:normal}' +
   '.dgf-bk{display:block;margin-top:14px;color:#fff;font-size:.85rem;opacity:.85}' +
   /* ホーム・遊ぶ：サイトの目玉タイル（.tile）と同じ面に載せる */
   '.c5{--b:#7d1d4c;--x1:#ff4f8b;--x2:#ffb14a;--x3:#ff8fc4;--x4:#7a5cff;--x5:#e0306a}' +
-  '.t-dg .t-head{padding-bottom:0}' +
+  '.t-dg .t-head{padding-bottom:0}.t-dg h2{font-size:clamp(1.6rem,8.2vw,2.7rem)}.t-dg .t-s{text-wrap:balance}' +
   '.dgf.home{margin:0;padding:0;background:none;color:#fff;border-radius:0;overflow:visible;text-align:left;max-width:560px;margin:0 auto}' +
   '.dgf.home:before,.dgf.home:after{display:none}' +
   '.dgf.home .dgf-box{background:#fff;border-radius:999px;box-shadow:0 10px 26px -8px rgba(40,0,30,.45);padding:0 8px 0 18px}' +
@@ -210,10 +212,30 @@
     (home ? '<div class="dgf-ex"><p>たとえば、こんなふうに</p>' + EX + '</div>' : '') +
     '<p class="dgf-n" aria-live="polite"></p><ul class="dgf-l"></ul><button type="button" class="dgf-more" hidden></button>' +
     (home ? '<button type="button" class="dgf-all">すべての大学・入試を見る（' + D.length + '件）</button>' : '') +
-    '<div class="dgf-0" hidden></div><a class="dgf-bk" href="/hondana/">攻略の手引き 本棚（大学・学部ごとの手引き）を見る →</a>';
+    '<div class="dgf-so" hidden></div><div class="dgf-0" hidden></div><a class="dgf-bk" href="/hondana/">攻略の手引き 本棚（大学・学部ごとの手引き）を見る →</a>';
   nav.replaceWith(wrap);
   var inp = sec.querySelector('input'), x = sec.querySelector('.dgf-x'), ul = sec.querySelector('.dgf-l'),
-    n = sec.querySelector('.dgf-n'), more = sec.querySelector('.dgf-more'), zero = sec.querySelector('.dgf-0');
+    n = sec.querySelector('.dgf-n'), more = sec.querySelector('.dgf-more'), zero = sec.querySelector('.dgf-0'), so = sec.querySelector('.dgf-so');
+  // まだページのない大学（/daigaku/soto.js）：大学の公式の入試ページへつなぐ。打ち始めたときに読み込む
+  function soto(toks) {
+    if (page || !toks.length) { so.hidden = true; return 0; }
+    if (!window.NZ_SOTO) {
+      if (!window.NZ_SOTO_L) { window.NZ_SOTO_L = 1; var j = document.createElement('script'); j.src = '/daigaku/soto.js?v=' + SOTOV; j.onload = function () { document.dispatchEvent(new Event('nz-soto')); }; document.head.appendChild(j); }
+      so.hidden = true; return 0;
+    }
+    var h = window.NZ_SOTO.filter(function (d) {
+      var nm = nz(d[0]);
+      return toks.every(function (t) { var u = t.replace(/(大学|だいがく|大|だい)$/, ''); return u && (nm.indexOf(t) >= 0 || nm.replace(/大学$/, '').indexOf(u) >= 0); });
+    });
+    var u0 = toks[0] ? toks[0].replace(/(大学|大)$/, '') : '';
+    h.sort(function (a, b) { return (nz(b[0]).indexOf(u0) === 0) - (nz(a[0]).indexOf(u0) === 0) || a[0].length - b[0].length; });
+    so.hidden = !h.length;
+    so.innerHTML = h.length ? '<p>ページのない大学は、公式サイトへ</p><ul class="dgf-l">' + h.slice(0, 12).map(function (d) {
+      return '<li><a href="' + esc(d[2]) + '" target="_blank" rel="noopener"><span class="dgf-u">' + esc(d[0]) + '</span><span class="dgf-m">' + { k: '国立', p: '公立', s: '私立' }[d[1]] + '・' + (d[3] ? '公式サイトを開く' : '公式の入試ページを開く') + ' ↗</span></a></li>';
+    }).join('') + '</ul>' : '';
+    return h.length;
+  }
+  document.addEventListener('nz-soto', function () { draw(); });
   function row(d) {
     if (home) return '<li><a href="/daigaku/' + d.s + '"><span class="dgf-u">' + esc(d.u) + '</span><span class="dgf-m">' + esc(d.m) + '</span><span class="dgf-tg">' + tags(d) + '</span></a></li>';
     var ic = '<span class="dgf-ic' + (d.t === 'suisen' ? ' s' : '') + '" aria-hidden="true"' + (home ? ' style="--ic:' + pal(d.u)[2] + '"' : '') + '>' + esc(d.u.charAt(0)) + '</span>';
@@ -268,8 +290,9 @@
     ul.innerHTML = hit.slice(0, lim).map(row).join('');
     more.hidden = hit.length <= lim; more.textContent = 'あと' + (hit.length - lim) + '件を見る';
     n.textContent = toks.length || chip !== 'all' ? hit.length + '件' + (raw ? '（「' + raw + '」）' : '') : '大学・入試のページ ' + D.length + '件（' + olabel() + '）';
+    var sn = soto(toks);
     zero.hidden = !!hit.length;
-    if (!hit.length) zero.innerHTML = '<b>「' + esc(raw || '') + '」</b>のページは、まだありません。<br>志望校・学部・入試に合わせた「攻略の手引き」なら、どの大学でも無料で作ってお渡しします。<br><a href="' + LINE + '" target="_blank" rel="noopener">LINEで手引きをもらう</a>';
+    if (!hit.length) zero.innerHTML = '<b>「' + esc(raw || '') + '」</b>のページは、まだありません。' + (sn ? '上の大学の公式サイトで、日程と出願の条件を確かめられます。' : '') + '<br>志望校・学部・入試に合わせた「攻略の手引き」なら、どの大学でも無料で作ってお渡しします。<br><a href="' + LINE + '" target="_blank" rel="noopener">LINEで手引きをもらう</a>';
   }
   inp.addEventListener('input', function () { open = false; draw(); });
   inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') inp.blur(); });
@@ -290,6 +313,8 @@
   }
   var dgk = document.getElementById('dgk');
   if (dgk) { var uu = {}; D.forEach(function (d) { uu[d.u] = 1; }); dgk.textContent = Object.keys(uu).length + '大学・' + D.length + 'の入試'; }
+  // 文章の中の大学の数（<span data-dgu>）は、いつも実際の数にそろえる
+  [].forEach.call(document.querySelectorAll('[data-dgu]'), function (x) { var u = {}; D.forEach(function (d) { u[d.u] = 1; }); x.textContent = Object.keys(u).length; });
   homes.forEach(function (m) { make(m, true); });
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-dgopen]'); if (!b) return;

@@ -41,7 +41,7 @@ NAME['/ochitara'] = '総合型選抜に落ちたら、次にやること';
 NAME['/nittei'] = '志望校の出願カレンダー';
 NAME['/heigan-plan'] = '併願プランメーカー';
 NAME['/madamaniau'] = '総合型選抜・推薦は、まだ間に合う？';
-NAME['/nanido'] = '総合型選抜の難易度ランキング';
+NAME['/nanido'] = '総合型選抜・推薦の難易度ランキング';
 NAME['/jittai'] = '年内入試の実態調査 2027';
 NAME['/henko-2028'] = '2028年度入試の変更点まとめ';
 NAME['/toyo-2028'] = '東洋大の基礎学力テスト型は2028年度から廃止';
@@ -99,7 +99,7 @@ const CL = [
   { pil: 'sogo', label: '総合型選抜の準備', pages: ['/calendar', '/nittei', '/heigan-plan', '/giho/hyotei', '/hyotei-keisan', '/eigo-shikaku', '/joken/', '/hyotei-nashi', '/heigan', '/eiken', '/ryoho', '/jisseki-nashi', '/jisseki-sheet', '/kou2-jisseki', '/shakaijin', '/bairitsu', '/nanido', '/jittai', '/ukariyasui', '/ochitara', '/madamaniau', '/merit-demerit', '/katsudo-hokokusho', '/entry-sheet', '/happyo', '/henko-2028', '/toyo-2028', '/kobe-shi-2028', '/shiboko', '/shutsugan', '/opencampus', '/admission-policy', '/sports-suisen', '/column/oya', '/column/juku', '/column/beikoku-ao'], crumb: ['総合型選抜とは', '/sogo'] },
   { pil: 'sogo', label: '面接・話す力', pages: ['/gokui/presentation', '/giho/gd', '/giho/kincho', '/giho/presentation', '/giho/interview'] },
   { pil: 'sogo', label: '小論文・考える力', pages: ['/shoronbun-kakomon', '/shoronbun-odai', '/giho/benkyo', '/giho/logic', '/giho/dokusho', '/giho/fukugan'] },
-  { pil: 'sogo', label: '教養の扉', pages: ['/column/kenchikuka', '/column/singularity', '/column/doping', '/column/handotai', '/column/doubutsu', '/column/seiyo', '/column/kpop', '/column/sumaho', '/column/sf', '/column/shigoto', '/column/art', '/column/russia', '/jiji/senkyo', '/column/hattatsu', '/column/libertarian', '/column/hiphop', '/column/kodo', '/column/atarashii'], crumb: ['教養の扉', '/kiji?c=column'] },
+  { pil: 'sogo', label: '教養の扉', pages: ['/column/kenchikuka', '/column/singularity', '/column/handotai', '/column/doubutsu', '/column/seiyo', '/column/kpop', '/column/sumaho', '/column/sf', '/column/shigoto', '/column/art', '/column/russia', '/jiji/senkyo', '/column/hattatsu', '/column/libertarian', '/column/hiphop', '/column/kodo', '/column/atarashii'], crumb: ['教養の扉', '/kiji?c=column'] },
   { pil: 'jiji', label: '時事', pages: ['/jiji/ai', '/jiji/kodomo', '/jiji/jinko', '/jiji/gender', '/jiji/kiko', '/jiji/sensou'], more: ['/kw/'] },
   { pil: 'gakubu', label: '学部別の対策', pages: window.NZ.filter(x => x.c === 'gakubu' && x.p.startsWith('/gakubu/')).map(x => x.p), crumb: ['学部別の対策', '/gakubu/'], few: true, more: ['/shindan', '/kw/'] },
   { pil: 'sogo', label: '大学別の対策', pages: fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html') && !f.endsWith('-suisen.html')).map(f => '/daigaku/' + f.replace(/\.html$/, '')), more: ['/hondana/'], nosib: true },
@@ -123,7 +123,7 @@ const NEAR = [
   ['/kou2-jisseki', '/column/oya', '/column/juku', '/column/beikoku-ao'],
   ['/column/kenchikuka', '/column/art', '/column/seiyo', '/column/sf', '/column/hiphop', '/column/kpop'],
   ['/column/singularity', '/column/shigoto', '/column/handotai', '/column/libertarian', '/column/sumaho'],
-  ['/column/doubutsu', '/column/doping', '/column/russia', '/jiji/senkyo', '/column/kodo'],
+  ['/column/doubutsu', '/column/russia', '/jiji/senkyo', '/column/kodo'],
   ['/column/hattatsu', '/column/atarashii', '/column/sumaho', '/column/kodo'],
 ];
 function nearFirst(p, sib, pages) {

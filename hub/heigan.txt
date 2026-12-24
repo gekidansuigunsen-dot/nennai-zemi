@@ -229,6 +229,7 @@ AO Ⅲ期 | 併
 @teikyo-sougou 併 | 医学部の公募制などを除く
 @tmu-suisen 専
 @todai-suisen 専
+@hitotsubashi-suisen 専 | 一橋の一般選抜（前期・後期）には別に出せます
 @tohoku-ao 専
 @tohoku-gakuin-sougou 専
 @tokai-suisen 一
@@ -275,3 +276,17 @@ AC入試（総合型） | 違 | 体育専門学群は合格したら入学の約
 @ycu-kokusai 専
 @ycu-sougou 専
 @ynu-sougou 専
+@isct-sougou 専
+@meigaku-sougou 約
+@kokugakuin-sougou 併
+@musashi-sougou 併 | 社会学部のゼミ力重視方式だけは専願です
+@kit-sougou 専
+@okayama-sougou 専
+@kanazawa-sougou 専
+@bunkyo-sougou 併 | 教育学部や、人間科学・臨床心理の2学科などは専願です
+公募制推薦 | 専
+@kansai-koubo 専 | 化学・物質工学科だけ、併願できる枠があります。商学部は、辞退すると高校の次の年の出願が認められないことがあります
+@kwansei-tokushoku 専 | 審査日のあとは辞退できません
+@saitama-sougou 専
+@seinan-sougou 専
+@nittai-sougou 約 | 入学手続きをしたあとは、他大学の入試は受けられません

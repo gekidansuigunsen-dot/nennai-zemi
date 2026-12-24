@@ -20,15 +20,15 @@ import html, json, os, re, subprocess, sys
 # いまの読み込み番号。共通ファイルを変えたら、ここを上げて実行する
 VERS = {
     '/daigaku/daigaku.css': 'd12',
-    '/daigaku/dgp.css': 'g2',
+    '/daigaku/dgp.css': 'g3',
     '/daigaku/dgp.js': 'g1',
     '/daigaku/fav.js': 'fv6',
-    '/daigaku/mine.js': 'm1',
-    '/daigaku/nd.js': 'n1',
+    '/daigaku/mine.js': 'm2',
+    '/daigaku/nd.js': 'n4',
     '/tabbar.js': '9kk6pr',
     '/nzh.css': '6',
     '/kw/colink.js': '9',
-    '/next.js': 'c88nw',
+    '/next.js': 'c89jk',
 }
 SKIP_DIRS = ('wordpress/', '.github/', 'lab/', 'node_modules/')
 

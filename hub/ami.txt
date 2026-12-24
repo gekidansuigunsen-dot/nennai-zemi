@@ -32,7 +32,6 @@ Whyを3回くりかえして｜/column/gutai-chusho｜「なぜ？」で上が�
 @/giho/fukugan
 著者を、すぐに信じない｜/column/russia｜「悪者」と言われる国を、両側から見てみる
 「なぜ」で、問いを育てる｜/shoronbun-odai｜お題をひとつ引いて、問いを育てる練習をする
-「かえって」を、探す｜/column/doping｜「当たり前にダメ」を、理由から問い直す
 1行の主張を、6つのレン｜/column/gutai-chusho｜見る角度の次は、見る高さを変える
 入試で問われるポイント｜/giho/logic｜見つけた視点を、筋の通った文章にする
 
@@ -156,12 +155,6 @@ AIが描いた絵は、だれの｜/column/ai｜AIで作ったものを、入試
 真似してはいけないこと｜/column/oya｜親が手を出しすぎると、何が起きるか
 結論：いちばん良い部分は｜/jisseki-sheet｜お金をかけずに、いまある活動を書き出す
 
-@/column/doping
-禁止を決める3つの基準｜/jiji/senkyo｜「公平」の線引きは、選挙でも揺れている
-国が選手に薬を使わせた事｜/column/russia｜国がしたことを、選手や国民まで背負うのか
-線引きは、いつも揺れてい｜/column/doubutsu｜どこに線を引くか。相手が動物ならどう考える
-面接と小論文のための問い｜/shoronbun-kakomon#s-spo｜スポーツの小論文で、実際に出た問い
-
 @/column/doubutsu
 「話せるか」ではなく「苦｜/giho/logic｜ここまでの議論に、飛躍がないか調べる道具
 1年に7億羽の、そのうし｜/gakubu/nogaku｜畜産を内側から変えたい人の学部
@@ -242,7 +235,6 @@ CDはグッズとして売り、｜/gakubu/keiei｜売り方を学びたいな�
 
 @/column/russia
 ロシアの側からは、どう見｜/jiji/sensou｜いまの戦争を、地図の上で確かめる
-国と、人を分ける｜/column/doping｜国の不正と、選手ひとりの責任
 「悪者」と決めると、何が｜/giho/logic｜「悪者だから」で終わる議論の、足りない前提
 面接や小論文で聞かれたら｜/shoronbun-kakomon#s-kok｜国際系の小論文を、実際の問題で見る
 
@@ -638,5 +630,5 @@ seisaku｜s-sha｜/jiji/jinko｜地域を語る前に、人口の数字を3つ�
 shakai｜s-sha｜/jiji/gender｜「ふつう」を疑う、いちばん近い入り口｜/column/hiphop｜街角の音楽から、社会を読む
 shingaku｜s-bun｜/column/seiyo｜聖書の物語を、絵で読んできた人たち｜/column/doubutsu｜命に線を引くのは、だれか
 shinri｜s-shi｜/column/hattatsu｜名前がつくことの、意味を考える｜/column/kodo｜心のクセを、お金の実験で見る
-sports｜s-spo｜/column/doping｜薬はだめで、高地トレーニングはいい理由｜/giho/kincho｜本番に強くなる方法を、研究で見る
-yakugaku｜s-iya｜/column/doping｜同じ薬が、治療にも不正にもなる｜/column/doubutsu｜薬の実験と、動物の命
+sports｜s-spo｜/sports-suisen｜競技の実績を、出願でどう使うか｜/giho/kincho｜本番に強くなる方法を、研究で見る
+yakugaku｜s-iya｜/column/doubutsu｜薬の実験と、動物の命｜/giho/benkyo｜覚えることが多い学部だから、勉強法も科学で選ぶ

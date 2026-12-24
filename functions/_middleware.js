@@ -32,6 +32,7 @@ const GONE = {
   '/column/cool-japan': '/gakubu/kokusai',
   '/column/okane': '/gakubu/keizai',
   '/column/food-loss': '/gakubu/nogaku',
+  '/column/doping': '/gakubu/sports',
 };
 const TABS = {
   '/shiru': ['はじめて（総合型選抜のしくみ・日程・倍率・時事）', '総合型選抜・学校推薦型選抜のしくみ、年内入試の日程、倍率、出願の条件、面接で聞かれる時事。受験生がまず知っておくことをまとめました。'],

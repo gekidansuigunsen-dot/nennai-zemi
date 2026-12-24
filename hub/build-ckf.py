@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """出願できる入試の「絞り込み」と、大学別ページの「あなたの評定で出せる？」のデータを作る。
   python3 -I hub/build-ckf.py
-  daigaku/ckf.js … window.NZ_CKF = {n:[[印,学部の名前],…], k:{国公立のページ}, f:{"slug#方式名":"印 印"}}  評定平均の計算機（keisan.js）が使う
+  daigaku/ckf.js … window.NZ_CKF = {n:[[印,学部の名前],…], k:{国公立のページ}, f:{"slug#方式名":"印 印"}, h:{"slug#方式名":"o" か "m"}}
+                   評定平均の計算機（keisan.js）と、出願できる大学チェック（check.js）が使う。h は併願：o=できる、m=学科・方式で違うか要項で確認、書いていないもの=専願・第一志望
   daigaku/nd.js  … window.NZ_ND = {n:入試の数, s:{slug:[[入試の名前,順位],…]}}  大学別ページ（mine.js）が使う。順位は hub/nanido.json
 大学や入試を足して daigaku/ck.js か hub/nanido.json が変わったら流し、変わったファイルの番号（ckf.js は build-keisan.js の FV、nd.js は nz_polish.py の VERS）を上げる。
 学部の分け方は hub/gakubu.json（条件でさがす一覧）と同じ。大学別ページの本文に出てくる学部・学科の名前で分ける。
@@ -30,7 +31,16 @@ SKIP = re.compile(r'^(?:複数|各|全|他|同|本学|当該|志望|希望|学�
 HAND = {  # 名前だけでは分からないものを手で決める
     'keio-sfc': 'seisaku kankyo ds', 'kokugakuin-kanko': 'kanko', 'nihon-kikikanri': 'seisaku', 'uec-suisen': 'riko ds', 'kit-suisen': 'riko ds kenchiku design nogaku',
     'toyo-rikei': 'riko ds nogaku eiyo kenchiku kankyo', 'hosei-career': 'kyoiku', 'musashino-ningen': 'shinri fukushi',
-    'aoyama-community': 'shakai', 'gakugei-suisen': 'kyoiku', 'obirin-sougou': 'kokusai keiei design fukushi kyoiku'}
+    'aoyama-community': 'shakai', 'gakugei-suisen': 'kyoiku', 'obirin-sougou': 'kokusai keiei design fukushi kyoiku',
+    'isct-sougou': 'riko ds kenchiku nogaku', 'kit-sougou': 'riko ds kenchiku design nogaku', 'musashi-media': 'media', 'meigaku-fukushi': 'fukushi'}
+
+HANDM = {  # 1つのページの中で、入試ごとに学部が違うもの（ページ#方式）
+    'meigaku-sougou#英文・国際経営': 'bun gaikokugo keiei', 'meigaku-sougou#社会福祉・政治': 'hou fukushi', 'meigaku-sougou#心理・消費情報環境法': 'shinri hou',
+    'meigaku-sougou#国際B・グローバル法': 'hou kokusai', 'meigaku-sougou#芸術・社会・国際A': 'bun design shakai kokusai',
+    'okayama-sougou#総合型選抜': 'bun hou keizai kyoiku riko kango yakugaku',
+    'kanazawa-sougou#総合型選抜Ⅰ（経済・国際）': 'keizai kokusai', 'kanazawa-sougou#総合型選抜Ⅱ': 'bun hou kanko kyoiku riko ds nogaku design sports',
+    'kansai-koubo#理系3学部': 'riko kenchiku nogaku', 'seinan-sougou#商学部以外': 'gaikokugo kokusai hou keizai hoiku shinri fukushi',
+    'saitama-sougou#総合型 経済': 'keizai', 'saitama-sougou#総合型 生体制御・情報工': 'riko nogaku ds', 'saitama-sougou#学校推薦型選抜': 'bun kokusai kyoiku riko'}
 
 
 def cat(t):
@@ -80,18 +90,43 @@ for d in CK:
         c = m | ({x for x, _ in cats(L[d['s']]['m'])} if fac[d['s']] else set())  # 方式の名前に学部・学科があれば、それだけ（学部のページは、その学部も）
     else:
         c = m | page[d['s']]
+    c = set(HANDM[d['s'] + '#' + d['m']].split()) if d['s'] + '#' + d['m'] in HANDM else c
     if not fac[d['s']]:             # 学部のページが別にある大学は、そちらだけを出す（同じ入試が2つ並ばないように）
         c = {x for x in c if not any(L[o]['u'] == d['u'] and fac[o] and x in page[o] for o in page)}
     f[d['s'] + '#' + d['m']] = ' '.join(k for k, _ in NAME if k in c)
+# 併願できるか：その入試の出願資格のタイルを先に見て、はっきりしないものは併願プランメーカーの hub/heigan.txt で補う
+HG, cur = {}, None
+for l in rd('hub/heigan.txt').splitlines():
+    if l.startswith('@'):
+        cur = l[1:].split()[0]
+        HG[cur] = [l.split()[1]]
+    elif cur and '|' in l and not l.startswith('#'):
+        HG[cur].append(l.split('|')[1].strip())
+
+
+def heigan(d):
+    v = next((z[1] for z in (d.get('z') or []) if z and z[0] == '併願'), '')
+    if re.match(r'(?:全方式で)?併願できる$|専願制?ではない|他大学との併願は妨げない', v):
+        return 'o'
+    if re.match(r'専願$|なし（(?:専願|第一志望)）|第一志望|入学確約|(?:合格したら)?入学を確約', v):
+        return 'x'
+    if v in ('要項で確認', '禁止はされていない'):
+        return 'm'
+    c = {{'併': 'o', '専': 'x', '一': 'x', '約': 'x', '禁': 'x'}.get(k, 'm') for k in HG.get(d['s'], ['？'])}
+    return c.pop() if len(c) == 1 else 'm'
+
+
+hei = {d['s'] + '#' + d['m']: heigan(d) for d in CK}
 miss = [d['s'] for d in CK if d['s'] not in KIND]
 assert not miss, '国公立か私立か分からないページ: %s' % miss
-js('daigaku/ckf.js', 'NZ_CKF', '出願できる入試の絞り込み（学部・国公立と私立）', {'n': NAME, 'k': {s: 1 for s in sorted(page) if KIND[s] != 'shi'}, 'f': f})
+js('daigaku/ckf.js', 'NZ_CKF', '出願できる入試の絞り込み（学部・国公立と私立・併願）', {'n': NAME, 'k': {s: 1 for s in sorted(page) if KIND[s] != 'shi'}, 'f': f, 'h': {k: v for k, v in hei.items() if v != 'x'}})
 N = json.loads(rd('hub/nanido.json'))
 nd = {}
 for r in N['rows']:
-    nd.setdefault(r['s'], []).append([r['n'], r['rank']])
+    nd.setdefault(r['s'], []).append([r['n'] + ('（推薦）' if r['t'] == '推' else ''), r['rank']])
 js('daigaku/nd.js', 'NZ_ND', '難易度ランキングの順位（大学別ページ用）', {'n': N['n'], 's': nd})
 print('ckf.js %d入試（学部なし %s）' % (len(f), [k for k, v in f.items() if not v]), '/ nd.js %dページ' % len(nd))
 for k, n in NAME:
     print(n, sum(k in v.split() for v in f.values()), end='  ')
 print()
+print('併願', {k: list(hei.values()).count(k) for k in 'omx'})

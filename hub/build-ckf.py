@@ -30,7 +30,16 @@ SKIP = re.compile(r'^(?:複数|各|全|他|同|本学|当該|志望|希望|学�
 HAND = {  # 名前だけでは分からないものを手で決める
     'keio-sfc': 'seisaku kankyo ds', 'kokugakuin-kanko': 'kanko', 'nihon-kikikanri': 'seisaku', 'uec-suisen': 'riko ds', 'kit-suisen': 'riko ds kenchiku design nogaku',
     'toyo-rikei': 'riko ds nogaku eiyo kenchiku kankyo', 'hosei-career': 'kyoiku', 'musashino-ningen': 'shinri fukushi',
-    'aoyama-community': 'shakai', 'gakugei-suisen': 'kyoiku', 'obirin-sougou': 'kokusai keiei design fukushi kyoiku'}
+    'aoyama-community': 'shakai', 'gakugei-suisen': 'kyoiku', 'obirin-sougou': 'kokusai keiei design fukushi kyoiku',
+    'isct-sougou': 'riko ds kenchiku nogaku', 'kit-sougou': 'riko ds kenchiku design nogaku', 'musashi-media': 'media', 'meigaku-fukushi': 'fukushi'}
+
+HANDM = {  # 1つのページの中で、入試ごとに学部が違うもの（ページ#方式）
+    'meigaku-sougou#英文・国際経営': 'bun gaikokugo keiei', 'meigaku-sougou#社会福祉・政治': 'hou fukushi', 'meigaku-sougou#心理・消費情報環境法': 'shinri hou',
+    'meigaku-sougou#国際B・グローバル法': 'hou kokusai', 'meigaku-sougou#芸術・社会・国際A': 'bun design shakai kokusai',
+    'okayama-sougou#総合型選抜': 'bun hou keizai kyoiku riko kango yakugaku',
+    'kanazawa-sougou#総合型選抜Ⅰ（経済・国際）': 'keizai kokusai', 'kanazawa-sougou#総合型選抜Ⅱ': 'bun hou kanko kyoiku riko ds nogaku design sports',
+    'kansai-koubo#理系3学部': 'riko kenchiku nogaku', 'seinan-sougou#商学部以外': 'gaikokugo kokusai hou keizai hoiku shinri fukushi',
+    'saitama-sougou#総合型 経済': 'keizai', 'saitama-sougou#総合型 生体制御・情報工': 'riko nogaku ds', 'saitama-sougou#学校推薦型選抜': 'bun kokusai kyoiku riko'}
 
 
 def cat(t):
@@ -80,6 +89,7 @@ for d in CK:
         c = m | ({x for x, _ in cats(L[d['s']]['m'])} if fac[d['s']] else set())  # 方式の名前に学部・学科があれば、それだけ（学部のページは、その学部も）
     else:
         c = m | page[d['s']]
+    c = set(HANDM[d['s'] + '#' + d['m']].split()) if d['s'] + '#' + d['m'] in HANDM else c
     if not fac[d['s']]:             # 学部のページが別にある大学は、そちらだけを出す（同じ入試が2つ並ばないように）
         c = {x for x in c if not any(L[o]['u'] == d['u'] and fac[o] and x in page[o] for o in page)}
     f[d['s'] + '#' + d['m']] = ' '.join(k for k, _ in NAME if k in c)

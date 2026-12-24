@@ -31,6 +31,10 @@
       a.classList.add('has-th');
     });
 
+    // 章の終わりのカード（.nzw）でもう出ている記事は、途中の「あわせて読む」に重ねない（2026-12-24）
+    items = items.filter(function (a) { return !document.querySelector('.nzw a[href="' + a.getAttribute('href') + '"]'); });
+    if (!items.length) return;
+
     var H = document.documentElement.scrollHeight;
     if (H < innerHeight * 6) return; // 短いページには入れない
 
@@ -47,6 +51,8 @@
       }
       if (!b.parentElement || seen.indexOf(b) >= 0) return;
       seen.push(b);
+      var pv = b.previousElementSibling, w = pv && [].slice.call(pv.querySelectorAll('.nzw')).pop();
+      if (pv && (pv.classList.contains('nzw') || (w && pv.getBoundingClientRect().bottom - w.getBoundingClientRect().bottom < 160))) return; // すぐ上にカードがある
       var y = b.getBoundingClientRect().top + scrollY;
       if (y > H * 0.05 && y > minY + 10 && y < end.getBoundingClientRect().top + scrollY - innerHeight) cands.push({ el: b, f: y / H });
     });

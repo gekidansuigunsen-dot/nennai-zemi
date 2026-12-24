@@ -27,7 +27,7 @@
     var rank = '';
     if (rk) {
       var a = rk.slice().sort(function (x, y) { return x[1] - y[1]; });
-      rank = '<p class="my-r"><a href="/nanido?q=' + encodeURIComponent(un) + '">総合型選抜の難易度ランキング</a>では、' + esc(a[0][0]) + 'が' + N.n + '入試中<b>' + a[0][1] + '</b>位' + (a.length > 1 ? '。ほかの' + (a.length - 1) + '入試の順位も見られます' : '') + '。</p>';
+      rank = '<p class="my-r"><a href="/nanido?q=' + encodeURIComponent(un) + '">総合型・推薦の難易度ランキング</a>では、' + esc(a[0][0]) + 'が' + N.n + '入試中<b>' + a[0][1] + '</b>位' + (a.length > 1 ? '。ほかの' + (a.length - 1) + '入試の順位も見られます' : '') + '。</p>';
     }
     box.innerHTML = (R.length && J ? '<h3>あなたの評定で、出せる？</h3><div class="my-q"><label>評定平均<select aria-label="あなたの評定平均">' + o + '</select></label><label>英検<select aria-label="あなたの英検">' + EL.map(function (l, i) { return '<option value="' + i + '">' + l + '</option>'; }).join('') + '</select></label></div><div class="my-o" aria-live="polite"></div>' : '') + rank;
     var ft = el.querySelector('.el-f'); if (ft) el.insertBefore(box, ft.nextSibling); else el.appendChild(box);

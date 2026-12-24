@@ -89,7 +89,7 @@ js('daigaku/ckf.js', 'NZ_CKF', '出願できる入試の絞り込み（学部・
 N = json.loads(rd('hub/nanido.json'))
 nd = {}
 for r in N['rows']:
-    nd.setdefault(r['s'], []).append([r['n'], r['rank']])
+    nd.setdefault(r['s'], []).append([r['n'] + ('（推薦）' if r['t'] == '推' else ''), r['rank']])
 js('daigaku/nd.js', 'NZ_ND', '難易度ランキングの順位（大学別ページ用）', {'n': N['n'], 's': nd})
 print('ckf.js %d入試（学部なし %s）' % (len(f), [k for k, v in f.items() if not v]), '/ nd.js %dページ' % len(nd))
 for k, n in NAME:

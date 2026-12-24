@@ -10,6 +10,7 @@ require('./data.js');
 const { KG, KW } = window;
 require('./cols.js');
 require('../catalog.js');
+const MORE = require('./more.js');
 const KCOL = window.KCOL || [], NZ = window.NZ || [];
 // 1語1ページのURL（/kw/t/<番号>）。番号は kw/ids.json に残し、data.js の並びが変わっても同じ言葉は同じURLのままにする
 const idsPath = path.join(__dirname, 'ids.json');
@@ -247,6 +248,11 @@ KW.forEach((w, i) => {
 <h1>${esc(w[0])}とは<small>総合型選抜キーワードマップ</small></h1>
 <div class="def"><p>${esc(w[3])}</p></div>
 <p class="lv"><span class="s" aria-label="重要度${w[1]}">${stars(w[1])}</span>${LV[w[1]]}</p>
+`;
+  const mo = MORE[w[0]];
+  if (mo) h += `<h2>${esc(w[0])}を、もう少しくわしく</h2>
+${mo.p.map(x => `<p>${esc(x)}</p>`).join('\n')}
+<p class="note">出典：${mo.src.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join('、')}</p>
 `;
   if (rel.length) h += `<h2>つながる言葉<small>${rel.length}語</small></h2>
 <p class="note">「${esc(w[0])}」を説明するときは、つながる言葉と比べたり、組み合わせたりすると、話に筋が通ります。</p>

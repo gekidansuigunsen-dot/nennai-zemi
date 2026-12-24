@@ -23,6 +23,8 @@ VERS = {
     '/daigaku/dgp.css': 'g2',
     '/daigaku/dgp.js': 'g1',
     '/daigaku/fav.js': 'fv6',
+    '/daigaku/mine.js': 'm1',
+    '/daigaku/nd.js': 'n1',
     '/tabbar.js': '9kk6pr',
     '/nzh.css': '6',
     '/kw/colink.js': '9',
@@ -42,6 +44,8 @@ try:
 except Exception:
     PARSER = None
 
+with open(os.path.join(root, 'index.html'), encoding='utf-8') as _f:
+    INDEX = _f.read()
 with open(os.path.join(root, '.github/scripts/daigaku_photos.json'), encoding='utf-8') as _f:
     PHOTOS = json.load(_f)
 
@@ -120,7 +124,18 @@ def polish_daigaku(s, slug):
     if '/daigaku/dgp.css' not in s:
         s = re.sub(r'(<link rel="stylesheet" href="/nzh\.css\?v=[^"]*">)',
                    r'\1<link rel="stylesheet" href="/daigaku/dgp.css?v=0"><script src="/daigaku/dgp.js?v=0" defer></script>', s, count=1)
-    return campus_photo(s, slug, name)
+    return campus_photo(mine(s), slug, name)
+
+
+def mine(s):
+    """出願資格の下の「あなたの評定で、出せる？」（/daigaku/mine.js）。判定のデータの番号は、トップと同じものを入れる"""
+    if 'id="elig"' not in s:
+        return s
+    ck, cj = (re.search(r'/daigaku/%s\.js\?v=[\w-]+' % n, INDEX).group(0) for n in ('ck', 'check'))
+    tag = '<script src="/daigaku/mine.js?v=0" data-ck="%s" data-cj="%s" data-nd="/daigaku/nd.js?v=0" defer></script>' % (ck, cj)
+    if '/daigaku/mine.js' in s:
+        return re.sub(r'<script src="/daigaku/mine\.js[^>]*></script>', lambda _: tag, s, count=1)
+    return re.sub(r'(<script src="/daigaku/fav\.js[^>]*></script>)', lambda m: m.group(1) + tag, s, count=1)
 
 
 def cc_url(lic):

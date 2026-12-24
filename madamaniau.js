@@ -10,7 +10,7 @@
     if (e < today) { gone.push(tr); tr.className = 'off'; return; }
     live.push(tr);
     var n = Math.round((e - today) / DAY), m = document.createElement('em');
-    m.textContent = a <= today ? '受付中・' + (n ? 'あと' + n + '日' : '今日まで') : '受付まであと' + Math.round((a - today) / DAY) + '日';
+    m.textContent = !a ? '締切まであと' + n + '日' : a <= today ? '受付中・' + (n ? 'あと' + n + '日' : '今日まで') : '受付まであと' + Math.round((a - today) / DAY) + '日';
     c.appendChild(m);
   });
   if (gone.length) {

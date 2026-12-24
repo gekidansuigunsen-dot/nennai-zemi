@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """出願できる入試の「絞り込み」と、大学別ページの「あなたの評定で出せる？」のデータを作る。
   python3 -I hub/build-ckf.py
-  daigaku/ckf.js … window.NZ_CKF = {n:[[印,学部の名前],…], k:{国公立のページ}, f:{"slug#方式名":"印 印"}}  評定平均の計算機（keisan.js）が使う
+  daigaku/ckf.js … window.NZ_CKF = {n:[[印,学部の名前],…], k:{国公立のページ}, f:{"slug#方式名":"印 印"}, h:{"slug#方式名":"o" か "m"}}
+                   評定平均の計算機（keisan.js）と、出願できる大学チェック（check.js）が使う。h は併願：o=できる、m=学科・方式で違うか要項で確認、書いていないもの=専願・第一志望
   daigaku/nd.js  … window.NZ_ND = {n:入試の数, s:{slug:[[入試の名前,順位],…]}}  大学別ページ（mine.js）が使う。順位は hub/nanido.json
 大学や入試を足して daigaku/ck.js か hub/nanido.json が変わったら流し、変わったファイルの番号（ckf.js は build-keisan.js の FV、nd.js は nz_polish.py の VERS）を上げる。
 学部の分け方は hub/gakubu.json（条件でさがす一覧）と同じ。大学別ページの本文に出てくる学部・学科の名前で分ける。
@@ -93,9 +94,32 @@ for d in CK:
     if not fac[d['s']]:             # 学部のページが別にある大学は、そちらだけを出す（同じ入試が2つ並ばないように）
         c = {x for x in c if not any(L[o]['u'] == d['u'] and fac[o] and x in page[o] for o in page)}
     f[d['s'] + '#' + d['m']] = ' '.join(k for k, _ in NAME if k in c)
+# 併願できるか：その入試の出願資格のタイルを先に見て、はっきりしないものは併願プランメーカーの hub/heigan.txt で補う
+HG, cur = {}, None
+for l in rd('hub/heigan.txt').splitlines():
+    if l.startswith('@'):
+        cur = l[1:].split()[0]
+        HG[cur] = [l.split()[1]]
+    elif cur and '|' in l and not l.startswith('#'):
+        HG[cur].append(l.split('|')[1].strip())
+
+
+def heigan(d):
+    v = next((z[1] for z in (d.get('z') or []) if z and z[0] == '併願'), '')
+    if re.match(r'(?:全方式で)?併願できる$|専願制?ではない|他大学との併願は妨げない', v):
+        return 'o'
+    if re.match(r'専願$|なし（(?:専願|第一志望)）|第一志望|入学確約|(?:合格したら)?入学を確約', v):
+        return 'x'
+    if v in ('要項で確認', '禁止はされていない'):
+        return 'm'
+    c = {{'併': 'o', '専': 'x', '一': 'x', '約': 'x', '禁': 'x'}.get(k, 'm') for k in HG.get(d['s'], ['？'])}
+    return c.pop() if len(c) == 1 else 'm'
+
+
+hei = {d['s'] + '#' + d['m']: heigan(d) for d in CK}
 miss = [d['s'] for d in CK if d['s'] not in KIND]
 assert not miss, '国公立か私立か分からないページ: %s' % miss
-js('daigaku/ckf.js', 'NZ_CKF', '出願できる入試の絞り込み（学部・国公立と私立）', {'n': NAME, 'k': {s: 1 for s in sorted(page) if KIND[s] != 'shi'}, 'f': f})
+js('daigaku/ckf.js', 'NZ_CKF', '出願できる入試の絞り込み（学部・国公立と私立・併願）', {'n': NAME, 'k': {s: 1 for s in sorted(page) if KIND[s] != 'shi'}, 'f': f, 'h': {k: v for k, v in hei.items() if v != 'x'}})
 N = json.loads(rd('hub/nanido.json'))
 nd = {}
 for r in N['rows']:
@@ -105,3 +129,4 @@ print('ckf.js %d入試（学部なし %s）' % (len(f), [k for k, v in f.items()
 for k, n in NAME:
     print(n, sum(k in v.split() for v in f.values()), end='  ')
 print()
+print('併願', {k: list(hei.values()).count(k) for k in 'omx'})

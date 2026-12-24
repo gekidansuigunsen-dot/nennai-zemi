@@ -224,3 +224,39 @@ body.dgp .fv-b[aria-pressed=true]{background-color:var(--ink)}
   .dgp .st:not(.gift):has(.ph)>.ph-c{grid-column:2;grid-row:4;justify-self:end;margin:12px 0 0;padding:4px 12px;border-radius:10px;background:rgba(255,255,255,.82)}
 }
 @media (min-width:1280px){.dgp .st .ph{right:calc(50% - 50vw + 115px)}}
+
+/* ---------- スマホの表紙：開いた1画面（下のバーの上まで）に、写真・大学名・倍率・評定・日程が入る高さに詰める（2026-12-24 RYO「これ全部よろしく」の5） ---------- */
+@media (max-width:899px){
+  .dgp .page:has(.ph){--ph:min(30vw,190px)}
+  .dgp .st:not(.gift):has(.ph){padding-top:8px}
+  .dgp .st:not(.gift):not(:has(.ph)){padding-top:18px}
+  .dgp .st:not(.gift) h1 .u{font-size:min(calc((100vw - 42px) / var(--un,6)),3.3rem);margin-bottom:.12em}
+  .dgp .st:not(.gift) h1,.dgp .st:not(.gift) h1.lg,.dgp .st:not(.gift) h1 .u i{font-size:1.2rem;line-height:1.4}
+  .dgp .st:not(.gift) h1 .u i{margin-top:.3em}
+  .dgp .st:not(.gift) h1 .t{font-size:.88rem;line-height:1.5;margin-top:.1em}
+  .dgp .st:not(.gift) .yr{margin-top:2px;font-size:.7rem;line-height:1.5}
+  /* 早見：1段目に倍率と評定、2段目に日程 */
+  .dgp .st .hy{margin-top:10px;padding:2px 16px 6px;border-radius:18px}
+  .dgp .hy li,.dgp .hy li:has(.v>b):not(:has(>a[href="#elig"])){grid-column:auto;border:0!important;padding:0}
+  .dgp .hy li:nth-child(2):nth-last-child(2){border-left:1px solid var(--line)!important;padding:0 0 0 14px}
+  .dgp .hy li:nth-child(1):nth-last-child(3){padding-right:12px}
+  .dgp .hy li:has(.d),.dgp .hy li:last-child:not(:first-child),.dgp .hy li:first-child:nth-last-child(2){grid-column:1/-1;padding:0}
+  .dgp .hy li:last-child:not(:first-child){border-top:1px solid var(--line)!important}
+  .dgp .hy .s{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .dgp .hy li:has(.d) a{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+  .dgp .hy li:has(.d) .s{flex:1;order:1;display:block;margin:0!important;text-align:right;white-space:nowrap;text-overflow:ellipsis}
+  .dgp .hy li:has(.d) .v{flex:0 0 100%;order:2}
+  .dgp .hy a{padding:9px 0 8px}
+  .dgp .hy .l{font-size:.78rem;line-height:1.4}
+  .dgp .hy .l small{margin-left:.5em;font-size:.68rem}
+  .dgp .hy .v{margin-top:2px;font-size:1rem;line-height:1.4}
+  .dgp .hy .v b,.dgp .hy a[href="#elig"] .v b{font-size:1.3rem}
+  .dgp .hy a:not([href="#elig"]) .v>b{font-size:2.3rem}
+  .dgp .hy li:has(.v>b):not(:has(>a[href="#elig"])) .v{margin-top:0;font-size:1rem}
+  .dgp .hy a:not([href="#elig"]) .v>b+i{flex:1 1 4em;margin-left:6px;font-size:.76rem;line-height:1.4}
+  .dgp .hy .v i,.dgp .hy .s,.dgp .hy li:has(.v>b):not(:has(>a[href="#elig"])) .s{margin-top:2px;font-size:.7rem;line-height:1.45}
+  .dgp .hy .v:has(.d){display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+  .dgp .hy .v .d,.dgp .hy .v .d:first-child{display:block}
+  .dgp .hy .v .d i{display:block;font-size:.68rem;line-height:1.4}
+  .dgp .hy .v .d b{font-size:1.04rem;line-height:1.35}
+}

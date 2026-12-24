@@ -1,10 +1,10 @@
-/* 教養の扉「K-POPは、なぜ世界で売れたのか」
-   モチーフは「練習室の床」。床に貼る立ち位置のテープ（バミリ）と、章ごとに変わるフォーメーション。
-   雑誌の組み：明朝の見出しを palt で詰め、本文はゴシック、数字は細いグロテスク。
-   差し色はビニールテープの黄を点と細い線にだけ。「ちがう」の判定にだけ朱。箱で囲まず、罫線と余白で組む。 */
+/* 教養の扉「K-POPは、なぜ世界で売れたのか」 2026-12 作り直し版
+   特集誌の組み：白い紙 × 墨 × 群青（#2a45d8）1色。桜色（#f4b8c8）は群青の面の上の小さな文字と挿絵にだけ。
+   群青は「面」に使う（表紙・章の扉）。明朝の見出しを palt で詰め、本文はゴシック、数字は細いグロテスク。
+   似顔絵は白黒のペン画（Gemini）、挿絵は群青・桜・墨の版画ポスター風（Gemini）。箱で囲まず、罫線と余白で組む。 */
 :root{
-  --paper:#f3f2ee;--ink:#141517;--sub:#6a6b6f;--rule:#dcdad3;--rule2:#c4c2ba;
-  --tape:#f2c200;--red:#c23b26;
+  --paper:#fff;--ink:#15161a;--sub:#66676d;--rule:#e1e1e4;--rule2:#c6c7cc;--soft:#f3f4f8;
+  --tape:#2a45d8;--blue:#2a45d8;--sakura:#f4b8c8;--red:#c23b26;
   --hd:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
   --jp:"Noto Sans JP",system-ui,sans-serif;
   --num:"Archivo","Noto Sans JP",system-ui,sans-serif;
@@ -25,18 +25,6 @@ h1,h2,h3,h4{font-family:var(--hd);font-feature-settings:"palt" 1;font-weight:700
 .tp::before{content:"";width:8px;height:8px;background:var(--tape);flex:none}
 mark{background:none;color:inherit;font-weight:700}
 
-/* 表紙 */
-.cover{padding:0}
-.cover .issue{display:flex;justify-content:space-between;gap:12px;padding:16px 22px 14px;font:500 10.5px/1.5 var(--jp);letter-spacing:.14em;color:var(--sub)}
-.cover .ph{margin:0}
-.cover .ph img{width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover}
-.cover .ttl{padding:26px 22px 0}
-.cover .tp{margin:0 0 18px}
-.cover h1{font-size:clamp(34px,9.6vw,58px);line-height:1.3;letter-spacing:.01em;margin:0}
-.cover h1 small{display:block;font-family:var(--jp);font-feature-settings:"palt" 1;font-size:clamp(14px,3.9vw,17px);font-weight:500;line-height:1.8;margin-top:18px;color:var(--sub);letter-spacing:.04em}
-.cover .cr{font:400 10.5px/1.5 var(--num);letter-spacing:.06em;color:var(--sub);margin:0;padding:8px 22px 0;text-align:right}
-.cover .ph + .ttl .cr{position:static}
-
 .dekwrap{padding:26px 22px 6px}
 .dek{font-size:16px;line-height:2.05;margin:0 0 1.1em}
 .dek:first-child::first-letter{font-family:var(--hd);font-weight:700}
@@ -56,30 +44,8 @@ mark{background:none;color:inherit;font-weight:700}
 .check .after{font-size:12.5px;color:var(--sub);margin:14px 0 0}
 
 /* もくじ */
-.index{padding:44px 22px 6px}
-.index h2{font:500 11px/1 var(--num);letter-spacing:.2em;margin:0 0 14px;color:var(--sub)}
-.index ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.index li a{display:grid;grid-template-columns:40px 1fr;gap:8px;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;line-height:1.6}
-.index .y{font:300 15px/1.6 var(--num);color:var(--sub)}
-.index b{font-weight:600;font-size:15px;font-family:var(--hd);font-feature-settings:"palt" 1}
-
 /* 章 */
 .ch{padding:64px 22px 18px}
-.ch-h{margin:0 0 28px}
-.floor{display:block;width:100%;height:auto;margin:0 0 26px}
-.floor .fr{fill:none;stroke:var(--rule2);stroke-width:.8}
-.floor .ml{stroke:var(--rule2);stroke-width:.6;stroke-dasharray:1 3}
-.floor .st{fill:none;stroke:var(--rule);stroke-width:.6}
-.floor .x{transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
-.floor .x path{stroke:var(--rule2);stroke-width:2.6;stroke-linecap:butt;fill:none}
-.floor .x.me path{stroke:var(--tape);stroke-width:3.4}
-.floor .x.me text{font:500 8.5px/1 var(--num);fill:var(--ink)}
-.floor .lb{font:400 7.5px/1 var(--jp);fill:var(--sub);letter-spacing:.2em}
-.ch-h .no{display:flex;align-items:baseline;gap:14px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
-.ch-h .no .tp{font:300 30px/1 var(--num);letter-spacing:0;gap:0}
-.ch-h .no .tp::before{display:none}
-.ch-h .no small{font:500 11px/1.5 var(--jp);letter-spacing:.16em;color:var(--sub);display:inline-flex;align-items:center;gap:8px}
-.ch-h .no small::before{content:"";width:8px;height:8px;background:var(--tape)}
 .ch h2{font-size:clamp(23px,6.3vw,32px);line-height:1.5;margin:0;letter-spacing:.01em}
 .ch h3{font-size:18px;line-height:1.6;margin:2.4em 0 .7em}
 .ch p{margin:0 0 1.2em}
@@ -200,12 +166,70 @@ mark{background:none;color:inherit;font-weight:700}
 .btn.ghost{display:inline-block;border:1px solid var(--ink);padding:11px 18px;font-size:13.5px;font-weight:500;text-decoration:none}
 
 @media (min-width:700px){
-  .ch,.check,.index,.dekwrap,.sources{padding-left:56px;padding-right:56px}
-  .cover .ttl{padding:34px 56px 0}
-  .cover .issue{padding-left:56px;padding-right:56px}
-  .cover .cr{padding-right:56px}
-  .cover .ph img{aspect-ratio:16/11}
+  .ch,.check,.dekwrap,.sources{padding-left:56px;padding-right:56px}
   .pc{margin-left:0;margin-right:0}
   .pc figcaption{padding-left:0;padding-right:0}
 }
-@media (prefers-reduced-motion:reduce){.floor .x{transition:none}}
+/* ===== 2026-12 作り直し：表紙・目次・章の扉・挿絵 ===== */
+.cover{background:var(--blue);color:#fff;padding:34px 0 66px;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 40px))}
+.cover .kicker{margin:0 22px;font:700 13px/1 var(--jp);letter-spacing:.24em;color:var(--sakura)}
+.cover .faces{display:flex;justify-content:center;margin:26px 6px 0}
+.cover .faces img{width:20%;max-width:124px;height:auto}
+.cover h1{margin:30px 22px 0;color:#fff;font-weight:900;font-size:clamp(38px,11.4vw,70px);line-height:1.2;letter-spacing:-.01em}
+.cover h1 small{display:block;font:700 14px/1.6 var(--jp);letter-spacing:.06em;margin-bottom:14px;color:var(--sakura)}
+.byline{display:flex;flex-wrap:wrap;gap:2px 14px;margin:8px 22px 0;font-size:12.5px;color:var(--sub)}
+.byline b{color:var(--ink)}
+.hero{margin:22px 0 0}
+.hero img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.hero figcaption{margin:8px 22px 0;font-size:11px;color:var(--sub)}
+
+.index{margin:40px 0 0;padding:30px 22px 22px;background:var(--ink);color:#fff}
+.index h2{margin:0;font:900 28px/1.2 var(--hd);letter-spacing:.06em}
+.index h2 small{display:block;margin-top:8px;font:500 12.5px/1.6 var(--jp);letter-spacing:.04em;color:#b9bac0}
+.index ol{list-style:none;margin:18px 0 0;padding:0}
+.index li{border-top:1px solid #34363c}
+.index a{display:grid;grid-template-columns:50px 1fr;gap:2px 12px;padding:14px 0;color:#fff;text-decoration:none;align-items:center}
+.index .n{font:300 30px/1 var(--num);color:var(--sakura)}
+.index small{display:block;font-size:11.5px;line-height:1.5;color:#9ea0a8;letter-spacing:.08em}
+.index b{display:block;font:700 16.5px/1.5 var(--hd);font-feature-settings:"palt" 1;margin-top:2px}
+.index .fc{grid-column:2;display:flex;margin-top:6px}
+.index .fc img{width:30px;height:auto;margin-right:-1px}
+
+.door{margin:64px 0 0;background:var(--blue);color:#fff;padding:34px 22px 60px;clip-path:polygon(0 0,100% 0,100% calc(100% - 32px),0 100%)}
+.door.k{background:var(--ink)}
+.door .no{display:flex;align-items:baseline;gap:12px;margin:0;font:300 46px/1 var(--num)}
+.door .no span{font:700 13.5px/1 var(--jp);letter-spacing:.14em;color:var(--sakura)}
+.door h2{margin:14px 0 0;color:#fff;font-weight:900;font-size:clamp(27px,7.6vw,42px);line-height:1.42;letter-spacing:0}
+.door .faces{display:flex;flex-wrap:wrap;gap:0 4px;margin:24px -4px 0}
+.door figure{margin:0;width:calc(33.33% - 4px);max-width:150px;text-align:center}
+.door figure img{width:100%;height:auto}
+.door .faces.n1 figure{width:42%}
+.door .faces.n2 figure{width:calc(40% - 4px)}
+.door .faces.n5 figure{width:calc(20% - 4px)}
+.door figcaption{font-size:12px;line-height:1.35;font-weight:700;margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+.door figcaption small{display:block;font-size:10px;font-weight:500;color:var(--sakura);margin-top:1px;letter-spacing:-.02em}
+.door .nb{margin:14px 0 0;font-size:12px;opacity:.75}
+.ch{padding-top:34px}
+
+.ill{margin:36px -22px 30px}
+.ill img{width:100%;height:auto}
+.ill figcaption{margin:8px 22px 0;font-size:11.5px;line-height:1.6;color:var(--sub)}
+.how{margin:46px -22px 34px;padding:0 0 26px;border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
+.how figure{margin:0}
+.how figure img{width:100%;height:auto}
+.how .hd{padding:18px 22px 0}
+.how .hd .k{margin:0;font:700 12.5px/1 var(--jp);letter-spacing:.22em;color:var(--blue)}
+.how .hd h3{margin:10px 0 0;font-size:21px;line-height:1.55}
+.how p{margin:14px 22px 0;font-size:15.5px;line-height:1.95}
+.how p.cap{margin:12px 22px 0;font-size:11.5px;color:var(--sub);line-height:1.7}
+@media (min-width:721px){
+  .cover .kicker,.cover h1{margin-left:56px;margin-right:56px}
+  .door{padding-left:56px;padding-right:56px}
+  .index{padding-left:56px;padding-right:56px}
+  .byline,.hero figcaption{margin-left:56px}
+  .ill,.how{margin-left:-56px;margin-right:-56px}
+  .how .hd,.how p,.ill figcaption{padding-left:34px;padding-right:34px}
+}
+.door .faces{align-items:flex-end}
+.cover .faces{align-items:flex-end}
+.how.t{background:var(--soft);border-top:0;padding-top:6px}

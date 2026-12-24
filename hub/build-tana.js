@@ -112,6 +112,7 @@ ${PICK.map(([g, ks]) => `      <p class="ts-g">${g}</p><div class="ts-k" role="g
 <p>押せるものが少なかった人は → <a href="/jisseki-nashi">活動実績がない人の総合型選抜</a></p>
 <p>保護者の方と、これから作る実績を考えるなら → <a href="/kou2-jisseki">高2からの実績づくり</a></p>
 <p>材料を志望理由書にするときは → <a href="/gokui/shibou">志望理由書の極意</a></p>
+<p>手書きがいいときは、印刷して使うA4のシートもあります → <a href="/sensei">進路指導で配れるプリント</a></p>
 </section>
 
 <section class="ch" id="faq"><p class="no"><b>Q</b></p><h2>よくある質問</h2><div class="faq">

@@ -22,6 +22,10 @@ on:
         description: テーマ（wordpress/）の変更が入ったブランチを取りこむ（空なら main だけ）
         type: string
         default: ''
+      indexnow_all:
+        description: 全ページを Bing など（IndexNow）に知らせ直す
+        type: boolean
+        default: false
 
 concurrency:
   group: wp-deploy
@@ -85,6 +89,8 @@ jobs:
               else: out.append("/" + f[:-5])
           print(" ".join(out[:30]))')
           echo "check=$CHECK" >> "$GITHUB_OUTPUT"
+          echo "old=$OLD" >> "$GITHUB_OUTPUT"
+          echo "new=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: テーマのPHPに書き間違いがないか
         run: find wordpress/nennai-zemi -name '*.php' -print0 | xargs -0 -n1 php -l
@@ -113,3 +119,9 @@ jobs:
           if [ "${{ inputs.allow_delete }}" = "true" ]; then ARGS="$ARGS --allow-delete"; fi
           if [ "${{ inputs.force_theme }}" = "true" ]; then ARGS="$ARGS --force-theme"; fi
           python3 .github/scripts/wp_deploy.py "${{ steps.build.outputs.ref }}" $ARGS --check ${{ steps.merge.outputs.check }}
+
+      - name: 変わったページを Bing などに知らせる（IndexNow）
+        continue-on-error: true
+        run: |
+          if [ "${{ inputs.indexnow_all }}" = "true" ]; then python3 .github/scripts/indexnow.py --all
+          else python3 .github/scripts/indexnow.py "${{ steps.merge.outputs.old }}" "${{ steps.merge.outputs.new }}"; fi

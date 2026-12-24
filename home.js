@@ -18,7 +18,7 @@
     '/column/hattatsu':['column-hattatsu2','発達障害ってなに？',1],
     '/column/libertarian':['column-libertarian3','テック・リバタリアンってなに？',1],
     '/column/hiphop':['column-hiphop','教養の扉「教養としての、ヒップホップ」',1],
-    '/column/kodo':['column-kodo2','行動経済学入門「黒真珠の値段は、だれが決めた？」',1],
+    '/column/kodo':['column-kodo3','行動経済学入門「黒真珠の値段は、だれが決めた？」',1],
     '/column/atarashii':['column-atarashii','新しい教育',1],
     '/gakubu/gaikokugo':['gaikokugo','学部別「外国語学部って何するところ？」',1],
     '/gakubu/seiji':['seiji','学部別「政治経済学部って何するところ？」',1],

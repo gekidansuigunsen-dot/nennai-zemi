@@ -79,7 +79,7 @@ window.NZ = [
   { p: '/column/hattatsu', t: '発達障害ってなに？', h: 'ASD・ADHD・学習障害とは何か。何度も書きかえられてきた名前、「8.8％」の読み方、法改正と社会モデル、入試の合理的配慮、ニューロダイバーシティ。相談先つき。', m: '約16分', c: 'column', th: 'column-hattatsu2', q: '名前は、何度も書きかえられてきた。', tg: 'kokoro,tayou,kodomo' },
   { p: '/column/libertarian', t: 'テック・リバタリアンってなに？', h: '政府はいらない、と言っていた人たち。ヒッピーとパソコン、サイバースペース独立宣言、ティール、マスク。2024年の大統領選から2026年の中間選挙まで。', m: '約18分', c: 'column', th: 'column-libertarian3', q: '自由の代名詞は、なぜ権力の側に立ったのか。', tg: 'seido,ai' },
   { p: '/column/hiphop', t: '教養としての、ヒップホップ', h: '『アンビバレント・ヒップホップ』の目次順に名盤17枚を聴く入門。ジェイ・Z、DJ KRUSH、KOHH、舐達麻、Creepy Nutsまで。', m: '約20分', c: 'column', th: 'column-hiphop', q: '引き裂かれた場所から、自分の言葉をつくる。', tg: 'kangaeru,kaku' },
-  { p: '/column/kodo', t: '黒真珠の値段は、だれが決めた？', h: '行動経済学入門。黒真珠、iPhoneの値下げ、カーネマン、ナッジ。7つの実験に答えながら読む。', m: '約18分', c: 'column', th: 'column-kodo2', q: '人はズレる。だから、仕組みで備える。', tg: 'keizai,kangaeru' },
+  { p: '/column/kodo', t: '黒真珠の値段は、だれが決めた？', h: '行動経済学入門。黒真珠、iPhoneの値下げ、カーネマン、ナッジ、八王子市の検診の手紙。7つの実験に答えながら読む。', m: '約22分', c: 'column', th: 'column-kodo3', q: '人はズレる。だから、仕組みで備える。', tg: 'keizai,kangaeru' },
   { p: '/column/atarashii', t: '新しい教育', h: '通信制31万人、学校に行かない選択、フリースクール、シュタイナー、変わる学校と入試。6つの話で。', m: '約19分', c: 'column', th: 'column-atarashii', q: '「学校に行く」だけが、学びじゃなくなった。', tg: 'kokoro,kodomo' },
   { p: '/column/ai', t: '総合型に生成AIは、どこまで使っていいのか。', h: '志望理由書や面接準備で、生成AIはどこまで使っていいのか。文科省と6大学の公表文を原文で整理。', m: '約12分', c: 'column', th: 'column-ai', q: 'AIには問わせる。書くのは、あなた。', tg: 'ai,kaku' },
   { p: '/column/kaibou', t: '落ちた志望理由書を、解剖する。', h: '型どおりの志望理由書を一文ずつ開く。読み手の手が止まる7か所と、嘘を足さない書き直し。', m: '約12分', c: 'column', th: 'column-kaibou', q: '嘘を足さずに、材料を掘る。', tg: 'kaku,kangaeru' },

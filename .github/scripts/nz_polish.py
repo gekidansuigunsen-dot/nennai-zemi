@@ -24,7 +24,7 @@ VERS = {
     '/daigaku/dgp.js': 'g1',
     '/daigaku/fav.js': 'fv6',
     '/daigaku/mine.js': 'm2',
-    '/daigaku/nd.js': 'n3',
+    '/daigaku/nd.js': 'n4',
     '/tabbar.js': '9kk6pr',
     '/nzh.css': '6',
     '/kw/colink.js': '9',

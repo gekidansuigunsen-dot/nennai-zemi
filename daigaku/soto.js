@@ -280,7 +280,6 @@ s: `育英館 ~ikueikan.ac.jp/exam/
 日本獣医生命科学 ~nvlu.ac.jp/nichijyunavi/admissions/index.html
 日本女子体育 ~jwcpe.ac.jp/admission/
 日本赤十字看護 ~redcross.ac.jp/examination/
-日本体育 ~nittai.ac.jp/exam/index.html
 日本文化 nihonbunka-u.ac.jp/examination
 文化学園 bwu.bunka.ac.jp/nyushi/
 文京学院 info.bgu.ac.jp/

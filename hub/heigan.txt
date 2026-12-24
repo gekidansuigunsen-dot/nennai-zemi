@@ -289,3 +289,4 @@ AC入試（総合型） | 違 | 体育専門学群は合格したら入学の約
 @kwansei-tokushoku 専 | 審査日のあとは辞退できません
 @saitama-sougou 専
 @seinan-sougou 専
+@nittai-sougou 約 | 入学手続きをしたあとは、他大学の入試は受けられません

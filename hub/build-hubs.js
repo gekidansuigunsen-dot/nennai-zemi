@@ -28,7 +28,7 @@ const EXTRA = {
   '/sogo': { t: '総合型選抜とは', h: '仕組み・日程・学校推薦型との違いと、テーマ別の記事。', img: '/og.jpg' },
   '/suisen': { t: '学校推薦型選抜とは', h: '公募制・指定校制の違い、総合型との違い、国公立の推薦。', img: '/og/cover/suisen.jpg' },
   '/shiteiko': { t: '指定校推薦と公募推薦の違い', h: '出願できる人、校内選考、面接、日程を公式資料で比べる。', img: '/og/cover/shiteiko.jpg' },
-  '/gakubu/': { t: '学部別の総合型選抜対策', h: '学部ごとに、志望理由書と面接で何を語るか。', img: '/og/cover/hou.jpg' },
+  '/gakubu/': { t: '学部別の総合型選抜対策', h: '学部ごとに、志望理由書と面接で何を語るか。', img: '/og/thumb/gakubu-hub.jpg' },
 };
 // 大学別のページ（daigaku/*.html）は自動で拾う：題名は h1、ひと言は .yr、表紙は手引きの表紙
 const DAIGAKU_ALL = fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWith('.html')).sort().map(f => {
@@ -37,9 +37,10 @@ const DAIGAKU_ALL = fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.end
   const h1 = (s.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || f;
   const t = strip(h1.replace(/<span class="t">[\s\S]*?<\/span>/, ''));
   const h = strip((s.match(/<span class="yr">([\s\S]*?)<\/span>/) || [])[1] || '');
-  const img = (s.match(/class="cv"><img src="([^"]+)"/) || [])[1] || '/og/cover/hondana.jpg';
   const p = '/daigaku/' + f.replace(/\.html$/, '');
-  EXTRA[p] = { t, h, img, fit: 'contain' };
+  // 大学ごとの表紙絵（og/thumb/daigaku-<ページ名>.jpg）。手引きの本棚の絵は、まだ作っていないページだけで借りる
+  const own = '/og/thumb/daigaku-' + f.replace(/\.html$/, '.jpg');
+  EXTRA[p] = fs.existsSync(path.join(ROOT, own)) ? { t, h, img: own } : { t, h, img: '/og/cover/hondana.jpg', fit: 'contain' };
   return p;
 });
 // 学校推薦型選抜のページ（*-suisen）は /suisen の棚へ、それ以外は /sogo の棚へ
@@ -3358,7 +3359,9 @@ ${GOTHER(url)}
   // ---- 書き出し ----
   for (const o of DEF) {
     const body = o.body();
-    PAGE4(Object.assign({}, BASE, o, { body }));
+    // 表紙絵はページごとに1枚（og/share・thumb の joken-<ページ名>.jpg）。まだ作っていない新しいページだけ、共通の joken.jpg を借りる
+    const og = `/og/share/joken-${o.url.split('/').pop()}.jpg`;
+    PAGE4(Object.assign({}, BASE, fs.existsSync(path.join(__dirname, '..' + og)) ? { og } : {}, o, { body }));
   }
 
   // ---- 入口 /joken/ ----

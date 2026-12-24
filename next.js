@@ -16,7 +16,7 @@
     function thumb(href) {
       href = (href || '').split(/[?#]/)[0].replace(/\.html$/, '');
       var k = TH[href], m;
-      if (!k && (m = href.match(/^\/(column|daigaku|jiji|giho)\/([a-z0-9-]+)$/))) k = m[1] + '-' + m[2];
+      if (!k && (m = href.match(/^\/(column|daigaku|jiji|giho|joken)\/([a-z0-9-]+)$/))) k = m[1] + '-' + m[2];
       else if (!k && (m = href.match(/^\/gakubu\/([a-z0-9-]+)$/))) k = m[1];
       return k ? '/og/thumb/' + k + '.jpg' : '';
     }

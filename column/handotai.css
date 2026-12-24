@@ -92,14 +92,16 @@ h1,h2,h3,h4{font-family:var(--hd);font-feature-settings:"palt" 1;font-weight:800
 /* 人物（似顔絵） */
 .who{display:grid;grid-template-columns:84px 1fr;gap:2px 14px;align-items:end;margin:1.8em 0;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule2)}
 .who img{width:84px;height:auto;grid-row:span 2}
-.who p{grid-column:1/-1}
+.who p:not(.k){grid-column:1/-1}
+.who .k,.who h4{grid-column:2}
 .who .k{font:700 11px/1.5 var(--jp);letter-spacing:.08em;color:var(--cut);margin:0}
 .who h4{font-size:18px;line-height:1.4;margin:0}
 .who h4 small{font:500 12px/1.5 var(--num);color:var(--sub);margin-left:8px;letter-spacing:.02em}
 .who p{font-size:14px;line-height:1.9;margin:4px 0 0}
 @media(min-width:640px){
-  .who{float:right;width:236px;grid-template-columns:1fr;margin:.3em -12px 1.2em 26px;padding:14px 0 12px}
-  .who img{width:150px;grid-row:auto;margin-bottom:6px}
+  .who{grid-template-columns:132px 1fr;gap:2px 22px;align-items:start;padding:18px 0}
+  .who img{width:132px;grid-row:1/span 3}
+  .who p:not(.k){grid-column:2}
   .q-b h3{clear:both}
 }
 

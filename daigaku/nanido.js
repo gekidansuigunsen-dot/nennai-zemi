@@ -1,12 +1,12 @@
 /* 難易度ランキング /nanido の並べ替え・絞り込み・大学さがし。順位は並べ替えた値から数え直す（同じ値なら倍率の高いほうが上） */
 (function () {
   var list = document.getElementById('nlist'); if (!list) return;
-  var FIRST = 30, rows = [].slice.call(list.children), order = 't', kind = '', typ = '', q = '';
+  var FIRST = 30, rows = [].slice.call(list.children), order = 't', kind = '', typ = '', fld = '', q = '';
   var more = document.getElementById('nmore'), inp = document.getElementById('nqi'), clr = document.getElementById('nqx'), res = document.getElementById('nqr');
   var UN = window.NZ_NU || []; // [大学名, 大学別ページ, 読みと略称]
   function num(li, k) { return parseFloat(li.getAttribute('data-' + k)) || 0; }
   function val(li) { return Math.round((order === 'n' ? num(li, 't') - num(li, 'g') : num(li, order)) * 1000) / 1000; }
-  function pool() { return rows.filter(function (li) { return (!kind || li.getAttribute('data-k') === kind) && (!typ || li.getAttribute('data-y') === typ); }); }
+  function pool() { return rows.filter(function (li) { return (!kind || li.getAttribute('data-k') === kind) && (!typ || li.getAttribute('data-y') === typ) && (!fld || li.getAttribute('data-f').split(' ').indexOf(fld) >= 0); }); }
   function tier(i) { return i < 3 ? 'top t' + (i + 1) : i < 10 ? 'ten' : i >= FIRST ? 'more' : ''; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   // かな・全角・旧字のちがいをそろえる
@@ -51,7 +51,7 @@
     var out = f.us.filter(function (u) { return !rows.some(function (li) { return univ(li) === u[0]; }); });
     var h = '';
     if (show.length) h = (f.us.length === 1 ? esc(f.us[0][0]) : '「' + esc(q) + '」') + 'は<b>' + show.length + '</b>件。いちばん上は' + all + '件中<b>' + show[0].querySelector('.rk b').textContent + '</b>位です。';
-    else if (f.hit.length) h = 'この絞り込みの中にはありません。「すべて」や「国公立＋私立」に戻すと出ます。';
+    else if (f.hit.length) h = 'この絞り込みの中にはありません。「すべて」「総合型＋推薦」「国公立＋私立」に戻すと出ます。';
     if (out.length && out.length <= 4) h += (h ? '<br>' : '') + out.map(function (u) { return '<a href="/daigaku/' + u[1] + '">' + esc(u[0]) + '</a>'; }).join('・') + 'は、このランキングに入っていません。人数と出願条件を公式の資料で確かめられた入試だけを並べています。倍率や条件は大学のページで見られます。';
     return h || '「' + esc(q) + '」は見つかりませんでした。大学の正式な名前か、ひらがなでも試してください。';
   }
@@ -64,6 +64,7 @@
     });
   }
   group('nsort', 'data-o', function (v) { order = v; });
+  group('nbunri', 'data-f', function (v) { fld = v; });
   group('ntype', 'data-y', function (v) { typ = v; });
   group('nkind', 'data-k', function (v) { kind = v; });
   more.addEventListener('click', function () { list.classList.add('all'); more.hidden = true; });
@@ -84,8 +85,8 @@
     var on = pool().length, ty = li.querySelector('.ty').textContent, H = (typ === 'sou' ? '総合型選抜' : typ === 'sui' ? '学校推薦型選抜' : '総合型・推薦') + 'の難易度ランキング';
     // 長い名前は、切れ目（空き）で2行に分ける
     var ws = nm.split(' '), t = nm.length > 14 && ws.length > 1 ? [ws.slice(0, Math.ceil(ws.length / 2)).join(' '), ws.slice(Math.ceil(ws.length / 2)).join(' ')] : [nm];
-    window.NZ_CARD({ c: COL[+rk <= 3 ? rk - 1 : 1], k: H + BY[order] + (kind ? (kind === 'pub' ? '（国公立）' : '（私立）') : ''), big: rk, unit: '位', t: [u].concat(t),
+    window.NZ_CARD({ c: COL[+rk <= 3 ? rk - 1 : 1], k: H + BY[order] + (fld || kind ? '（' + [fld === 'bun' ? '文系' : fld ? '理系' : '', kind === 'pub' ? '国公立' : kind ? '私立' : ''].filter(Boolean).join('・') + '）' : ''), big: rk, unit: '位', t: [u].concat(t),
       s: [on + '件中 ' + pt + (order === 'r' ? '' : '　' + ty + '・' + li.querySelector('.nm em').textContent.replace(ty, ''))], note: '公式の数字ではなく、倍率・出願条件・選考・学力帯から計算した目安です。', url: 'nennainyushi.com/nanido', name: 'nanido-' + rk,
-      text: u + ' ' + nm + '（' + ty + '）は、' + H + BY[order] + 'で' + rk + '位。 https://nennainyushi.com/nanido' }, b);
+      text: u + ' ' + nm + '（' + ty + '）は、' + H + (fld === 'bun' ? '（文系）' : fld ? '（理系）' : '') + BY[order] + 'で' + rk + '位。 https://nennainyushi.com/nanido' }, b);
   });
 })();

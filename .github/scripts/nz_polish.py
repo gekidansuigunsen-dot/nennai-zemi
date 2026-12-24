@@ -143,7 +143,7 @@ def campus_photo(s, slug, univ):
            'sizes="(min-width:1100px) 56vw, 100vw" alt="%s" style="object-position:%s" fetchpriority="high" decoding="async"><!--/ph-->'
            % (name, name, name, e(univ + ' ' + f['cap']), f['pos'] + (';' + f['pc'] if f.get('pc') else '')))
     url = cc_url(f['lic'])
-    lic = '<a href="%s" target="_blank" rel="noopener license">%s</a>' % (url, e(f['lic'])) if url else 'パブリックドメイン'
+    lic = '<a href="%s" target="_blank" rel="noopener license">%s</a>' % (url, e(f['lic'])) if url else 'パブリックドメイン' if f['lic'] == 'Public domain' else e(f['lic'])
     cr = ('<!--ph--><p class="ph-c">写真：%s <span>撮影 <a href="%s" target="_blank" rel="noopener">%s</a>（%s、%s）</span></p><!--/ph-->'
           % (e(f['cap']), e(f['page']), e(f['by']), lic, e(f.get('mod', '切り抜いて使用'))))
     m = re.search(r'<section class="st"[^>]*>', s)

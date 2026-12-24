@@ -177,7 +177,8 @@
     var tb = D.querySelector('.nz-tabbar,.tabbar'), b = 20, j = false;
     if (tb && tb.offsetHeight) {
       var r = tb.getBoundingClientRect();
-      if (r.top > innerHeight * 0.5) {
+      // PC幅では下タブが左端の縦メニューになる。画面の中央の下にかぶるときだけ、その上に置く
+      if (r.top > innerHeight * 0.5 && r.left < innerWidth / 2 && r.right > innerWidth / 2) {
         b = Math.max(20, innerHeight - r.top + 10);
         if (r.width < innerWidth - 8) { b = innerHeight - r.top - 1; j = true; pill.style.setProperty('--nzxw', r.width + 'px'); }
       }

@@ -3968,7 +3968,14 @@ ${SHELF('あわせて読む', ['/nanido', '/bairitsu', '/hyotei-nashi', '/heigan
   const TIER = i => i < 3 ? `top t${i + 1}` : i < 10 ? 'ten' : i >= FIRST ? 'more' : '';
   const row = (r, i) => `<li class="${TIER(i)}" data-t="${r.total}" data-r="${(r.a / r.b).toFixed(3)}" data-b="${r.p.bairitsu}" data-j="${r.p.joken}" data-s="${r.p.senko}" data-g="${r.p.gun}" data-k="${PUBLIC.test(r.u) ? 'pub' : 'pri'}"><details><summary><span class="rk"><b>${r.rank}</b>位</span><span class="nm"><small>${r.u}</small><strong>${r.n.split(' ').map(w => `<i>${w}</i>`).join(' ')}</strong><em>倍率${r.r}倍</em></span><span class="pt"><b>${pt(r.total)}</b>点</span><span class="why">${r.x}</span></summary>
 <div class="dt"><p class="x">${r.x}</p><dl><div><dt>倍率</dt><dd>${pt(r.p.bairitsu)}<small>/${M.bairitsu}</small></dd></div><div><dt>出願条件</dt><dd>${pt(r.p.joken)}<small>/${M.joken}</small></dd></div><div><dt>選考</dt><dd>${pt(r.p.senko)}<small>/${M.senko}</small></dd></div><div><dt>学力帯</dt><dd>${pt(r.p.gun)}<small>/${M.gun}</small></dd></div></dl>
-<p class="s">${r.y}年度 ${r.kind === '受' ? '受験' : '志願'}${r.a.toLocaleString('en-US')}人→合格${r.b.toLocaleString('en-US')}人${r.b < 5 ? '。合格者が少なく、1人の差で倍率が大きく動きます' : ''}</p><p><a href="/daigaku/${r.s}">この入試のくわしいページ</a></p></div></details></li>`;
+<p class="s">${r.y}年度 ${r.kind === '受' ? '受験' : '志願'}${r.a.toLocaleString('en-US')}人→合格${r.b.toLocaleString('en-US')}人${r.b < 5 ? '。合格者が少なく、1人の差で倍率が大きく動きます' : ''}</p><a class="go" href="/daigaku/${r.s}">${r.u.replace(/（.*）$/, '')}のページを見る</a></div></details></li>`;
+  // 「自分の大学をさがす」：読みと略称は daigaku/list.js から。ランキングに無い大学も、大学別ページへ案内する
+  const NU = (() => {
+    const L = JSON.parse(fs.readFileSync(path.join(__dirname, '../daigaku/list.js'), 'utf8').match(/window\.NZ_DG=(\[.*\]);?\s*$/s)[1]), U = new Map();
+    // 学部のページの略称（「日藝」「SFC」など）も、その大学の読みに足す
+    L.forEach(d => { const u = d.u.replace(/（.*）$/, ''), o = U.get(u) || [d.s, new Set()]; [d.y, ...String(d.k || '').split(/\s+/)].forEach(w => w && o[1].add(w)); U.set(u, o); });
+    return [...U].filter(([u]) => /大学|大學/.test(u)).map(([u, [s, w]]) => [u, s, [...w].join(' ')]);
+  })();
   const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
   const css = `<style>
 .ch#ranking{margin-top:44px}
@@ -3992,7 +3999,13 @@ ${SHELF('あわせて読む', ['/nanido', '/bairitsu', '/hyotei-nashi', '/heigan
 .nl .top .nm{grid-column:1/-1;grid-row:2;margin-top:16px}.nl .top .nm small{font-size:.98rem;font-weight:700;color:#fff}.nl .top .nm strong{font-family:var(--min);font-weight:800;font-size:1.35rem;line-height:1.45}.nl .t1 .nm strong{font-size:1.75rem}.nl .top .nm em{font-size:.9rem;font-weight:700;color:#fff;margin-top:4px}
 .nl .top .why{display:block;grid-column:1/-1;grid-row:3;margin-top:6px;font-size:.86rem;line-height:1.7}
 .nl .dt{padding:0 0 20px;font-size:.9rem}.nl .dt p{margin:0;line-height:1.8}.nl .dt dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px;margin:12px 0}.nl .dt dt{font-size:.74rem;color:var(--sub)}.nl .dt dd{margin:0;font-family:var(--min);font-weight:800;font-size:1.15rem;font-variant-numeric:lining-nums}.nl .dt dd small{font-size:.62em;font-weight:500}.nl .dt .s{font-size:.8rem;color:var(--sub)}
-.nl .top .dt{padding:0 22px 22px}.nl .top .dt .x{display:none}.nl .top .dt dl{margin-top:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.5)}.nl .top .dt dt,.nl .top .dt .s,.nl .top .dt a{color:#fff}
+.nl .top .dt{padding:0 22px 22px}.nl .top .dt .x{display:none}.nl .top .dt dl{margin-top:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.5)}.nl .top .dt dt,.nl .top .dt .s{color:#fff}
+.nq{margin-top:20px}.nq label{display:block;font-weight:700;font-size:.92rem}.nq .bx{display:flex;align-items:center;gap:8px;margin-top:8px;padding:0 8px 0 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}.nq .bx:focus-within{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.nq input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;padding:14px 0;color:var(--ink)}.nq input::-webkit-search-cancel-button{display:none}
+.nq button{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:#eceae4;color:var(--ink);font:inherit;font-size:1rem;line-height:1;cursor:pointer}.nq button[hidden]{display:none}
+.nq p{margin:14px 0 0;font-size:.92rem;line-height:1.8}.nq p:empty{display:none}.nq p b{font-family:var(--min);font-weight:800;font-size:1.5rem;margin:0 .08em}
+.nl.fd{margin-top:14px}.nl.fd .more{display:block}
+.nl .go{display:block;margin-top:16px;padding:14px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:.96rem;line-height:1.5;text-align:center;text-decoration:none;text-shadow:none}.nl .top .go{background:#fff;color:var(--ink);--nz-e:rgba(20,10,50,.45)}
 .nm-b{display:block;width:100%;margin-top:20px;padding:15px;border:0;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-weight:700;color:var(--ink);cursor:pointer}.nm-b[hidden]{display:none}
 .ntb th,.ntb td{white-space:normal}
 </style>`;
@@ -4006,13 +4019,15 @@ ${SHELF('あわせて読む', ['/nanido', '/bairitsu', '/hyotei-nashi', '/heigan
   const RANK = `${css}
 <section class="ch" id="ranking"><h2>いちばん難しい入試は？</h2>
 <p>学部・学科・方式ごとの順位です。押すと点数の内訳が開きます。</p>
+<div class="nq" id="nq" role="search"><label for="nqi">自分の大学をさがす</label><div class="bx"><input type="search" id="nqi" placeholder="早稲田、日大、看護 など" autocomplete="off" enterkeyhint="search"><button type="button" id="nqx" aria-label="消す" hidden>×</button></div><p id="nqr" aria-live="polite"></p></div>
 <div class="ns" id="nsort" role="group" aria-label="並べ替え"><button type="button" data-o="t" aria-pressed="true">総合</button><button type="button" data-o="n" aria-pressed="false">学力帯なし</button><button type="button" data-o="r" aria-pressed="false">倍率</button><button type="button" data-o="j" aria-pressed="false">出願条件</button><button type="button" data-o="s" aria-pressed="false">選考</button></div>
 <div class="ns" id="nkind" role="group" aria-label="国公立・私立"><button type="button" data-k="" aria-pressed="true">すべて</button><button type="button" data-k="pub" aria-pressed="false">国公立</button><button type="button" data-k="pri" aria-pressed="false">私立</button></div>
 <ol class="nl" id="nlist">
 ${R.map(row).join('\n')}
 </ol>
 <button type="button" class="nm-b" id="nmore">残りも全部見る</button>
-<script src="/daigaku/nanido.js?v=n2" defer></script>
+<script>window.NZ_NU=${JSON.stringify(NU)}</script>
+<script src="/daigaku/nanido.js?v=n3" defer></script>
 </section>`;
   PAGE4({ url: '/nanido', H: `総合型選抜の難易度ランキング｜倍率・出願条件・選考で${J.univ}大学${J.n}入試を点数に`, card: '総合型選抜の難易度ランキング', crumb: '難易度ランキング',
     desc: `総合型選抜の難易度を、倍率だけでなく出願条件（評定・英検・実績）、選考の重さ、大学の学力帯の4つで点数にしたランキング。${J.univ}大学${J.n}入試を学部・方式ごとに比べ、倍率順や出願条件の厳しい順にも並べ替えられます。`,

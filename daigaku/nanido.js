@@ -89,4 +89,21 @@
       s: [on + '件中 ' + pt + (order === 'r' ? '' : '　' + ty + '・' + li.querySelector('.nm em').textContent.replace(ty, ''))], note: '公式の数字ではなく、倍率・出願条件・選考・学力帯から計算した目安です。', url: 'nennainyushi.com/nanido', name: 'nanido-' + rk,
       text: u + ' ' + nm + '（' + ty + '）は、' + H + (fld === 'bun' ? '（文系）' : fld ? '（理系）' : '') + BY[order] + 'で' + rk + '位。 https://nennainyushi.com/nanido' }, b);
   });
+
+  // いまの絞り込みと並べ方のまま、上から10件を引用できる表にする（inyo.js）
+  document.getElementById('niq').addEventListener('click', function () {
+    if (!window.NZ_INYO) return;
+    var on = rows.filter(function (li) { return !li.hidden; }).sort(function (a, b) { return +a.querySelector('.rk b').textContent - +b.querySelector('.rk b').textContent; });
+    if (!on.length) return;
+    var f = [fld === 'bun' ? '文系' : fld ? '理系' : '', kind === 'pub' ? '国公立' : kind ? '私立' : '', { t: '', n: '学力帯なし', r: '倍率順', j: '出願条件順', s: '選考順' }[order], q ? '「' + q + '」' : ''].filter(Boolean).join('・');
+    var last = { t: '点数', n: '点数', r: '', j: '条件の点', s: '選考の点' }[order];
+    window.NZ_INYO({
+      title: (typ === 'sou' ? '総合型選抜' : typ === 'sui' ? '学校推薦型選抜' : '総合型・推薦') + 'の難易度ランキング' + (f ? '（' + f + '）' : '') + (on.length > 10 ? (f ? '' : ' ') + '上位10' : ''), rank: 1,
+      cols: ['順位', '大学・入試', '種類', '倍率'].concat(last || []),
+      rows: on.slice(0, 10).map(function (li) {
+        return [li.querySelector('.rk b').textContent + '位', univ(li) + ' ' + li.querySelector('.nm strong').textContent.replace(/\s+/g, ' ').trim(), li.querySelector('.ty').textContent, num(li, 'r').toFixed(1) + '倍'].concat(last ? li.querySelector('.pt').textContent : []);
+      }),
+      note: '順位は' + pool().length + '入試の中のもの。' + (order === 'r' ? '倍率は、大学が公表した人数からこのサイトが計算しました。' : '大学の公式の数字ではなく、' + { t: '倍率・出願条件・選考・学力帯', n: '倍率・出願条件・選考', j: '出願条件', s: '選考の重さ' }[order] + 'をこのサイトが点数にした目安です。'), hash: 'ranking'
+    }, this);
+  });
 })();

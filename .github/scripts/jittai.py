@@ -26,7 +26,7 @@ s2u = {s: u for u, v in page.items() for s in v}
 
 # 値の書き方から自動で読めないが、ページ本文で確かめられるもの
 HYOTEI_NONE = {'juntendo-sougou', 'fukuoka-suisen', 'daito-sougou', 'fukushima-sougou'}   # 一部の学部・方式は評定の基準なし
-KYOTSU_NONE = {'hiroshima-sougou': 'Ⅰ型', 'gunma-suisen': '情報・理工など', 'hyokyo-suisen': '総合型選抜', 'tmu-suisen': '多くの学科'}
+KYOTSU_NONE = {'hiroshima-sougou': 'Ⅰ型', 'gunma-suisen': '情報・理工など', 'hyokyo-suisen': '総合型選抜', 'tmu-suisen': '多くの学科', 'saitama-sougou': '総合型の生体制御・情報工など'}
 
 def out(hits, known):
     """hits = {大学: ページ}。リンク先はその条件を確かめたページ"""
@@ -84,8 +84,12 @@ for tr in re.findall(r'<tr>.*?</tr>', t, re.S)[1:]:
     if not WHOLE.search(c[1]) or DROP.search(c[1]) or '学部' in c[0] and slug_of(tr) != 'kokugakuin-kanko': continue
     slug = slug_of(tr)
     ns = re.findall(r'([\d,]+)→(?:合格)?([\d,]+)人?', c[3])
-    vs = re.findall(r'(\d+\.\d)倍', re.sub(r'（[^）]*倍[^）]*）', '', c[4]))
+    vs = re.findall(r'(\d+\.\d+)倍', re.sub(r'（[^）]*倍[^）]*）', '', c[4]))
     names = c[1].split('／') if len(ns) > 1 else [c[1]]
+    # 人数が出ていない行・募集人員に対する倍率だけの行は、同じ物差しで比べられないので数えない
+    if not ns or '募集人員に対する' in c[4]: continue
+    if len(ns) == 1 and len(vs) > 1 and '全体' in c[1].split('／')[0]: names, vs = c[1].split('／')[:1], vs[:1]
+    vs = [str(r1(v, '1')) for v in vs]   # 小数2けたで発表している大学がある
     assert len(ns) == len(vs) == len(names), c
     for (a, p), v, nm in zip(ns, vs, names):
         if '共同獣医' in nm: continue   # 1学科だけの数字

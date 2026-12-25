@@ -23,8 +23,7 @@ const byName = {}; KW.forEach((w, i) => byName[w[0]] = i);
 const artOf = {}; // 言葉 → この言葉が出てくる記事
 const KEXT = window.KEXT || [];
 KCOL.forEach(c => { const a = NZ.find(x => x.p === c.p) || KEXT.find(x => x.p === c.p); if (!a) return; c.w.forEach(t => { if (byName[t] != null) (artOf[byName[t]] = artOf[byName[t]] || []).push(a); }); });
-// 検索に出すページ：★★★の言葉と、記事に出てくる言葉。それ以外は説明が短いので noindex（ページはあり、リンクもたどれる）
-const indexable = i => KW[i][1] === 3 || !!artOf[i];
+// 言葉のページは説明が短く、検索からほとんど押されないので、全部 noindex（ページはあり、リンクもたどれる）。検索に出すのは /kw/ と分野のページだけ（2026-12-25）
 
 const B = 'https://nennainyushi.com';
 const SITE = '年内入試攻略まるごとゼミ';
@@ -242,7 +241,7 @@ KW.forEach((w, i) => {
     { '@type': 'DefinedTerm', '@id': B + url + '#term', name: w[0], description: w[3], url: B + url, inLanguage: 'ja',
       inDefinedTermSet: { '@type': 'DefinedTermSet', name: g.name + 'のキーワード', url: B + '/kw/' + s } },
     crumbLd([['トップ', '/'], ['キーワードマップ', '/kw/'], [g.name, '/kw/' + s], [w[0]]]) ] };
-  let h = head({ url, title, desc, og: 'kw/' + s, ld, noindex: !indexable(i) });
+  let h = head({ url, title, desc, og: 'kw/' + s, ld, noindex: true });
   h += `<p class="crumb"><a href="/">トップ</a> ／ <a href="/kw/">キーワードマップ</a> ／ <a href="/kw/${s}">${esc(g.name)}</a> ／ ${esc(w[0])}</p>
 <p class="kick">${esc(g.name)}のキーワード</p>
 <h1>${esc(w[0])}とは<small>総合型選抜キーワードマップ</small></h1>
@@ -281,7 +280,7 @@ for (const [f, html] of Object.entries(out)) fs.writeFileSync(path.join(ROOT, f)
 // ---- sitemap.xml の /kw/ の行を入れかえる
 const smPath = path.join(ROOT, 'sitemap.xml');
 let sm = fs.readFileSync(smPath, 'utf8').split('\n').filter(l => !l.includes(B + '/kw/')).join('\n');
-const rows = ['/kw/', ...ORDER.map(s => '/kw/' + s), ...KW.map((w, i) => i).filter(indexable).map(tUrl)].map(u => `  <url><loc>${B}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n');
+const rows = ['/kw/', ...ORDER.map(s => '/kw/' + s)].map(u => `  <url><loc>${B}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n');
 sm = sm.replace('</urlset>', rows + '\n</urlset>');
 fs.writeFileSync(smPath, sm);
 console.log('wrote', Object.keys(out).length, 'pages;', KW.length, 'words');

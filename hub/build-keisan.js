@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..'), rd = f => fs.readFileSync(path.join(R, f), 'utf8');
 const KV = 'k5', FV = 'f6', SV = 's1', ORG = 'https://nennainyushi.com', SITE = '年内入試攻略まるごとゼミ', URL_ = '/hyotei-keisan', DATE = '2026-12-23', DJ = '2026年12月23日';
-const BASE = rd('joken/hyotei-35.html'), IDX = rd('index.html');
+const BASE = rd('joken/kisotsu.html'), IDX = rd('index.html');
 const cut = (a, b) => { const x = BASE.indexOf(a), y = BASE.indexOf(b, x); if (x < 0 || y < 0) throw Error('部品が見つからない: ' + a); return BASE.slice(x, y + b.length); };
 const ver = f => { const m = IDX.match(new RegExp(`${f.replace(/[/.]/g, '\\$&')}\\?v=[\\w-]+`)); if (!m) throw Error('番号が見つからない: ' + f); return m[0]; };
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -83,7 +83,7 @@ ${cut('<header class="nzh">', '</header>')}
   </div>
   <div id="hr-l"></div>
   <button type="button" class="nzc-b" id="hr-c" hidden>この結果を画像にする</button>
-  <p class="hr-x" id="hr-j">一覧の表で見くらべたい人は → <a href="/joken/hyotei-35">評定3.5で出せる総合型選抜</a></p>
+  <p class="hr-x" id="hr-j">一覧の表で見くらべたい人は → <a href="/joken/hyotei-30#h35">評定3.5で出せる総合型選抜</a></p>
   <p class="small">大学別ページで要項を確かめた入試の「出願資格」と照らし合わせています。評定は全体の評定平均で見ています。学部は、ページに出てくる学部・学科の名前で分けた目安です。入試の回や方式によって募集しない学部もあります。教科ごとの評定・活動実績・卒業年などの条件と最新の要項は、各大学のページで確かめてください。→ <a href="/hyotei-nashi">評定がなくても受けられる総合型選抜</a></p>
 </section>
 

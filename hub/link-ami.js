@@ -79,8 +79,6 @@ const h1 = p => {
 };
 const TT = {};
 const name = p => {
-  const r = p.match(/^(\/joken\/gakubu-[a-z]+)-(kanto|kansai)$/);
-  if (r) return title(r[1]).replace(/がある大学$/, '') + (r[2] === 'kanto' ? '（関東）' : '（関西）');
   return TT[p] || (TT[p] = title(p) !== p ? title(p) : h1(p));
 };
 // 表紙絵：catalog.js の絵、なければそのページの OGP画像（og:image）と同じ名前の小さい絵
@@ -200,22 +198,19 @@ for (const [x, d] of Object.entries(FAC)) page('/gakubu/' + x, ch => {
   const out = [[c('c4'), [d.a]], [c('c5'), [d.b]], [c('c6'), [['/giho/ronbun', '本を読んだら、その分野の先生の論文を1本探す']]]];
   const uni = [];
   if (gk[x]) uni.push([gk[x][0], `${gk[x][2]}の出願条件を並べた`]);
-  if (ex('/joken/gakubu-' + x + '-kanto')) uni.push(['/joken/gakubu-' + x + '-kanto', '']);
-  if (ex('/joken/gakubu-' + x + '-kansai')) uni.push(['/joken/gakubu-' + x + '-kansai', '']);
   out.push([c('c7'), uni.length ? uni : [['/joken/', '評定・英検・地域から、出せる大学を探す']]]);
   out.push([c('c8'), [['/shoronbun-kakomon#' + d.sho, '近い分野の小論文で、実際に出た問題']]]);
   return out.filter(o => o[0]).map(([c, links]) => ({ c, links }));
 });
 
 // ---- /joken/ の一覧と、どの大学がどの一覧にのっているか ----
-const JO = fs.readdirSync(path.join(ROOT, 'joken')).filter(f => f.endsWith('.html') && f !== 'index.html').map(f => '/joken/' + f.slice(0, -5)).sort();
+// 転送だけの hyotei-35・40 と、検索に出さない学部×地域のページへは案内しない
+const JO = fs.readdirSync(path.join(ROOT, 'joken')).filter(f => f.endsWith('.html') && f !== 'index.html' && !/^hyotei-(35|40)\.|^gakubu-.*-(kanto|kansai)\./.test(f)).map(f => '/joken/' + f.slice(0, -5)).sort();
 const lists = {}, holds = {};
 const hold = u => { if (!holds[u]) { const s = clean(fs.readFileSync(fileOf(u), 'utf8').replace(OLD, '').replace(/<aside class="nzp"[\s\S]*?<\/aside>|<nav class="oth"[\s\S]*?<\/nav>/g, '')); holds[u] = new Set([...s.matchAll(/href="(\/daigaku\/[^"]+)"/g)].map(m => m[1])); } return holds[u]; };
 JO.forEach(u => hold(u).forEach(d => (lists[d] = lists[d] || []).push(u)));
 const JX = {
-  '/joken/hyotei-30': [['/hyotei-keisan', '自分の評定が3.0に届いているか、計算する'], ['/giho/hyotei', 'あと0.5上げると、出せる大学はもっと増える'], ['/jisseki-nashi', '評定も活動も自信がない人へ'], ['/nanido', '出せる大学の中で、難しいのはどれ？'], ['/houshiki-shindan', '自分に合う受け方を、14の質問で知る']],
-  '/joken/hyotei-35': [['/hyotei-keisan', 'あと何を取れば3.5に届くか、計算する'], ['/q/hyotei-tarinai', '0.1足りないときは、どうなる？'], ['/giho/hyotei', '次の定期テストで上げる方法']],
-  '/joken/hyotei-40': [['/hyotei-keisan', 'いまの評定で4.0に届くか、計算する'], ['/q/chosasho-tensu', '高い評定は、点数でも有利になる？'], ['/q/kokkoritsu-hyotei', '国公立で求められる評定は、どのくらい？']],
+  '/joken/hyotei-30': [['/hyotei-keisan', '自分の評定がどの基準に届いているか、計算する'], ['/q/hyotei-tarinai', '0.1足りないときは、どうなる？'], ['/giho/hyotei', 'あと0.5上げると、出せる大学はもっと増える'], ['/jisseki-nashi', '評定も活動も自信がない人へ'], ['/nanido', '出せる大学の中で、難しいのはどれ？'], ['/houshiki-shindan', '自分に合う受け方を、14の質問で知る']],
   '/joken/eiken-2kyu': [['/q/cefr-b1-eiken', '「B1以上」と書かれていたら、2級でいい？'], ['/eigo-shikaku', '英検以外のスコアでも出せるか、換算する'], ['/q/eiken-itsumade', 'いまから取って、出願に間に合う？']],
   '/joken/eiken-jun1': [['/eigo-shikaku', 'TOEFLやIELTSなら、何点にあたる？'], ['/q/sils-ielts-toefl', '早稲田の国際教養は、何点あれば安心？'], ['/kikokusei', '海外で学んだ人は、帰国生入試も']],
   '/joken/heigan-kanto': [['/heigan-plan', '志望校を選んで、併願の組み合わせを出す'], ['/heigan', '「専願」と「第一志望」のちがい'], ['/nittei', '試験日が重なっていないか、並べて見る']],
@@ -234,10 +229,10 @@ for (const u of JO) page(u, (ch, s) => {
   // 同じ一覧の別の棚（「出願までにやること」など）にもうあるリンクは重ねない
   const all = clean(s.replace(/<aside class="nzp"[\s\S]*?<\/aside>/g, ''));
   let l = JX[u] && JX[u].filter(x => !all.includes(`href="${x[0]}"`));
-  const m = u.match(/^\/joken\/gakubu-([a-z]+?)(?:-(kanto|kansai))?$/);
+  const m = u.match(/^\/joken\/gakubu-([a-z]+)$/);
   if (m && FAC[m[1]]) {
     const d = FAC[m[1]];
-    l = [['/gakubu/' + m[1], '志望理由を書く前に、この学部で学ぶことを見る'], m[2] === 'kansai' ? d.b : d.a, ['/shoronbun-kakomon#' + d.sho, '近い分野の小論文で、実際に出た問題']];
+    l = [['/gakubu/' + m[1], '志望理由を書く前に、この学部で学ぶことを見る'], d.a, ['/shoronbun-kakomon#' + d.sho, '近い分野の小論文で、実際に出た問題']];
   }
   if (!l) { missing.push(u + '（行き先の表 JX にない）'); return []; }
   return [{ c: beforeFaq(ch), links: l }];
@@ -294,10 +289,10 @@ for (const f of fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWit
     if (fld.length === 1) G.push(['/gakubu/' + fld[0], 'この学部で何を学ぶのか、志望理由書に何を書くか'], h % 2 ? FAC[fld[0]].a : FAC[fld[0]].b);
     if (G.length) out.push({ c: cp, links: G });
     // この大学がのっている一覧
-    const reg = my.filter(u => /^\/joken\/gakubu-[a-z]+-(kanto|kansai)$/.test(u)), nat = my.filter(u => /^\/joken\/gakubu-[a-z]+$/.test(u));
-    const near = rot(reg, h).slice(0, 2), wide = rot(nat.filter(u => !near.some(r => r.startsWith(u + '-'))), h).slice(0, 2 - near.length + (near.length ? 0 : 1));
-    const spe = rot(my.filter(u => JX[u] && !REG.includes(u) && !/hyotei-(35|40)$/.test(u) || /hyotei-(35|40)$/.test(u) && !my.includes('/joken/hyotei-30')), h).slice(0, 2);
-    const T = near.concat(wide, spe, my.filter(u => REG.includes(u))).slice(0, 3).map(u => [u, '']);
+    const nat = my.filter(u => /^\/joken\/gakubu-[a-z]+$/.test(u));
+    const wide = rot(nat, h).slice(0, 2);
+    const spe = rot(my.filter(u => JX[u] && !REG.includes(u)), h).slice(0, 2);
+    const T = wide.concat(spe, my.filter(u => REG.includes(u))).slice(0, 3).map(u => [u, '']);
     if (T.length) out.push({ c: cp, links: T, head: 'この大学がのっている一覧' });
     return out;
   });

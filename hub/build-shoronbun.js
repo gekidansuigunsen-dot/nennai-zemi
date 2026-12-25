@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path');
 const { SYS, KATA, PAST, ODAI } = require('./shoronbun-data.js');
 const R = path.join(__dirname, '..'), rd = f => fs.readFileSync(path.join(R, f), 'utf8');
 const KV = 'sb2', ORG = 'https://nennainyushi.com', SITE = '年内入試攻略まるごとゼミ', DATE = '2026-12-24', DJ = '2026年12月24日';
-const BASE = rd('joken/hyotei-35.html');
+const BASE = rd('joken/kisotsu.html');
 const cut = (a, b) => { const x = BASE.indexOf(a), y = BASE.indexOf(b, x); if (x < 0 || y < 0) throw Error('部品が見つからない: ' + a); return BASE.slice(x, y + b.length); };
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const KN = Object.fromEntries(KATA.map(k => [k[0], k[1]])), SN = Object.fromEntries(SYS.map(s => [s[0], s[1]]));

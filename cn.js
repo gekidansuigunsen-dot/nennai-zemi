@@ -5,6 +5,7 @@
     ['2027年4月入学', '2027-01-13T10:00:00+09:00', '2027-02-01T17:00:00+09:00', '2027年1月13日（水）10時', '2027年2月1日（月）17時'],
     ['2027年10月入学', '2027-07-23T10:00:00+09:00', '2027-08-10T17:00:00+09:00', '2027年7月23日（金）10時', '2027年8月10日（火）17時']
   ];
+  window.NZ_KT = P; // 追尾バナー（/hot.js）もこの表を使う
   var now = Date.now(), day = function (t) { return Math.floor((t + 324e5) / 864e5); }, p = null;
   for (var i = 0; i < P.length; i++) if (now < Date.parse(P[i][2])) { p = P[i]; break; }
   document.querySelectorAll('.kd').forEach(function (k) {

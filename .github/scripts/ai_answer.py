@@ -33,7 +33,7 @@ def run():
         p = os.path.join(ROOT, 'daigaku', slug + '.html')
         h = open(p, encoding='utf-8').read()
         h = re.sub(r'\n?<!--ans-->.*?<!--/ans-->', '', h, flags=re.S)
-        mod = re.search(r'"dateModified": "([^"]+)"', h).group(1)
+        mod = re.search(r'"dateModified": ?"([^"]+)"', h).group(1)
         i = h.index('<section class="st"')
         j = h.index('</section>', i) + len('</section>')
         h = h[:j] + '\n' + block(q, a, mod) + h[j:]

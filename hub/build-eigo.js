@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..'), rd = f => fs.readFileSync(path.join(R, f), 'utf8');
 const EV = 'e2', ORG = 'https://nennainyushi.com', SITE = '年内入試攻略まるごとゼミ', URL_ = '/eigo-shikaku', DATE = '2026-12-24', DJ = '2026年12月24日';
-const BASE = rd('joken/hyotei-35.html'), D = require('./eigo-data.js');
+const BASE = rd('joken/kisotsu.html'), D = require('./eigo-data.js');
 global.window = {}; require('../daigaku/list.js'); const UNI = {}; window.NZ_DG.forEach(d => { UNI[d.s] = d; });
 const cut = (a, b) => { const x = BASE.indexOf(a), y = BASE.indexOf(b, x); if (x < 0 || y < 0) throw Error('部品が見つからない: ' + a); return BASE.slice(x, y + b.length); };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');

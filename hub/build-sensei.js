@@ -6,7 +6,7 @@ const ORG = 'https://nennainyushi.com', SITE = '年内入試攻略まるごと�
 const url = '/sensei', name = '進路指導で配れるプリント', IMG = `${ORG}/og/share/sensei.jpg`;
 const T = `進路指導で配れるプリント（PDF・無料）｜年内入試カレンダーと活動実績シート 高校の先生へ｜${SITE}`;
 const D = '高校の先生が、そのまま印刷して配れるA4のプリントです。総合型選抜・学校推薦型選抜の年内入試カレンダーと、活動実績の棚卸しシートの2枚。無料・登録なしで、印刷もコピーも、学校のサイトやクラスの連絡への掲載も自由です。';
-const BASE = rd('joken/hyotei-35.html');
+const BASE = rd('joken/kisotsu.html');
 const cut = (a, b) => { const x = BASE.indexOf(a), y = BASE.indexOf(b, x); if (x < 0 || y < 0) throw Error('部品が見つからない: ' + a); return BASE.slice(x, y + b.length); };
 const kb = f => Math.round(fs.statSync(path.join(R, f)).size / 1024) + 'KB';
 const FAQ = [

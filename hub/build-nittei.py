@@ -185,6 +185,17 @@ def main():
     U = slim(L, data)
     js = '// 志望校の出願カレンダーのデータ（hub/build-nittei.py が hub/nittei.txt から生成。手で直さない）\nwindow.NZ_NT=' + json.dumps({'u': U}, ensure_ascii=False, separators=(',', ':')) + ';\n'
     open(os.path.join(ROOT, 'daigaku/nt.js'), 'w', encoding='utf-8').write(js)
+    # 追尾バナー（/hot.js）の表：まだ締切が来ていない出願だけ、締切の早い順
+    hot = {}
+    for slug, rows in sorted(data.items()):
+        r = sorted([n, e[2][-1].isoformat()] for n, ev in rows for e in ev if e[0] == '出' and e[2][-1] >= date.today())
+        if r and slug != 'keio-tsushin':
+            hot[slug] = sorted(r, key=lambda x: x[1])
+    h = read('hot.js')
+    h2 = re.sub(r'/\*nt\*/.*?/\*/nt\*/', lambda m: '/*nt*/' + json.dumps(hot, ensure_ascii=False, separators=(',', ':')) + '/*/nt*/', h)
+    if h2 != h:
+        open(os.path.join(ROOT, 'hot.js'), 'w', encoding='utf-8').write(h2)
+        print('hot.js の日程が変わりました。tabbar.js の hot.js?v= と、nz_polish.py の tabbar.js の番号を上げてください')
     s = read('nittei.html')
     t, tot = table(U, data)
     pk, T = peaks(U, data)

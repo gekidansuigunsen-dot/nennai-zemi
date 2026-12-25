@@ -1,6 +1,6 @@
 /* 出願間近の追尾バナー（2026-12-25）。画面の下（タブバーのすぐ上）についてくる。tabbar.js が読む。
-   - 慶應通信・社会人入試のページ：締切までの残り日数＋「駆け込みはこちら」→ ココナラ。出願期間は cn.js の表（window.NZ_KT）
-   - 締切まで40日以内の入試がある大学別ページ：残り日数＋「直前指導」→ LINE。日程は下の表（hub/build-nittei.py が hub/nittei.txt から作る）
+   - 慶應通信・社会人入試のページ：締切までの残り日数＋「駆け込み添削指導」→ ココナラ。出願期間は cn.js の表（window.NZ_KT）
+   - 締切まで40日以内の入試がある大学別ページ：残り日数＋「駆け込み添削指導」→ LINE。日程は下の表（hub/build-nittei.py が hub/nittei.txt から作る）
    締切を過ぎると自動で消える。×で閉じると、そのタブを閉じるまで出ない。ページの中の同じ案内（.cnr .cn .nz-kk）が見えている間は隠れる。
    ?hot=1 をつけると、確認用にすぐ出す（閉じた印を無視する） */
 (function () {
@@ -16,7 +16,7 @@
       var K = window.NZ_KT || [];
       for (var i = 0; i < K.length; i++) if (now < Date.parse(K[i][2])) {
         var d = jday(Date.parse(K[i][2])) - today;
-        return d > KDAYS ? null : { d: d, t: '慶應通信 締切', s: K[i][4].replace(/^\d+年/, ''), b: '駆け込みは<br>こちら', u: 'https://coconala.com/services/2199159', last: '17時' };
+        return d > KDAYS ? null : { d: d, t: '慶應通信 締切', s: K[i][4].replace(/^\d+年/, ''), u: 'https://coconala.com/services/2199159', last: '17時' };
       }
       return null;
     }
@@ -25,7 +25,7 @@
     for (var j = 0; j < R.length; j++) { // 締切の早い順に並んでいる
       var e = jday(Date.parse(R[j][1] + 'T00:00:00+09:00')) - today;
       if (e < 0) continue;
-      return e > DAYS ? null : { d: e, t: md(R[j][1]) + '締切', s: R[j][0], b: '直前指導を<br>頼む', u: 'https://lin.ee/QtevyPN', last: '' };
+      return e > DAYS ? null : { d: e, t: md(R[j][1]) + '締切', s: R[j][0], u: 'https://lin.ee/QtevyPN', last: '' };
     }
     return null;
   }
@@ -37,8 +37,9 @@
     var css = '.nz-hb{position:fixed;left:50%;bottom:var(--hb,76px);z-index:49;width:min(calc(100% - 20px),460px);box-sizing:border-box;transform:translate(-50%,24px);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .35s;font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif}'
       + '.nz-hb.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition-delay:0s}'
       + 'body:has(.nz-a2.on) .nz-hb{opacity:0;visibility:hidden}'
-      + '.nz-hb>a{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:20px;background:#a81c3f;color:#fff!important;text-decoration:none!important;box-shadow:0 12px 28px -10px rgba(90,10,40,.6)}'
+      + '.nz-hb>a{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:5px 10px;padding:10px 10px 10px 14px;border-radius:20px;background:#a81c3f;color:#fff!important;text-decoration:none!important;box-shadow:0 12px 28px -10px rgba(90,10,40,.6)}'
       + '.nz-hb>a::before{content:"";position:absolute;inset:-40%;z-index:-1;background:radial-gradient(circle at 26% 34%,#e2412a 0,transparent 36%),radial-gradient(circle at 78% 30%,#7a1fa8 0,transparent 38%),radial-gradient(circle at 52% 60%,#c4215c 0,transparent 46%)}'
+      + '.nz-hb .w{grid-column:1/-1;padding-right:18px;font-family:' + MIN + ';font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}.nz-hb .w b{font-size:15.5px;font-weight:800;background:linear-gradient(transparent 68%,rgba(255,228,92,.55) 68%)}'
       + '.nz-hb .n{display:flex;align-items:baseline;font-family:' + MIN + ';font-weight:800;line-height:1;white-space:nowrap}'
       + '.nz-hb .n i{font-style:normal;font-size:14px}.nz-hb .n b{margin:0 1px;font-size:42px;letter-spacing:-.03em;color:#ffe45c;font-variant-numeric:lining-nums}.nz-hb .n.z b{font-size:27px;letter-spacing:0}'
       + '.nz-hb .m{min-width:0;line-height:1.45}.nz-hb .m b{display:block;font-size:13px;font-weight:900}.nz-hb .m small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;font-weight:500}'
@@ -49,12 +50,12 @@
       // 出ている間は「章のしおり」を休ませて、下に積み重ならないようにする
       + 'html.nz-hot .nzx-pill{display:none!important}html.nz-hot body .nz-tabbar{border-radius:999px!important;border-top-color:rgba(255,255,255,.9)!important}'
       + '@media (min-width:1280px){.nz-hb{width:520px}html.nz-hot body .nz-tabbar{border-radius:22px!important}.nz-hb .m b{font-size:14.5px}}'
-      + '@media (max-width:359px){.nz-hb>a{gap:7px;padding-left:11px}.nz-hb .n b{font-size:34px}.nz-hb .g{padding:9px 8px;font-size:12.5px}}'
+      + '@media (max-width:359px){.nz-hb .w{padding-right:0;font-size:12px}.nz-hb .w b{font-size:13px}.nz-hb>a{gap:7px;padding-left:11px}.nz-hb .n b{font-size:34px}.nz-hb .n i{font-size:12px}.nz-hb .m b{font-size:12px}.nz-hb .g{padding:9px 8px;font-size:12.5px}}'
       + '@media (prefers-reduced-motion:no-preference){.nz-hb.on .g{animation:nz-hb-go 2.4s ease-in-out infinite}}@keyframes nz-hb-go{0%,66%,100%{transform:none}76%{transform:scale(1.05)}86%{transform:scale(.99)}}'
       + '@media (prefers-reduced-motion:reduce){.nz-hb{transition:none}}';
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var el = document.createElement('aside'); el.className = 'nz-hb'; el.setAttribute('aria-label', '出願の締切が近い入試の案内');
-    el.innerHTML = '<a href="' + x.u + '" target="_blank" rel="noopener"><span class="n' + (x.d ? '' : ' z') + '">' + (x.d ? '<i>あと</i><b>' + x.d + '</b><i>日</i>' : '<b>今日' + x.last + '</b>') + '</span><span class="m"><b></b><small></small></span><span class="g">' + x.b + '</span></a><button type="button" aria-label="この案内を閉じる"></button>';
+    el.innerHTML = '<a href="' + x.u + '" target="_blank" rel="noopener"><span class="w"><b>総合型選抜9年目のプロ</b>が、1対1で添削指導</span><span class="n' + (x.d ? '' : ' z') + '">' + (x.d ? '<i>あと</i><b>' + x.d + '</b><i>日</i>' : '<b>今日' + x.last + '</b>') + '</span><span class="m"><b></b><small></small></span><span class="g">駆け込み<br>添削指導</span></a><button type="button" aria-label="この案内を閉じる"></button>';
     el.querySelector('.m b').textContent = x.t;
     el.querySelector('.m small').textContent = x.s;
     document.body.appendChild(el);

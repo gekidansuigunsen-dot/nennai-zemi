@@ -6,7 +6,7 @@
   // 期間限定（2027年3月1日まで）：今年度の受験生への授業の案内。外すときはこの1行を消す
   var kk = document.createElement('script'); kk.src = '/kk.js?v=3'; document.head.appendChild(kk);
   // 出願間近の追尾バナー（慶應通信・社会人入試・締切40日以内の大学別ページ）。外すときはこの1行を消す
-  var hb = document.createElement('script'); hb.src = '/hot.js?v=1'; document.head.appendChild(hb);
+  var hb = document.createElement('script'); hb.src = '/hot.js?v=2'; document.head.appendChild(hb);
   // 読む人のための6つの動き（章のしおり・読み終わりの次の記事・要点5枚・表紙が広がる）。トップは index.html から読む
   var nx = document.createElement('script'); nx.src = '/nzx.js?v=x3'; nx.async = true; document.head.appendChild(nx);
   if (document.querySelector('.tabbar')) return;

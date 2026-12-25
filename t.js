@@ -64,10 +64,10 @@
       // 相談ページ（/soudan）へのボタンも「相談」に数える
       kind = (sd || a.closest('#soudan,#tk3') || /申し込|相談/.test(a.textContent)) ? 'zoom' : 'line';
       // トップはどこも「/」なので、押した場所（タブ・プロフィール）を残す
-      target = a.closest('#profile') ? 'profile' : a.closest('.nz-lc') ? 'lead' : a.closest('.pcs') ? 'side' : TOPTAB(a);
+      target = a.closest('#profile') ? 'profile' : a.closest('.nz-hb') ? 'hot' : a.closest('.nz-lc') ? 'lead' : a.closest('.pcs') ? 'side' : TOPTAB(a);
     } else {
       if (a.closest('.nz-next')) kind = 'next';
-      else if (a.closest('.nz-mid')) kind = 'mid';
+      else if (a.closest('.nz-mid,.nz-hb')) kind = 'mid';
       else if (a.closest('#rank')) kind = 'rank';
       else if (a.closest('.qk2')) kind = 'guide';
       else if (a.closest('#feed')) kind = 'feed';

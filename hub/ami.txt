@@ -169,10 +169,17 @@ AIが描いた絵は、だれの｜/column/ai｜AIで作ったものを、入試
 3つの練習問題｜/shoronbun-odai｜実際に出たお題で、上がり下がりを試す
 
 @/column/handotai
-1枚のチップは、いくつの｜/jiji/sensou｜チップの通り道と、世界の火種を重ねて見る
-熊本と千歳で、いま起きて｜/jiji/jinko｜工場が来る街と、人が減る街
-AIが、半導体の市場を2｜/jiji/ai｜市場を2倍にしたAIの側で、何が起きているか
-半導体は、工学部だけの話｜/gakubu/riko｜つくる側に行きたい人の学部
+チップは、どこの国でつく｜/jiji/sensou｜チップの通り道と、世界の火種を重ねて見る
+熊本と北海道で、なにが起｜/jiji/jinko｜工場が来る街と、人が減る街
+AIで、なにが変わったの｜/column/shigoto｜AIは、仕事をどう変えるのか
+わたしの進路と、どう関係｜/gakubu/riko｜つくる側に行きたい人の学部
+
+@/column/fashion
+旅の荷物から始まった4つ｜/gakubu/keiei｜ブランドの値段や売り方を、学問として考えるなら
+日本から来た3人｜/gakubu/design｜形と使う人の関係を、もっと考えてみたいなら
+名前と飾りを疑った3人｜/column/hiphop｜アブローを育てた音楽の話
+速くて安い服の、3つの経｜/gakubu/keizai｜安さと速さは、だれに得で、だれに損か
+安い服の、ほんとうの値段｜/jiji/kiko｜服のCO2は、全体のどこに入るのか
 
 @/column/hattatsu
 「増えた」のか、「見つか｜/giho/fukugan｜「増えた」と聞いたら、数え方を疑う
@@ -317,6 +324,7 @@ CEFRと、検定の対応表｜/joken/eiken-2kyu｜英検2級で出せる大学�
 「望ましい」なら、出せる｜/q/kokkoritsu-hyotei｜国公立は、どのくらいの評定がいる？
 
 @/q/kokkoritsu-hyotei
+大学ごとの、評定の基準。｜/kokuritsu-suisen-hyotei｜学部ごとの基準を、評定の高い順に見る
 大学ごとの、評定の基準。｜/joken/kokkoritsu｜国公立の総合型・推薦を、一覧で見る
 「概評A」は、4.3以上｜/kokuritsu-suisen-bairitsu｜評定の次は、倍率を確かめる
 
@@ -442,6 +450,7 @@ CEFRと、検定の対応表｜/joken/eiken-2kyu｜英検2級で出せる大学�
 「志」を目指していた高2｜/joken/kokkoritsu｜ほかの国公立の総合型も、候補に入れる
 
 @/kokuritsu-suisen-bairitsu
+国公立の推薦の倍率は？｜/kokuritsu-suisen-hyotei｜倍率の前に、学部ごとの評定の基準を見る
 共通テストあり・なしで違｜/kyotsu-suisen｜共通テストありとなしの、ちがいを整理する
 学科ごとの差は？｜/q/kokkoritsu-hyotei｜倍率の前に、評定の条件に届いているか
 倍率はどう見る？｜/q/bairitsu-dorekurai｜その倍率だと、何人に1人が受かる？
@@ -469,6 +478,11 @@ CEFRと、検定の対応表｜/joken/eiken-2kyu｜英検2級で出せる大学�
 国公立14大学の、一覧。｜/joken/kyotsu-nashi｜「なし」で受けられる国公立の一覧
 ありの推薦の、点数の使わ｜/kokuritsu-suisen-bairitsu｜倍率は、ありとなしでどうちがう？
 どちらを、目指すか。｜/q/kokkoritsu-hyotei｜どちらでも要る、評定の目安
+
+@/kokuritsu-suisen-hyotei
+医学科は、ほぼ全部が4｜/kokuritsu-suisen-bairitsu｜評定が届いたら、次は倍率を見る
+理工・情報系は、基準なし｜/kyotsu-suisen｜共通テストが要る推薦、要らない推薦
+評定が足りないときは？｜/joken/hyotei-30｜私立もふくめて、いまの評定で出せる入試をしぼる
 
 @/madamaniau
 締切順の一覧。2027年｜/koubo｜公募推薦を、いまから考える人へ

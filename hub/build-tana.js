@@ -6,7 +6,7 @@ const KV = 'ts2', ORG = 'https://nennainyushi.com', SITE = '年内入試攻略�
 const url = '/jisseki-sheet', name = '活動実績の棚卸しシート', IMG = `${ORG}/og/share/jisseki-sheet.jpg`;
 const T = `活動実績の棚卸しシート｜活動報告書に書ける材料が一覧になる無料ツール｜${SITE}`;
 const D = '高校でしてきたことを押して、質問に答えていくと、活動報告書に書ける材料が一覧になります。部活・探究・ボランティアから、読書や家のことまで18種類。書いた内容は自分の端末の中だけに残り、コピーや印刷もできます。無料・登録なし。';
-const BASE = rd('joken/hyotei-35.html');
+const BASE = rd('joken/kisotsu.html');
 const cut = (a, b) => { const x = BASE.indexOf(a), y = BASE.indexOf(b, x); if (x < 0 || y < 0) throw Error('部品が見つからない: ' + a); return BASE.slice(x, y + b.length); };
 const PICK = [
   ['学校で', [['tankyu', '探究の時間'], ['happyo', '授業の発表'], ['bukatsu', '部活動'], ['seito', '生徒会'], ['gyoji', '学校行事'], ['kakari', '係・委員']]],

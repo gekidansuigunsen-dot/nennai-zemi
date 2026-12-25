@@ -29,6 +29,7 @@ window.NZ = [
   { p: '/kosotsu-nintei', t: '高卒認定で受ける総合型選抜', h: '高卒認定で出願できる大学と、できない大学。必要な書類と試験の日程。', m: '約6分', c: 'giho', th: 'ts-nintei', q: '高卒認定で、出せる？', tg: 'junbi' },
   { p: '/kikokusei', t: '帰国生入試と総合型選抜', h: '海外に何年いれば出せるか。大学ごとの在籍年数の条件と、7月に始まる日程。', m: '約6分', c: 'giho', th: 'ts-kikoku', q: '海外に何年いれば、出せる？', tg: 'junbi' },
   { p: '/hennyu', t: '大学編入の出願資格', h: '短大・高専・専門学校・大学2年から。必要な単位、試験科目、大学ごとの日程。', m: '約6分', c: 'giho', th: 'ts-hennyu', q: '編入は、誰が出せる？', tg: 'junbi' },
+  { p: '/kokuritsu-suisen-hyotei', t: '国公立の推薦の評定を、学部別に一覧で', h: '教育・経済・理工・医学部など、学部ごとの評定の基準を39大学の2027年度の要項から。自分の評定でしぼれます。', m: '約6分', c: 'giho', th: 'kokuritsu-suisen-hyotei', q: '評定いくつで、出せる？', tg: 'junbi' },
   { p: '/kokuritsu-suisen-bairitsu', t: '国公立大学の推薦の倍率一覧', h: '19大学の学校推薦型選抜の倍率を、公式の入試結果から計算して並べました。', m: '約6分', c: 'giho', th: 'kokuritsu-suisen-bairitsu', q: '国公立の推薦は、何倍？', tg: 'junbi' },
   { p: '/merit-demerit', t: '総合型選抜のメリット・デメリット', h: '一般選抜とくらべて分かる、良いところ5つと気をつけるところ4つを、国の決まりと要項から。', m: '約6分', c: 'giho', th: 'merit-demerit', q: '総合型選抜は、早い。でも。', tg: 'junbi' },
   { p: '/katsudo-hokokusho', t: '活動報告書とは？書き方と、志望理由書との違い', h: '国の様式の欄と、成城・成蹊・同志社女子・お茶の水女子の様式の違いを2027年度の要項から。', m: '約6分', c: 'giho', th: 'katsudo-hokokusho', q: '「これまで」を、書く書類。', tg: 'junbi' },

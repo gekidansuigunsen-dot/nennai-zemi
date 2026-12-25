@@ -324,6 +324,7 @@ CEFRと、検定の対応表｜/joken/eiken-2kyu｜英検2級で出せる大学�
 「望ましい」なら、出せる｜/q/kokkoritsu-hyotei｜国公立は、どのくらいの評定がいる？
 
 @/q/kokkoritsu-hyotei
+大学ごとの、評定の基準。｜/kokuritsu-suisen-hyotei｜学部ごとの基準を、評定の高い順に見る
 大学ごとの、評定の基準。｜/joken/kokkoritsu｜国公立の総合型・推薦を、一覧で見る
 「概評A」は、4.3以上｜/kokuritsu-suisen-bairitsu｜評定の次は、倍率を確かめる
 
@@ -449,6 +450,7 @@ CEFRと、検定の対応表｜/joken/eiken-2kyu｜英検2級で出せる大学�
 「志」を目指していた高2｜/joken/kokkoritsu｜ほかの国公立の総合型も、候補に入れる
 
 @/kokuritsu-suisen-bairitsu
+国公立の推薦の倍率は？｜/kokuritsu-suisen-hyotei｜倍率の前に、学部ごとの評定の基準を見る
 共通テストあり・なしで違｜/kyotsu-suisen｜共通テストありとなしの、ちがいを整理する
 学科ごとの差は？｜/q/kokkoritsu-hyotei｜倍率の前に、評定の条件に届いているか
 倍率はどう見る？｜/q/bairitsu-dorekurai｜その倍率だと、何人に1人が受かる？
@@ -476,6 +478,11 @@ CEFRと、検定の対応表｜/joken/eiken-2kyu｜英検2級で出せる大学�
 国公立14大学の、一覧。｜/joken/kyotsu-nashi｜「なし」で受けられる国公立の一覧
 ありの推薦の、点数の使わ｜/kokuritsu-suisen-bairitsu｜倍率は、ありとなしでどうちがう？
 どちらを、目指すか。｜/q/kokkoritsu-hyotei｜どちらでも要る、評定の目安
+
+@/kokuritsu-suisen-hyotei
+医学科は、ほぼ全部が4｜/kokuritsu-suisen-bairitsu｜評定が届いたら、次は倍率を見る
+理工・情報系は、基準なし｜/kyotsu-suisen｜共通テストが要る推薦、要らない推薦
+評定が足りないときは？｜/joken/hyotei-30｜私立もふくめて、いまの評定で出せる入試をしぼる
 
 @/madamaniau
 締切順の一覧。2027年｜/koubo｜公募推薦を、いまから考える人へ

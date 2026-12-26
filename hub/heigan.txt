@@ -80,9 +80,13 @@ AO 英語コミュニケーション学科 | 併
 @hosei-bun 違 | 地理学科は併願できる。哲学・日本文学・英文は専願
 @hosei-career 専
 @hosei-fukushi 併
+@hosei-gis 併
 @hosei-hou 併
+@hosei-joho 併
+@hosei-keiei 専
 @hosei-kokubun 専
 @hosei-ningen 専
+@hosei-riko 専
 @hosei-sougou 併
 @hosei-sports 違 | 理数系は併願できる。アスリート系は専願
 @hyogo-suisen 専

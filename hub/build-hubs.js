@@ -53,6 +53,7 @@ const card = (p, opt = {}) => {
   const fit = EXTRA[p] && EXTRA[p].fit === 'contain' ? ' style="object-fit:contain;background:#efebe3"' : '';
   return `<li><a href="${p}"><img src="${img}" alt="" width="960" height="504" loading="lazy" decoding="async"${fit}><b>${esc(opt.t || x.t)}</b><small>${esc(opt.h || x.h || '')}</small></a></li>`;
 };
+const FLOW = require('./flow.js')(card);
 const soon = (t, h) => `<li class="soon"><b>${esc(t)}<i>準備中</i></b><small>${esc(h)}</small></li>`;
 
 const head = ({ url, title, desc, og, ld, theme }) => `<!DOCTYPE html>
@@ -81,7 +82,7 @@ const head = ({ url, title, desc, og, ld, theme }) => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
 <link rel="stylesheet" href="/daigaku/daigaku.css?v=d11">
-<link rel="stylesheet" href="/hub/hub.css?v=2">
+<link rel="stylesheet" href="/hub/hub.css?v=3">
 <link rel="stylesheet" href="/nzh.css?v=6">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
@@ -916,6 +917,7 @@ ${rows.map(([s, n, ...c]) => `<tr><th>${s ? `<a href="/daigaku/${s}">${n}</a>` :
 const IQJS = '<script src="/inyo.js?v=i1" defer></script>';
 const IQ = (table, title, note = '') => table.replace('<div class="tw">', `<div class="tw" data-iq="${title}"${note ? ` data-iqn="${note}"` : ''}>`);
 const PAGE4 = ({ url, H, card, desc, kicker, sub, theme, colors, crumb, lead, sum, toc, body, FAQ, gift, src, about, note, date = '2026-12-11', parent = ['総合型選抜とは', '/sogo'], og, yr = '2027年度入試の公式の要項で確認（2026年12月）', mext = true, hero, flow = '', mod = date, noindex }) => {
+  flow = flow || FLOW.flow(url);   // 悩みごとの棚（hub/flow.js）
   const OG = og || '/og/share/' + url.slice(1) + '.jpg';
   const FILE = url.endsWith('/') ? url.slice(1) + 'index.html' : url.slice(1) + '.html';
   const ld = { '@context': 'https://schema.org', '@graph': [
@@ -938,11 +940,11 @@ ${hero || `<section class="st" aria-labelledby="h">
 
 ${LC_LINE}
 
-<section class="sum" aria-labelledby="sum-h"><h2 id="sum-h">3分でわかる要点</h2><ol>
+${url === '/nanido' ? flow : ''}<section class="sum" aria-labelledby="sum-h"><h2 id="sum-h">3分でわかる要点</h2><ol>
 ${sum.map(x => `<li>${x}</li>`).join('\n')}
 </ol></section>
 
-${flow}<nav class="toc" aria-label="目次"><p class="kk">目次</p><ol>
+${url === '/nanido' ? '' : flow}<nav class="toc" aria-label="目次"><p class="kk">目次</p><ol>
 ${toc.map(([id, t], i) => `<li><a href="#${id}"><i>${id === 'faq' ? 'Q' : String(i + 1).padStart(2, '0')}</i><span>${t}</span></a></li>`).join('\n')}
 </ol></nav>`}
 
@@ -3059,22 +3061,6 @@ ${PAGES.filter(p => p[0] !== url).map(([u, t, h]) => `<li><a href="${u}">${esc(t
 <li>同じ大学でも、学部・学科・方式ごとに条件が違うことがあります。「ひとこと」の欄と、大学別ページの「出願資格」まで確かめてください。</li>
 <li>2027年度入試（2026年実施）の要項にもとづきます。条件は年度ごとに変わります。</li></ul>`;
 
-  // 評定3.0の悩みに答える既存の道具と記事を、やる順に束ねた棚（要点のすぐ下に出す）
-  const FLOW30 = none => `<section class="flow" aria-labelledby="flow-h"><div class="th"><h3 id="flow-h"><span>評定3.0から</span><span>出願までにやること</span></h3>
-<p>評定のほかに要る準備を、やる順に並べました。気になるところからで大丈夫です。</p>
-<ol class="shelf">
-${[
-    ['/hyotei-keisan', '自分の評定を計算する', '成績表の5〜1を押すと、評定平均と、出せる入試が出ます。'],
-    ['/hyotei-nashi', '評定の条件がない入試も見る', `3.0に届かなくても出せる入試が${none}件あります。`],
-    ['/giho/hyotei', '評定をいまから上げる', '高1・高2なら、まだ間に合います。'],
-    ['/jisseki-sheet', '活動実績を書き出す', '質問に答えると、書類に書ける材料が並びます。'],
-    ['/nittei', '出願と試験の日を並べる', '志望校を選ぶと、1枚のカレンダーになります。'],
-    ['/heigan-plan', '併願の順番を決める', '試験日がぶつからない組み合わせを出します。'],
-  ].map(([p, t, h], i) => card(p, { t: `${i + 1}. ${t}`, h })).join('\n')}
-</ol></div></section>
-
-`;
-
   // 「しぼる」ボタンつきの表（/joken-filter.js）。rows = [行の属性, slug, 大学名, ...セル]
   const JKF = `<script src="/joken-filter.js?v=j1" defer></script>
 <style>.ns{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.ns button{font:inherit;font-size:.88rem;font-weight:700;line-height:1.4;padding:10px 14px;border:0;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);cursor:pointer}.ns button[aria-pressed=true]{background:var(--mk);box-shadow:none}table[data-first] tr[hidden]{display:none}.jk-n{margin:12px 0}.jk-m{display:block;width:100%;margin:12px 0 0;font:inherit;font-weight:700;padding:14px;border:0;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);cursor:pointer}.jk-m[hidden]{display:none}</style>`;
@@ -3093,7 +3079,7 @@ ${[
     const N = X => `${nU(at(X))}大学・${at(X).length}件`;
     add({ url: '/joken/hyotei-30', mod: '2026-12-25', card: '評定3.0・3.5・4.0で出せる総合型選抜', short: `評定の基準が4.0以下の入試 ${rs.length}件を、自分の評定でしぼる`,
       H: `評定3.0・3.5・4.0で出せる総合型選抜・推薦｜評定平均の基準でしぼれる大学・入試一覧（${nU(rs)}大学）`,
-      flow: FLOW30(none.length),
+      flow: FLOW.flow('/joken/hyotei-30', none.length),
       crumb: '評定でさがす', sub: '評定平均の基準でしぼれる大学・入試一覧',
       desc: `評定平均3.0で出願できる総合型選抜・学校推薦型選抜は${ex(3)}など${N(3)}。3.5なら${N(3.5)}、4.0なら${N(4)}。各大学の公式の入学試験要項で確かめ、自分の評定でしぼれる一覧にしました。評定の条件がない入試${none.length}件への案内も。`,
       about: ['総合型選抜', '評定平均', '出願資格'],
@@ -3611,7 +3597,7 @@ ${GOTHER(url)}
   {
     const FAQ = [['条件から総合型選抜の大学をさがせますか？', '評定平均の基準（3.0・3.5・4.0）、英検2級・準1級、併願できるか（関東・関西）、浪人（既卒）でも出せるか、地域、国公立（共通テストなしも）、女子大、選考方法（面接だけ・小論文なし）、学部（看護・心理・教育など）から、大学・入試の一覧をさがせます。どれも、このサイトの大学別ページで各大学の公式の要項から確かめた出願資格をもとにしています。'],
       ['一覧にない大学はどうすればいいですか？', '一覧は、このサイトで大学別ページを作った大学だけです。ほかの大学は、大学の入試サイトにある募集要項の「出願資格」を確かめてください。大学別ページは順に増やしています。']];
-    PAGE4(Object.assign({}, BASE, { url: '/joken/', card: '条件でさがす総合型選抜', crumb: '条件でさがす',
+    PAGE4(Object.assign({}, BASE, { url: '/joken/', card: '条件でさがす総合型選抜', crumb: '条件でさがす', flow: FLOW.entry(),
       parent: ['総合型選抜とは', '/sogo'],
       H: '条件でさがす総合型選抜｜評定・英検・併願・浪人・地域・国公立・学部から大学一覧', sub: '評定・英検・併願・浪人・地域・国公立・学部から大学一覧',
       desc: `総合型選抜・学校推薦型選抜を、評定平均（3.0・3.5・4.0）、英検2級・準1級、併願できるか、浪人でも出せるか、地域（関東・関西・東海・地方）、国公立、女子大、学部（看護・心理・教育など）から一覧でさがせます。${new Set(U.map(u => u.u)).size}大学の出願資格を、各大学の公式の要項で確かめました。`,
@@ -4543,7 +4529,7 @@ ${SHELF('あわせて読む', ['/bairitsu', '/ukariyasui', '/jittai', '/hyotei-n
 </section>`,
     FAQ, gift: '志望校の総合型選抜・推薦',
     src: [], note: '' });
-  out['nanido.html'] = out['nanido.html'].replace('<section class="sum"', () => RANK + '\n\n<section class="sum"');
+  out['nanido.html'] = out['nanido.html'].replace('<section class="flow"', () => RANK + '\n\n<section class="flow"');
   out['nanido.html'] = out['nanido.html'].replace(/<section class="srcs"[\s\S]*?<\/section>/, SRCS([], 'それぞれの大学の募集要項・入試結果へのリンクは、大学別ページのいちばん下にあります。人数は大学が公表したもので、倍率と点数はこのサイトが計算しました（2026年12月時点）。出願の前には、必ずその年度の募集要項を確認してください。'));
 }
 

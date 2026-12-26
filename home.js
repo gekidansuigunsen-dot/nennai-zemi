@@ -10,7 +10,7 @@
     '/column/seiyo':['column-seiyo','西洋美術の歴史　古代ギリシャから印象派まで',1],
     '/column/kpop':['column-kpop','K-POPは、なぜ世界で売れたのか',1],
     '/column/handotai':['column-handotai','半導体ってなに？',1],
-    '/column/russia':['column-russia2','ロシアは悪者なのか？',1],
+    '/column/russia':['column-russia3','ロシアは悪者なのか？',1],
     '/column/sumaho':['column-sumaho2','スマホは危険なのか？',1],
     '/column/sf':['column-sf','SF入門　まず読みたい小説と、観たい映像',1],
     '/column/shigoto':['column-shigoto','AIに仕事を奪われるのは、だれか',1],

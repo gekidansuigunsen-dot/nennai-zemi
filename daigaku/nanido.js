@@ -27,7 +27,12 @@
     });
     var names = us.map(function (u) { return u[0]; });
     var hit = names.length ? rows.filter(function (li) { return names.indexOf(univ(li)) >= 0; }) : [];
-    if (!names.length) hit = rows.filter(function (li) { return norm(li.querySelector('.nm').textContent).indexOf(n) >= 0; });
+    // 「栄養」「福祉」のように、大学名の途中にも学部・学科の名前にもある言葉は、ほかの大学の学科も一緒に出す
+    var head = us.some(function (u) { return core(u[0]).indexOf(c) === 0 || u[2].split(' ').some(function (w) { return norm(w).indexOf(n) === 0; }); });
+    if (!head) {
+      var all = rows.filter(function (li) { return norm(li.querySelector('.nm').textContent).indexOf(n) >= 0; });
+      if (!names.length || all.some(function (li) { return hit.indexOf(li) < 0; })) { hit = all; us = []; }
+    }
     return { us: us, hit: hit };
   }
   // 右の数字：並べ替えたものの値を出す。上の3つは大きなカード、10位までは大きい行。さがしているときは、どれも同じ大きさの行で順位を見せる
@@ -52,7 +57,7 @@
     var h = '';
     if (show.length) h = (f.us.length === 1 ? esc(f.us[0][0]) : '「' + esc(q) + '」') + 'は<b>' + show.length + '</b>件。いちばん上は' + all + '件中<b>' + show[0].querySelector('.rk b').textContent + '</b>位です。';
     else if (f.hit.length) h = 'この絞り込みの中にはありません。「すべて」「総合型＋推薦」「国公立＋私立」に戻すと出ます。';
-    if (out.length && out.length <= 4) h += (h ? '<br>' : '') + out.map(function (u) { return '<a href="/daigaku/' + u[1] + '">' + esc(u[0]) + '</a>'; }).join('・') + 'は、このランキングに入っていません。人数と出願条件を公式の資料で確かめられた入試だけを並べています。倍率や条件は大学のページで見られます。';
+    if (out.length && out.length <= 4) h += (h ? '<br>' : '') + out.map(function (u) { return '<a href="/daigaku/' + u[1] + '">' + esc(u[0]) + '</a>'; }).join('・') + 'は、このランキングに入っていません。人数と出願条件を公式の資料で確かめられた入試だけを並べています。条件や日程は大学のページで見られます。';
     return h || '「' + esc(q) + '」は見つかりませんでした。大学の正式な名前か、ひらがなでも試してください。';
   }
   function group(id, attr, set) {

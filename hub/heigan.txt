@@ -316,3 +316,19 @@ AO入試 第3回 | 専
 @kanto-gakuen-sougou ？ | 総合型は、専願かどうかが要項に書かれていません。公募推薦は併願できます
 公募推薦 1期 | 併
 総合型 4期・公募推薦 2期 | ？ | 公募推薦は併願できます。総合型は大学に確かめてください
+@niigata-sougou 専
+@kumamoto-sougou 専
+@kagoshima-sougou 専
+@mie-sougou 専
+@yamagata-sougou 専
+@utsunomiya-sougou 専
+@hirosaki-sougou 専
+@nagasaki-sougou 専
+@ryukyu-sougou 専
+@shiga-sougou 専
+@otsuma-sougou 専 | 自己推薦型Ⅲ期と基礎学力型は併願できます
+基礎学力型 | 併
+自己推薦型Ⅲ期 | 併
+公募制推薦 | 違 | 被服・食物・児童学・社会生活情報学・データサイエンスは専願、ほかは併願できます
+@dendai-sougou 専 | 理工学部の総合型と、公募推薦は併願できます
+公募推薦 | 併

@@ -295,6 +295,48 @@
 ]
 },
 {
+"s": "niigata-sougou",
+"u": "新潟大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "niigata 新大 しんだい",
+"r": "中部",
+"t": "sougou",
+"y": "にいがた",
+"split": false,
+"fac": false,
+"f": [
+"経済科学部"
+]
+},
+{
+"s": "nagasaki-sougou",
+"u": "長崎大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "nagasaki 長大 ながだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "ながさき",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
+"s": "shiga-sougou",
+"u": "滋賀大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "shiga 滋大 しがだい",
+"r": "関西",
+"t": "sougou",
+"y": "しが",
+"split": false,
+"fac": false,
+"f": [
+"経済学部"
+]
+},
+{
 "s": "kyoto-tokushoku",
 "u": "京都大学",
 "m": "特色入試",
@@ -1730,6 +1772,48 @@
 ]
 },
 {
+"s": "niigata-sougou",
+"u": "新潟大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "niigata 新大 しんだい",
+"r": "中部",
+"t": "sougou",
+"y": "にいがた",
+"split": false,
+"fac": false,
+"f": [
+"法学部"
+]
+},
+{
+"s": "kumamoto-sougou",
+"u": "熊本大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kumamoto 熊大 くまだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "くまもと",
+"split": false,
+"fac": false,
+"f": [
+"法学部"
+]
+},
+{
+"s": "mie-sougou",
+"u": "三重大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "mie 三重大",
+"r": "中部",
+"t": "sougou",
+"y": "みえ",
+"split": false,
+"fac": false,
+"f": [
+"法律経済学科"
+]
+},
+{
 "s": "kokugakuin-sougou",
 "u": "國學院大學",
 "m": "公募制自己推薦（AO型）",
@@ -2400,6 +2484,35 @@
 ]
 },
 {
+"s": "yamagata-sougou",
+"u": "山形大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "yamagata 山大 やまだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "やまがた",
+"split": false,
+"fac": false,
+"f": [
+"社会共創デジタル学環",
+"人文社会科学部"
+]
+},
+{
+"s": "hirosaki-sougou",
+"u": "弘前大学",
+"m": "総合型選抜",
+"k": "hirosaki 弘大 ひろだい 青森",
+"r": "そのほか",
+"t": "sougou",
+"y": "ひろさき",
+"split": false,
+"fac": false,
+"f": [
+"人文社会科学部"
+]
+},
+{
 "s": "aichi-gakuin-sougou",
 "u": "愛知学院大学",
 "m": "総合型選抜（高大接続型・AO・英語資格）",
@@ -2994,6 +3107,34 @@
 "fac": false,
 "f": [
 "教養学部"
+]
+},
+{
+"s": "utsunomiya-sougou",
+"u": "宇都宮大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "utsunomiya 宇大 うだい",
+"r": "関東",
+"t": "sougou",
+"y": "うつのみや",
+"split": false,
+"fac": false,
+"f": [
+"国際学部"
+]
+},
+{
+"s": "ryukyu-sougou",
+"u": "琉球大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "ryukyu 琉大 りゅうだい 沖縄",
+"r": "そのほか",
+"t": "sougou",
+"y": "りゅうきゅう",
+"split": false,
+"fac": false,
+"f": [
+"国際地域創造学部"
 ]
 },
 {
@@ -4301,6 +4442,50 @@
 ]
 },
 {
+"s": "niigata-sougou",
+"u": "新潟大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "niigata 新大 しんだい",
+"r": "中部",
+"t": "sougou",
+"y": "にいがた",
+"split": false,
+"fac": false,
+"f": [
+"人文学部"
+]
+},
+{
+"s": "kumamoto-sougou",
+"u": "熊本大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kumamoto 熊大 くまだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "くまもと",
+"split": false,
+"fac": false,
+"f": [
+"文学部"
+]
+},
+{
+"s": "mie-sougou",
+"u": "三重大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "mie 三重大",
+"r": "中部",
+"t": "sougou",
+"y": "みえ",
+"split": false,
+"fac": false,
+"f": [
+"文化学科",
+"人文学部",
+"人文学部文化学科"
+]
+},
+{
 "s": "aichi-gakuin-sougou",
 "u": "愛知学院大学",
 "m": "総合型選抜（高大接続型・AO・英語資格）",
@@ -5156,6 +5341,63 @@
 ]
 },
 {
+"s": "kumamoto-sougou",
+"u": "熊本大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kumamoto 熊大 くまだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "くまもと",
+"split": false,
+"fac": false,
+"f": [
+"情報融合学環",
+"機械数理工学科"
+]
+},
+{
+"s": "utsunomiya-sougou",
+"u": "宇都宮大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "utsunomiya 宇大 うだい",
+"r": "関東",
+"t": "sougou",
+"y": "うつのみや",
+"split": false,
+"fac": false,
+"f": [
+"データサイエンス経営学部"
+]
+},
+{
+"s": "nagasaki-sougou",
+"u": "長崎大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "nagasaki 長大 ながだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "ながさき",
+"split": false,
+"fac": false,
+"f": [
+"情報データ科学部"
+]
+},
+{
+"s": "shiga-sougou",
+"u": "滋賀大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "shiga 滋大 しがだい",
+"r": "関西",
+"t": "sougou",
+"y": "しが",
+"split": false,
+"fac": false,
+"f": [
+"データサイエンス学部"
+]
+},
+{
 "s": "akita-sougou",
 "u": "秋田大学",
 "m": "総合型選抜・学校推薦型選抜",
@@ -5384,6 +5626,21 @@
 "fac": false,
 "f": [
 "データサイエンス学科"
+]
+},
+{
+"s": "otsuma-sougou",
+"u": "大妻女子大学",
+"m": "総合型選抜・公募制推薦",
+"k": "otsuma 大妻 おおつま 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "おおつまじょし",
+"split": false,
+"fac": false,
+"f": [
+"環境情報学専攻",
+"社会生活情報学専攻"
 ]
 },
 {
@@ -6362,6 +6619,137 @@
 ]
 },
 {
+"s": "niigata-sougou",
+"u": "新潟大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "niigata 新大 しんだい",
+"r": "中部",
+"t": "sougou",
+"y": "にいがた",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"理学部"
+]
+},
+{
+"s": "kumamoto-sougou",
+"u": "熊本大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kumamoto 熊大 くまだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "くまもと",
+"split": false,
+"fac": false,
+"f": [
+"理学部"
+]
+},
+{
+"s": "kagoshima-sougou",
+"u": "鹿児島大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kagoshima 鹿大 かだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "かごしま",
+"split": false,
+"fac": false,
+"f": [
+"先進工学科",
+"工学部",
+"理学部"
+]
+},
+{
+"s": "mie-sougou",
+"u": "三重大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "mie 三重大",
+"r": "中部",
+"t": "sougou",
+"y": "みえ",
+"split": false,
+"fac": false,
+"f": [
+"工学部"
+]
+},
+{
+"s": "yamagata-sougou",
+"u": "山形大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "yamagata 山大 やまだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "やまがた",
+"split": false,
+"fac": false,
+"f": [
+"工学部",
+"理学部"
+]
+},
+{
+"s": "utsunomiya-sougou",
+"u": "宇都宮大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "utsunomiya 宇大 うだい",
+"r": "関東",
+"t": "sougou",
+"y": "うつのみや",
+"split": false,
+"fac": false,
+"f": [
+"工学部"
+]
+},
+{
+"s": "hirosaki-sougou",
+"u": "弘前大学",
+"m": "総合型選抜",
+"k": "hirosaki 弘大 ひろだい 青森",
+"r": "そのほか",
+"t": "sougou",
+"y": "ひろさき",
+"split": false,
+"fac": false,
+"f": [
+"理工学部",
+"物質創成化学科"
+]
+},
+{
+"s": "nagasaki-sougou",
+"u": "長崎大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "nagasaki 長大 ながだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "ながさき",
+"split": false,
+"fac": false,
+"f": [
+"工学部"
+]
+},
+{
+"s": "ryukyu-sougou",
+"u": "琉球大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "ryukyu 琉大 りゅうだい 沖縄",
+"r": "そのほか",
+"t": "sougou",
+"y": "りゅうきゅう",
+"split": false,
+"fac": false,
+"f": [
+"工学部"
+]
+},
+{
 "s": "kokushikan-sougou",
 "u": "国士舘大学",
 "m": "総合型選抜（AO選抜）・公募推薦",
@@ -6748,6 +7136,21 @@
 "fac": false,
 "f": [
 "半導体工学科"
+]
+},
+{
+"s": "dendai-sougou",
+"u": "東京電機大学",
+"m": "総合型選抜・公募推薦",
+"k": "dendai 電大 でんだい 東京電機 四工大",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうでんき",
+"split": false,
+"fac": false,
+"f": [
+"理工学部",
+"工学部"
 ]
 },
 {
@@ -7211,6 +7614,134 @@
 "r": "関東",
 "t": "sougou",
 "y": "さいたま",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "niigata-sougou",
+"u": "新潟大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "niigata 新大 しんだい",
+"r": "中部",
+"t": "sougou",
+"y": "にいがた",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "kumamoto-sougou",
+"u": "熊本大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kumamoto 熊大 くまだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "くまもと",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "kagoshima-sougou",
+"u": "鹿児島大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kagoshima 鹿大 かだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "かごしま",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "mie-sougou",
+"u": "三重大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "mie 三重大",
+"r": "中部",
+"t": "sougou",
+"y": "みえ",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "yamagata-sougou",
+"u": "山形大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "yamagata 山大 やまだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "やまがた",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "utsunomiya-sougou",
+"u": "宇都宮大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "utsunomiya 宇大 うだい",
+"r": "関東",
+"t": "sougou",
+"y": "うつのみや",
+"split": false,
+"fac": false,
+"f": [
+"共同教育学部"
+]
+},
+{
+"s": "hirosaki-sougou",
+"u": "弘前大学",
+"m": "総合型選抜",
+"k": "hirosaki 弘大 ひろだい 青森",
+"r": "そのほか",
+"t": "sougou",
+"y": "ひろさき",
+"split": false,
+"fac": false,
+"f": [
+"教育学部"
+]
+},
+{
+"s": "ryukyu-sougou",
+"u": "琉球大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "ryukyu 琉大 りゅうだい 沖縄",
+"r": "そのほか",
+"t": "sougou",
+"y": "りゅうきゅう",
+"split": false,
+"fac": false,
+"f": [
+"学校教育専攻",
+"教科教育専攻",
+"教育学部"
+]
+},
+{
+"s": "shiga-sougou",
+"u": "滋賀大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "shiga 滋大 しがだい",
+"r": "関西",
+"t": "sougou",
+"y": "しが",
 "split": false,
 "fac": false,
 "f": [
@@ -7816,6 +8347,92 @@
 ]
 },
 {
+"s": "kagoshima-sougou",
+"u": "鹿児島大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kagoshima 鹿大 かだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "かごしま",
+"split": false,
+"fac": false,
+"f": [
+"農学科",
+"共同獣医学科"
+]
+},
+{
+"s": "mie-sougou",
+"u": "三重大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "mie 三重大",
+"r": "中部",
+"t": "sougou",
+"y": "みえ",
+"split": false,
+"fac": false,
+"f": [
+"生物資源学部"
+]
+},
+{
+"s": "yamagata-sougou",
+"u": "山形大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "yamagata 山大 やまだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "やまがた",
+"split": false,
+"fac": false,
+"f": [
+"農学部"
+]
+},
+{
+"s": "utsunomiya-sougou",
+"u": "宇都宮大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "utsunomiya 宇大 うだい",
+"r": "関東",
+"t": "sougou",
+"y": "うつのみや",
+"split": false,
+"fac": false,
+"f": [
+"農学部",
+"農学部エコロジカル社会経済学科"
+]
+},
+{
+"s": "hirosaki-sougou",
+"u": "弘前大学",
+"m": "総合型選抜",
+"k": "hirosaki 弘大 ひろだい 青森",
+"r": "そのほか",
+"t": "sougou",
+"y": "ひろさき",
+"split": false,
+"fac": false,
+"f": [
+"農学生命科学部"
+]
+},
+{
+"s": "ryukyu-sougou",
+"u": "琉球大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "ryukyu 琉大 りゅうだい 沖縄",
+"r": "そのほか",
+"t": "sougou",
+"y": "りゅうきゅう",
+"split": false,
+"fac": false,
+"f": [
+"農学部"
+]
+},
+{
 "s": "iwate-sougou",
 "u": "岩手大学",
 "m": "総合型選抜・学校推薦型選抜",
@@ -8302,6 +8919,21 @@
 ]
 },
 {
+"s": "otsuma-sougou",
+"u": "大妻女子大学",
+"m": "総合型選抜・公募制推薦",
+"k": "otsuma 大妻 おおつま 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "おおつまじょし",
+"split": false,
+"fac": false,
+"f": [
+"管理栄養士専攻",
+"食物学専攻"
+]
+},
+{
 "s": "nodai-sougou",
 "u": "東京農業大学",
 "m": "総合型選抜・公募制推薦",
@@ -8453,6 +9085,20 @@
 ]
 },
 {
+"s": "utsunomiya-sougou",
+"u": "宇都宮大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "utsunomiya 宇大 うだい",
+"r": "関東",
+"t": "sougou",
+"y": "うつのみや",
+"split": false,
+"fac": false,
+"f": [
+"コミュニティデザイン学科"
+]
+},
+{
 "s": "tsukuba-sougou",
 "u": "筑波大学",
 "m": "AC入試・学校推薦型選抜",
@@ -8539,6 +9185,20 @@
 "健康デザイン学科",
 "環境デザイン学部",
 "環境デザイン学科"
+]
+},
+{
+"s": "otsuma-sougou",
+"u": "大妻女子大学",
+"m": "総合型選抜・公募制推薦",
+"k": "otsuma 大妻 おおつま 女子大",
+"r": "関東",
+"t": "sougou",
+"y": "おおつまじょし",
+"split": false,
+"fac": false,
+"f": [
+"環境デザイン専攻"
 ]
 },
 {
@@ -8728,6 +9388,20 @@
 "fac": false,
 "f": [
 "メディア創造学科"
+]
+},
+{
+"s": "dendai-sougou",
+"u": "東京電機大学",
+"m": "総合型選抜・公募推薦",
+"k": "dendai 電大 でんだい 東京電機 四工大",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうでんき",
+"split": false,
+"fac": false,
+"f": [
+"情報メディア学科"
 ]
 },
 {
@@ -10403,6 +11077,20 @@
 ]
 },
 {
+"s": "dendai-sougou",
+"u": "東京電機大学",
+"m": "総合型選抜・公募推薦",
+"k": "dendai 電大 でんだい 東京電機 四工大",
+"r": "関東",
+"t": "sougou",
+"y": "とうきょうでんき",
+"split": false,
+"fac": false,
+"f": [
+"建築学科"
+]
+},
+{
 "s": "musashino-rikei",
 "u": "武蔵野大学",
 "m": "データサイエンス学部・工学部 Ⅰ期・Ⅱ期",
@@ -10542,6 +11230,49 @@
 "fac": false,
 "f": [
 "看護学科",
+"医学部看護学科"
+]
+},
+{
+"s": "kagoshima-sougou",
+"u": "鹿児島大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kagoshima 鹿大 かだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "かごしま",
+"split": false,
+"fac": false,
+"f": [
+"医学部看護学専攻"
+]
+},
+{
+"s": "mie-sougou",
+"u": "三重大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "mie 三重大",
+"r": "中部",
+"t": "sougou",
+"y": "みえ",
+"split": false,
+"fac": false,
+"f": [
+"看護学科",
+"医学部看護学科"
+]
+},
+{
+"s": "yamagata-sougou",
+"u": "山形大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "yamagata 山大 やまだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "やまがた",
+"split": false,
+"fac": false,
+"f": [
 "医学部看護学科"
 ]
 },
@@ -11005,6 +11736,35 @@
 "fac": false,
 "f": [
 "薬学科"
+]
+},
+{
+"s": "kumamoto-sougou",
+"u": "熊本大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "kumamoto 熊大 くまだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "くまもと",
+"split": false,
+"fac": false,
+"f": [
+"薬学科"
+]
+},
+{
+"s": "nagasaki-sougou",
+"u": "長崎大学",
+"m": "総合型選抜・学校推薦型選抜",
+"k": "nagasaki 長大 ながだい",
+"r": "そのほか",
+"t": "sougou",
+"y": "ながさき",
+"split": false,
+"fac": false,
+"f": [
+"薬学科",
+"薬学部"
 ]
 },
 {

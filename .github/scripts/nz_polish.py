@@ -134,6 +134,8 @@ def mine(s):
     """出願資格の下の「あなたの評定で、出せる？」（/daigaku/mine.js）。判定のデータの番号は、トップと同じものを入れる"""
     if 'id="elig"' not in s:
         return s
+    if '/daigaku/fav.js' not in s:  # 「志望校に登録」のタグがない新しいページには、大学の一覧の前に足す
+        s = re.sub(r'(<script src="/daigaku/list\.js[^>]*></script>)', r'<script src="/daigaku/fav.js?v=0" defer></script>\1', s, count=1)
     ck, cj = (re.search(r'/daigaku/%s\.js\?v=[\w-]+' % n, INDEX).group(0) for n in ('ck', 'check'))
     tag = '<script src="/daigaku/mine.js?v=0" data-ck="%s" data-cj="%s" data-nd="/daigaku/nd.js?v=0" defer></script>' % (ck, cj)
     if '/daigaku/mine.js' in s:

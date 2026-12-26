@@ -25,13 +25,14 @@ VERS = {
     '/daigaku/fav.js': 'fv6',
     '/daigaku/mine.js': 'm2',
     '/daigaku/nd.js': 'n5',
-    '/tabbar.js': '9kk10sm',
+    '/tabbar.js': '9kk12kg',
     '/t.js': 'app4',
     '/cn.js': '3',
     '/nzh.css': '6',
     '/kw/colink.js': '9',
     '/inyo.js': 'i1',
-    '/next.js': 'c97sb',
+    '/next.js': 'c99sb',
+    '/kw/cols.js': '59sb',
 }
 SKIP_DIRS = ('wordpress/', '.github/', 'lab/', 'node_modules/')
 

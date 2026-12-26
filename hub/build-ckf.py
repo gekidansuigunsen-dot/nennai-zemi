@@ -30,7 +30,7 @@ JUNK = re.compile(r'^(?:[一-龥ァ-ヶー]*?大学(?!校)|[一-龥ァ-ヶー]*?
 SKIP = re.compile(r'^(?:複数|各|全|他|同|本学|当該|志望|希望|学部|学科)')
 HAND = {  # 名前だけでは分からないものを手で決める
     'keio-sfc': 'seisaku kankyo ds', 'kokugakuin-kanko': 'kanko', 'nihon-kikikanri': 'seisaku', 'uec-suisen': 'riko ds', 'kit-suisen': 'riko ds kenchiku design nogaku',
-    'toyo-rikei': 'riko ds nogaku eiyo kenchiku kankyo', 'hosei-career': 'kyoiku', 'musashino-ningen': 'shinri fukushi',
+    'toyo-rikei': 'riko ds nogaku eiyo kenchiku kankyo', 'hosei-career': 'kyoiku', 'hosei-riko': 'riko ds', 'hosei-joho': 'ds media', 'hosei-gis': 'kokusai', 'hosei-keiei': 'keiei', 'musashino-ningen': 'shinri fukushi',
     'aoyama-community': 'shakai', 'gakugei-suisen': 'kyoiku', 'obirin-sougou': 'kokusai keiei design fukushi kyoiku',
     'isct-sougou': 'riko ds kenchiku nogaku', 'kit-sougou': 'riko ds kenchiku design nogaku', 'musashi-media': 'media', 'meigaku-fukushi': 'fukushi'}
 

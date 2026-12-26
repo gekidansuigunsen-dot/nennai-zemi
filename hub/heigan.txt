@@ -80,9 +80,13 @@ AO 英語コミュニケーション学科 | 併
 @hosei-bun 違 | 地理学科は併願できる。哲学・日本文学・英文は専願
 @hosei-career 専
 @hosei-fukushi 併
+@hosei-gis 併
 @hosei-hou 併
+@hosei-joho 併
+@hosei-keiei 専
 @hosei-kokubun 専
 @hosei-ningen 専
+@hosei-riko 専
 @hosei-sougou 併
 @hosei-sports 違 | 理数系は併願できる。アスリート系は専願
 @hyogo-suisen 専
@@ -312,3 +316,33 @@ AO入試 第3回 | 専
 @kanto-gakuen-sougou ？ | 総合型は、専願かどうかが要項に書かれていません。公募推薦は併願できます
 公募推薦 1期 | 併
 総合型 4期・公募推薦 2期 | ？ | 公募推薦は併願できます。総合型は大学に確かめてください
+@niigata-sougou 専
+@kumamoto-sougou 専
+@kagoshima-sougou 専
+@mie-sougou 専
+@yamagata-sougou 専
+@utsunomiya-sougou 専
+@hirosaki-sougou 専
+@nagasaki-sougou 専
+@ryukyu-sougou 専
+@shiga-sougou 専
+@otsuma-sougou 専 | 自己推薦型Ⅲ期と基礎学力型は併願できます
+基礎学力型 | 併
+自己推薦型Ⅲ期 | 併
+公募制推薦 | 違 | 被服・食物・児童学・社会生活情報学・データサイエンスは専願、ほかは併願できます
+@dendai-sougou 専 | 理工学部の総合型と、公募推薦は併願できます
+公募推薦 | 併
+@kpu-suisen 専
+@tcue-suisen 専
+推薦 経済、地域政策Ⅰ | 専 | 地域政策の推薦ⅠとⅡは両方に出せます
+@kufs-sougou 専
+語学検定利用C | 併
+語学検定利用D | 併
+語学検定利用E | 併
+語学検定利用A・探究A・英語論述A | 違 | 英語論述は併願できる。語学検定利用と探究は専願
+英語論述B | 併
+公募制推薦 | 併
+@bunka-gakuen-sougou 専
+@kogakuin-sougou 併 | 工学院大学の指定校推薦などとの併願はできません
+総合評価型（先進工） | 違 | 生命化学は併願できる。応用化学と応用物理は専願
+探究成果活用型 | ？

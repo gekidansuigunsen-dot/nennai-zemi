@@ -74,7 +74,7 @@
       else if (a.closest('#fac,#fac2')) kind = 'fac';
       else if (a.closest('.nz-tabbar')) kind = 'tabbar';
       else if (a.closest('.hub .pop')) kind = 'pop';
-      else if (a.closest('.hub')) kind = 'guide';
+      else if (a.closest('.hub,.flow')) kind = 'guide';
       else if (a.closest('.pane[data-tab="home"]')) kind = 'guide';
       if (!kind) return;
       var tl = a.getAttribute('data-tab-link');

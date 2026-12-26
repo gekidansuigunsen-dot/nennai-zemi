@@ -4403,7 +4403,7 @@ ${SHELF('あわせて読む', ['/nanido', '/bairitsu', '/hyotei-nashi', '/heigan
     src: [], note: '' });
   // 出典は大学別ページに1校ずつある。ここには共通の決まり（文科省の実施要項）だけを置く
   out['jittai.html'] = out['jittai.html'].replace(/<section class="srcs"[\s\S]*?<\/section>/, SRCS([], `それぞれの大学の募集要項・入試結果へのリンクは、大学別ページのいちばん下にあります。このページの数字は、その内容をこのサイトが数えたものです（${AT}時点）。大学の公式の集計ではありません。出願の前には、必ずその年度の募集要項を確認してください。`))
-    .replace('"@graph":[', '"@graph":[' + JSON.stringify({ '@type': 'Dataset', '@id': URL_ + '#data', name: NAME_, description: `総合型選抜・学校推薦型選抜の評定の条件、共通テストの有無、併願、英語の検定、選考方法、倍率を、国公立${ALL.pub}・私立${ALL.pri}の計${ALL.univ}大学の公式資料から数えた調査。${AT}時点。`, url: URL_, inLanguage: 'ja', creator: AUTHOR, publisher: PUB, datePublished: DATE, dateModified: MOD, isAccessibleForFree: true, spatialCoverage: '日本', variableMeasured: ['評定平均の条件がない入試がある大学の数', '共通テストなしで受けられる入試がある国公立大学の数', '他大学と併願できる入試がある大学の数', '英語の検定の基準', '面接・小論文の有無', '倍率の中央値', '倍率の前年比較'] }) + ',');
+    .replace('"@graph":[', '"@graph":[' + JSON.stringify({ '@type': 'Dataset', '@id': URL_ + '#data', name: NAME_, description: `総合型選抜・学校推薦型選抜の評定の条件、共通テストの有無、併願、英語の検定、選考方法、倍率を、国公立${ALL.pub}・私立${ALL.pri}の計${ALL.univ}大学の公式資料から数えた調査。${AT}時点。`, url: URL_, inLanguage: 'ja', creator: AUTHOR, publisher: PUB, datePublished: DATE, dateModified: MOD, isAccessibleForFree: true, license: URL_ + '#inyo', spatialCoverage: '日本', variableMeasured: ['評定平均の条件がない入試がある大学の数', '共通テストなしで受けられる入試がある国公立大学の数', '他大学と併願できる入試がある大学の数', '英語の検定の基準', '面接・小論文の有無', '倍率の中央値', '倍率の前年比較'] }) + ',');
 }
 
 /* ================= 総合型選抜・学校推薦型選抜の難易度ランキング（2026-12-24）： /nanido =================

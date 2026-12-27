@@ -370,3 +370,7 @@ AO入試 第3回 | 専
 春期推薦 3月 | 専
 @shotoku-gifu-sougou 併 | Yawaragi方式は専願です
 Yawaragi方式 | 専
+@nitech-sougou 専
+@okyo-suisen 専
+@tuat-sougou 専 | ゼミナール入試の2次に合格した人は、農工大の推薦に出せません
+@kyutech-sougou 専

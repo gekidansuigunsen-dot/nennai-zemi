@@ -25,6 +25,10 @@ for (const f of fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWit
 }
 NAME['/hondana/'] = '攻略の手引き 本棚';
 NAME['/shiteiko'] = '指定校推薦と公募推薦の違い';
+NAME['/shoronbun'] = '小論文の書き方';
+NAME['/shoronbun-genkou'] = '小論文の原稿用紙の使い方';
+NAME['/shoronbun-kango'] = '看護の小論文';
+NAME['/keio-shoronbun'] = '慶應の小論文';
 NAME['/shoronbun-kakomon'] = '小論文の過去問 貯蔵庫';
 NAME['/shoronbun-odai'] = '小論文お題ルーレット';
 NAME['/hyotei-keisan'] = '評定平均の計算機';
@@ -101,7 +105,7 @@ const CL = [
   { pil: 'shibou', label: '志望理由書', pages: ['/giho/syllabus', '/giho/ronbun', '/column/kaibou', '/column/gutai-chusho', '/column/ai'], crumb: ['志望理由書の極意', '/gokui/shibou'] },
   { pil: 'sogo', label: '総合型選抜の準備', pages: ['/calendar', '/nittei', '/heigan-plan', '/giho/hyotei', '/hyotei-keisan', '/eigo-shikaku', '/joken/', '/hyotei-nashi', '/heigan', '/eiken', '/ryoho', '/jisseki-nashi', '/jisseki-sheet', '/kou2-jisseki', '/shakaijin', '/bairitsu', '/nanido', '/jittai', '/ukariyasui', '/ochitara', '/madamaniau', '/merit-demerit', '/katsudo-hokokusho', '/entry-sheet', '/happyo', '/henko-2028', '/toyo-2028', '/kobe-shi-2028', '/shiboko', '/shutsugan', '/opencampus', '/admission-policy', '/sports-suisen', '/column/oya', '/column/juku', '/column/beikoku-ao'], crumb: ['総合型選抜とは', '/sogo'] },
   { pil: 'sogo', label: '面接・話す力', pages: ['/gokui/presentation', '/giho/gd', '/giho/kincho', '/giho/presentation', '/giho/interview'] },
-  { pil: 'sogo', label: '小論文・考える力', pages: ['/shoronbun-kakomon', '/shoronbun-odai', '/giho/benkyo', '/giho/logic', '/giho/dokusho', '/giho/fukugan'] },
+  { pil: 'sogo', label: '小論文・考える力', pages: ['/shoronbun', '/shoronbun-genkou', '/shoronbun-kango', '/keio-shoronbun', '/shoronbun-kakomon', '/shoronbun-odai', '/giho/benkyo', '/giho/logic', '/giho/dokusho', '/giho/fukugan'] },
   { pil: 'sogo', label: '教養の扉', pages: ['/column/toi', '/column/sabetsu', '/column/fashion', '/column/kenchikuka', '/column/singularity', '/column/handotai', '/column/doubutsu', '/column/seiyo', '/column/kpop', '/column/sumaho', '/column/sf', '/column/shigoto', '/column/art', '/column/russia', '/jiji/senkyo', '/column/hattatsu', '/column/libertarian', '/column/hiphop', '/column/kodo', '/column/atarashii'], crumb: ['教養の扉', '/kiji?c=column'] },
   { pil: 'jiji', label: '時事', pages: ['/jiji/ai', '/jiji/kodomo', '/jiji/jinko', '/jiji/gender', '/jiji/kiko', '/jiji/sensou'], more: ['/kw/'] },
   { pil: 'gakubu', label: '学部別の対策', pages: window.NZ.filter(x => x.c === 'gakubu' && x.p.startsWith('/gakubu/')).map(x => x.p), crumb: ['学部別の対策', '/gakubu/'], few: true, more: ['/shindan', '/kw/'] },

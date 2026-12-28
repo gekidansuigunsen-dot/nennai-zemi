@@ -288,7 +288,7 @@ ${soon('面接の極意', '面接で何を聞かれ、どう答えるか。')}${
 </ul></div>
 
 <div class="th"><h3>小論文・考える力</h3><ul class="shelf">
-${soon('小論文の極意', '課題文の読み方から、書き方まで。')}${card('/shoronbun-kakomon')}${card('/shoronbun-odai')}${card('/giho/logic')}${card('/giho/dokusho')}${card('/giho/fukugan')}
+${soon('小論文の極意', '課題文の読み方から、書き方まで。')}${card('/shoronbun')}${card('/shoronbun-genkou')}${card('/shoronbun-kango')}${card('/keio-shoronbun')}${card('/shoronbun-kakomon')}${card('/shoronbun-odai')}${card('/giho/logic')}${card('/giho/dokusho')}${card('/giho/fukugan')}
 </ul></div>
 
 <div class="th"><h3>時事・キーワード<a href="/jiji/">まとめを読む →</a></h3><ul class="shelf">

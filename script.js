@@ -97,7 +97,7 @@
   var flat=new Float32Array(15);
   function size(){var w=Math.max(1,Math.round(innerWidth*scale)),hh=Math.max(1,Math.round(innerHeight*scale));if(c.width!==w||c.height!==hh){c.width=w;c.height=hh;gl.viewport(0,0,w,hh);}}
   /* 読む記事（極意・技法・時事・コラム・学部・大学別など）は、考えるじゃまにならないよう模様を止めて静止画にする（章ごとの色の切り替えだけ残す） */
-  var still=READ||matchMedia('(prefers-reduced-motion: reduce)').matches;var t0=performance.now();
+  var still=READ||c.hasAttribute('data-still')||matchMedia('(prefers-reduced-motion: reduce)').matches;var t0=performance.now();
   /* スクロール位置は少し遅れて追いかけ（粘り）、速さは液体をかき混ぜる力になる */
   var lastY=scrollY,lastT=performance.now(),sy=scrollY/innerHeight,sv=0,tt=8;
   function frame(now){

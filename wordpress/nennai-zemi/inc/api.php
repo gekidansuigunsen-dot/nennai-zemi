@@ -179,7 +179,8 @@ function nz_api_stats() {
 	$g = function ($sql, ...$a) use ($wpdb) { return $wpdb->get_results($a ? $wpdb->prepare($sql, ...$a) : $sql, ARRAY_A); };
 	$num = function ($rows) { foreach ($rows as &$r) foreach ($r as $k => $v) if (is_numeric($v) && !in_array($k, array('path', 'day', 'ref', 'target', 'q', 'title', 'spot', 'kind', 'dev'), true)) $r[$k] = $v + 0; return $rows; };
 	$tot = $num($g("SELECT COUNT(*) pv, COUNT(DISTINCT sid) visits, COALESCE(SUM(sec),0) tsec, SUM(CASE WHEN sec > 0 THEN 1 ELSE 0 END) nsec FROM $V WHERE day >= %s", $since));
-	$titles = $g("SELECT path, title FROM $V v WHERE title != '' AND ts = (SELECT MAX(ts) FROM $V w WHERE w.path = v.path AND w.title != '')");
+	// ページごとに、いちばん新しい題名。表を1回読むだけで済ませる（ページごとに表を読み直すと、記録が増えるほど何秒もかかる）
+	$titles = $g("SELECT path, SUBSTRING(MAX(CONCAT(LPAD(ts, 15, '0'), title)), 16) title FROM $V WHERE title != '' GROUP BY path");
 	$titleOf = array();
 	foreach ($titles as $r) $titleOf[$r['path']] = $r['title'];
 	$pages = $num($g("SELECT g AS path, COUNT(*) pv, COUNT(DISTINCT sid) visits, COALESCE(AVG(NULLIF(sec,0)),0) avgsec, AVG(NULLIF(depth,0)) depth, SUM(depth >= 90) d90, SUM(depth > 0) dn FROM (SELECT *, CASE WHEN path REGEXP '^[A-Za-z0-9/_.-]+$' THEN path ELSE '(broken)' END g FROM $V WHERE day >= %s) t GROUP BY g ORDER BY pv DESC LIMIT 60", $since));

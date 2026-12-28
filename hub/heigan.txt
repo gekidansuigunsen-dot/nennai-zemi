@@ -374,3 +374,9 @@ Yawaragi方式 | 専
 @okyo-suisen 専
 @tuat-sougou 専 | ゼミナール入試の2次に合格した人は、農工大の推薦に出せません
 @kyutech-sougou 専
+@wakayama-sougou 専 | 観光学部の総合型で不合格になった人は、同じ学部の推薦に出せます
+@tokushima-sougou 専 | 推薦Ⅰで不合格なら、同じ学科やコースの推薦Ⅱに出せます
+@saga-sougou 専
+@oita-sougou 専
+@miyazaki-sougou 専
+@yamanashi-sougou 専

@@ -380,3 +380,8 @@ Yawaragi方式 | 専
 @oita-sougou 専
 @miyazaki-sougou 専
 @yamanashi-sougou 専
+@tottori-sougou 専
+@shimane-sougou 専
+@kochi-sougou 専 | 推薦Ⅰで不合格なら、同じコースの推薦Ⅱに出せます
+@fukuoka-edu-suisen 専
+@hokkyodai-suisen 専

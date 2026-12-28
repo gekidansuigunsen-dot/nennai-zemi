@@ -1,0 +1,60 @@
+/* 原稿用紙チェック（/shoronbun-genkou の道具）。色の面に白い明朝、その下に白い紙。小論文の貯蔵庫・評定の計算機と同じ作り */
+.gk{--g0:#5a4aa6;--g1:#8a6bd0;--g2:#2f6fb8;--g3:#d07a9a;position:relative;isolation:isolate;overflow:hidden;overflow:clip;margin:28px -8px 0;border-radius:28px;background:var(--g0);color:#fff;box-shadow:0 26px 50px -28px rgba(60,40,110,.6)}
+.gk::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(120% 40% at 0 0,var(--g1) 0,transparent 62%),radial-gradient(90% 40% at 100% 0,var(--g2) 0,transparent 66%),radial-gradient(80% 30% at 70% 22%,var(--g3) 0,transparent 72%)}
+.gk::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);background-size:180px 180px;mix-blend-mode:soft-light;opacity:.9;pointer-events:none}
+.gk button{font:inherit;color:inherit;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+.gk h2{padding:24px 24px 0;font-family:var(--min);font-weight:700;font-size:1.18rem;line-height:1.5;letter-spacing:.04em}
+.gk-l{margin-top:4px;padding:0 24px;font-size:.82rem;line-height:1.7}
+.gk-a{display:flex;align-items:flex-end;gap:12px;padding:0 24px;margin:18px 0 22px}
+.gk-n{flex:none;font-family:var(--min);font-weight:600;font-size:4.8rem;line-height:.86;letter-spacing:-.03em;font-feature-settings:"lnum"}
+.gk-n small{font-size:1.1rem;letter-spacing:0;margin-left:.3em}
+.gk-w{min-width:0;padding-bottom:2px;font-size:.8rem;line-height:1.7}
+.gk-w b{display:block;font-family:var(--min);font-size:1.02rem;font-weight:700;line-height:1.5}
+.gk-q{padding:18px 16px 18px;border-radius:26px 26px 0 0;background:#fff;color:var(--ink)}
+.gk-b{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:999px;background:#f1eee6;margin-bottom:10px}
+.gk-b button{min-height:44px;border-radius:999px;font-size:.86rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gk-b [aria-pressed=true]{background:#fff;box-shadow:0 2px 8px rgba(60,40,20,.14)}
+.gk-t{display:block;margin-top:16px}.gk-t span{display:block;margin:0 4px 6px;font-size:.82rem;font-weight:700}
+.gk-t textarea{display:block;width:100%;box-sizing:border-box;padding:14px;border:1px solid #bdb7aa;border-radius:14px;background:#fff;color:inherit;font-family:inherit;font-size:16px;line-height:1.8;resize:vertical}
+.gk-o{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 4px 14px;font-size:.84rem;line-height:1.5}
+.gk-o label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.gk-o input{width:20px;height:20px;flex:none;accent-color:#5a4aa6}
+.gk-o button{flex:none;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.gk button:focus-visible,.gk textarea:focus-visible,.gk input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* 原稿用紙のマス目。--w は1行のマスの数 */
+.gk-s{--w:20;position:relative;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.gk-g{display:grid;grid-template-columns:repeat(var(--w),minmax(0,1fr)) 2.2em;border-top:1px solid #b9a7d8;font-family:var(--min);line-height:1}
+.gk-g i{position:relative;box-sizing:border-box;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:solid #b9a7d8;border-width:0 0 1px 1px;font-style:normal;font-size:clamp(11px,3.25vw,19px);white-space:nowrap}
+.gk-g i.e{border-right-width:1px}
+.gk-g i.d{font-size:clamp(9px,2.6vw,15px);letter-spacing:-.06em}
+.gk-g i.pu{justify-content:flex-start;align-items:flex-end;padding:0 0 .08em .08em}
+.gk-g i.hg{font-size:clamp(8px,2.2vw,13px);letter-spacing:-.3em}
+.gk-g i.w{background:#ffe14d}.gk-g i.l{background:#dff3ec}.gk-g i.ov{background:#ffd3cf}.gk-g i.bl{background:repeating-linear-gradient(45deg,#ffe14d 0 3px,transparent 3px 6px)}
+.gk-g u{align-self:end;padding-left:4px;font:500 10px/1 var(--lat,inherit);color:var(--sub);text-decoration:none}
+.gk-g .lim{grid-column:1/-1;height:0;border-top:3px solid #c23b5a}
+.gk-v .gk-g{direction:rtl;width:max-content;border-top:0;border-right:1px solid #b9a7d8;grid-auto-flow:column;grid-template-columns:none;grid-template-rows:14px repeat(var(--w),21px);grid-auto-columns:23px}
+.gk-v .gk-g i{direction:ltr;writing-mode:vertical-rl;aspect-ratio:auto;width:23px;height:21px;border-width:0 0 1px 1px;font-size:15px}
+.gk-v .gk-g i.s{border-top-width:1px}
+.gk-v .gk-g i.d,.gk-v .gk-g i.d1{writing-mode:horizontal-tb}.gk-v .gk-g i.d{font-size:12px}
+.gk-v .gk-g i.pu{align-items:flex-end;justify-content:flex-start;padding:.05em .05em 0 0;writing-mode:horizontal-tb;align-items:flex-start;justify-content:flex-end}
+.gk-v .gk-g i.pu b{font-weight:inherit;transform:translate(.55em,-.5em)}
+.gk-v .gk-g i.hg{font-size:10px}
+.gk-v .gk-g u{align-self:center;padding:0;text-align:center;direction:ltr;font-size:9px}
+/* 見つけたこと */
+.gk-r{margin-top:18px}.gk-r h3{margin:0 4px 4px;font-family:var(--min);font-size:1.08rem;font-weight:700}
+.gk-r ul{list-style:none;margin:0 4px;border-top:1px solid var(--ink)}
+.gk-r li{padding:12px 0;border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.8}
+.gk-r li b{font-weight:800}.gk-r li q{quotes:"「" "」"}.gk-r li small{display:block;font-size:.82rem;color:var(--sub);line-height:1.7}
+.gk-r .k{margin:0 .2em 0 0;padding:0 .25em;background:#ffe14d}.gk-r .k.l{background:#dff3ec}.gk-r .k.ov{background:#ffd3cf}
+.gk-m{margin:14px 4px 0;font-size:.78rem;line-height:1.7;color:var(--sub)}
+/* 書き方の見本（本文の中） */
+.ch>.gk-s{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:20px;overflow:visible}
+.ch>.gk-s p{margin:0;font-family:var(--min);font-size:1.1rem}
+.ch>.gk-s .gk-g{display:inline-flex;border:0}
+.ch>.gk-s .gk-g i{width:38px;height:38px;border-width:1px 0 1px 1px;font-size:20px}.ch>.gk-s .gk-g i:last-child{border-right-width:1px}
+.ch>.gk-s .gk-g i.d{font-size:17px;letter-spacing:.02em}
+/* 印刷用 */
+.gk-dl{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:22px 16px;margin-top:20px}
+.gk-dl a{display:block;text-decoration:none;line-height:1.6}
+.gk-dl img{display:block;width:100%;height:auto;max-height:230px;object-fit:contain;object-position:left top;margin-bottom:8px}
+.gk-dl b{display:block;font-family:var(--min);font-size:1rem;text-decoration:underline;text-underline-offset:3px}.gk-dl small{font-size:.78rem;color:var(--sub)}
+@media(min-width:760px){.gk-dl{grid-template-columns:repeat(3,1fr)}}

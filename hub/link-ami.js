@@ -199,7 +199,7 @@ for (const [x, d] of Object.entries(FAC)) page('/gakubu/' + x, ch => {
   const uni = [];
   if (gk[x]) uni.push([gk[x][0], `${gk[x][2]}の出願条件を並べた`]);
   out.push([c('c7'), uni.length ? uni : [['/joken/', '評定・英検・地域から、出せる大学を探す']]]);
-  out.push([c('c8'), [['/shoronbun-kakomon#' + d.sho, '近い分野の小論文で、実際に出た問題']]]);
+  out.push([c('c8'), [x === 'kango' ? ['/shoronbun-kango', '看護の小論文で出るテーマと、400字の例文'] : ['/shoronbun-kakomon#' + d.sho, '近い分野の小論文で、実際に出た問題']]]);
   return out.filter(o => o[0]).map(([c, links]) => ({ c, links }));
 });
 
@@ -236,7 +236,7 @@ for (const u of JO) page(u, (ch, s) => {
   const m = u.match(/^\/joken\/gakubu-([a-z]+)$/);
   if (m && FAC[m[1]]) {
     const d = FAC[m[1]];
-    l = [['/gakubu/' + m[1], '志望理由を書く前に、この学部で学ぶことを見る'], d.a, ['/shoronbun-kakomon#' + d.sho, '近い分野の小論文で、実際に出た問題']];
+    l = [['/gakubu/' + m[1], '志望理由を書く前に、この学部で学ぶことを見る'], d.a, m[1] === 'kango' ? ['/shoronbun-kango', '看護の小論文で出るテーマと、400字の例文'] : ['/shoronbun-kakomon#' + d.sho, '近い分野の小論文で、実際に出た問題']];
   }
   if (!l) { missing.push(u + '（行き先の表 JX にない）'); return []; }
   return [{ c: beforeFaq(ch), links: l }];
@@ -272,7 +272,9 @@ for (const f of fs.readdirSync(path.join(ROOT, 'daigaku')).filter(f => f.endsWit
     const on = k => (SEN[key] || []).some(x => x.items && x.items[k] && x.items[k].state === 'ある');
     const fld = my.filter(u => /^\/joken\/gakubu-[a-z]+$/.test(u)).map(u => u.slice(14)).filter(x => FAC[x]);
     const S = [];
-    if (on('小論文')) S.push(hold('/shoronbun-kakomon').has(p) ? ['/shoronbun-kakomon', 'この大学で出た小論文の問題ものっている']
+    if (on('小論文')) S.push(/^keio-/.test(key) ? ['/keio-shoronbun', '慶應の一般選抜では、どんな小論文が出ている？'] : hold('/shoronbun-kakomon').has(p) ? ['/shoronbun-kakomon', 'この大学で出た小論文の問題ものっている']
+      : fld.length === 1 && fld[0] === 'kango' ? ['/shoronbun-kango', '看護の小論文で出るテーマと、400字の例文']
+      : h % 2 ? ['/shoronbun', '組み立てと字数の配分を、800字の例文で見る']
       : ['/shoronbun-kakomon' + (fld.length === 1 ? '#' + FAC[fld[0]].sho : ''), '近い分野の小論文を、実際の問題で見る']);
     if (on('プレゼン')) S.push(['/gokui/presentation', '発表のスライドは、1枚に1つのことだけ']);
     if (on('討論')) S.push(['/giho/gd', '討論で評価される人は、何をしているか']);

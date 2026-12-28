@@ -9,7 +9,8 @@
 <link rel="icon" href="/favicon.png">
 <link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/img/pwa/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="まるごとゼミ"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script><script src="/a2hs.js?v=3" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:wght@400;500&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{
   --card:rgba(255,255,255,.9); --ink:#11141b; --ink-2:#4a5160; --ink-3:#7a8190;
@@ -29,7 +30,7 @@ body{margin:0;background:transparent;color:var(--ink);font-family:var(--f);line-
 .tb .rb img{width:26px;height:26px;border-radius:6px}
 .tb .rb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tb .tt{justify-self:center;margin:0;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(20,23,31,.1);font-size:16px;font-weight:600;letter-spacing:.08em}
-.head{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px 18px 14px;margin-bottom:12px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.head{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px 18px 14px;margin-bottom:12px}
 .eyebrow{font-family:var(--f-lat);letter-spacing:.24em;text-transform:uppercase;font-size:13px;color:var(--ink-3)}
 h1{font-size:24px;font-weight:600;letter-spacing:.08em;margin:2px 0 2px}
 .sub{color:var(--ink-2);font-size:13px;margin:0 0 12px}
@@ -38,7 +39,7 @@ h1{font-size:24px;font-weight:600;letter-spacing:.08em;margin:2px 0 2px}
 .tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
 @media (min-width:640px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.tile,.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tile,.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow)}
 .tile{padding:14px 14px 12px}
 .tile .k{font-size:12px;color:var(--ink-2);letter-spacing:.06em}
 .tile .v{font-size:30px;font-weight:500;line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
@@ -94,11 +95,17 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
 .rfd h4+.rows{margin-bottom:12px}
 .rfd .rows li{font-size:13px;padding:7px 0}
 .rfd .more{font:inherit;font-size:12px;border:0;background:none;color:var(--ink-2);text-decoration:underline;cursor:pointer;padding:4px 0 10px}
+/* 数字がまだ届いていないあいだは、数字だけうすくする（面の形は先に出しておく） */
+.wait .v,.wait .rows,.wait .rate,.wait .chart{opacity:.25}
+.wait .tiles,.wait>.card,.wait>.grid2{pointer-events:none}
+/* 最新を取りに行っているあいだは、右上の矢印が回る */
+.busy #reload svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<canvas id="sumi" aria-hidden="true"></canvas>
+<canvas id="sumi" data-still aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <div class="wrap">
   <header class="tb"><a class="rb" href="/" aria-label="サイトのトップへ"><img src="/favicon.png" alt=""></a><p class="tt">アクセスのようす</p><button class="rb" id="reload" type="button" aria-label="最新の数字にする"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></header>
@@ -284,12 +291,18 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
   }
   var plain = function(h){return h.replace(/<[^>]+>/g,'')};
 
+  // 前に開いたときの数字をこの端末に残しておき、次に開いたときはまずそれを出す（最新が届いたら入れ替える）
+  var CK = 'nz_stats_c_', PERIODS = [1, 7, 30, 0];
+  function getCache(n){ try { var c = JSON.parse(LS.get(CK + n)); return c && c.at && c.d && c.d.totals ? c : null; } catch(e) { return null; } }
+  function clearCache(){ PERIODS.forEach(function(n){ LS.del(CK + n); }); }
+  function forget(){ LS.del('nz_statskey'); key = ''; clearCache(); }
+
   function showGate(msg){ $('app').hidden = true; $('gate').hidden = false; $('gateErr').textContent = msg||''; }
   $('gateForm').addEventListener('submit', function(e){
     e.preventDefault(); key = $('keyIn').value.trim(); if (!key) return;
     LS.set('nz_statskey', key); load();
   });
-  $('logout').addEventListener('click', function(e){ e.preventDefault(); LS.del('nz_statskey'); key=''; showGate(); });
+  $('logout').addEventListener('click', function(e){ e.preventDefault(); forget(); showGate(); });
   document.querySelectorAll('.tabs button').forEach(function(b){
     b.addEventListener('click', function(){
       days = +b.dataset.d;
@@ -298,18 +311,38 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
     });
   });
 
+  var asked = 0, shown = null;   // shown: いま画面に出ている数字の期間
   function load(){
     if (!key) return showGate();
-    fetch('/api/stats?days=' + days, {headers:{'X-Key':key}, cache:'no-store'})
+    var want = days, n = ++asked;
+    $('gate').hidden = true; $('app').hidden = false;
+    if (shown !== want) {
+      var c = getCache(want);
+      if (c) { try { render(c.d, c.at); shown = want; } catch(e) { LS.del(CK + want); c = null; } }
+      if (!c) { shown = null; $('sub').textContent = '数字を読み込んでいます…'; }
+    }
+    $('app').classList.toggle('wait', shown === null);
+    document.body.classList.add('busy');
+    fetch('/api/stats?days=' + want, {headers:{'X-Key':key}, cache:'no-store'})
       .then(function(r){
-        if (r.status === 403) { LS.del('nz_statskey'); key=''; throw new Error('gate'); }
+        if (r.status === 403) throw new Error('gate');
         if (r.status === 503) return r.json().then(function(j){ throw new Error(j && j.error === 'limit' ? 'limit' : 'http'); });
         if (!r.ok) throw new Error('http'); return r.json();
       })
-      .then(render)
+      .then(function(d){
+        if (!key) return;
+        var at = Date.now();
+        LS.set(CK + want, JSON.stringify({at: at, d: d}));
+        if (n !== asked) return;   // 待っているあいだに別の期間が押された
+        document.body.classList.remove('busy');
+        render(d, at); shown = want; $('app').classList.remove('wait');
+      })
       .catch(function(e){
-        if (e.message === 'gate') showGate('合言葉がちがうようです。');
-        else { $('gate').hidden = true; $('app').hidden = false; $('sub').textContent = e.message === 'limit' ? '今日はデータベースの無料枠の読み取り上限に達したため、数字を出せません。毎朝9時（日本時間）に戻ります。' : '読み込めませんでした。少し待ってから開き直してください。'; }
+        if (n !== asked) return;
+        document.body.classList.remove('busy');
+        if (e.message === 'gate') { forget(); shown = null; return showGate('合言葉がちがうようです。'); }
+        var msg = e.message === 'limit' ? '今日はデータベースの無料枠の読み取り上限に達したため、数字を出せません。毎朝9時（日本時間）に戻ります。' : '読み込めませんでした。少し待ってから開き直してください。';
+        $('sub').textContent = shown === null ? msg : label(lastData, lastAt) + '・最新は' + msg;
       });
   }
 
@@ -321,12 +354,15 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
     }).join('');
   }
 
-  var lastData = null;
-  function render(d){
-    lastData = d;
-    $('gate').hidden = true; $('app').hidden = false;
-    var label = {1:'今日', 7:'直近7日間', 30:'直近30日間', 0:'全期間'}[d.days] || '';
-    $('sub').textContent = label + '（' + (d.days===0 ? '記録開始から' : d.since.replace(/-/g,'/') + '〜') + '）・' + new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}) + ' 時点';
+  var lastData = null, lastAt = 0;
+  function label(d, at){
+    var name = {1:'今日', 7:'直近7日間', 30:'直近30日間', 0:'全期間'}[d.days] || '';
+    var t = new Date(at), old = t.toDateString() !== new Date().toDateString();
+    return name + '（' + (d.days===0 ? '記録開始から' : d.since.replace(/-/g,'/') + '〜') + '）・' + (old ? (t.getMonth()+1) + '/' + t.getDate() + ' ' : '') + t.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}) + ' 時点';
+  }
+  function render(d, at){
+    lastData = d; lastAt = at;
+    $('sub').textContent = label(d, at);
     var t = d.totals || {};
     $('tVisits').innerHTML = fmtN(t.visits) + '<small>人</small>';
     $('tPv').innerHTML = fmtN(t.pv);
@@ -589,6 +625,6 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
   setInterval(function(){ if (!document.hidden && key) load(); }, 300000);
 })();
 </script>
-<script src="/script.js?v=4"></script>
+<script src="/script.js?v=5"></script>
 </body>
 </html>

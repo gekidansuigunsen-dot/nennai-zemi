@@ -95,8 +95,12 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
 .rfd h4+.rows{margin-bottom:12px}
 .rfd .rows li{font-size:13px;padding:7px 0}
 .rfd .more{font:inherit;font-size:12px;border:0;background:none;color:var(--ink-2);text-decoration:underline;cursor:pointer;padding:4px 0 10px}
-/* 数字がまだ一度も届いていないあいだは、数字の面をうすく出しておく */
-.wait .tiles,.wait>.card,.wait>.grid2{opacity:.45;pointer-events:none}
+/* 数字がまだ届いていないあいだは、数字だけうすくする（面の形は先に出しておく） */
+.wait .v,.wait .rows,.wait .rate,.wait .chart{opacity:.25}
+.wait .tiles,.wait>.card,.wait>.grid2{pointer-events:none}
+/* 最新を取りに行っているあいだは、右上の矢印が回る */
+.busy #reload svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -318,7 +322,7 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
       if (!c) { shown = null; $('sub').textContent = '数字を読み込んでいます…'; }
     }
     $('app').classList.toggle('wait', shown === null);
-    if (shown !== null) $('sub').textContent = label(lastData, lastAt) + '・最新を読み込み中…';
+    document.body.classList.add('busy');
     fetch('/api/stats?days=' + want, {headers:{'X-Key':key}, cache:'no-store'})
       .then(function(r){
         if (r.status === 403) throw new Error('gate');
@@ -330,10 +334,12 @@ button.tile[aria-expanded="true"] .k i{transform:rotate(90deg)}
         var at = Date.now();
         LS.set(CK + want, JSON.stringify({at: at, d: d}));
         if (n !== asked) return;   // 待っているあいだに別の期間が押された
+        document.body.classList.remove('busy');
         render(d, at); shown = want; $('app').classList.remove('wait');
       })
       .catch(function(e){
         if (n !== asked) return;
+        document.body.classList.remove('busy');
         if (e.message === 'gate') { forget(); shown = null; return showGate('合言葉がちがうようです。'); }
         var msg = e.message === 'limit' ? '今日はデータベースの無料枠の読み取り上限に達したため、数字を出せません。毎朝9時（日本時間）に戻ります。' : '読み込めませんでした。少し待ってから開き直してください。';
         $('sub').textContent = shown === null ? msg : label(lastData, lastAt) + '・最新は' + msg;

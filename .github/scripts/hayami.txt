@@ -223,3 +223,9 @@ shimane-sougou|1.8|2026|へるん入試の全体|4.8|推薦 医学科
 kochi-sougou|3.7|2026|総合型Ⅰの全体|1.8|推薦Ⅰの全体
 fukuoka-edu-suisen|2.5|2026|推薦の全体|3.4|小学校教育
 hokkyodai-suisen|2.1|2026|推薦の全体|2.4|岩見沢 自己推薦入試
+kaiyodai-sougou|6.0|2026|総合型Aの全体|4.4|推薦Aの全体
+otaru-sougou|2.2|2026|推薦 昼間の一般枠|1.9|推薦 夜間主
+muroran-sougou|1.5|2026|推薦の全体|2.1|総合型Ⅰ 創造工
+miyakyo-sougou|2.4|2026|推薦の全体|6.3|総合型 地域定着枠
+joetsu-sougou|1.4|2026|推薦の全体|3.3|総合型Ⅰ型
+naruto-suisen|2.4|2026|推薦Ⅱ型の全体|1.7|推薦Ⅰ型

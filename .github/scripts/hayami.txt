@@ -190,7 +190,7 @@ niigata-sougou|2.1|2026|総合型の全体|2.3|推薦Ⅰの全体
 kumamoto-sougou|4.4|2026|総合型（共創学環）|3.1|推薦Ⅰの全体
 kagoshima-sougou|4.4|2026|総合型 自己推薦型|2.8|推薦Ⅰの全体
 mie-sougou|2.4|2026|推薦の全体|5.0|人文 文化学科
-yamagata-sougou|3.4|2026|総合型の全体|1.8|推薦Ⅰの全体
+yamagata-sougou|2.6|2026|総合型の全体|1.8|推薦Ⅰの全体
 utsunomiya-sougou|2.9|2026|総合型の全体|2.8|推薦の全体
 hirosaki-sougou|1.7|2026|総合型Ⅰの全体|2.0|総合型Ⅱの全体
 nagasaki-sougou|2.5|2026|総合型の全体|3.0|推薦の全体

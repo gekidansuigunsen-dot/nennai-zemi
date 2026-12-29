@@ -401,3 +401,9 @@ Yawaragi方式 | 専
 @kanoya-sougou 専
 学校推薦型選抜 | ？ | 辞退するには大学の許可が必要
 @tsukubatech-sougou ？ | 辞退するには期限までの手続きが必要
+@ncu-suisen 専
+@aizu-suisen 専
+@kut-sougou 専
+@usp-suisen 専
+@hcu-sougou 専
+@kobe-cufs-sougou 専

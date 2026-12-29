@@ -277,10 +277,31 @@ CDはグッズとして売り、｜/gakubu/keiei｜売り方を学びたいな�
 世界は、ルールで止めはじ｜/column/libertarian｜ルールで止められたくない、つくった側の思想
 今夜、ひとつだけ変える｜/giho/benkyo｜空いた時間で、効果のある勉強をする
 
+@/keio-tsushin/bungaku
+大きな関心を、論文の大き｜/giho/syllabus｜分野が決まらないときは、授業の計画をのぞいてみる
+書評の本は、作品より「論｜/giho/dokusho｜学術書を、最後まで読むための方法
+
+@/keio-tsushin/gakuhi
+総額は、年数で決まる。｜/keio-tsushin/nanido｜何年で卒業できるか。難しさを公式の人数で見る
+見落としやすい、学費の外｜/keio-tsushin/schooling｜通う日数がわかると、交通費と宿泊費も出せる
+使える制度と、使えない制｜/keio-tsushin/gakushi｜大学を出た人は、必要な単位も学費も少なくなる
+
+@/keio-tsushin/gakureki
+学部と類で、学位の名前が｜/keio-tsushin/nanido｜同じ学位だから、卒業も簡単ではない
+同じところと、ちがうとこ｜/shakaijin｜通学にこだわるなら、社会人入試という道もある
+
 @/keio-tsushin/gakushi
 4年制大学を出た人は、学｜/shakaijin｜昼や夜間の大学も、社会人入試で受けられる
 残りは、84単位。｜/hennyu｜途中の学年から入る、編入という道もある
 大卒の人は、「なぜもう一｜/shakaijin-shibou｜大人の志望理由書は、経歴ではなく問いから書く
+
+@/keio-tsushin/hougaku
+要項に書かれた、3つの評｜/giho/syllabus｜勉学計画は、科目の名前まで調べると具体的になる
+判例集でも、参考書でもな｜/giho/dokusho｜学術書を、最後まで読むための方法
+
+@/keio-tsushin/keizai
+仕事の疑問を、学問の問い｜/gakubu/keizai｜経済学部は、何を学ぶところか
+経済学部こそ、ビジネス書｜/giho/fukugan｜著者をすぐに信じない。論評の書き方につながる
 
 @/keio-tsushin/nanido
 合格率は、大学が出してい｜/keio-tsushin/ochiru｜合格率が非公表でも、落ちる書き方は見えている
@@ -291,6 +312,10 @@ CDはグッズとして売り、｜/gakubu/keiei｜売り方を学びたいな�
 落ちやすい、5つの書き方｜/column/ai｜AIに書かせた文章は、なぜ見抜かれるのか
 読んでもらう前に、外れる｜/keio-tsushin/gakushi｜大学を出た人は、入り方を間違えていないか
 落ちても、半年後にまた出｜/shakaijin-kokkoritsu｜待っている間に、国公立の社会人入試も見ておく
+
+@/keio-tsushin/schooling
+スクーリングなしでは、卒｜/shakaijin｜通信のほかに、夜間に通える大学もある
+働く人の計画は、1年の山｜/giho/benkyo｜仕事のあとに学ぶ人ほど、効く方法で勉強する
 
 @/keio-tsushin/shibou
 720字の中心は、「何を｜/giho/syllabus｜「何を学ぶか」は、授業の計画から具体的にする

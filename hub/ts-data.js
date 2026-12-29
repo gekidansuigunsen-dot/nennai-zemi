@@ -93,7 +93,7 @@ ${T(['入試', '出願', '合格発表'], [['総合型選抜', '9月1日から',
   src: [S.jisshi, S.shikaku, S.kihon, S.tsushin, S.juntendo, S.senshu, S.okayama, S.iwate, S.aocom, S.aomori, S.ritsu, S.fit], note: NOTE,
 },
 {
-  url: '/kosotsu-nintei', og: 'ts-nintei', kick: '高卒認定の人へ', name: '高卒認定で受ける総合型選抜',
+  url: '/kosotsu-nintei', mod: '2026-12-30', og: 'ts-nintei', kick: '高卒認定の人へ', name: '高卒認定で受ける総合型選抜',
   title: '高卒認定で受けられる総合型選抜｜出せる大学・出せない大学と必要書類',
   desc: '高卒認定（高等学校卒業程度認定試験）の合格者が出願できる総合型選抜と、出願できない入試を、2027年度の要項から一覧にしました。調査書の代わりに出す合格成績証明書、評定の条件の扱い、試験の日程と出願の間に合わせ方もまとめています。',
   h1: '高卒認定で受けられる<br>総合型選抜',
@@ -137,7 +137,7 @@ ${L('第2回の結果は12月なので、9月から11月に出願を締め切る
   src: [S.jisshi, S.shikaku, S.shiken, S.shikenqa, S.meikoku, S.fit, S.chuo, S.hosei, S.rissho, S.jwu, S.seijo, S.toyo, S.ryukoku, S.kwansei, S.kindai, S.hiro, S.keibun, S.sils, S.tussogo, S.aoshi, S.aohi], note: NOTE,
 },
 {
-  url: '/kikokusei', og: 'ts-kikoku', kick: '帰国生の人へ', name: '帰国生入試と総合型選抜',
+  url: '/kikokusei', mod: '2026-12-30', og: 'ts-kikoku', kick: '帰国生の人へ', name: '帰国生入試と総合型選抜',
   title: '帰国生入試と総合型選抜｜大学別の出願資格・海外の在籍年数・日程【2027年度】',
   desc: '帰国生が大学に出願できる入試を、2027年度の要項からまとめました。慶應・青山・学習院・成蹊・明治・東京理科などの海外の在籍年数の条件、日本の高校に戻った人が出せる大学、7月から始まる日程、日本人学校の扱いがわかります。',
   h1: '帰国生入試と<br>総合型選抜の<br>出願資格',
@@ -185,7 +185,7 @@ ${L('英語の資格で探す：<a href="/joken/eiken-jun1">英検準1級で出�
   src: [S.jisshi, S.kekikoku, S.aokikoku, S.gakushuin, S.seikei, S.meinou, S.tuskikoku, ['https://www.u-gakugei.ac.jp/nyushi/upload/2027_tgu_nyusen_colored.pdf', '東京学芸大学 2027年度 入学者選抜要項（PDF）'], S.rikkyo], note: NOTE,
 },
 {
-  url: '/hennyu', og: 'ts-hennyu', kick: '編入を考えている人へ', name: '大学編入と総合型選抜',
+  url: '/hennyu', mod: '2026-12-30', og: 'ts-hennyu', kick: '編入を考えている人へ', name: '大学編入と総合型選抜',
   title: '大学編入の出願資格と試験科目｜総合型選抜との違い・大学別の日程【2027年度】',
   desc: '大学編入に出願できる人（短大・高専・専門学校・大学2年）と必要な単位数、試験科目、日程を、中央・法政・東洋・獨協・東京理科・筑波・広島・東京外国語・横浜国立の2027年度の要項からまとめました。総合型選抜で1年生から入り直す道との違いも説明します。',
   h1: '大学編入の<br>出願資格と<br>総合型選抜との違い',

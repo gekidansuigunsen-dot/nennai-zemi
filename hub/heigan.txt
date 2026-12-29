@@ -407,3 +407,10 @@ Yawaragi方式 | 専
 @usp-suisen 専
 @hcu-sougou 専
 @kobe-cufs-sougou 専
+@ushizuoka-suisen 専
+@puh-sougou 専
+総合型選抜 | ？ | 入学手続を終えると、ほかの国公立大学の一般選抜では合格者になれません
+@spu-suisen 専
+@gpwu-sougou 専
+総合型選抜 | ？ | 入学手続を終えると、ほかの国公立大学の一般選抜では合格者になれません
+@maebashi-sougou 専 | 総合型と公募型は両方に出せます

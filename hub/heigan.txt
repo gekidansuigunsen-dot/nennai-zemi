@@ -374,3 +374,36 @@ Yawaragi方式 | 専
 @okyo-suisen 専
 @tuat-sougou 専 | ゼミナール入試の2次に合格した人は、農工大の推薦に出せません
 @kyutech-sougou 専
+@wakayama-sougou 専 | 観光学部の総合型で不合格になった人は、同じ学部の推薦に出せます
+@tokushima-sougou 専 | 推薦Ⅰで不合格なら、同じ学科やコースの推薦Ⅱに出せます
+@saga-sougou 専
+@oita-sougou 専
+@miyazaki-sougou 専
+@yamanashi-sougou 専
+@tottori-sougou 専
+@shimane-sougou 専
+@kochi-sougou 専 | 推薦Ⅰで不合格なら、同じコースの推薦Ⅱに出せます
+@fukuoka-edu-suisen 専
+@hokkyodai-suisen 専
+@kaiyodai-sougou 専
+@otaru-sougou 専
+@muroran-sougou 専
+@miyakyo-sougou 専
+@joetsu-sougou 専
+@naruto-suisen 専
+@obihiro-sougou 専
+@kitami-sougou 専
+@asahikawa-sougou 専
+@hamamatsu-suisen 専
+@shigamed-suisen 専
+@nagaoka-suisen 専
+@toyohashi-suisen 専
+@kanoya-sougou 専
+学校推薦型選抜 | ？ | 辞退するには大学の許可が必要
+@tsukubatech-sougou ？ | 辞退するには期限までの手続きが必要
+@ncu-suisen 専
+@aizu-suisen 専
+@kut-sougou 専
+@usp-suisen 専
+@hcu-sougou 専
+@kobe-cufs-sougou 専

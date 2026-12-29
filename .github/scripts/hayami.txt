@@ -229,3 +229,12 @@ muroran-sougou|1.5|2026|推薦の全体|2.1|総合型Ⅰ 創造工
 miyakyo-sougou|2.4|2026|推薦の全体|6.3|総合型 地域定着枠
 joetsu-sougou|1.4|2026|推薦の全体|3.3|総合型Ⅰ型
 naruto-suisen|2.4|2026|推薦Ⅱ型の全体|1.7|推薦Ⅰ型
+obihiro-sougou|1.4|2026|B推薦|5.6|総合型選抜
+kitami-sougou|1.1|2026|推薦の全体|1.5|総合型の全体
+asahikawa-sougou|2.7|2026|医学科 総合型|2.3|看護学科 推薦
+hamamatsu-suisen|2.5|2026|医学科の全体|1.9|看護学科
+shigamed-suisen|4.4|2026|医学科の全体|2.9|看護学科の全体
+nagaoka-suisen|1.5|2026|工業系などの学科|1.3|普通科・理数科など
+toyohashi-suisen|2.5|2026|普通科・理数科など|2.0|工業系の全体
+kanoya-sougou|1.3|2026|推薦 志願÷募集|0.93|総合型 志願÷募集
+tsukubatech-sougou|1.3|2027|推薦の全体|1.2|産業情報学科の推薦

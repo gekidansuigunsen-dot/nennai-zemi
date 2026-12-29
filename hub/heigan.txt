@@ -391,3 +391,13 @@ Yawaragi方式 | 専
 @miyakyo-sougou 専
 @joetsu-sougou 専
 @naruto-suisen 専
+@obihiro-sougou 専
+@kitami-sougou 専
+@asahikawa-sougou 専
+@hamamatsu-suisen 専
+@shigamed-suisen 専
+@nagaoka-suisen 専
+@toyohashi-suisen 専
+@kanoya-sougou 専
+学校推薦型選抜 | ？ | 辞退するには大学の許可が必要
+@tsukubatech-sougou ？ | 辞退するには期限までの手続きが必要

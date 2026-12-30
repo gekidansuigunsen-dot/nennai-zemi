@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>総合型選抜9年選手ラジオ｜年内入試攻略まるごとゼミ</title>
-<meta name="description" content="総合型選抜を9年教えてきた講師が、授業の中身をそのまま話すラジオ。第1回は「問いの立て方」。AI時代の志望理由書と、問いを見つける6つの質問を約19分で。聴く前に読める要約と目次つき。">
+<meta name="description" content="総合型選抜を9年教えてきた講師が、授業の中身をそのまま話すラジオ。第1回「問いの立て方」、第2回「面接で見られているもの」を公開中。どちらも約19分。聴く前に読める要約と目次つき。YouTubeでは紙芝居つきで見られます。">
 <link rel="canonical" href="https://nennainyushi.com/radio">
 <meta name="theme-color" content="#cfe8f2">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -53,6 +53,21 @@
 .tb .rd-go{font-size:.88rem;margin:0}
 .tb h3{font-size:1.16rem;letter-spacing:.08em;font-weight:600;margin:48px 0 14px;line-height:1.7}
 .rd-toc{list-style:none!important;padding:0!important;margin:0!important;border-top:1px solid var(--hair)}
+.rd-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tb .rd-nav a{display:block;padding:14px 16px;border:1px solid var(--hair);border-radius:10px;background:rgba(255,255,255,.6);text-decoration:none;font-weight:600;line-height:1.6}
+.rd-nav small{display:block;font-size:.78rem;font-weight:500;letter-spacing:.1em;color:#2f62b8}
+.rd-e{margin-top:36px;scroll-margin-top:16px}
+.rd-e+.rd-e{margin-top:72px}
+.tb .rd-yt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:center;margin:24px 0 0;padding:14px;border:1px solid var(--hair);border-radius:12px;background:rgba(255,255,255,.7);text-decoration:none;color:var(--ink)}
+.rd-yt img{display:block;width:100%;height:auto;border-radius:8px}
+.rd-yt small,.rd-yt b,.rd-yt em{display:block;font-style:normal}
+.rd-yt small{font-size:.78rem;letter-spacing:.08em;color:#c4161c;font-weight:600}
+.rd-yt b{font-size:1.12rem;font-weight:600;line-height:1.6;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.rd-yt em{margin-top:6px;font-size:.84rem;line-height:1.8;color:var(--ink-2)}
+.rd-ch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.tb .rd-ch a{display:block;padding:16px 18px;border:1px solid var(--ink);border-radius:10px;text-decoration:none;color:var(--ink)}
+.rd-ch b{display:block;font-size:1.1rem;font-weight:600}
+.rd-ch span{font-size:.84rem;line-height:1.7;color:var(--ink-2)}
 .rd-au{margin:22px 0 0}
 .rd-au audio{display:block;width:100%}
 .tb .rd-au p{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;font-size:.82rem;line-height:1.6}
@@ -71,11 +86,11 @@
 .rd-q b{font-weight:600;font-size:1.06rem}
 .tb .rd-src{font-size:.84rem;color:var(--ink-2)}
 .tb .btn{text-decoration:none}
-@media (max-width:680px){.rd-top{grid-template-columns:1fr;gap:22px}.rd-top img{width:min(230px,68%)}.rd-q li{grid-template-columns:2.2em minmax(0,1fr)}.rd-q li span{grid-column:2}}
+@media (max-width:680px){.tb .rd-yt{grid-template-columns:1fr;gap:12px}.rd-yt span{padding:0 4px 4px}.rd-top{grid-template-columns:1fr;gap:22px}.rd-top img{width:min(230px,68%)}.rd-q li{grid-template-columns:2.2em minmax(0,1fr)}.rd-q li span{grid-column:2}}
 </style>
 <meta property="og:type" content="article">
 <meta property="og:title" content="総合型選抜9年選手ラジオ｜年内入試攻略まるごとゼミ">
-<meta property="og:description" content="総合型選抜を9年教えてきた講師が、授業の中身をそのまま話すラジオ。第1回は「問いの立て方」。AI時代の志望理由書と、問いを見つける6つの質問を約19分で。聴く前に読める要約と目次つき。">
+<meta property="og:description" content="総合型選抜を9年教えてきた講師が、授業の中身をそのまま話すラジオ。第1回「問いの立て方」、第2回「面接で見られているもの」を公開中。どちらも約19分。聴く前に読める要約と目次つき。YouTubeでは紙芝居つきで見られます。">
 <meta property="og:site_name" content="年内入試攻略まるごとゼミ">
 <meta property="og:url" content="https://nennainyushi.com/radio">
 <meta property="og:image" content="https://nennainyushi.com/og/share/radio.jpg">
@@ -85,7 +100,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://nennainyushi.com/og/share/radio.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "PodcastSeries", "@id": "https://nennainyushi.com/radio#show", "name": "総合型選抜9年選手ラジオ", "url": "https://nennainyushi.com/radio", "description": "総合型選抜を9年教えてきた講師が、授業の中身をそのまま話すラジオ。第1回は「問いの立て方」。AI時代の志望理由書と、問いを見つける6つの質問を約19分で。聴く前に読める要約と目次つき。", "inLanguage": "ja", "image": "https://nennainyushi.com/img/radio/cover.jpg", "sameAs": ["https://open.spotify.com/show/7mJgOc41OnNpFdNRVNc5bj"], "author": {"@type": "Person", "@id": "https://nennainyushi.com/about#person", "name": "総合型選抜9年選手", "url": "https://nennainyushi.com/about"}}, {"@type": "PodcastEpisode", "name": "第1回 問いの立て方、自分の頭で考えるってどういうこと？", "url": "https://nennainyushi.com/radio#ep1", "episodeNumber": 1, "datePublished": "2026-12-30", "timeRequired": "PT18M45S", "associatedMedia": {"@type": "AudioObject", "contentUrl": "https://nennainyushi.com/audio/radio-01.mp3", "encodingFormat": "audio/mpeg", "duration": "PT18M45S"}, "partOfSeries": {"@id": "https://nennainyushi.com/radio#show"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://nennainyushi.com/"}, {"@type": "ListItem", "position": 2, "name": "教養の扉", "item": "https://nennainyushi.com/fukameru"}, {"@type": "ListItem", "position": 3, "name": "総合型選抜9年選手ラジオ"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "PodcastSeries", "@id": "https://nennainyushi.com/radio#show", "name": "総合型選抜9年選手ラジオ", "url": "https://nennainyushi.com/radio", "description": "総合型選抜を9年教えてきた講師が、授業の中身をそのまま話すラジオ。第1回「問いの立て方」、第2回「面接で見られているもの」を公開中。どちらも約19分。聴く前に読める要約と目次つき。YouTubeでは紙芝居つきで見られます。", "inLanguage": "ja", "image": "https://nennainyushi.com/img/radio/cover.jpg", "sameAs": ["https://open.spotify.com/show/7mJgOc41OnNpFdNRVNc5bj", "https://www.youtube.com/@sougougataao"], "author": {"@type": "Person", "@id": "https://nennainyushi.com/about#person", "name": "総合型選抜9年選手", "url": "https://nennainyushi.com/about"}}, {"@type": "PodcastEpisode", "name": "第2回 面接で見られているもの", "url": "https://nennainyushi.com/radio#ep2", "episodeNumber": 2, "datePublished": "2026-12-30", "timeRequired": "PT18M43S", "associatedMedia": {"@type": "AudioObject", "contentUrl": "https://nennainyushi.com/audio/radio-02.mp3", "encodingFormat": "audio/mpeg", "duration": "PT18M43S"}, "partOfSeries": {"@id": "https://nennainyushi.com/radio#show"}}, {"@type": "PodcastEpisode", "name": "第1回 問いの立て方、自分の頭で考えるってどういうこと？", "url": "https://nennainyushi.com/radio#ep1", "episodeNumber": 1, "datePublished": "2026-12-30", "timeRequired": "PT18M45S", "associatedMedia": {"@type": "AudioObject", "contentUrl": "https://nennainyushi.com/audio/radio-01.mp3", "encodingFormat": "audio/mpeg", "duration": "PT18M45S"}, "partOfSeries": {"@id": "https://nennainyushi.com/radio#show"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://nennainyushi.com/"}, {"@type": "ListItem", "position": 2, "name": "教養の扉", "item": "https://nennainyushi.com/fukameru"}, {"@type": "ListItem", "position": 3, "name": "総合型選抜9年選手ラジオ"}]}]}</script>
 <style>.sitelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.4em;margin:1.2em auto 0;padding:0;font-size:.8rem;letter-spacing:.08em;line-height:1.8}.sitelinks a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>
 <link rel="stylesheet" href="/nzh.css?v=6">
 </head>
@@ -106,10 +121,49 @@
       </div>
     </div>
 
-    <h2 class="rd-ep" id="ep1"><small>第1回　2026年12月30日・約19分</small><span>問いの立て方、</span><span>自分の頭で考えるって</span><span>どういうこと？</span></h2>
-    <div class="rd-au"><audio id="rdau" controls preload="none" src="/audio/radio-01.mp3">お使いのブラウザでは再生できません。<a href="/audio/radio-01.mp3">音声ファイルを開く</a></audio><p id="rdsp" hidden>再生の速さ<button type="button" data-r="1" aria-pressed="true">1倍</button><button type="button" data-r="1.25" aria-pressed="false">1.25倍</button><button type="button" data-r="1.5" aria-pressed="false">1.5倍</button></p></div>
+    <nav class="rd-nav" aria-label="ラジオの回"><a href="#ep2"><small>第2回</small>面接で見られているもの</a><a href="#ep1"><small>第1回</small>問いの立て方</a></nav>
+    <section class="rd-e" id="ep2">
+    <h2 class="rd-ep"><small>第2回　2026年12月30日・約19分</small><span>面接で</span><span>見られているもの</span></h2>
+    <div class="rd-au"><audio controls preload="none" src="/audio/radio-02.mp3">お使いのブラウザでは再生できません。<a href="/audio/radio-02.mp3">音声ファイルを開く</a></audio><p class="rd-sp" hidden>再生の速さ<button type="button" data-r="1" aria-pressed="true">1倍</button><button type="button" data-r="1.25" aria-pressed="false">1.25倍</button><button type="button" data-r="1.5" aria-pressed="false">1.5倍</button></p></div>
+    <a class="rd-yt" href="https://youtu.be/wAeind0hgUs" target="_blank" rel="noopener"><img src="/img/radio/ep2.webp" width="960" height="540" alt="" loading="lazy"><span><small>YouTube・紙芝居つき</small><b>第2回を、動画で見る</b><em>話に合わせて絵と字幕が出ます。通学中は音声、家では動画で。</em></span></a>
     <h3>目次</h3>
-    <p class="rd-note" id="rdnote" hidden>時間を押すと、そこから再生します。</p>
+    <p class="rd-note" hidden>時間を押すと、そこから再生します。</p>
+    <ol class="rd-toc">
+      <li><button type="button" data-t="0"><time>0:00</time><span>はじめに</span></button></li>
+      <li><button type="button" data-t="33"><time>0:33</time><span>見られているのは、答えじゃない</span></button></li>
+      <li><button type="button" data-t="93"><time>1:33</time><span>想定外の質問で、ロボットになる</span></button></li>
+      <li><button type="button" data-t="145"><time>2:25</time><span>姿勢は、三つある</span></button></li>
+      <li><button type="button" data-t="186"><time>3:06</time><span>① 人への姿勢</span></button></li>
+      <li><button type="button" data-t="310"><time>5:10</time><span>応援したくなる生徒</span></button></li>
+      <li><button type="button" data-t="404"><time>6:44</time><span>読む人の、読みやすさを想像する</span></button></li>
+      <li><button type="button" data-t="490"><time>8:10</time><span>② 夢への姿勢</span></button></li>
+      <li><button type="button" data-t="606"><time>10:06</time><span>「起業したい」は、手段の話</span></button></li>
+      <li><button type="button" data-t="686"><time>11:26</time><span>頭の中に、ロードマップを持つ</span></button></li>
+      <li><button type="button" data-t="749"><time>12:29</time><span>③ 学問への姿勢</span></button></li>
+      <li><button type="button" data-t="863"><time>14:23</time><span>大きな本屋の、棚の前に立つ</span></button></li>
+      <li><button type="button" data-t="961"><time>16:01</time><span>三つの姿勢を、整えていく</span></button></li>
+      <li><button type="button" data-t="1013"><time>16:53</time><span>授業で毎回、聞いていること</span></button></li>
+      <li><button type="button" data-t="1091"><time>18:11</time><span>まとめ</span></button></li>
+    </ol>
+
+    <h3>暗記した回答は、伝わってしまう</h3>
+    <p>想定問答をノートに書き出して、丸ごと覚える。よくある面接対策ですが、予想していなかった質問が来た瞬間に固まります。覚えた文章を読み上げている感じも、聞いている側には分かります。</p>
+    <p>面接官が見たいのは、その場で考えている姿です。だから準備するのは答えより、ふだんの姿勢になります。</p>
+
+    <h3>整えておく、三つの姿勢</h3>
+    <ol class="rd-q">
+      <li><b>人への姿勢</b><span>目の前の相手への敬意。添削に出す写真の向きを、読む人が見やすいようにそろえる。そういう想像ができるか。</span></li>
+      <li><b>夢への姿勢</b><span>なりたい職業までの道のりを、自分の言葉で話せるか。「起業したい」なら、起業して何をしたいのか。</span></li>
+      <li><b>学問への姿勢</b><span>入門書を読む。大きな本屋の棚を眺める。ポッドキャストを聴く。自分からどう手を伸ばしたか。</span></li>
+    </ol>
+    <p style="margin-top:22px"><span class="em">「面白かったです」の次に、何が面白かったのかを言えるか。</span>授業では毎回そこを聞いています。最初は言葉に詰まる生徒も、続けるうちに自分の意見を話すようになります。</p>
+    </section>
+
+    <section class="rd-e" id="ep1">
+    <h2 class="rd-ep"><small>第1回　2026年12月30日・約19分</small><span>問いの立て方、</span><span>自分の頭で考えるって</span><span>どういうこと？</span></h2>
+    <div class="rd-au"><audio controls preload="none" src="/audio/radio-01.mp3">お使いのブラウザでは再生できません。<a href="/audio/radio-01.mp3">音声ファイルを開く</a></audio><p class="rd-sp" hidden>再生の速さ<button type="button" data-r="1" aria-pressed="true">1倍</button><button type="button" data-r="1.25" aria-pressed="false">1.25倍</button><button type="button" data-r="1.5" aria-pressed="false">1.5倍</button></p></div>
+    <h3>目次</h3>
+    <p class="rd-note" hidden>時間を押すと、そこから再生します。</p>
     <ol class="rd-toc">
       <li><button type="button" data-t="0"><time>0:00</time><span>はじめに。このラジオについて</span></button></li>
       <li><button type="button" data-t="86"><time>1:26</time><span>生成AIで、受験はどう変わったか</span></button></li>
@@ -142,12 +196,12 @@
       <li><b>昔は？</b><span>昔の若者は、本当にそんなに読んでいたのか。</span></li>
       <li><b>ほかの国だと？</b><span>日本だけの話なのか、世界で起きていることなのか。</span></li>
     </ol>
+    </section>
 
-    <h2>Spotifyで聴く</h2>
-    <p>番組をフォローしておくと、次の回が出たときに気づけます。</p>
-    <div class="rd-pl"><iframe src="https://open.spotify.com/embed/episode/44y5qvyNuJyGP9x4FcJwiE?utm_source=generator" title="第1回 問いの立て方、自分の頭で考えるってどういうこと？（Spotifyの再生プレーヤー）" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-    <p class="rd-go"><a href="https://open.spotify.com/show/7mJgOc41OnNpFdNRVNc5bj" target="_blank" rel="noopener">Spotifyで開く</a></p>
-
+    <h2>YouTubeで見る・Spotifyで聴く</h2>
+    <p>登録やフォローをしておくと、次の回が出たときに気づけます。</p>
+    <div class="rd-ch"><a href="https://www.youtube.com/@sougougataao" target="_blank" rel="noopener"><b>YouTube</b><span>紙芝居つきの動画と、1分で分かるショート</span></a><a href="https://open.spotify.com/show/7mJgOc41OnNpFdNRVNc5bj" target="_blank" rel="noopener"><b>Spotify</b><span>通学中に、音声だけで</span></a></div>
+    <div class="rd-pl"><iframe src="https://open.spotify.com/embed/show/7mJgOc41OnNpFdNRVNc5bj?utm_source=generator" title="総合型選抜9年選手ラジオ（Spotifyの再生プレーヤー）" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
 
     <h2>もっと読む・相談する</h2>
     <p>6つの質問の使い方と、高1・高2向けの全4回の授業の中身は、記事「<a href="/column/toi">答えが安くなった時代、問いを立てる人が受かる。</a>」で公開しています。</p>
@@ -160,16 +214,21 @@
 <footer><div class="wrap"><a class="logo" href="/">年内入試攻略まるごとゼミ<small>総合型選抜9年選手運営</small></a></div><nav class="sitelinks" aria-label="サイト内リンク"><a href="/">トップ</a><a href="/shiru">はじめて</a><a href="/erabu">学部選び</a><a href="/kaku">攻略</a><a href="/fukameru">教養の扉</a><a href="/tokuten">無料特典・相談</a></nav><div class="nzf"><small>© 2026 年内入試攻略まるごとゼミ</small><a href="/about">運営者情報</a><a href="/privacy">プライバシーポリシー</a><a href="https://lin.ee/QtevyPN" target="_blank" rel="noopener">お問い合わせ</a></div></footer>
 <script>
 (function(){
-  var a=document.getElementById('rdau'),b=[].slice.call(document.querySelectorAll('.rd-toc button')),r=[].slice.call(document.querySelectorAll('#rdsp button'));
-  document.getElementById('rdsp').hidden=document.getElementById('rdnote').hidden=false;
-  function go(t){function f(){a.currentTime=t;a.play();}if(a.readyState>0)f();else{a.addEventListener('loadedmetadata',f,{once:true});a.preload='metadata';a.load();}}
-  b.forEach(function(x){x.onclick=function(){go(+x.dataset.t);};});
-  r.forEach(function(x){x.onclick=function(){a.defaultPlaybackRate=a.playbackRate=+x.dataset.r;r.forEach(function(y){y.setAttribute('aria-pressed',y===x);});};});
-  a.addEventListener('timeupdate',function(){var c=null;b.forEach(function(x){if(a.currentTime>=+x.dataset.t-.3)c=x;});b.forEach(function(x){if(x===c)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current');});});
+  var all=[];
+  [].slice.call(document.querySelectorAll('.rd-e')).forEach(function(e){
+    var a=e.querySelector('audio'),b=[].slice.call(e.querySelectorAll('.rd-toc button')),r=[].slice.call(e.querySelectorAll('.rd-sp button'));
+    all.push(a);
+    e.querySelector('.rd-sp').hidden=e.querySelector('.rd-note').hidden=false;
+    function go(t){function f(){a.currentTime=t;a.play();}if(a.readyState>0)f();else{a.addEventListener('loadedmetadata',f,{once:true});a.preload='metadata';a.load();}}
+    b.forEach(function(x){x.onclick=function(){go(+x.dataset.t);};});
+    r.forEach(function(x){x.onclick=function(){a.defaultPlaybackRate=a.playbackRate=+x.dataset.r;r.forEach(function(y){y.setAttribute('aria-pressed',y===x);});};});
+    a.addEventListener('play',function(){all.forEach(function(o){if(o!==a)o.pause();});});
+    a.addEventListener('timeupdate',function(){var c=null;b.forEach(function(x){if(a.currentTime>=+x.dataset.t-.3)c=x;});b.forEach(function(x){if(x===c)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current');});});
+  });
 })();
 </script>
 <script src="/script.js?v=4"></script>
 <script src="/t.js?v=app4" defer></script>
-<script src="/tabbar.js?v=9kk23rd" defer></script>
+<script src="/tabbar.js?v=9kk24qa" defer></script>
 </body>
 </html>

@@ -435,3 +435,10 @@ Yawaragi方式 | 専
 @sus-suisen 専
 @chitose-sougou 専
 @nagaoka-id-sougou 専
+@ishikawa-pu-suisen 専
+@komatsu-u-suisen 専
+@kushiro-pu-suisen 専
+@nayoro-sougou 専
+@scu-sougou 専
+@sanjo-u-sougou 専
+総合型選抜 | ？ | 入学手続を終えると、ほかの国公立大学の一般選抜では合格者になれません

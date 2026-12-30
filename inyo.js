@@ -9,7 +9,7 @@
   var MIN = '"Shippori Mincho","Hiragino Mincho ProN",serif', JP = '"Noto Sans JP","Hiragino Sans",sans-serif', SITE = '年内入試攻略まるごとゼミ', HOST = 'https://nennainyushi.com';
   var MAX = 16, PATH = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
   // 画像の頭の色（そのページの表紙絵に合わせる）
-  var COLOR = { '/nanido': ['#d8345f', '#f08a2c', '#8a2fc4', '#c22f6d'], '/bairitsu': ['#157a86', '#3aa57f', '#2f4fc9', '#23906f'], '/jittai': ['#e0453f', '#e8982c', '#7a35c9', '#d8345f'] };
+  var COLOR = { '/nanido': ['#d8345f', '#f08a2c', '#8a2fc4', '#c22f6d'], '/bairitsu': ['#157a86', '#3aa57f', '#2f4fc9', '#23906f'], '/jittai': ['#e0453f', '#e8982c', '#7a35c9', '#d8345f'], '/anaba': ['#14907d', '#4f6bff', '#2f7fd8', '#23906f'] };
   var BLUE = ['#5138c4', '#c4507a', '#2f7fd8', '#8a4bd0'];
   // [ボタンの名前, 大学, そろっていない大学を知らせるか]
   var GROUPS = [

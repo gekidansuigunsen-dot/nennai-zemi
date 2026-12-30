@@ -6,14 +6,14 @@
   // 期間限定（2027年3月1日まで）：今年度の受験生への授業の案内。外すときはこの1行を消す
   var kk = document.createElement('script'); kk.src = '/kk.js?v=3'; document.head.appendChild(kk);
   // 出願間近の追尾バナー（慶應通信・社会人入試・締切40日以内の大学別ページ）。外すときはこの1行を消す
-  var hb = document.createElement('script'); hb.src = '/hot.js?v=8'; document.head.appendChild(hb);
+  var hb = document.createElement('script'); hb.src = '/hot.js?v=18'; document.head.appendChild(hb);
   // 読む人のための6つの動き（章のしおり・読み終わりの次の記事・要点5枚・表紙が広がる）。トップは index.html から読む
   var nx = document.createElement('script'); nx.src = '/nzx.js?v=x3'; nx.async = true; document.head.appendChild(nx);
   if (document.querySelector('.tabbar')) return;
   var p = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
   // 受験生の5つの段階（知る・選ぶ・書く・話す・深める・もらう・相談する）。トップの下タブ・メニュー・フッターと同じ順・同じ名前
   var cur = (p.indexOf('/gakubu/') === 0 || p === '/shindan' || p.indexOf('/kekka/') === 0 || p.indexOf('/daigaku/') === 0 || p === '/sfc') ? 'gakubu'
-    : (p.indexOf('/kw/') === 0 || p.indexOf('/column/') === 0) ? 'fukameru'
+    : (p.indexOf('/kw/') === 0 || p.indexOf('/column/') === 0 || p === '/radio') ? 'fukameru'
     : (p.indexOf('/gokui/') === 0 || p.indexOf('/giho/') === 0) ? 'kaku'
     : (p === '/tebiki' || p.indexOf('/hondana') === 0 || p === '/soudan') ? 'tokuten'
     : (p === '/about' || p === '/privacy') ? '' : 'shiru';

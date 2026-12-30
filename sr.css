@@ -1,0 +1,33 @@
+/* 小論文の読みもの（hub/build-sr.js が作る4ページ）。daigaku.css に足して使う */
+@media(max-width:640px){table.stk tbody th{max-width:none}table.stk td:only-of-type{display:block}table.stk td:only-of-type::before{display:none}
+table.mn{font-size:.86rem}table.mn th,table.mn td{padding:9px 6px;line-height:1.65}table.mn th:first-child{padding-left:0;min-width:6.4em}table.mn td{min-width:0}}
+table.mn tbody th{font-weight:700}
+/* 字数の配分の帯 */
+.sr-bar{margin-top:20px;--a:#ffd36b;--b:#cfe0ff;--c:#ffb9cd}
+.sr-bar .hd{display:flex;align-items:center;gap:6px;margin:0;font-size:.82rem}
+.sr-bar .hd i{width:14px;height:14px;border-radius:4px}.sr-bar .hd i+i,.sr-bar .hd i:not(:first-child){margin-left:12px}
+.sr-bar .a{background:var(--a)}.sr-bar .b{background:var(--b)}.sr-bar .c{background:var(--c)}
+.sr-bar .r{display:grid;grid-template-columns:4.1em 1fr;align-items:center;gap:8px;margin-top:10px}
+.sr-bar .r b{font-family:var(--min);font-weight:700;font-size:1.05rem;white-space:nowrap}.sr-bar .r small{font-size:.72rem;font-weight:500}
+.sr-bar .r p{display:flex;margin:0;height:38px;border-radius:10px;overflow:hidden}
+.sr-bar .r i{display:flex;align-items:center;justify-content:center;min-width:0;font-style:normal;font-size:.76rem;font-weight:700;font-variant-numeric:tabular-nums}
+/* 例文。左に段落の役目の色、下に注 */
+.sr-ex{margin-top:20px;border-top:1px solid var(--ink)}
+.sr-ex .p{position:relative;padding:18px 0 20px 18px;border-bottom:1px solid var(--line);--k:#cfe0ff}
+.sr-ex .p::before{content:"";position:absolute;left:0;top:20px;bottom:22px;width:6px;border-radius:3px;background:var(--k)}
+.sr-ex .p0{--k:#ffd36b}.sr-ex .p4,.sr-ex.k .p3{--k:#ffb9cd}.sr-ex .p3{--k:#a9e6d3}
+.ch .sr-ex h3{margin:0;padding:0;border:0;font-size:1rem}.sr-ex h3 small{margin-left:.8em;font-family:"Noto Sans JP",sans-serif;font-size:.76rem;font-weight:500;color:var(--sub)}
+.sr-ex blockquote{margin:8px 0 0;font-family:var(--min);font-size:1.02rem;line-height:2.05}
+.ch .sr-ex .n{margin-top:10px;font-size:.86rem;line-height:1.8;color:var(--sub)}
+@media(min-width:760px){.sr-ex .p{display:grid;grid-template-columns:1fr 13em;column-gap:28px}.sr-ex .p h3{grid-column:1/-1}.ch .sr-ex .n{margin-top:12px}}
+/* 練習問題 */
+.sr-od{margin-top:18px;border-top:1px solid var(--ink)}
+.sr-od details{border-bottom:1px solid var(--line)}
+.sr-od summary{display:flex;gap:14px;padding:14px 0;cursor:pointer;list-style:none;font-family:var(--min);font-weight:700;line-height:1.7}
+.sr-od summary::-webkit-details-marker{display:none}
+.sr-od summary i{flex:none;width:1.4em;font-style:normal;font-size:1.3rem;line-height:1.3;color:var(--sub)}
+.sr-od summary small{display:block;margin-top:2px;font-family:"Noto Sans JP",sans-serif;font-size:.78rem;font-weight:500;color:var(--sub)}
+.sr-od summary small::after{content:"　手がかりを見る";text-decoration:underline}
+.sr-od [open] summary small::after{content:"　閉じる"}
+.sr-od ul{margin:0 0 16px 2.2em;font-size:.92rem;line-height:1.9}
+.ch .sr-od .q{margin:0 0 12px 2.2em;font-size:.92rem;line-height:1.95}

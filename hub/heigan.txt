@@ -442,3 +442,9 @@ Yawaragi方式 | 専
 @scu-sougou 専
 @sanjo-u-sougou 専
 総合型選抜 | ？ | 入学手続を終えると、ほかの国公立大学の一般選抜では合格者になれません
+@narapu-sougou 専
+@at-hyogo-sougou 専
+総合型選抜 | ？ | 要項に専願の条件は書かれていません。出願の前に大学へ確かめてください
+@tsuruga-nu-suisen 専
+@chiba-hoidai-suisen 専
+@auhw-suisen 専

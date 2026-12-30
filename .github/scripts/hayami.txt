@@ -276,3 +276,8 @@ kushiro-pu-suisen|1.0|2026|推薦の全体
 nayoro-sougou|2.0|2026|看護学科 推薦|1.1|社会福祉学科 総合型
 scu-sougou|6.0|2026|デザイン 総合型|2.9|看護学部 推薦
 sanjo-u-sougou|1.2|2027|総合型|1.8|推薦の全体
+narapu-sougou|4.8|2026|学校推薦型
+at-hyogo-sougou|3.1|2027|総合型
+tsuruga-nu-suisen|1.0|2026|推薦の全体
+chiba-hoidai-suisen|2.1|2027|推薦の全体|2.4|看護学科 推薦
+auhw-suisen|1.6|2027|推薦の全体|1.4|看護学科 推薦

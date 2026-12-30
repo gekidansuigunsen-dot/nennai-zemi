@@ -429,3 +429,9 @@ Yawaragi方式 | 専
 @pu-toyama-suisen 専
 @onomichi-suisen 専
 @fcu-sougou 専
+@kankyo-u-sougou 専
+@socu-sougou 専
+@shunan-u-sougou 専
+@sus-suisen 専
+@chitose-sougou 専
+@nagaoka-id-sougou 専

@@ -260,3 +260,7 @@ fun-sougou|2.0|2026|総合型|1.3|推薦の全体
 fukuchiyama-sougou|5.2|2026|総合型の全体|1.5|推薦の全体
 yamaguchi-pu-sougou|5.2|2027|総合型の全体|1.7|推薦の全体
 u-shimane-sougou|1.4|2027|総合型 浜田の4コース|4.4|総合型 出雲の2学科
+akita-pu-sougou|1.2|2026|総合型の全体|1.1|推薦Ⅰ・Ⅱの全体
+pu-toyama-suisen|1.8|2027|推薦の全体|3.0|医薬品工学科
+onomichi-suisen|2.4|2026|推薦の全体|5.6|美術学科
+fcu-sougou|5.2|2026|推薦の全体|6.2|都市経営学部

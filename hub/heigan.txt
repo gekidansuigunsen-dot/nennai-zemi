@@ -425,3 +425,7 @@ Yawaragi方式 | 専
 @fukuchiyama-sougou 専
 @yamaguchi-pu-sougou 専
 @u-shimane-sougou 専 | 浜田の総合型で不合格だった人は、同じ年の推薦にも出願できます
+@akita-pu-sougou 専
+@pu-toyama-suisen 専
+@onomichi-suisen 専
+@fcu-sougou 専

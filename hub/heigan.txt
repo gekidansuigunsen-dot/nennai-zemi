@@ -414,3 +414,14 @@ Yawaragi方式 | 専
 @gpwu-sougou 専
 総合型選抜 | ？ | 入学手続を終えると、ほかの国公立大学の一般選抜では合格者になれません
 @maebashi-sougou 専 | 総合型と公募型は両方に出せます
+@shimonoseki-suisen 専
+@u-kochi-suisen 専
+@meio-sougou 専 | 総合型で不合格だった人は、同じ年の推薦にも出願できます
+@unii-suisen 専
+@sun-suisen 専
+@pu-kumamoto-suisen 専
+@u-nagano-sougou 専
+@fun-sougou 専
+@fukuchiyama-sougou 専
+@yamaguchi-pu-sougou 専
+@u-shimane-sougou 専 | 浜田の総合型で不合格だった人は、同じ年の推薦にも出願できます

@@ -24,15 +24,15 @@ VERS = {
     '/daigaku/dgp.js': 'g1',
     '/daigaku/fav.js': 'fv6',
     '/daigaku/mine.js': 'm2',
-    '/daigaku/nd.js': 'n5',
-    '/tabbar.js': '9kk15ng',
+    '/daigaku/nd.js': 'n6',
+    '/tabbar.js': '9kk26qc',
     '/t.js': 'app4',
     '/cn.js': '3',
     '/nzh.css': '6',
     '/kw/colink.js': '9',
     '/inyo.js': 'i1',
-    '/next.js': 'c100toi',
-    '/kw/cols.js': '60toi',
+    '/next.js': 'c101sr',
+    '/kw/cols.js': '61sr',
 }
 SKIP_DIRS = ('wordpress/', '.github/', 'lab/', 'node_modules/')
 

@@ -61,7 +61,7 @@ Whyを3回くりかえして｜/column/gutai-chusho｜「なぜ？」で上が�
 @/giho/logic
 「なぜ？」と「だから？」｜/column/gutai-chusho｜上下の往復だけを、集中して練習する
 漏れなく、ダブりなく分け｜/giho/gd｜分ける技術は、討論で話を整理するときにも効く
-書いてから、段落の頭だけ｜/shoronbun-kakomon｜書いて試すなら、実際に出た小論文の問題で
+書いてから、段落の頭だけ｜/shoronbun｜段落の組み立てを、800字の例文で見る
 体験：飛躍している区間を｜/column/doubutsu｜「苦しむなら食べてはいけない」に飛躍はあるか
 
 @/giho/presentation
@@ -277,10 +277,31 @@ CDはグッズとして売り、｜/gakubu/keiei｜売り方を学びたいな�
 世界は、ルールで止めはじ｜/column/libertarian｜ルールで止められたくない、つくった側の思想
 今夜、ひとつだけ変える｜/giho/benkyo｜空いた時間で、効果のある勉強をする
 
+@/keio-tsushin/bungaku
+大きな関心を、論文の大き｜/giho/syllabus｜分野が決まらないときは、授業の計画をのぞいてみる
+書評の本は、作品より「論｜/giho/dokusho｜学術書を、最後まで読むための方法
+
+@/keio-tsushin/gakuhi
+総額は、年数で決まる。｜/keio-tsushin/nanido｜何年で卒業できるか。難しさを公式の人数で見る
+見落としやすい、学費の外｜/keio-tsushin/schooling｜通う日数がわかると、交通費と宿泊費も出せる
+使える制度と、使えない制｜/keio-tsushin/gakushi｜大学を出た人は、必要な単位も学費も少なくなる
+
+@/keio-tsushin/gakureki
+学部と類で、学位の名前が｜/keio-tsushin/nanido｜同じ学位だから、卒業も簡単ではない
+同じところと、ちがうとこ｜/shakaijin｜通学にこだわるなら、社会人入試という道もある
+
 @/keio-tsushin/gakushi
 4年制大学を出た人は、学｜/shakaijin｜昼や夜間の大学も、社会人入試で受けられる
 残りは、84単位。｜/hennyu｜途中の学年から入る、編入という道もある
 大卒の人は、「なぜもう一｜/shakaijin-shibou｜大人の志望理由書は、経歴ではなく問いから書く
+
+@/keio-tsushin/hougaku
+要項に書かれた、3つの評｜/giho/syllabus｜勉学計画は、科目の名前まで調べると具体的になる
+判例集でも、参考書でもな｜/giho/dokusho｜学術書を、最後まで読むための方法
+
+@/keio-tsushin/keizai
+仕事の疑問を、学問の問い｜/gakubu/keizai｜経済学部は、何を学ぶところか
+経済学部こそ、ビジネス書｜/giho/fukugan｜著者をすぐに信じない。論評の書き方につながる
 
 @/keio-tsushin/nanido
 合格率は、大学が出してい｜/keio-tsushin/ochiru｜合格率が非公表でも、落ちる書き方は見えている
@@ -291,6 +312,10 @@ CDはグッズとして売り、｜/gakubu/keiei｜売り方を学びたいな�
 落ちやすい、5つの書き方｜/column/ai｜AIに書かせた文章は、なぜ見抜かれるのか
 読んでもらう前に、外れる｜/keio-tsushin/gakushi｜大学を出た人は、入り方を間違えていないか
 落ちても、半年後にまた出｜/shakaijin-kokkoritsu｜待っている間に、国公立の社会人入試も見ておく
+
+@/keio-tsushin/schooling
+スクーリングなしでは、卒｜/shakaijin｜通信のほかに、夜間に通える大学もある
+働く人の計画は、1年の山｜/giho/benkyo｜仕事のあとに学ぶ人ほど、効く方法で勉強する
 
 @/keio-tsushin/shibou
 720字の中心は、「何を｜/giho/syllabus｜「何を学ぶか」は、授業の計画から具体的にする
@@ -472,7 +497,7 @@ CEFRと、検定の対応表｜/joken/eiken-2kyu｜英検2級で出せる大学�
 指定校推薦との、違いは？｜/q/shiteiko-ochiru｜指定校推薦なら、落ちないのか
 何で選ぶ？併願できる？｜/heigan-plan｜公募推薦を入れた、併願の組み方
 公募推薦の、倍率は？｜/kokuritsu-suisen-bairitsu｜国公立の推薦の倍率は、こちら
-合格最低点は、何割？｜/shoronbun-kakomon｜小論文がある推薦なら、過去問から
+合格最低点は、何割？｜/shoronbun｜小論文がある推薦なら、書き方から
 
 @/kyotsu-suisen
 国公立14大学の、一覧。｜/joken/kyotsu-nashi｜「なし」で受けられる国公立の一覧
@@ -533,7 +558,7 @@ CEFRと、検定の対応表｜/joken/eiken-2kyu｜英検2級で出せる大学�
 昼の学部は、看護が目立つ｜/gakubu/kango｜看護学部で学ぶことを、先に知る
 夜間主コースは、募集が多｜/hennyu｜編入で国立大学に入る道もある
 パートも家事も、職歴にな｜/shakaijin-shibou｜仕事や家事の経験を、志望理由にする
-小論文と面接。英語が出る｜/shoronbun-kakomon｜小論文は、分野ごとの過去問で慣れる
+小論文と面接。英語が出る｜/shoronbun｜小論文は、書き方の型から始める
 
 @/shakaijin-mensetsu
 静岡大学は、聞いた内容を｜/giho/kincho｜久しぶりの面接で、緊張しすぎないために
@@ -565,6 +590,34 @@ CEFRと、検定の対応表｜/joken/eiken-2kyu｜英検2級で出せる大学�
 試験当日は、どう動く？｜/giho/kincho｜当日の緊張は、準備できる
 合格したあとは、何をする｜/happyo｜発表はいつ？ 大学ごとの日付
 
+@/shoronbun
+大学は、どこに点をつけて｜/shoronbun-kakomon｜実際の問題で、字数と問われ方を見る
+書く前の15分で、答案の｜/shoronbun-odai｜お題を1つ引いて、15分のメモを試す
+本論は、理由と例と「そう｜/giho/logic｜理由と結論が、ほんとうにつながっているか
+800字の例文を、段落ご｜/shoronbun-genkou｜自分の答案を、マス目に並べて確かめる
+対策は、いつから始めるか｜/giho/dokusho｜書く材料は、本からも増やせる
+
+@/shoronbun-genkou
+かぎかっこと句読点が、行｜/shoronbun｜決まりの次は、段落の組み立てを
+字数は、何割まで書けばい｜/shoronbun-kakomon｜志望する学部では、何字の問題が出ている？
+話し言葉を、書き言葉に直｜/giho/logic｜「だから」の前とあとは、つながっているか
+印刷できる原稿用紙。40｜/shoronbun-odai｜印刷したら、お題を1つ引いて書く
+
+@/shoronbun-kango
+過去問に出たテーマは、5｜/jiji/jinko｜患者が増えて働く人が減る、人口の数字
+「寄り添う」を、行動に直｜/gakubu/kango｜看護の言葉を、5つの道具で知っておく
+400字の例文を、段落ご｜/shoronbun｜800字になったら、どう組み立てる？
+練習問題、10題。｜/shoronbun-genkou｜書いた答案を、マス目に並べて確かめる
+準備は、志望校の過去問か｜/joken/gakubu-kango｜看護の35大学を、評定と併願でしぼる
+
+@/keio-shoronbun
+時間と配点と日程を、学部｜/shoronbun｜組み立てに不安があれば、先に書き方を
+法学部。条件から外れない｜/giho/logic｜対立する2つの意見を、筋道で整理する
+SFC。自分の問題を立て｜/daigaku/keio-sfc｜同じSFCを、AO入試で受けるなら
+経済学部は、2027年度｜/shoronbun-kakomon#s-kei｜経済・商の小論文を、ほかの大学でも見る
+大学が公開している、公式｜/shoronbun-genkou｜解いたら、答案をマス目に並べて確かめる
+年内入試で受けるなら、書｜/daigaku/keio-sougou｜慶應の総合型を、学部ごとに見る
+
 @/sogo
 書類と面接に、時間をかけ｜/admission-policy｜「求める学生像」とは、何のこと？
 推薦は、学校が送り出す。｜/shiteiko｜推薦の中の、指定校と公募のちがい
@@ -584,7 +637,7 @@ CEFRと、検定の対応表｜/joken/eiken-2kyu｜英検2級で出せる大学�
 国公立の推薦は、共通テス｜/kyotsu-suisen｜共通テストが要る推薦と、要らない推薦
 校内で選ばれて、大学で選｜/q/shiteiko-ochiru｜校内で選ばれれば、もう安心？
 メリットと、デメリット。｜/merit-demerit｜総合型選抜のほうの、メリットとデメリット
-何を、準備するか。｜/shoronbun-kakomon｜推薦で多い小論文を、過去問で見る
+何を、準備するか。｜/shoronbun｜推薦で多い小論文の、組み立てと例文
 
 @/toyo-2028
 大学は何を発表した？｜/henko-2028｜ほかの大学では、何が変わる？

@@ -796,3 +796,15 @@ html.mnu-lock,html.mnu-lock body{overflow:hidden}
 @media (min-width:1024px) and (max-width:1199px){
 .kn-shelf .js-row .js-c:nth-child(n+4):not(.js-more){display:block}
 }
+
+/* トップ：ラジオのお知らせ（/radio） */
+.hm-rd{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:center;padding:20px;color:var(--ink);text-decoration:none}
+.hm-rd img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 6px 18px -6px rgba(20,40,110,.4)}
+.hm-rd span{min-width:0;font-family:var(--f-min)}
+.hm-rd small,.hm-rd b,.hm-rd em{display:block;font-style:normal}
+.hm-rd small{font-size:.72rem;letter-spacing:.08em;color:#3c4350}
+.hm-rd b{margin:3px 0 6px;font-size:1.12rem;font-weight:600;letter-spacing:.06em;line-height:1.55}
+.hm-rd b i{font-style:normal;display:inline-block;background:linear-gradient(transparent 62%,#fbe46d 62%)}
+.hm-rd em{font-size:.78rem;line-height:1.75;color:#3c4350}
+.hm-rd u{display:inline-block;margin-top:8px;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-underline-offset:5px;text-decoration-thickness:1px}
+@media (min-width:900px){.hm-rd{grid-template-columns:190px minmax(0,1fr);gap:clamp(28px,3.4vw,52px);padding:32px clamp(32px,3.8vw,60px)}.hm-rd small{font-size:.86rem}.hm-rd b{font-size:1.9rem;margin:6px 0 10px}.hm-rd em{font-size:.95rem}.hm-rd u{font-size:.95rem;margin-top:14px}}

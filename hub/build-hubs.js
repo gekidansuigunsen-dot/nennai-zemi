@@ -914,8 +914,9 @@ const TBL = (cols, rows) => `<div class="tw"><table class="stk"><thead><tr>${col
 ${rows.map(([s, n, ...c]) => `<tr><th>${s ? `<a href="/daigaku/${s}">${n}</a>` : n}</th>${c.map((v, i) => v ? `<td data-l="${cols[i + 1]}">${v}</td>` : '<td data-l=""></td>').join('')}</tr>`).join('\n')}
 </tbody></table></div>`;
 // 「この表を引用する」（/inyo.js）をつける表：題名と、画像の下に添える注意
-const IQJS = '<script src="/inyo.js?v=i1" defer></script>';
+const IQJS = '<script src="/inyo.js?v=i2" defer></script>';
 const IQ = (table, title, note = '') => table.replace('<div class="tw">', `<div class="tw" data-iq="${title}"${note ? ` data-iqn="${note}"` : ''}>`);
+const RANKP = url => url === '/nanido' || url === '/anaba';   // 順位を要点・目次より先に出すページ
 const PAGE4 = ({ url, H, card, desc, kicker, sub, theme, colors, crumb, lead, sum, toc, body, FAQ, gift, src, about, note, date = '2026-12-11', parent = ['総合型選抜とは', '/sogo'], og, yr = '2027年度入試の公式の要項で確認（2026年12月）', mext = true, hero, flow = '', mod = date, noindex }) => {
   flow = flow || FLOW.flow(url);   // 悩みごとの棚（hub/flow.js）
   const OG = og || '/og/share/' + url.slice(1) + '.jpg';
@@ -940,11 +941,11 @@ ${hero || `<section class="st" aria-labelledby="h">
 
 ${LC_LINE}
 
-${url === '/nanido' ? flow : ''}<section class="sum" aria-labelledby="sum-h"><h2 id="sum-h">3分でわかる要点</h2><ol>
+${RANKP(url) ? flow : ''}<section class="sum" aria-labelledby="sum-h"><h2 id="sum-h">3分でわかる要点</h2><ol>
 ${sum.map(x => `<li>${x}</li>`).join('\n')}
 </ol></section>
 
-${url === '/nanido' ? '' : flow}<nav class="toc" aria-label="目次"><p class="kk">目次</p><ol>
+${RANKP(url) ? '' : flow}<nav class="toc" aria-label="目次"><p class="kk">目次</p><ol>
 ${toc.map(([id, t], i) => `<li><a href="#${id}"><i>${id === 'faq' ? 'Q' : String(i + 1).padStart(2, '0')}</i><span>${t}</span></a></li>`).join('\n')}
 </ol></nav>`}
 
@@ -4935,7 +4936,7 @@ ${R.map(row).join('\n')}
 <button type="button" class="iq-b" id="niq">この順位表を引用する</button>
 <script>window.NZ_NU=${JSON.stringify(NU)}</script>
 <script src="/share-card.js?v=s1" defer></script>
-<script src="/inyo.js?v=i1" defer></script>
+<script src="/inyo.js?v=i2" defer></script>
 <script src="/daigaku/nanido.js?v=n9" defer></script>
 </section>`;
   PAGE4({ url: '/nanido', H: `総合型選抜・推薦の難易度ランキング｜倍率・出願条件・選考で${J.univ}大学${J.n}入試を点数に`, card: '総合型選抜・推薦の難易度ランキング', crumb: '難易度ランキング',
@@ -4993,6 +4994,140 @@ ${SHELF('あわせて読む', ['/bairitsu', '/ukariyasui', '/jittai', '/hyotei-n
     src: [], note: '' });
   out['nanido.html'] = out['nanido.html'].replace('<section class="flow"', () => RANK + '\n\n<section class="flow"');
   out['nanido.html'] = out['nanido.html'].replace(/<section class="srcs"[\s\S]*?<\/section>/, SRCS([], 'それぞれの大学の募集要項・入試結果へのリンクは、大学別ページのいちばん下にあります。人数は大学が公表したもので、倍率と点数はこのサイトが計算しました（2026年12月時点）。出願の前には、必ずその年度の募集要項を確認してください。'));
+  /* ---- 穴場ランキング（2026-12-31）： /anaba ----
+     難易度ランキングのうち、学力帯が15点以上（難関・有名大）で、倍率が2.0倍以下（小数第2位を四捨五入）の入試だけ。
+     穴場点 = 倍率・出願条件・選考の点（満点75）を100点満点に直して、裏返したもの。学力帯は足さない。手で順位は動かさない。
+     nanido.txt を変えて対象が変わったら、下の WHO に1行足す（無いと止まる）。並べ替えは daigaku/anaba.js */
+  {
+    const WHO = {
+      '関西学院大学|文学部 探究評価型': ['探究の成果を、発表したことがある人', '「探究を発表した実績」がないと出せません。ここで人がしぼられます。募集は10名ですが、2026年度は15人が合格しました。第一志望で、合格したら入学する人だけの入試です。'],
+      '立命館大学|文学部 国際方式': ['英検2級くらいの英語か、ほかの外国語の資格がある人', '学域で差があります。国際文化学域は45人中35人が合格、東アジア研究学域は33人中10人でした。求められる資格も学域ごとにちがいます。'],
+      '筑波大学|知識情報・図書館学類': ['評定4.0以上で、情報や本のしくみに関心がある人', '情報と図書館を一緒に学ぶ学類です。1つの高校から出せる人数に上限はありません。募集は2026年度の40名から、2027年度は32名に減りました。'],
+      '立命館大学|理工学部 理工セミナー方式': ['数学・理科・英語の評定が3.0以上で、理系の講義が好きな人', 'セミナーを受けて、その内容の筆記で選ばれます。決まった科目を履修していることも条件です。1つの学科の募集は数名ずつです。'],
+      '立命館大学|文学部 人文学プロポーズ方式': ['評定や英検に自信はないが、調べてきたテーマがある人', '出願の条件が軽いかわりに、自分のテーマの発表が中心です。学域で差が大きく、言語コミュニケーション学域は15人中3人の合格でした。'],
+      '名古屋大学|医学部 保健学科': ['共通テストの勉強を続けながら、看護や医療の専門職をめざす人', '共通テストが6教科8科目あります。出せるのは、専攻ごとに1校2人までです。看護・放射線・検査・理学療法・作業療法の5専攻の合計の数字です。'],
+      '横浜国立大学|理工学部 化学・生命系学科': ['評定4.0以上で、共通テストも受ける化学・生物好きの人', '推薦ですが、共通テストの指定科目を全部受ける必要があります。理科を2科目以上履修していることも条件です。'],
+      '筑波大学|体育専門学群': ['全国大会に出るレベルの競技成績がある人', '出せる人がそもそも少ない入試です。全国大会16位以内などが目安で、小論文・面接に実技もあります。1校4人までです。'],
+      '筑波大学|日本語・日本文化学類': ['評定4.3以上で、日本語や日本文化を外から見てみたい人', '募集は14名です。評定の条件を満たす人だけの中での倍率なので、数字ほどやさしくはありません。'],
+      '同志社大学|法学部 法律学科 自己推薦': ['評定4.0以上と英検準1級の、両方を持っている人', '19入試の中でいちばん低い倍率です。ただし条件がそろう人が少ないだけで、出願のしやすさでは下のほうです。英検のほかにTOEIC 700やIELTS 6.0なども使えます。'],
+      '筑波大学|障害科学類': ['評定4.3以上で、特別支援教育や福祉を学びたい人', '募集は11名です。小論文に英文を読む問題があります。人数が少ないので、倍率は年で動きます。'],
+      '同志社大学|法学部 政治学科 自己推薦': ['評定4.0以上と英検準1級で、政治を学びたい人', '条件は法律学科と同じです。2027年度の募集は5名と少なく、志願者が数人増えるだけで倍率が変わります。'],
+      '九州大学|共創学部': ['高校で1人だけの推薦枠を取れて、発表が得意な人', '1つの高校から1人しか出せません。校内で選ばれることが、最初の関門です。共通テストもあります。'],
+      '横浜国立大学|理工学部 電子情報システムEP': ['評定4.0以上で、数学Ⅲと理科2科目を履修している人', '1校4人までです。女子枠は共通テストのかわりに口頭試問があります。'],
+      '一橋大学|法学部': ['英検1級やIELTS 6.5などを、もう持っている人', '資格がないと出願できません。志願は年に10〜17人です。共通テストと90分の小論文もあり、受かったあとではなく出す前がいちばん難しい入試です。'],
+      '一橋大学|経済学部': ['英検1級くらいの英語か、数学オリンピックなどの成績がある人', '法学部と同じく、資格で人がしぼられます。小論文は750点中300点と、いちばん重い科目です。'],
+      '東京大学|法学部': ['学年の上位約5%で、共通テスト8割をめざせる人', '志願は20人だけでした。出すまでの条件も、共通テストと討論も重く、穴場点では下のほうです。'],
+      '東京外国語大学|国際社会学部': ['評定4.3以上と英検準1級くらいで、本を読んで書くのが好きな人', '小論文は、大学が指定した本について書きます。地域ごとの募集で、倍率も地域でちがいます。1校2人までです。'],
+      '東京外国語大学|言語文化学部': ['評定4.3以上と英検準1級くらいで、学びたい言語が決まっている人', '入学者は35人で、募集の45人に届いていません。志願者がいなかった言語もあります。1校2人までです。'],
+    };
+    const TXT = Object.fromEntries(fs.readFileSync(path.join(__dirname, 'nanido.txt'), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')).map(l => [l.slice(0, 5).join('|'), l]));
+    const MAX = M.bairitsu + M.joken + M.senko;
+    const POOL = R.filter(r => r.p.gun >= 15);
+    const A = POOL.filter(r => Number(r.r) <= 2).map(r => {
+      const raw = TXT[[r.u, r.n, r.t, r.f, r.s].join('|')], w = WHO[r.u + '|' + r.n];
+      if (!raw || !w) throw new Error('anaba: WHO か nanido.txt に行がない ' + r.u + '|' + r.n);
+      const hy = raw[10], ei = raw[11], sen = raw[13];
+      return { ...r, w, ana: Math.round((1 - (r.p.bairitsu + r.p.joken + r.p.senko) / MAX) * 1000) / 10, L: [M.bairitsu - r.p.bairitsu, M.joken - r.p.joken, M.senko - r.p.senko],
+        no: [parseFloat(hy) < 4 && 'hy', (ei === '0' || /h$/.test(ei)) && 'ei', !/K/.test(sen) && 'kt'].filter(Boolean) };
+    }).sort((x, y) => y.ana - x.ana || x.a / x.b - y.a / y.b);
+    if (A.length !== Object.keys(WHO).length) throw new Error('anaba: 対象の数と WHO の数がちがう');
+    const n = A.length, un = new Set(A.map(r => r.u)).size, one = A[0], low = [...A].sort((x, y) => x.a / x.b - y.a / y.b)[0], lowRk = A.indexOf(low) + 1;
+    const free = A.filter(r => r.no.length === 3), BUNA = A.filter(r => r.f !== '理'), RIA = A.filter(r => r.f !== '文');
+    const q1 = r => pt(Math.round(r * 10) / 10);
+    const arow = (r, i) => `<li class="${i < 3 ? 'top t' + (i + 1) : i < 10 ? 'ten' : ''}" data-t="${r.ana}" data-r="${(r.a / r.b).toFixed(3)}" data-j="${q1(r.L[1])}" data-s="${q1(r.L[2])}" data-f="${{ 文: 'bun', 理: 'ri', 両: 'bun ri' }[r.f]}" data-n="${r.no.join(' ')}"><details><summary><span class="rk"><b>${i + 1}</b>位</span><span class="nm"><small>${r.u}</small><strong>${r.n.split(' ').map(w => `<i>${w}</i>`).join(' ')}</strong><em><span class="ty">${TYPE(r)}</span>倍率${r.r}倍</em></span><span class="pt"><b>${pt(r.ana)}</b>点</span><span class="why">${r.w[0]}</span></summary>
+<div class="dt"><p>${r.w[1]}</p><p class="x2"><b>条件と選考</b>${r.x}</p><dl><div><dt>倍率の低さ</dt><dd>${q1(r.L[0])}<small>/${M.bairitsu}</small></dd></div><div><dt>条件の軽さ</dt><dd>${q1(r.L[1])}<small>/${M.joken}</small></dd></div><div><dt>選考の軽さ</dt><dd>${q1(r.L[2])}<small>/${M.senko}</small></dd></div></dl>
+<p class="s">${r.y}年度${/[〜-]/.test(r.y) ? 'の合計' : ''} ${AB[r.kind][0]}${r.a}人→${AB[r.kind][1]}${r.b}人${r.kind === '入' ? '（大学が合格者数を出していないため、入学者数で計算）' : ''}。難易度ランキングでは${R.length}入試中${r.rank}位</p><a class="go" href="/daigaku/${r.s}">${r.u}のページを見る</a><button type="button" class="nzc-b">この順位を画像にする</button></div></details></li>`;
+    const acss = css.replace('</style>', `.an .why{display:block;grid-column:2/-1;margin-top:6px;font-size:.84rem;line-height:1.7}.an .top .why{font-size:.95rem;font-weight:700}
+.an .dt dl{grid-template-columns:repeat(3,auto)}.an .dt .x2{margin-top:10px;font-size:.84rem;line-height:1.75}.an .dt .x2 b{display:block;font-size:.78rem}
+.an-l{margin:18px 0 0;font-size:.84rem;font-weight:700}.an-l+.ns{margin-top:8px}.an-r{margin:16px 0 0;font-size:.9rem}.an-r:empty{display:none}
+</style>`).replace('.ch#ranking{', '.ch#ranking{');
+    const ANA = `${acss}
+<section class="ch" id="ranking"><h2>難関大なのに、<br>倍率2倍以下の入試は？</h2>
+<p>点が高いほど、倍率が低く、条件と選考も軽い入試です。押すと、なぜ低いのかと点数の内訳が開きます。</p>
+<div class="ns big" id="abunri" role="group" aria-label="文系・理系"><button type="button" data-f="" aria-pressed="true">すべて</button><button type="button" data-f="bun" aria-pressed="false">文系</button><button type="button" data-f="ri" aria-pressed="false">理系</button></div>
+<p class="an-l">持っていない条件でしぼる</p>
+<div class="ns" id="anasi" role="group" aria-label="持っていない条件でしぼる"><button type="button" data-n="hy" aria-pressed="false">評定4.0がなくても</button><button type="button" data-n="ei" aria-pressed="false">英語の資格なしでも</button><button type="button" data-n="kt" aria-pressed="false">共通テストなし</button></div>
+<p class="an-l">並べかえる</p>
+<div class="ns" id="asort" role="group" aria-label="並べ替え"><button type="button" data-o="t" aria-pressed="true">穴場点</button><button type="button" data-o="r" aria-pressed="false">倍率が低い</button><button type="button" data-o="j" aria-pressed="false">条件が軽い</button><button type="button" data-o="s" aria-pressed="false">選考が軽い</button></div>
+<p class="an-r" id="ares" aria-live="polite"></p>
+<ol class="nl an" id="alist">
+${A.map(arow).join('\n')}
+</ol>
+<button type="button" class="iq-b" id="aiq">この順位表を引用する</button>
+<script src="/share-card.js?v=s1" defer></script>
+<script src="/inyo.js?v=i2" defer></script>
+<script src="/daigaku/anaba.js?v=a1" defer></script>
+</section>`;
+    const AFAQ = [
+      ['難関大の総合型選抜・推薦で、いちばんの穴場はどこですか？', `このランキングでは${nm(one)}（${TYPE(one)}）が1位です。2026年度は${one.a}人が志願して${one.b}人が合格し、${one.r}倍でした。ただし、探究を発表した実績が必要で、合格したら入学する人だけが出せます。だれにとっても穴場という意味ではありません。`],
+      ['倍率がいちばん低いのはどこですか？', `順位に入れた${n}入試の中では、${nm(low)}の${low.r}倍（志願${low.a}人→合格${low.b}人）です。評定4.0以上と、英検準1級などの両方が必要なので、穴場点では${lowRk}位です。`],
+      ['倍率が2倍以下なら、受かりやすいのですか？', 'そうとは限りません。倍率が低い入試の多くは、評定・英語の資格・実績・高校の推薦枠などで、出願する前に人がしぼられています。条件を満たす人どうしの2倍なので、準備がなければ落ちます。'],
+      ['評定も英検も自信がなくて出せる入試はありますか？', `評定4.0・英語の資格・共通テストのどれもなくても出せるのは、${free.map(nm).join('、')}の${free.length}つです。そのかわり、探究の発表・セミナーの筆記・競技成績など、別のもので選ばれます。`],
+      ['来年も穴場のままですか？', 'わかりません。倍率は2026年度までの結果で、人数の少ない入試は数人の差で大きく動きます。募集人員や条件が変わる入試もあります。来年受ける人は、出願の前にその年度の募集要項を確かめてください。'],
+    ];
+    const OUTS = [
+      ['doshisha-sougou', '同志社大学', '文学部 英文学科 推薦選抜', '31→28', '1.1倍'],
+      ['ritsumei-ao', '立命館大学', '情報理工学部 ISSE方式', '22→13', '1.7倍'],
+      ['ritsumei-ao', '立命館大学', '国際関係学部 グローバル・スタディーズ専攻', '55→31', '1.8倍'],
+      ['kwansei-tokushoku', '関西学院大学', '文学部 学部特色入試', '42→22', '1.9倍'],
+      ['kwansei-tokushoku', '関西学院大学', '経済学部 学部特色入試', '40→21', '1.9倍'],
+      ['meiji-nou', '明治大学', '農学部 生命科学科 自己推薦', '23→12', '1.9倍'],
+      ['meiji-nou', '明治大学', '農学部 農芸化学科 自己推薦', '24→12', '2.0倍'],
+    ];
+    const LINKS = SHELF('次に読むなら', ['/nanido', '/hyotei-keisan', '/eigo-shikaku', '/ukariyasui', '/kokuritsu-suisen-bairitsu', '/henko-2028']);
+    PAGE4({ url: '/anaba', H: `総合型選抜・推薦の穴場ランキング｜難関・有名大で倍率2倍以下の${n}入試`, card: '総合型選抜・推薦の穴場ランキング', crumb: '穴場ランキング',
+      desc: `難関・有名大の総合型選抜と学校推薦型選抜から、倍率2倍以下の${n}入試を順位に。倍率の低さだけでなく、出願条件と選考の軽さも点数にしました。なぜ倍率が低いのか、どんな人にとっての穴場なのかを、大学が公表した人数と募集要項から1つずつ書いています。`,
+      kicker: '独自調査', sub: '難関大なのに、倍率2倍以下。', theme: '#14907d', colors: ['#14907d', '#ffd36b', '#4f6bff', '#ff9a7a'], date: '2026-12-31', mext: false,
+      yr: '倍率は2026年度まで、条件は2027年度', about: ['総合型選抜', '学校推薦型選抜', '倍率', '出願資格'],
+      lead: `名前を聞けばだれでも知っている大学に、<b>およそ2人に1人以上が受かる入試</b>があります。難関・有名大の${POOL.length}入試のうち、倍率が2倍以下なのは${n}だけ。<mark>1位は${nm(one)}の${one.r}倍</mark>です。ただし、低いのには理由があります。`,
+      sum: [
+        `難関・有名大の${POOL.length}入試のうち、倍率2倍以下は<b>${un}大学の${n}入試</b>。`,
+        `1位は<mark>${nm(one)}（${one.r}倍）</mark>。文系だけなら同じ、理系だけなら${nm(RIA[0])}が1位。`,
+        `倍率がいちばん低いのは${nm(low)}の${low.r}倍。<b>評定4.0と英検準1級の両方が要る</b>ので、穴場点では${lowRk}位。`,
+        `倍率が低い理由は、<mark>出す前に人がしぼられているから</mark>。条件を満たす人にだけ、穴場になる。`,
+        '公式の順位ではなく、<b>このサイトが計算した目安</b>。',
+      ],
+      toc: [['naze', 'なぜ倍率が低いのか'], ['gakuiki', '同じ入試の中の差'], ['soto', '順位の外の2倍以下'], ['tsukekata', '点数のつけ方と注意'], ['faq', 'よくある質問']],
+      body: `<section class="ch" id="naze">${NO('01', '')}<h2>難関大なのに、<br>なぜ2倍以下？</h2>
+<p class="lead">人気がないから、と片づける前に、出願の条件を見てください。${n}入試の条件を並べると、人がしぼられる理由は4つありました。</p>
+<h3>1. 資格がないと、出せない</h3>
+<p>同志社の法学部は評定4.0以上と英検準1級など、一橋は英検1級やIELTS 6.5など。<mark>もう持っている人には、いちばん大きい穴場</mark>です。持っていない人には、倍率の数字に出ない壁になります。→ <a href="/eigo-shikaku">英語資格の換算と出願チェック</a></p>
+<h3>2. 高校から出せる人数が決まっている</h3>
+<p>九州大の共創学部は1校1人、名古屋大の保健学科は専攻ごとに2人、東京外大は2人まで。大学に出す前に、校内で選ばれます。早めに担任の先生に伝えることが、最初の準備です。</p>
+<h3>3. 準備に手間がかかる</h3>
+<p>関西学院の探究評価型は発表の実績、立命館の人文学プロポーズ方式は自分のテーマの発表、理工セミナー方式はセミナーを受けてからの筆記。直前に思い立っても間に合いにくく、出せる人が限られます。<mark>高1・高2から動ける人に有利</mark>です。</p>
+<h3>4. 共通テストの勉強もいる</h3>
+<p>横浜国立・名古屋・九州・一橋・東大の推薦は、共通テストも使います。推薦の準備と両方になるので、出せる人が限られます。一般選抜でも国公立をめざす人なら、むだになりません。</p>
+</section>
+
+<section class="ch" id="gakuiki">${NO('02', '')}<h2>同じ入試でも、<br>中で差がある。</h2>
+<p class="lead">順位は、学部や方式をまとめた数字です。中を分けると、<mark>穴場とそうでないところ</mark>が見えます。立命館の文学部 国際方式（2026年度）は、こうでした。</p>
+${T3(['学域', '志願→合格', '倍率'], [['', '国際文化', '45→35', '1.3倍'], ['', '国際コミュニケーション', '30→22', '1.4倍'], ['', '人間研究', '13→5', '2.6倍'], ['', '東アジア研究', '33→10', '3.3倍']])}
+<p>人文学プロポーズ方式も、言語コミュニケーション学域は15人中3人の合格で5.0倍でした。出す前に、<b>自分の学科・専攻だけの人数</b>を大学の入試結果で確かめてください。</p>
+</section>
+
+<section class="ch" id="soto">${NO('03', '')}<h2>順位の外にも、<br>2倍以下がある。</h2>
+<p class="lead">倍率は2倍以下でも、出願条件をほかと同じ決まりで点数にできていない入試です。順位はつけず、倍率の低い順に並べました（2026年度、志願20人以上）。</p>
+${T3(['大学', '入試', '志願→合格', '倍率'], OUTS)}
+<p>志願が20人に届かない入試は、1人の差で倍率が大きく変わるため、この表にも入れていません。</p>
+</section>
+
+<section class="ch" id="tsukekata">${NO('04', '')}<h2>点数のつけ方と、<br>読むときの注意。</h2>
+<p>対象は、<a href="/nanido">難易度ランキング</a>の${R.length}入試のうち、旧帝大・早慶・一橋・筑波・横浜国立・お茶の水女子・東京外大・MARCH・関関同立などと医学科の${POOL.length}入試です。その中で、倍率が2.0倍以下（小数第2位を四捨五入）のものを残しました。</p>
+<p>穴場点は、難易度ランキングの倍率（${M.bairitsu}点）・出願条件（${M.joken}点）・選考の重さ（${M.senko}点）を<mark>そのまま裏返し</mark>、100点満点に直したものです。大学の学力帯は足していません。手で順位を動かしてもいません。</p>
+<ul class="pts">
+<li><b>数点の差は、ほぼ同じ</b>：配点を少し変えれば入れ替わります。</li>
+<li><b>倍率は去年の数字</b>：人数の少ない入試は、来年2倍をこえることもあります。一橋は志願が少ないため、3年分を足しました。</li>
+<li><b>割り方がそろっていない</b>：筑波と横浜国立は受験者、ほかは志願者の数で割りました。東京外大は合格者数を出していないので、入学者数で割っています。</li>
+<li><b>受かったら、必ず入学する入試が多い</b>：推薦は、合格したら入学する約束で出します。倍率だけで選ばず、学びたい学部かどうかを先に確かめてください。</li>
+</ul>
+${LINKS}
+</section>`,
+      FAQ: AFAQ, gift: '志望校の総合型選抜・推薦', src: [], note: '' });
+    out['anaba.html'] = out['anaba.html'].replace('<section class="flow"', () => ANA + '\n\n<section class="flow"')
+      .replace(/<section class="srcs"[\s\S]*?<\/section>/, SRCS([], 'それぞれの大学の募集要項・入試結果へのリンクは、大学別ページのいちばん下にあります。人数は大学が公表したもので、倍率と点数はこのサイトが計算しました（2026年12月時点）。大学の公式の順位ではありません。出願の前には、必ずその年度の募集要項を確認してください。', false));
+    if (!out['anaba.html'].includes('id="alist"')) throw new Error('anaba: 順位が入っていない');
+  }
 }
 
 /* ================= 珍しい学部の特集（2026-12-24）： /gakubu/mezurashii =================

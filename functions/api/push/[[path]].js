@@ -4,6 +4,10 @@
 //   POST /api/push/unsub          … 登録の取り消し
 //   GET  /api/push/status  (X-Key)… 登録数と送った記録（RYOさん専用。合言葉は /stats と同じ）
 //   POST /api/push/send    (X-Key)… 通知を送る。無料枠の上限（1回50件の外部通信）があるので40件ずつ。offset を進めて何度か呼ぶ
+//   GET  /api/push/radio          … ラジオの最新回と、最後に通知した回（見るだけ）
+//   POST /api/push/radio          … 本番の /radio に、まだ通知していない新しい回が出ていたら、登録者に自動で通知する。
+//     公開の仕上げ（.github/scripts/radio_push.py）が呼ぶ。合言葉はいらない：文面も行き先も本番の /radio から決まり、
+//     同じ回は一度しか送らないので、だれが何度呼んでも余計な通知は飛ばない
 const json = (o, status = 200, extra = {}) => new Response(JSON.stringify(o), {
   status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', ...extra }
 });
@@ -97,6 +101,78 @@ async function pushOne(sub, payload, v) {
   return res.status;
 }
 
+// 何人かにまとめて送り、結果（届いた・受け取りをやめた）を記録する
+async function sendRows(env, rows, payload, id) {
+  const v = await vapid(env);
+  let ok = 0, gone = 0;
+  const now = Date.now(), upd = [];
+  await Promise.all(rows.map(async s => {
+    let st = 0;
+    try { st = await pushOne(s, payload, v); } catch (e) { st = 0; }
+    if (st >= 200 && st < 300) { ok++; upd.push(env.DB.prepare('UPDATE push_subs SET last_ok = ?, fails = 0 WHERE endpoint = ?').bind(now, s.endpoint)); }
+    else if (st === 404 || st === 410 || (s.fails || 0) >= 4) { gone++; upd.push(env.DB.prepare('DELETE FROM push_subs WHERE endpoint = ?').bind(s.endpoint)); }
+    else upd.push(env.DB.prepare('UPDATE push_subs SET fails = fails + 1 WHERE endpoint = ?').bind(s.endpoint));
+  }));
+  upd.push(env.DB.prepare('UPDATE push_log SET sent = sent + ?, ok = ok + ?, gone = gone + ? WHERE id = ?').bind(rows.length, ok, gone, id));
+  await env.DB.batch(upd);
+  return { ok, gone };
+}
+
+// ラジオのページの構造化データ（PodcastEpisode）から、いちばん新しい回を読む
+export function latestEpisode(html) {
+  let best = null;
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let d; try { d = JSON.parse(m[1]); } catch (e) { continue; }
+    for (const x of d['@graph'] || [d]) {
+      const n = x && x['@type'] === 'PodcastEpisode' ? Number(x.episodeNumber) : 0;
+      if (!Number.isInteger(n) || n < 1 || (best && best.n >= n)) continue;
+      const name = String(x.name || '').replace(/^第\s*\d+\s*回[\s　]*/, '').trim();
+      const t = String(x.timeRequired || '').match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
+      const min = t ? Math.round((+t[1] || 0) * 60 + (+t[2] || 0) + (+t[3] || 0) / 60) : 0;
+      if (name) best = { n, name, min };
+    }
+  }
+  return best;
+}
+
+// 第2回までは手で通知ずみ（2026-12-31）。記録がないときは、ここから数える
+const RADIO_FIRST = 2;
+// 1回の呼び出しで使えるデータベースの問い合わせも50件までなので、手で送るとき（40件）より少なくする
+const RADIO_BATCH = 30;
+async function radio(request, env, h) {
+  const res = await fetch(SITE + '/radio?nzpush=' + Date.now(), { headers: { 'User-Agent': 'nennai-zemi-push/1' } });
+  const ep = res.ok ? latestEpisode(await res.text()) : null;
+  if (!ep) return json({ error: 'page', status: res.status }, 502, h);
+  await env.DB.prepare("INSERT OR IGNORE INTO config (k, v) VALUES ('radio_ep', ?)").bind(String(RADIO_FIRST)).run();
+  const last = +(await env.DB.prepare("SELECT v FROM config WHERE k = 'radio_ep'").first()).v;
+  if (request.method === 'GET') return json({ latest: ep, notified: last }, 200, h);
+  // プレビューも同じ登録者のデータベースにつながっているので、本番の住所で呼ばれたときだけ送る
+  if (new URL(request.url).hostname !== 'nennai-zemi.pages.dev') return json({ error: 'preview' }, 403, h);
+
+  if (ep.n > last) {
+    // 同時に呼ばれても、番号を進められた1回だけが送り始める
+    const won = await env.DB.prepare("UPDATE config SET v = ? WHERE k = 'radio_ep' AND v = ?").bind(String(ep.n), String(last)).run();
+    if (won.meta.changes) {
+      const title = 'ラジオ第' + ep.n + '回を公開しました', body = ('「' + ep.name + '」' + (ep.min ? '約' + ep.min + '分。' : '')).slice(0, 140);
+      const r = await env.DB.prepare('INSERT INTO push_log (at, title, body, url) VALUES (?, ?, ?, ?)').bind(Date.now(), title, body, SITE + '/radio').run();
+      await env.DB.prepare("INSERT INTO config (k, v) VALUES ('radio_job', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v")
+        .bind(JSON.stringify({ id: r.meta.last_row_id, title, body, after: 0 })).run();
+    }
+  }
+  const row = await env.DB.prepare("SELECT v FROM config WHERE k = 'radio_job'").first();
+  if (!row || !row.v) return json({ latest: ep, sent: 0, done: true }, 200, h);
+  const job = JSON.parse(row.v);
+  const rows = (await env.DB.prepare('SELECT rowid AS r, endpoint, p256dh, auth, fails FROM push_subs WHERE rowid > ? ORDER BY rowid LIMIT ?').bind(job.after, RADIO_BATCH).all()).results;
+  const done = rows.length < RADIO_BATCH;
+  // 送る前に「ここまで送った」を進める。途中で止まっても、同じ人に2回は届かない
+  const next = done ? '' : JSON.stringify({ ...job, after: rows[rows.length - 1].r });
+  const mine = await env.DB.prepare("UPDATE config SET v = ? WHERE k = 'radio_job' AND v = ?").bind(next, row.v).run();
+  if (!mine.meta.changes) return json({ latest: ep, sent: 0, done: false }, 200, h);
+  const payload = enc(JSON.stringify({ title: job.title, body: job.body, url: SITE + '/radio', tag: 'nz-' + job.id }));
+  const { ok, gone } = await sendRows(env, rows, payload, job.id);
+  return json({ latest: ep, title: job.title, body: job.body, sent: rows.length, ok, gone, done }, 200, h);
+}
+
 export async function onRequest(ctx) {
   const { request, env, params } = ctx;
   const h = cors(request);
@@ -125,6 +201,7 @@ export async function onRequest(ctx) {
       await env.DB.prepare('DELETE FROM push_subs WHERE endpoint = ?').bind(String(b.endpoint || '')).run();
       return json({ ok: true }, 200, h);
     }
+    if (route === 'radio' && (request.method === 'GET' || request.method === 'POST')) return await radio(request, env, h);
     if (route === 'status' && request.method === 'GET') {
       if (!(await isOwner(request, env))) return json({ error: 'forbidden' }, 403, h);
       const n = await env.DB.prepare('SELECT dev, COUNT(*) AS n FROM push_subs GROUP BY dev').all();
@@ -143,21 +220,10 @@ export async function onRequest(ctx) {
         const r = await env.DB.prepare('INSERT INTO push_log (at, title, body, url) VALUES (?, ?, ?, ?)').bind(Date.now(), title, body, url).run();
         id = r.meta.last_row_id;
       }
-      const v = await vapid(env);
       const total = (await env.DB.prepare('SELECT COUNT(*) AS n FROM push_subs').first()).n;
       const rows = (await env.DB.prepare('SELECT endpoint, p256dh, auth, fails FROM push_subs ORDER BY created, endpoint LIMIT ? OFFSET ?').bind(BATCH, offset).all()).results;
       const payload = enc(JSON.stringify({ title, body, url, tag: 'nz-' + id }));
-      let ok = 0, gone = 0;
-      const now = Date.now(), upd = [];
-      await Promise.all(rows.map(async s => {
-        let st = 0;
-        try { st = await pushOne(s, payload, v); } catch (e) { st = 0; }
-        if (st >= 200 && st < 300) { ok++; upd.push(env.DB.prepare('UPDATE push_subs SET last_ok = ?, fails = 0 WHERE endpoint = ?').bind(now, s.endpoint)); }
-        else if (st === 404 || st === 410 || (s.fails || 0) >= 4) { gone++; upd.push(env.DB.prepare('DELETE FROM push_subs WHERE endpoint = ?').bind(s.endpoint)); }
-        else upd.push(env.DB.prepare('UPDATE push_subs SET fails = fails + 1 WHERE endpoint = ?').bind(s.endpoint));
-      }));
-      upd.push(env.DB.prepare('UPDATE push_log SET sent = sent + ?, ok = ok + ?, gone = gone + ? WHERE id = ?').bind(rows.length, ok, gone, id));
-      await env.DB.batch(upd);
+      const { ok, gone } = await sendRows(env, rows, payload, id);
       // 消した登録の分だけ、次の offset は手前にずれる
       const next = offset + rows.length - gone;
       return json({ id, ok, gone, sent: rows.length, total, next, done: rows.length < BATCH }, 200, h);

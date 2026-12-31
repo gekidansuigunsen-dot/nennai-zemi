@@ -13,7 +13,7 @@
   var p = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
   // 受験生の5つの段階（知る・選ぶ・書く・話す・深める・もらう・相談する）。トップの下タブ・メニュー・フッターと同じ順・同じ名前
   var cur = (p.indexOf('/gakubu/') === 0 || p === '/shindan' || p.indexOf('/kekka/') === 0 || p.indexOf('/daigaku/') === 0 || p === '/sfc') ? 'gakubu'
-    : (p.indexOf('/kw/') === 0 || p.indexOf('/column/') === 0 || p === '/radio') ? 'fukameru'
+    : (p.indexOf('/kw/') === 0 || p.indexOf('/column/') === 0 || p.indexOf('/radio') === 0) ? 'fukameru'
     : (p.indexOf('/gokui/') === 0 || p.indexOf('/giho/') === 0) ? 'kaku'
     : (p === '/tebiki' || p.indexOf('/hondana') === 0 || p === '/soudan') ? 'tokuten'
     : (p === '/about' || p === '/privacy') ? '' : 'shiru';

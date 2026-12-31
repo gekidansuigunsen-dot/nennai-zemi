@@ -120,6 +120,10 @@ jobs:
           if [ "${{ inputs.force_theme }}" = "true" ]; then ARGS="$ARGS --force-theme"; fi
           python3 .github/scripts/wp_deploy.py "${{ steps.build.outputs.ref }}" $ARGS --check ${{ steps.merge.outputs.check }}
 
+      - name: ラジオの新しい回が出ていたら、通知を受け取る人に知らせる
+        continue-on-error: true
+        run: python3 .github/scripts/radio_push.py
+
       - name: 変わったページを Bing などに知らせる（IndexNow）
         continue-on-error: true
         run: |

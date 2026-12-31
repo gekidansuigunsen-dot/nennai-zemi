@@ -325,6 +325,10 @@
   var b=document.getElementById('mbtn'),m=document.getElementById('mnu');if(!b||!m)return;
   function open(){m.hidden=false;requestAnimationFrame(function(){m.classList.add('on');});b.setAttribute('aria-expanded','true');document.documentElement.classList.add('mnu-lock');}
   function close(){if(m.hidden)return;m.classList.remove('on');b.setAttribute('aria-expanded','false');document.documentElement.classList.remove('mnu-lock');setTimeout(function(){if(!m.classList.contains('on'))m.hidden=true;},220);}
+  // 通知を受け取れる環境（iPhoneはホーム画面のアプリだけ）にだけ、受け取りの入口を出す。案内を閉じた人や、登録が抜けた人の入れ直しにも使う
+  var ln=m.querySelector('.mnu-ln');
+  if(ln&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window)
+    ln.insertAdjacentHTML('beforebegin','<p class="mnu-k">お知らせ</p><a class="mnu-i" href="/?a2hs=push"><b>通知を受け取る</b><small>ラジオの新しい回と、選んだ新着記事のお知らせ</small></a>');
   b.addEventListener('click',open);
   m.addEventListener('click',function(e){
     if(e.target.closest('[data-mclose]')){close();return;}

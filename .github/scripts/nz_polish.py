@@ -30,9 +30,9 @@ VERS = {
     '/cn.js': '3',
     '/nzh.css': '6',
     '/kw/colink.js': '9',
-    '/inyo.js': 'i2',
-    '/next.js': 'c103an',
-    '/kw/cols.js': '63an',
+    '/inyo.js': 'i3',
+    '/next.js': 'c104ug',
+    '/kw/cols.js': '64ug',
 }
 SKIP_DIRS = ('wordpress/', '.github/', 'lab/', 'node_modules/')
 

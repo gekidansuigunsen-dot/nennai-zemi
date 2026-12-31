@@ -914,9 +914,9 @@ const TBL = (cols, rows) => `<div class="tw"><table class="stk"><thead><tr>${col
 ${rows.map(([s, n, ...c]) => `<tr><th>${s ? `<a href="/daigaku/${s}">${n}</a>` : n}</th>${c.map((v, i) => v ? `<td data-l="${cols[i + 1]}">${v}</td>` : '<td data-l=""></td>').join('')}</tr>`).join('\n')}
 </tbody></table></div>`;
 // 「この表を引用する」（/inyo.js）をつける表：題名と、画像の下に添える注意
-const IQJS = '<script src="/inyo.js?v=i2" defer></script>';
+const IQJS = '<script src="/inyo.js?v=i3" defer></script>';
 const IQ = (table, title, note = '') => table.replace('<div class="tw">', `<div class="tw" data-iq="${title}"${note ? ` data-iqn="${note}"` : ''}>`);
-const RANKP = url => url === '/nanido' || url === '/anaba';   // 順位を要点・目次より先に出すページ
+const RANKP = url => url === '/nanido' || url === '/anaba' || url === '/bairitsu-ugoki';   // 順位を要点・目次より先に出すページ
 const PAGE4 = ({ url, H, card, desc, kicker, sub, theme, colors, crumb, lead, sum, toc, body, FAQ, gift, src, about, note, date = '2026-12-11', parent = ['総合型選抜とは', '/sogo'], og, yr = '2027年度入試の公式の要項で確認（2026年12月）', mext = true, hero, flow = '', mod = date, noindex }) => {
   flow = flow || FLOW.flow(url);   // 悩みごとの棚（hub/flow.js）
   const OG = og || '/og/share/' + url.slice(1) + '.jpg';
@@ -4956,7 +4956,7 @@ ${R.map(row).join('\n')}
 <button type="button" class="iq-b" id="niq">この順位表を引用する</button>
 <script>window.NZ_NU=${JSON.stringify(NU)}</script>
 <script src="/share-card.js?v=s1" defer></script>
-<script src="/inyo.js?v=i2" defer></script>
+<script src="/inyo.js?v=i3" defer></script>
 <script src="/daigaku/nanido.js?v=n9" defer></script>
 </section>`;
   PAGE4({ url: '/nanido', H: `総合型選抜・推薦の難易度ランキング｜倍率・出願条件・選考で${J.univ}大学${J.n}入試を点数に`, card: '総合型選抜・推薦の難易度ランキング', crumb: '難易度ランキング',
@@ -5075,7 +5075,7 @@ ${A.map(arow).join('\n')}
 </ol>
 <button type="button" class="iq-b" id="aiq">この順位表を引用する</button>
 <script src="/share-card.js?v=s1" defer></script>
-<script src="/inyo.js?v=i2" defer></script>
+<script src="/inyo.js?v=i3" defer></script>
 <script src="/daigaku/anaba.js?v=a1" defer></script>
 </section>`;
     const AFAQ = [
@@ -5147,6 +5147,147 @@ ${LINKS}
     out['anaba.html'] = out['anaba.html'].replace('<section class="flow"', () => ANA + '\n\n<section class="flow"')
       .replace(/<section class="srcs"[\s\S]*?<\/section>/, SRCS([], 'それぞれの大学の募集要項・入試結果へのリンクは、大学別ページのいちばん下にあります。人数は大学が公表したもので、倍率と点数はこのサイトが計算しました（2026年12月時点）。大学の公式の順位ではありません。出願の前には、必ずその年度の募集要項を確認してください。', false));
     if (!out['anaba.html'].includes('id="alist"')) throw new Error('anaba: 順位が入っていない');
+  }
+  /* ---- 倍率の上がり下がりランキング（2026-12-31）： /bairitsu-ugoki ----
+     hub/ugoki.txt（大学が公表した2年分の人数）から、倍率の差（今年−前年）の大きい順に並べる。0.5倍以上動いた入試だけを出す。
+     理由の一言は人数から自動で決める（5%をこえて動いたかどうか）。手で順位は動かさない。切り替えとしぼりこみは daigaku/ugoki.js */
+  {
+    const ALL = fs.readFileSync(path.join(__dirname, 'ugoki.txt'), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => {
+      const [u, ex, n, t, f, base, y, a0, b0, a1, b1, s] = l.split('|'), old = a0 === 'R';
+      const o = { u, ex, n, t, f, base, y: +y, a0: old ? null : +a0, b0: old ? null : +b0, a1: +a1, b1: +b1, s };
+      o.r0 = old ? +b0 : o.a0 / o.b0; o.r1 = o.a1 / o.b1;
+      o.d = o.r1 - o.r0;
+      if (!u || !s || !(o.r0 > 0) || !(o.r1 > 0)) throw new Error('ugoki.txt の行がおかしい ' + l);
+      return o;
+    });
+    const f1 = v => (Math.round(v * 10) / 10).toFixed(1), N = v => v.toLocaleString('en-US');
+    const df = o => (o.d > 0 ? '＋' : '−') + f1(Math.abs(o.d));
+    const mv = (a, b) => b > a * 1.05 ? 1 : b < a * .95 ? -1 : 0;
+    // 理由：w = 一言、k = 数えるための種類
+    const why = o => {
+      const A = o.base === '受' ? '受験者' : '志願者';
+      if (o.a0 === null) return { k: 'x', w: '前年は、大学が倍率だけを公表' };
+      const a = mv(o.a0, o.a1), b = mv(o.b0, o.b1);
+      if (o.d > 0) return a > 0 && b < 0 ? { k: 'ab', w: `${A}が増えて、合格者は減った` } : a > 0 && b > 0 ? { k: 'a', w: `${A}が、合格者より大きく増えた` } : a > 0 ? { k: 'a', w: `${A}が増えた` } : a < 0 ? { k: 'b', w: `${A}も減ったが、合格者がもっと減った` } : { k: 'b', w: '合格者が減った' };
+      return a < 0 && b > 0 ? { k: 'ab', w: `${A}が減って、合格者は増えた` } : a < 0 && b < 0 ? { k: 'a', w: `${A}が、合格者より大きく減った` } : a < 0 ? { k: 'a', w: `${A}が減った` } : a > 0 ? { k: 'b', w: `${A}も増えたが、合格者がもっと増えた` } : { k: 'b', w: '合格者が増えた' };
+    };
+    ALL.forEach(o => { o.w = why(o); });
+    const UP = ALL.filter(o => o.d >= .5).sort((x, y) => y.d - x.d), DN = ALL.filter(o => o.d <= -.5).sort((x, y) => x.d - y.d);
+    const upAll = ALL.filter(o => o.d >= .05).length, dnAll = ALL.filter(o => o.d <= -.05).length, un = new Set(ALL.map(o => o.u)).size;
+    const get = (u, n, ex) => ALL.find(o => o.u === u && o.n === n && (!ex || o.ex === ex)) || (() => { throw new Error('ugoki: ない ' + u + n); })();
+    const full = o => `${o.u} ${o.n}`, ar = o => `${f1(o.r0)}倍→${f1(o.r1)}倍`;
+    const YR = o => `20${o.y - 1}→20${o.y}年度`;
+    const urow = (o, i, up) => {
+      const A = o.base === '受' ? '受験' : '志願', on = up && i < 20;
+      return `<li class="${i < 3 ? 'top t' + (i + 1) : i < 10 ? 'ten' : ''}"${on ? '' : ' hidden'} data-m="${up ? 'up' : 'dn'}" data-t="${o.t === '推' ? 'sui' : 'so'}" data-f="${{ 文: 'bun', 理: 'ri', 両: 'bun ri' }[o.f]}" data-d="${f1(Math.abs(o.d))}" data-a="${f1(o.r0)}" data-b="${f1(o.r1)}" data-y="${YR(o)}"><details><summary><span class="rk"><b>${i + 1}</b>位</span><span class="nm"><small>${o.u}</small><strong>${o.n.split(' ').map(w => `<i>${w}</i>`).join(' ')}</strong><em><span class="ty">${TYPE(o)}</span>${ar(o)}</em></span><span class="pt"><b>${df(o)}</b>倍</span><span class="why">${o.w.w}</span></summary>
+<div class="dt"><dl><div><dt>20${o.y - 1}年度</dt><dd>${f1(o.r0)}<small>倍</small></dd><dd class="n">${o.a0 === null ? '人数は非公表' : `${A}${N(o.a0)}人→合格${N(o.b0)}人`}</dd></div><div><dt>20${o.y}年度</dt><dd>${f1(o.r1)}<small>倍</small></dd><dd class="n">${A}${N(o.a1)}人→合格${N(o.b1)}人</dd></div></dl>
+<p class="s">${o.ex}。倍率は${A}者数÷合格者数${o.a0 === null ? '（前年は大学が公表した倍率）' : ''}</p><a class="go" href="/daigaku/${o.s}">${o.u}のページを見る</a><button type="button" class="nzc-b">この順位を画像にする</button></div></details></li>`;
+    };
+    const ucss = css.replace('</style>', `.an .why{display:block;grid-column:2/-1;margin-top:6px;font-size:.84rem;line-height:1.7}.an .top .why{font-size:.95rem;font-weight:700}
+.nl.ug .dt dl{grid-template-columns:1fr 1fr;gap:14px}.ug .dt dd.n{font-family:inherit;font-weight:500;font-size:.8rem;line-height:1.6}
+.an-l{margin:18px 0 0;font-size:.84rem;font-weight:700}.an-l+.ns{margin-top:8px}.an-r{margin:16px 0 0;font-size:.9rem}.an-r:empty{display:none}
+</style>`);
+    const RANKU = `${ucss}
+<section class="ch" id="ranking"><h2>前の年から、<br>倍率がいちばん動いた入試は？</h2>
+<p>前年との倍率の差が大きい順です。押すと、2年分の人数が開きます。</p>
+<div class="ns big" id="umuki" role="group" aria-label="上がったか下がったか"><button type="button" data-v="up" aria-pressed="true">上がった</button><button type="button" data-v="dn" aria-pressed="false">下がった</button></div>
+<p class="an-l">入試の種類</p>
+<div class="ns" id="utype" role="group" aria-label="入試の種類"><button type="button" data-v="" aria-pressed="true">すべて</button><button type="button" data-v="so" aria-pressed="false">総合型選抜</button><button type="button" data-v="sui" aria-pressed="false">学校推薦型</button></div>
+<p class="an-l">文系・理系</p>
+<div class="ns" id="ubunri" role="group" aria-label="文系・理系"><button type="button" data-v="" aria-pressed="true">すべて</button><button type="button" data-v="bun" aria-pressed="false">文系</button><button type="button" data-v="ri" aria-pressed="false">理系</button></div>
+<p class="an-r" id="ures" aria-live="polite">0.5倍以上 上がった${UP.length}入試のうち、上位20です。</p>
+<ol class="nl an ug" id="ulist">
+${UP.map((o, i) => urow(o, i, true)).join('\n')}
+${DN.map((o, i) => urow(o, i, false)).join('\n')}
+</ol>
+<button type="button" class="nm-b" id="umore">21位から先も見る</button>
+<button type="button" class="iq-b" id="uiq">この順位表を引用する</button>
+<script src="/share-card.js?v=s1" defer></script>
+<script src="/inyo.js?v=i3" defer></script>
+<script src="/daigaku/ugoki.js?v=u1" defer></script>
+</section>`;
+    const one = UP[0], dn1 = DN[0], KU = k => UP.filter(o => o.w.k === k).length, known = UP.filter(o => o.w.k !== 'x').length;
+    const RN = (a, b) => `<b>${f1(a / b)}倍</b><br>${N(a)}→${N(b)}`;
+    if (UP.some(o => o.w.k !== 'x' && o.w.k !== 'a' && o.b1 >= o.b0)) throw new Error('ugoki: 合格者が減っていないのに減ったと書いている');
+    const T5 = ps => T3(['大学・入試', '前の年', '次の年'], ps.map(o => [o.s, `${o.u}<br>${o.n}`, RN(o.a0, o.b0), RN(o.a1, o.b1)]));
+    const DN5 = DN.slice(0, 6), dt = get('帝京大学', '理工学部 データサイエンス学科'), hou = get('中央大学', '法学部 法律学科', 'チャレンジ入試'), kgb = get('関西学院大学', '文学部'), fk = get('福岡大学', '経済学部 産業経済学科', '総合型選抜');
+    const dnA = DN5.filter(o => mv(o.b0, o.b1) > 0).length;
+    // 関西・名古屋の公募推薦（2026→2027年度、大学が公表した受験者数と合格者数。龍谷は総合評価型の学部合計を足した。名城は文系・理系を足した）
+    const KAN = [['kindai-suisen', '近畿大学', 53955, 13397, 60722, 10900], ['kyosan-koubo', '京都産業大学（総合評価型）', 9115, 3494, 9524, 2948], ['kyosan-koubo', '京都産業大学（基礎評価型）', 9128, 1643, 9738, 1191], ['ryukoku-sougou', '龍谷大学（総合評価型）', 39981, 7421, 45506, 6052], ['setsunan-sougou', '摂南大学（前期）', 17587, 7991, 21441, 7370], ['meijo-koubo', '名城大学（併願）', 1891, 697, 2225, 768]];
+    if (!KAN.every(k => k[4] / k[5] > k[2] / k[3] && k[4] > k[2])) throw new Error('ugoki: 公募推薦の文と数字が合わない');
+    const kanDn = KAN.filter(k => k[5] < k[3]).length;
+    const UFAQ = [
+      ['前の年から倍率がいちばん上がった総合型選抜・推薦は？', `このランキングでは${full(one)}（${one.ex}）が1位です。20${one.y - 1}年度の${f1(one.r0)}倍から、20${one.y}年度は${f1(one.r1)}倍になりました。志願者は${one.a0}人から${one.a1}人、合格者は${one.b0}人から${one.b1}人です。もともと合格者が少ない入試なので、数人の差が倍率に大きく出ています。`],
+      ['倍率がいちばん下がったのは？', `${full(dn1)}（${dn1.ex}）で、${f1(dn1.r0)}倍から${f1(dn1.r1)}倍です（${YR(dn1)}）。志願者が${dn1.a0}人から${dn1.a1}人に減り、合格者は${dn1.b0}人から${dn1.b1}人に増えました。`],
+      ['倍率が上がった入試は、来年も高いままですか？', '決まっていません。前の年に倍率が上がると出願を避ける人が出て、次の年に戻ることがあります。反対に、募集人員が減った入試は高いままになりやすいです。来年の募集人員と、2〜3年分の倍率を一緒に見てください。'],
+      ['倍率が下がった入試は、狙い目ですか？', '下がった理由によります。合格者が増えたのか、志願者が減っただけなのかで、来年の見え方が変わります。志願者が減って倍率が下がった入試は、「下がった」と知られて翌年に人が戻ることがあります。'],
+      ['2027年度の倍率は、まだ出ていない大学が多いのですか？', `はい。2026年12月の時点で、2年分の人数がそろい、2027年度の結果まで出ているのは${[...new Set(ALL.filter(o => o.y === 27).map(o => o.u))].join('・')}です。ほかの大学は2025年度から2026年度への動きで比べています。どの年度かは、1つずつの行を押すと出ます。`],
+    ];
+    const ULINKS = SHELF('次に読むなら', ['/bairitsu', '/anaba', '/nanido', '/heigan-plan', '/ochitara', '/hyotei-keisan']);
+    PAGE4({ url: '/bairitsu-ugoki', H: `総合型選抜・推薦で倍率が上がった・下がった入試ランキング｜前年比で見る${un}大学${ALL.length}入試`, card: '倍率が上がった・下がった入試ランキング', crumb: '倍率の上がり下がり',
+      desc: `総合型選抜と学校推薦型選抜の倍率を前年と比べ、大きく上がった入試・下がった入試を順位に。${un}大学${ALL.length}入試の志願者数と合格者数を2年分そろえ、志願者が増えたのか、合格者が減ったのかも書きました。2027年度の関西の公募推薦の動きもまとめています。`,
+      kicker: '独自調査', sub: '去年の倍率は、あてになる？', theme: '#3d2fd8', colors: ['#3d2fd8', '#ff74b2', '#4fc3ff', '#b9f3e1'], date: '2026-12-31', mext: false,
+      yr: '2025〜2027年度の入試結果', about: ['総合型選抜', '学校推薦型選抜', '倍率', '志願者数'],
+      lead: `去年2倍台だった入試が、今年は6倍。総合型選抜や推薦では、めずらしくありません。${un}大学の${ALL.length}入試を前の年と比べると、<b>倍率が上がったのは${upAll}、下がったのは${dnAll}</b>。<mark>いちばん上がった入試は${f1(one.r0)}倍から${f1(one.r1)}倍</mark>になりました。`,
+      sum: [
+        `いちばん上がったのは<mark>${full(one)}（${one.ex}）</mark>。${ar(one)}。`,
+        `いちばん下がったのは<b>${full(dn1)}（${dn1.ex}）</b>。${ar(dn1)}。`,
+        `0.5倍以上 上がった${UP.length}入試のうち、人数がわかる${known}入試を見ると、<b>${KU('b') + KU('ab')}入試で合格者が減っていた</b>。人気だけでは決まらない。`,
+        `2027年度の<mark>近大・京産・龍谷・摂南の公募推薦は、そろって上がった</mark>。`,
+        '1年の動きで、来年の倍率は決まらない。<b>2〜3年分と募集人員を一緒に見る</b>。',
+      ],
+      toc: [['naze', '倍率が上がった理由'], ['sagatta', '下がった入試は狙い目か'], ['kansai', '2027年度の公募推薦'], ['modoru', '上がった次の年はどうなるか'], ['kimekata', '順位の決め方と注意'], ['faq', 'よくある質問']],
+      body: `<section class="ch" id="naze">${NO('01', '')}<h2>倍率が上がったのは、<br>人気が出たから？</h2>
+<p class="lead">倍率は、志願者の数を合格者の数で割ったものです。だから、<mark>志願者が増えなくても、合格者が減れば上がります</mark>。0.5倍以上 上がった入試のうち、2年分の人数がわかる${known}入試を分けました。</p>
+${T3(['上がった理由', '入試の数', '例'], [['', '志願者（受験者）が増えた', String(KU('a')), `帝京 データサイエンス学科 ${dt.a0}人→${dt.a1}人`], ['', '増えて、合格者も減った', String(KU('ab')), `中央 法律学科 チャレンジ入試 合格${hou.b0}人→${hou.b1}人`], ['', '合格者が減った', String(KU('b')), `福岡 経済学科 A方式推薦 合格${get('福岡大学', '経済学部 経済学科', '学校推薦（A方式）').b0}人→${get('福岡大学', '経済学部 経済学科', '学校推薦（A方式）').b1}人`]])}
+<h3>志願者が増えた入試</h3>
+<p>帝京大のデータサイエンス学科は、受験者が${dt.a0}人から${dt.a1}人へ、1年でおよそ${f1(dt.a1 / dt.a0)}倍になりました。合格者も${dt.b0}人から${dt.b1}人に増えていますが、追いついていません。</p>
+<h3>合格者が減った入試</h3>
+<p>中央大の法律学科（チャレンジ入試）は、志願者は${hou.a0}人から${hou.a1}人で、増え方は1割もありません。それでも合格者が${hou.b0}人から${hou.b1}人に減ったので、<mark>${ar(hou)}</mark>になりました。志願者の数だけを見ていると、気づけない動きです。</p>
+<h3>もともと人数が少ない入試</h3>
+<p>1位の福岡大 産業経済学科は、合格者が${fk.b0}人から${fk.b1}人になっただけで、倍率が2倍以上に開きました。合格者が10人前後の入試では、<b>数人の差で倍率が大きく変わります</b>。</p>
+</section>
+
+<section class="ch" id="sagatta">${NO('02', '')}<h2>下がった入試は、<br>狙い目になる？</h2>
+<p class="lead">下がり方の大きい${DN5.length}入試です。このうち${dnA}つは、<mark>合格者が増えて</mark>いました。</p>
+${T5(DN5)}
+<p>表の人数は「志願（受験）→合格」です。合格者が増えて下がった入試は、募集の枠が広がったのか、その年だけ多めに合格を出したのかを、<b>次の年の募集人員</b>で確かめてください。志願者が減って下がった入試は、「倍率が下がった」と知られると、翌年に人が戻ることがあります。</p>
+<p>2倍以下の入試だけを見たいときは、<a href="/anaba">穴場ランキング</a>にまとめています。</p>
+</section>
+
+<section class="ch" id="kansai">${NO('03', '')}<h2>2027年度の公募推薦は、<br>そろって上がった。</h2>
+<p class="lead">11月に行われる関西と名古屋の公募推薦は、12月に2027年度の結果が出ています。規模が数千〜数万人と大きいので、順位とは分けました。数字を確かめた${new Set(KAN.map(k => k[0])).size}大学の${KAN.length}つの入試は、<mark>どれも受験者が増え、${kanDn}つは合格者も減りました</mark>。</p>
+${T3(['大学', '2026年度', '2027年度'], KAN.map(([s, n, a, b, c, d]) => [s, n, RN(a, b), RN(c, d)]))}
+<p>人数は「受験→合格」です。学科まで見ると、もっと動いています。近大のスタンダード方式（1日目）は、経営学部 商学科が7.0倍から13.0倍、法学部が6.0倍から10.1倍でした。来年受ける人は、<b>去年の倍率ではなく、2027年度の倍率</b>で併願を組んでください。</p>
+</section>
+
+<section class="ch" id="modoru">${NO('04', '')}<h2>上がった次の年は、<br>どうなる？</h2>
+<p class="lead">3年分がそろう慶應義塾大 法学部のFIT入試（B方式）を見ると、<mark>上がった次の年に、少し戻って</mark>いました。</p>
+${T3(['学科', '2025年度', '2026年度', '2027年度'], [['keio-hou-fit', '法律学科 B方式', '2.7倍', '4.3倍', '3.4倍'], ['keio-hou-fit', '政治学科 B方式', '2.8倍', '4.3倍', '3.7倍']])}
+<p>2026年度に志願者が増え、2027年度は減りました。前の年の倍率を見て、出す人が動いた可能性があります。いつもこうなるとは限りませんが、<b>1年の数字だけで志望校を外すのは早い</b>ということです。</p>
+<ul class="pts">
+<li><b>2〜3年分を並べる</b>：毎年高いのか、去年だけ高かったのかがわかります。</li>
+<li><b>募集人員を見る</b>：来年の募集が減っていれば、志願者が同じでも倍率は上がりやすくなります。</li>
+<li><b>条件の変更を見る</b>：評定や英語の基準が変わると、出せる人の数が変わります。</li>
+</ul>
+</section>
+
+<section class="ch" id="kimekata">${NO('05', '')}<h2>順位の決め方と、<br>読むときの注意。</h2>
+<p>大学が公表した入試結果から、同じ入試の人数を2年分そろえられた${un}大学${ALL.length}入試を調べました。両方の年とも、志願者（受験者）が20人以上、合格者が5人以上のものだけです。<mark>倍率の差が大きい順</mark>に並べ、手で順位を動かしてはいません。</p>
+<ul class="pts">
+<li><b>比べた年度が2つある</b>：2027年度の結果が出ている大学は2026→2027年度、ほかは2025→2026年度です。</li>
+<li><b>もとの倍率が高い入試ほど、差が大きく出る</b>：10倍が13倍になるのと、2倍が5倍になるのは、同じ「3倍の差」です。もとの倍率も一緒に見てください。</li>
+<li><b>割り方は大学ごとにちがう</b>：志願者で割る大学と、受験者で割る大学があります。同じ入試の2年分は、同じ割り方でそろえました。</li>
+<li><b>日本大学は、前年の人数がわからない</b>：前の年は、大学が公表した倍率をそのまま使いました。</li>
+<li><b>載っていない大学がある</b>：2年分の人数を確かめられなかった入試は、推測で埋めずに外しています。</li>
+</ul>
+${ULINKS}
+</section>`,
+      FAQ: UFAQ, gift: '志望校の総合型選抜・推薦', src: [], note: '' });
+    out['bairitsu-ugoki.html'] = out['bairitsu-ugoki.html'].replace('<section class="flow"', () => RANKU + '\n\n<section class="flow"')
+      .replace(/<section class="srcs"[\s\S]*?<\/section>/, SRCS([], 'それぞれの大学の入試結果へのリンクは、大学別ページのいちばん下にあります。人数は大学が公表したもので、倍率と差はこのサイトが計算しました（2026年12月時点）。大学の公式の順位ではありません。出願の前には、必ずその年度の募集要項を確認してください。', false));
+    out['bairitsu-ugoki.html'] = out['bairitsu-ugoki.html'].replace(/(<h1[^>]*>[\s\S]*?<\/span>)[^<]*<\/h1>/, '$1倍率が上がった・<br>下がった入試<br>ランキング</h1>');
+    if (!out['bairitsu-ugoki.html'].includes('id="ulist"')) throw new Error('ugoki: 順位が入っていない');
   }
 }
 

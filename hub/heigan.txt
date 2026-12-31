@@ -448,3 +448,9 @@ Yawaragi方式 | 専
 @tsuruga-nu-suisen 専
 @chiba-hoidai-suisen 専
 @auhw-suisen 専
+@asahikawa-u-sougou 専
+@akibi-suisen 専 | 推薦選抜ⅠとⅡは両方に出せます
+@yamanashi-ken-sougou 専 | 山梨県の人は、同じ学部の総合型と推薦の両方を受けられます
+総合型 国際政策 | 併 | ほかの大学の総合型や推薦にも出せます。入学手続を終えると、ほかの国公立大学の合格者にはなれません
+@aichi-fam-sougou 専
+@fmu-sougou 専 | 医学部は総合型と推薦の両方に出せます

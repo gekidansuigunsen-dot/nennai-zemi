@@ -281,3 +281,8 @@ at-hyogo-sougou|3.1|2027|総合型
 tsuruga-nu-suisen|1.0|2026|推薦の全体
 chiba-hoidai-suisen|2.1|2027|推薦の全体|2.4|看護学科 推薦
 auhw-suisen|1.6|2027|推薦の全体|1.4|看護学科 推薦
+asahikawa-u-sougou|1.7|2026|総合型の全体|2.4|看護 公募推薦
+akibi-suisen|1.7|2026|推薦の全体|2.0|一般推薦（県外）
+yamanashi-ken-sougou|4.2|2026|総合型の全体|1.7|学校推薦型
+aichi-fam-sougou|5.7|2026|総合型の全体|6.3|デザイン 総合型
+fmu-sougou|3.2|2026|医学部 総合型|2.0|看護 推薦

@@ -1,0 +1,72 @@
+/* ラジオ：/radio（最新回だけ）と /radio-backnumber（これまでの回）で共通。変えたら両方のページの ?v= を上げる */
+.tb-top .wrap{padding-block:20px}
+.tb{padding-block:8px 72px}
+.tb .wrap{max-width:880px}
+.tb .sheet{background:var(--glass-strong);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--edge);border-radius:4px;padding:clamp(22px,5vw,56px)}
+.crumb{font-size:.74rem;letter-spacing:.14em;color:var(--ink-2);margin:0 0 18px}
+.crumb a{text-decoration:underline;text-underline-offset:3px}
+.tb .lab{font-family:var(--f-lat);font-size:.82rem;letter-spacing:.32em;color:var(--accent);text-transform:uppercase;transition:color 1.2s;margin:0}
+.tb h1{font-size:clamp(1.7rem,6vw,2.7rem);line-height:1.55;letter-spacing:.08em;margin:10px 0 18px;font-weight:600}
+.tb h1 em{font-style:normal;color:var(--accent);transition:color 1.2s}
+.tb .lead{font-size:1.02rem;line-height:2.05;margin:0}
+.tb h2{display:flex;gap:14px;align-items:baseline;font-size:clamp(1.25rem,4.4vw,1.7rem);letter-spacing:.1em;margin:64px 0 18px;padding-top:18px;border-top:1px solid var(--ink);font-weight:600}
+.tb h2 .n{font-family:var(--f-lat);font-weight:300;font-size:1.6rem;color:var(--accent);line-height:1;transition:color 1.2s}
+.tb p{margin:0 0 1em;line-height:2}
+.tb .em{background:linear-gradient(transparent 62%,rgba(226,85,63,.22) 62%)}
+.back{display:inline-block;margin-top:26px}
+.tb a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.rd-toc{list-style:none!important;padding:0!important;margin:0!important;border-top:1px solid var(--hair)}
+.rd-ch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.tb .rd-ch a{display:block;padding:16px 18px;border:1px solid var(--ink);border-radius:10px;text-decoration:none;color:var(--ink)}
+.rd-ch b{display:block;font-size:1.1rem;font-weight:600}
+.rd-ch span{font-size:.84rem;line-height:1.7;color:var(--ink-2)}
+.rd-au{margin:0}
+.rd-au audio{display:block;width:100%}
+.tb .rd-au p{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;font-size:.82rem;line-height:1.6}
+.rd-au button{font:inherit;color:var(--ink);background:none;border:1px solid var(--hair);border-radius:999px;padding:7px 14px;cursor:pointer}
+.rd-au button:first-of-type{margin-left:6px}
+.rd-au button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.rd-toc button{display:grid;grid-template-columns:4.2em minmax(0,1fr);width:100%;font:inherit;color:inherit;letter-spacing:inherit;text-align:left;background:none;border:0;padding:12px 4px;line-height:1.8;cursor:pointer}
+.rd-toc button:hover span{text-decoration:underline;text-underline-offset:4px}
+.rd-toc [aria-current] span{background:linear-gradient(transparent 62%,#fbe46d 62%);justify-self:start}
+.rd-toc time{font-variant-numeric:tabular-nums;color:#2f62b8;font-weight:600}
+.tb .rd-src{font-size:.84rem;color:var(--ink-2)}
+.tb .btn{text-decoration:none}
+.rd-top{display:grid;grid-template-columns:132px minmax(0,1fr);gap:clamp(16px,3.4vw,32px);align-items:center;margin:0}
+.rd-top img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 10px 30px rgba(20,40,110,.2)}
+.tb .rd-top h1{font-size:clamp(1.36rem,4.6vw,2.2rem);line-height:1.5;margin:0}
+.rd-top h1 span{display:inline-block}
+.tb .rd-ld{margin:20px 0 0;font-size:.95rem;line-height:1.95}
+.rd-e{margin-top:40px;padding-top:32px;border-top:1px solid var(--ink);scroll-margin-top:16px}
+.tb .rd-e h2{display:block;margin:0 0 20px;padding:0;border:0;font-size:clamp(1.55rem,6vw,2.3rem);line-height:1.5}
+.tb .rd-e h2 span{display:inline-block}
+.tb .rd-no{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 6px;font-size:.86rem;letter-spacing:.08em;line-height:1.7;color:var(--ink-2)}
+.rd-no b{font-weight:600;color:var(--ink);background:linear-gradient(transparent 55%,#fbe46d 55%)}
+.tb .rd-say{margin:0 0 22px;font-size:1rem}
+.tb h3{font-size:1.16rem;letter-spacing:.08em;font-weight:600;margin:44px 0 12px;line-height:1.7}
+.tb .rd-how{margin:0 0 10px;font-size:.95rem;font-weight:600;letter-spacing:.08em;line-height:1.6}
+.rd-two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.tb .rd-yt{display:block;text-decoration:none;color:var(--ink)}
+.rd-yt img{display:block;width:100%;height:auto;border-radius:10px}
+.rd-yt span{display:block;margin-top:8px;font-size:.84rem;line-height:1.7;text-decoration:underline;text-underline-offset:4px}
+.rd-toc li{border-bottom:1px solid var(--hair)}
+.rd-f{border-bottom:1px solid var(--hair)}
+.rd-f:first-of-type{margin-top:34px;border-top:1px solid var(--hair)}
+.rd-f summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 4px;font-size:1.02rem;font-weight:600;letter-spacing:.06em;line-height:1.6;cursor:pointer;list-style:none}
+.rd-f summary::-webkit-details-marker{display:none}
+.rd-f summary:after{content:"＋";flex:none;font-weight:400;font-size:1.1rem}
+.rd-f[open] summary:after{content:"−"}
+.rd-f>div{padding:0 0 26px}
+.rd-f h3:first-child{margin-top:10px}
+.rd-f .rd-toc{border-top:0}
+.rd-f li:last-child{border-bottom:0}
+.rd-q{counter-reset:q;list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--hair)}
+.rd-q li{counter-increment:q;display:grid;grid-template-columns:2.2em 9.5em minmax(0,1fr);gap:0 10px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--hair);line-height:1.85}
+.rd-q li:before{content:counter(q);color:#2f62b8;font-size:1.3rem;font-weight:600;line-height:1}
+.rd-q b{font-weight:600;font-size:1.06rem}
+.tb .rd-bk{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:18px;align-items:center;margin:56px 0 0;padding:16px;border:1px solid var(--ink);border-radius:12px;background:rgba(255,255,255,.7);text-decoration:none;color:var(--ink)}
+.rd-bk img{display:block;width:100%;height:auto;border-radius:6px}
+.rd-bk b,.rd-bk small{display:block}
+.rd-bk b{font-size:1.16rem;font-weight:600;letter-spacing:.04em;line-height:1.6;white-space:nowrap}
+.rd-bk small{font-size:.84rem;line-height:1.7;color:var(--ink-2)}
+@media (max-width:680px){.rd-top{grid-template-columns:96px minmax(0,1fr)}.rd-two{grid-template-columns:1fr;gap:26px}.rd-q li{grid-template-columns:2.2em minmax(0,1fr)}.rd-q li span{grid-column:2}.tb .rd-bk{grid-template-columns:104px minmax(0,1fr) auto;gap:14px;padding:12px}}

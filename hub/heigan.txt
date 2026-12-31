@@ -108,6 +108,9 @@ AO 英語コミュニケーション学科 | 併
 薬 学校推薦型 | 併
 @jwu-sougou 併 | 要項に専願の条件は書かれていません
 @kagawa-sougou ？
+推薦Ⅱ 法・経済・創造工・農（共テあり） | 専
+推薦Ⅱ 医学科（共テあり） | 専
+推薦Ⅰ 教育・法・経済 | 専
 @kamiyama-kosen 除
 @kanagawa-sougou 違 | 学科ごとに、専願か併願できるかが決まっています
 適性検査型 | 併
@@ -382,7 +385,7 @@ Yawaragi方式 | 専
 @yamanashi-sougou 専
 @tottori-sougou 専
 @shimane-sougou 専
-@kochi-sougou 専 | 推薦Ⅰで不合格なら、同じコースの推薦Ⅱに出せます
+@kochi-sougou 専 | 推薦Ⅰで不合格なら、同じコースの推薦Ⅱに出せます（保健体育は別）
 @fukuoka-edu-suisen 専
 @hokkyodai-suisen 専
 @kaiyodai-sougou 専
@@ -454,3 +457,8 @@ Yawaragi方式 | 専
 総合型 国際政策 | 併 | ほかの大学の総合型や推薦にも出せます。入学手続を終えると、ほかの国公立大学の合格者にはなれません
 @aichi-fam-sougou 専
 @fmu-sougou 専 | 医学部は総合型と推薦の両方に出せます
+@sapmed-sougou 専 | 医学部の総合型と推薦は、どちらか一方にしか出せません
+@yachts-sougou 専 | 看護学科は総合型と推薦の両方に出せます
+@ipu-ibaraki-suisen 専
+@gchs-suisen 専
+@ishikawa-nu-suisen 専

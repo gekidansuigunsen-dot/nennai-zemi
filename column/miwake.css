@@ -1,0 +1,165 @@
+/* 「その『合格』、何人中ですか。」
+   折込チラシ（赤・黄）を、緑のペンで読む。チラシの色は表紙だけ、ペンの緑は「確かめるところ」だけに使う。 */
+:root{
+  --ink:#191a18;--sub:#62645d;--rule:#d5d6cc;--paper:#fff;
+  --red:#dc3522;--ki:#ffd91f;--pen:#00754f;--pen-p:#e2f0e6;--gray:#efefe9;
+  --jp:"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;
+  --pop:"Dela Gothic One","Hiragino Sans",sans-serif;
+  --te:"Klee One","Hiragino Maru Gothic ProN",cursive;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--jp);font-size:17px;line-height:2;-webkit-text-size-adjust:100%}
+.page{background:var(--paper);max-width:1060px;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:4px}
+p,figure,ol,ul,blockquote{margin:0;padding:0}
+ol,ul{list-style:none}
+strong{font-weight:700}
+h1,h2,h3{font-family:var(--jp);font-weight:900;font-feature-settings:"palt" 1;margin:0}
+button{font-family:inherit;color:inherit;appearance:none;cursor:pointer;border-radius:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+
+/* 表紙 */
+.cover{padding:28px 0 0}
+.kicker{padding:0 22px;font-size:13px;font-weight:700;line-height:1.5}
+.kicker span{font-weight:400;margin-left:1em}
+.cover h1{padding:22px 0 0 20px;font-size:13.7vw;line-height:1.18;letter-spacing:-.06em}
+.cover h1 span{display:block;white-space:nowrap}
+.fly{position:relative;margin:34px 0 0;padding:50px 0 18px;background:var(--gray);overflow:hidden}
+.paper{position:relative;width:84%;max-width:400px;margin:0 auto;padding:16px 0 10px;background:var(--ki);color:var(--red);text-align:center;font-family:var(--pop);line-height:1.2;transform:rotate(-3.5deg);box-shadow:0 1px 0 rgba(0,0,0,.18),0 18px 30px -14px rgba(40,40,20,.45)}
+.paper p{margin:0}
+.f1{margin:0 14px!important;padding:7px 4px;background:var(--red);color:#fff;font-size:15px;letter-spacing:.02em}
+.f2{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:14px 6px 8px}
+.f2 span{font-size:23px;padding-bottom:15px;color:var(--ink)}
+.f2 b{font-weight:400;font-size:98px;line-height:.95;letter-spacing:-.04em}
+.f2 i{font-style:normal;font-size:.5em}
+.pen{position:absolute;inset:0 1% -4% 3%;width:96%;height:104%;overflow:visible}
+.pen path{fill:none;stroke:var(--pen);stroke-width:5.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.f3{padding:9px 4px 10px;background:#fff;font-size:19px;color:var(--ink)}
+.f4{display:grid;grid-template-columns:1fr 1.25fr;font-size:12.5px;color:var(--ink)}
+.f4 span{display:grid;align-content:center;padding:11px 4px}
+.f4 span+span{border-left:2px dashed var(--red)}
+.f4 b{font-weight:400;font-size:19px;color:var(--red)}
+.f4 br{display:none}
+.f5{padding:8px 4px;background:var(--red);color:#fff;font-size:15px}
+.f5 b{font-weight:400;font-size:25px;color:var(--ki);margin-left:4px}
+.f6{padding:6px 14px 0;text-align:right;font:400 9.5px/1.5 var(--jp);color:#4d3c00}
+.memo{position:absolute;right:15px;top:12px;font:600 27px/1 var(--te);color:var(--pen);transform:rotate(6deg)}
+.fly figcaption{margin-top:30px;text-align:center;font-size:12.5px;line-height:1.6;color:var(--sub)}
+
+.open{padding:54px 22px 0}
+.dek{font-weight:700;font-size:21px;line-height:1.8;letter-spacing:-.01em;font-feature-settings:"palt" 1;word-break:auto-phrase}
+.by{display:flex;flex-wrap:wrap;gap:0 16px;margin:16px 0 26px;font-size:13px;line-height:1.8;color:var(--sub)}
+.open p+p:not(.by){margin-top:1.3em}
+
+/* 章。いつ見るかを、ペンの字で書きこむ */
+.ch{padding-top:104px}
+.ch>header{padding:0 22px}
+.when{display:inline-block;font:600 21px/1.3 var(--te);color:var(--pen);padding:0 4px 5px 0;border-bottom:3px solid var(--pen)}
+.ch h2{margin-top:18px;font-size:clamp(31px,8.9vw,58px);line-height:1.36;letter-spacing:-.045em;word-break:keep-all}
+.tx{padding:28px 22px 0}
+.tx>p{margin-bottom:1.3em}
+.tx>:last-child{margin-bottom:0}
+.tx h3{margin:2.3em 0 .6em;font-size:23px;line-height:1.5;letter-spacing:-.02em;word-break:auto-phrase}
+.tx .big{margin:1.5em 0;font:600 25px/1.65 var(--te);color:var(--pen);word-break:auto-phrase}
+.tx .mae a{display:block;padding:14px 0;border-top:1px solid var(--rule);font-weight:700;line-height:1.6}
+.tx .mae a:last-child{border-bottom:1px solid var(--rule)}
+blockquote{margin:1.8em 0!important;padding:22px 0 18px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+blockquote p{font-weight:500;line-height:1.95}
+cite{display:block;margin-top:12px;font-style:normal;font-size:12.5px;line-height:1.7;color:var(--sub)}
+
+/* 数え方で変わる合格率 */
+.kazoe{margin-top:40px;padding:34px 22px 30px;background:var(--gray)}
+.rate{display:flex;align-items:flex-end;gap:14px;line-height:1}
+.rate b{font:400 88px/.9 var(--pop);letter-spacing:-.04em;min-width:2.05em}
+.rate i{font-style:normal;font-size:.48em}
+.rate span{font-weight:700;font-size:17px;padding-bottom:5px}
+.hito{display:grid;grid-template-columns:repeat(10,1fr);gap:9px 4px;margin:28px 0 16px}
+.hito svg{display:block;width:100%;max-width:34px;margin:0 auto;height:auto;stroke:var(--ink);stroke-width:1.6;fill:#fff;transition:opacity .35s,fill .35s}
+[data-s] .a{fill:var(--pen)}
+.kazoe .hito .b{fill:#fff}
+.kazoe[data-s="2"] .hito .b{fill:var(--pen)}
+.hito .c{fill:#b9bab1}
+.hito .d{fill:none;stroke-dasharray:2.6 2.6;stroke:#6d6f67}
+.kazoe:not([data-s="0"]) .hito .d{opacity:.16}
+.han{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-size:12.5px;line-height:1.7}
+.han li{display:flex;align-items:center;gap:6px}
+.han li::before{content:"";flex:none;width:12px;height:12px;border:1.5px solid var(--ink);background:#fff}
+.han .a::before,.kazoe[data-s="2"] .han .b::before{background:var(--pen)}
+.han .c::before{background:#b9bab1}
+.han .d::before{border-style:dashed;background:none}
+.btns{margin-top:24px;border-top:2px solid var(--ink)}
+.btns button{display:block;width:100%;padding:15px 8px 15px 34px;position:relative;border:0;border-bottom:1px solid #b9bab1;background:none;text-align:left;font-weight:700;font-size:16px;line-height:1.6;word-break:auto-phrase}
+.btns button::before{content:"";position:absolute;left:6px;top:20px;width:15px;height:15px;border:2px solid var(--ink);border-radius:50%}
+.btns [aria-pressed=true]{color:var(--pen)}
+.btns [aria-pressed=true]::before{border-color:var(--pen);background:radial-gradient(var(--pen) 45%,transparent 50%)}
+.kazoe figcaption,.tsuku,.kaesu figcaption{display:block;margin-top:14px;font-size:12.5px;line-height:1.7;color:var(--sub)}
+
+/* 聞いてみる・返ってきた原稿 */
+.kiku,.kaesu{margin:40px 22px 14px}
+.kiku .q{font-weight:900;font-size:20px;line-height:1.6;letter-spacing:-.02em;font-feature-settings:"palt" 1;word-break:auto-phrase}
+.kiku .ab+.q{margin-top:44px}
+.ab{margin-top:14px;border-top:2px solid var(--ink)}
+.ab>*{padding:15px 0 17px;border-bottom:1px solid var(--rule);line-height:1.85}
+.ab small,.moto small{display:block;font-weight:700;font-size:13.5px;line-height:1.7}
+.ab .n{color:var(--sub)}
+.ab .y{font-weight:500}
+.ab .y small{color:var(--pen)}
+.moto{font-weight:700;font-size:19px;line-height:1.8}
+.kaesu .ab{margin-top:26px}
+.kaesu .n del{text-decoration-color:var(--red);text-decoration-thickness:2px}
+.kaesu .ink{margin-top:8px;font-family:var(--te);font-weight:600;font-size:18px}
+.kaesu .n .ink{color:var(--red)}
+.kaesu .y .ink{color:var(--pen)}
+.kaesu u{text-decoration-color:var(--pen);text-decoration-thickness:3px;text-underline-offset:5px}
+
+/* 法律で決まっていること */
+.hou{margin-top:40px;padding:36px 22px 32px;background:var(--pen-p)}
+.hou h3{font-size:22px;line-height:1.5;letter-spacing:-.025em;word-break:auto-phrase}
+.hou p{margin-top:6px;line-height:1.85}
+.hou p+h3{margin-top:30px}
+.hou table{width:100%;margin-top:18px;border-collapse:collapse;border-top:2px solid var(--ink);font-size:14.5px;line-height:1.65;table-layout:fixed}
+.hou thead td{width:4.9em}
+.hou th,.hou td{padding:11px 10px 11px 0;border-bottom:1px solid rgba(25,26,24,.3);text-align:left;vertical-align:top;font-weight:500;word-break:auto-phrase}
+.hou th{font-weight:700}
+.hou small{display:block;margin-top:12px;font-size:12.5px;line-height:1.7;color:#4c5b50}
+
+/* 持っていく確認 */
+.motte .how{padding:14px 22px 0;font-size:15px;line-height:1.85}
+.motte ul{margin:24px 22px 0;border-top:2px solid var(--ink)}
+.motte li button{position:relative;display:block;width:100%;padding:16px 0 16px 46px;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left;font-weight:700;font-size:17px;line-height:1.65;word-break:auto-phrase}
+.motte li button::before{content:"";position:absolute;left:4px;top:19px;width:23px;height:23px;border:2px solid var(--ink)}
+.motte [aria-pressed=true]::after{content:"";position:absolute;left:10px;top:12px;width:12px;height:24px;border:solid var(--pen);border-width:0 5px 5px 0;transform:rotate(42deg) skewY(8deg)}
+.cnt{margin:14px 22px 0;text-align:right;font-weight:700}
+.cnt b{font:400 30px/1 var(--pop);color:var(--pen)}
+.toi{margin-top:92px;padding:76px 20px 82px;background:var(--pen);color:#fff;font-weight:900;font-size:clamp(25px,7.5vw,54px);line-height:1.55;letter-spacing:-.045em;font-feature-settings:"palt" 1;word-break:keep-all;text-align:center}
+
+.sources{padding:52px 22px 10px;font-size:12.5px;line-height:1.75;color:#494b45}
+.sources h2{font-size:18px;margin:0 0 10px}
+.sources ol{padding-left:1.6em;list-style:decimal}
+.sources li{margin:7px 0;overflow-wrap:anywhere}
+.sources p{margin-top:12px}
+footer.end{padding:34px 22px 40px;font-size:12.5px;line-height:1.9;border-top:1px solid var(--rule)}
+footer.end b{display:block;font-size:14px}
+.sitelinks a{display:inline-block;margin-right:1em}
+@media (prefers-reduced-motion:reduce){.hito svg{transition:none}}
+
+@media (min-width:820px){
+  .cover{display:grid;grid-template-columns:minmax(0,1fr) 47%;padding:0}
+  .kicker{grid-column:1;padding:52px 0 0 64px}
+  .cover h1{grid-column:1;align-self:center;padding:0 0 60px 60px;font-size:min(6.1vw,75px)}
+  .fly{grid-column:2;grid-row:1/3;margin:0;padding:84px 0 40px}
+  .memo{right:26px;top:38px;font-size:34px}
+  .open,.tx,.ch>header,.kiku,.kaesu,.motte ul,.cnt,.motte .how{width:calc(100% - 44px);max-width:680px;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0}
+  .open{padding-top:92px}.dek{font-size:26px}
+  .ch{padding-top:150px}.when{font-size:25px}
+  .tx{padding-top:38px}.tx h3{font-size:27px}.tx .big{font-size:32px}
+  .kazoe,.hou{padding:56px calc((100% - 680px)/2) 48px}
+  .rate b{font-size:132px}.rate span{font-size:22px;padding-bottom:10px}
+  .han{grid-template-columns:repeat(4,auto)}
+  .ab{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;border-bottom:1px solid var(--rule)}
+  .ab>*{border:0}
+  .hou table{font-size:16px}.hou thead td{width:7em}
+  .toi{margin-top:130px;padding:120px 40px 126px}
+  .sources{padding:64px 64px 10px}footer.end{padding-left:64px;padding-right:64px}
+}

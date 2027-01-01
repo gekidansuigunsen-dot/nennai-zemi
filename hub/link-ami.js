@@ -222,7 +222,7 @@ const JX = {
   '/joken/kisotsu': [['/madamaniau', '年明けに出せる入試を、締切の順に'], ['/ochitara', '落ちたあと、次にやること'], ['/shakaijin', '年齢によっては、社会人入試も使える']],
   '/joken/kokkoritsu': [['/kokuritsu-suisen-bairitsu', '国公立の推薦の倍率を、まとめて見る'], ['/kyotsu-suisen', '共通テストは要る？ 要らない？'], ['/q/kokkoritsu-hyotei', '評定は、どのくらい必要？']],
   '/joken/kyotsu-nashi': [['/kyotsu-suisen', 'なしで落ちても、ありの推薦がある'], ['/shoronbun-kakomon', '小論文で決まる入試が多い。過去問を見る'], ['/q/kokkoritsu-hyotei', '評定は、どのくらい必要？']],
-  '/joken/mensetsu-dake': [['/giho/kincho', '面接で緊張しすぎないための、科学的な方法'], ['/gokui/shibou', '面接で聞かれるのは、志望理由書に書いたこと'], ['/giho/logic', '聞かれたことに、最初の一文で答える'], ['/radio#ep2', '面接で見られている3つの姿勢を、音声か動画で']],
+  '/joken/mensetsu-dake': [['/giho/kincho', '面接で緊張しすぎないための、科学的な方法'], ['/gokui/shibou', '面接で聞かれるのは、志望理由書に書いたこと'], ['/giho/logic', '聞かれたことに、最初の一文で答える'], ['/radio-backnumber#ep2', '面接で見られている3つの姿勢を、音声か動画で']],
   '/joken/shoronbun-nashi': [['/gokui/shibou', '小論文がない入試ほど、志望理由書で決まる'], ['/gokui/presentation', '発表がある入試なら、スライドの作り方も'], ['/houshiki-shindan', '自分に合う選考の形を、診断する']],
   '/joken/joshidai': [['/shindan', '学部がまだ決まっていないなら、3分の診断'], ['/jiji/gender', '女子大の面接でも話題になりやすい、ジェンダーのいま'], ['/nittei', '志望校の日程を、1枚に並べる']],
 };

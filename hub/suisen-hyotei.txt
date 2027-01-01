@@ -21,6 +21,7 @@ kyoiku|hiroshima-sougou|広島大学|教育学部 家政教育学|3.8|3.8以上|
 kyoiku|kagawa-sougou|香川大学|教育学部 推薦Ⅰ（小学校）|3.8|3.8以上|なし|
 kyoiku|tsuru-suisen|都留文科大学|国際教育学科|3.8|3.8以上、英語CEFR A2|なし|
 kyoiku|tsuru-suisen|都留文科大学|学校教育学科|3.6|3.6以上|なし|
+kyoiku|tsuru-suisen|都留文科大学|学校教育学科（共通テスト利用）|3.3|3.3以上|あり|15人
 kyoiku|aichi-edu-sougou|愛知教育大学|学校推薦型選抜|3.5|概評B（3.5以上）|あり|209人
 kyoiku|hyokyo-suisen|兵庫教育大学|学校教育学部|3.5|3.5以上|あり|56人
 kyoiku|ibaraki-suisen|茨城大学|教育学部（多くの選修）|3.5|3.5以上（国語・英語はその教科4.0以上も）|なし|
@@ -50,6 +51,7 @@ bun|fukui-suisen|福井大学|国際地域学部|4.0|4.0以上|あり|10人
 bun|kitakyu-suisen|北九州市立大学|外国語学部 国際関係・中国（全国）|3.8|3.8以上|なし|
 bun|tsuru-suisen|都留文科大学|英文学科|3.8|3.8以上|なし|
 bun|tsuru-suisen|都留文科大学|国文・比較文化学科|3.6|3.6以上|なし|
+bun|tsuru-suisen|都留文科大学|比較文化学科（共通テスト利用）|3.3|3.3以上|あり|18人
 bun|kitakyu-suisen|北九州市立大学|外国語学部 英米（全国）|3.5|3.5以上、英検準1級など|なし|
 bun|kitakyu-suisen|北九州市立大学|文学部 比較文化（全国）|3.5|3.5以上|なし|
 bun|shizuoka-suisen|静岡大学|人文社会科学部 言語文化学科|3.5|概評B（3.5以上）、国語・外国語4.0以上|あり|
@@ -81,12 +83,14 @@ hou|kitakyu-suisen|北九州市立大学|経済学部・法学部 法律（全�
 hou|shizuoka-suisen|静岡大学|グローバル共創科学部|3.8|3.8以上|あり|
 hou|fukushima-suisen|福島大学|政経学部 B推薦（簿記）|3.8|3.8以上、日商簿記2級など|なし|25人
 hou|aomori-pu-suisen|青森公立大学|県外B|3.8|3.8以上、英検準2級など|なし|17人
+hou|omu-suisen|大阪公立大学|商学部（商業科等・大阪府内）|4.3|4.3以上、簿記などの資格|あり|8人
 hou|omu-suisen|大阪公立大学|経済学部|3.5|3.5以上|あり|60人
 hou|omu-suisen|大阪公立大学|商学部|3.5|3.5以上|あり|40人
 hou|kagawa-sougou|香川大学|法学部 推薦Ⅰ|3.5|概評B（3.5以上）|なし|
 hou|shizuoka-suisen|静岡大学|人文社会科学部 法・経済|3.5|概評B（3.5以上）|あり|
 hou|aomori-pu-suisen|青森公立大学|県内・県外A|3.5|3.5以上、3教科の条件も|なし|125人
 hou|tsuru-suisen|都留文科大学|地域社会学科|3.6|3.6以上|なし|
+hou|tsuru-suisen|都留文科大学|地域社会学科（共通テスト利用）|3.3|3.3以上|あり|10人
 hou|shizuoka-suisen|静岡大学|人文社会科学部 夜間主|3.0|3.0以上|あり|
 hou|fpu-suisen|福井県立大学|経済学部|s|英語・国語・数学の平均4.0以上|なし|40人
 hou|fpu-suisen|福井県立大学|地域政策学部|s|英語・国語・数学の平均4.0以上|なし|25人
@@ -161,6 +165,7 @@ iryo|kanazawa-suisen|金沢大学|保健学類（看護・検査・リハビリ�
 iryo|ehime-sougou|愛媛大学|医学部 看護学科|0|数値の基準なし|あり|
 iryo|toyama-suisen|富山大学|医学部 看護学科|0|数値の基準なし|あり|20人
 iryo|shinshu-suisen|信州大学|医学部 保健学科|0|数値の基準なし|あり|
+igaku|omu-suisen|大阪公立大学|医学部 医学科（大阪府内）|4.3|4.3以上|あり|10人
 igaku|osaka-sougou|大阪大学|医学部 医学科|4.3|4.3以上|あり|5人
 igaku|nagoya-suisen|名古屋大学|医学部 医学科|4.3|概評A（4.3以上）|あり|
 igaku|kanazawa-suisen|金沢大学|医学類（一般枠・特別枠）|4.3|概評A（4.3以上）|あり|26人
